@@ -40,14 +40,6 @@ ProductName = "Nushell"
 
 [workspace]
 members = [
-  "crates/plugin-example-custom-values",
-  "crates/plugin-example",
-  "crates/plugin-file-formats",
-  "crates/plugin-git-status",
-  "crates/plugin-increment-version",
-  "crates/console_plugin_polars",
-  "crates/console_plugin_query",
-  "crates/console_plugin_stress_internals",
   "crates/shell-cli",
   "crates/console-cmd-base",
   "crates/console-cmd-extra",
@@ -132,14 +124,6 @@ console-tui = { path = "crates/console-tui", version = "0.116.2", default-featur
 console-test-support = { path = "crates/console-test-support", version = "0.116.2", default-features = false }
 console-test-support-macros = { path = "crates/console-test-support-macros", version = "0.116.2", default-features = false }
 console-utils = { path = "crates/console-utils", version = "0.116.2", default-features = false }
-plugin-example-custom-values = { path = "crates/plugin-example-custom-values", version = "0.116.2", default-features = false }
-plugin-example = { path = "crates/plugin-example", version = "0.116.2", default-features = false }
-plugin-file-formats = { path = "crates/plugin-file-formats", version = "0.116.2", default-features = false }
-plugin-git-status = { path = "crates/plugin-git-status", version = "0.116.2", default-features = false }
-plugin-increment-version = { path = "crates/plugin-increment-version", version = "0.116.2", default-features = false }
-console_plugin_polars = { path = "crates/console_plugin_polars", version = "0.116.2", default-features = false }
-console_plugin_query = { path = "crates/console_plugin_query", version = "0.116.2", default-features = false }
-console_plugin_stress_internals = { path = "crates/console_plugin_stress_internals", version = "0.116.2", default-features = false }
 console-nuon = { path = "crates/console-nuon", version = "0.116.2", default-features = false }
 console-orchestrator = { path = "crates/console-orchestrator", version = "0.1.0", default-features = false }
 package-manager-tui = { path = "crates/package-manager-tui", version = "0.1.0", default-features = false }

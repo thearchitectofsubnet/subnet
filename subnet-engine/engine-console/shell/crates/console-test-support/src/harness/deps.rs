@@ -43,14 +43,6 @@ macro_rules! dependency {
 }
 
 dependency!("nu");
-dependency!("console_plugin_custom_values");
-dependency!("console_plugin_example");
-dependency!("console_plugin_formats");
-dependency!("console_plugin_gstat");
-dependency!("console_plugin_inc");
-dependency!("console_plugin_polars");
-dependency!("console_plugin_query");
-dependency!("console_plugin_stress_internals");
 
 macro_rules! testbin_dependency {
     ($bin:literal) => { pastey::paste! {
