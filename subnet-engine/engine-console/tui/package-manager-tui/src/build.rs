@@ -79,22 +79,4 @@ pub fn stop(child: &Child) {
     let _ = Command::new("sh").args(["-c", cmd.as_str()]).status();
 }
 
-pub fn plain(s: &str) -> String {
-    let mut out = String::new();
-    let mut it = s.chars().peekable();
-    while let Some(c) = it.next() {
-        if c == '\u{1b}' {
-            if it.peek() == Some(&'[') {
-                it.next();
-                for d in it.by_ref() {
-                    if ('@'..='~').contains(&d) {
-                        break;
-                    }
-                }
-            }
-        } else {
-            out.push(c);
-        }
-    }
-    out
-}
+pub use package_manager::entry::pkg_read_model::plain;
