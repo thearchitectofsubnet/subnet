@@ -8,5 +8,5 @@ name = "package_manager"
 path = "src/lib.rs"
 
 [[bin]]
-name = "subnet-pm"
+name = "runpm"
 path = "src/main.rs"

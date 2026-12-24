@@ -1,5 +1,5 @@
 //! package-manager -- the package manager.
-//! The `subnet-pm` binary is a thin door onto it.
+//! The `runpm` binary is a thin door onto it.
 //!
 //! Every source was ported file by file from the Racket tree, keeping its
 //! original hyphenated file name. Rust module names cannot hold a hyphen, so

@@ -17,7 +17,7 @@
 - Planned TUI: show both columns next to the install state, and the selected package's command (console-entry live NAME / dev NAME) on the detail line. packages-ready.rkt exists; nothing reads it yet.
 
 ## Clean start / column widths
-- Clean start (planned; no script does this yet): wipes state/prefix, store, cache, work, journal, run-install-work, the packed subnet-pm and every cargo target dir inside console (found by CACHEDIR.TAG), keeping vault, manifest.rktd, events and run-compiled; install.sh then repacks subnet-pm and installs everything. Today install.sh only repacks subnet-pm and installs.
+- Clean start (planned; no script does this yet): wipes state/prefix, store, cache, work, journal, run-install-work, the packed runpm and every cargo target dir inside console (found by CACHEDIR.TAG), keeping vault, manifest.rktd, events and run-compiled; install.sh then repacks runpm and installs everything. Today install.sh only repacks runpm and installs.
 - The journal goes with work: a journal that says the export is done while work is gone skips the export and the build fails.
 - TUI columns widened (state 11, live 7, dev 7, took 8) so values no longer run together.
 - Todo: after the clean install every installed package must show live ready or on and dev ready. A package still on build means its compile missed the shared cache.

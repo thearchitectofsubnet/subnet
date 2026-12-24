@@ -680,8 +680,8 @@ fn prefix_dir() -> PathBuf {
 fn state_cli(_root: &Path) -> PathBuf {
     match env_nonempty("CONSOLE_PM_CLI") {
         Some(named) => complete_path(Path::new(&named)),
-        None => find_executable_path("subnet-pm")
-            .unwrap_or_else(|| home_bin(&[".local", "bin", "subnet-pm"])),
+        None => find_executable_path("runpm")
+            .unwrap_or_else(|| home_bin(&[".local", "bin", "runpm"])),
     }
 }
 

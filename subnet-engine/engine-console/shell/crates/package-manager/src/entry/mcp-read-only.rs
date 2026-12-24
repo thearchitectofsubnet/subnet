@@ -360,7 +360,7 @@ fn initialize_result(params: &Json) -> Json {
         (
             "serverInfo",
             Json::object(vec![
-                ("name", Json::str("subnet-pm")),
+                ("name", Json::str("runpm")),
                 ("version", Json::str("0.1.0")),
             ]),
         ),

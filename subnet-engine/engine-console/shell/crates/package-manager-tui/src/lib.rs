@@ -1864,7 +1864,7 @@ pub fn run(args: Vec<String>) {
     // The phone's cargo speed settings are part of the machine setup: put
     // them back whenever they are missing, before anything builds. This is
     // the runpm binary the package installs; the library door in
-    // `package_manager::entry::cli` is only reached by the `subnet-pm` binary.
+    // `package_manager::entry::cli` is only reached by the `runpm` binary.
     package_manager::machine::cargo_config::ensure_cargo_config();
     // Reached as `console pm ...`, anything that runs this executable again
     // (the dev build, a jobs worker) has to say `pm` again. The runpm wrapper
