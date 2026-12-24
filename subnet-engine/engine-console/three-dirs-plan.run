@@ -10,7 +10,7 @@ Section 1: the goal (owner corrected scope 2026-12-24)
 title end
 
 paragraph start
-Every package in engine-console goes into one of three directories at the engine-console root: core/, cli/, tui/. ALL of them - ours and vendored upstream alike. No package stays where it is because it is vendored, large, or someone else's code. The only things outside the three dirs are outside engine-console itself (subnet-engine/Android, the runpm manifests - the package manager is not a console package) and plain files (plans, README, upstream-version.txt).
+Every package in engine-console goes into one of three directories at the engine-console root: core/, cli/, tui/. ALL of them - ours and vendored upstream alike. No package stays where it is because it is vendored, large, or someone else's code. The package manager is part of the console (owner directive 2026-12-24): subnet-engine/runpm comes inside too - its engine is already a shell crate and lands in core/, the runpm tool and its manifests land in cli/. The only thing outside the three dirs is outside engine-console itself (subnet-engine/Android, the phone app) and plain files (plans, README, upstream-version.txt). End state is ONE console package, not 300 crates stitched together: crates merge into the one package as the restructure proceeds, so the same code is the same box on every device - one road, not four.
 paragraph end
 
 paragraph start
@@ -33,7 +33,7 @@ core/: Identity/hats -> core/hats (vendored, identity engine). Identity/whisper 
 paragraph end
 
 paragraph start
-cli/: git/ghgrab -> cli/ghgrab (vendored downloader, a CLI tool). git/git-secrets -> cli/git-secrets (ours, CLI). rsync -> cli/rsync (vendored, CLI tool). prompt (starship) -> cli/prompt (prompt renderer - text out, no screen; if phase 0 shows a TUI mode it splits). shell root -> cli/console (the workspace-root package: src/main.rs dispatch, the runpm and console-orchestrator bins, assets, toolkit). shell/crates shell-cli -> cli/shell-cli (the REPL front). console-ctl -> cli/console-ctl. console-orchestrator -> cli/console-orchestrator. directory-jump front -> cli/directory-jump (logic to core in phase 2).
+cli/: git/ghgrab -> cli/ghgrab (vendored downloader, a CLI tool). git/git-secrets -> cli/git-secrets (ours, CLI). rsync -> cli/rsync (vendored, CLI tool). prompt (starship) -> cli/prompt (prompt renderer - text out, no screen; if phase 0 shows a TUI mode it splits). shell root -> cli/console (the workspace-root package: src/main.rs dispatch, the runpm and console-orchestrator bins, assets, toolkit). shell/crates shell-cli -> cli/shell-cli (the REPL front). console-ctl -> cli/console-ctl. console-orchestrator -> cli/console-orchestrator. directory-jump front -> cli/directory-jump (logic to core in phase 2). The package manager comes inside the console (owner directive 2026-12-24): subnet-engine/runpm -> cli/runpm (the tool plus its manifests tree); its engine, shell/crates/package-manager, lands in core/ with the other shell crates.
 paragraph end
 
 paragraph start
@@ -64,7 +64,7 @@ Everything that names a path moves in the same commits: runpm spec paths (--mani
 paragraph end
 
 paragraph start
-Risk is path breakage, not code breakage: phase 1 changes no logic. Build gate (owner decision 2026-12-24): NO build during phases 1-3 - the restructured console builds only once, after phase 3, when the whole console stands as one package split across the three dirs and the sides no longer fight. Until then, verification is rg-clean old paths, path-dep resolution by inspection, and brace balance only.
+Risk is path breakage, not code breakage: phase 1 changes no logic. Build gate (owner decision 2026-12-24): NO build during phases 1-4 - the restructured console builds only once, after phase 4 and the tui move, when the whole console stands as one package split across the three dirs and the sides no longer fight. Until then, verification is rg-clean old paths, path-dep resolution by inspection, and brace balance only.
 paragraph end
 
 section end
@@ -79,7 +79,7 @@ Phase 0 - verify the fence cases (code-review, rss-reader, ssh-manager, multiple
 paragraph end
 
 paragraph start
-Phase 1 - the move. git mv every package in section 2 into core/, cli/, tui/. Rewrite path deps, workspace members, spec paths, catalog paths, .upstream refs by script. rg clean for old paths. No build (owner gate above). Three dirs exist, nothing else changed.
+Phase 1 - the move, core and cli FIRST, tui LAST (owner directive 2026-12-24). git mv every core/ and cli/ package in section 2, runpm included. Rewrite path deps, workspace members, spec paths, catalog paths, .upstream refs by script. rg clean for old paths. No build (owner gate above). The tui/ packages move only after core+cli stand merged into the one console package.
 paragraph end
 
 paragraph start
@@ -87,7 +87,7 @@ Phase 2 - dedupe into core. Inventory operations re-implemented in a plug (first
 paragraph end
 
 paragraph start
-Phase 3 - thin the fronts and build less. cli crates shrink to parse+call+print; tui crates to draw+intent; delete duplicate bin targets. Headless core+cli builds compile no ratatui. Measure: lines deleted, crates in a headless build, one-binary fold progress (one-binary-plan.run) finishes inside this structure. Only after this phase does the console build at all (owner gate): the first build of the fully restructured one-package console, every error it surfaces fixed then.
+Phase 3 - one package, thin fronts, build less. Merge the shell crates into the one console package (not 300 crates combined): cli shrinks to parse+call+print; delete duplicate bin targets. Headless core+cli builds compile no ratatui. Measure: lines deleted, crates in a headless build, one-binary fold progress (one-binary-plan.run) finishes inside this structure. Phase 4 - tui LAST: only now move the tui/ packages in and thin them to draw+intent against the finished core. Only after phase 4 does the console build at all (owner gate): the first build of the fully restructured one-package console, every error it surfaces fixed then.
 paragraph end
 
 section end
@@ -98,7 +98,7 @@ Section 5: open decisions for the owner
 title end
 
 paragraph start
-1. Build hold: DECIDED 2026-12-24 - no build until the full restructure (phases 1-3) is complete; one build at the end. 2. Boundary: Android and runpm manifests stay outside engine-console untouched (recommended - they are the phone app and the installer, not console packages). 3. Fence cases: settled in phase 0 from the code (verdicts in section 4); a package that draws screens AND parses argv as equals splits in phase 2, screens to tui, door to cli.
+1. Build hold: DECIDED 2026-12-24 - no build until the full restructure (phases 1-3) is complete; one build at the end. 2. Boundary: DECIDED 2026-12-24 - the package manager (runpm) is part of the console and comes inside (engine core/, tool+manifests cli/); only subnet-engine/Android, the phone app, stays outside. 3. Fence cases: settled in phase 0 from the code (verdicts in section 4); a package that draws screens AND parses argv as equals splits in phase 2, screens to tui, door to cli.
 paragraph end
 
 section end
