@@ -64,7 +64,7 @@ Everything that names a path moves in the same commits: runpm spec paths (--mani
 paragraph end
 
 paragraph start
-Risk is path breakage, not code breakage: phase 1 changes no logic. Each phase ends with a build - builds are HELD by the owner today, so phase 1 waits for the hold to lift for shell builds, or runs build-blind and the first build surfaces every miss at once (owner decision, section 5).
+Risk is path breakage, not code breakage: phase 1 changes no logic. Build gate (owner decision 2026-12-24): NO build during phases 1-3 - the restructured console builds only once, after phase 3, when the whole console stands as one package split across the three dirs and the sides no longer fight. Until then, verification is rg-clean old paths, path-dep resolution by inspection, and brace balance only.
 paragraph end
 
 section end
@@ -75,11 +75,11 @@ Section 4: phases, in order
 title end
 
 paragraph start
-Phase 0 - verify the fence cases (code-review, rss-reader, ssh-manager, multiplexer/multiplexer, entrypoint, prompt, web-ui split, runfile dashboard) by reading their README/main, and freeze the mapping table. No moves.
+Phase 0 - verify the fence cases (code-review, rss-reader, ssh-manager, multiplexer/multiplexer, entrypoint, prompt, web-ui split, runfile dashboard) by reading their README/main, and freeze the mapping table. No moves. Verdicts (2026-12-24, from README/Cargo.toml): code-review is tuicr, a code-review TUI -> tui. rss-reader is brochure, a Ratatui terminal RSS reader -> tui. ssh-manager is a Ratatui fuzzy SSH-host picker, not argv-only -> tui. multiplexer/multiplexer is a modular source tree (drawing/, tui/, entry/) with a screen -> tui whole. prompt is the starship fork, argv in, prompt text out, no screen -> cli confirmed. web-ui draws a browser canvas screen plus a wasm bridge crate -> tui whole, its server half already lives in core/local-server. runfile/dashboard is a 467-line module inside the runfile crate (pub mod, used by runfile's main) -> core/runfile whole in phase 1, dashboard surface splits to tui in phase 2. entrypoint holds no package at all, only settings/tui-plan.run - a plain file, stays put under the plain-files exception.
 paragraph end
 
 paragraph start
-Phase 1 - the move. git mv every package in section 2 into core/, cli/, tui/. Rewrite path deps, workspace members, spec paths, catalog paths, .upstream refs by script. rg clean for old paths. Build (when hold lifts). Three dirs exist, nothing else changed.
+Phase 1 - the move. git mv every package in section 2 into core/, cli/, tui/. Rewrite path deps, workspace members, spec paths, catalog paths, .upstream refs by script. rg clean for old paths. No build (owner gate above). Three dirs exist, nothing else changed.
 paragraph end
 
 paragraph start
@@ -87,7 +87,7 @@ Phase 2 - dedupe into core. Inventory operations re-implemented in a plug (first
 paragraph end
 
 paragraph start
-Phase 3 - thin the fronts and build less. cli crates shrink to parse+call+print; tui crates to draw+intent; delete duplicate bin targets. Headless core+cli builds compile no ratatui. Measure: lines deleted, crates in a headless build, one-binary fold progress (one-binary-plan.run) finishes inside this structure.
+Phase 3 - thin the fronts and build less. cli crates shrink to parse+call+print; tui crates to draw+intent; delete duplicate bin targets. Headless core+cli builds compile no ratatui. Measure: lines deleted, crates in a headless build, one-binary fold progress (one-binary-plan.run) finishes inside this structure. Only after this phase does the console build at all (owner gate): the first build of the fully restructured one-package console, every error it surfaces fixed then.
 paragraph end
 
 section end
@@ -98,7 +98,7 @@ Section 5: open decisions for the owner
 title end
 
 paragraph start
-1. Build hold: lift for shell builds during phase 1 so the move is compile-checked per phase (recommended), or run build-blind? 2. Boundary: Android and runpm manifests stay outside engine-console untouched (recommended - they are the phone app and the installer, not console packages). 3. Fence cases in section 2 marked verify - phase 0 settles them from the code, no decision needed unless a package draws screens AND parses argv as equals (then it splits in phase 2, screens to tui, door to cli).
+1. Build hold: DECIDED 2026-12-24 - no build until the full restructure (phases 1-3) is complete; one build at the end. 2. Boundary: Android and runpm manifests stay outside engine-console untouched (recommended - they are the phone app and the installer, not console packages). 3. Fence cases: settled in phase 0 from the code (verdicts in section 4); a package that draws screens AND parses argv as equals splits in phase 2, screens to tui, door to cli.
 paragraph end
 
 section end
