@@ -44,6 +44,8 @@ pub mod entry {
     pub mod doctor_report;
     #[path = "documents.rs"]
     pub mod documents;
+    #[path = "pkg-read-model.rs"]
+    pub mod pkg_read_model;
     #[path = "mcp-read-only.rs"]
     pub mod mcp_read_only;
     #[path = "mcp-tools.rs"]
