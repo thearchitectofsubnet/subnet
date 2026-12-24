@@ -14,7 +14,7 @@ pub fn create() {
         os_version: os_info.version().clone(),
         shell_info: get_shell_info(),
         terminal_info: get_terminal_info(),
-        starship_config: get_starship_config(),
+        prompt_config: get_prompt_config(),
     };
 
     let issue_body = get_github_issue_body(&environment);
@@ -50,7 +50,7 @@ pub fn create() {
             "Will not open an issue in your browser! Please copy the above report and open an issue manually."
         );
     }
-    println!("Thanks for using the Starship bug report tool!");
+    println!("Thanks for using the Prompt bug report tool!");
 }
 
 const UNKNOWN_SHELL: &str = "<unknown shell>";
@@ -64,7 +64,7 @@ struct Environment {
     os_version: os_info::Version,
     shell_info: ShellInfo,
     terminal_info: TerminalInfo,
-    starship_config: String,
+    prompt_config: String,
 }
 
 fn get_pkg_branch_tag() -> &'static str {
@@ -98,7 +98,7 @@ fn get_github_issue_body(environment: &Environment) -> String {
 <!--- Only if you have suggestions on a fix for the bug -->
 
 #### Environment
-- Starship version: {starship_version}
+- Prompt version: {prompt_version}
 - {shell_name} version: {shell_version}
 - Operating system: {os_name} {os_version}
 - Terminal emulator: {terminal_name} {terminal_version}
@@ -113,12 +113,12 @@ fn get_github_issue_body(environment: &Environment) -> String {
 {shell_config}
 ```
 
-#### Starship Configuration
+#### Prompt Configuration
 
 ```toml
-{starship_config}
+{prompt_config}
 ```",
-        starship_version = shadow::PKG_VERSION,
+        prompt_version = shadow::PKG_VERSION,
         shell_name = environment.shell_info.name,
         shell_version = environment.shell_info.version,
         terminal_name = environment.terminal_info.name,
@@ -126,7 +126,7 @@ fn get_github_issue_body(environment: &Environment) -> String {
         os_name = environment.os_type,
         os_version = environment.os_version,
         shell_config = environment.shell_info.config,
-        starship_config = environment.starship_config,
+        prompt_config = environment.prompt_config,
         git_commit_hash =  shadow::SHORT_COMMIT,
         pkg_branch_tag =  get_pkg_branch_tag(),
         rust_version =  shadow::RUST_VERSION,
@@ -141,7 +141,7 @@ fn make_github_issue_link(body: &str) -> String {
     let escaped = urlencoding::encode(body).replace("%20", "+");
 
     format!(
-        "https://github.com/starship/starship/issues/new?template={}&body={}",
+        "https://github.com/starship/prompt/issues/new?template={}&body={}",
         urlencoding::encode("Bug_report.md"),
         escaped
     )
@@ -158,7 +158,7 @@ struct ShellInfo {
 }
 
 fn get_shell_info() -> ShellInfo {
-    let shell = std::env::var("STARSHIP_SHELL");
+    let shell = std::env::var("PROMPT_SHELL");
     if shell.is_err() {
         return ShellInfo {
             name: UNKNOWN_SHELL.to_string(),
@@ -227,20 +227,20 @@ fn get_config_path(shell: &str) -> Option<PathBuf> {
             "elvish" => Some(".elvish/rc.elv"),
             "tcsh" => Some(".tcshrc"),
             "xonsh" => Some(".xonshrc"),
-            "cmd" => Some("AppData/Local/clink/starship.lua"),
+            "cmd" => Some("AppData/Local/clink/prompt.lua"),
             _ => None,
         }
         .map(|path| home_dir.join(path))
     })
 }
 
-fn get_starship_config() -> String {
-    std::env::var("STARSHIP_CONFIG")
+fn get_prompt_config() -> String {
+    std::env::var("PROMPT_CONFIG")
         .map(PathBuf::from)
         .ok()
         .or_else(|| {
             utils::home_dir().map(|mut home_dir| {
-                home_dir.push(".config/starship.toml");
+                home_dir.push(".config/prompt.toml");
                 home_dir
             })
         })

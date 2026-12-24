@@ -34,7 +34,7 @@ pub struct GitStatusConfig<'a> {
     pub disabled: bool,
     pub use_git_executable: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub windows_starship: Option<&'a str>,
+    pub windows_prompt: Option<&'a str>,
 }
 
 impl Default for GitStatusConfig<'_> {
@@ -65,7 +65,7 @@ impl Default for GitStatusConfig<'_> {
             ignore_submodules: false,
             disabled: false,
             use_git_executable: false,
-            windows_starship: None,
+            windows_prompt: None,
         }
     }
 }

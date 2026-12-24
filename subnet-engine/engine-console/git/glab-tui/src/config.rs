@@ -906,12 +906,12 @@ impl Theme {
         Default::default()
     }
 
-    /// The theme from the console style engine (`console_settings`):
+    /// The theme from the console style engine (`style_engine`):
     /// every colour derives from its four roles (text, dim, error, bg),
     /// so repicking a style in the settings TUI recolours this app.
     pub fn from_style_engine() -> Self {
-        Self::from_colors(console_settings::style::load_theme(
-            console_settings::style::style_dir().as_deref(),
+        Self::from_colors(style_engine::style::load_theme(
+            style_engine::style::style_dir().as_deref(),
         ))
     }
 
@@ -919,7 +919,7 @@ impl Theme {
     /// the foreground of everything, dim backs the quieter elements,
     /// error carries failures and deletions, bg is the canvas, and the
     /// in-between shades are blends of bg toward text (or error).
-    pub fn from_colors(colors: console_settings::style::ThemeColors) -> Self {
+    pub fn from_colors(colors: style_engine::style::ThemeColors) -> Self {
         let (text, dim, error, bg) = (colors.text, colors.dim, colors.error, colors.bg);
         let tint = |share: f32| blend(bg, text, share);
         let err_tint = |share: f32| blend(bg, error, share);
@@ -1734,7 +1734,7 @@ mod tests {
     
     #[test]
     fn default_theme_uses_solid_background() {
-        let theme = Theme::from_colors(console_settings::style::ThemeColors::default());
+        let theme = Theme::from_colors(style_engine::style::ThemeColors::default());
         assert_eq!(theme.bg, Color::Reset);
         assert_eq!(theme.inactive_bg, Color::Reset);
         assert_eq!(theme.diff_gutter_bg, Color::Reset);

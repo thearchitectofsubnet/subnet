@@ -97,7 +97,7 @@ pub fn get_prompt(context: &Context) -> String {
     match std::env::var_os("TERM") {
         Some(term) if term == "dumb" => {
             log::error!("Under a 'dumb' terminal (TERM=dumb).");
-            buf.push_str("Starship disabled due to TERM=dumb > ");
+            buf.push_str("Prompt disabled due to TERM=dumb > ");
             return buf;
         }
         _ => {}
@@ -135,7 +135,7 @@ pub fn get_prompt(context: &Context) -> String {
     });
 
     // Creates a root module and prints it.
-    let mut root_module = Module::new("Starship Root", "The root module", None);
+    let mut root_module = Module::new("Prompt Root", "The root module", None);
     root_module.set_segments(
         formatter
             .parse(None, Some(context))

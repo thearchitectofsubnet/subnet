@@ -41,7 +41,7 @@ fn generate_shell(shell: impl clap_complete::Generator) {
     generate(
         shell,
         &mut Cli::command(),
-        "starship",
+        "prompt",
         &mut io::stdout().lock(),
     );
 }
@@ -67,12 +67,12 @@ enum Statuslines {
 enum Commands {
     /// Create a pre-populated GitHub issue with information about your configuration
     BugReport,
-    /// Generate starship shell completions for your shell to stdout
+    /// Generate prompt shell completions for your shell to stdout
     Completions {
         #[clap(value_enum)]
         shell: CompletionShell,
     },
-    /// Edit the starship configuration
+    /// Edit the prompt configuration
     Config {
         /// Configuration key to edit
         #[clap(requires = "value")]
@@ -82,7 +82,7 @@ enum Commands {
     },
     /// Explains the currently showing modules
     Explain(Properties),
-    ///  Prints the shell function used to execute starship
+    ///  Prints the shell function used to execute prompt
     Init {
         shell: String,
         #[clap(long)]
@@ -114,7 +114,7 @@ enum Commands {
         #[clap(short, long)]
         list: bool,
     },
-    /// Prints the computed starship configuration
+    /// Prints the computed prompt configuration
     PrintConfig {
         /// Print the default instead of the computed config
         #[clap(short, long)]
@@ -122,7 +122,7 @@ enum Commands {
         /// Configuration keys to print
         name: Vec<String>,
     },
-    /// Prints the full starship prompt
+    /// Prints the full prompt prompt
     Prompt {
         /// Print the right prompt (instead of the standard left prompt)
         #[clap(long)]
@@ -152,7 +152,7 @@ enum Commands {
     Time,
     /// Prints timings of all active modules
     Timings(Properties),
-    /// Toggle a given starship module
+    /// Toggle a given prompt module
     Toggle {
         /// The name of the module to be toggled
         name: String,
@@ -161,7 +161,7 @@ enum Commands {
         value: String,
     },
     #[cfg(feature = "config-schema")]
-    /// Generate a schema for the starship configuration as JSON-schema
+    /// Generate a schema for the prompt configuration as JSON-schema
     ConfigSchema,
 }
 

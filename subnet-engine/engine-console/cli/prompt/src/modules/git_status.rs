@@ -3,7 +3,7 @@ use super::{Context, Module, ModuleConfig};
 use crate::configs::git_status::GitStatusConfig;
 use crate::formatter::StringFormatter;
 use crate::segment::Segment;
-use crate::{context, num_configured_starship_threads, num_rayon_threads};
+use crate::{context, num_configured_prompt_threads, num_rayon_threads};
 use gix::bstr::ByteVec;
 use gix::status::Submodule;
 use regex::Regex;
@@ -366,7 +366,7 @@ fn get_repo_status(
     } else {
         let is_interrupted = Arc::new(AtomicBool::new(false));
         std::thread::Builder::new()
-            .name("starship timer".into())
+            .name("prompt timer".into())
             .stack_size(256 * 1024)
             .spawn({
                 let is_interrupted = is_interrupted.clone();
@@ -398,7 +398,7 @@ fn get_repo_status(
             })
             .index_worktree_options_mut(|opts| {
                 opts.thread_limit = if cfg!(target_os = "macos") {
-                    Some(num_configured_starship_threads().unwrap_or(
+                    Some(num_configured_prompt_threads().unwrap_or(
                         // TODO: figure out good defaults for other platforms, maybe make it configurable.
                         //       Git uses everything (if repo-size permits), but that's not the best choice for MacOS.
                         3,
@@ -751,7 +751,7 @@ fn git_status_wsl(context: &Context, conf: &GitStatusConfig) -> Option<String> {
     use std::ffi::OsString;
     use std::io::ErrorKind;
 
-    let starship_exe = conf.windows_starship?;
+    let prompt_exe = conf.windows_prompt?;
 
     // Ensure this is WSL
     // This is lowercase in WSL1 and uppercase in WSL2, just skip the first letter
@@ -806,17 +806,17 @@ fn git_status_wsl(context: &Context, conf: &GitStatusConfig) -> Option<String> {
         return None;
     }
 
-    // Get foreign starship to use WSL config
+    // Get foreign prompt to use WSL config
     // https://devblogs.microsoft.com/commandline/share-environment-vars-between-wsl-and-windows/
     let wslenv = env::var("WSLENV").map_or_else(
-        |_| "STARSHIP_CONFIG/wp".to_string(),
-        |e| e + ":STARSHIP_CONFIG/wp",
+        |_| "PROMPT_CONFIG/wp".to_string(),
+        |e| e + ":PROMPT_CONFIG/wp",
     );
 
-    let exe = create_command(starship_exe)
+    let exe = create_command(prompt_exe)
         .map(|mut c| {
             c.env(
-                "STARSHIP_CONFIG",
+                "PROMPT_CONFIG",
                 context
                     .get_config_path_os()
                     .unwrap_or_else(|| OsString::from("/dev/null")),

@@ -51,8 +51,8 @@ version = "0.6.0"
 cloned 2026-12-15 depth 1
 
 cli/fetch (xfetch, rebranded fetch 2026-12-24) https://github.com/xfetch-cli/xfetch
-cli/api (xfetch path-dep crates) https://github.com/xfetch-cli/api
-console/hats (was hats) https://github.com/planesailingio/hats
+cli/fetch-api (was api; xfetch path-dep crates) https://github.com/xfetch-cli/api
+server/profiles (was hats under core/, identity server) https://github.com/planesailingio/hats
 commit 8a005784f1741de33dffc367259b6631b785c0e5
 version = "0.13.0"
 cloned 2026-12-16 depth 1

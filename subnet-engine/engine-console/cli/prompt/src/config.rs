@@ -116,13 +116,13 @@ where
     }
 }
 
-/// Root config of starship.
+/// Root config of prompt.
 #[derive(Default)]
-pub struct StarshipConfig {
+pub struct PromptConfig {
     pub config: Option<toml::Table>,
 }
 
-impl StarshipConfig {
+impl PromptConfig {
     /// Initialize the Config struct
     pub fn initialize(config_file_path: Option<&OsStr>) -> Self {
         Self::config_from_file(config_file_path)
@@ -132,7 +132,7 @@ impl StarshipConfig {
             .unwrap_or_default()
     }
 
-    /// Create a config from a starship configuration file
+    /// Create a config from a prompt configuration file
     fn config_from_file(config_file_path: Option<&OsStr>) -> Option<toml::Table> {
         let toml_content = Self::read_config_content_as_str(config_file_path)?;
 
@@ -190,7 +190,7 @@ impl StarshipConfig {
         assert_ne!(
             path.len(),
             0,
-            "Starship::get_config called with an empty path"
+            "Prompt::get_config called with an empty path"
         );
 
         let (table_options, _) = path.split_at(path.len() - 1);
@@ -249,7 +249,7 @@ impl StarshipConfig {
     }
 }
 
-/// Deserialize a style string in the starship format with serde
+/// Deserialize a style string in the prompt format with serde
 pub fn deserialize_style<'de, D>(de: D) -> Result<Style, D::Error>
 where
     D: Deserializer<'de>,

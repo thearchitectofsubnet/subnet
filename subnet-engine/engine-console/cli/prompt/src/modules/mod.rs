@@ -127,7 +127,7 @@ pub fn handle<'a>(module: &str, context: &'a Context) -> Option<Module<'a>> {
     let mut m: Option<Module> = {
         match module {
             // Keep these ordered alphabetically.
-            // Default ordering is handled in configs/starship_root.rs
+            // Default ordering is handled in configs/prompt_root.rs
             "aws" => aws::module(context),
             "azure" => azure::module(context),
             #[cfg(feature = "battery")]
@@ -247,7 +247,7 @@ pub fn handle<'a>(module: &str, context: &'a Context) -> Option<Module<'a>> {
             }
             _ => {
                 eprintln!(
-                    "Error: Unknown module {module}. Use starship module --list to list out all supported modules."
+                    "Error: Unknown module {module}. Use prompt module --list to list out all supported modules."
                 );
                 None
             }

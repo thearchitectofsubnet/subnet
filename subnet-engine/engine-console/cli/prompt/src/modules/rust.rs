@@ -51,7 +51,7 @@ impl RustToolingEnvironmentInfo {
     /// Gets any environmental toolchain overrides without downloading cargo toolchains
     fn get_env_toolchain_override(&self, context: &Context) -> Option<&str> {
         // `$CARGO_HOME/bin/rustc(.exe) --version` may attempt installing a rustup toolchain.
-        // https://github.com/starship/starship/issues/417
+        // https://github.com/starship/prompt/issues/417
         //
         // To display appropriate versions preventing `rustc` from downloading toolchains, we have to
         // check

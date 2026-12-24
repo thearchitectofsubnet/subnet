@@ -1,0 +1,46 @@
+title start
+kind: package
+file-sync
+title end
+
+summary start
+Build and install file-sync independently from /subnet-engine/.
+summary end
+
+description start
+Independent SubNet Ecosystem package: file-sync.
+description end
+
+identity start
+  version 0.1.0
+  license mit
+  home github.com/CogitoGITHUB/subnet
+identity end
+
+origin start
+  local engine-console/cli/file-sync
+origin end
+
+forge start
+  stage start
+  file-sync
+    cargo build
+      --release
+      --target-dir target
+      --manifest-path Cargo.toml
+      --bin file-sync
+  stage end
+forge end
+
+deliver start
+  target/release/file-sync
+    -> bin/file-sync
+deliver end
+
+proof start
+  true
+proof end
+
+notes start
+One app per SubNet Ecosystem package.
+notes end

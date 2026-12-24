@@ -9,4 +9,4 @@ version.workspace = true
 workspace = true
 
 [dependencies]
-console-settings = { path = "../../core/console-settings" }
+style-engine = { path = "../../core/style-engine" }

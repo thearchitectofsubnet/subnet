@@ -134,7 +134,7 @@ pub fn module<'a>(context: &'a Context) -> Option<Module<'a>> {
     let config: KubernetesConfig = KubernetesConfig::try_load(module.config);
 
     // As we default to disabled=true, we have to check here after loading our config module,
-    // before it was only checking against whatever is in the config starship.toml
+    // before it was only checking against whatever is in the config prompt.toml
     if config.disabled {
         return None;
     }
@@ -223,7 +223,7 @@ pub fn module<'a>(context: &'a Context) -> Option<Module<'a>> {
         })
         .unwrap_or_else(|| (None, current_kube_ctx_name.to_string(), ctx_components.user));
 
-    // TODO: remove deprecated aliases after starship 2.0
+    // TODO: remove deprecated aliases after prompt 2.0
     let display_context =
         deprecated::get_alias(display_context, &config.context_aliases, "context").unwrap();
     let display_user =

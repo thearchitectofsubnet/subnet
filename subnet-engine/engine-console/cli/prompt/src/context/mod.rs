@@ -1,5 +1,5 @@
-use crate::config::{ModuleConfig, StarshipConfig};
-use crate::configs::StarshipRootConfig;
+use crate::config::{ModuleConfig, PromptConfig};
+use crate::configs::PromptRootConfig;
 use crate::module::Module;
 use crate::utils::{CommandOutput, PathExt, create_command, exec_timeout, read_file};
 
@@ -40,10 +40,10 @@ pub use jj_repo::JJRepo;
 /// The data contained within Context will be relevant to this particular rendering
 /// of the prompt.
 pub struct Context<'a> {
-    /// The deserialized configuration map from the user's `starship.toml` file.
-    pub config: StarshipConfig,
+    /// The deserialized configuration map from the user's `prompt.toml` file.
+    pub config: PromptConfig,
 
-    /// The current working directory that starship is being called in.
+    /// The current working directory that prompt is being called in.
     pub current_dir: PathBuf,
 
     /// A logical directory path which should represent the same directory as `current_dir`,
@@ -82,8 +82,8 @@ pub struct Context<'a> {
     #[cfg(feature = "battery")]
     pub battery_info_provider: &'a (dyn crate::modules::BatteryInfoProvider + Send + Sync),
 
-    /// Starship root config
-    pub root_config: StarshipRootConfig,
+    /// Prompt root config
+    pub root_config: PromptRootConfig,
 
     /// Claude Code session data (when running as statusline)
     pub claude_code_data: Option<Box<ClaudeCodeData>>,
@@ -137,7 +137,7 @@ impl<'a> Context<'a> {
         logical_path: PathBuf,
         env: Env<'a>,
     ) -> Self {
-        let config = StarshipConfig::initialize(get_config_path_os(&env).as_deref());
+        let config = PromptConfig::initialize(get_config_path_os(&env).as_deref());
 
         // If the vector is zero-length, we should pretend that we didn't get a
         // pipestatus at all (since this is the input `--pipestatus=""`)
@@ -167,7 +167,7 @@ impl<'a> Context<'a> {
         let root_config = config
             .config
             .as_ref()
-            .map_or_else(StarshipRootConfig::default, StarshipRootConfig::load);
+            .map_or_else(PromptRootConfig::default, PromptRootConfig::load);
 
         let width = properties.terminal_width;
 
@@ -193,8 +193,8 @@ impl<'a> Context<'a> {
 
     /// Sets the context config, overwriting the existing config
     pub fn set_config(mut self, config: toml::Table) -> Self {
-        self.root_config = StarshipRootConfig::load(&config);
-        self.config = StarshipConfig {
+        self.root_config = PromptRootConfig::load(&config);
+        self.config = PromptConfig {
             config: Some(config),
         };
         self
@@ -418,7 +418,7 @@ impl<'a> Context<'a> {
     }
 
     fn get_shell() -> Shell {
-        let shell = env::var("STARSHIP_SHELL").unwrap_or_default();
+        let shell = env::var("PROMPT_SHELL").unwrap_or_default();
         match shell.as_str() {
             "bash" => Shell::Bash,
             "fish" => Shell::Fish,
@@ -518,10 +518,10 @@ fn home_dir(env: &Env) -> Option<PathBuf> {
 }
 
 fn get_config_path_os(env: &Env) -> Option<OsString> {
-    if let Some(config_path) = env.get_env_os("STARSHIP_CONFIG") {
+    if let Some(config_path) = env.get_env_os("PROMPT_CONFIG") {
         return Some(config_path);
     }
-    Some(home_dir(env)?.join(".config").join("starship.toml").into())
+    Some(home_dir(env)?.join(".config").join("prompt.toml").into())
 }
 
 #[derive(Debug)]

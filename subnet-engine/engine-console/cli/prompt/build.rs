@@ -12,7 +12,7 @@ fn main() -> SdResult<()> {
     #[cfg(windows)]
     {
         let mut res = winresource::WindowsResource::new();
-        res.set_manifest_file("starship.exe.manifest")
+        res.set_manifest_file("prompt.exe.manifest")
             .set_icon("media/icon.ico");
         res.compile()?;
     }

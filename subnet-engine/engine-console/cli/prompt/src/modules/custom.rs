@@ -130,14 +130,14 @@ fn get_config<'a>(module_name: &str, context: &'a Context<'a>) -> Option<&'a tom
     None
 }
 
-/// Return the invoking shell, using `shell` and fallbacking in order to `STARSHIP_SHELL` and "sh"/"cmd"
+/// Return the invoking shell, using `shell` and fallbacking in order to `PROMPT_SHELL` and "sh"/"cmd"
 fn get_shell<'a, 'b>(
     shell_args: &'b [&'a str],
     context: &Context,
 ) -> (std::borrow::Cow<'a, str>, &'b [&'a str]) {
     if !shell_args.is_empty() {
         (shell_args[0].into(), &shell_args[1..])
-    } else if let Some(env_shell) = context.get_env("STARSHIP_SHELL") {
+    } else if let Some(env_shell) = context.get_env("PROMPT_SHELL") {
         (env_shell.into(), &[] as &[&str])
     } else if cfg!(windows) {
         // `/C` is added by `handle_shell`
@@ -158,7 +158,7 @@ fn shell_command(cmd: &str, config: &CustomConfig, context: &Context) -> Option<
         // Don't attempt to use fallback shell if the user specified a shell
         Err(error) if !shell_args.is_empty() => {
             log::debug!(
-                "Error creating command with STARSHIP_SHELL, falling back to fallback shell: {error}"
+                "Error creating command with PROMPT_SHELL, falling back to fallback shell: {error}"
             );
 
             // Skip `handle_shell` and just set the shell and command
@@ -194,7 +194,7 @@ fn shell_command(cmd: &str, config: &CustomConfig, context: &Context) -> Option<
         Ok(child) => child,
         Err(error) => {
             log::debug!(
-                "Failed to run command with given shell or STARSHIP_SHELL env variable:: {error}"
+                "Failed to run command with given shell or PROMPT_SHELL env variable:: {error}"
             );
             return None;
         }

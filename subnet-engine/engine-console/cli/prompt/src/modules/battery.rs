@@ -2,7 +2,7 @@ use super::{Context, Module, ModuleConfig};
 use crate::configs::battery::BatteryConfig;
 #[cfg(test)]
 use mockall::automock;
-use starship_battery as battery;
+use prompt_battery as battery;
 
 use crate::formatter::StringFormatter;
 

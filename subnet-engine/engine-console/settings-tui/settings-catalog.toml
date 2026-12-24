@@ -56,7 +56,7 @@ readers = [
   "console/server/main.rs",
   "console/ssh/ssh-manager/src/run_style.rs",
   "console/tree-file-manager/src/skin/roles.rs",
-  "console/core/console-settings/src/style.rs",
+  "console/core/style-engine/src/style.rs",
 ]
 writer = "console/settings-tui/run-style (only picks the active file; the .style files themselves are hand-written)"
 reload = "watch"
@@ -188,9 +188,9 @@ readers = [
   "console/editor/editor/editor/tui/style/style.rs",
   "console/screen/multiplexer/tui/style/style.rkt",
   "console/server/main.rs",
-  "console/core/console-settings/src/style.rs",
+  "console/core/style-engine/src/style.rs",
 ]
-writer = "console/settings-tui/run-style set <name>; console/core/console-settings/src/style.rs; console/console/crates/console-screen/src/command_runner.rs"
+writer = "console/settings-tui/run-style set <name>; console/core/style-engine/src/style.rs; console/console/crates/console-screen/src/command_runner.rs"
 reload = "watch"
 notes = "One line naming the theme: the .style file without its extension. Only [A-Za-z0-9_-] is accepted; anything else is ignored."
 
@@ -237,7 +237,7 @@ title = "Shell settings"
 path = "$HOME/.config/run/shell-settings"
 format = "key-value"
 readers = ["console/console/crates/console-cli/src/repl.rs"]
-writer = "console/core/console-settings/src/settings.rs"
+writer = "console/core/style-engine/src/settings.rs"
 reload = "re-read"
 notes = "Read before each long-command notification. Only 'notify' is a known key; unknown keys are ignored."
 
@@ -256,10 +256,10 @@ format = "run-lines"
 readers = [
   "console/core/core/runfile/database/index-layouts.rs",
   "console/web-interface/lib.rs",
-  "console/core/console-settings/src/settings.rs",
-  "console/core/console-settings/src/settings.rs",
+  "console/core/style-engine/src/settings.rs",
+  "console/core/style-engine/src/settings.rs",
 ]
-writer = "console/core/console-settings/src/settings.rs"
+writer = "console/core/style-engine/src/settings.rs"
 reload = "http-8080-cmd"
 notes = "A 'settings start ... settings end' block of 'key: value' lines inside the runfile layout. The web page clamps values again (curve <= 1, zoomcut <= 100, zoomband 5..90, zoomease 2..100, zoomwheel 1..100, everything else > 0). 'notify' is stored in shell-settings, not here."
 
@@ -458,7 +458,7 @@ format = "key-value"
 readers = [
   "console/settings-tui/settings-pane.sh",
   "console/screen/multiplexer/entry/mux.rkt",
-  "console/core/console-settings/src/settings.rs",
+  "console/core/style-engine/src/settings.rs",
   "runpm/entry/console.rs",
 ]
 writer = "console/editor/editor/editor/entry/dispatch/dispatch-checkpoint.rs; runpm/entry/console.rs (devmode)"
@@ -2478,7 +2478,7 @@ roles = "core-4"
 note = "four roles plus derived surface/accent colours."
 
 [[duplicated_style_reader]]
-path = "console/core/console-settings/src/style.rs"
+path = "console/core/style-engine/src/style.rs"
 roles = "core-4"
 note = "declares ROLES = text, dim, error, bg; bg default is Reset, not black."
 

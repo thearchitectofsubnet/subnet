@@ -43,7 +43,7 @@ pulldown-cmark = { version = "0.13.0", default-features = false }
 arboard = { version = "3.6.1", default-features = false, features = ["wayland-data-control"] }
 sha2 = "0.10"
 toml_edit = "0.25"
-console-settings = { path = "../../core/console-settings" }
+style-engine = { path = "../../core/style-engine" }
 [target.'cfg(unix)'.dependencies]
 libc = "0.2.186"
 

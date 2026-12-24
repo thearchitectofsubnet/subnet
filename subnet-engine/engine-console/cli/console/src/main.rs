@@ -785,7 +785,7 @@ fn main() -> std::process::ExitCode {
                 };
             }
             "prompt" => {
-                starship::cli_main::run(argv);
+                prompt::cli_main::run(argv);
                 return ExitCode::SUCCESS;
             }
             // The orchestrator and the package manager live in this

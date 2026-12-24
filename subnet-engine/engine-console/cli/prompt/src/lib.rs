@@ -25,16 +25,16 @@ mod segment;
 mod utils;
 
 
-/// Return the number of threads starship should use, if configured.
-pub fn num_configured_starship_threads() -> Option<usize> {
-    std::env::var("STARSHIP_NUM_THREADS")
+/// Return the number of threads prompt should use, if configured.
+pub fn num_configured_prompt_threads() -> Option<usize> {
+    std::env::var("PROMPT_NUM_THREADS")
         .ok()
         .and_then(|s| s.parse().ok())
 }
 
 /// Return the maximum number of threads for the global thread-pool.
 pub fn num_rayon_threads() -> usize {
-    num_configured_starship_threads()
+    num_configured_prompt_threads()
         // Default to the number of logical cores,
         // but restrict the number of threads to 8
         .unwrap_or_else(|| available_parallelism().map_or(1, usize::from).min(8))

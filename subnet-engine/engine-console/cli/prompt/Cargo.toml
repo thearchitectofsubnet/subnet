@@ -1,7 +1,7 @@
 [package]
 name = "prompt"
 version = "1.27.0"
-authors = ["Starship Contributors"]
+authors = ["Prompt Contributors"]
 build = "build.rs"
 categories = ["command-line-utilities"]
 documentation = "https://starship.rs/guide/"
@@ -10,7 +10,7 @@ homepage = "https://starship.rs"
 # Keep `/` in front of `README.md` to exclude localized readmes
 include = [
   "src/**/*",
-  "/starship.exe.manifest",
+  "/prompt.exe.manifest",
   "media/icon.ico",
   "build.rs",
   "LICENSE",
@@ -20,8 +20,8 @@ include = [
 ]
 keywords = ["prompt", "shell", "bash", "fish", "zsh"]
 license = "ISC"
-repository = "https://github.com/starship/starship"
-# Note: MSRV is only intended as a hint, and only the latest version is officially supported in starship.
+repository = "https://github.com/starship/prompt"
+# Note: MSRV is only intended as a hint, and only the latest version is officially supported in prompt.
 rust-version = "1.95"
 description = """
 The minimal, blazing-fast, and infinitely customizable prompt for any shell! ☄🌌️
@@ -34,7 +34,7 @@ config-schema = ["schemars"]
 notify = ["notify-rust"]
 
 [lib]
-name = "starship"
+name = "prompt"
 
 [dependencies]
 clap = { version = "4.6.7", features = ["derive", "cargo", "unicode"] }
@@ -42,7 +42,7 @@ clap_complete = "4.6.11"
 clap_complete_nushell = "4.6.2"
 dirs = "7.0.0"
 dunce = "1.0.5"
-# default feature restriction addresses https://github.com/starship/starship/issues/4251
+# default feature restriction addresses https://github.com/starship/prompt/issues/4251
 gix = { version = "0.90.0", default-features = false, features = [
   "max-performance",
   "revision",

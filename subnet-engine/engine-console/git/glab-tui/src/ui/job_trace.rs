@@ -332,7 +332,7 @@ mod tests {
     #[test]
     fn theme_change_restyles_every_line() {
         let dark = Theme::default();
-        let light = Theme::from_colors(console_settings::style::ThemeColors {
+        let light = Theme::from_colors(style_engine::style::ThemeColors {
             text: ratatui::style::Color::Rgb(0x4c, 0x4f, 0x69),
             dim: ratatui::style::Color::Rgb(0x8c, 0x8f, 0xa1),
             error: ratatui::style::Color::Rgb(0xd2, 0x0f, 0x39),

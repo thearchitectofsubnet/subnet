@@ -6,7 +6,7 @@
 //! Notably, this module is only a dispatcher: it offers nothing beyond "try these VCSes in this
 //! order and use these modules for the first one found".
 //!
-//! Individual VCS modules are still configured at the toplevel starship configuration, they are
+//! Individual VCS modules are still configured at the toplevel prompt configuration, they are
 //! not included as subconfigurations of the current module.
 
 use serde::{Deserialize, Serialize};

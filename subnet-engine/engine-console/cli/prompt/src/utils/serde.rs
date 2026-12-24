@@ -188,7 +188,7 @@ impl<'de> Deserializer<'de> for ValueDeserializer<'de> {
     {
         if self
             .info
-            .filter(|StructInfo { name, .. }| name == &"StarshipRootConfig")
+            .filter(|StructInfo { name, .. }| name == &"PromptRootConfig")
             .and(self.current_key)
             .is_some_and(|key| ALL_MODULES.contains(&key) || key == "custom" || key == "env_var")
         {

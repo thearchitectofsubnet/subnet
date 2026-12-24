@@ -4,7 +4,7 @@ use std::process::Stdio;
 use std::str::FromStr;
 
 use crate::config::ModuleConfig;
-use crate::config::StarshipConfig;
+use crate::config::PromptConfig;
 use crate::configs::PROMPT_ORDER;
 use crate::context::Context;
 use crate::utils;
@@ -223,19 +223,19 @@ fn handle_toggle_configuration(doc: &mut DocumentMut, name: &str, key: &str) -> 
 }
 
 pub fn get_configuration(context: &Context) -> toml::Table {
-    let starship_config = StarshipConfig::initialize(context.get_config_path_os().as_deref());
+    let prompt_config = PromptConfig::initialize(context.get_config_path_os().as_deref());
 
-    starship_config.config.unwrap_or_default()
+    prompt_config.config.unwrap_or_default()
 }
 
 pub fn get_configuration_edit(context: &Context) -> DocumentMut {
     let config_file_path = context.get_config_path_os();
-    let toml_content = StarshipConfig::read_config_content_as_str(config_file_path.as_deref());
+    let toml_content = PromptConfig::read_config_content_as_str(config_file_path.as_deref());
 
     toml_content
         .unwrap_or_default()
         .parse::<DocumentMut>()
-        .expect("Failed to load starship config")
+        .expect("Failed to load prompt config")
 }
 
 pub fn write_configuration(context: &Context, doc: &DocumentMut) {

@@ -51,15 +51,15 @@ forge start
     cargo build
       --release
       --target-dir target
-      --manifest-path core/core/local-server/Cargo.toml
+      --manifest-path server/local-server/Cargo.toml
   stage end
   stage start
   settings TUI
     cargo build
       --release
       --target-dir target
-      --manifest-path core/console-settings/Cargo.toml
-      --bin console-settings
+      --manifest-path core/style-engine/Cargo.toml
+      --bin style-engine
   stage end
   stage start
   fzf-tui
@@ -104,8 +104,8 @@ deliver start
     -> bin/console-screen
   target/release/console-server
     -> bin/console-server
-  target/release/console-settings
-    -> bin/console-settings
+  target/release/style-engine
+    -> bin/style-engine
   target/release/fuzzy-finder
     -> bin/fuzzy-finder
   target/release/directory-jump
@@ -114,13 +114,13 @@ deliver start
     -> bin/shell-history
   target/release/console-orchestrator
     -> bin/console-orchestrator
-  tui-settings/run-style
+  settings-tui/run-style
     -> bin/run-style
-  tui-settings/settings-pane.sh
+  settings-tui/settings-pane.sh
     -> bin/settings-pane.sh
-  tui-settings/settings-catalog.toml
+  settings-tui/settings-catalog.toml
     -> cable/settings-catalog.toml
-  tui-settings/run-styles.toml
+  settings-tui/run-styles.toml
     -> cable/run-styles.toml
 deliver end
 

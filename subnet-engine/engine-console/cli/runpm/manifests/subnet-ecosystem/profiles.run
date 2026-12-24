@@ -18,7 +18,7 @@ identity start
 identity end
 
 origin start
-  local engine-console/core/hats
+  local engine-console/server/profiles
 origin end
 
 forge start

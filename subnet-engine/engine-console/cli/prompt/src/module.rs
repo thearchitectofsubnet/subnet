@@ -5,7 +5,7 @@ use std::fmt;
 use std::time::Duration;
 
 // List of all modules
-// Default ordering is handled in configs/starship_root.rs
+// Default ordering is handled in configs/prompt_root.rs
 pub const ALL_MODULES: &[&str] = &[
     "aws",
     "azure",

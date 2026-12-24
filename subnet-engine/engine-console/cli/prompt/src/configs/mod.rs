@@ -99,7 +99,7 @@ pub mod shlvl;
 pub mod singularity;
 pub mod solidity;
 pub mod spack;
-mod starship_root;
+mod prompt_root;
 pub mod status;
 pub mod sudo;
 pub mod swift;
@@ -114,7 +114,7 @@ pub mod vcsh;
 pub mod xmake;
 pub mod zig;
 
-pub use starship_root::*;
+pub use prompt_root::*;
 
 #[derive(Serialize, Deserialize, Clone, Default)]
 #[cfg_attr(
@@ -129,7 +129,7 @@ pub struct FullConfig<'a> {
     schema: String,
     // Root config
     #[serde(flatten)]
-    root: StarshipRootConfig,
+    root: PromptRootConfig,
     // modules
     #[serde(borrow)]
     aws: aws::AwsConfig<'a>,

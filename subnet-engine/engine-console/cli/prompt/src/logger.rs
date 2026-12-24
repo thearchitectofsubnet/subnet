@@ -11,7 +11,7 @@ use std::{
     sync::{Mutex, RwLock},
 };
 
-pub struct StarshipLogger {
+pub struct PromptLogger {
     log_file: OnceLock<Result<Mutex<File>, std::io::Error>>,
     log_file_path: PathBuf,
     log_file_content: RwLock<HashSet<String>>,
@@ -20,13 +20,13 @@ pub struct StarshipLogger {
 
 /// Returns the path to the log directory.
 pub fn get_log_dir() -> PathBuf {
-    env::var_os("STARSHIP_CACHE").map_or_else(
+    env::var_os("PROMPT_CACHE").map_or_else(
         || {
             utils::home_dir()
                 .map(|home| home.join(".cache"))
                 .or_else(dirs::cache_dir)
                 .unwrap_or_else(std::env::temp_dir)
-                .join("starship")
+                .join("prompt")
         },
         PathBuf::from,
     )
@@ -81,7 +81,7 @@ pub fn cleanup_log_files<P: AsRef<Path>>(path: P) {
     }
 }
 
-impl Default for StarshipLogger {
+impl Default for PromptLogger {
     fn default() -> Self {
         let log_dir = get_log_dir();
 
@@ -90,7 +90,7 @@ impl Default for StarshipLogger {
         }
         let session_log_file = log_dir.join(format!(
             "session_{}.log",
-            env::var("STARSHIP_SESSION_KEY").unwrap_or_default()
+            env::var("PROMPT_SESSION_KEY").unwrap_or_default()
         ));
 
         Self {
@@ -103,7 +103,7 @@ impl Default for StarshipLogger {
             ),
             log_file: OnceLock::new(),
             log_file_path: session_log_file,
-            log_level: env::var("STARSHIP_LOG").map_or_else(
+            log_level: env::var("PROMPT_LOG").map_or_else(
                 |_| Level::Warn,
                 |level| match level.to_ascii_lowercase().as_str() {
                     "trace" => Level::Trace,
@@ -118,7 +118,7 @@ impl Default for StarshipLogger {
     }
 }
 
-impl StarshipLogger {
+impl PromptLogger {
     /// Override the minimum log level
     pub fn set_log_level(&mut self, level: log::Level) {
         self.log_level = level;
@@ -137,7 +137,7 @@ impl StarshipLogger {
     }
 }
 
-impl log::Log for StarshipLogger {
+impl log::Log for PromptLogger {
     fn enabled(&self, metadata: &Metadata) -> bool {
         metadata.level() <= self.log_level
     }
@@ -237,7 +237,7 @@ impl log::Log for StarshipLogger {
 }
 
 pub fn init() {
-    log::set_boxed_logger(Box::<StarshipLogger>::default()).unwrap();
+    log::set_boxed_logger(Box::<PromptLogger>::default()).unwrap();
     log::set_max_level(LevelFilter::Trace);
 }
 

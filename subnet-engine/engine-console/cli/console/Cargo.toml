@@ -303,9 +303,9 @@ winreg = "0.56"
 shell-history-client = { path = "../../core/shell-history-client", version = "0.116.2", default-features = false }
 shell-history-common = { path = "../../core/shell-history-common", version = "0.116.2" }
 shell-history-history = { path = "../../core/shell-history-history", version = "0.116.2" }
-shell-history-server = { path = "../../core/shell-history-server", version = "0.116.2" }
-shell-history-server-database = { path = "../../core/shell-history-server-database", version = "0.116.2" }
-shell-history-server-sqlite = { path = "../../core/shell-history-server-sqlite", version = "0.116.2" }
+shell-history-server = { path = "../../server/shell-history-server", version = "0.116.2" }
+shell-history-server-database = { path = "../../server/shell-history-server-database", version = "0.116.2" }
+shell-history-server-sqlite = { path = "../../server/shell-history-server-sqlite", version = "0.116.2" }
 shell-history-nucleo-matcher = { path = "../../core/shell-history-nucleo/matcher", version = "0.3.1" }
 
 async-trait = "0.1.58"

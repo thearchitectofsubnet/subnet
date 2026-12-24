@@ -16,7 +16,7 @@ pub fn default_profiles() -> IndexMap<String, String> {
     schemars(deny_unknown_fields)
 )]
 #[serde(default)]
-pub struct StarshipRootConfig {
+pub struct PromptRootConfig {
     #[serde(rename = "$schema")]
     schema: String,
     pub format: String,
@@ -150,7 +150,7 @@ pub const PROMPT_ORDER: &[&str] = &[
 ];
 
 // On changes please also update `Default` for the `FullConfig` struct in `mod.rs`
-impl Default for StarshipRootConfig {
+impl Default for PromptRootConfig {
     fn default() -> Self {
         Self {
             schema: "https://starship.rs/config-schema.json".to_string(),

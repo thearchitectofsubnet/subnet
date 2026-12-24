@@ -908,12 +908,12 @@ fn run_embedded(args: &[String]) -> i32 {
 }
 
 fn run_settings() -> i32 {
-    let path = console_settings::settings::settings_path();
+    let path = style_engine::settings::settings_path();
     if !path.is_file() {
         eprintln!("run from the console folder, settings file not found");
         return 1;
     }
-    match console_settings::run_tui(console_settings::StartTab::Settings) {
+    match style_engine::run_tui(style_engine::StartTab::Settings) {
         Ok(()) => 0,
         Err(error) => {
             eprintln!("{error}");
