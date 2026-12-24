@@ -45,6 +45,7 @@ readers = [
   "console/console/crates/fzf-tui/src/config/themes/run.rs",
   "console/git/git-secrets/src/style.rs",
   "console/git/git-tui/src/run_style.rs",
+  "console/git/glab-tui/src/config.rs",
   "console/console/crates/shell-history/src/style.rs",
   "console/line-editor/src/roles.rs",
   "console/orbit/src/theme.rs",
@@ -1217,6 +1218,16 @@ notes = "SSH_MANAGER_CONFIG or --config points at another file. The same folder 
 # ---------------------------------------------------------------------------
 # Git
 # ---------------------------------------------------------------------------
+
+[[surface]]
+id = "glab-tui"
+title = "GitLab/GitHub TUI (console glab)"
+path = "$XDG_CONFIG_HOME/glab-tui/config.toml"
+format = "toml"
+readers = ["console/git/glab-tui/src/config.rs"]
+writer = "console/git/glab-tui/src/config.rs (the in-app configuration page)"
+reload = "restart"
+notes = "Built into the console binary as `console glab`. Colours come from the style engine (see the styles surface), not from this file; the next launch picks up a changed style."
 
 [[surface]]
 id = "git-tui"

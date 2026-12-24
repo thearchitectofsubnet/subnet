@@ -8,7 +8,7 @@ Every console binary and its settings helpers, in one package.
 summary end
 
 description start
-The console owns its shell, entry, screen, server and settings: one package builds and delivers all of them.
+The console owns its shell, entry, screen, server and settings: one package builds and delivers all of them. Forge work (glab-tui, vendored under git/) rides inside the same binary as `console glab`, themed by the style engine.
 description end
 
 identity start

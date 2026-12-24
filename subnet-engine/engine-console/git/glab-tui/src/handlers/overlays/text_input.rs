@@ -1,0 +1,231 @@
+use crate::app::App;
+use crate::effect::{EditPurpose, Effects, ForegroundJob};
+use crate::entity_editor::{apply_field_text_change, rebuild_edit_menu};
+use crate::event::{CommandOutcome, Event};
+use crate::handlers;
+use crate::keybinding::KeyPress;
+use crate::tab::Tab;
+use crossterm::event::KeyCode;
+use tokio::sync::mpsc::UnboundedSender;
+
+/// Keys while a text input is open.
+pub fn handle_key(
+    app: &mut App,
+    key_event: &KeyPress,
+    tx: &UnboundedSender<Event>,
+    fx: &mut Effects,
+) {
+    let Some(mut text_input) = app.pop_text_input() else {
+        return;
+    };
+    if key_event
+        .modifiers
+        .contains(crossterm::event::KeyModifiers::CONTROL)
+        && key_event.code == KeyCode::Char('e')
+    {
+        fx.suspend(ForegroundJob::Edit {
+            text: text_input.value().to_string(),
+            file_suffix: ".md".to_string(),
+            purpose: EditPurpose::TextInput,
+        });
+        app.push_modal(crate::app::Modal::Text(text_input));
+        return;
+    }
+    match key_event.code {
+        KeyCode::Esc => {
+            // Cancel
+        }
+        KeyCode::Backspace
+        | KeyCode::Delete
+        | KeyCode::Left
+        | KeyCode::Right
+        | KeyCode::Char(_) => {
+            if let Some(buffer) = text_input.buffer_mut() {
+                buffer.apply_edit_key(key_event.code);
+            }
+            app.push_modal(crate::app::Modal::Text(text_input));
+        }
+        KeyCode::Enter => {
+            let value = text_input.value().to_string();
+            match text_input.action {
+                crate::app::TextInputAction::EditPageSize => {
+                    if let Ok(new_size) = value.trim().parse::<usize>()
+                        && new_size > 0
+                    {
+                        handlers::refresh::change_page_size(app, new_size, tx, fx);
+                    }
+                }
+                crate::app::TextInputAction::SaveFilterPreset { tab } => {
+                    app.save_filter_preset(tab, &value);
+                }
+                crate::app::TextInputAction::RenameFilterPreset { tab, name } => {
+                    app.rename_filter_preset(tab, &name, &value);
+                }
+                crate::app::TextInputAction::EditField {
+                    entity_iid,
+                    entity_type,
+                    field_type,
+                } => {
+                    apply_field_text_change(
+                        app,
+                        &entity_type,
+                        entity_iid,
+                        &field_type,
+                        value,
+                        tx.clone(),
+                        fx,
+                    );
+                    rebuild_edit_menu(app, &entity_type, entity_iid);
+                }
+                crate::app::TextInputAction::CreateIssue => {
+                    if !value.trim().is_empty() {
+                        let client = app.gitlab_client.clone().unwrap();
+                        let project = app.scope.as_str().to_string();
+                        let title = value.clone();
+                        let tx = tx.clone();
+                        let tab = app.active_tab;
+                        fx.spawn(async move {
+                            match client
+                                .create_issue(
+                                    &project,
+                                    &crate::backend::NewIssue {
+                                        title: &title,
+                                        ..Default::default()
+                                    },
+                                )
+                                .await
+                            {
+                                Ok(_) => {
+                                    let _ = tx.send(Event::CommandCompleted(
+                                        tab,
+                                        Ok(CommandOutcome::Mutated),
+                                    ));
+                                }
+                                Err(e) => {
+                                    let _ =
+                                        tx.send(Event::CommandCompleted(tab, Err(e.to_string())));
+                                }
+                            }
+                        });
+                    }
+                }
+                crate::app::TextInputAction::AddReviewComment {
+                    mut draft,
+                    comment_type,
+                } => {
+                    if !value.trim().is_empty() {
+                        draft.body = handlers::diff_view::typed_comment_body(
+                            comment_type.as_deref(),
+                            &value,
+                        );
+                        handlers::diff_view::add_diff_comment(app, draft, "draft comment", tx, fx);
+                    }
+                }
+                crate::app::TextInputAction::EnterPipelineId => {
+                    if let Ok(pipeline_id) = value.trim().parse::<u64>() {
+                        handlers::tabs::spawn_open_pipeline_jobs(app, tx, pipeline_id, false, fx);
+                    } else {
+                        app.show_error("Invalid pipeline ID".to_string());
+                    }
+                }
+                crate::app::TextInputAction::CreateBranch(ref ref_branch) => {
+                    if !value.trim().is_empty() {
+                        let branch_name = value.trim().to_string();
+                        let client = app.gitlab_client.clone();
+                        let project_context = app.scope.as_str().to_string();
+                        let ref_branch = ref_branch.clone();
+                        let tx = tx.clone();
+                        let _ = tx.send(Event::CommandStarted(format!(
+                            "Creating branch: {branch_name} from {ref_branch}"
+                        )));
+                        fx.spawn(async move {
+                            if let Some(client) = client {
+                                match crate::domain::branches::create_branch(
+                                    &client,
+                                    &project_context,
+                                    &branch_name,
+                                    &ref_branch,
+                                )
+                                .await
+                                {
+                                    Ok(_) => {
+                                        let _ = tx.send(Event::CommandCompleted(
+                                            Tab::Branches,
+                                            Ok(CommandOutcome::Mutated),
+                                        ));
+                                    }
+                                    Err(e) => {
+                                        let _ = tx.send(Event::CommandCompleted(
+                                            Tab::Branches,
+                                            Err(format!("Failed: {e}")),
+                                        ));
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+                crate::app::TextInputAction::CreateMilestone => {
+                    if !value.trim().is_empty() {
+                        let title = value.trim().to_string();
+                        let client = app.gitlab_client.clone().unwrap();
+                        let project = app.scope.as_str().to_string();
+                        let tx = tx.clone();
+                        let tab = app.active_tab;
+                        fx.spawn(async move {
+                            match client
+                                .create_milestone(&project, &title, "", None, None)
+                                .await
+                            {
+                                Ok(_) => {
+                                    let _ = tx.send(Event::CommandCompleted(
+                                        tab,
+                                        Ok(CommandOutcome::Mutated),
+                                    ));
+                                }
+                                Err(e) => {
+                                    let _ =
+                                        tx.send(Event::CommandCompleted(tab, Err(e.to_string())));
+                                }
+                            }
+                        });
+                    }
+                }
+                crate::app::TextInputAction::ReplyToComment {
+                    mr_iid,
+                    comment_id,
+                    ref discussion_id,
+                } => {
+                    if !value.trim().is_empty()
+                        && let Some(client) = app.gitlab_client.clone()
+                    {
+                        let project = app.project_path_for_open_mr(mr_iid);
+                        let thread_id = discussion_id.clone();
+                        let body = value.clone();
+                        let tx = tx.clone();
+                        let _ = tx.send(Event::CommandStarted(format!(
+                            "Replying to comment ID {comment_id} in MR #{mr_iid}"
+                        )));
+                        handlers::diff_view::spawn_mr_review_task(fx, &tx, async move {
+                            client
+                                .reply_to_thread(&project, mr_iid, &thread_id, &body)
+                                .await
+                        });
+                    }
+                }
+                crate::app::TextInputAction::EditNewField { field_idx } => {
+                    // Write the value directly into the edit_menu fields
+                    // (no CLI call — iid==0 means this entity is not yet created)
+                    if let Some(ref mut menu) = app.edit_menu_mut()
+                        && let Some(field) = menu.fields.get_mut(field_idx)
+                    {
+                        field.value = value.clone();
+                    }
+                }
+            }
+        }
+        _ => {
+            app.push_modal(crate::app::Modal::Text(text_input));
+        }
+    }
+}

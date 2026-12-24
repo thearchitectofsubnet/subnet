@@ -1,0 +1,250 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # GNU builds — Ubuntu LTS baselines (oldest first so the fallback chain
+          # in install.sh / Homebrew formula works newest→oldest).
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            linux_variant: ubuntu-22.04
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            linux_variant: ubuntu-24.04
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            linux_variant: ubuntu-latest
+
+          - os: ubuntu-22.04
+            target: aarch64-unknown-linux-gnu
+            linux_variant: ubuntu-22.04
+          - os: ubuntu-24.04
+            target: aarch64-unknown-linux-gnu
+            linux_variant: ubuntu-24.04
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+            linux_variant: ubuntu-latest
+
+          # musl builds — fully static, host Ubuntu version irrelevant.
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-musl
+            linux_variant: musl
+          - os: ubuntu-22.04
+            target: aarch64-unknown-linux-musl
+            linux_variant: musl
+
+          # Non-Linux (unchanged).
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            other_asset: glab-tui-macos-amd64.tar.gz
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            other_asset: glab-tui-macos-arm64.tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            other_asset: glab-tui-windows-amd64.zip
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: |
+          rustup toolchain install
+          rustup target add ${{ matrix.target }}
+
+      - name: Install cross-compilation tools (Linux ARM64)
+        if: startsWith(matrix.target, 'aarch64-unknown-linux')
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y gcc-aarch64-linux-gnu
+          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc" >> $GITHUB_ENV
+          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=aarch64-linux-gnu-gcc" >> $GITHUB_ENV
+
+      - name: Install musl tools (Linux x86_64 musl)
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y musl-tools
+
+      - name: Compute Linux asset name
+        id: linux-asset
+        if: runner.os == 'Linux'
+        run: |
+          case "${{ matrix.target }}" in
+            x86_64-*)  arch=amd64 ;;
+            aarch64-*) arch=arm64 ;;
+          esac
+          variant="${{ matrix.linux_variant }}"
+          if [ "$variant" = "ubuntu-latest" ]; then
+            . /etc/os-release
+            if [ -z "${VERSION_ID:-}" ]; then
+              echo "::error::Could not detect VERSION_ID on ${{ matrix.os }}"
+              exit 1
+            fi
+            variant="ubuntu-${VERSION_ID}"
+          fi
+          asset_name="glab-tui-linux-${arch}-${variant}.tar.gz"
+          echo "asset_name=${asset_name}" >> "$GITHUB_OUTPUT"
+
+      - name: Build release binary
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Package binary (Linux)
+        if: runner.os == 'Linux'
+        env:
+          ASSET_NAME: ${{ steps.linux-asset.outputs.asset_name }}
+        run: |
+          tar -czf "${ASSET_NAME}" \
+            -C target/${{ matrix.target }}/release \
+            glab-tui
+
+      - name: Package binary (macOS)
+        if: runner.os == 'macOS'
+        env:
+          ASSET_NAME: ${{ matrix.other_asset }}
+        run: |
+          tar -czf "${ASSET_NAME}" \
+            -C target/${{ matrix.target }}/release \
+            glab-tui
+
+      - name: Package binary (Windows)
+        if: runner.os == 'Windows'
+        env:
+          ASSET_NAME: ${{ matrix.other_asset }}
+        shell: pwsh
+        run: |
+          Compress-Archive `
+            -Path target\${{ matrix.target }}\release\glab-tui.exe `
+            -DestinationPath $env:ASSET_NAME
+
+      - name: Generate checksums (Linux)
+        if: runner.os == 'Linux'
+        env:
+          ASSET_NAME: ${{ steps.linux-asset.outputs.asset_name }}
+        run: sha256sum "${ASSET_NAME}" > "${ASSET_NAME}.sha256"
+
+      - name: Generate checksums (macOS / Windows)
+        if: runner.os != 'Linux'
+        shell: bash
+        env:
+          ASSET_NAME: ${{ matrix.other_asset }}
+        run: |
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum "${ASSET_NAME}" > "${ASSET_NAME}.sha256"
+          else
+            shasum -a 256 "${ASSET_NAME}" > "${ASSET_NAME}.sha256"
+          fi
+
+      - name: Upload binaries to Release (Linux)
+        if: runner.os == 'Linux'
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          files: |
+            ${{ steps.linux-asset.outputs.asset_name }}
+            ${{ steps.linux-asset.outputs.asset_name }}.sha256
+          prerelease: ${{ contains(github.ref_name, '-') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload binaries to Release (macOS / Windows)
+        if: runner.os != 'Linux'
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          files: |
+            ${{ matrix.other_asset }}
+            ${{ matrix.other_asset }}.sha256
+          prerelease: ${{ contains(github.ref_name, '-') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  validate-version:
+    name: Validate release version
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install
+
+      - name: Verify Cargo.toml version matches tag
+        shell: bash
+        run: |
+          pkg_ver="$(cargo metadata --format-version 1 --no-deps | jq -er '.packages[0].version')"
+          tag_ver="${GITHUB_REF_NAME#v}"
+          if [ "$pkg_ver" != "$tag_ver" ]; then
+            echo "::error::Cargo package version ($pkg_ver) does not match tag version ($tag_ver)"
+            exit 1
+          fi
+
+  publish-docker:
+    name: Publish Docker (GHCR)
+    needs: [build-and-release, validate-version]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        env:
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          docker buildx create --use
+          docker buildx build --push \
+            -t "ghcr.io/${REPOSITORY}:${TAG}" \
+            -t "ghcr.io/${REPOSITORY}:latest" \
+            .
+
+  publish-crates:
+    name: Publish Crate (crates.io)
+    needs: [build-and-release, validate-version]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install
+
+      - name: Cache dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
+            echo "::warning::CARGO_REGISTRY_TOKEN is not set; skipping cargo publish."
+            exit 0
+          fi
+          cargo publish --locked

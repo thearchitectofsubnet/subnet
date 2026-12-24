@@ -820,6 +820,7 @@ fn main() -> std::process::ExitCode {
             }
             // Every tool is a subcommand of this one binary: these crates no
             // longer ship a bin of their own, they expose cli_main instead.
+            "glab" => return glab_tui_crate::entry::cli_main(argv),
             "pick" => return fuzzy_finder::cli_main(argv),
             "history-server" => return shell_history_server::cli_main(argv),
             "ctl" => return console_ctl::cli_main(argv),

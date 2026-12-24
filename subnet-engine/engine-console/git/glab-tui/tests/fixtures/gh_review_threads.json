@@ -1,0 +1,16 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "reviewThreads": {
+          "pageInfo": { "hasNextPage": true, "endCursor": "cursor-1" },
+          "nodes": [
+            { "isResolved": false, "comments": { "nodes": [ { "fullDatabaseId": "201" } ] } },
+            { "isResolved": true, "comments": { "nodes": [ { "fullDatabaseId": "203" } ] } },
+            { "isResolved": false, "comments": { "nodes": [ { "fullDatabaseId": "204" } ] } }
+          ]
+        }
+      }
+    }
+  }
+}
