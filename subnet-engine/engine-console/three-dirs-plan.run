@@ -45,7 +45,7 @@ shell/crates classification (64 crates, LOC-verified): core/ gets console-protoc
 paragraph end
 
 paragraph start
-Plugins stay executables in core/ wherever they land (console_plugin_polars, console_plugin_query, console_plugin_python, console_plugin_nu_example, console_plugin_javascript, plugin-example, plugin-example-custom-values, plugin-git-status, plugin-increment-version, plugin-file-formats): they load over the plugin socket (one-binary-plan.run section 4) and keep their own bin targets. testbins and test-support are core.
+Plugins fold INTO the one binary - no exception (owner directive 2026-12-24, overrides one-binary-plan.run section 4). Verified anatomy: every plugin crate already splits lib + thin main (console_plugin_polars: PolarsPlugin in lib.rs, main.rs is serve_plugin(plugin, MsgPackSerializer) over stdio; the engine spawns plugin processes by path, console-plugin-engine/src/init.rs:74-80). The fold has two steps: (1) self-exec - the console binary gains plugin modes (console plugin polars, ...) that run serve_plugin for the built-in plugin, the registered plugin path points at the console binary itself, and every plugin exe disappears from the delivered artifacts; (2) in-process - a local plugin interface in console-plugin-engine calls the Plugin trait directly, no spawn and no msgpack round-trip, built-in plugin declarations registered at startup. Plugin crates affected: console_plugin_polars, console_plugin_query, console_plugin_python, console_plugin_nu_example, console_plugin_javascript, plugin-example, plugin-example-custom-values, plugin-git-status, plugin-increment-version, plugin-file-formats. Costs the owner accepts: polars inside the binary makes it much bigger, and an in-process plugin panic becomes a shell panic - process isolation is traded away for one binary. testbins fold the same way as hidden console __testbin-* modes; test-support stays core library code. Nothing plugin- or test-shaped ships as its own binary.
 paragraph end
 
 section end
@@ -87,7 +87,7 @@ Phase 2 - dedupe into core. Inventory operations re-implemented in a plug (first
 paragraph end
 
 paragraph start
-Phase 3 - thin the fronts and build less. cli crates shrink to parse+call+print; tui crates to draw+intent; delete duplicate bin targets. Headless core+cli builds compile no ratatui. Measure: lines deleted, crates in a headless build, one-binary fold progress (one-binary-plan.run) finishes inside this structure.
+Phase 3 - thin the fronts and build less. cli crates shrink to parse+call+print; tui crates to draw+intent; delete duplicate bin targets; fold every plugin into the binary per section 2 (self-exec mode first, in-process registration after). Headless core+cli builds compile no ratatui. Measure: lines deleted, crates in a headless build, one-binary fold progress (one-binary-plan.run) finishes inside this structure.
 paragraph end
 
 section end
