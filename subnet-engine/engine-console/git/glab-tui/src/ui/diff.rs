@@ -199,23 +199,7 @@ pub(crate) fn format_comment_with_suggestions(
 
 /// helper function to create a centered rect using up certain percentage of the available rect `r`
 fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
-    let popup_layout = Layout::default()
-        .direction(Direction::Vertical)
-        .constraints([
-            Constraint::Percentage((100 - percent_y) / 2),
-            Constraint::Percentage(percent_y),
-            Constraint::Percentage((100 - percent_y) / 2),
-        ])
-        .split(r);
-
-    Layout::default()
-        .direction(Direction::Horizontal)
-        .constraints([
-            Constraint::Percentage((100 - percent_x) / 2),
-            Constraint::Percentage(percent_x),
-            Constraint::Percentage((100 - percent_x) / 2),
-        ])
-        .split(popup_layout[1])[1]
+    tui_core::centered_rect_percent(percent_x, percent_y, r)
 }
 
 /// Like centered_rect but enforces minimum dimensions so overlays remain usable
@@ -227,20 +211,11 @@ pub(crate) fn centered_rect_min(
     min_h: u16,
     r: Rect,
 ) -> Rect {
-    let rect = centered_rect(percent_x, percent_y, r);
-    let w = rect.width.max(min_w).min(r.width);
-    let h = rect.height.max(min_h).min(r.height);
-    let x = r.x + (r.width - w) / 2;
-    let y = r.y + (r.height - h) / 2;
-    Rect::new(x, y, w, h)
+    tui_core::centered_rect_percent_min(percent_x, percent_y, min_w, min_h, r)
 }
 
 pub(crate) fn centered_rect_fixed(width: u16, height: u16, r: Rect) -> Rect {
-    let w = width.min(r.width);
-    let h = height.min(r.height);
-    let x = r.x + (r.width - w) / 2;
-    let y = r.y + (r.height - h) / 2;
-    Rect::new(x, y, w, h)
+    tui_core::centered_rect_fixed(width, height, r)
 }
 
 pub fn count_wrapped_lines(text: &str, width: usize) -> usize {
