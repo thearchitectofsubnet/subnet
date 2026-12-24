@@ -17,9 +17,9 @@
 | console/ai/opencode-android | https://github.com/anomalyco/opencode-android | a700677101aa002796345ab344f6e11f631a8d77 | 2026-12-10 |
 | console/ai/opencode-mobile | https://github.com/anomalyco/opencode-mobile | 4336aa02e4174c05d1c0fdbc519bc9d23b1c8f4e | 2026-12-17 |
 | console/ai/opencode | https://github.com/anomalyco/opencode | 7281ece11b4fdfa9ff0699ae970ed0d63aeea8b7 | 2026-12-17 |
-| console/git/gitoxide | https://github.com/GitoxideLabs/gitoxide | 11a41873541d197e78bbecccdd868cd718b22cc5 | 2026-12-17 |
-| console/git/ghgrab | https://github.com/abhixdd/ghgrab | 4c83365d8575d8ee1ac9367000fa5ed939471666 | 2026-12-17 |
+| console/core/gitoxide | https://github.com/GitoxideLabs/gitoxide | 11a41873541d197e78bbecccdd868cd718b22cc5 | 2026-12-17 |
+| console/cli/ghgrab | https://github.com/abhixdd/ghgrab | 4c83365d8575d8ee1ac9367000fa5ed939471666 | 2026-12-17 |
 | console/tuicr | https://github.com/agavra/tuicr | 7ec1e93960f958dc0af11cce78084b42fb62855e | 2026-12-17 |
-| console/rsync | https://github.com/oferchen/rsync | 85b500088cdd02d87d1b72d95567e0d88854ae33 | 2026-12-17 |
+| console/cli/rsync | https://github.com/oferchen/rsync | 85b500088cdd02d87d1b72d95567e0d88854ae33 | 2026-12-17 |
 | console/Identity/kanidm | https://github.com/kanidm/kanidm | 99a36e2837f46eaeee53ccecc176b0c09b9c68f5 | 2026-12-17 |
-| console/Identity/whisper | https://github.com/quentinved/whisper | ee251c63c53cc216e18f266ab3a3cbc3d619440b | 2026-12-17 |
+| console/core/whisper | https://github.com/quentinved/whisper | ee251c63c53cc216e18f266ab3a3cbc3d619440b | 2026-12-17 |

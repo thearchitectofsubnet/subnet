@@ -1,0 +1,11 @@
+[workspace]
+members = [
+  "crates/common",
+  "crates/plugin-api",
+  "crates/extension-api",
+  "crates/effect-api",
+  "crates/guest-api",
+  "crates/command-api",
+  "crates/layer-api",
+]
+resolver = "2"

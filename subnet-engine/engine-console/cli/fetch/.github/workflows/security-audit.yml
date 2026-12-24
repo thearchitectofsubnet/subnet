@@ -1,0 +1,44 @@
+name: Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, Mondays at 06:17 UTC (off the top of the hour to reduce runner contention).
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  # xfetch-api commit for 0.3.3; bump together with the Cargo.toml dependency versions.
+  API_REF: '83ed863cd3c8bce79c2a5a94022959be24bb6abb'
+
+jobs:
+  audit:
+    name: cargo audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout API dependency (${{ env.API_REF }})
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q ../api
+          git -C ../api remote add origin https://github.com/xfetch-cli/api.git
+          git -C ../api fetch --depth 1 origin "${API_REF}"
+          git -C ../api checkout -q --detach FETCH_HEAD
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@18f0487477426dce244608110aa2660c2893deb7 # stable
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --version 0.22.2 --locked
+
+      - name: Run cargo audit
+        run: cargo audit --deny warnings

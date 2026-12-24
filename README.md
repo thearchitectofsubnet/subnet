@@ -40,7 +40,7 @@ reference lives in each tool's own `README`.
 
 ## The critical software
 
-`subnet-engine/runpm/manifests/critical/` is the small manifest `subnet-engine/install.sh`
+`subnet-engine/engine-console/cli/runpm/manifests/critical/` is the small manifest `subnet-engine/install.sh`
 installs by default (press Enter within five seconds to ask for the full
 ecosystem instead). It holds symlinks to seven packages:
 
@@ -150,7 +150,7 @@ runfile roundtrip page.run
 runfile todos page.run
 ```
 
-The notation's full reference is `subnet-engine/engine-console/runfile/README.run`.
+The notation's full reference is `subnet-engine/engine-console/core/runfile/README.run`.
 
 ### runpm - the package manager
 
@@ -430,7 +430,7 @@ console-entry apply
 
 - `subnet-engine/AGENTS.md` - the design laws and build rules.
 - `subnet-engine/ai-starting-point.md` - paths, build rules and how to work here.
-- `subnet-engine/engine-console/runfile/README.run` - the `.run` notation.
+- `subnet-engine/engine-console/core/runfile/README.run` - the `.run` notation.
 - `subnet-engine/engine-console/editor/README.run` - the editor.
 - `subnet-engine/console-orchestrator/README.run` and `plan.run` - the orchestrator.
-- `subnet-engine/runpm/manifests/` - every package, `critical/` and `subnet-ecosystem/`.
+- `subnet-engine/engine-console/cli/runpm/manifests/` - every package, `critical/` and `subnet-ecosystem/`.

@@ -38,7 +38,7 @@ shell/src/main.rs looks at argv[1] once and dispatches: pane runs console-screen
 paragraph end
 
 paragraph start
-The rule for the fold: the coordinator owns every shared file (shell/Cargo.toml, shell/src/main.rs, the PM specs) and one agent owns one crate's own tree. An agent never edits a shared file; it exposes a cli entry and removes its own bin target.
+The rule for the fold: the coordinator owns every shared file (cli/console/Cargo.toml, shell/src/main.rs, the PM specs) and one agent owns one crate's own tree. An agent never edits a shared file; it exposes a cli entry and removes its own bin target.
 paragraph end
 section end
 

@@ -10,4 +10,4 @@ path = "lib.rs"
 crate-type = ["cdylib"]
 
 [dependencies]
-runfile = { path = "../runfile" }
+runfile = { path = "../core/runfile" }

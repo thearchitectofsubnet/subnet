@@ -1,0 +1,21 @@
+//! Windows implementations of OS-specific probes.
+//!
+//! Contract: every file exposes the same function names as `linux/` and
+//! `macos/`, and `crate::info::platform` re-exports the active one.
+
+pub mod battery;
+pub mod cpu;
+pub mod datetime;
+pub mod gpu;
+pub mod live;
+pub mod network;
+pub mod packages;
+pub mod process;
+pub mod shell;
+pub mod software;
+pub mod version;
+
+pub use battery::get_battery_info;
+pub use datetime::get_datetime_info;
+pub use gpu::{get_gpu_info, gpu_fields};
+pub use packages::get_packages_breakdown;

@@ -43,20 +43,20 @@ readers = [
   "console/brochure/src/roles.rs",
   "console/editor/editor/editor/tui/style/style.rs",
   "console/console/crates/fzf-tui/src/config/themes/run.rs",
-  "console/git/git-secrets/src/style.rs",
+  "console/cli/git-secrets/src/style.rs",
   "console/git/git-tui/src/run_style.rs",
   "console/git/glab-tui/src/config.rs",
   "console/console/crates/shell-history/src/style.rs",
-  "console/line-editor/src/roles.rs",
+  "console/core/core/line-editor/src/roles.rs",
   "console/orbit/src/theme.rs",
-  "console/prompt/src/roles.rs",
+  "console/cli/cli/prompt/src/roles.rs",
   "console/rmp/src/theme.rs",
-  "console/runfile/rendering/style.rs",
+  "console/core/core/runfile/rendering/style.rs",
   "console/screen/multiplexer/tui/style/style.rkt",
   "console/server/main.rs",
   "console/ssh/ssh-manager/src/run_style.rs",
   "console/tree-file-manager/src/skin/roles.rs",
-  "console/settings-tui/crate/src/style.rs",
+  "console/core/console-settings/src/style.rs",
 ]
 writer = "console/settings-tui/run-style (only picks the active file; the .style files themselves are hand-written)"
 reload = "watch"
@@ -188,9 +188,9 @@ readers = [
   "console/editor/editor/editor/tui/style/style.rs",
   "console/screen/multiplexer/tui/style/style.rkt",
   "console/server/main.rs",
-  "console/settings-tui/crate/src/style.rs",
+  "console/core/console-settings/src/style.rs",
 ]
-writer = "console/settings-tui/run-style set <name>; console/settings-tui/crate/src/style.rs; console/console/crates/console-screen/src/command_runner.rs"
+writer = "console/settings-tui/run-style set <name>; console/core/console-settings/src/style.rs; console/console/crates/console-screen/src/command_runner.rs"
 reload = "watch"
 notes = "One line naming the theme: the .style file without its extension. Only [A-Za-z0-9_-] is accepted; anything else is ignored."
 
@@ -213,7 +213,7 @@ readers = [
   "console/screen/multiplexer/tui/style/style.rkt",
   "console/server/main.rs",
   "console/orbit/src/theme.rs",
-  "console/runfile/rendering/style.rs",
+  "console/core/core/runfile/rendering/style.rs",
   "console/console/crates/fzf-tui/src/config/themes/run.rs",
 ]
 writer = ""
@@ -237,7 +237,7 @@ title = "Shell settings"
 path = "$HOME/.config/run/shell-settings"
 format = "key-value"
 readers = ["console/console/crates/console-cli/src/repl.rs"]
-writer = "console/settings-tui/crate/src/settings.rs"
+writer = "console/core/console-settings/src/settings.rs"
 reload = "re-read"
 notes = "Read before each long-command notification. Only 'notify' is a known key; unknown keys are ignored."
 
@@ -251,15 +251,15 @@ notes = "Read before each long-command notification. Only 'notify' is a known ke
 [[surface]]
 id = "layout-settings"
 title = "Layout settings"
-path = "$CONSOLE_ROOT/runfile/layouts/layout-settings.run"
+path = "$CONSOLE_ROOT/core/runfile/layouts/layout-settings.run"
 format = "run-lines"
 readers = [
-  "console/runfile/database/index-layouts.rs",
+  "console/core/core/runfile/database/index-layouts.rs",
   "console/web-interface/lib.rs",
-  "console/settings-tui/crate/src/settings.rs",
-  "console/settings-tui/crate/src/settings.rs",
+  "console/core/console-settings/src/settings.rs",
+  "console/core/console-settings/src/settings.rs",
 ]
-writer = "console/settings-tui/crate/src/settings.rs"
+writer = "console/core/console-settings/src/settings.rs"
 reload = "http-8080-cmd"
 notes = "A 'settings start ... settings end' block of 'key: value' lines inside the runfile layout. The web page clamps values again (curve <= 1, zoomcut <= 100, zoomband 5..90, zoomease 2..100, zoomwheel 1..100, everything else > 0). 'notify' is stored in shell-settings, not here."
 
@@ -458,7 +458,7 @@ format = "key-value"
 readers = [
   "console/settings-tui/settings-pane.sh",
   "console/screen/multiplexer/entry/mux.rkt",
-  "console/settings-tui/crate/src/settings.rs",
+  "console/core/console-settings/src/settings.rs",
   "runpm/entry/console.rs",
 ]
 writer = "console/editor/editor/editor/entry/dispatch/dispatch-checkpoint.rs; runpm/entry/console.rs (devmode)"
@@ -1429,7 +1429,7 @@ id = "git-secrets"
 title = "Git secrets"
 path = "$CONSOLE_ROOT_OF_REPOSITORY/git-secrets.toml"
 format = "toml"
-readers = ["console/git/git-secrets/src/project.rs"]
+readers = ["console/cli/git-secrets/src/project.rs"]
 writer = ""
 reload = "restart"
 notes = "Per-repository file at the git root, read when the command runs. Upstreams are free-form tables (envfile, requires, vars, plugin, pull/push scripts). Global identity and key material live in $HOME/.config/git-secrets/identity and $HOME/.ssh."
@@ -1464,7 +1464,7 @@ id = "prompt-config"
 title = "Prompt config"
 path = "$HOME/.config/starship.toml"
 format = "toml"
-readers = ["console/prompt/src/context/mod.rs", "console/prompt/src/config.rs"]
+readers = ["console/cli/cli/prompt/src/context/mod.rs", "console/cli/cli/prompt/src/config.rs"]
 writer = ""
 reload = "re-read"
 notes = "STARSHIP_CONFIG overrides the path. Starship-style: a top-level format plus one [module] table per prompt module; each module has its own format, style, symbol and thresholds. The prompt is invoked again for every prompt, so changes show on the next one."
@@ -1523,9 +1523,9 @@ notes = "STARSHIP_CONFIG overrides the path. Starship-style: a top-level format 
 [[surface]]
 id = "prompt-presets"
 title = "Prompt presets"
-path = "$CONSOLE_ROOT/prompt/presets/toml/*.toml"
+path = "$CONSOLE_ROOT/cli/prompt/presets/toml/*.toml"
 format = "toml"
-readers = ["console/prompt/src/print.rs", "console/prompt/build.rs"]
+readers = ["console/cli/cli/prompt/src/print.rs", "console/cli/cli/prompt/build.rs"]
 writer = ""
 reload = "none"
 notes = "Not read at runtime: build.rs embeds every preset into the binary, and 'prompt preset <name>' prints one. They are templates to copy into starship.toml."
@@ -2058,7 +2058,7 @@ readers = [
   "console/editor/editor/editor/machine/directories-shared.rs",
   "console/rmp/src/platform.rs",
   "console/console/crates/fzf-tui/src/config/mod.rs",
-  "console/prompt/src/context/mod.rs",
+  "console/cli/cli/prompt/src/context/mod.rs",
   "console/console/crates/directory-jump/src/config.rs",
   "console/console/crates/shell-history-common/src/utils.rs",
   "console/git/git-tui/src/config.rs",
@@ -2428,12 +2428,12 @@ roles = "core-4"
 note = "same four roles, ratatui colours."
 
 [[duplicated_style_reader]]
-path = "console/line-editor/src/roles.rs"
+path = "console/core/core/line-editor/src/roles.rs"
 roles = "core-4"
 note = "same four roles, nu-ansi-term colours."
 
 [[duplicated_style_reader]]
-path = "console/prompt/src/roles.rs"
+path = "console/cli/cli/prompt/src/roles.rs"
 roles = "core-4"
 note = "same four roles; hex values are also tried for named fallbacks."
 
@@ -2443,7 +2443,7 @@ roles = "core-4"
 note = "same four roles stored in a Roles struct."
 
 [[duplicated_style_reader]]
-path = "console/runfile/rendering/style.rs"
+path = "console/core/core/runfile/rendering/style.rs"
 roles = "core-4"
 note = "same four roles; read once into a OnceLock."
 
@@ -2453,7 +2453,7 @@ roles = "core-4"
 note = "same four roles, mapped onto the fzf-tui Theme."
 
 [[duplicated_style_reader]]
-path = "console/git/git-secrets/src/style.rs"
+path = "console/cli/git-secrets/src/style.rs"
 roles = "core-4"
 note = "same four roles; also honours NO_COLOR."
 
@@ -2478,7 +2478,7 @@ roles = "core-4"
 note = "four roles plus derived surface/accent colours."
 
 [[duplicated_style_reader]]
-path = "console/settings-tui/crate/src/style.rs"
+path = "console/core/console-settings/src/style.rs"
 roles = "core-4"
 note = "declares ROLES = text, dim, error, bg; bg default is Reset, not black."
 
