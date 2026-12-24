@@ -81,6 +81,7 @@ members = [
   "../../tui/package-manager-tui",
   "../../core/package-manager",
   "../../tui/fuzzy-finder",
+  "../../tui/tui-core",
   "../directory-jump",
   "../../core/shell-history",
   "../../core/shell-history-nucleo/matcher",

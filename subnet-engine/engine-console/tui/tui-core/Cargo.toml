@@ -1,0 +1,9 @@
+[package]
+name = "tui-core"
+version = "0.1.0"
+edition = "2024"
+description = "Shared terminal UI elements (geometry, boxes, widgets) every console TUI assembles from"
+license = "MIT"
+
+[dependencies]
+ratatui = "0.30"

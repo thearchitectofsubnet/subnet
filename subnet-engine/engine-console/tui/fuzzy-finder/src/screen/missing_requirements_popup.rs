@@ -3,7 +3,7 @@ use crate::{
 };
 use ratatui::{
     Frame,
-    layout::{Alignment, Constraint, Layout, Rect},
+    layout::{Alignment, Rect},
     style::Style,
     text::{Line, Span},
     widgets::{Block, BorderType, Borders, Clear, Padding, Paragraph},
@@ -138,19 +138,7 @@ fn calculate_popup_size(
 }
 
 fn centered_rect(width: u16, height: u16, area: Rect) -> Rect {
-    let vertical_layout = Layout::vertical([
-        Constraint::Fill(1),
-        Constraint::Length(height),
-        Constraint::Fill(1),
-    ])
-    .split(area);
-
-    let horizontal_layout = Layout::horizontal([
-        Constraint::Fill(1),
-        Constraint::Length(width),
-        Constraint::Fill(1),
-    ])
-    .split(vertical_layout[1]);
-
-    horizontal_layout[1]
+    // Shared geometry lives in tui-core; kept as a local name so the
+    // call sites above stay unchanged.
+    tui_core::centered_rect_fixed(width, height, area)
 }
