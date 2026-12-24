@@ -1,0 +1,157 @@
+title start
+kind: plan
+tags: shell tui cli core restructure
+Plan: restructure the console into three dirs - tui, cli, core
+title end
+
+section start
+title start
+Section 1: the goal
+title end
+
+paragraph start
+The owner's directive: the whole console becomes three directories. tui/ holds every screen (ratatui views, pickers, panes). cli/ holds every command-line front (argv in, core call, output out - no logic of its own). core/ holds everything else: the engine, the data, the formats, the stores, the style engine. Nothing else exists at the top level of the restructured tree except build plumbing and vendored upstream code.
+paragraph end
+
+paragraph start
+The reason is not tidiness. Today the same operation is implemented twice - once for the CLI and once for the TUI - so logic drifts, fixes land in one place only, and a build compiles both copies. One core in the middle with two thin plugs means: write an operation once in core, the CLI and the TUI both call it, duplicate code gets deleted, and a headless build (core + cli) never compiles ratatui at all.
+paragraph end
+
+section end
+
+section start
+title start
+Section 2: what exists today (verified 2026-12-24)
+title end
+
+paragraph start
+shell/ is one cargo workspace: 64 crates in shell/crates/, 3 binaries at the root (console, runpm, console-orchestrator), main.rs dispatching 9 subcommands in process (jump, pane, screen, prompt, orchestrator, pm, glab, pick, history-server, ctl - screen execs out). shell/src/main.rs is 5,463 lines of shell with the dispatch inside it.
+paragraph end
+
+paragraph start
+Largest crates by lines: package-manager 51k (the runpm engine), console-protocol 42k, console-command 38k, console_plugin_polars 27k, console-parser 19k, fuzzy-finder 17k, shell-cli 15k (the REPL), console-explore 12k, console-screen 12k, console-engine 10k, console-tui 10k, package-manager-tui 5.5k, console-ctl 2.3k. The package-manager split is the working example: package-manager is the engine (build, install, spec, store, queue, MCP, entry cli), package-manager-tui is only views, shell/src/bin/runpm.rs is a 10-line bin. The duplication to delete: the TUI re-implements package status (parse_status / system_status reading the prefix) that the engine already knows, and job.rs re-drives builds the engine owns.
+paragraph end
+
+paragraph start
+Around shell/ sit the sibling workspaces in engine-console/: settings-tui (the style engine plus settings screens), git/ (glab-tui now in-tree, git-tui, git-secrets, ghgrab), line-editor, file-tree, code-review, local-server, web-ui, ssh-manager, system-dashboard, music-player, rss-reader, prompt, runfile, run-editor, multilexer/zellij, Identity/hats, ai-agent/opencode, rsync. Some are ours and belong in the three dirs; vendored upstream trees (zellij, gitoxide, hats, rsync, opencode) are not ours to reorganise.
+paragraph end
+
+section end
+
+section start
+title start
+Section 3: the three dirs and their rules
+title end
+
+paragraph start
+core/ - everything else. Parser, protocol, command set, plugin engine and protocol, package-manager engine, history store and server, config, path/glob/table utilities, the style engine, AI client, LSP/DAP/MCP adapters, test support. Rules: core never depends on a TUI crate and never parses argv for its own sake - it exposes operations (functions returning data, with a progress callback where the TUI needs one). A core crate may depend on another core crate only.
+paragraph end
+
+paragraph start
+cli/ - thin argv fronts. The console binary's dispatch, one cli_main per subcommand crate, the REPL front. Rules: a cli crate contains argument parsing, one call into core, and printing. If a cli file grows logic, that logic moves to core. cli never depends on tui.
+paragraph end
+
+paragraph start
+tui/ - every screen. console-tui, package-manager-tui, fuzzy-finder (pick), console-screen (pane), console-explore, settings-tui's screens, glab-tui's screens, line-editor. Rules: a tui crate draws and sends user intent to core; it contains no business logic of its own (the status re-implementation in the PM TUI is the counterexample to delete). tui never depends on cli. The style engine colours every tui crate - themes live in core (settings-tui crate), screens only read them.
+paragraph end
+
+paragraph start
+The hub, not a mesh: core does not know cli or tui exist. cli and tui both depend on core. cli and tui never depend on each other. MCP servers are a third plug on the same core operations, not a fourth dir.
+paragraph end
+
+section end
+
+section start
+title start
+Section 4: classification of the 64 shell crates
+title end
+
+paragraph start
+core/: console-protocol, console-command, console-parser, console-engine, console-cmd-base, console-cmd-extra, console-cmd-lang, console-cmd-plugin, console-config, console-color-config, console-path, console-glob, console-table, console-utils, console-std, console-system, console-nuon, hjson, console-derive-value, console-plugin, console-plugin-core, console-plugin-engine, console-plugin-protocol, console-lsp, console-dap, console-mcp, console-heavy-utils, console-pretty-hex, console-term-grid, console-experimental, console-ai-client, package-manager (engine part), shell-history, shell-history-common, shell-history-server, shell-history-server-database, shell-history-server-sqlite, shell-history-nucleo, console-test-support, console-test-support-macros, console-plugin-test-support, testbins.
+paragraph end
+
+paragraph start
+cli/: shell-cli (the REPL front - interactive but not a screen-drawing TUI; it is the cli plug of the shell itself), console-ctl, console-orchestrator, and the root dispatch in shell/src/main.rs. shell-history-client sits on the fence: if it only talks to the history server it is core; if it parses argv it is cli. directory-jump (the jump subcommand) is cli-shaped today - its logic belongs in core, its run() front in cli.
+paragraph end
+
+paragraph start
+tui/: console-tui, package-manager-tui, fuzzy-finder, console-screen, console-explore. Ambiguous by design, decided per-crate in phase 0: fuzzy-finder has a cli_main but draws a full-screen picker - it is a tui plug with a cli-shaped door; console-screen (pane) owns the terminal - tui.
+paragraph end
+
+paragraph start
+Plugins stay executables wherever they land: console_plugin_polars, console_plugin_query, console_plugin_python, console_plugin_nu_example, console_plugin_javascript, plugin-example, plugin-example-custom-values, plugin-git-status, plugin-increment-version, plugin-file-formats. They load over the plugin socket (see one-binary-plan.run section 4) and must not fold into the console binary. They belong in core/ as a dir but keep their own bin targets.
+paragraph end
+
+section end
+
+section start
+title start
+Section 5: the sibling workspaces
+title end
+
+paragraph start
+If the restructure covers all of engine-console (owner decision, section 8): settings-tui splits - style engine to core, settings screens to tui. git/glab-tui screens to tui, its headless subcommands (doctor, cache, repos, review JSON) are a cli plug on the same code. git-tui to tui; git-secrets and ghgrab to cli over core logic. line-editor and file-tree and code-review and system-dashboard to tui. local-server, web-ui, ssh-manager, music-player, rss-reader, prompt, runfile, run-editor: classify in phase 0, most are core+cli or core+tui pairs.
+paragraph end
+
+paragraph start
+Vendored upstream does not move: multiplexer/zellij, git/gitoxide, Identity/hats, rsync, ai-agent/opencode. Moving 30k files of someone else's code buys nothing and breaks their build scripts. They stay put, or get one vendor/ dir at engine-console level if the owner wants them gathered - a pure rename, lowest priority.
+paragraph end
+
+section end
+
+section start
+title start
+Section 6: phases, in order
+title end
+
+paragraph start
+Phase 0 - classify. Every crate and sibling workspace gets its dir in this plan (section 4/5 drafts, owner confirms the fence cases). No code moves. Output: this plan with the classification final.
+paragraph end
+
+paragraph start
+Phase 1 - directory move only. git mv crates into core/, cli/, tui/ (and siblings if in scope). Cargo workspace members become globs (crates/core/*, crates/cli/*, crates/tui/*), path deps rewritten by script. No code changes, no logic changes. A build proves the move is pure. This phase alone delivers the three dirs.
+paragraph end
+
+paragraph start
+Phase 2 - dedupe into core. Inventory every operation the TUI or CLI re-implements (first known: PM status in the TUI, build driving in job.rs). Move each into core as an operation with a progress callback; thin plugs call it; delete the copies. One operation at a time, build between.
+paragraph end
+
+paragraph start
+Phase 3 - thin the fronts. cli crates shrink to parse+call+print. TUI crates shrink to draw+intent. Delete duplicate bin targets (the package-manager crate still carries a [[bin]] shadow of runpm). console pm and friends point at core operations, not at TUI entry points.
+paragraph end
+
+paragraph start
+Phase 4 - build less. Feature-gate or split so core+cli builds without ratatui/crossterm: runpm gets a headless cli bin from the same core, the console binary keeps all plugs. Measure: lines deleted, crates compiled in a headless build.
+paragraph end
+
+section end
+
+section start
+title start
+Section 7: mechanics and risks
+title end
+
+paragraph start
+Moves are git mv so renames stay renames. Path deps are the risk: shell/Cargo.toml alone has 58 path deps into crates/, plus each crate's own Cargo.toml. A script rewrites path = "..." by the classification table; a build after phase 1 catches every miss. The runpm specs build shell via --manifest-path shell/Cargo.toml from the engine-console staging root, so if shell/ itself does not move, specs are untouched; if siblings move, console.run and the other specs' origin paths must be updated in the same commit.
+paragraph end
+
+paragraph start
+Builds are currently HELD by the owner (do not build). Every phase above ends with a build check, so the restructure cannot start until the hold is lifted for shell builds - or phases proceed build-blind and the first build after will surface every path mistake at once. Owner's call.
+paragraph end
+
+paragraph start
+The style engine stays one crate (settings-tui crate, package console-settings) read by all tui crates; it moves to core/ as a directory move, its API unchanged. glab-tui (just integrated, console glab) already follows the model: entry::cli_main is its cli door, its screens its tui side, config.rs its mini-core.
+paragraph end
+
+section end
+
+section start
+title start
+Section 8: open decisions for the owner
+title end
+
+paragraph start
+1. Scope: shell/ only (64 crates), or all of engine-console including settings-tui, git/, line-editor and friends? 2. Phase 1 pure directory move first (recommended: three dirs exist and build before any logic moves), or move and dedupe together? 3. Vendored upstream: leave in place, or gather under vendor/? 4. Build hold: lift for shell builds during the restructure so each phase is compile-checked, or run build-blind? 5. The fence cases: fuzzy-finder and console-screen as tui (recommended), shell-cli REPL as cli (recommended), directory-jump split core+cli.
+paragraph end
+
+section end
