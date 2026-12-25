@@ -94,3 +94,10 @@ paragraph start
 paragraph end
 
 section end
+
+section 6 hot/live load - the core side (full design in unified-tui-plan.run section 6)
+paragraph start
+Goal: stop waiting on builds. Split every change into tiers by how often it changes. DATA changes (styles, catalogs, manifests, keymaps, thresholds, screen layout config) go through files the host watches and reloads live - zero compile, zero restart; anything that changes often must be data or script, never compiled-in constants. CODE changes in core libraries rebuild incrementally through the package manager cache (per-package target dirs under the state cache, already verified) driven by a watcher (the devwatch pattern the PM TUI already uses): touch one file, only its crate rechecks, screens swap module - seconds for small changes, never the gigantic build. LIBRARY RULES that make this possible: (1) pure/data-shaped libraries first (console-dirs, console-text, console-config-file) - their behavior is config-driven, so most edits are data edits; (2) a stable boundary only where live-swap is needed - screen modules talk to the host over a versioned plain-data interface, internal Rust APIs stay free to change (rebuild is then the price, confined to the touched crate); (3) no library reads another package's internals, so a change's blast radius is its own crate plus direct dependents, which the cache makes cheap.
+paragraph end
+
+section end
