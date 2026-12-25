@@ -1,0 +1,96 @@
+title start
+kind: plan
+tags: shared-libraries modular core dedupe no-duplicated-code
+Plan: break everything shared into modular libraries in core/ - same code exists in 5 packages today, it ends up written once and depended on everywhere.
+title end
+
+section start
+title start
+Section 1: the goal (owner directive 2026-12-25)
+title end
+
+paragraph start
+No more same code in 5 packages. Everything that more than one package needs becomes a library with one owner in core/, and the packages depend on it instead of keeping local copies. The rule for extracting: an exact duplicate, or the same concern hand-written in 3+ packages. A helper used by exactly one package stays local - no library per tiny function. Dependency direction never flips: core libraries depend only on core and outside crates; cli/, server/ and tui/ depend on core; core never depends on a front. No core library may depend on ratatui/crossterm - terminal types belong to the unified-tui plan (tui/tui-core), pure logic stays render-free.
+paragraph end
+
+paragraph start
+Evidence this is needed (verified 2026-12-25): subprocess spawning is hand-written everywhere - Command::new sites per package: code-review 136, git-tui 74, music-player 63, glab-tui 62, run-editor 54, system-dashboard 45, package-manager 38, ssh-manager 35 (file-sync's 1088 are its vendored internals, out of scope until touched). home_dir/simplify_path/complete_path/data_home are re-implemented in console-ctl, package-manager (3 modules), runfile diagnostics and run-editor. owner_only permission helpers are copied per module across server/profiles (vscode, terraform, kube, gpg, github, azure, coder...). Text truncate/wrap exists in at least five variants (tui-core text, glab format, console-screen, console-command list rendering, console-table).
+paragraph end
+
+section end
+
+section start
+title start
+Section 2: the library map - extend what exists first
+title end
+
+paragraph start
+EXTEND core/console-path (already owns home_dir, tilde expansion, path resolution): add the lexical simplify_path (no filesystem access) that console-ctl, package-manager and runfile each hand-roll today, in their three slightly different return shapes normalized to PathBuf. EXTEND core/console-utils (already owns deansi, strings, filesystem, time, net, terminal size): nothing new goes here by default - it is the existing junk drawer, new concerns get their own named library below instead of growing it.
+paragraph end
+
+paragraph start
+NEW core/console-dirs: the one place that answers where console things live - config/state/cache/data homes, XDG resolution, the ~/.config/run/pm-root and style-dir pointers, ~/.local/share/state layout. Today console-config owns XDG for the shell only, package-manager read model resolves roots its own way, console-ctl has data_home(), style-engine reads its own pointer file. console-dirs serves all of them; console-config keeps shell-specific \$nu.* paths on top of it.
+paragraph end
+
+paragraph start
+NEW core/console-text (pure, no ratatui): display-width measurement, ellipsize/truncate in the variants packages actually need (end, ansi-aware for shell output), plain-text wrap and tokenizing. tui-core/src/text.rs splits: the pure half moves here, the ratatui Span half (wrap_spans over styled spans) stays in tui-core as a thin adapter. git-tui already consumed the tui-core text module via shim in the restructure - it repoints to console-text with tui-core re-exporting for TUI callers.
+paragraph end
+
+paragraph start
+NEW core/console-process: bounded subprocess execution done once - spawn, capture, spawn-and-wait, timeout, cancellation, process-tree kill, cwd/env, output limits, log-file mode. package-manager's process/run.rs + process/spawn.rs is the seed implementation (it already grew spawn_prelude/spawn_wrapped/spawn_redirected variants); glab-tui's bounded-runner rule (no bare .output() anywhere) becomes this library's policy. Consumers in order: package-manager itself, glab-tui, code-review, git-tui, forge-download, music-player, system-dashboard probes, console-ctl.
+paragraph end
+
+paragraph start
+NEW core/console-config-file (small, helpers only - no framework): typed TOML/JSON load with defaults, atomic save, owner-only file/dir permissions (kills the profiles copies), ensure-private-dir. Consumers: profiles, glab-tui config, shell-history settings, PM spec/state files where they fit. Config *schemas* stay in their packages; only the mechanics are shared.
+paragraph end
+
+paragraph start
+NEW core/git-ops: one facade for git operations - status, diff, log, blame, rev-parse, worktree discovery - over core/git (gix) where it fits, subprocess (via console-process) where it does not, behind one trait so callers do not care. Consumers: git-tui, code-review's vcs layer, glab-tui local diff paths, runfile, package-manager git module. Models are plain data, no TUI types.
+paragraph end
+
+paragraph start
+NEW core/forge-client: normalized forge models (repo, issue, pull/merge request, release, pipeline, label, user) plus pagination and auth, with provider adapters (GitHub via gh/api, GitLab via glab/api) owning the quirks. Consumers today each reinvent pieces: glab-tui (gh/glab subprocess + JSON), git-tui github module (reqwest), code-review forge/ (a dozen providers), forge-download github.rs. Provider-real models stay in adapters; the shared core is transport (console-process or http), pagination, error shape and the normalized structs.
+paragraph end
+
+paragraph start
+Theme has exactly one source: core/style-engine owns the 4 roles (text/dim/error/bg). Everything colorful derives from it - tui-core's semantic theme (unified-tui plan section 2) and the shell's color config (core/console-color-config) both map from those 4 roles instead of carrying parallel palettes. The package-manager read model already in core (entry/pkg-read-model.rs, moved in dedupe) is the template for domain libraries: core ops first, cli door and TUI screens consume, nobody re-reads PM state files by hand.
+paragraph end
+
+section end
+
+section start
+title start
+Section 3: mechanics and rules
+title end
+
+paragraph start
+Migration per library: (1) freeze the duplicate catalog (function/concern -> library -> consumers) in this plan's terms; (2) land the library by moving the best existing implementation verbatim; (3) rewire consumers one package at a time, local copies deleted in the SAME commit as each rewire - no wrapper left behind once the last consumer moves; (4) verify with rg (old local fn gone) and a small cargo check/test of the touched crate only. Testing rule stands: small targeted checks allowed, the gigantic full build is the owner's to start.
+paragraph end
+
+paragraph start
+Vendored trees (prompt, fetch, file-sync, secrets, core/git internals, terminal-multiplexer) are adapted at their edges only - their internals are not refactored wholesale. When we touch a vendored package anyway, its local copy of a shared concern gets replaced by the core library in that same change. A library earns its existence at 3+ consumers or one exact duplicate across the cli/core/server/tui boundary; below that it stays local and the plan does not grow.
+paragraph end
+
+section end
+
+section start
+title start
+Section 4: phases, in order
+title end
+
+paragraph start
+Phase 1 - foundations: console-path simplify_path, console-dirs, console-text split out of tui-core, console-process seeded from package-manager. Phase 2 - mechanics: console-config-file (owner-only + atomic save), killing the profiles copies first. Phase 3 - domain: git-ops facade, forge-client transport+models with GitHub adapter, glab-tui and forge-download rewired onto it. Phase 4 - sweep: rg inventory again for the same fn names (home_dir, simplify_path, owner_only, spawn_and_wait, truncate variants); anything still duplicated either lands in a library or is recorded here as deliberately local with the reason.
+paragraph end
+
+section end
+
+section start
+title start
+Section 5: open decisions
+title end
+
+paragraph start
+(1) git-ops: gix-first or subprocess-first per operation - decided per op by fidelity, trait hides it; no flag-day either way. (2) forge-client scope: start with transport+pagination+errors only, normalized models arrive with the second consumer (code-review is the hard case, it goes last). (3) Literal one-crate merge of the workspace stays superseded by the engine-console-root workspace (57 crates, one tree) unless the owner revives it - libraries here are crates in that tree, same as now.
+paragraph end
+
+section end

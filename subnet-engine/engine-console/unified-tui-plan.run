@@ -1,0 +1,72 @@
+title start
+kind: plan
+tags: tui unified tui-core one-shell screens
+Plan: unify the whole TUI side into one - tui-core holds the framework (theme, layout, widgets, input, runtime), every screen is a module assembled from it, hosted by one console tui shell. No package hand-rolls its own terminal code anymore.
+title end
+
+section start
+title start
+Section 1: where we are (verified 2026-12-25)
+title end
+
+paragraph start
+17 packages draw ratatui screens today, each with its own event loop, key handling, theme, popups and loops: glab-tui, git-tui, code-review, system-dashboard, rss-reader, fuzzy-finder, file-tree, music-player, ssh-manager, console-explore, console-screen, console-tui, package-manager-tui, run-editor, plus terminal-multiplexer and web-ui which are their own worlds (below). tui/tui-core exists but holds only popup geometry and text fitting (926 lines). tui/console-tui already has a widget catalog - box, button, label, menu, progress, search, select, split, tab, table, textbox, tree, log, preview - but bound to shell pipeline commands (it is a tui custom-value framework), so general screens do not consume it. Changing how a box or a popup looks today means editing every package; that is what ends.
+paragraph end
+
+section end
+
+section start
+title start
+Section 2: tui-core becomes the one framework
+title end
+
+paragraph start
+tui/tui-core grows module by module, each harvested from the best existing implementation in-tree, verbatim first: theme.rs - semantic theme (text, dim, accent, error, success, warning, border, selection, diff add/del, muted) derived from core/style-engine's 4 roles, so one style change recolours every screen; geometry.rs exists, gains splits/panes/header-footer rows; widgets.rs - panel/block with title, status bar, key-hints footer, list picker with search/filter, table, tree, tabs, textbox, log view, progress/spinner, confirm dialog, toast/error overlay, scrollbar (parameterized - the three hand-rolled variants differ in rect/symbols, the widget takes rect+symbols+style as options), diff viewer and code/markdown render adapters. The widget implementations are harvested from tui/console-tui's catalog where generic; console-tui's shell-pipeline binding stays console-tui's own business and is not forced on data screens.
+paragraph end
+
+paragraph start
+input.rs - normalized key/mouse/resize/paste events, one keymap registry per screen, focus stack, modal stack, search/filter state machine shared by every picker. app.rs (runtime) - terminal init/restore, the ONE event loop (tick, render throttling, resize), an effect executor: screens declare work (load forge data, run git, tail a log) as effects over the shared-libraries plan's core ops (package-manager ops, forge-client, git-ops, console-process), results return as messages, cancellation and progress included. No screen spawns processes or does IO in draw().
+paragraph end
+
+paragraph start
+screen.rs - the contract every screen implements: id, title, help/keymap lines; mount(ctx); on_message(msg) -> Effect/Transition; on_tick; draw(area, theme); optional state save/restore. A screen is draw + intent only - all data comes from core. The host is one shell: `console tui` opens a launcher listing screens, `console tui <screen>` opens one directly, and the existing direct doors keep working by dispatching to the same screen entries (console pm, console glab, console pick...). Standalone bins (glab-tui main, git-tui main) become thin wrappers over the same entries, because their headless subcommands (glab doctor/review JSON, pm apply) stay as cli doors outside the host.
+paragraph end
+
+section end
+
+section start
+title start
+Section 3: exclusions, stated plainly
+title end
+
+paragraph start
+terminal-multiplexer (zellij) is not embedded and not rewritten - the host launches it as an external screen door, same as today. web-ui stays a browser/wasm surface, linked from the launcher. run-editor migrates last and partially: it has its own editor engine, so it adopts tui-core theme/input/widgets around that engine rather than being rewritten into the screen trait. music-player's audio engine stays its own core-side backend; only its screen unifies.
+paragraph end
+
+section end
+
+section start
+title start
+Section 4: migration phases, in order
+title end
+
+paragraph start
+Phase 1 - foundation beside the current apps: theme.rs, layout helpers, input/keymap, panel/status/key-hints widgets. Rewire the pilots already consuming tui-core (glab geometry/text, fuzzy popup, git-tui text) onto them - behavior unchanged. Phase 2 - runtime + host: app.rs event loop and effect executor, screen trait, `console tui` launcher; package-manager-tui becomes the first hosted screen (its ops already live in core), settings-tui screens second. Phase 3 - picker family: list-picker/table/tree/search widgets harvested, then fuzzy-finder, file-tree, ssh-manager, rss-reader, console-explore, console-screen migrate; per-package loops and key handling deleted as each lands. Phase 4 - forge family: glab-tui and git-tui become hosted screens over forge-client/git-ops (shared-libraries plan), keeping headless doors; code-review follows. Phase 5 - rest and sweep: system-dashboard, music-player screen, run-editor surround; standalone bins thin wrappers; rg sweep for leftover private loops/themes/Command::new in screens (should be zero - screens call core ops only).
+paragraph end
+
+paragraph start
+Acceptance per migrated screen: same visible behavior (existing test suites where they exist - glab e2e, pm-tui tests), small cargo check/test of that crate allowed, theme change in style-engine visibly recolours it with zero screen edits, and its private event loop/keymap/theme files are gone. The gigantic full build stays the owner's to start (standing gate) - migration is verified per crate, never by one big-bang build.
+paragraph end
+
+section end
+
+section start
+title start
+Section 5: open decisions
+title end
+
+paragraph start
+(1) Host home: recommended `console tui` inside the one console binary (cli/console dispatch), not a separate console-tui bin - one box everywhere. (2) console-tui's pipeline widgets: harvest generic widget code into tui-core, leave the shell-command binding where it is; console-tui itself becomes a hosted screen last. (3) Editor surfaces (run-editor, line-editor based inputs): textbox widget in tui-core covers simple inputs; full document editing stays run-editor's engine behind the screen trait.
+paragraph end
+
+section end
