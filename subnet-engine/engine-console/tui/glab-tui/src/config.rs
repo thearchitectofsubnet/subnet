@@ -1401,7 +1401,7 @@ issue_idle_days = 14
 # key = "w"
 # name = "worktree in a tmux window"
 # command = "tmux new-window -c {{{{.RepoPath}}}} 'git worktree add ../pr-{{{{.PrNumber}}}} {{{{.HeadRefName}}}}'"
-"##
+"##.to_string()
     }
 
     pub fn load() -> Self {
@@ -2102,13 +2102,4 @@ page_size = 250
         assert_eq!(parse_color("not-a-color"), None);
     }
 
-    #[test]
-    
-    #[test]
-    
-    #[test]
-    
-    #[test]
-    
-    #[test]
     }
