@@ -1,0 +1,26 @@
+title start
+kind: default
+name: string (subnet-engine/engine-console/tui/console-explore/src/explore/shell_common/string.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/console-explore/src/explore/shell_common/string.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: string.rs
+use console_table::string_truncate;
+
+pub use console_table::string_width;
+
+pub fn truncate_str(text: &mut String, width: usize) {
+    if width == 0 {
+        text.clear();
+    } else {
+        if string_width(text) < width {
+            return;
+        }
+
+        *text = string_truncate(text, width - 1);
+        text.push('…');
+    }
+}
+code end

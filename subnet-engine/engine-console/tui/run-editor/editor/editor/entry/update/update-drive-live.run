@@ -1,0 +1,34 @@
+title start
+kind: default
+name: update-drive-live (subnet-engine/engine-console/tui/run-editor/editor/editor/entry/update/update-drive-live.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/run-editor/editor/editor/entry/update/update-drive-live.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: update-drive-live.rs
+// One job: whether a live progress line is shown. The Racket side keeps the
+// clock and the stderr write (entry/update/update-drive-live.rkt); this side
+// holds the filter. The two keep the same quiet prefixes.
+
+pub const QUIET_PREFIXES: &[&str] = &[
+    "send key",
+    "frame after",
+    "send q",
+    "wait for exit",
+    "editor exited",
+    "output drained",
+    "driver returned",
+    "plain screen",
+    "judging",
+    "diagnosing",
+    "deleting temp",
+    "building report",
+];
+
+/// CONSOLE_LIVE shows everything; otherwise the lines about the editor
+/// driving itself stay quiet.
+pub fn wanted(console_live: bool, msg: &str) -> bool {
+    console_live || !QUIET_PREFIXES.iter().any(|prefix| msg.starts_with(prefix))
+}
+code end

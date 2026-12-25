@@ -1,0 +1,30 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/src/ui
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app_layout.run - converted from app_layout.rs
+comment_navigator.run - converted from comment_navigator.rs
+comment_panel.run - converted from comment_panel.rs
+commit_row.run - converted from commit_row.rs
+diff_side_by_side.run - converted from diff_side_by_side.rs
+diff_unified.run - converted from diff_unified.rs
+diff_view.run - converted from diff_view.rs
+file_list.run - converted from file_list.rs
+file_picker.run - converted from file_picker.rs
+help_popup.run - converted from help_popup.rs
+inline_commit_selector.run - converted from inline_commit_selector.rs
+mod.run - converted from mod.rs
+pr_info_panel.run - converted from pr_info_panel.rs
+row_height.run - converted from row_height.rs
+selector.run - converted from selector.rs
+status_bar.run - converted from status_bar.rs
+styles.run - converted from styles.rs
+submit_modals.run - converted from submit_modals.rs
+summary_popup.run - converted from summary_popup.rs
+text_utils.run - converted from text_utils.rs
+theme_picker.run - converted from theme_picker.rs
+list end

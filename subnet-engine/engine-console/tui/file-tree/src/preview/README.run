@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/src/preview
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+dir_view.run - converted from dir_view.rs
+mod.run - converted from mod.rs
+preview.run - converted from preview.rs
+preview_state.run - converted from preview_state.rs
+preview_transformer.run - converted from preview_transformer.rs
+zero_len_file_view.run - converted from zero_len_file_view.rs
+list end

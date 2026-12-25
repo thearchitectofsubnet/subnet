@@ -1,0 +1,33 @@
+title start
+kind: default
+name: logger (subnet-engine/engine-console/server/secrets-server/src/logger.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/secrets-server/src/logger.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: logger.rs
+use tracing_subscriber::fmt::format::FmtSpan;
+
+pub fn init() {
+    // Use pretty logging in development, JSON in production
+    let env = std::env::var("RUST_ENV").unwrap_or_else(|_| "development".to_string());
+
+    if env == "production" {
+        // JSON format for production (machine-readable, no colors)
+        tracing_subscriber::fmt()
+            .json()
+            .with_ansi(false)
+            .with_current_span(false)
+            .with_target(false)
+            .init();
+    } else {
+        // Pretty format for development (human-readable, with colors)
+        tracing_subscriber::fmt()
+            .with_target(false)
+            .with_thread_ids(false)
+            .with_span_events(FmtSpan::NONE)
+            .init();
+    }
+}
+code end

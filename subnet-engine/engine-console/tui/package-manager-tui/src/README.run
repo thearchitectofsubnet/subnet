@@ -1,0 +1,22 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/package-manager-tui/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+box_frame.run - converted from box_frame.rs
+build.run - converted from build.rs
+defs.run - converted from defs.rs
+install.run - converted from install.rs
+job.run - converted from job.rs
+journal.run - converted from journal.rs
+lib.run - converted from lib.rs
+modes.run - converted from modes.rs
+mouse.run - converted from mouse.rs
+pkgs.run - converted from pkgs.rs
+res.run - converted from res.rs
+theme.run - converted from theme.rs
+views.run - converted from views.rs
+list end

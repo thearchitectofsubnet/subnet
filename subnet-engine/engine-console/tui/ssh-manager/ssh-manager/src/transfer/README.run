@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/ssh-manager/ssh-manager/src/transfer
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+e2e.run - converted from e2e.rs
+mod.run - converted from mod.rs
+pane.run - converted from pane.rs
+screen.run - converted from screen.rs
+worker.run - converted from worker.rs
+list end

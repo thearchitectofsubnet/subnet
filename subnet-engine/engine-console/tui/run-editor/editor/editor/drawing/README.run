@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/run-editor/editor/editor/drawing
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+face-send.run - converted from face-send.rs
+folds.run - converted from folds.rs
+indent-guides.run - converted from indent-guides.rs
+screen-diff.run - converted from screen-diff.rs
+screen-grid.run - converted from screen-grid.rs
+screen-width.run - converted from screen-width.rs
+screen.run - converted from screen.rs
+list end

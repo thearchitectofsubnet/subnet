@@ -1,0 +1,15 @@
+title start
+kind: default
+name: pkgs (subnet-engine/engine-console/tui/package-manager-tui/src/pkgs.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/package-manager-tui/src/pkgs.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: pkgs.rs
+//! Thin adapter: the package read model lives in core
+//! `package-manager` (`entry::pkg_read_model`) since the dedupe phase;
+//! this module re-exports it so every `pkgs::` call site stays put.
+
+pub use package_manager::entry::pkg_read_model::*;
+code end

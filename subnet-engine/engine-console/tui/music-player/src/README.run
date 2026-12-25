@@ -1,0 +1,48 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/music-player/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+archive.run - converted from archive.rs
+artwork.run - converted from artwork.rs
+audio.run - converted from audio.rs
+cast.run - converted from cast.rs
+cli.run - converted from cli.rs
+client.run - converted from client.rs
+cover.run - converted from cover.rs
+covers.run - converted from covers.rs
+daemon.run - converted from daemon.rs
+deletion.run - converted from deletion.rs
+engine.run - converted from engine.rs
+import_config.run - converted from import_config.rs
+imports.run - converted from imports.rs
+lib.run - converted from lib.rs
+library.run - converted from library.rs
+llm.run - converted from llm.rs
+local.run - converted from local.rs
+loudness.run - converted from loudness.rs
+main.run - converted from main.rs
+media_controls.run - converted from media_controls.rs
+metadata.run - converted from metadata.rs
+model.run - converted from model.rs
+platform.run - converted from platform.rs
+plugin.run - converted from plugin.rs
+queue_edit.run - converted from queue_edit.rs
+relay.run - converted from relay.rs
+settings.run - converted from settings.rs
+source.run - converted from source.rs
+spectrum.run - converted from spectrum.rs
+spectrum_view.run - converted from spectrum_view.rs
+store.run - converted from store.rs
+streams.run - converted from streams.rs
+subprocess.run - converted from subprocess.rs
+theme.run - converted from theme.rs
+tmux.run - converted from tmux.rs
+tui.run - converted from tui.rs
+video.run - converted from video.rs
+wire.run - converted from wire.rs
+youtube.run - converted from youtube.rs
+list end

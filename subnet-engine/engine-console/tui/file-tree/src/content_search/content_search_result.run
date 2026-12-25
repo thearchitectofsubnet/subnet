@@ -1,0 +1,28 @@
+title start
+kind: default
+name: content search result (subnet-engine/engine-console/tui/file-tree/src/content_search/content_search_result.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/file-tree/src/content_search/content_search_result.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: content_search_result.rs
+/// result of a full text search
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum ContentSearchResult {
+    /// the needle has been found at the given pos
+    Found { pos: usize },
+
+    /// the needle hasn't been found
+    NotFound, // no match
+
+    /// the file wasn't searched because it's binary or too big
+    NotSuitable,
+}
+
+impl ContentSearchResult {
+    pub fn is_found(self) -> bool {
+        matches!(self, Self::Found { .. })
+    }
+}
+code end

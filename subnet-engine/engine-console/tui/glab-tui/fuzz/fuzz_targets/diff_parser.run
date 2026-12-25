@@ -1,0 +1,19 @@
+title start
+kind: default
+name: diff parser (subnet-engine/engine-console/tui/glab-tui/fuzz/fuzz_targets/diff_parser.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/glab-tui/fuzz/fuzz_targets/diff_parser.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: diff_parser.rs
+#![no_main]
+
+use glab_tui_crate::app::DiffView;
+use libfuzzer_sys::fuzz_target;
+
+fuzz_target!(|data: &[u8]| {
+    let raw_diff = String::from_utf8_lossy(data).into_owned();
+    DiffView::new(0, String::new(), raw_diff);
+});
+code end

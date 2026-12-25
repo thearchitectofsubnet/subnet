@@ -1,0 +1,30 @@
+title start
+kind: default
+name: display context (subnet-engine/engine-console/tui/file-tree/src/app/display_context.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/file-tree/src/app/display_context.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: display_context.rs
+use {
+    super::*,
+    crate::{
+        display::Screen,
+        skin::PanelSkin,
+    },
+    termimad::Area,
+};
+
+/// short lived wrapping of a few things which are needed for displaying
+/// panels
+pub struct DisplayContext<'c> {
+    pub count: usize,
+    pub active: bool,
+    pub screen: Screen,
+    pub state_area: Area,
+    pub panel_skin: &'c PanelSkin,
+    pub app_state: &'c AppState,
+    pub con: &'c AppContext,
+}
+code end

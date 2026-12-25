@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/run-editor/editor/editor/machine
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cancel.run - converted from cancel.rs
+directories-shared.run - converted from directories-shared.rs
+http.run - converted from http.rs
+locks.run - converted from locks.rs
+run.run - converted from run.rs
+small.run - converted from small.rs
+stop-switch.run - converted from stop-switch.rs
+terminal.run - converted from terminal.rs
+list end

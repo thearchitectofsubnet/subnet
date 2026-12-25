@@ -1,0 +1,22 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/run-editor/editor/editor/entry/update
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+update-build.run - converted from update-build.rs
+update-drive-docs.run - converted from update-drive-docs.rs
+update-drive-live.run - converted from update-drive-live.rs
+update-drive-pty.run - converted from update-drive-pty.rs
+update-drive-record.run - converted from update-drive-record.rs
+update-drive-run.run - converted from update-drive-run.rs
+update-drive-why.run - converted from update-drive-why.rs
+update-drive.run - converted from update-drive.rs
+update-evidence.run - converted from update-evidence.rs
+update-module.run - converted from update-module.rs
+update-screen.run - converted from update-screen.rs
+update-table.run - converted from update-table.rs
+update.run - converted from update.rs
+list end

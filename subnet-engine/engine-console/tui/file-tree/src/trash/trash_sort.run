@@ -1,0 +1,30 @@
+title start
+kind: default
+name: trash sort (subnet-engine/engine-console/tui/file-tree/src/trash/trash_sort.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/file-tree/src/trash/trash_sort.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: trash_sort.rs
+use {
+    super::*,
+    crate::tree::*,
+    trash::TrashItem,
+};
+
+/// Sort trash items according to the current tree options.
+pub fn sort(
+    items: &mut [TrashItem],
+    tree_options: &TreeOptions,
+) {
+    info!("sorting itemsi by {:?}", tree_options.sort);
+    match tree_options.sort {
+        Sort::Date => items.sort_by_key(|item| std::cmp::Reverse(item.time_deleted)),
+        Sort::Size => {
+            items.sort_by_key(|item| std::cmp::Reverse(item_unified_size(item).unwrap_or(0)))
+        }
+        _ => items.sort_by_key(|item| (item.name.clone(), item.original_parent.clone())),
+    }
+}
+code end

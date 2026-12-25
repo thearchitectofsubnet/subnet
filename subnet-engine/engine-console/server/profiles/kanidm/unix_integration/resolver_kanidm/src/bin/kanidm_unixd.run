@@ -1,0 +1,30 @@
+title start
+kind: default
+name: kanidm unixd (subnet-engine/engine-console/server/profiles/kanidm/unix_integration/resolver_kanidm/src/bin/kanidm_unixd.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/unix_integration/resolver_kanidm/src/bin/kanidm_unixd.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: kanidm_unixd.rs
+#![deny(warnings)]
+#![warn(unused_extern_crates)]
+#![deny(clippy::todo)]
+#![deny(clippy::unimplemented)]
+#![deny(clippy::unwrap_used)]
+#![deny(clippy::expect_used)]
+#![deny(clippy::panic)]
+#![deny(clippy::unreachable)]
+#![deny(clippy::await_holding_lock)]
+#![deny(clippy::needless_pass_by_value)]
+#![deny(clippy::trivially_copy_pass_by_ref)]
+
+use kanidm_flavour::Msg;
+use std::process::ExitCode;
+
+// #[tokio::main(flavor = "current_thread")]
+#[tokio::main(flavor = "multi_thread", worker_threads = 2)]
+async fn main() -> ExitCode {
+    sparkle_resolver_common::cli::resolver::main(Msg::default()).await
+}
+code end

@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/kanidm/server/lib/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+entry.run - converted from entry.rs
+event.run - converted from event.rs
+filter.run - converted from filter.rs
+lib.run - converted from lib.rs
+macros.run - converted from macros.rs
+modify.run - converted from modify.rs
+schema.run - converted from schema.rs
+status.run - converted from status.rs
+testkit.run - converted from testkit.rs
+time.run - converted from time.rs
+utils.run - converted from utils.rs
+value.run - converted from value.rs
+list end

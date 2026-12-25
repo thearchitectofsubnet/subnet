@@ -1,0 +1,20 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/code-review/src/forge/gitea/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/src/forge/gitea/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Gitea backend, driven by the `tea` CLI.
+//!
+//! Serves Gitea and Forgejo (including Codeberg) through the same backend:
+//! Forgejo serves a compatible REST v1 API, and `tea` talks to both. Host
+//! claiming lives in [`tea::is_gitea_host`].
+
+pub mod models;
+pub mod tea;
+
+pub use tea::GiteaTeaBackend;
+code end

@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/kanidm/server/core/src/actors
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+internal.run - converted from internal.rs
+mod.run - converted from mod.rs
+models.run - converted from models.rs
+read_action.run - converted from read_action.rs
+v1_read.run - converted from v1_read.rs
+v1_scim.run - converted from v1_scim.rs
+v1_write.run - converted from v1_write.rs
+write_action.run - converted from write_action.rs
+list end

@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/src/icon
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+font.run - converted from font.rs
+icon_plugin.run - converted from icon_plugin.rs
+mod.run - converted from mod.rs
+list end

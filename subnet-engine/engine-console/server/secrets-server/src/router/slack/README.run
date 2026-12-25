@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/secrets-server/src/router/slack
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+duration.run - converted from duration.rs
+mod.run - converted from mod.rs
+signature.run - converted from signature.rs
+whisper_command.run - converted from whisper_command.rs
+list end

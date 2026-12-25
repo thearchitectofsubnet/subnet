@@ -1,0 +1,31 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/system-dashboard/src/monitors
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+agenda.run - converted from agenda.rs
+connections.run - converted from connections.rs
+cpu.run - converted from cpu.rs
+crypto.run - converted from crypto.rs
+disk.run - converted from disk.rs
+doctor.run - converted from doctor.rs
+files.run - converted from files.rs
+fs_tasks.run - converted from fs_tasks.rs
+github.run - converted from github.rs
+gpu.run - converted from gpu.rs
+history.run - converted from history.rs
+memory.run - converted from memory.rs
+mod.run - converted from mod.rs
+network.run - converted from network.rs
+news.run - converted from news.rs
+obsidian.run - converted from obsidian.rs
+processes.run - converted from processes.rs
+services.run - converted from services.rs
+state_store.run - converted from state_store.rs
+system_info.run - converted from system_info.rs
+tasks.run - converted from tasks.rs
+weather.run - converted from weather.rs
+list end

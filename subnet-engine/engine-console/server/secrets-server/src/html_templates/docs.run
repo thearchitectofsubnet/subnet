@@ -1,0 +1,19 @@
+title start
+kind: default
+name: docs (subnet-engine/engine-console/server/secrets-server/src/html_templates/docs.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/secrets-server/src/html_templates/docs.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: docs.rs
+use askama_axum::Template;
+
+use super::seo::SeoMeta;
+
+#[derive(Template)]
+#[template(path = "docs_secrets.html")]
+pub struct DocsSecretsHtml {
+    pub seo: SeoMeta,
+}
+code end

@@ -1,0 +1,47 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/glab-tui/tests/e2e
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+api_graphql.run - converted from api_graphql.rs
+api_lists.run - converted from api_lists.rs
+api_requests.run - converted from api_requests.rs
+branch_selector.run - converted from branch_selector.rs
+cli_contract.run - converted from cli_contract.rs
+config.run - converted from config.rs
+custom_keybindings.run - converted from custom_keybindings.rs
+dashboard.run - converted from dashboard.rs
+diff_local_checkout.run - converted from diff_local_checkout.rs
+edit_people.run - converted from edit_people.rs
+environments.run - converted from environments.rs
+filter_presets.run - converted from filter_presets.rs
+gitlab_merge.run - converted from gitlab_merge.rs
+group_scope_actions.run - converted from group_scope_actions.rs
+job_trace.run - converted from job_trace.rs
+keybindings.run - converted from keybindings.rs
+layout.run - converted from layout.rs
+list_tab.run - converted from list_tab.rs
+main.run - converted from main.rs
+merge_dialog.run - converted from merge_dialog.rs
+modal_notices.run - converted from modal_notices.rs
+open_cli.run - converted from open_cli.rs
+pagination.run - converted from pagination.rs
+pipelines.run - converted from pipelines.rs
+pr_diff_fallback.run - converted from pr_diff_fallback.rs
+pr_review_state.run - converted from pr_review_state.rs
+rest_mutations.run - converted from rest_mutations.rs
+review_cli.run - converted from review_cli.rs
+review_threads.run - converted from review_threads.rs
+runners.run - converted from runners.rs
+secondary_tabs.run - converted from secondary_tabs.rs
+stacked_prs.run - converted from stacked_prs.rs
+state_filter.run - converted from state_filter.rs
+switch_repo.run - converted from switch_repo.rs
+tabs.run - converted from tabs.rs
+todos.run - converted from todos.rs
+unhandled_calls.run - converted from unhandled_calls.rs
+viewed_files.run - converted from viewed_files.rs
+list end

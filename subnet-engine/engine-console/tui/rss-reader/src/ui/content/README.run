@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/rss-reader/src/ui/content
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+article_detail.run - converted from article_detail.rs
+article_list.run - converted from article_list.rs
+category_view.run - converted from category_view.rs
+footer.run - converted from footer.rs
+helpers.run - converted from helpers.rs
+layouts.run - converted from layouts.rs
+mod.run - converted from mod.rs
+saved_sidebar.run - converted from saved_sidebar.rs
+sidebar.run - converted from sidebar.rs
+utils.run - converted from utils.rs
+list end

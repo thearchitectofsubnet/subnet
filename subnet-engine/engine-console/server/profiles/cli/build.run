@@ -1,0 +1,30 @@
+title start
+kind: default
+name: build (subnet-engine/engine-console/server/profiles/cli/build.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/cli/build.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: build.rs
+//! Embeds the short git SHA so `profiles version` can report exactly which commit
+//! produced the binary. Falls back to "unknown" outside a git checkout (e.g. a
+//! source tarball), which must never fail the build.
+
+use std::process::Command;
+
+fn main() {
+    let sha = Command::new("git")
+        .args(["rev-parse", "--short", "HEAD"])
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "unknown".to_owned());
+
+    println!("cargo:rustc-env=PROFILES_GIT_SHA={sha}");
+    println!("cargo:rerun-if-changed=../.git/HEAD");
+}
+code end

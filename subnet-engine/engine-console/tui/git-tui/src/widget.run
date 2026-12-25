@@ -1,0 +1,18 @@
+title start
+kind: default
+name: widget (subnet-engine/engine-console/tui/git-tui/src/widget.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/git-tui/src/widget.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: widget.rs
+pub mod branch_detail;
+pub mod commit_detail;
+pub mod commit_list;
+pub mod commit_user_command;
+pub mod file_tree;
+pub mod ref_list;
+pub mod tag_detail;
+pub mod uncommitted;
+code end

@@ -1,0 +1,18 @@
+title start
+kind: default
+name: a BACKSLASH b (subnet-engine/engine-console/tui/code-review/e2e/data/github/special_char_paths/contents/src/a_BACKSLASH_b.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/data/github/special_char_paths/contents/src/a_BACKSLASH_b.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: a_BACKSLASH_b.rs
+l1
+l2
+l3
+l4
+l5
+l6
+l7
+l8
+code end

@@ -1,0 +1,24 @@
+title start
+kind: default
+name: file name to icon name map (subnet-engine/engine-console/tui/file-tree/resources/icons/vscode/data/file_name_to_icon_name_map.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/file-tree/resources/icons/vscode/data/file_name_to_icon_name_map.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: file_name_to_icon_name_map.rs
+[
+    ( ".scalafix.conf"             , "file_type_config" ),
+    ( ".scalafmt.conf"             , "file_type_config" ),
+    ( "build.properties"           , "file_type_config" ),
+    ( "eslint.config.cjs"          , "file_type_eslint" ),
+    ( "eslint.config.js"           , "file_type_eslint" ),
+    ( "eslint.config.mjs"          , "file_type_eslint" ),
+    ( "license"                    , "file_type_license"),
+    ( "package-lock.json"          , "file_type_npm"    ),
+    ( "package.json"               , "file_type_npm"    ),
+    ( "readme"                     , "file_type_text"   ),
+    ( "todo"                       , "file_type_todo"   ),
+    ( "jenkinsfile"                , "file_type_jenkins"),
+]
+code end

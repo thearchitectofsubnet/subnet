@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/glab-tui/src/backend
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bounded_output.run - converted from bounded_output.rs
+capabilities.run - converted from capabilities.rs
+cli_args.run - converted from cli_args.rs
+cli_runner.run - converted from cli_runner.rs
+gh.run - converted from gh.rs
+glab.run - converted from glab.rs
+local_git.run - converted from local_git.rs
+logged_command.run - converted from logged_command.rs
+mod.run - converted from mod.rs
+rate_limit.run - converted from rate_limit.rs
+subprocess.run - converted from subprocess.rs
+list end

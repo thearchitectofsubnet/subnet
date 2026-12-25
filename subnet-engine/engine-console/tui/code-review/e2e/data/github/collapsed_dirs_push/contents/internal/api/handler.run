@@ -1,0 +1,11 @@
+title start
+kind: default
+name: handler (subnet-engine/engine-console/tui/code-review/e2e/data/github/collapsed_dirs_push/contents/internal/api/handler.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/data/github/collapsed_dirs_push/contents/internal/api/handler.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: handler.rs
+// handler v2
+code end

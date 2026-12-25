@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/music-player/src/spectrum_view
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+axis.run - converted from axis.rs
+braille.run - converted from braille.rs
+fire.run - converted from fire.rs
+radial.run - converted from radial.rs
+ridge.run - converted from ridge.rs
+smooth.run - converted from smooth.rs
+sparks.run - converted from sparks.rs
+squares.run - converted from squares.rs
+stereo.run - converted from stereo.rs
+trail.run - converted from trail.rs
+list end

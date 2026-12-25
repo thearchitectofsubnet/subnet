@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/src/skin
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app_skin.run - converted from app_skin.rs
+cli_mad_skin.run - converted from cli_mad_skin.rs
+ext_colors.run - converted from ext_colors.rs
+help_mad_skin.run - converted from help_mad_skin.rs
+mod.run - converted from mod.rs
+panel_skin.run - converted from panel_skin.rs
+purpose_mad_skin.run - converted from purpose_mad_skin.rs
+roles.run - converted from roles.rs
+status_mad_skin.run - converted from status_mad_skin.rs
+style_map.run - converted from style_map.rs
+list end

@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/kanidm/server/lib/src/server/keys/internal
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+jwe_a128_gcm.run - converted from jwe_a128_gcm.rs
+jwe_a256_gcm.run - converted from jwe_a256_gcm.rs
+list end

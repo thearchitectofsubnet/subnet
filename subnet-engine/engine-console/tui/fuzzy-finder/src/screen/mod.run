@@ -1,0 +1,24 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/fuzzy-finder/src/screen/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/fuzzy-finder/src/screen/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod action_picker;
+pub mod colors;
+pub mod constants;
+pub mod help_panel;
+pub mod input;
+pub mod keybindings;
+pub mod layout;
+pub mod logo;
+pub mod missing_requirements_popup;
+pub mod preview;
+pub mod remote_control;
+pub mod result_item;
+pub mod results;
+pub mod status_bar;
+code end

@@ -1,0 +1,40 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/server/profiles/cli/src/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/cli/src/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+//! profiles — one laptop, many profiles.
+
+use std::process::ExitCode;
+
+use clap::Parser;
+
+use profiles::app::App;
+use profiles::cli::Cli;
+
+fn main() -> ExitCode {
+    let cli = Cli::parse();
+
+    let mut app = match App::new(&cli.global) {
+        Ok(app) => app,
+        Err(e) => {
+            eprintln!("profiles: {e:#}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    match profiles::commands::dispatch(&mut app, &cli.command) {
+        Ok(code) => ExitCode::from(u8::try_from(code).unwrap_or(1)),
+        Err(e) => {
+            // `{:#}` prints the whole anyhow context chain, which is where the
+            // "run this instead" hints live.
+            eprintln!("profiles: {e:#}");
+            ExitCode::FAILURE
+        }
+    }
+}
+code end

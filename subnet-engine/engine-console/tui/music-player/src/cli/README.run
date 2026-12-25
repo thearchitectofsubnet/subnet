@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/music-player/src/cli
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+api_address.run - converted from api_address.rs
+archive_progress.run - converted from archive_progress.rs
+mcp.run - converted from mcp.rs
+plugins.run - converted from plugins.rs
+list end

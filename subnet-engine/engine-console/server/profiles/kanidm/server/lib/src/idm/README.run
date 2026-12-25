@@ -1,0 +1,30 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/kanidm/server/lib/src/idm
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+account.run - converted from account.rs
+account_signup.run - converted from account_signup.rs
+accountpolicy.run - converted from accountpolicy.rs
+application.run - converted from application.rs
+applinks.run - converted from applinks.rs
+audit.run - converted from audit.rs
+authentication.run - converted from authentication.rs
+credupdatesession.run - converted from credupdatesession.rs
+delayed.run - converted from delayed.rs
+event.run - converted from event.rs
+group.run - converted from group.rs
+identityverification.run - converted from identityverification.rs
+ldap.run - converted from ldap.rs
+mod.run - converted from mod.rs
+oauth2.run - converted from oauth2.rs
+oauth2_client.run - converted from oauth2_client.rs
+radius.run - converted from radius.rs
+reauth.run - converted from reauth.rs
+scim.run - converted from scim.rs
+server.run - converted from server.rs
+serviceaccount.run - converted from serviceaccount.rs
+list end

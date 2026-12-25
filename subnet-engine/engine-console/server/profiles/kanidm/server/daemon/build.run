@@ -1,0 +1,52 @@
+title start
+kind: default
+name: build (subnet-engine/engine-console/server/profiles/kanidm/server/daemon/build.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/server/daemon/build.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: build.rs
+#![allow(dead_code)]
+
+use std::{env, path::PathBuf};
+
+use clap::{Args, CommandFactory, Parser, Subcommand};
+use clap_complete::{generate_to, Shell};
+
+include!("src/opt.rs");
+
+fn main() {
+    profiles::apply_profile();
+
+    println!("cargo:rerun-if-changed=build.rs");
+    println!("cargo:rerun-if-env-changed=OUT_DIR");
+    println!("cargo:rerun-if-changed=src/opt.rs");
+    let outdir = match env::var_os("OUT_DIR") {
+        None => return,
+        Some(outdir) => outdir,
+    };
+
+    // Will be the form /Volumes/ramdisk/rs/debug/build/kanidm-8aadc4b0821e9fe7/out
+    // We want to get to /Volumes/ramdisk/rs/debug/completions
+    let comp_dir = PathBuf::from(outdir)
+        .ancestors()
+        .nth(2)
+        .map(|p| p.join("completions"))
+        .expect("Unable to process completions path");
+
+    if !comp_dir.exists() {
+        std::fs::create_dir(&comp_dir).expect("Unable to create completions dir");
+    }
+
+    for shell in [Shell::Bash, Shell::Elvish, Shell::Fish, Shell::Zsh] {
+        generate_to(
+            shell,
+            &mut KanidmdParser::command(),
+            "profiles-identityd",
+            comp_dir.clone(),
+        )
+        .ok();
+    }
+}
+code end

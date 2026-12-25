@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/console-explore/src/explore_regex
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app.run - converted from app.rs
+colors.run - converted from colors.rs
+command.run - converted from command.rs
+mod.run - converted from mod.rs
+quick_ref.run - converted from quick_ref.rs
+ui.run - converted from ui.rs
+list end

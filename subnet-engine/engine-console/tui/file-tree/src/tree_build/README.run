@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/src/tree_build
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bid.run - converted from bid.rs
+bline.run - converted from bline.rs
+build_report.run - converted from build_report.rs
+builder.run - converted from builder.rs
+mod.run - converted from mod.rs
+list end

@@ -1,0 +1,49 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/src/app/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+change_status_tests.run - converted from change_status_tests.rs
+comment_navigation_tests.run - converted from comment_navigation_tests.rs
+comment_readline_tests.run - converted from comment_readline_tests.rs
+commit_scoped_comment_tests.run - converted from commit_scoped_comment_tests.rs
+commit_selection_tests.run - converted from commit_selection_tests.rs
+decoration_skip_tests.run - converted from decoration_skip_tests.rs
+default_keys_tests.run - converted from default_keys_tests.rs
+diff_reload_tests.run - converted from diff_reload_tests.rs
+diff_search_tests.run - converted from diff_search_tests.rs
+diff_source_tests.run - converted from diff_source_tests.rs
+diff_watch_tests.run - converted from diff_watch_tests.rs
+dispatch_tests.run - converted from dispatch_tests.rs
+expand_gap_tests.run - converted from expand_gap_tests.rs
+file_filter_tests.run - converted from file_filter_tests.rs
+file_picker_tests.run - converted from file_picker_tests.rs
+file_session_identity_tests.run - converted from file_session_identity_tests.rs
+find_source_line_tests.run - converted from find_source_line_tests.rs
+generated_tests.run - converted from generated_tests.rs
+hunk_jump_align_tests.run - converted from hunk_jump_align_tests.rs
+locked_comment_tests.run - converted from locked_comment_tests.rs
+mod.run - converted from mod.rs
+paste_comment_tests.run - converted from paste_comment_tests.rs
+persistence_merge_tests.run - converted from persistence_merge_tests.rs
+pr_identity_tests.run - converted from pr_identity_tests.rs
+pr_info_tests.run - converted from pr_info_tests.rs
+redraw_tests.run - converted from redraw_tests.rs
+render_perf_tests.run - converted from render_perf_tests.rs
+sbs_comment_side_tests.run - converted from sbs_comment_side_tests.rs
+scroll_behavior_tests.run - converted from scroll_behavior_tests.rs
+scroll_tests.run - converted from scroll_tests.rs
+sessions_resume_tests.run - converted from sessions_resume_tests.rs
+sessions_tab_delete_tests.run - converted from sessions_tab_delete_tests.rs
+single_file_view_tests.run - converted from single_file_view_tests.rs
+stage_marks_tests.run - converted from stage_marks_tests.rs
+submit_flow_tests.run - converted from submit_flow_tests.rs
+target_selector_tests.run - converted from target_selector_tests.rs
+theme_picker_tests.run - converted from theme_picker_tests.rs
+tree_tests.run - converted from tree_tests.rs
+visual_selection_tests.run - converted from visual_selection_tests.rs
+worktree_rows_tests.run - converted from worktree_rows_tests.rs
+list end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/rss-reader/src/sync
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+apply.run - converted from apply.rs
+client.run - converted from client.rs
+freshrss.run - converted from freshrss.rs
+mod.run - converted from mod.rs
+secret.run - converted from secret.rs
+list end

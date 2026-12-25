@@ -1,0 +1,25 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/cli/src/profile
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+aws.run - converted from aws.rs
+azure.run - converted from azure.rs
+coder.run - converted from coder.rs
+emit.run - converted from emit.rs
+folder.run - converted from folder.rs
+git.run - converted from git.rs
+github.run - converted from github.rs
+gpg.run - converted from gpg.rs
+k9s.run - converted from k9s.rs
+kube.run - converted from kube.rs
+mod.run - converted from mod.rs
+scaffold.run - converted from scaffold.rs
+skeleton.run - converted from skeleton.rs
+ssh.run - converted from ssh.rs
+terraform.run - converted from terraform.rs
+vscode.run - converted from vscode.rs
+list end

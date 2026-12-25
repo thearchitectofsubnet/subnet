@@ -1,0 +1,15 @@
+title start
+kind: default
+name: text fit (subnet-engine/engine-console/tui/git-tui/src/text_fit.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/git-tui/src/text_fit.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: text_fit.rs
+//! Text fitting lives in tui-core now (shared by every TUI package);
+//! this module re-exports it so existing `crate::text_fit::` call sites
+//! keep working unchanged.
+
+pub use tui_core::text::*;
+code end

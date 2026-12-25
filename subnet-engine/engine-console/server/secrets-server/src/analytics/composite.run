@@ -1,0 +1,32 @@
+title start
+kind: default
+name: composite (subnet-engine/engine-console/server/secrets-server/src/analytics/composite.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/secrets-server/src/analytics/composite.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: composite.rs
+use std::sync::Arc;
+
+use super::AnalyticsTracker;
+
+#[derive(Debug)]
+pub struct CompositeTracker {
+    trackers: Vec<Arc<dyn AnalyticsTracker>>,
+}
+
+impl CompositeTracker {
+    pub fn new(trackers: Vec<Arc<dyn AnalyticsTracker>>) -> Self {
+        Self { trackers }
+    }
+}
+
+impl AnalyticsTracker for CompositeTracker {
+    fn track(&self, event: &str, source: &str, props: serde_json::Value) {
+        for tracker in &self.trackers {
+            tracker.track(event, source, props.clone());
+        }
+    }
+}
+code end

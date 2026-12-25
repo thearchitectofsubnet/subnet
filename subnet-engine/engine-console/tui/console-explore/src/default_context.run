@@ -1,0 +1,30 @@
+title start
+kind: default
+name: default context (subnet-engine/engine-console/tui/console-explore/src/default_context.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/console-explore/src/default_context.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: default_context.rs
+use crate::explore::Explore;
+use crate::explore_config::ExploreConfigCommand;
+use crate::explore_regex::ExploreRegex;
+use console_protocol::engine::{EngineState, StateWorkingSet};
+
+pub fn add_explore_context(mut engine_state: EngineState) -> EngineState {
+    let delta = {
+        let mut working_set = StateWorkingSet::new(&engine_state);
+        working_set.add_decl(Box::new(Explore));
+        working_set.add_decl(Box::new(ExploreRegex));
+        working_set.add_decl(Box::new(ExploreConfigCommand));
+        working_set.render()
+    };
+
+    if let Err(err) = engine_state.merge_delta(delta) {
+        eprintln!("Error creating explore command context: {err:?}");
+    }
+
+    engine_state
+}
+code end

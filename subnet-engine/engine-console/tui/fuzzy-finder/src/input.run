@@ -1,0 +1,28 @@
+title start
+kind: default
+name: input (subnet-engine/engine-console/tui/fuzzy-finder/src/input.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/fuzzy-finder/src/input.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: input.rs
+use crate::{action::Action, utils::input::InputRequest};
+
+pub fn convert_action_to_input_request(
+    action: &Action,
+) -> Option<InputRequest> {
+    match action {
+        Action::AddInputChar(c) => Some(InputRequest::InsertChar(*c)),
+        Action::DeletePrevChar => Some(InputRequest::DeletePrevChar),
+        Action::DeletePrevWord => Some(InputRequest::DeletePrevWord),
+        Action::DeleteNextChar => Some(InputRequest::DeleteNextChar),
+        Action::DeleteLine => Some(InputRequest::DeleteLine),
+        Action::GoToPrevChar => Some(InputRequest::GoToPrevChar),
+        Action::GoToNextChar => Some(InputRequest::GoToNextChar),
+        Action::GoToInputStart => Some(InputRequest::GoToStart),
+        Action::GoToInputEnd => Some(InputRequest::GoToEnd),
+        _ => None,
+    }
+}
+code end

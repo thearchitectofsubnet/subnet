@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/src/conf
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+conf.run - converted from conf.rs
+default.run - converted from default.rs
+default_flags.run - converted from default_flags.rs
+file_size.run - converted from file_size.rs
+format.run - converted from format.rs
+import.run - converted from import.rs
+mod.run - converted from mod.rs
+special_handling_conf.run - converted from special_handling_conf.rs
+verb_conf.run - converted from verb_conf.rs
+list end

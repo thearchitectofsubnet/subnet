@@ -1,0 +1,26 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/kanidm/server/testkit/tests/testkit
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+apidocs.run - converted from apidocs.rs
+domain.run - converted from domain.rs
+group.run - converted from group.rs
+http_manifest.run - converted from http_manifest.rs
+https_middleware.run - converted from https_middleware.rs
+identity_verification_tests.run - converted from identity_verification_tests.rs
+integration.run - converted from integration.rs
+ip_addr_extractors.run - converted from ip_addr_extractors.rs
+ldap_basic.run - converted from ldap_basic.rs
+mod.run - converted from mod.rs
+oauth2_test.run - converted from oauth2_test.rs
+person.run - converted from person.rs
+proto_v1_test.run - converted from proto_v1_test.rs
+scim_test.run - converted from scim_test.rs
+service_account.run - converted from service_account.rs
+system.run - converted from system.rs
+unix.run - converted from unix.rs
+list end

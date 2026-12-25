@@ -1,0 +1,30 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cli.run - converted from cli.rs
+comment_vim.run - converted from comment_vim.rs
+editor.run - converted from editor.rs
+error.run - converted from error.rs
+generated.run - converted from generated.rs
+handler.run - converted from handler.rs
+hash.run - converted from hash.rs
+lib.run - converted from lib.rs
+main.run - converted from main.rs
+process.run - converted from process.rs
+profile.run - converted from profile.rs
+resume.run - converted from resume.rs
+review_cli.run - converted from review_cli.rs
+review_store.run - converted from review_store.rs
+skill.run - converted from skill.rs
+slug.run - converted from slug.rs
+terminal_state.run - converted from terminal_state.rs
+text_edit.run - converted from text_edit.rs
+tuicrignore.run - converted from tuicrignore.rs
+update.run - converted from update.rs
+word_diff.run - converted from word_diff.rs
+list end

@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+azure_self_hosted.run - converted from azure_self_hosted.rs
+empty_revision_startup.run - converted from empty_revision_startup.rs
+forge_remote_formats.run - converted from forge_remote_formats.rs
+git_rename_ui.run - converted from git_rename_ui.rs
+neutral_remote_hosts.run - converted from neutral_remote_hosts.rs
+paste_comment.run - converted from paste_comment.rs
+single_revision_startup.run - converted from single_revision_startup.rs
+start_line.run - converted from start_line.rs
+user_syntaxes.run - converted from user_syntaxes.rs
+user_syntaxes_invalid.run - converted from user_syntaxes_invalid.rs
+worktree_rows_startup.run - converted from worktree_rows_startup.rs
+list end

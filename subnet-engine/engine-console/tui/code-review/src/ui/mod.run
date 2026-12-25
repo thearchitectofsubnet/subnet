@@ -1,0 +1,32 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/code-review/src/ui/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/src/ui/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod app_layout;
+pub mod comment_navigator;
+pub mod comment_panel;
+pub mod commit_row;
+pub mod diff_side_by_side;
+pub mod diff_unified;
+pub mod diff_view;
+pub mod file_list;
+pub mod file_picker;
+pub mod help_popup;
+pub mod inline_commit_selector;
+pub mod pr_info_panel;
+pub mod row_height;
+pub mod selector;
+pub mod status_bar;
+pub mod styles;
+pub mod submit_modals;
+pub mod summary_popup;
+pub mod text_utils;
+pub mod theme_picker;
+
+pub use app_layout::render;
+code end

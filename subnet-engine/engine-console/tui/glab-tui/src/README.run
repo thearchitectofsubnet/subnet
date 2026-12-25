@@ -1,0 +1,42 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/glab-tui/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app.run - converted from app.rs
+cli.run - converted from cli.rs
+column_order.run - converted from column_order.rs
+command_log.run - converted from command_log.rs
+config.run - converted from config.rs
+configure_view.run - converted from configure_view.rs
+custom_commands.run - converted from custom_commands.rs
+dashboard.run - converted from dashboard.rs
+desktop_notification.run - converted from desktop_notification.rs
+editor.run - converted from editor.rs
+effect.run - converted from effect.rs
+entity_editor.run - converted from entity_editor.rs
+entry.run - converted from entry.rs
+event.run - converted from event.rs
+fetch.run - converted from fetch.rs
+form.run - converted from form.rs
+git_helpers.run - converted from git_helpers.rs
+keybinding.run - converted from keybinding.rs
+keymap.run - converted from keymap.rs
+lib.run - converted from lib.rs
+local_checkout.run - converted from local_checkout.rs
+main.run - converted from main.rs
+notice.run - converted from notice.rs
+path_glob.run - converted from path_glob.rs
+pipeline_descent.run - converted from pipeline_descent.rs
+pipeline_watch.run - converted from pipeline_watch.rs
+review_submit.run - converted from review_submit.rs
+scope.run - converted from scope.rs
+syntax.run - converted from syntax.rs
+tab.run - converted from tab.rs
+tab_fetches.run - converted from tab_fetches.rs
+templates.run - converted from templates.rs
+word_diff.run - converted from word_diff.rs
+list end

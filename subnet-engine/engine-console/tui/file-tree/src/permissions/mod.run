@@ -1,0 +1,24 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/file-tree/src/permissions/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/file-tree/src/permissions/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//////////////////// UNIX
+
+#[cfg(not(any(target_family = "windows", target_os = "android")))]
+pub mod permissions_unix;
+
+#[cfg(not(any(target_family = "windows", target_os = "android")))]
+pub use permissions_unix::*;
+
+//////////////////// WINDOWS
+
+#[cfg(windows)]
+pub fn supported() -> bool {
+    false
+}
+code end

@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/resources/icons/nerdfont/data
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+double_extension_to_icon_name_map.run - converted from double_extension_to_icon_name_map.rs
+extension_to_icon_name_map.run - converted from extension_to_icon_name_map.rs
+file_name_to_icon_name_map.run - converted from file_name_to_icon_name_map.rs
+icon_name_to_icon_code_point_map.run - converted from icon_name_to_icon_code_point_map.rs
+list end

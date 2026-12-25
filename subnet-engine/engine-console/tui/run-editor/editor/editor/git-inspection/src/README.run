@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/run-editor/editor/editor/git-inspection/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+branch.run - converted from branch.rs
+command.run - converted from command.rs
+diff.run - converted from diff.rs
+history.run - converted from history.rs
+lib.run - converted from lib.rs
+model.run - converted from model.rs
+status.run - converted from status.rs
+worktrees.run - converted from worktrees.rs
+list end

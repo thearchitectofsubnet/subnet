@@ -1,0 +1,24 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/console-tui/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app.run - converted from app.rs
+default_context.run - converted from default_context.rs
+filter.run - converted from filter.rs
+hooks.run - converted from hooks.rs
+keys.run - converted from keys.rs
+layout.run - converted from layout.rs
+lib.run - converted from lib.rs
+render.run - converted from render.rs
+roles.run - converted from roles.rs
+runtime.run - converted from runtime.rs
+session.run - converted from session.rs
+stream.run - converted from stream.rs
+theme.run - converted from theme.rs
+tree.run - converted from tree.rs
+widget.run - converted from widget.rs
+list end

@@ -1,0 +1,22 @@
+title start
+kind: default
+name: ssh authorisedkeys (subnet-engine/engine-console/server/profiles/kanidm/unix_integration/resolver_common/src/opt/ssh_authorisedkeys.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/unix_integration/resolver_common/src/opt/ssh_authorisedkeys.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: ssh_authorisedkeys.rs
+use clap::Parser;
+
+#[derive(Debug, Parser)]
+#[command(name = "kanidm_ssh_authorizedkeys")]
+pub struct SshAuthorisedKeysOpt {
+    #[clap(short, long)]
+    pub debug: bool,
+    #[clap()]
+    pub account_id: Option<String>,
+    #[clap(short, long, action = clap::ArgAction::SetTrue)]
+    pub version: bool,
+}
+code end

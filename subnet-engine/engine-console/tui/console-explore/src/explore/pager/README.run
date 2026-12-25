@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/console-explore/src/explore/pager
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+command_bar.run - converted from command_bar.rs
+events.run - converted from events.rs
+mod.run - converted from mod.rs
+report.run - converted from report.rs
+status_bar.run - converted from status_bar.rs
+title_bar.run - converted from title_bar.rs
+list end

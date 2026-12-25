@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/kanidm/unix_integration/common/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+client.run - converted from client.rs
+client_sync.run - converted from client_sync.rs
+constants.run - converted from constants.rs
+json_codec.run - converted from json_codec.rs
+lib.run - converted from lib.rs
+macros.run - converted from macros.rs
+selinux_util.run - converted from selinux_util.rs
+unix_config.run - converted from unix_config.rs
+unix_passwd.run - converted from unix_passwd.rs
+unix_proto.run - converted from unix_proto.rs
+list end

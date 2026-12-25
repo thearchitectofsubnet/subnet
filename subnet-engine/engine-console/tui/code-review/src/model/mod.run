@@ -1,0 +1,17 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/code-review/src/model/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/src/model/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod comment;
+pub mod diff_types;
+pub mod review;
+
+pub use comment::{Comment, CommentType, LineRange, LineSide};
+pub use diff_types::{DiffFile, DiffHunk, DiffLine, FilePatch, FileStatus, LineOrigin, StageState};
+pub use review::{ClearScope, ReviewSession, SessionDiffSource};
+code end

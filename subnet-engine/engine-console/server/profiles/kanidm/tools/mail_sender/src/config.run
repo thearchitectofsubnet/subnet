@@ -1,0 +1,35 @@
+title start
+kind: default
+name: config (subnet-engine/engine-console/server/profiles/kanidm/tools/mail_sender/src/config.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/tools/mail_sender/src/config.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: config.rs
+use lettre::address::Address;
+use serde::Deserialize;
+use url::Url;
+
+#[derive(Debug, Deserialize)]
+pub struct Config {
+    pub token: String,
+    pub schedule: Option<String>,
+
+    pub instance_display_name: String,
+    pub instance_url: Url,
+
+    pub mail_from_address: Address,
+    pub mail_reply_to_address: Address,
+    pub mail_relay: Url,
+    pub mail_username: Option<String>,
+    pub mail_password: Option<String>,
+    /// Defaults to 15 seconds if not specified
+    #[serde(default = "default_mail_connect_timeout_seconds")]
+    pub mail_connect_timeout_seconds: u64,
+}
+
+fn default_mail_connect_timeout_seconds() -> u64 {
+    15
+}
+code end

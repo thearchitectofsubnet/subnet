@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/tests/fixtures/diff_alignment
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+inserted_block.new.run - converted from inserted_block.new.rs
+inserted_block.old.run - converted from inserted_block.old.rs
+reordered_functions.new.run - converted from reordered_functions.new.rs
+reordered_functions.old.run - converted from reordered_functions.old.rs
+list end

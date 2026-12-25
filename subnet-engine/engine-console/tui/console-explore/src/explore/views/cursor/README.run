@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/console-explore/src/explore/views/cursor
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+window_cursor.run - converted from window_cursor.rs
+window_cursor_2d.run - converted from window_cursor_2d.rs
+list end

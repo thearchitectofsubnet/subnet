@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/server/local-server
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+main.run - converted from main.rs
+profiles.run - converted from profiles.rs
+terminal.run - converted from terminal.rs
+ws.run - converted from ws.rs
+list end

@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/system-dashboard/src/extension
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+host_api.run - converted from host_api.rs
+mod.run - converted from mod.rs
+template.run - converted from template.rs
+wasm.run - converted from wasm.rs
+list end

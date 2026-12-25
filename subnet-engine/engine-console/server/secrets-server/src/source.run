@@ -1,0 +1,40 @@
+title start
+kind: default
+name: source (subnet-engine/engine-console/server/secrets-server/src/source.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/secrets-server/src/source.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: source.rs
+use serde::Deserialize;
+use std::fmt;
+
+#[derive(Debug, Clone, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum Source {
+    Web,
+    Cli,
+    Slack,
+    Discord,
+    Raycast,
+    Ios,
+    #[default]
+    #[serde(other)]
+    Unknown,
+}
+
+impl fmt::Display for Source {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Source::Web => write!(f, "web"),
+            Source::Cli => write!(f, "cli"),
+            Source::Slack => write!(f, "slack"),
+            Source::Discord => write!(f, "discord"),
+            Source::Raycast => write!(f, "raycast"),
+            Source::Ios => write!(f, "ios"),
+            Source::Unknown => write!(f, "unknown"),
+        }
+    }
+}
+code end

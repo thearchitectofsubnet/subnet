@@ -33,6 +33,7 @@ path = "join/runtd.rs"
 
 [dependencies]
 # The terminal UI library: buffers of cells, layout, widgets and the diff.
+console-path = { path = "../../../../core/console-path" }
 ratatui = "0.30"
 crossterm = "0.29"
 serde_json = "1"

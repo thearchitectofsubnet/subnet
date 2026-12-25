@@ -1,0 +1,29 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/src/verb
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+arg_def.run - converted from arg_def.rs
+exec_pattern.run - converted from exec_pattern.rs
+execution_builder.run - converted from execution_builder.rs
+external_execution.run - converted from external_execution.rs
+external_execution_mode.run - converted from external_execution_mode.rs
+file_type_condition.run - converted from file_type_condition.rs
+internal.run - converted from internal.rs
+internal_execution.run - converted from internal_execution.rs
+internal_focus.run - converted from internal_focus.rs
+internal_path.run - converted from internal_path.rs
+internal_select.run - converted from internal_select.rs
+invocation_parser.run - converted from invocation_parser.rs
+mod.run - converted from mod.rs
+sequence_execution.run - converted from sequence_execution.rs
+verb.run - converted from verb.rs
+verb_description.run - converted from verb_description.rs
+verb_execution.run - converted from verb_execution.rs
+verb_invocation.run - converted from verb_invocation.rs
+verb_store.run - converted from verb_store.rs
+write.run - converted from write.rs
+list end

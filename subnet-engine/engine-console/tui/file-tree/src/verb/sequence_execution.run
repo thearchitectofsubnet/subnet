@@ -1,0 +1,18 @@
+title start
+kind: default
+name: sequence execution (subnet-engine/engine-console/tui/file-tree/src/verb/sequence_execution.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/file-tree/src/verb/sequence_execution.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: sequence_execution.rs
+use crate::command::Sequence;
+
+/// A verb execution definition based on a sequence
+/// of commands
+#[derive(Debug, Clone)]
+pub struct SequenceExecution {
+    pub sequence: Sequence,
+}
+code end

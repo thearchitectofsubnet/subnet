@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/src/forge/github
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+gh.run - converted from gh.rs
+mod.run - converted from mod.rs
+models.run - converted from models.rs
+pr_info.run - converted from pr_info.rs
+review_metadata.run - converted from review_metadata.rs
+review_summaries.run - converted from review_summaries.rs
+review_threads.run - converted from review_threads.rs
+submit.run - converted from submit.rs
+list end

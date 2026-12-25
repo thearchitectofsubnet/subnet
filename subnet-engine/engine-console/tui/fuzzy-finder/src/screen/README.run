@@ -1,0 +1,24 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/fuzzy-finder/src/screen
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+action_picker.run - converted from action_picker.rs
+colors.run - converted from colors.rs
+constants.run - converted from constants.rs
+help_panel.run - converted from help_panel.rs
+input.run - converted from input.rs
+keybindings.run - converted from keybindings.rs
+layout.run - converted from layout.rs
+logo.run - converted from logo.rs
+missing_requirements_popup.run - converted from missing_requirements_popup.rs
+mod.run - converted from mod.rs
+preview.run - converted from preview.rs
+remote_control.run - converted from remote_control.rs
+result_item.run - converted from result_item.rs
+results.run - converted from results.rs
+status_bar.run - converted from status_bar.rs
+list end

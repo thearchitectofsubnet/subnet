@@ -1,0 +1,28 @@
+title start
+kind: default
+name: error (subnet-engine/engine-console/server/profiles/kanidm/rlm_kanidm/module/src/error.rs)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/rlm_kanidm/module/src/error.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: error.rs
+#[derive(Debug)]
+pub enum ModuleError {
+    Io(String),
+    Config(String),
+    Http(String),
+}
+
+impl std::fmt::Display for ModuleError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Io(s) => write!(f, "IO Error: {s}"),
+            Self::Config(s) => write!(f, "Config Error: {s}"),
+            Self::Http(s) => write!(f, "HTTP Error: {s}"),
+        }
+    }
+}
+
+impl std::error::Error for ModuleError {}
+code end
