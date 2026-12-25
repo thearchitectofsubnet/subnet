@@ -114,13 +114,13 @@ deliver start
     -> bin/shell-history
   target/release/console-orchestrator
     -> bin/console-orchestrator
-  settings-tui/run-style
+  tui/settings-tui/run-style
     -> bin/run-style
-  settings-tui/settings-pane.sh
+  tui/settings-tui/settings-pane.sh
     -> bin/settings-pane.sh
-  settings-tui/settings-catalog.toml
+  tui/settings-tui/settings-catalog.toml
     -> cable/settings-catalog.toml
-  settings-tui/run-styles.toml
+  tui/settings-tui/run-styles.toml
     -> cable/run-styles.toml
 deliver end
 

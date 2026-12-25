@@ -39,7 +39,7 @@ readers = [
   "console/console/crates/console-pretty-hex/src/roles.rs",
   "console/console/crates/console-test-support/src/roles.rs",
   "console/console/crates/console-tui/src/roles.rs",
-  "console/console/crates/console-screen/src/theme.rs",
+  "console/tui/console-screen/src/theme.rs",
   "console/brochure/src/roles.rs",
   "console/editor/editor/editor/tui/style/style.rs",
   "console/console/crates/fzf-tui/src/config/themes/run.rs",
@@ -58,9 +58,9 @@ readers = [
   "console/tree-file-manager/src/skin/roles.rs",
   "console/core/style-engine/src/style.rs",
 ]
-writer = "console/settings-tui/run-style (only picks the active file; the .style files themselves are hand-written)"
+writer = "console/tui/settings-tui/run-style (only picks the active file; the .style files themselves are hand-written)"
 reload = "watch"
-notes = "One 'key = value' per line. The editor and the multiplexer poll the file stamp every 150 ms; most other programs read it once at start. The shipped copies are in console/settings-tui/styles (active = monochrome-light)."
+notes = "One 'key = value' per line. The editor and the multiplexer poll the file stamp every 150 ms; most other programs read it once at start. The shipped copies are in console/tui/settings-tui/styles (active = monochrome-dark)."
 
   [[surface.entry]]
   key = "text"
@@ -190,7 +190,7 @@ readers = [
   "console/server/main.rs",
   "console/core/style-engine/src/style.rs",
 ]
-writer = "console/settings-tui/run-style set <name>; console/core/style-engine/src/style.rs; console/console/crates/console-screen/src/command_runner.rs"
+writer = "console/tui/settings-tui/run-style set <name>; console/core/style-engine/src/style.rs; console/tui/console-screen/src/command_runner.rs"
 reload = "watch"
 notes = "One line naming the theme: the .style file without its extension. Only [A-Za-z0-9_-] is accepted; anything else is ignored."
 
@@ -456,7 +456,7 @@ title = "Console root pointer"
 path = "$HOME/.local/state/console/root"
 format = "key-value"
 readers = [
-  "console/settings-tui/settings-pane.sh",
+  "console/tui/settings-tui/settings-pane.sh",
   "console/screen/multiplexer/entry/mux.rkt",
   "console/core/style-engine/src/settings.rs",
   "runpm/entry/console.rs",
@@ -478,8 +478,8 @@ title = "Developer mode"
 path = "$HOME/.local/state/console/dev-mode"
 format = "key-value"
 readers = [
-  "console/console/crates/console-screen/src/command_runner.rs",
-  "console/console/crates/console-screen/src/status_bar.rs",
+  "console/tui/console-screen/src/command_runner.rs",
+  "console/tui/console-screen/src/status_bar.rs",
   "console/screen/multiplexer/entry/mux.rkt",
 ]
 writer = "console-entry devmode (runpm/entry/console.rs)"
@@ -2052,7 +2052,7 @@ format = "env"
 readers = [
   "console/server/main.rs",
   "console/console/crates/console-cli/src/repl.rs",
-  "console/console/crates/console-screen/src/command_runner.rs",
+  "console/tui/console-screen/src/command_runner.rs",
   "console/screen/multiplexer/entry/mux.rkt",
   "console/screen/multiplexer/machine/directories-shared.rkt",
   "console/editor/editor/editor/machine/directories-shared.rs",
@@ -2418,7 +2418,7 @@ roles = "core-4"
 note = "copy of the same four-role reader."
 
 [[duplicated_style_reader]]
-path = "console/console/crates/console-screen/src/theme.rs"
+path = "console/tui/console-screen/src/theme.rs"
 roles = "core-4"
 note = "same four roles; also exposes the role rgb."
 
