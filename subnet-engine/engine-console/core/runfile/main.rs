@@ -24,7 +24,10 @@ const RICH_DEFAULT_WIDTH: usize = 40;
 /// Say how to call the binary: the five commands and the one file path they take.
 fn usage() {
     eprintln!("usage: runfile <parse|render|render-rich|roundtrip|todos> <file>  or  runfile index <folder>");
-    eprintln!("       runfile <load|reload|links|backlinks|broken|names|resolve|embed|rules|facts|cards|routines|practice|coverage> [args]  or  runfile new FILE (text on stdin)");
+    eprintln!("       runfile <load|reload|links|backlinks|broken|names|resolve|embed|rules|facts|cards|routines|practice|coverage> [args]");
+    eprintln!(
+        "       runfile new FILE [--layout NAME] [--place X Y] [--caption TEXT] (text on stdin)"
+    );
     eprintln!("       runfile bibliography FOLDER  or  runfile cite FOLDER NAME [--title]");
     eprintln!(
         "       runfile progress FILE [--level N] [done|skip|back|pause|resume|level STEP [VALUE]]"
@@ -117,6 +120,299 @@ fn write_file(path: &str, text: &str) -> Result<(), String> {
     }
 }
 
+fn parse_place(value: &str) -> Result<(i64, i64), String> {
+    let mut parts = value.split_whitespace();
+    let x = parts
+        .next()
+        .and_then(|part| part.parse::<i64>().ok())
+        .ok_or_else(|| String::from("placement must be two non-negative grid coordinates"))?;
+    let y = parts
+        .next()
+        .and_then(|part| part.parse::<i64>().ok())
+        .ok_or_else(|| String::from("placement must be two non-negative grid coordinates"))?;
+    if parts.next().is_some() || x < 0 || y < 0 {
+        return Err(String::from(
+            "placement must be two non-negative grid coordinates",
+        ));
+    }
+    Ok((x, y))
+}
+
+fn prompt_value(prompt: &str) -> Result<String, String> {
+    #[cfg(unix)]
+    let value = {
+        use std::io::{BufRead, Write};
+        let mut terminal = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open("/dev/tty")
+            .map_err(|_| {
+                String::from("no interactive terminal; provide the value on the command line")
+            })?;
+        write!(&terminal, "{}", prompt).map_err(|e| e.to_string())?;
+        terminal.flush().map_err(|e| e.to_string())?;
+        let mut value = String::new();
+        std::io::BufReader::new(terminal)
+            .read_line(&mut value)
+            .map_err(|e| e.to_string())?;
+        value
+    };
+    #[cfg(not(unix))]
+    let value = {
+        use std::io::{BufRead, IsTerminal, Write};
+        let stdin = std::io::stdin();
+        if !stdin.is_terminal() {
+            return Err(String::from(
+                "no interactive terminal; provide the value on the command line",
+            ));
+        }
+        write!(std::io::stderr(), "{}", prompt).map_err(|e| e.to_string())?;
+        std::io::stderr().flush().map_err(|e| e.to_string())?;
+        let mut value = String::new();
+        stdin
+            .lock()
+            .read_line(&mut value)
+            .map_err(|e| e.to_string())?;
+        value
+    };
+    let value = value.trim().to_string();
+    if value.is_empty() {
+        return Err(String::from("no value entered"));
+    }
+    Ok(value)
+}
+
+fn map_root_for(folder: &std::path::Path) -> Result<std::path::PathBuf, String> {
+    let folder = std::fs::canonicalize(folder).map_err(|e| e.to_string())?;
+    let mut current = Some(folder.as_path());
+    while let Some(path) = current {
+        if path.join(".runfile").join("index.db").is_file() {
+            return Ok(path.to_path_buf());
+        }
+        current = path.parent();
+    }
+
+    let cwd = std::fs::canonicalize(std::env::current_dir().map_err(|e| e.to_string())?)
+        .map_err(|e| e.to_string())?;
+    if folder.starts_with(&cwd) {
+        Ok(cwd)
+    } else {
+        Ok(folder)
+    }
+}
+
+fn map_target(root: &std::path::Path, path: &std::path::Path) -> Result<String, String> {
+    let relative = path
+        .strip_prefix(root)
+        .map_err(|_| format!("{} is outside map root {}", path.display(), root.display()))?;
+    Ok(relative.to_string_lossy().replace('\\', "/"))
+}
+
+fn map_name_for(root: &std::path::Path, folder: &std::path::Path) -> String {
+    let path = folder.strip_prefix(root).unwrap_or(folder);
+    let mut slug = String::new();
+    for ch in path.to_string_lossy().chars() {
+        if ch.is_ascii_alphanumeric() {
+            slug.push(ch.to_ascii_lowercase());
+        } else if !slug.ends_with('-') {
+            slug.push('-');
+        }
+    }
+    let slug = slug.trim_matches('-');
+    if slug.is_empty() {
+        String::from("map-root")
+    } else {
+        format!("map-{}", slug)
+    }
+}
+
+fn prepare_directory_readme(
+    path: &std::path::Path,
+    folder_title: &str,
+    map_name: &str,
+    readme_target: &str,
+) -> Result<String, String> {
+    let existed = path.is_file();
+    let mut text = if existed {
+        std::fs::read_to_string(path)
+            .map_err(|e| format!("cannot read {}: {}", path.display(), e))?
+    } else {
+        runfile::generation::directory_map::new_directory_readme(
+            folder_title,
+            &format!("Directory map for {}", folder_title),
+            map_name,
+            readme_target,
+        )?
+    };
+
+    if existed {
+        text = runfile::generation::directory_map::ensure_layout(
+            &text,
+            folder_title,
+            &format!("Directory map for {}", folder_title),
+            map_name,
+            readme_target,
+        )?;
+        let layouts = runfile::generation::directory_map::layout_names(&text)?;
+        if let Some(layout) = layouts.first() {
+            if !runfile::generation::directory_map::has_card(&text, layout, readme_target) {
+                let place = runfile::generation::directory_map::next_place(&text, layout);
+                text = runfile::generation::directory_map::append_card(
+                    &text,
+                    layout,
+                    readme_target,
+                    &format!("Directory guide for {}", folder_title),
+                    place,
+                )?;
+            }
+        }
+    }
+    Ok(text)
+}
+
+fn new_page(path_arg: &str, extra_args: &[String]) -> Result<String, String> {
+    let mut layout_arg = None;
+    let mut place_arg = None;
+    let mut caption_arg = None;
+    let mut i = 0;
+    while i < extra_args.len() {
+        match extra_args[i].as_str() {
+            "--layout" => {
+                i += 1;
+                layout_arg = Some(
+                    extra_args
+                        .get(i)
+                        .ok_or_else(|| String::from("--layout requires a name"))?
+                        .clone(),
+                );
+            }
+            "--place" => {
+                let x = extra_args
+                    .get(i + 1)
+                    .ok_or_else(|| String::from("--place requires X and Y"))?;
+                let y = extra_args
+                    .get(i + 2)
+                    .ok_or_else(|| String::from("--place requires X and Y"))?;
+                place_arg = Some(parse_place(&format!("{} {}", x, y))?);
+                i += 2;
+            }
+            "--caption" => {
+                i += 1;
+                caption_arg = Some(
+                    extra_args
+                        .get(i)
+                        .ok_or_else(|| String::from("--caption requires text"))?
+                        .clone(),
+                );
+            }
+            flag => return Err(format!("unknown runfile new option {}", flag)),
+        }
+        i += 1;
+    }
+
+    let requested = std::path::Path::new(path_arg);
+    if requested.extension().and_then(|ext| ext.to_str()) != Some("run") {
+        return Err(String::from("new pages must use the .run extension"));
+    }
+    if requested.file_name().and_then(|name| name.to_str()) == Some("README.run") {
+        return Err(String::from("README.run is generated as the folder map"));
+    }
+    let parent = requested
+        .parent()
+        .filter(|path| !path.as_os_str().is_empty())
+        .unwrap_or_else(|| std::path::Path::new("."));
+    std::fs::create_dir_all(parent).map_err(|e| format!("cannot create folder: {}", e))?;
+    let parent = std::fs::canonicalize(parent).map_err(|e| e.to_string())?;
+    let name = requested
+        .file_name()
+        .ok_or_else(|| String::from("new page path has no filename"))?;
+    let page_path = parent.join(name);
+    if page_path.exists() {
+        return Err(format!("{} exists", page_path.display()));
+    }
+    let root = map_root_for(&parent)?;
+    let readme_path = parent.join("README.run");
+    let readme_target = map_target(&root, &readme_path)?;
+    let page_target = map_target(&root, &page_path)?;
+    let folder_title = parent
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .filter(|name| !name.is_empty())
+        .unwrap_or_else(|| String::from("Directory"));
+    let map_name = map_name_for(&root, &parent);
+    let readme = prepare_directory_readme(&readme_path, &folder_title, &map_name, &readme_target)?;
+
+    let layouts = runfile::generation::directory_map::layout_names(&readme)?;
+    let layout = match layout_arg {
+        Some(name) if layouts.contains(&name) => name,
+        Some(name) => {
+            return Err(format!(
+                "layout {} is not in {}; choose one of: {}",
+                name,
+                readme_path.display(),
+                layouts.join(", ")
+            ))
+        }
+        None if layouts.len() == 1 => layouts[0].clone(),
+        None => prompt_value(&format!(
+            "Layout in {} ({}): ",
+            readme_path.display(),
+            layouts.join(", ")
+        ))?,
+    };
+    let place = match place_arg {
+        Some(place) => place,
+        None => parse_place(&prompt_value(&format!(
+            "Map position for {} in {} (X Y): ",
+            page_path.file_name().unwrap_or_default().to_string_lossy(),
+            layout
+        ))?)?,
+    };
+
+    let mut body = String::new();
+    {
+        use std::io::Read;
+        std::io::stdin()
+            .read_to_string(&mut body)
+            .map_err(|e| format!("cannot read page text: {}", e))?;
+    }
+    if body.trim().is_empty() {
+        return Err(String::from("no page text on stdin"));
+    }
+    let record = runfile::database_index_files::file_record(&page_target, &body);
+    if record.field("errors").unwrap_or("0") != "0" {
+        return Err(format!("{} has parse errors", page_path.display()));
+    }
+    if record.field("title").unwrap_or("").trim().is_empty() {
+        return Err(String::from("page text needs a non-empty title block"));
+    }
+    let caption = match caption_arg {
+        Some(caption) => caption,
+        None if !record.field("caption").unwrap_or("").trim().is_empty() => {
+            record.field("caption").unwrap_or("").to_string()
+        }
+        None => prompt_value("Map description for this page: ")?,
+    };
+    let updated_readme = runfile::generation::directory_map::append_card(
+        &readme,
+        &layout,
+        &page_target,
+        &caption,
+        place,
+    )?;
+
+    write_file(page_path.to_string_lossy().as_ref(), &body)?;
+    write_file(readme_path.to_string_lossy().as_ref(), &updated_readme)
+        .map_err(|e| format!("page created but README placement failed: {}", e))?;
+    Ok(format!(
+        "created {} and placed it in {} at {} {}",
+        page_path.display(),
+        readme_path.display(),
+        place.0,
+        place.1
+    ))
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let server_cmds = [
@@ -164,22 +460,9 @@ fn main() {
         std::process::exit(2);
     }
     if args.len() >= 3 && args[1] == "new" {
-        if std::path::Path::new(&args[2]).exists() {
-            eprintln!("runfile: {} exists", args[2]);
-            std::process::exit(2);
-        }
-        let mut body = String::new();
-        {
-            use std::io::Read;
-            let _ = std::io::stdin().read_to_string(&mut body);
-        }
-        if body.trim().is_empty() {
-            eprintln!("runfile: no page text on stdin");
-            std::process::exit(2);
-        }
-        match write_file(&args[2], &body) {
-            Ok(()) => {
-                println!("created {}", args[2]);
+        match new_page(&args[2], &args[3..]) {
+            Ok(summary) => {
+                println!("{}", summary);
                 return;
             }
             Err(e) => {

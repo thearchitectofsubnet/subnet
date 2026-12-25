@@ -232,6 +232,9 @@ pub mod filetypes {
 }
 
 pub mod generation {
+    #[path = "directory-map.rs"]
+    pub mod directory_map;
+
     #[path = "plan.rs"]
     pub mod plan;
 

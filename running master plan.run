@@ -9,7 +9,7 @@ title start
 The one rule
 title end
 paragraph start
-One console. Everything is shared libraries in core, thin cli commands, one tui host with screens on tui-core, and all server parts in server. My package manager does every build, install and swap. Nothing polls in the background: the reload keybind and console reload / console rebuild trigger everything live.
+One console. Everything is shared libraries in core, thin cli commands, one tui host with screens on tui-core, and all server parts in server. My package manager does every build, install, artifact stage, activation, rollback and swap. Nothing polls in the background: the reload keybind and console reload / console rebuild explicitly trigger live work.
 paragraph end
 paragraph start
 The rules in engine-console/ARCHITECTURE/ARCHITECTURE.run are law and are never broken: NASA's ten programming rules adapted to this console, plus the console's own never-break rules. When any plan or change conflicts with ARCHITECTURE.run, ARCHITECTURE.run wins and the plan is wrong.
@@ -38,15 +38,48 @@ title start
 One screen system (plan 2)
 title end
 paragraph start
-tui-core becomes the one framework: semantic theme from the style engine, geometry and layout, shared widgets (panel, status bar, key hints, pickers, tables, trees, tabs, textbox, log, progress, confirm, toast, scrollbar, diff and markdown adapters), one input and keymap system, one event loop, one screen trait. Every screen is a module over tui-core, hosted by console tui. Screens draw and declare intent; the host does the work through core libraries.
+tui-core becomes the one shared UI library: semantic theme from the style engine, geometry and layout, text rendering, and reusable widgets (panel, status bar, key hints, pickers, tables, trees, tabs, textbox, log, progress, confirm, toast, scrollbar, diff and markdown adapters). The TUI host is the sole owner of the terminal, event loop, navigation, global input, screen registry and reload coordination. Screen packages own application-specific state, event handling and view composition; shared core libraries own actual operations and services. Screens compose tui-core primitives and declare typed intents; the host validates and executes those intents through shared services. Screens never own terminals, independent event loops or themes, and never duplicate shared widgets. Keep the screen protocol independent of Ratatui rendering internals wherever practical; tui-core adapts portable view/geometry values to its renderer.
 paragraph end
+paragraph start
+Every screen implements one common, mechanism-neutral lifecycle interface: create and initialize, handle events, produce a view, save state, restore state, suspend, resume, and shutdown. Lifecycle calls exchange protocol values and typed events, not references into another screen instance. The host controls lifecycle ordering and only switches screens at a safe event-loop boundary.
+paragraph end
+paragraph start
+Every checkpoint is versioned and contains screen identity, package version, protocol version, state schema version and serialized screen-specific state. Preserve meaningful UI state such as selection, filters, scroll positions, expanded nodes, active tabs and unsaved input. Screens migrate supported older schemas. If state is incompatible or cannot migrate, use a clean default only when the screen declares that fallback safe and surface that state was reset; otherwise reject the replacement and keep the old screen active. Never depend on Rust pointers, object layouts or references belonging to the old instance.
+paragraph end
+paragraph start
+The host renders only when dirty: after input, state changes, job results, resize, validated configuration reload or screen replacement. Timed UI behavior uses explicit deadlines, not polling. Builds, network requests, Git operations and other expensive work never block the UI thread; bounded workers perform them and return typed events. The host routes those events, workers never mutate screen state or write to the terminal, and excessive progress events are coalesced. In-flight jobs remain service-owned across screen replacement; results are delivered only through the host to a compatible screen/job identity, otherwise handled by the declared cancellation or stale-result policy.
+paragraph end
+paragraph start
+Runtime choice remains open. Repository evidence: fuzzy-finder's `tui/fuzzy-finder/src/draw.rs` uses Ratatui Frame directly, so current in-process screens are fast and simple but coupled to host rendering and lack an independent replacement/state boundary. `tui/system-dashboard/src/extension/wasm.rs` already has an Extism WASM extension with a JSON widget protocol and execution timeout; that demonstrates a possible serialized boundary, not a WebAssembly Component/Wasmtime screen runtime.
+paragraph end
+list start
+- Native Rust modules: near-native calls and direct reuse, but dynamic ABI/compiler compatibility, safe unloading and serialized state migration are difficult; isolation is weak and tooling/maintenance is platform-sensitive.
+- WebAssembly Components with Wasmtime: sandboxing and an explicit component interface can improve isolation and compatibility, but introduce a runtime, host API, serialization, adapters and maintenance costs; checkpoint state still needs an explicit schema and migration.
+- Subprocess screens: strong crash/process isolation and straightforward restart, but require a stable versioned IPC/view protocol, process supervision and serialized state transfer, with additional latency and terminal-ownership risks to prevent.
+- Existing in-process Rust screens: best reuse and lowest overhead for the current Ratatui-based code, but provide no separate binary hot-reload boundary; state survives only within the process unless explicitly serialized, and screen failures can couple to the host.
+- Keep lifecycle and protocol mechanism-neutral. Do not adopt Wasmtime or another additional runtime unless a bounded pilot demonstrates benefits that justify its complexity against these alternatives.
+list end
+paragraph start
+Classify every package and screen on independent axes instead of using one label to mix ownership, runtime, effects and recovery. Store classifications once in the package/screen spec; until the spec format supports them, keep one authoritative .run inventory and migrate the entries when it does. Use controlled values, allow multiple state/effect labels where needed, and mark non-applicable axes explicitly.
+paragraph end
+list start
+- Owner: TUI host, screen package, tui-core, shared core service, package manager or live data.
+- Change path: live-data reload, screen-generation rebuild/replacement, or core/host rebuild with controlled restart.
+- Execution boundary: in-process, native module, WebAssembly component/extension, subprocess, interpreted .run, or not applicable.
+- State: ephemeral UI state, checkpointed session state, durable user data, job state or cache.
+- Effects: pure view/input, read-only service, mutating service operation or external side effect. Screens request effects as intents; the host validates them and services perform the operations.
+- Recovery: retain the previous data snapshot, roll back the screen generation, roll back the host generation, or use a declared safe state reset.
+list end
 steps start
-1. tui-core foundation plus pilots (glab-tui, fuzzy-finder, git-tui rewires).
-2. Runtime and host (package-manager-tui first hosted screen, settings second).
+1. tui-core foundation plus pilots (glab-tui, fuzzy-finder, git-tui rewires); establish the shared widget, theme, text, geometry and portable view boundary.
+2. Runtime and host (package-manager-tui first hosted screen, settings second); implement the lifecycle and checkpoint protocol, sole-owner event loop, typed worker events and dirty rendering before adding more screens.
 3. Picker family (fuzzy-finder, file-tree, ssh-manager, rss-reader, console-explore, console-screen).
 4. Forge family (glab-tui, git-tui, code-review over forge-client and git-ops).
 5. Rest (system-dashboard, music-player, run-editor last) and final sweep.
 steps end
+paragraph start
+The host/runtime acceptance tests cover replacement while active, with unsaved input, and while background jobs run; invalid artifacts; protocol incompatibility; failed initialization and failed state restoration; rollback to the previous generation; terminal resize and restoration; and responsive input during long-running operations.
+paragraph end
 paragraph start
 Not inside the screen system: terminal-multiplexer (external launch), web-ui (browser and wasm link), the opencode tree at subnet-engine/ai-agent (do not touch), music-player audio backend (its own, screens still hosted).
 paragraph end
@@ -57,14 +90,26 @@ title start
 Live by trigger, no watchers
 title end
 paragraph start
-No file watchers anywhere. Reload is a host keybind or console reload. Rebuild is console rebuild with a package name. Nothing polls or monitors in the background.
+No file watchers anywhere. A host keybind or explicit console command triggers reload work; nothing polls or monitors in the background. Reload never secretly compiles.
 paragraph end
 list start
-- Data (styles, keymaps, catalog, layout): re-read on trigger, instant, no compile.
-- Screens: rebuild just that screen through the package manager cache, swap in the host, state kept.
-- Scripted screens (.run screens): edit, trigger, instant.
-- Core: console rebuild builds the touched crate incrementally through the package manager cache, then restart or swap with state kept. Small changes in seconds to a minute. The gigantic build stays owner-started only.
+- Data reload (configuration, styles/themes, keymaps, catalog, layouts and other live data): re-read and validate on trigger, then replace the live snapshot immediately; if validation fails, keep the previous working snapshot. `console reload` means data reload only and never invokes compilation.
+- Screen rebuild: the package manager resolves the affected dependency closure, builds and validates a candidate, and stages an immutable generation; the host coordinates checkpointing and lifecycle calls at a safe event-loop boundary. Screen activation and rollback are package-manager-controlled.
+- Scripted screens (.run screens): retain edit-then-explicit-trigger behavior and immediate interpreted replacement, without a watcher or hidden native compilation; activation still follows the host lifecycle and package-manager-controlled replacement rules.
+- Core/host rebuild: the package manager builds the affected dependency closure incrementally through its per-package cache in an isolated work copy. Checkpoint host state (active screen identity, navigation stack, focus and other host-owned transient state) and screen state, then perform a controlled host restart or another demonstrably safe replacement; restore both and roll back to the retained previous generation if the new host fails. `console rebuild <package>` requests a package-manager build; screen packages use transactional screen replacement, while core/host changes require the controlled host restart. Small changes take seconds to a minute. The gigantic build stays owner-started only.
 list end
+steps start
+1. The package manager resolves the affected dependency closure.
+2. Build in an isolated work directory.
+3. Validate the artifact and protocol compatibility without disturbing the active screen.
+4. Stage a new immutable generation while retaining the current generation.
+5. Checkpoint the active screen, including unsaved input and state needed to reconnect its in-flight jobs.
+6. Create and initialize the replacement while the current screen remains operational.
+7. Restore state through supported schema migrations; use a declared safe clean-default fallback only for incompatible state. If required restoration fails, reject the candidate.
+8. At a safe event-loop boundary, suspend the old screen, switch the registry to the initialized replacement, and resume it. If the switch or resume fails, restore the old screen and resume it.
+9. Redraw and accept the replacement only after its first successful view; any failure leaves the previous screen operational.
+10. Retain the previous immutable generation for rollback; retire it only under the package manager's generation-retention policy.
+steps end
 chapter end
 
 chapter start
@@ -72,7 +117,7 @@ title start
 The package manager does everything
 title end
 paragraph start
-Every build, install, update and swap goes through my package manager: specs in cli/runpm/manifests, work copies and cache outside the subnet tree (state under the home dir, per-package target cache survives), journal and fingerprints for change detection. Libraries and screens are packages; console reload and console rebuild are commands that ask the package manager, never ad-hoc builds.
+Every build, install, update, artifact staging, activation and rollback goes through my package manager: specs in cli/runpm/manifests, work copies and cache outside the subnet tree (state under the home dir, per-package target cache survives), journal and fingerprints for change detection. It resolves affected dependency closures, validates artifacts and compatibility, and stages immutable generations before activation. Libraries and screens are packages; the host requests package-manager actions and coordinates screen lifecycle, but never builds, installs or stages artifacts itself. `console reload` reloads live data only; `console rebuild <package>` requests a package-manager build, with screen activation transactional and core/host changes followed by a controlled restart. No ad-hoc builds.
 paragraph end
 chapter end
 
@@ -82,11 +127,11 @@ Order of work
 title end
 steps start
 1. Toolbox foundations (paths, text, process, config-file).
-2. tui-core foundation and pilots on glab-tui, fuzzy-finder, git-tui.
-3. Host and runtime; package-manager-tui hosted first.
+2. tui-core foundation and pilots on glab-tui, fuzzy-finder, git-tui; establish the portable view boundary.
+3. Host and runtime; package-manager-tui hosted first. Add the lifecycle/checkpoint protocol, host-owned event loop and navigation, bounded workers with typed events, dirty rendering, package-manager-controlled transactional screen generations, and the single-source package/screen classifications.
 4. Git-ops and forge-client; forge family migrates.
 5. Picker family, then the rest; run-editor last.
-6. Final sweeps: no duplicated helpers, no private event loops, no watchers.
+6. Final sweeps: no duplicated helpers, no private event loops, no watchers; pass the host/runtime replacement, migration, rollback, resize and responsiveness acceptance tests.
 7. All-files-to-.run conversion, then the final sweep.
 steps end
 chapter end
@@ -97,9 +142,14 @@ Done when
 title end
 list start
 - No helper code exists in more than one package (paths, text, process, config, git, forge).
-- Every screen runs on tui-core through the host; no private terminal loops or private themes.
-- Styles, keymaps and data reload live by keybind or console reload.
-- Rebuilds are per-package through the package manager cache; small changes land in seconds to a minute.
+- Every screen runs on tui-core through the host and follows the versioned lifecycle/checkpoint contract; no private terminals, event loops, themes or duplicated shared widgets.
+- Every package and screen has the controlled owner, change-path, execution-boundary, state, effects and recovery classifications in one authoritative source.
+- The host alone owns event processing, navigation, global input, screen registration and reload coordination; rendering is dirty-driven and expensive work stays off the UI thread.
+- Styles, keymaps and data reload live by keybind or `console reload`, with the prior validated snapshot retained on failure.
+- Screen rebuilds are per-package, staged as immutable generations and activated transactionally by the package manager with state preservation and rollback.
+- Core/host rebuilds checkpoint host and screen state and use a controlled restart or proven-safe replacement with rollback.
+- `console reload` never compiles; `console rebuild <package>` builds through the package manager.
+- Replacement, unsaved-input, running-job, invalid-artifact, protocol, restore/init failure, rollback, resize/restoration and long-operation responsiveness tests pass.
 - The gigantic build was started and finished by the owner only.
 list end
 chapter end
@@ -110,13 +160,15 @@ All files become .run
 title end
 paragraph start
 Every file in the tree ends up in my format. Documents, notes and text become .run pages (title first, blocks, no loose text - converted, never renamed). Code itself also lives in .run: explained, literate code blocks (name:/file: declarations, <<name>> links between blocks, babel-style), so the tree holds .run files only for code - no .run-plus-.rs pairs. Tangling stays as on-demand capacity (runfile and the PM tangle verb): when a native file is ever needed it is generated on demand and is a throwaway artifact, never a source; nothing auto-tangles code into files. Plans, specs and the architecture file already are. The mind map website (tui/web-ui) is the project's face: it draws only what the runfile index holds, so a file not in the index does not exist in the map.
+
+Every directory containing .run pages has a sibling README.run that serves as both its introduction and mind-map layout. The README places every .run file with a target, map position and description; nested directories are laid out with boxes targeting their named layouts. runfile new creates a missing directory README and asks where to place the page. runfile index errors before replacing the index when a README, named layout, page placement, title or description is missing. README.run remains hand-editable for richer maps.
 paragraph end
 steps start
-1. Convert prose: every .md and .txt becomes a .run page, content preserved, checked with runfile check.
+1. Convert prose: every .md and .txt becomes a .run page, content preserved, checked with runfile check; keep each page's title and description available to its directory README map.
 2. Machine formats (toml, json) stay as data files, named from their .run index page.
 3. Code becomes .run pages: each module is explained in code blocks inside its package .run (name:/file: on blocks, <<name>> links between them); the .run file is the only source kept in the tree, and tangling to native files happens only on demand as generated artifacts, never as kept sources.
 4. Sweep: no .md or .txt left; rg proves it.
-5. Mind map: runfile index over the whole converted tree builds index.db; the HTTP door serves tui/web-ui (index.html, loader.js, bridge.wasm) together with index.db, theme and files, and the browser draws the full project mind map - every file in console a node, links between them. Done when opening the website shows the entire project in the mind map.
+5. Mind map: every populated directory has a README.run layout with a placed, described card for each .run file and boxes for nested maps; runfile index refuses incomplete maps before replacing index.db. The HTTP door serves tui/web-ui (index.html, loader.js, bridge.wasm) together with index.db, theme and files, and the browser draws the full project mind map - every file in console a node, links between them. Done when opening the website shows the entire project in the mind map.
 steps end
 chapter end
 
@@ -127,7 +179,7 @@ title end
 list start
 - git-ops per operation: gix library calls or git subprocess behind one trait.
 - Forge client starts with transport and pagination; provider quirks stay in adapters.
-- Screen swap mechanism per screen: loadable module or host-restarted subprocess.
+- Screen loading mechanism remains unresolved: compare native Rust modules, WebAssembly Components with Wasmtime, subprocess screens and existing in-process Rust implementations against the lifecycle/protocol contract; select only after a bounded pilot demonstrates a net benefit. Lifecycle and state transfer remain mechanism-neutral.
 - console-tui pipeline binding stays local; only generic widgets are harvested into tui-core.
 - Textbox widget versus run-editor engine split.
 list end

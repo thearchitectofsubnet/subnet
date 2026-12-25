@@ -98,6 +98,21 @@ answer end
 paragraph end
 chapter end
 
+layout start
+name: map-runfile-package
+caption: Runfile reference and tutorial
+card start
+target: README.run
+place: 0 0
+caption: The notation, index rules and directory layout contract
+card end
+card start
+target: tutorial.run
+place: 1 0
+caption: The tutorial system and its implementation stages
+card end
+layout end
+
 chapter start
 name: chapter-a-page-and-its-blocks
 title start
@@ -3247,8 +3262,10 @@ name: paragraph-the-index-command
 The index command reads every .run file under a folder and writes
 .runfile/index.db. It skips target, compiled, .runfile and .git. It reports
 and records a name used in two places, reports every link whose target
-resolves to nothing, and reports every folder that holds a .run file but
-no README.run: README.run is the introduction that controls a folder.
+resolves to nothing. Indexing fails before replacing the previous index if
+any directory containing .run files lacks README.run, has no named layout
+in README.run, or has a .run page without a placed card in that README.
+README.run is both the directory introduction and its mind-map layout.
 contract start
 id: q94fc72
 question: Does the paragraph make one point?
@@ -3258,6 +3275,44 @@ for: q94fc72
 asked: Does the paragraph make one point?
 
 answer end
+paragraph end
+
+paragraph start
+Every directory containing .run pages has a sibling README.run. Its named
+layout contains a card for each .run file in that directory, including
+README.run itself. A card target names the page, place gives its map
+coordinates, and caption gives its description; the target page's title
+block supplies its displayed title and may supply the description with
+caption:. A card target is relative to the indexed folder, or may be a
+basename only when that basename is unique. A box targets another named
+layout to place a nested directory map.
+paragraph end
+code start
+language: text
+layout start
+name: map-projects
+caption: Project files
+card start
+target: README.run
+place: 0 0
+caption: Directory guide
+card end
+card start
+target: project.run
+place: 1 0
+caption: Project overview and purpose
+card end
+layout end
+code end
+paragraph start
+runfile new creates missing parent directories and README.run, then asks
+which named map and where to place the new page. The page's title and
+caption supply its map label and description. For non-interactive use,
+pass --layout NAME and --place X Y; --caption TEXT supplies a description
+when the page title has no caption. It records the placement in README.run.
+Directly added or moved pages are not silently laid out: runfile index
+reports an error naming every page without a valid card placement. README.run
+remains hand-editable for richer layouts, boxes, captions and settings.
 paragraph end
 
 paragraph start
@@ -3482,8 +3537,8 @@ cell: build .runfile/index.db for the folder
 row end
 row start
 name: row-137
-cell: runfile new FILE
-cell: page text on stdin; the server writes it, or it is written directly
+cell: runfile new FILE [--layout NAME] [--place X Y] [--caption TEXT]
+cell: page text on stdin; creates a missing README.run and records map placement
 row end
 row start
 name: row-138
