@@ -1,0 +1,130 @@
+title start
+kind: default
+name: running master plan
+tags: master, console, toolbox, tui, hot-live, pm
+title end
+
+chapter start
+title start
+The one rule
+title end
+paragraph start
+One console. Everything is shared libraries in core, thin cli commands, one tui host with screens on tui-core, and all server parts in server. My package manager does every build, install and swap. Nothing polls in the background: the reload keybind and console reload / console rebuild trigger everything live.
+paragraph end
+chapter end
+
+chapter start
+title start
+Shared toolbox (plan 1)
+title end
+paragraph start
+No code lives in two packages. Shared jobs become libraries in core that every package uses: one place for paths and homes, one for text width and wrapping, one bounded way to run commands, one way to load config files, one git layer, one forge client for GitHub and GitLab, and one theme source (the style engine, 4 roles).
+paragraph end
+steps start
+1. Path and home helpers first (console-path extended, new console-dirs).
+2. Text helpers (console-text; the pure half of tui-core text.rs moves there).
+3. Command running (console-process: bounded spawn, capture, timeout, cancel).
+4. Config files (console-config-file: load, defaults, atomic save, owner-only perms).
+5. Git and forge (git-ops, forge-client) last; code-review migrates final.
+6. Sweep: no private copies left.
+steps end
+chapter end
+
+chapter start
+title start
+One screen system (plan 2)
+title end
+paragraph start
+tui-core becomes the one framework: semantic theme from the style engine, geometry and layout, shared widgets (panel, status bar, key hints, pickers, tables, trees, tabs, textbox, log, progress, confirm, toast, scrollbar, diff and markdown adapters), one input and keymap system, one event loop, one screen trait. Every screen is a module over tui-core, hosted by console tui. Screens draw and declare intent; the host does the work through core libraries.
+paragraph end
+steps start
+1. tui-core foundation plus pilots (glab-tui, fuzzy-finder, git-tui rewires).
+2. Runtime and host (package-manager-tui first hosted screen, settings second).
+3. Picker family (fuzzy-finder, file-tree, ssh-manager, rss-reader, console-explore, console-screen).
+4. Forge family (glab-tui, git-tui, code-review over forge-client and git-ops).
+5. Rest (system-dashboard, music-player, run-editor last) and final sweep.
+steps end
+paragraph start
+Not inside the screen system: terminal-multiplexer (external launch), web-ui (browser and wasm link), the opencode tree at subnet-engine/ai-agent (do not touch), music-player audio backend (its own, screens still hosted).
+paragraph end
+chapter end
+
+chapter start
+title start
+Live by trigger, no watchers
+title end
+paragraph start
+No file watchers anywhere. Reload is a host keybind or console reload. Rebuild is console rebuild with a package name. Nothing polls or monitors in the background.
+paragraph end
+list start
+- Data (styles, keymaps, catalog, layout): re-read on trigger, instant, no compile.
+- Screens: rebuild just that screen through the package manager cache, swap in the host, state kept.
+- Scripted screens (.run screens): edit, trigger, instant.
+- Core: console rebuild builds the touched crate incrementally through the package manager cache, then restart or swap with state kept. Small changes in seconds to a minute. The gigantic build stays owner-started only.
+list end
+chapter end
+
+chapter start
+title start
+The package manager does everything
+title end
+paragraph start
+Every build, install, update and swap goes through my package manager: specs in cli/runpm/manifests, work copies and cache outside the subnet tree (state under the home dir, per-package target cache survives), journal and fingerprints for change detection. Libraries and screens are packages; console reload and console rebuild are commands that ask the package manager, never ad-hoc builds.
+paragraph end
+chapter end
+
+chapter start
+title start
+Order of work
+title end
+steps start
+1. Toolbox foundations (paths, text, process, config-file).
+2. tui-core foundation and pilots on glab-tui, fuzzy-finder, git-tui.
+3. Host and runtime; package-manager-tui hosted first.
+4. Git-ops and forge-client; forge family migrates.
+5. Picker family, then the rest; run-editor last.
+6. Final sweeps: no duplicated helpers, no private event loops, no watchers.
+steps end
+chapter end
+
+chapter start
+title start
+Done when
+title end
+list start
+- No helper code exists in more than one package (paths, text, process, config, git, forge).
+- Every screen runs on tui-core through the host; no private terminal loops or private themes.
+- Styles, keymaps and data reload live by keybind or console reload.
+- Rebuilds are per-package through the package manager cache; small changes land in seconds to a minute.
+- The gigantic build was started and finished by the owner only.
+list end
+chapter end
+
+chapter start
+title start
+Open questions
+title end
+list start
+- git-ops per operation: gix library calls or git subprocess behind one trait.
+- Forge client starts with transport and pagination; provider quirks stay in adapters.
+- Screen swap mechanism per screen: loadable module or host-restarted subprocess.
+- console-tui pipeline binding stays local; only generic widgets are harvested into tui-core.
+- Textbox widget versus run-editor engine split.
+list end
+chapter end
+
+chapter start
+title start
+Can runfile carry all files as .run?
+title end
+paragraph start
+Verdict: mostly yes for documents and plans, with updates needed before .run can be the format for everything. Runfile parses the strict block format correctly: title first, nested named blocks, declarations under block starts, byte-for-byte roundtrip. PM specs are already .run files, but the package manager reads them with its own parser while runfile reads documents; same syntax family, different meaning for nested forge and stage blocks.
+paragraph end
+list start
+- Type checking is not wired: kind declarations (plan, package) are not enforced because the compiled types are never registered and no .runfile/types files exist in the repo yet. Needed: register the compiled types or ship .type files at the repo root.
+- The plan type expects chapter blocks; the existing plan files use section blocks. Needed: align the plan type with section blocks or convert plans to chapters.
+- The installed runfile needs its blocktypes folder delivered beside it, or it cannot start from the prefix.
+- Strict format: any text file must be converted into blocks (title first, no loose text); renaming .md or .txt is not enough.
+- One reader question to decide: specs stay package-manager dialect, documents stay runfile dialect, or one parser serves both.
+list end
+chapter end
