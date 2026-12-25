@@ -29,7 +29,7 @@ forge start
     cargo build
       --release
       --target-dir target
-      --manifest-path console/Cargo.toml
+      --manifest-path cli/console/Cargo.toml
       --bin runpm
   stage end
 forge end
@@ -45,5 +45,5 @@ proof end
 
 notes start
 One app per SubNet Ecosystem package. The source is in the console workspace
-(engine-console/cli/console/crates/runpm); this package only delivers the bootstrap tool.
+(engine-console/cli/console/src/bin/runpm.rs in the EC-root workspace); this package only delivers the bootstrap tool.
 notes end
