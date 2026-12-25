@@ -34,7 +34,7 @@ Never break: the layout
 title end
 paragraph start
 name: paragraph-four-dirs
-engine-console holds exactly four package dirs: core/ (shared libraries and engines), cli/ (commands and the console binary; the package manager's specs and tool live in cli/runpm), server/ (every server part), tui/ (every screen and the tui-core framework). The workspace root is engine-console/Cargo.toml, one workspace for the whole tree; members outside the root package's folder are normal and must stay under that root.
+engine-console holds five dirs: core/ (shared libraries and engines), cli/ (commands and the console binary; the package manager's specs and tool live in cli/runpm), server/ (every server part), tui/ (every screen and the tui-core framework), web/ (the mind-map website, beside the other four). The whole tree is ONE Cargo package (owner law): engine-console/Cargo.toml is the single [package] named console — no workspace, no standalone crates, nothing alone. Former crates are modules under src/. Only the two proc-macro crates and the not-yet-folded path dependencies (line-editor, style-engine, glab-tui, vendored trees) remain separate crates, until later phases fold them in too.
 paragraph end
 paragraph start
 name: paragraph-boundaries
