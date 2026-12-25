@@ -623,7 +623,7 @@ pub fn beside_target(where_: &Path) -> PathBuf {
     directory.join(Path::new(&name))
 }
 
-fn simplify_path(path: &Path) -> PathBuf {
+pub(crate) fn simplify_path(path: &Path) -> PathBuf {
     let mut out = PathBuf::new();
     for component in path.components() {
         match component {
@@ -650,6 +650,20 @@ fn simplify_path(path: &Path) -> PathBuf {
         out.push(".");
     }
     out
+}
+
+/// Makes a path absolute (joining the current directory when relative),
+/// then simplifies it lexically.
+pub(crate) fn complete_path(path: &Path) -> PathBuf {
+    if path.is_absolute() {
+        simplify_path(path)
+    } else {
+        simplify_path(
+            &std::env::current_dir()
+                .unwrap_or_else(|_| PathBuf::from("."))
+                .join(path),
+        )
+    }
 }
 
 fn ensure_dir(path: &Path) -> io::Result<()> {

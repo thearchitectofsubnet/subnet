@@ -11,6 +11,8 @@ use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use console_path::{complete_path, simplify_path};
+
 // ---------------------------------------------------------------------------
 // output, with optional capture (the Rust stand-in for parameterize on
 // current-output-port)
@@ -85,37 +87,6 @@ fn env_nonempty(name: &str) -> Option<String> {
 fn set_env(name: &str, value: &str) {
     // SAFETY: the command line tool is single threaded at these points.
     unsafe { std::env::set_var(name, value) }
-}
-
-fn simplify_path(p: &Path) -> PathBuf {
-    let mut out = PathBuf::new();
-    for c in p.components() {
-        match c {
-            Component::Prefix(_) | Component::RootDir => out.push(c.as_os_str()),
-            Component::CurDir => {}
-            Component::ParentDir => {
-                if out.parent().is_some() {
-                    out.pop();
-                }
-            }
-            Component::Normal(n) => out.push(n),
-        }
-    }
-    if out.as_os_str().is_empty() {
-        out.push(".");
-    }
-    out
-}
-
-fn complete_path(p: &Path) -> PathBuf {
-    let p = if p.is_absolute() {
-        p.to_path_buf()
-    } else {
-        std::env::current_dir()
-            .unwrap_or_else(|_| PathBuf::from("/"))
-            .join(p)
-    };
-    simplify_path(&p)
 }
 
 fn trim_slash(p: &Path) -> String {

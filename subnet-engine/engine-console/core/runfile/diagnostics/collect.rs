@@ -11,6 +11,8 @@
 
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
+
+use crate::surface::surface::{complete_path, simplify_path};
 use std::sync::{OnceLock, RwLock};
 
 // ---------------------------------------------------------------------------
@@ -933,22 +935,10 @@ fn cross_file_duplicate_findings(who: &str) -> Vec<Finding> {
     if !Path::new(who).exists() {
         return Vec::new();
     }
-    let path = complete_path(who);
+    let path = complete_path(Path::new(who));
     match nearest_index(&path) {
         Some(db) => index_duplicate_findings(&db, &path),
         None => Vec::new(),
-    }
-}
-
-/// Makes a path absolute without resolving it.
-fn complete_path(who: &str) -> PathBuf {
-    let path = PathBuf::from(who);
-    if path.is_absolute() {
-        path
-    } else {
-        std::env::current_dir()
-            .unwrap_or_else(|_| PathBuf::from("."))
-            .join(path)
     }
 }
 
@@ -969,21 +959,6 @@ fn nearest_index(path: &Path) -> Option<PathBuf> {
         }
         at = up;
     }
-}
-
-/// Resolves `.` and `..` lexically.
-fn simplify_path(path: &Path) -> PathBuf {
-    let mut out = PathBuf::new();
-    for component in path.components() {
-        match component {
-            Component::CurDir => {}
-            Component::ParentDir => {
-                out.pop();
-            }
-            other => out.push(other.as_os_str()),
-        }
-    }
-    out
 }
 
 /// One record of the index: a kind, a key, a source and its fields.
@@ -1760,7 +1735,7 @@ fn check_placed(
 
 /// The folder a page sits in, or `None` when it has none.
 fn page_folder(who: &str) -> Option<PathBuf> {
-    complete_path(who).parent().map(Path::to_path_buf)
+    complete_path(Path::new(who)).parent().map(Path::to_path_buf)
 }
 
 /// The id of an answer line `for: q<hex>`, when the line is one.

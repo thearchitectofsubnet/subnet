@@ -70,7 +70,7 @@ exclude = [
   "tui/music-player",
   "tui/rss-reader",
   "tui/system-dashboard",
-  "tui/web-ui",
+  "web",
   "tui/glab-tui",
   "tui/terminal-multiplexer",
 ]

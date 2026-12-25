@@ -10,3 +10,4 @@ workspace = true
 
 [dependencies]
 style-engine = { path = "../../core/style-engine" }
+console-path = { workspace = true }

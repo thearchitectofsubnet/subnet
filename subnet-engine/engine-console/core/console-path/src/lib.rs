@@ -13,6 +13,7 @@ pub use expansions::{
     absolute_with, canonicalize_with, expand_path, expand_path_with, expand_to_real_path,
     locate_in_dirs, resolve_drive_relative,
 };
+pub use dots::{complete_path, simplify_path};
 pub use helpers::{home_dir, is_windows_device_path};
 pub use path::*;
 pub use tilde::expand_tilde;

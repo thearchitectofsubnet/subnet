@@ -8,6 +8,8 @@ use std::fmt;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
+
+use crate::surface::surface::complete_path;
 use std::sync::{LazyLock, Mutex, MutexGuard};
 
 /// A block type described by a `.blocktype` file.
@@ -146,10 +148,6 @@ fn elements_in(dir: &Path) -> RegisterResult<Vec<Element>> {
     }
     paths.sort();
     paths.iter().map(|path| element_from(path)).collect()
-}
-
-fn complete_path(path: &Path) -> PathBuf {
-    std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf())
 }
 
 fn folder_near(file: &Path) -> Option<PathBuf> {

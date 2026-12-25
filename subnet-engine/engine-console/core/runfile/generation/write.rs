@@ -35,6 +35,8 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Component, Path, PathBuf};
 
+use crate::surface::surface::simplify_path;
+
 // What one send step did: the chunk, the file it went to, and what happened.
 // Written means the file now holds the text; Skipped means the store matched
 // the content hash and the file was left alone; NotSent means the step was
@@ -488,36 +490,6 @@ fn path_only(path: &Path) -> Option<&Path> {
 // ensure_dir creates a directory and every missing parent.
 fn ensure_dir(path: &Path) -> io::Result<()> {
     fs::create_dir_all(path)
-}
-
-// simplify_path is the lexical simplification same_file and store keys use. It
-// removes ".", cancels "name/..", and keeps ".." only where there is nothing
-// left to cancel.
-fn simplify_path(path: &Path) -> PathBuf {
-    let mut simplified = PathBuf::new();
-
-    for component in path.components() {
-        match component {
-            Component::Prefix(prefix) => simplified.push(prefix.as_os_str()),
-            Component::RootDir => simplified.push(component.as_os_str()),
-            Component::CurDir => {}
-            Component::ParentDir => {
-                let can_pop = matches!(simplified.components().last(), Some(Component::Normal(_)));
-                if can_pop {
-                    simplified.pop();
-                } else if !simplified.has_root() {
-                    simplified.push("..");
-                }
-            }
-            Component::Normal(part) => simplified.push(part),
-        }
-    }
-
-    if simplified.as_os_str().is_empty() {
-        PathBuf::from(".")
-    } else {
-        simplified
-    }
 }
 
 // text_hash names a target's lock file. It is a small deterministic hash, not a

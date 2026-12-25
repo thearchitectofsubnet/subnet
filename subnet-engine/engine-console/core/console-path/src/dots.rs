@@ -142,4 +142,51 @@ fn simiplified(path: &std::path::Path) -> PathBuf {
     path.to_path_buf()
 }
 
+/// Lexical simplification of a path: removes `.` components, cancels
+/// `name/..` pairs, and keeps a `..` only where there is nothing left to
+/// cancel. Purely lexical — the filesystem is never touched.
+pub fn simplify_path(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::Prefix(prefix) => out.push(prefix.as_os_str()),
+            Component::RootDir => out.push(std::path::MAIN_SEPARATOR_STR),
+            Component::CurDir => {}
+            Component::ParentDir => {
+                let last_is_normal =
+                    matches!(out.components().last(), Some(Component::Normal(_)));
+                let last_is_root = matches!(
+                    out.components().last(),
+                    Some(Component::RootDir) | Some(Component::Prefix(_))
+                );
+                if last_is_normal {
+                    out.pop();
+                } else if !last_is_root {
+                    out.push("..");
+                }
+            }
+            Component::Normal(part) => out.push(part),
+        }
+    }
+    if out.as_os_str().is_empty() {
+        out.push(".");
+    }
+    out
+}
+
+/// Makes a path absolute (joining the current directory when relative),
+/// then simplifies it lexically. Purely lexical.
+pub fn complete_path(path: &Path) -> PathBuf {
+    if path.is_absolute() {
+        simplify_path(path)
+    } else {
+        simplify_path(
+            &std::env::current_dir()
+                .unwrap_or_else(|_| PathBuf::from("."))
+                .join(path),
+        )
+    }
+}
+
+
 

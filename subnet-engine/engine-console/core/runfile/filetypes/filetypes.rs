@@ -7,6 +7,8 @@ use std::env;
 use std::fs;
 use std::io;
 use std::path::{Component, Path, PathBuf};
+
+use crate::surface::surface::{complete_path, simplify_path};
 use std::sync::{Arc, Mutex, OnceLock};
 
 /// Extension of a file type module that lives directly in the types folder.
@@ -458,32 +460,6 @@ fn directory_list(directory: &Path, build: bool) -> io::Result<Vec<PathBuf>> {
 
     entries.sort();
     Ok(entries)
-}
-
-fn complete_path(path: &Path) -> PathBuf {
-    if path.is_absolute() {
-        path.to_path_buf()
-    } else {
-        env::current_dir()
-            .unwrap_or_else(|_| PathBuf::from("."))
-            .join(path)
-    }
-}
-
-fn simplify_path(path: &Path) -> PathBuf {
-    let mut simplified = PathBuf::new();
-
-    for component in path.components() {
-        match component {
-            Component::CurDir => {}
-            Component::ParentDir => {
-                simplified.pop();
-            }
-            other => simplified.push(other.as_os_str()),
-        }
-    }
-
-    simplified
 }
 
 fn invalid(message: &str) -> io::Error {
