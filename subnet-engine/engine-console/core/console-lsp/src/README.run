@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/core/console-lsp/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ast.run - converted from ast.rs
+completion.run - converted from completion.rs
+diagnostics.run - converted from diagnostics.rs
+goto.run - converted from goto.rs
+hints.run - converted from hints.rs
+hover.run - converted from hover.rs
+lib.run - converted from lib.rs
+notification.run - converted from notification.rs
+semantic_tokens.run - converted from semantic_tokens.rs
+signature.run - converted from signature.rs
+symbols.run - converted from symbols.rs
+workspace.run - converted from workspace.rs
+list end

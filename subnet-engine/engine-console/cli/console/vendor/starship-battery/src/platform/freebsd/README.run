@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/freebsd
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acpi.run - converted from acpi.rs
+device.run - converted from device.rs
+iterator.run - converted from iterator.rs
+manager.run - converted from manager.rs
+mod.run - converted from mod.rs
+list end

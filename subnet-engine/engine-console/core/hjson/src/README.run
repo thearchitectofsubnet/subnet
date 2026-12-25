@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/core/hjson/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+builder.run - converted from builder.rs
+de.run - converted from de.rs
+error.run - converted from error.rs
+lib.run - converted from lib.rs
+ser.run - converted from ser.rs
+shell_value.run - converted from shell_value.rs
+util.run - converted from util.rs
+value.run - converted from value.rs
+list end

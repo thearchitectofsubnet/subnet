@@ -1,0 +1,32 @@
+title start
+kind: default
+name: path fuzzer (subnet-engine/engine-console/core/console-path/fuzz/fuzz_targets/path_fuzzer.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-path/fuzz/fuzz_targets/path_fuzzer.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: path_fuzzer.rs
+#![no_main]
+
+use libfuzzer_sys::fuzz_target;
+use console_path::{expand_path_with, expand_tilde, expand_to_real_path};
+
+fuzz_target!(|data: &[u8]| {
+    if let Ok(s) = std::str::from_utf8(data) {
+        let path = std::path::Path::new(s);
+
+        // Fuzzing expand_to_real_path function
+        let _ = expand_to_real_path(path);
+
+        // Fuzzing expand_tilde function
+        let _ = expand_tilde(path);
+
+        // Fuzzing expand_path_with function
+        // Here, we're assuming a second path for the "relative to" aspect.
+        // For simplicity, we're just using the current directory.
+        let current_dir = std::path::Path::new(".");
+        let _ = expand_path_with(path, current_dir, true);
+    }
+});
+code end

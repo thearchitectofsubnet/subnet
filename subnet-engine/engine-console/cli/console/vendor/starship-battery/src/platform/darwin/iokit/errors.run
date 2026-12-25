@@ -1,0 +1,26 @@
+title start
+kind: default
+name: errors (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/darwin/iokit/errors.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/darwin/iokit/errors.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: errors.rs
+#[macro_export]
+macro_rules! r#kern_try {
+    ($expr:expr) => {
+        match $expr {
+            mach::kern_return::KERN_SUCCESS => (),
+            err_code => {
+                return ::std::result::Result::Err(
+                    ::std::io::Error::from_raw_os_error(err_code).into(),
+                )
+            }
+        }
+    };
+    ($expr:expr,) => {
+        r#kern_try!($expr)
+    };
+}
+code end

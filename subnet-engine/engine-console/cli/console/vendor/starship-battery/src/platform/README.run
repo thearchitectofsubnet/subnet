@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+traits.run - converted from traits.rs
+list end

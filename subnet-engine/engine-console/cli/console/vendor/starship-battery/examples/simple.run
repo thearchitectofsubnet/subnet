@@ -1,0 +1,36 @@
+title start
+kind: default
+name: simple (subnet-engine/engine-console/cli/console/vendor/starship-battery/examples/simple.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/console/vendor/starship-battery/examples/simple.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: simple.rs
+extern crate starship_battery as battery;
+
+use std::io;
+use std::thread;
+use std::time::Duration;
+
+fn main() -> battery::Result<()> {
+    let manager = battery::Manager::new()?;
+    let mut battery = match manager.batteries()?.next() {
+        Some(Ok(battery)) => battery,
+        Some(Err(e)) => {
+            eprintln!("Unable to access battery information");
+            return Err(e);
+        }
+        None => {
+            eprintln!("Unable to find any batteries");
+            return Err(io::Error::from(io::ErrorKind::NotFound).into());
+        }
+    };
+
+    loop {
+        println!("{:?}", battery);
+        thread::sleep(Duration::from_secs(1));
+        manager.refresh(&mut battery)?;
+    }
+}
+code end

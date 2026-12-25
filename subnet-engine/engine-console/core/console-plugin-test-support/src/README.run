@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/core/console-plugin-test-support/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+diff.run - converted from diff.rs
+fake_persistent_plugin.run - converted from fake_persistent_plugin.rs
+fake_register.run - converted from fake_register.rs
+lib.run - converted from lib.rs
+plugin_test.run - converted from plugin_test.rs
+roles.run - converted from roles.rs
+spawn_fake_plugin.run - converted from spawn_fake_plugin.rs
+list end

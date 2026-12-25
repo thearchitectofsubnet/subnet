@@ -1,0 +1,45 @@
+title start
+kind: default
+name: manager (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/windows/manager.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/windows/manager.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: manager.rs
+use std::fmt;
+
+use super::{ffi, PowerDevice, PowerIterator};
+use crate::platform::traits::BatteryManager;
+use crate::Result;
+
+#[derive(Default)]
+pub struct PowerManager;
+
+impl BatteryManager for PowerManager {
+    type Iterator = PowerIterator;
+
+    fn new() -> Result<Self> {
+        Ok(PowerManager {})
+    }
+
+    fn refresh(&self, device: &mut PowerDevice) -> Result<()> {
+        let battery_tag = *device.tag();
+        let di = ffi::DeviceIterator::new()?;
+        let handle = di.prepare_handle()?;
+        let device_handle = ffi::DeviceHandle {
+            handle,
+            tag: battery_tag,
+        };
+        device.refresh(device_handle)?;
+
+        Ok(())
+    }
+}
+
+impl fmt::Debug for PowerManager {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        f.debug_struct("WindowsManager").finish()
+    }
+}
+code end

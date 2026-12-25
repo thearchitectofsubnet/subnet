@@ -1,0 +1,32 @@
+title start
+kind: default
+name: lib (subnet-engine/engine-console/core/console-plugin-engine/src/lib.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-plugin-engine/src/lib.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: lib.rs
+//! Provides functionality for running Nushell plugins from a Nushell engine.
+
+mod context;
+mod declaration;
+mod gc;
+mod init;
+mod interface;
+mod persistent;
+mod plugin_custom_value_with_source;
+mod process;
+mod source;
+mod util;
+
+
+pub use context::{PluginExecutionCommandContext, PluginExecutionContext};
+pub use declaration::PluginDeclaration;
+pub use gc::PluginGc;
+pub use init::*;
+pub use interface::{PluginInterface, PluginInterfaceManager};
+pub use persistent::{GetPlugin, PersistentPlugin};
+pub use plugin_custom_value_with_source::{PluginCustomValueWithSource, WithSource};
+pub use source::PluginSource;
+code end

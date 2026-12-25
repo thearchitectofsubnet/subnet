@@ -1,0 +1,32 @@
+title start
+kind: default
+name: example (subnet-engine/engine-console/core/console-experimental/src/options/example.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-experimental/src/options/example.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: example.rs
+use crate::*;
+
+/// Example experimental option.
+///
+/// This shows how experimental options should be implemented and documented.
+/// Reading this static's documentation alone should clearly explain what the
+/// option changes and how it interacts with the rest of the codebase.
+///
+/// Use this pattern when adding real experimental options.
+pub static EXAMPLE: ExperimentalOption = ExperimentalOption::new(&Example);
+
+// No documentation needed here since this type isn't public.
+// The static above provides all necessary details.
+struct Example;
+
+impl ExperimentalOptionMarker for Example {
+    const IDENTIFIER: &'static str = "example";
+    const DESCRIPTION: &'static str = "This is an example of an experimental option.";
+    const STATUS: Status = Status::DeprecatedDiscard;
+    const SINCE: Version = (0, 105, 2);
+    const ISSUE: u32 = 0;
+}
+code end

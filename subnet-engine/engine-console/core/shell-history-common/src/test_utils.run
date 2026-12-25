@@ -1,0 +1,13 @@
+title start
+kind: default
+name: test utils (subnet-engine/engine-console/core/shell-history-common/src/test_utils.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/shell-history-common/src/test_utils.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: test_utils.rs
+//! Utilities for use in tests.
+pub mod capture;
+pub use capture::capture_logs;
+code end

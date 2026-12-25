@@ -1,0 +1,20 @@
+title start
+kind: default
+name: build (subnet-engine/engine-console/cli/console/vendor/starship-battery/build.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/console/vendor/starship-battery/build.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: build.rs
+use std::env;
+
+fn main() {
+    match env::var("CARGO_CFG_TARGET_OS").as_ref().map(|x| &**x) {
+        Ok("macos") | Ok("ios") => {
+            println!("cargo:rustc-link-lib=framework=IOKit");
+        }
+        _ => {}
+    }
+}
+code end

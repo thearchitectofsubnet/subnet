@@ -1,0 +1,32 @@
+title start
+kind: default
+name: pipefail (subnet-engine/engine-console/core/console-experimental/src/options/pipefail.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-experimental/src/options/pipefail.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: pipefail.rs
+use crate::*;
+
+/// Enable pipefail feature to ensure that the exit status of a pipeline
+/// accurately reflects the success or failure of all commands within that pipeline, not just
+/// the last one.
+///
+/// So it helps user writing more rubost shell script.
+pub static PIPE_FAIL: ExperimentalOption = ExperimentalOption::new(&PipeFail);
+
+// No documentation needed here since this type isn't public.
+// The static above provides all necessary details.
+struct PipeFail;
+
+impl ExperimentalOptionMarker for PipeFail {
+    const IDENTIFIER: &'static str = "pipefail";
+    const DESCRIPTION: &'static str = "\
+        If an external command fails within a pipeline, $env.LAST_EXIT_CODE is set \
+        to the exit code of rightmost command which failed.";
+    const STATUS: Status = Status::OptOut;
+    const SINCE: Version = (0, 107, 1);
+    const ISSUE: u32 = 16760;
+}
+code end

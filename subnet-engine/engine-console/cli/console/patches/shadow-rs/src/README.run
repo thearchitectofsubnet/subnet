@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/console/patches/shadow-rs/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+build.run - converted from build.rs
+ci.run - converted from ci.rs
+date_time.run - converted from date_time.rs
+env.run - converted from env.rs
+err.run - converted from err.rs
+gen_const.run - converted from gen_const.rs
+git.run - converted from git.rs
+hook.run - converted from hook.rs
+lib.run - converted from lib.rs
+shadow.run - converted from shadow.rs
+list end

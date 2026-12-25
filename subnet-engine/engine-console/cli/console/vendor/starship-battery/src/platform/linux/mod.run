@@ -1,0 +1,21 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linux/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linux/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod device;
+mod iterator;
+mod manager;
+mod sysfs;
+
+pub use self::device::SysFsDevice;
+pub use self::iterator::SysFsIterator;
+pub use self::manager::SysFsManager;
+
+#[cfg(test)]
+mod tests;
+code end
