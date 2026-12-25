@@ -1,0 +1,28 @@
+title start
+kind: default
+name: hung scenario is killed with children (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios-hung/detect/hung_scenario_is_killed_with_children.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios-hung/detect/hung_scenario_is_killed_with_children.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: hung_scenario_is_killed_with_children.py
+#!/usr/bin/env python3
+# Runner self-test (expect FAIL, rc 124): a hung scenario is killed at E2E_SCENARIO_TIMEOUT
+# together with its background children.
+import subprocess
+
+from e2e import ROOT, Scenario, scenario
+
+EXPECTED = "FAIL"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    child = subprocess.Popen(["sleep", "300"])  # a background child: it must die with the scenario's process group
+    root = str(ROOT)
+    root = root[:-2] if root.endswith("/h") else root
+    with open(f"{root}/hung_child.pid", "w") as f:
+        f.write(str(child.pid) + "\n")
+    subprocess.run(["sleep", "300"])
+code end

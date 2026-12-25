@@ -1,0 +1,14 @@
+title start
+kind: default
+name: valid-v2-github-agent-fetch-filter (subnet-engine/engine-console/core/git/gix-transport/fuzz/corpus/capabilities_handshake/valid-v2-github-agent-fetch-filter.txt)
+title end
+
+paragraph start
+000eversion 2
+0023agent=git/github-gdf51a71f0236
+000cls-refs
+0019fetch=shallow filter
+0012server-option
+0000
+paragraph end
+

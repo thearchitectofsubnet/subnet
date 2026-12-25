@@ -1,0 +1,12 @@
+title start
+kind: default
+name: upstream-version (subnet-engine/engine-console/tui/terminal-multiplexer/upstream-version.txt)
+title end
+
+paragraph start
+zellij
+url: https://github.com/zellij-org/zellij
+commit: af1cb35679f933382fd846325babe1a080508c5c
+version: v0.46.1
+paragraph end
+

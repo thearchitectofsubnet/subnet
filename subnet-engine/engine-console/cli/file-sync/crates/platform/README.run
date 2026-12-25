@@ -1,0 +1,62 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/platform/README.md)
+title end
+
+chapter start
+title start
+platform
+title end
+chapter end
+
+paragraph start
+Platform-specific unsafe code isolation - encapsulates all OS FFI (libc, Win32)
+behind safe public APIs so higher-level crates remain 100% safe Rust.
+paragraph end
+
+section start
+title start
+Modules
+title end
+section end
+
+paragraph start
+- `daemonize` - process daemonization (fork, setsid, stdio redirection)
+- `env` - environment variable manipulation with RAII restoration
+- `error` - typed platform error variants for I/O failures
+- `group` - system group membership lookups
+- `name_resolution` - Windows account name to RID resolution
+- `privilege` - chroot, uid/gid dropping, privilege management
+- `secrets` - secrets file permission validation
+- `signal` - signal handler registration and shared atomic flags
+- `windows_service` - Windows Service Control Manager (SCM) integration
+paragraph end
+
+section start
+title start
+Dependencies
+title end
+section end
+
+paragraph start
+- **Upstream (Unix):** `libc`, `nix` (safe POSIX wrappers), `signal-hook`
+- **Upstream (Windows):** `windows` crate (Win32 Foundation, Security, Services, Console)
+- **Downstream:** `daemon`, `core`, `cli`
+paragraph end
+
+section start
+title start
+Platform Notes
+title end
+section end
+
+paragraph start
+- **Unix:** uses `nix` for safe wrappers where available (chroot, setuid, setgid,
+  setsid, dup2). Falls back to raw `libc` for operations not covered by nix
+  (e.g., `setgroups` on macOS, `fork`, `getgrnam_r`).
+- **Windows:** uses the `windows` crate for Win32 API bindings. Unsafe blocks are
+  scoped to individual functions with `// SAFETY:` annotations.
+- This crate uses `#![deny(unsafe_code)]` at the crate level. Individual functions
+  requiring unsafe are annotated with `#[allow(unsafe_code)]`.
+paragraph end
+

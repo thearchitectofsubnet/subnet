@@ -1,0 +1,127 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/protocol_28_legacy/README.md)
+title end
+
+chapter start
+title start
+Protocol 28 Legacy ASCII Handshake Golden Files
+title end
+chapter end
+
+paragraph start
+This directory contains golden ASCII sequences for the protocol 28 legacy `@RSYNCD:` negotiation - the **oldest** protocol version supported by oc-rsync.
+paragraph end
+
+section start
+title start
+Files
+title end
+section end
+
+paragraph start
+- `client_greeting.txt` - Client's ASCII greeting: `@RSYNCD: 28\n`
+- `server_response.txt` - Server's ASCII response
+- `module_exchange.txt` - Module listing or selection exchange
+paragraph end
+
+section start
+title start
+Protocol 28 Legacy Negotiation
+title end
+section end
+
+paragraph start
+Protocol 28 uses the legacy ASCII `@RSYNCD:` format. It is the oldest protocol version in the supported range (28-32).
+paragraph end
+
+paragraph start
+### Handshake Flow
+paragraph end
+
+paragraph start
+1. **Client Greeting**: `@RSYNCD: 28\n`
+   - No subprotocol suffix for protocol 28
+   - May include digest list in some implementations
+paragraph end
+
+paragraph start
+2. **Server Response**: `@RSYNCD: 28\n` or `@RSYNCD: 28.0\n`
+   - May include digest capabilities
+paragraph end
+
+paragraph start
+3. **Module Exchange**: ASCII module listing or authentication
+paragraph end
+
+section start
+title start
+Capture Process
+title end
+section end
+
+code start
+# Start upstream rsync 3.0.9 in protocol 28 mode
+target/interop/upstream-install/3.0.9/bin/rsync --daemon --config=/tmp/test-rsyncd.conf
+
+# Capture with netcat
+nc localhost 873 | tee server_response.txt
+# Type: @RSYNCD: 28
+code end
+
+section start
+title start
+ASCII Format
+title end
+section end
+
+paragraph start
+Protocol 28 greetings:
+paragraph end
+
+code start
+@RSYNCD: 28\n
+code end
+
+paragraph start
+Simpler than protocol 29:
+- No mandatory subprotocol
+- Fewer digest options
+- Basic ASCII line-based negotiation
+paragraph end
+
+section start
+title start
+Validation
+title end
+section end
+
+paragraph start
+Tests verify:
+- Correct ASCII prefix
+- Version number 28
+- Line termination
+- Compatibility with oldest supported protocol
+paragraph end
+
+section start
+title start
+Historical Context
+title end
+section end
+
+paragraph start
+Protocol 28 represents the earliest rsync protocol version that oc-rsync maintains compatibility with. Earlier protocols (< 28) are explicitly unsupported.
+paragraph end
+
+section start
+title start
+References
+title end
+section end
+
+paragraph start
+- Upstream rsync 3.0.x source: `clientserver.c`
+- `OLDEST_SUPPORTED_PROTOCOL = 28` in `crates/protocol/src/version/constants.rs`
+paragraph end
+

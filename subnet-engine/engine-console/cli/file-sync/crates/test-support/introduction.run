@@ -1,0 +1,52 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/test-support/README.md)
+title end
+
+chapter start
+title start
+test-support
+title end
+chapter end
+
+paragraph start
+Shared test utilities for the oc-rsync workspace - provides helpers that multiple
+test suites need, avoiding duplicated setup boilerplate across crates.
+paragraph end
+
+section start
+title start
+Key Public Functions
+title end
+section end
+
+paragraph start
+- `create_tempdir`, `create_named_tempfile`, `create_canonical_tempdir` - create
+  temporary paths named with a `.tmp<pid>-` prefix, so concurrent test processes
+  never draw the same name
+paragraph end
+
+section start
+title start
+Dependencies
+title end
+section end
+
+paragraph start
+- **Upstream:** `tempfile`
+- **Downstream:** used as a `dev-dependency` by crates needing reliable temp directories
+paragraph end
+
+section start
+title start
+Platform Notes
+title end
+section end
+
+paragraph start
+- Windows: a plain `tempfile` name can collide across concurrent nextest
+  processes, and creating over another process's directory or delete-pending
+  file fails with `PermissionDenied`, which `tempfile` does not retry. The
+  per-process prefix makes such collisions impossible.
+paragraph end
+

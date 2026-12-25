@@ -1,0 +1,9 @@
+title start
+kind: default
+name: doublestar_include (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/doublestar_include.txt)
+title end
+
+paragraph start
++ **/*.rs
+paragraph end
+

@@ -1,0 +1,528 @@
+title start
+kind: default
+name: del-4a-100k-file-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design/del-4a-100k-file-delete-bench.md)
+title end
+
+chapter start
+title start
+100K-file delete throughput benchmark harness (DEL-4.a)
+title end
+chapter end
+
+paragraph start
+Status: Design (task DEL-4.a; depends on DEL-2.c `ParallelDeleteEmitter` and
+the sequential `DeleteEmitter` already shipping in production)
+Audience: engine and CI maintainers evaluating the parallel-delete pipeline's
+throughput ceiling.
+Scope: a criterion bench harness measuring sequential vs parallel delete
+throughput at 100,000 file scale across varied directory topologies, with CI
+integration for regression detection.
+paragraph end
+
+paragraph start
+Out of scope: the wire-byte parity gate (DEL-3 owns that), the cohort-batching
+tuning decisions (DEL-1.c), and filesystem-level tuning (e.g., `tmpfs` vs
+`ext4` effects on `unlink` latency).
+paragraph end
+
+section start
+title start
+1. Motivation
+title end
+section end
+
+paragraph start
+The `DeleteEmitter` is the hottest syscall path during `--delete-during` and
+`--delete-before` transfers over large destinations. DEL-2.c introduced
+`ParallelDeleteEmitter` (behind `--features parallel-delete-consumer`) which
+dispatches per-cohort ops via rayon. Without a controlled benchmark at
+realistic scale, there is no quantitative evidence of:
+paragraph end
+
+paragraph start
+- Parallel speedup factor vs the sequential emitter.
+- Throughput scaling behaviour across directory topologies (flat, deep, mixed).
+- Regression risk from lock contention in the `SharedBatcher` Condvar path.
+- Per-op dispatch overhead at 100K+ entry counts.
+paragraph end
+
+paragraph start
+The existing `delete_end_to_end.rs` bench exercises the pipeline at 100K files
+(100 dirs x 1000 files) but only measures the sequential `emit_all` path
+against a legacy baseline. DEL-4.a introduces a head-to-head comparison of
+both emitter implementations under varied topologies.
+paragraph end
+
+section start
+title start
+2. Fixture generation
+title end
+section end
+
+paragraph start
+All benchmarks operate on ephemeral `TempDir` fixtures created per iteration
+via `criterion::iter_batched`. No persistent state between iterations; each
+sample starts from identical filesystem conditions.
+paragraph end
+
+paragraph start
+### 2.1 File tree builder
+paragraph end
+
+paragraph start
+A shared `FixtureBuilder` generates 100,000 regular files distributed across
+one of three topology profiles. Each file is a zero-byte regular file created
+via `File::create` - the benchmark measures `unlink(2)` throughput, not data
+removal, so file size is irrelevant to the measured path.
+paragraph end
+
+code start
+struct FixtureBuilder {
+    root: PathBuf,
+    topology: Topology,
+    total_files: usize,
+}
+
+enum Topology {
+    /// 100 directories, 1000 files each. Matches the existing
+    /// `delete_end_to_end` shape for direct comparison.
+    Flat,
+    /// 10 top-level dirs, each with 10 subdirs, each with 10 sub-subdirs,
+    /// each containing 100 files. Depth = 3, fan-out = 10.
+    /// Tests the traversal cursor's depth-first ordering overhead.
+    Nested,
+    /// Mixed types: 60% regular files, 20% symlinks, 10% empty dirs,
+    /// 10% FIFOs (unix only). Distributed across 200 directories (500
+    /// entries each). Tests per-kind dispatch branching.
+    MixedTypes,
+}
+code end
+
+paragraph start
+### 2.2 File naming
+paragraph end
+
+paragraph start
+Filenames use zero-padded numeric format (`f{n:06}.dat`) so lexicographic
+order matches creation order, which matches the segment order the
+`compute_extras` phase sees. This removes sort jitter from the measured path.
+paragraph end
+
+paragraph start
+### 2.3 Keep-set fraction
+paragraph end
+
+paragraph start
+Each topology designates 10% of entries as "extras" (present on disk but absent
+from the segment / keep set). The benchmark deletes only the extras, mirroring
+a realistic `--delete-during` scenario where most destination files survive.
+This yields ~10,000 delete ops per iteration across 100K total entries.
+paragraph end
+
+paragraph start
+For the scaling study (section 4.3) the extras fraction varies: 10%, 50%, 100%.
+The 100% case (all files are extras) isolates pure delete throughput without
+`compute_extras` noise.
+paragraph end
+
+section start
+title start
+3. Bench scenarios
+title end
+section end
+
+paragraph start
+Each scenario is a criterion benchmark group with both emitter variants as
+sub-benchmarks.
+paragraph end
+
+paragraph start
+### 3.1 `flat_100k` - 100 dirs x 1000 files
+paragraph end
+
+paragraph start
+Topology: `Flat`. Extras: 10% (10K deletes).
+Purpose: direct comparison with `delete_end_to_end.rs` for baseline continuity.
+The flat topology maximizes intra-cohort parallelism (each cohort has 100
+extras) and minimizes traversal-cursor overhead (100 directories, single
+depth level).
+paragraph end
+
+paragraph start
+### 3.2 `nested_100k` - depth-3 tree, fan-out 10
+paragraph end
+
+paragraph start
+Topology: `Nested`. Extras: 10% (10K deletes).
+Purpose: stress the `DirTraversalCursor`'s depth-first enumeration at scale.
+1000 leaf directories each contribute 10 extras. Small cohorts reduce
+per-cohort rayon dispatch efficiency, exposing task-scheduling overhead.
+paragraph end
+
+paragraph start
+### 3.3 `mixed_types_100k` - symlinks, FIFOs, dirs
+paragraph end
+
+paragraph start
+Topology: `MixedTypes`. Extras: 10% (10K deletes).
+Purpose: exercise the `DeleteEntryKind` dispatch branches. Symlinks use
+`unlink`, FIFOs use `unlink`, empty dirs use `rmdir`. The per-kind branching
+in `DeleteEmitter` and `ParallelDeleteEmitter` must not introduce measurable
+overhead vs the uniform-file case.
+paragraph end
+
+paragraph start
+### 3.4 `flat_100k_full_delete` - 100% extras
+paragraph end
+
+paragraph start
+Topology: `Flat`. Extras: 100% (100K deletes).
+Purpose: peak throughput measurement. Every file on disk is an extra. This
+isolates the delete path from the `compute_extras` set-difference overhead
+and gives the maximum possible parallelism window.
+paragraph end
+
+paragraph start
+### 3.5 `scaling_threads` - thread count sweep
+paragraph end
+
+paragraph start
+Topology: `Flat`. Extras: 100% (100K deletes).
+Thread counts: 1, 2, 4, 8, 16.
+Purpose: characterize scaling behaviour. The sequential emitter uses a single
+thread regardless. The parallel emitter uses a custom `rayon::ThreadPool` per
+parameter point. Reports ops/sec per thread-count to identify the concurrency
+sweet spot and diminishing-returns inflection on typical CI runners (2-4 cores).
+paragraph end
+
+section start
+title start
+4. Measurement methodology
+title end
+section end
+
+paragraph start
+### 4.1 Primary metrics
+paragraph end
+
+paragraph start
+| Metric | Source | Reported as |
+|--------|--------|-------------|
+| Wall-clock time | criterion `measurement_time` | ns/iter, with confidence interval |
+| Throughput | `Throughput::Elements(extras_count)` | ops/sec (deletions per second) |
+| Speedup factor | parallel time / sequential time | ratio (computed in summary) |
+paragraph end
+
+paragraph start
+### 4.2 CPU utilization (advisory)
+paragraph end
+
+paragraph start
+CPU utilization is not directly measurable from criterion. Instead, the bench
+records `rayon::current_num_threads()` at entry and the summary script
+(section 6.2) derives utilization from:
+paragraph end
+
+code start
+utilization = (sequential_time / parallel_time) / num_threads
+code end
+
+paragraph start
+A utilization below 0.5 at `num_threads >= 4` signals lock contention in
+the `SharedBatcher` or insufficient cohort-level parallelism.
+paragraph end
+
+paragraph start
+### 4.3 Criterion configuration
+paragraph end
+
+code start
+fn config() -> Criterion {
+    Criterion::default()
+        .sample_size(20)           // 100K unlinks per sample is expensive
+        .measurement_time(Duration::from_secs(30))
+        .warm_up_time(Duration::from_secs(5))
+        .noise_threshold(0.05)     // 5% noise floor for tmpfs variance
+        .significance_level(0.01)  // 1% significance for regression detection
+}
+code end
+
+paragraph start
+`sample_size = 20` balances statistical power against the fixture rebuild cost
+(creating 100K files per sample is itself ~2s on ext4). The warm-up phase
+primes the page cache and dentry cache so measured iterations see steady-state
+kernel performance.
+paragraph end
+
+paragraph start
+### 4.4 Iteration structure
+paragraph end
+
+paragraph start
+Each iteration uses `iter_batched` with `BatchSize::PerIteration`:
+paragraph end
+
+paragraph start
+1. **Setup** (untimed): create `TempDir`, run `FixtureBuilder`, construct
+   `DeletePlanMap` + `DirTraversalCursor` from the fixture.
+2. **Measured**: invoke `DeleteEmitter::emit_all` or
+   `ParallelDeleteEmitter::run`.
+3. **Teardown** (untimed): `TempDir` drops, cleaning residual files.
+paragraph end
+
+paragraph start
+The setup phase is outside the timed region so fixture creation does not
+pollute the measurement. `PerIteration` batching ensures no cross-iteration
+filesystem state leakage.
+paragraph end
+
+section start
+title start
+5. Implementation structure
+title end
+section end
+
+paragraph start
+### 5.1 File location
+paragraph end
+
+paragraph start
+`crates/engine/benches/delete_throughput_100k.rs`
+paragraph end
+
+paragraph start
+### 5.2 Cargo.toml addition
+paragraph end
+
+code start
+[[bench]]
+name = "delete_throughput_100k"
+harness = false
+required-features = ["parallel-delete-consumer"]
+code end
+
+paragraph start
+The `required-features` gate ensures the bench only compiles when the parallel
+consumer feature is active, matching the pattern used by
+`parallel_receive_delta_perf` and `parallel_verify_chunk`.
+paragraph end
+
+paragraph start
+### 5.3 Module layout
+paragraph end
+
+code start
+// crates/engine/benches/delete_throughput_100k.rs
+
+mod fixture;   // FixtureBuilder, Topology, file creation
+mod harness;   // criterion group functions, emitter invocation wrappers
+
+criterion_group!(
+    name = delete_throughput;
+    config = config();
+    targets =
+        flat_100k,
+        nested_100k,
+        mixed_types_100k,
+        flat_100k_full_delete,
+        scaling_threads,
+);
+criterion_main!(delete_throughput);
+code end
+
+paragraph start
+Inline submodules keep the bench self-contained without polluting `src/`.
+paragraph end
+
+paragraph start
+### 5.4 Sequential vs parallel invocation
+paragraph end
+
+paragraph start
+The sequential path calls:
+paragraph end
+
+code start
+let emitter = DeleteEmitter::new(RealDeleteFs::default());
+let outcome = emitter.emit_all(&plan_map, &mut cursor);
+code end
+
+paragraph start
+The parallel path calls:
+paragraph end
+
+code start
+let emitter = ParallelDeleteEmitter::new(RealDeleteFs::default());
+// ... enqueue all cohorts from pre-built plan ...
+emitter.mark_producers_done();
+let outcome = emitter.run();
+code end
+
+paragraph start
+Both paths receive identical `DeletePlanMap` and `DirTraversalCursor` state
+so the comparison is apples-to-apples.
+paragraph end
+
+section start
+title start
+6. CI integration
+title end
+section end
+
+paragraph start
+### 6.1 Workflow file
+paragraph end
+
+paragraph start
+`.github/workflows/bench-delete-throughput.yml`
+paragraph end
+
+paragraph start
+Follows the pattern established by `bench-drain-throughput.yml` (DPC-8) and
+`bench-daemon-coldstart.yml` (DIS-8.a):
+paragraph end
+
+paragraph start
+- **Triggers**: `workflow_dispatch`, nightly cron (`17 6 * * *` - offset from
+  existing bench cells), and `pull_request` on paths:
+  - `crates/engine/src/delete/**`
+  - `crates/engine/benches/delete_throughput_100k.rs`
+  - `.github/workflows/bench-delete-throughput.yml`
+- **Runner**: `ubuntu-latest` (2-core, ext4 `/tmp`).
+- **Timeout**: 30 minutes job-level, 600s step-level for the criterion run.
+- **Status**: non-required (advisory). Promotion to required gated on 4-week
+  bake-in with stable baselines.
+- **Concurrency**: `bench-delete-throughput-${{ github.ref }}`,
+  `cancel-in-progress: true`.
+paragraph end
+
+paragraph start
+### 6.2 Artifact and summary
+paragraph end
+
+paragraph start
+The workflow uploads the criterion HTML report as a build artifact
+(`criterion-delete-throughput-100k/`) and emits a step summary table:
+paragraph end
+
+code start
+| Scenario | Sequential (ops/s) | Parallel (ops/s) | Speedup |
+|----------|-------------------|------------------|---------|
+| flat_100k | ... | ... | ...x |
+| nested_100k | ... | ... | ...x |
+| ...
+code end
+
+paragraph start
+The summary is extracted from criterion's JSON output via a post-bench shell
+script (`tools/ci/extract_delete_bench_summary.sh`) that parses
+`target/criterion/*/new/estimates.json`.
+paragraph end
+
+paragraph start
+### 6.3 Regression detection
+paragraph end
+
+paragraph start
+Criterion's built-in regression detection (`noise_threshold` + `significance_level`)
+flags performance changes between runs. The CI step fails (soft, via
+`continue-on-error: true`) when criterion reports a statistically significant
+regression exceeding 10%. The step summary highlights regressions in bold.
+paragraph end
+
+paragraph start
+No baseline persistence across CI runs (criterion baselines are ephemeral per
+job). Cross-run trending relies on the nightly schedule building a history of
+artifact reports reviewable in the Actions tab.
+paragraph end
+
+section start
+title start
+7. Success criteria
+title end
+section end
+
+paragraph start
+| Metric | Target |
+|--------|--------|
+| Parallel speedup (flat, 100% extras, 4 threads) | >= 2.0x |
+| Parallel speedup (nested, 10% extras, 4 threads) | >= 1.5x |
+| Sequential regression vs `delete_end_to_end` baseline | < 5% |
+| CI wall-clock (full bench run) | < 15 minutes |
+| Mixed-types overhead vs flat | < 10% |
+paragraph end
+
+paragraph start
+These targets derive from the theoretical model: `unlink(2)` on tmpfs/ext4
+is ~2-5 us per call, dominated by dentry cache lookups and inode deallocation.
+Parallelism helps when the kernel's per-directory lock (`i_mutex`) is not the
+bottleneck - which holds for the flat topology (many directories) but
+may not for the nested topology (few entries per leaf dir, high cursor
+overhead).
+paragraph end
+
+section start
+title start
+8. Open questions (deferred to implementation)
+title end
+section end
+
+paragraph start
+1. **tmpfs vs ext4**: CI runners use ext4 for `/tmp`. Should the bench force
+   `tmpfs` via a pre-step `mount -t tmpfs`? tmpfs removes journal overhead
+   and isolates pure VFS cost, but ext4 matches production deployments.
+   Decision: start with ext4 (no special setup), add tmpfs variant later if
+   variance is too high.
+paragraph end
+
+paragraph start
+2. **macOS support**: `MixedTypes` uses FIFOs (`mkfifo`), which exist on macOS
+   but not Windows. The bench file should carry `#![cfg(unix)]` to match the
+   existing `delete_end_to_end` pattern. No Windows bench for delete throughput.
+paragraph end
+
+paragraph start
+3. **Warm filesystem caches**: The first sample after fixture creation hits
+   cold dentry caches. criterion's warm-up phase mitigates this, but if
+   variance remains high, consider a dummy `stat` pass over all fixture files
+   before measurement begins.
+paragraph end
+
+paragraph start
+4. **Interaction with `io_uring`**: The delete pipeline does not currently use
+   io_uring for `unlink` (see `project_io_uring_scope_metadata_only.md`).
+   If `IORING_OP_UNLINKAT` support is added later, DEL-4.a gains a third
+   axis (sequential / parallel-rayon / io_uring-batched). That extension is
+   out of scope for the initial harness.
+paragraph end
+
+section start
+title start
+9. Relationship to other tasks
+title end
+section end
+
+paragraph start
+| Task | Relationship |
+|------|-------------|
+| DEL-1.a | Ordering audit - informs why cohort-sequential drain is mandatory |
+| DEL-1.b | Reorder buffer design - the `SharedBatcher` whose contention we measure |
+| DEL-1.c | Cohort batching - producer granularity affects parallel speedup |
+| DEL-2.c | `ParallelDeleteEmitter` implementation - the subject under test |
+| DEL-3 | Wire-byte parity gate - correctness prerequisite; DEL-4.a is perf only |
+| DDP-I3 | `delete_end_to_end` bench - the existing baseline DEL-4.a extends |
+paragraph end
+
+section start
+title start
+10. Upstream reference
+title end
+section end
+
+paragraph start
+- `target/interop/upstream-src/rsync-3.4.1/delete.c:130-225`
+  (`delete_item`): the per-entry syscall path both emitters replicate.
+- `target/interop/upstream-src/rsync-3.4.1/generator.c:351-387`
+  (`do_delete_pass`): the traversal order the cursor preserves.
+paragraph end
+

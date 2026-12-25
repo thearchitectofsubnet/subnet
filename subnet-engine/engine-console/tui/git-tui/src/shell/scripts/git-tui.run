@@ -1,0 +1,27 @@
+title start
+kind: default
+name: git tui (subnet-engine/engine-console/tui/git-tui/src/shell/scripts/git-tui.bash)
+title end
+paragraph start
+subnet-engine/engine-console/tui/git-tui/src/shell/scripts/git-tui.bash lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: git-tui.bash
+if [[ -n ${GIT_TUI_LOGIN-} ]]; then
+  [[ -r /etc/profile ]] && builtin source /etc/profile
+  if [[ -r ~/.bash_profile ]]; then builtin source ~/.bash_profile
+  elif [[ -r ~/.bash_login ]]; then builtin source ~/.bash_login
+  elif [[ -r ~/.profile ]]; then builtin source ~/.profile
+  fi
+else
+  [[ -r ~/.bashrc ]] && builtin source ~/.bashrc
+fi
+__git_tui_nonce=$GIT_TUI_NONCE
+builtin unset GIT_TUI_NONCE GIT_TUI_LOGIN
+__git_tui_prompt() {
+  local s=$?
+  builtin printf '\033]7777;git-tui;%s;C;%s\007' "$__git_tui_nonce" "$PWD" >/dev/tty
+  return $s
+}
+PROMPT_COMMAND="__git_tui_prompt${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+code end

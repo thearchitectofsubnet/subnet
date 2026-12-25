@@ -1,0 +1,12 @@
+title start
+kind: default
+name: perishable_chain_with_clear (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/perishable_chain_with_clear.txt)
+title end
+
+paragraph start
+-p *.bak
++p keep/**
+!
+- *.swp
+paragraph end
+

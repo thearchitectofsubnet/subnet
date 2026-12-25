@@ -1,0 +1,92 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/daemon/README.md)
+title end
+
+chapter start
+title start
+daemon
+title end
+chapter end
+
+paragraph start
+Rsync daemon mode (`--daemon`) - TCP listener, protocol negotiation, and
+module-based file serving.
+paragraph end
+
+section start
+title start
+Purpose
+title end
+section end
+
+paragraph start
+`daemon` implements the rsync daemon process model: binding a TCP listener,
+performing `@RSYNCD:` greeting negotiation (protocol 32), authenticating clients
+via challenge/response, and executing transfers natively using the Rust transfer
+engine. It handles per-module access control, chroot, uid/gid mapping, and
+configuration via `oc-rsyncd.conf`.
+paragraph end
+
+section start
+title start
+Key Public Types
+title end
+section end
+
+paragraph start
+- `run` / `run_daemon` - top-level entry points mirroring upstream `rsyncd`
+- `DaemonConfig` / `DaemonConfigBuilder` - fluent configuration assembly
+- Authentication - SHA-512/256/SHA-1/MD5/MD4 challenge/response
+paragraph end
+
+paragraph start
+`oc-rsyncd.conf` parsing is internal: the config file is loaded through
+`RuntimeOptions` during daemon startup, mirroring upstream `loadparm.c`.
+paragraph end
+
+section start
+title start
+Dependencies (upstream)
+title end
+section end
+
+paragraph start
+`core`, `protocol`, `metadata`, `compress`, `checksums`, `fast_io`, `platform`,
+`logging-sink`
+paragraph end
+
+section start
+title start
+Dependents (downstream)
+title end
+section end
+
+paragraph start
+`cli` (daemon subcommand), `embedding`
+paragraph end
+
+section start
+title start
+Features
+title end
+section end
+
+paragraph start
+- `sd-notify` - systemd readiness notification (Linux)
+- `async-daemon` - tokio accept loop with sync worker dispatch
+- `concurrent-sessions` - DashMap-backed session tracking
+- `landlock` - Landlock LSM defense-in-depth (Linux 5.13+)
+paragraph end
+
+section start
+title start
+Platform Notes
+title end
+section end
+
+paragraph start
+- Linux: Landlock sandboxing, systemd integration, io_uring via `fast_io`
+- Windows: Win32 service primitives via `windows` crate
+paragraph end
+

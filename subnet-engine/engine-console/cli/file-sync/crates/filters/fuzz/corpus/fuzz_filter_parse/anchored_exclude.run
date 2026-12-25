@@ -1,0 +1,9 @@
+title start
+kind: default
+name: anchored_exclude (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/anchored_exclude.txt)
+title end
+
+paragraph start
+- /build/
+paragraph end
+

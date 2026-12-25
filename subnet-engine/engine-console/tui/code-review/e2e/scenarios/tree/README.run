@@ -1,0 +1,22 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/tree
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+file_picker_filter_jump.run - converted from file_picker_filter_jump.py
+filter_goto_top_and_next_file.run - converted from filter_goto_top_and_next_file.py
+filter_include_exclude.run - converted from filter_include_exclude.py
+generated_attributes_follow_repository.run - converted from generated_attributes_follow_repository.py
+generated_collapse_clamps_cursor.run - converted from generated_collapse_clamps_cursor.py
+generated_files_collapse_and_reveal.run - converted from generated_files_collapse_and_reveal.py
+hidden_list_not_clickable.run - converted from hidden_list_not_clickable.py
+hscroll_moves_whole_row.run - converted from hscroll_moves_whole_row.py
+navigate_select_expand_collapse.run - converted from navigate_select_expand_collapse.py
+pr_reload_keeps_collapsed_dirs.run - converted from pr_reload_keeps_collapsed_dirs.py
+reviewed_files_hidden_burn_down.run - converted from reviewed_files_hidden_burn_down.py
+width_fits_content.run - converted from width_fits_content.py
+wrapped_line_rows_clickable.run - converted from wrapped_line_rows_clickable.py
+list end

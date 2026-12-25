@@ -1,0 +1,129 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/README.md)
+title end
+
+chapter start
+title start
+Protocol Fuzzing
+title end
+chapter end
+
+paragraph start
+This directory contains fuzz targets for the protocol crate's wire parsing functions.
+These targets use [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz) with libFuzzer.
+paragraph end
+
+section start
+title start
+Prerequisites
+title end
+section end
+
+paragraph start
+Install cargo-fuzz:
+paragraph end
+
+code start
+cargo install cargo-fuzz
+code end
+
+paragraph start
+Note: cargo-fuzz requires a nightly Rust toolchain.
+paragraph end
+
+section start
+title start
+Available Fuzz Targets
+title end
+section end
+
+paragraph start
+| Target | Description |
+|--------|-------------|
+| `fuzz_varint` | Variable-length integer encoding (read_varint, read_varlong, read_varlong30) |
+| `fuzz_delta` | Delta wire protocol (read_delta, read_token, read_signature) |
+| `fuzz_multiplex_frame` | Multiplexed I/O frames (MessageHeader, BorrowedMessageFrame) |
+| `fuzz_legacy_greeting` | Legacy daemon greeting parsing |
+paragraph end
+
+section start
+title start
+Running Fuzz Tests
+title end
+section end
+
+paragraph start
+From the `crates/protocol/fuzz` directory:
+paragraph end
+
+code start
+# Run a specific target
+cargo +nightly fuzz run fuzz_varint
+
+# Run with a time limit (seconds)
+cargo +nightly fuzz run fuzz_varint -- -max_total_time=60
+
+# Run all targets in sequence
+for target in fuzz_varint fuzz_delta fuzz_multiplex_frame fuzz_legacy_greeting; do
+    cargo +nightly fuzz run "$target" -- -max_total_time=60
+done
+code end
+
+section start
+title start
+Corpus Management
+title end
+section end
+
+paragraph start
+Fuzzing corpora are stored in `corpus/<target>/`. To seed with interesting inputs:
+paragraph end
+
+code start
+mkdir -p corpus/fuzz_varint
+# Add seed files...
+code end
+
+section start
+title start
+Coverage-Guided Fuzzing
+title end
+section end
+
+paragraph start
+For coverage reports, use cargo-fuzz's coverage feature:
+paragraph end
+
+code start
+cargo +nightly fuzz coverage fuzz_varint
+code end
+
+section start
+title start
+Security Considerations
+title end
+section end
+
+paragraph start
+These fuzz targets exercise critical attack surfaces:
+paragraph end
+
+paragraph start
+1. **Varint parsing**: Malformed variable-length integers could cause
+   integer overflows or excessive memory allocation
+2. **Delta operations**: Untrusted deltas could specify out-of-bounds
+   copies or trigger excessive memory usage
+3. **Multiplex frames**: Malicious frame headers could specify invalid
+   message codes or oversized payloads
+4. **Legacy greetings**: Protocol negotiation parsing handles untrusted
+   server responses
+paragraph end
+
+paragraph start
+All parsing functions should:
+- Return errors (not panic) on malformed input
+- Bound memory allocations
+- Validate all indices and sizes before use
+paragraph end
+

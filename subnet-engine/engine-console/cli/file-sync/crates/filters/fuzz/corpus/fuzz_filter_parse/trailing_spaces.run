@@ -1,0 +1,9 @@
+title start
+kind: default
+name: trailing_spaces (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/trailing_spaces.txt)
+title end
+
+paragraph start
++  
+paragraph end
+

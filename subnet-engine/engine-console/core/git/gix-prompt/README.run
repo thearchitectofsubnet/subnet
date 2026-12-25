@@ -1,0 +1,13 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/core/git/gix-prompt/README.md)
+title end
+
+paragraph start
+### Acknowledgements
+paragraph end
+
+paragraph start
+Portions of this crate are  loosely based on [`rpassword`](https://github.com/conradkleinespel/duck).
+paragraph end
+

@@ -1,0 +1,9 @@
+title start
+kind: default
+name: url-only (subnet-engine/engine-console/core/git/gix-credentials/fuzz/corpus/context/url-only.txt)
+title end
+
+paragraph start
+url=https://example.com/GitoxideLabs/gitoxide
+paragraph end
+

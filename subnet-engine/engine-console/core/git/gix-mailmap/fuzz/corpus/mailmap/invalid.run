@@ -1,0 +1,17 @@
+title start
+kind: default
+name: invalid (subnet-engine/engine-console/core/git/gix-mailmap/fuzz/corpus/mailmap/invalid.txt)
+title end
+
+paragraph start
+# comment
+paragraph end
+
+paragraph start
+<missing closing brace
+paragraph end
+
+paragraph start
+just a name
+paragraph end
+

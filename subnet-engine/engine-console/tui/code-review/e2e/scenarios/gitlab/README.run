@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/gitlab
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+diff_page_size_configurable.run - converted from diff_page_size_configurable.py
+draft_notes_read_back.run - converted from draft_notes_read_back.py
+mr_url_host_normalised.run - converted from mr_url_host_normalised.py
+partial_submit_receipts.run - converted from partial_submit_receipts.py
+submit_comment_approve_request_changes.run - converted from submit_comment_approve_request_changes.py
+threads_outdated_and_replied.run - converted from threads_outdated_and_replied.py
+list end

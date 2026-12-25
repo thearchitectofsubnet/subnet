@@ -1,0 +1,12 @@
+title start
+kind: default
+name: max_depth_wildcard_combo (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/max_depth_wildcard_combo.txt)
+title end
+
+paragraph start
+- **/.git/
++ **/src/**
+- /root/**/build/
++ /a/**/b/**/c
+paragraph end
+

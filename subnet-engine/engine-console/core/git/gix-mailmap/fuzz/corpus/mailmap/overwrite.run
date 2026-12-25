@@ -1,0 +1,29 @@
+title start
+kind: default
+name: overwrite (subnet-engine/engine-console/core/git/gix-mailmap/fuzz/corpus/mailmap/overwrite.txt)
+title end
+
+paragraph start
+# overwrite previously seen values
+paragraph end
+
+paragraph start
+A <old-a-email>
+A-overwritten <old-a-email>
+paragraph end
+
+paragraph start
+B <new-b-email> <old-b-email>
+B-overwritten <new-b-email-overwritten> <old-b-email>
+paragraph end
+
+paragraph start
+C <new-c-email> old-C <old-c-email>
+C-overwritten <new-c-email-overwritten> old-C <old-c-email>
+paragraph end
+
+paragraph start
+<new-d-email> <old-d-email>
+<new-d-email-overwritten> <old-d-email>
+paragraph end
+

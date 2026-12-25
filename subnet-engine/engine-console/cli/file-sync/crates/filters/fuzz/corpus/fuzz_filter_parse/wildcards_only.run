@@ -1,0 +1,12 @@
+title start
+kind: default
+name: wildcards_only (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/wildcards_only.txt)
+title end
+
+paragraph start
++ *
+- **
++ ?
+- ***
+paragraph end
+

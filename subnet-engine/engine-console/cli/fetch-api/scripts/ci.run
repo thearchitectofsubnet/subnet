@@ -1,0 +1,27 @@
+title start
+kind: default
+name: ci (subnet-engine/engine-console/cli/fetch-api/scripts/ci.ps1)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch-api/scripts/ci.ps1 lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: ci.ps1
+# Local CI: run before committing (Windows PowerShell).
+$ErrorActionPreference = "Stop"
+Set-Location $PSScriptRoot
+
+Write-Host "==> cargo fmt --check"
+cargo fmt --all --check
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Host "==> cargo clippy --locked --all-targets -- -D warnings"
+cargo clippy --locked --all-targets -- -D warnings
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Host "==> cargo test"
+cargo test --locked
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Host "==> CI OK"
+code end

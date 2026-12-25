@@ -1,0 +1,13 @@
+title start
+kind: default
+name: valid-v2-googlesource-fetch-features-and-session-id (subnet-engine/engine-console/core/git/gix-transport/fuzz/corpus/capabilities_from_lines/valid-v2-googlesource-fetch-features-and-session-id.txt)
+title end
+
+paragraph start
+version 2
+ls-refs
+fetch=filter ref-in-want sideband-all packfile-uris wait-for-done shallow
+server-option
+session-id
+paragraph end
+

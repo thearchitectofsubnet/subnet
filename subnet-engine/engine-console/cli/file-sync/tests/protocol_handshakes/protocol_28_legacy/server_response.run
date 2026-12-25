@@ -1,0 +1,10 @@
+title start
+kind: default
+name: server_response (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/protocol_28_legacy/server_response.txt)
+title end
+
+paragraph start
+@RSYNCD: 32.0 sha512 sha256 sha1 md5 md4
+@RSYNCD: OK
+paragraph end
+

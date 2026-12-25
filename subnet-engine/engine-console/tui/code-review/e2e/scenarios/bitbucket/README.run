@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/bitbucket
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+submit_comment_approve_request_changes.run - converted from submit_comment_approve_request_changes.py
+threads_file_level_and_deleted_root.run - converted from threads_file_level_and_deleted_root.py
+list end

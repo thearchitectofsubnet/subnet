@@ -1,0 +1,9 @@
+title start
+kind: default
+name: short_risk (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/short_risk.txt)
+title end
+
+paragraph start
+R /temp
+paragraph end
+

@@ -1,0 +1,22 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/music-player/ios/Sources/Views
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+AudioControls.run - converted from AudioControls.swift
+CoverImage.run - converted from CoverImage.swift
+DownloadControls.run - converted from DownloadControls.swift
+DownloadsView.run - converted from DownloadsView.swift
+ImportView.run - converted from ImportView.swift
+LibraryView.run - converted from LibraryView.swift
+LicensesView.run - converted from LicensesView.swift
+NowPlayingView.run - converted from NowPlayingView.swift
+QueueView.run - converted from QueueView.swift
+SettingsView.run - converted from SettingsView.swift
+TrackRow.run - converted from TrackRow.swift
+VideoFullscreenView.run - converted from VideoFullscreenView.swift
+VideoSurface.run - converted from VideoSurface.swift
+list end

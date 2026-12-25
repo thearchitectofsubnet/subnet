@@ -1,0 +1,15 @@
+title start
+kind: default
+name: api (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/source/docs/api.md)
+title end
+
+chapter start
+title start
+API
+title end
+chapter end
+
+paragraph start
+Public documentation - should transfer.
+paragraph end
+

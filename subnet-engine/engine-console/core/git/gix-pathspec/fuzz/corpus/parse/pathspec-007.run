@@ -1,0 +1,9 @@
+title start
+kind: default
+name: pathspec-007 (subnet-engine/engine-console/core/git/gix-pathspec/fuzz/corpus/parse/pathspec-007.txt)
+title end
+
+paragraph start
+:!^(exclude,exclude)
+paragraph end
+

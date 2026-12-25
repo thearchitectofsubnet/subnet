@@ -1,0 +1,186 @@
+title start
+kind: default
+name: release_checklist (subnet-engine/engine-console/server/profiles/kanidm/book/src/developers/release_checklist.md)
+title end
+
+chapter start
+title start
+Release Checklist
+title end
+chapter end
+
+section start
+title start
+Pre-Reqs
+title end
+section end
+
+code start
+cargo install  --force \
+      cargo-audit \
+      cargo-outdated \
+      cargo-udeps \
+      cargo-machete
+code end
+
+section start
+title start
+Pre Release Check List
+title end
+section end
+
+paragraph start
+### Start a release
+paragraph end
+
+paragraph start
+- [ ] `git checkout -b "$(date +%Y%m%d)-pre-release"`
+paragraph end
+
+paragraph start
+### Cargo Tasks
+paragraph end
+
+paragraph start
+- [ ] Update MSRV if applicable
+- [ ] `cargo update`
+- [ ] `cargo +nightly udeps`
+- [ ] `cargo machete --with-metadata`
+- [ ] `cargo outdated -R`
+- [ ] `cargo audit`
+- [ ] `cargo test`
+paragraph end
+
+paragraph start
+- [ ] setup a local instance and run orca (TBD)
+- [ ] store a copy an an example db (TBD)
+paragraph end
+
+paragraph start
+### Code Changes
+paragraph end
+
+paragraph start
+- [ ] upgrade crypto policy values if required (see `libs/crypto/src/lib.rs` -> `CryptoPolicy`)
+- [ ] check for breaking db entry changes.
+paragraph end
+
+paragraph start
+### Administration
+paragraph end
+
+paragraph start
+- [ ] Update `RELEASE_NOTES.md`
+- [ ] Update `README.md`
+- [ ] `cargo test`
+- [ ] `git commit -a -m 'chore: Release Notes'`
+- [ ] `git push origin "$(date +%Y%m%d)-pre-release"`
+- [ ] Merge PR
+paragraph end
+
+paragraph start
+### Git Management
+paragraph end
+
+paragraph start
+- [ ] `git checkout master`
+- [ ] `git pull`
+- [ ] git checkout -b 1.x.0 (Note no v to prevent ref conflict)
+- [ ] update version to set pre tag in ./Cargo.toml
+- [ ] update Makefile to set docker image to rc
+- [ ] Final inspect of the branch
+- [ ] git commit -a -m -S 'Release 1.x.0-pre'
+- [ ] git tag v1.x.0
+- [ ] git push upstream 1.x.0 --tags
+paragraph end
+
+paragraph start
+- [ ] github -> Ensure release branch is protected
+paragraph end
+
+paragraph start
+### Follow up
+paragraph end
+
+paragraph start
+- [ ] git checkout master
+- [ ] git pull
+- [ ] `git checkout -b "$(date +%Y%m%d)-dev-version"`
+- [ ] update version to +1 and add dev tag in ./Cargo.toml
+- [ ] update `DOMAIN_*_LEVEL` in server/lib/src/constants/mod.rs
+- [ ] update and add new migrations
+- [ ] git commit -a -m -S 'Release 1.x.0-dev'
+- [ ] Merge PR
+- [ ] git checkout master
+- [ ] git pull
+- [ ] git tag v1.x.0-dev
+- [ ] git push upstream master --tags
+paragraph end
+
+section start
+title start
+Final Release Check List
+title end
+section end
+
+paragraph start
+### Git Management Part Deux
+paragraph end
+
+paragraph start
+- [ ] git checkout 1.x.0
+- [ ] git pull upstream 1.x.0
+paragraph end
+
+paragraph start
+- [ ] update version to remove pre tag in ./Cargo.toml
+- [ ] update Makefile to set docker image to latest
+- [ ] git commit -a -m -S 'Release 1.x.0'
+- [ ] git tag v1.x.0
+- [ ] git push upstream 1.x.0 --tags
+paragraph end
+
+paragraph start
+- [ ] github -> create new release based on tag (not branch) - use tag because then tools will get the tag + patches we
+      apply.
+paragraph end
+
+paragraph start
+### Community
+paragraph end
+
+paragraph start
+- [ ] Publish release announcement
+paragraph end
+
+paragraph start
+### Cargo publish
+paragraph end
+
+paragraph start
+- [ ] make publish
+paragraph end
+
+paragraph start
+### Docker
+paragraph end
+
+paragraph start
+- [ ] docker buildx use cluster
+- [ ] `make buildx`
+- [ ] Update the readme on docker <https://hub.docker.com/repository/docker/kanidm/server>
+paragraph end
+
+paragraph start
+- [ ] Sign artefacts
+- [ ] `make cosign`
+paragraph end
+
+paragraph start
+### Distro
+paragraph end
+
+paragraph start
+- [ ] vendor and release to build.opensuse.org
+paragraph end
+

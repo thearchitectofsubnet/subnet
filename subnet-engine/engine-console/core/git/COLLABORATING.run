@@ -1,0 +1,16 @@
+title start
+kind: default
+name: COLLABORATING (subnet-engine/engine-console/core/git/COLLABORATING.md)
+title end
+
+chapter start
+title start
+Collaborating
+title end
+chapter end
+
+paragraph start
+Collaborators use the normal pull-request workflow, with no separate procedures or crate-specific ownership rules.
+The [contribution guide](CONTRIBUTING.md) defines the workflow for everyone.
+paragraph end
+

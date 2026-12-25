@@ -1,0 +1,202 @@
+title start
+kind: default
+name: COVERAGE_QUICK_REFERENCE (subnet-engine/engine-console/cli/file-sync/scripts/COVERAGE_QUICK_REFERENCE.md)
+title end
+
+chapter start
+title start
+Coverage Quick Reference
+title end
+chapter end
+
+section start
+title start
+Installation (One-Time)
+title end
+section end
+
+code start
+cargo install cargo-llvm-cov
+code end
+
+section start
+title start
+Generate Coverage
+title end
+section end
+
+paragraph start
+### Using the Script (Recommended)
+paragraph end
+
+code start
+# Generate all reports
+./scripts/coverage.sh
+
+# Generate and open in browser
+./scripts/coverage.sh --open
+
+# HTML only
+./scripts/coverage.sh --html-only
+
+# LCOV only (fast, for CI)
+./scripts/coverage.sh --lcov-only
+
+# Include JSON
+./scripts/coverage.sh --json
+code end
+
+paragraph start
+### Using Cargo Aliases
+paragraph end
+
+code start
+# Default coverage run
+cargo cov
+
+# HTML report
+cargo cov-html
+
+# LCOV report
+cargo cov-lcov
+
+# Open HTML in browser
+cargo cov-open
+code end
+
+paragraph start
+### Using Make
+paragraph end
+
+code start
+make coverage          # All reports
+make coverage-open     # Generate and open
+make coverage-html     # HTML only
+make coverage-lcov     # LCOV only
+code end
+
+section start
+title start
+View Reports
+title end
+section end
+
+code start
+# HTML (interactive, detailed)
+open target/coverage/html/index.html
+
+# LCOV (text format, for CI)
+cat target/coverage/lcov.info
+code end
+
+section start
+title start
+Common Tasks
+title end
+section end
+
+paragraph start
+### Clean Coverage Data
+paragraph end
+
+code start
+cargo llvm-cov clean --workspace
+code end
+
+paragraph start
+### Coverage for Specific Crate
+paragraph end
+
+code start
+cargo llvm-cov --package engine --html
+code end
+
+paragraph start
+### Coverage with Extra Args
+paragraph end
+
+code start
+CARGO_LLVM_COV_EXTRA_ARGS="--ignore-filename-regex tests/" ./scripts/coverage.sh
+code end
+
+section start
+title start
+File Locations
+title end
+section end
+
+paragraph start
+| File | Location |
+|------|----------|
+| Main script | `scripts/coverage.sh` |
+| HTML report | `target/coverage/html/index.html` |
+| LCOV report | `target/coverage/lcov.info` |
+| JSON report | `target/coverage/coverage.json` |
+| Configuration | `.cargo/config.toml`, `.lcovrc` |
+| Documentation | `scripts/coverage-README.md` |
+paragraph end
+
+section start
+title start
+CI Integration
+title end
+section end
+
+paragraph start
+Not wired up in this repository - no workflow computes coverage, and the
+`Coverage` workflow was deleted in `4cf315af9`. The snippet below is a
+template for anyone who wants to add one.
+paragraph end
+
+code start
+# GitHub Actions
+- run: ./scripts/coverage.sh --lcov-only
+- uses: codecov/codecov-action@v3
+  with:
+    files: ./target/coverage/lcov.info
+code end
+
+section start
+title start
+Coverage Levels
+title end
+section end
+
+paragraph start
+- 🟢 **GOOD**: ≥80% (green)
+- 🟡 **MODERATE**: 60-79% (yellow)
+- 🔴 **LOW**: <60% (red)
+paragraph end
+
+section start
+title start
+Troubleshooting
+title end
+section end
+
+code start
+# Tool not found?
+cargo install cargo-llvm-cov
+
+# Stale data?
+cargo llvm-cov clean
+
+# Tests failing?
+cargo test --workspace
+
+# Need help?
+./scripts/coverage.sh --help
+code end
+
+section start
+title start
+Resources
+title end
+section end
+
+paragraph start
+- Full docs: `scripts/coverage-README.md`
+- Setup guide: `COVERAGE_SETUP.md`
+- cargo-llvm-cov: https://github.com/taiki-e/cargo-llvm-cov
+paragraph end
+

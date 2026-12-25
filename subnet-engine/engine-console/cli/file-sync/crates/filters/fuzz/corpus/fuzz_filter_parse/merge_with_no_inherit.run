@@ -1,0 +1,10 @@
+title start
+kind: default
+name: merge_with_no_inherit (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/merge_with_no_inherit.txt)
+title end
+
+paragraph start
+:n- .rsync-filter
+:nC .cvsignore
+paragraph end
+

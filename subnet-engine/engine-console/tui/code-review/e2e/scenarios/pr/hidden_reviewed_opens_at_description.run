@@ -1,0 +1,28 @@
+title start
+kind: default
+name: hidden reviewed opens at description (subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/hidden_reviewed_opens_at_description.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/hidden_reviewed_opens_at_description.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: hidden_reviewed_opens_at_description.py
+#!/usr/bin/env python3
+# Covers #944: with `show_reviewed = false`, a PR review opens with the cursor on the description at the top.
+# Baseline jumped to the first file at an offset measured before the first frame knew the real width, so the diff
+# opened scrolled past the end and looked empty.
+from e2e import Scenario, repos, scenario
+
+
+@scenario
+def main(s: Scenario) -> None:
+    repos.write(s.dir / "config/tuicr/config.toml", "show_reviewed = false\n")
+    tui = s.pr_open(keep=True)
+    tui.wait_for("PR Mode · octo/demo#1").wait_for("More description text here")
+    # the jump happened after the first frame: judge the settled screen, not the first one that matched
+    tui.settle()
+    tui.check("▶ ═══ PR #1 Add greeting and tweak README", "the cursor left the PR description at startup")
+    tui.check("More description text here", "the review opened scrolled past the description")
+    tui.check("hello from the PR", "the review opened scrolled past the diff (looks empty)")
+    tui.quit()
+code end

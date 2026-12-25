@@ -1,0 +1,9 @@
+title start
+kind: default
+name: unicode_accents (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/unicode_accents.txt)
+title end
+
+paragraph start
+- éàü
+paragraph end
+

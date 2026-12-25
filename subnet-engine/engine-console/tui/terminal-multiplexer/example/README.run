@@ -1,0 +1,19 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/tui/terminal-multiplexer/example/README.md)
+title end
+
+chapter start
+title start
+Special considerations when using the configuration:
+title end
+chapter end
+
+paragraph start
+While trying to bind the newline character in the Config, use double quotes:
+paragraph end
+
+paragraph start
+`Ctrl: "\n"` instead of `Ctrl: '\n'`
+paragraph end
+

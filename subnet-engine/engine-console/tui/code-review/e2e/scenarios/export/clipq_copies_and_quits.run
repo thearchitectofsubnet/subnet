@@ -1,0 +1,27 @@
+title start
+kind: default
+name: clipq copies and quits (subnet-engine/engine-console/tui/code-review/e2e/scenarios/export/clipq_copies_and_quits.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/export/clipq_copies_and_quits.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: clipq_copies_and_quits.py
+#!/usr/bin/env python3
+# `:clipq` copies the review like `:clip` and quits like `:q!` (#997). With nothing to copy it says so
+# and stays open.
+from e2e import Scenario, scenario
+
+
+@scenario
+def main(s: Scenario) -> None:
+    clipboard = s.fake_clipboard()
+    tui = s.diff()
+    tui.cmd("clipq")
+    tui.wait_for("No comments to export")
+    assert tui.alive(), ":clipq quit with nothing to copy"
+    tui.cursor_on("4 ▌ second line")
+    tui.comment("copy me and leave")  # autosaved
+    tui.cmd("clipq").wait_exit()
+    assert "`README.md:4` - copy me and leave" in clipboard.text(), f"not copied:\n{clipboard.text()}"
+code end

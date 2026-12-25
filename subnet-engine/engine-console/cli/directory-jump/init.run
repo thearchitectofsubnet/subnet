@@ -1,0 +1,15 @@
+title start
+kind: default
+name: init (subnet-engine/engine-console/cli/directory-jump/init.fish)
+title end
+paragraph start
+subnet-engine/engine-console/cli/directory-jump/init.fish lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: init.fish
+if command -sq shell-jump
+    shell-jump init fish | source
+else
+    echo 'shell-jump: command not found, please install it from https://github.com/ajeetdsouza/zoxide'
+end
+code end

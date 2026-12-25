@@ -6,5 +6,8 @@ paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-lib.run - converted from lib.rs
+AGENTS.run - existing .run page
+canary.run - converted from canary.mjs
+lib.run - existing .run page
+web-read.run - converted from web-read.mjs
 list end

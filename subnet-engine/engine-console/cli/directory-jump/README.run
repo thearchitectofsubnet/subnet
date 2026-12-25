@@ -6,5 +6,8 @@ paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-build.run - converted from build.rs
+build.run - existing .run page
+init.run - converted from init.fish
+introduction.run - existing .run page
+shell-jump.plugin.run - converted from shell-jump.plugin.zsh
 list end

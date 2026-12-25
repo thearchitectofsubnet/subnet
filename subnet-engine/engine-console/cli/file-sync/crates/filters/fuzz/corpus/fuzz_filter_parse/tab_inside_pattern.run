@@ -1,0 +1,10 @@
+title start
+kind: default
+name: tab_inside_pattern (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/tab_inside_pattern.txt)
+title end
+
+paragraph start
+- before	tab/after
++ /tab	here
+paragraph end
+

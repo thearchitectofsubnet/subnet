@@ -1,0 +1,220 @@
+title start
+kind: default
+name: evaluation_quickstart (subnet-engine/engine-console/server/profiles/kanidm/book/src/evaluation_quickstart.md)
+title end
+
+chapter start
+title start
+Evaluation Quickstart
+title end
+chapter end
+
+paragraph start
+This section will guide you through a quick setup of Kanidm for evaluation. It's recommended that for a production
+deployment you follow the steps in the [installation chapter](installing_the_server.html) instead as there are a number
+of security considerations you should be aware of for production deployments.
+paragraph end
+
+section start
+title start
+Requirements
+title end
+section end
+
+paragraph start
+The only thing you'll need for this is Docker, Podman, or a compatible containerd environment installed and running.
+paragraph end
+
+section start
+title start
+Get the software
+title end
+section end
+
+code start
+docker pull docker.io/kanidm/server:latest
+code end
+
+section start
+title start
+Create your configuration
+title end
+section end
+
+paragraph start
+Create `server.toml`. The important parts you need to review and change are the `domain` and `origin` values. For this
+example, if you use `domain = localhost` and `origin = https://localhost` this will match commands later in the book. If
+you are using a different domain, you should change these values to match your environment.
+paragraph end
+
+code start
+{{#rustdoc_include ../../examples/server_container.toml}}
+code end
+
+section start
+title start
+Start the container
+title end
+section end
+
+paragraph start
+First we create a docker volume to store the data, then we start the container.
+paragraph end
+
+code start
+docker volume create kanidmd
+docker create --name kanidmd \
+  -p '443:8443' \
+  -p '636:3636' \
+  -v kanidmd:/data \
+  docker.io/kanidm/server:latest
+code end
+
+section start
+title start
+Copy the configuration to the container
+title end
+section end
+
+code start
+docker cp server.toml kanidmd:/data/server.toml
+code end
+
+section start
+title start
+Generate evaluation certificates
+title end
+section end
+
+code start
+docker run --rm -i -t -v kanidmd:/data \
+  docker.io/kanidm/server:latest \
+  kanidmd cert-generate
+code end
+
+section start
+title start
+Start Kanidmd Container
+title end
+section end
+
+code start
+docker start kanidmd
+code end
+
+section start
+title start
+Recover the Admin Role Passwords
+title end
+section end
+
+paragraph start
+The `admin` account is used to configure Kanidm itself.
+paragraph end
+
+code start
+docker exec -i -t kanidmd \
+  kanidmd recover-account admin
+code end
+
+paragraph start
+The `idm_admin` account is used to manage persons and groups.
+paragraph end
+
+code start
+docker exec -i -t kanidmd \
+  kanidmd recover-account idm_admin
+code end
+
+section start
+title start
+Install the client tools
+title end
+section end
+
+paragraph start
+This happens on your computer, not in the container.
+paragraph end
+
+paragraph start
+Kanidm requires locally installed client tools on the system used for administration via the command line. Follow the
+guide in the [installing client tools](installing_client_tools.html) chapter to install them before continuing.
+paragraph end
+
+paragraph start
+Client tools are explained more in the [client tools](client_tools.html) chapter, but to complete setup, you will only
+need to follow the steps below.
+paragraph end
+
+section start
+title start
+Setup the client tool configuration
+title end
+section end
+
+paragraph start
+After installing the `kanidm` tool, you will need to create a configuration file to continue.
+paragraph end
+
+code start
+# ~/.config/kanidm
+
+uri = "https://localhost" # The URL of the server
+verify_ca = false # disables TLS certificate verification as your are using a self-signed certificate
+code end
+
+section start
+title start
+Check you can login
+title end
+section end
+
+code start
+kanidm login --name idm_admin
+code end
+
+section start
+title start
+Create an account for yourself
+title end
+section end
+
+code start
+kanidm person create <your username> <Your Displayname>
+code end
+
+section start
+title start
+Set up your account credentials
+title end
+section end
+
+code start
+kanidm person credential create-reset-token <your username>
+code end
+
+paragraph start
+Then follow the presented steps.
+paragraph end
+
+section start
+title start
+What next?
+title end
+section end
+
+paragraph start
+You'll probably want to set it up properly, so that other computers can access it, so
+[choose a domain name](choosing_a_domain_name.md) and complete the full server installation.
+paragraph end
+
+paragraph start
+Alternatively you might like to try configurig one of these:
+paragraph end
+
+paragraph start
+- [OAuth2](./integrations/oauth2.md) for web services
+- [PAM and nsswitch](./integrations/pam_and_nsswitch.md) for authentication to Linux systems
+- [Replication](repl/), if one Kanidm instance isn't enough
+paragraph end
+

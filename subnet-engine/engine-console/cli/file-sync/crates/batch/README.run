@@ -1,0 +1,69 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/batch/README.md)
+title end
+
+chapter start
+title start
+batch
+title end
+chapter end
+
+paragraph start
+Batch mode support for offline/disconnected rsync transfer workflows - enables
+recording a transfer to a file and replaying it later on a different machine.
+paragraph end
+
+section start
+title start
+Key Public Types
+title end
+section end
+
+paragraph start
+- `BatchConfig` - configuration for capture or replay operation
+- `BatchMode` - enum selecting `Write` (capture) or `Read` (replay)
+- `BatchHeader` - wire-format header (stream flags, protocol version, compat flags, checksum seed)
+- `BatchStats` - transfer statistics appended at end of batch file
+- `BatchFlags` - bitmap controlling which protocol features are active
+- `BatchWriter` - captures protocol stream to a batch file
+- `BatchReader` - replays a previously captured batch file
+- `BatchError` / `BatchResult` - error types for batch operations
+paragraph end
+
+section start
+title start
+Modules
+title end
+section end
+
+paragraph start
+- `format` - batch file wire format parsing and serialization
+- `reader` - batch file reading and validation
+- `writer` - batch file creation
+- `script` - companion shell script generation for replay
+paragraph end
+
+section start
+title start
+Dependencies
+title end
+section end
+
+paragraph start
+- **Upstream:** `protocol` (wire format types), `metadata` (file entry types), `filetime`
+- **Downstream:** `core` (orchestration facade)
+paragraph end
+
+section start
+title start
+Features
+title end
+section end
+
+paragraph start
+- `zstd` - enables `protocol`'s zstd codec so the test suite can build a
+  zstd-framed batch body. Batch replay is pinned to zlib (upstream
+  compat.c:418-419) and never decodes zstd; this feature adds no replay support.
+paragraph end
+

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/music-player/android/app/src/main/java/com/run/rmp/playback
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+PlaybackRuntime.run - converted from PlaybackRuntime.kt
+PlaybackService.run - converted from PlaybackService.kt
+QueueMachine.run - converted from QueueMachine.kt
+RadioSource.run - converted from RadioSource.kt
+VideoFollower.run - converted from VideoFollower.kt
+list end

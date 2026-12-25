@@ -1,0 +1,58 @@
+title start
+kind: default
+name: oauth2_device_flow (subnet-engine/engine-console/server/profiles/kanidm/book/src/developers/designs/oauth2_device_flow.md)
+title end
+
+chapter start
+title start
+OAuth2 Device Flow
+title end
+chapter end
+
+paragraph start
+The general idea is that there's two flows.
+paragraph end
+
+section start
+title start
+Device/Backend
+title end
+section end
+
+paragraph start
+- Start an auth flow
+- Prompt the user with the link
+- On an interval, check the status
+  - Still pending? Wait.
+  - Otherwise, handle the result.
+paragraph end
+
+section start
+title start
+User
+title end
+section end
+
+paragraph start
+- Go to the "check user code" page
+- Ensure user is authenticated
+- Confirm that the user's happy for this auth session to happen
+  - This last step is the usual OAuth2 permissions/scope prompt
+paragraph end
+
+code start
+flowchart TD
+    DeviceStatus -->|Pending| DeviceStatus
+    D[Device] -->|Start Backend flow| BackendFlowStart(Prompt User with details)
+    BackendFlowStart -->|User Clicks Link| DeviceGet
+    BackendFlowStart -->|Check Status| DeviceStatus
+    DeviceStatus -->|Result - error or success| End
+
+
+    DeviceGet -->|Not Logged in, Valid Token| LoginFlow(Login Flow)
+    DeviceGet -->|Invalid Token, Reprompt| DeviceGet
+    LoginFlow --> DeviceGet
+    DeviceGet -->|Logged in, Valid Token| ConfirmAccess(User Prompted to authorize)
+    ConfirmAccess -->|Confirmed| End(Done!)
+code end
+

@@ -1,0 +1,9 @@
+title start
+kind: default
+name: triple_star (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/triple_star.txt)
+title end
+
+paragraph start
++ ***
+paragraph end
+

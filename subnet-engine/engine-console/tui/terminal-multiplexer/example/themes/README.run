@@ -1,0 +1,19 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/tui/terminal-multiplexer/example/themes/README.md)
+title end
+
+chapter start
+title start
+Themes
+title end
+chapter end
+
+paragraph start
+It contains examples showing how to write a theme.
+paragraph end
+
+paragraph start
+If you would like to add a theme to zellij, please refer [zellij-utils/assets/themes](../../zellij-utils/assets/themes).
+paragraph end
+

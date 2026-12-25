@@ -1,0 +1,12 @@
+title start
+kind: default
+name: star-and-excludes (subnet-engine/engine-console/core/git/gix-ignore/fuzz/corpus/ignore/star-and-excludes.txt)
+title end
+
+paragraph start
+# everything is excluded by default
+*
+# And negations are used as an allow-list
+!file
+paragraph end
+

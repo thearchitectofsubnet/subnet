@@ -1,0 +1,10 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios-hung/detect
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+hung_scenario_is_killed_with_children.run - converted from hung_scenario_is_killed_with_children.py
+list end

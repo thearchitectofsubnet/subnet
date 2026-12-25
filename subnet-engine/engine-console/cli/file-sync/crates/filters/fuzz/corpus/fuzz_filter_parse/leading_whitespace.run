@@ -1,0 +1,11 @@
+title start
+kind: default
+name: leading_whitespace (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/leading_whitespace.txt)
+title end
+
+paragraph start
+    + indented.txt
+	- tab/indented
+   + /spaces/indented
+paragraph end
+

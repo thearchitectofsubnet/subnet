@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/music-player/ios/Sources/App
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+AppDelegate.run - converted from AppDelegate.swift
+AppModel.run - converted from AppModel.swift
+RmpApp.run - converted from RmpApp.swift
+RootView.run - converted from RootView.swift
+list end

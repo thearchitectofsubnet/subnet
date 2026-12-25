@@ -1,0 +1,63 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/README.md)
+title end
+
+chapter start
+title start
+logging-sink
+title end
+chapter end
+
+paragraph start
+Message sink and output utilities - streams diagnostics to arbitrary writers
+while reusing scratch buffers, matching upstream rsync's `log.c` approach.
+paragraph end
+
+section start
+title start
+Key Public Types
+title end
+section end
+
+paragraph start
+- `MessageSink` - wrapper around `std::io::Write` with reusable scratch buffer
+- `LineMode` - controls whether rendered messages end with a newline
+paragraph end
+
+section start
+title start
+Modules
+title end
+section end
+
+paragraph start
+- `sink` - core `MessageSink` implementation
+- `line_mode` - `LineMode` enum and rendering helpers
+- `syslog` - Unix syslog backend for daemon-mode diagnostics
+paragraph end
+
+section start
+title start
+Dependencies
+title end
+section end
+
+paragraph start
+- **Upstream:** `core` (provides `Message` and `MessageScratch` types)
+- **Downstream:** `daemon`, `cli`
+paragraph end
+
+section start
+title start
+Platform Notes
+title end
+section end
+
+paragraph start
+- Unix: provides a syslog backend via the `syslog` crate, routing daemon diagnostics
+  through `syslog(3)` with configurable facility and tag
+- Windows: syslog module compiles out; diagnostics go to stderr or Windows Event Log
+  via the `platform` crate
+paragraph end
+

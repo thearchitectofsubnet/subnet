@@ -1,0 +1,9 @@
+title start
+kind: default
+name: client_greeting (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/protocol_28_legacy/client_greeting.txt)
+title end
+
+paragraph start
+@RSYNCD: 28.0 sha512 sha256 sha1 md5 md4
+paragraph end
+

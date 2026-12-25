@@ -1,0 +1,29 @@
+title start
+kind: default
+name: path filter dot prefix (subnet-engine/engine-console/tui/code-review/e2e/scenarios/local/path_filter_dot_prefix.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/local/path_filter_dot_prefix.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: path_filter_dot_prefix.py
+#!/usr/bin/env python3
+# Covers #1077: `-p .` and `-p ./src` normalize relative pathspecs against repo-relative display paths.
+from e2e import Scenario, repos, scenario
+
+
+@scenario
+def main(s: Scenario) -> None:
+    repo = repos.git_repo(s.dir / "repo")
+    repos.write(repo / "src" / "main.rs", 'fn main() { println!("edited"); }\n')
+
+    tui = s.start("-p", ".", cwd=repo)
+    tui.wait_for(r"README\.md \[M\]")
+    tui.wait_for(r"staged\.txt")
+    tui.quit()
+
+    tui = s.start("-p", "./src", cwd=repo)
+    tui.wait_for(r"src/main\.rs \[M\]")
+    tui.reject(r"README\.md")
+    tui.quit()
+code end

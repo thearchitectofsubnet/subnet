@@ -1,0 +1,9 @@
+title start
+kind: default
+name: modifiers_negate_perishable (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/modifiers_negate_perishable.txt)
+title end
+
+paragraph start
+-\!p *.tmp
+paragraph end
+

@@ -1,0 +1,11 @@
+title start
+kind: default
+name: parent_traversal_segment (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/parent_traversal_segment.txt)
+title end
+
+paragraph start
+- foo/../bar
++ /a/b/../c
+- ../escape
+paragraph end
+

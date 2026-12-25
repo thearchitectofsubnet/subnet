@@ -1,0 +1,642 @@
+title start
+kind: default
+name: pg2-1-upstream-progress2-audit (subnet-engine/engine-console/cli/file-sync/docs/design/pg2-1-upstream-progress2-audit.md)
+title end
+
+chapter start
+title start
+PG2-1: Upstream rsync progress2 Output Format Audit
+title end
+chapter end
+
+paragraph start
+Audit of upstream rsync 3.4.1 `progress.c` and supporting files, documenting the
+exact behavior of `--info=progress2` (overall transfer progress) and the standard
+`--progress` (per-file progress) modes. Also catalogs oc-rsync's existing
+infrastructure and identifies gaps.
+paragraph end
+
+section start
+title start
+1. Upstream progress levels
+title end
+section end
+
+paragraph start
+Upstream uses a single `INFO_PROGRESS` integer level (options.c:280):
+paragraph end
+
+paragraph start
+| Level | Mode | Triggered by |
+|-------|------|-------------|
+| 0 | Disabled (default) | `--no-progress` or no flag |
+| 1 | Per-file progress | `--progress`, `-P`, or `--info=progress` |
+| 2 | Overall transfer progress | `--info=progress2` |
+paragraph end
+
+paragraph start
+`--progress` sets `do_progress = 1`. At options.c:2397-2400, if `do_progress &&
+!am_server`, upstream calls `parse_output_words` with `"FLIST2,PROGRESS"` -
+setting `info_levels[INFO_PROGRESS] = 1` (per-file) and `info_levels[INFO_FLIST]
+= 2`. The key distinction: `--info=progress2` sets the level to 2, switching to
+overall transfer progress (progress2 mode). There is no separate flag; it is the
+same `INFO_PROGRESS` variable at a higher level.
+paragraph end
+
+paragraph start
+`-P` is shorthand for `--progress --partial` (options.c:1627-1633).
+paragraph end
+
+section start
+title start
+2. Exact output format string
+title end
+section end
+
+paragraph start
+The format string at progress.c:120:
+paragraph end
+
+code start
+rprintf(FCLIENT, "\r%15s %3d%% %7.2f%s %s%s",
+        human_num(ofs), pct, rate, units, rembuf, eol);
+code end
+
+paragraph start
+### Field breakdown
+paragraph end
+
+paragraph start
+| Field | Format | Width | Description |
+|-------|--------|-------|-------------|
+| `\r` | literal | 1 | Carriage return for in-place overwrite |
+| `ofs` | `%15s` | 15 | Bytes transferred, thousands-separated via `human_num()` |
+| ` ` | literal | 1 | Space separator |
+| `pct` | `%3d%%` | 4 | Percentage (0-100) followed by `%` sign |
+| ` ` | literal | 1 | Space separator |
+| `rate` | `%7.2f` | 7 | Transfer rate numeric value |
+| `units` | `%s` | 4 | Rate unit suffix: `kB/s`, `MB/s`, or `GB/s` |
+| ` ` | literal | 1 | Space separator |
+| `rembuf` | `%s` | 10 | Remaining time or elapsed time: `%4u:%02u:%02u` |
+| `eol` | `%s` | variable | Trailing info (see below) |
+paragraph end
+
+paragraph start
+### The `eol` field
+paragraph end
+
+paragraph start
+For mid-transfer ticks (`is_last == 0`), `eol` is `"  "` (two spaces) -
+progress.c:101.
+paragraph end
+
+paragraph start
+For final ticks (`is_last == 1`), `eol` is computed at progress.c:79-83:
+paragraph end
+
+code start
+snprintf(eol, sizeof eol,
+    " (xfr#%d, %s-chk=%d/%d)\n",
+    stats.xferred_files, flist_eof ? "to" : "ir",
+    stats.num_files - current_file_index - 1,
+    stats.num_files);
+code end
+
+paragraph start
+Format: ` (xfr#N, to-chk=R/T)\n` or ` (xfr#N, ir-chk=R/T)\n`
+paragraph end
+
+paragraph start
+- `xfr#N`: 1-based count of files actually transferred (`stats.xferred_files`)
+- `to-chk` vs `ir-chk`: `to` when file list is complete (`flist_eof`), `ir`
+  during incremental recursion
+- `R`: remaining files to check (`stats.num_files - current_file_index - 1`)
+- `T`: total files (`stats.num_files`)
+paragraph end
+
+paragraph start
+### progress2 final-tick padding
+paragraph end
+
+paragraph start
+When `INFO_GTE(PROGRESS, 2)` (progress2 mode), the final-tick logic at
+progress.c:85-92 strips the trailing `\n` from `eol` and pads with spaces so the
+line never shrinks. This means progress2 never emits a newline mid-transfer - it
+continuously overwrites the same line with `\r`. The line only grows or stays the
+same width (never shortens), preventing visual artifacts.
+paragraph end
+
+section start
+title start
+3. Rate calculation algorithm
+title end
+section end
+
+paragraph start
+### Mid-transfer rate: sliding window
+paragraph end
+
+paragraph start
+Upstream uses a 5-slot circular buffer (`ph_list[5]`, progress.c:38-53) to
+compute the transfer rate from *recent* history, not the cumulative average:
+paragraph end
+
+code start
+#define PROGRESS_HISTORY_SECS 5
+
+struct progress_history {
+    struct timeval time;
+    OFF_T ofs;
+};
+
+static struct progress_history ph_list[PROGRESS_HISTORY_SECS];
+static int newest_hpos, oldest_hpos;
+code end
+
+paragraph start
+Mid-transfer rate (progress.c:103-105):
+paragraph end
+
+code start
+diff = msdiff(&ph_list[oldest_hpos].time, now);
+rate = (double)(ofs - ph_list[oldest_hpos].ofs) * 1000.0 / diff / 1024.0;
+code end
+
+paragraph start
+The rate is computed as bytes transferred between the oldest retained sample and
+the current time, divided by the elapsed milliseconds, converted to kB/s. This
+gives a rate that responds to recent throughput changes within the 5-second
+window.
+paragraph end
+
+paragraph start
+### Final-tick rate: cumulative from start
+paragraph end
+
+paragraph start
+For the final tick of a file (progress.c:95-97):
+paragraph end
+
+code start
+diff = msdiff(&ph_start.time, now);
+rate = (double)(ofs - ph_start.ofs) * 1000.0 / diff / 1024.0;
+code end
+
+paragraph start
+Uses `ph_start` (the transfer start time/offset), giving the cumulative average
+rate for the entire file (or entire transfer in progress2 mode).
+paragraph end
+
+paragraph start
+### Rate unit scaling
+paragraph end
+
+paragraph start
+Rate is in kB/s (base-1024). Scaling at progress.c:106-107:
+paragraph end
+
+code start
+if (rate > 1024*1024) {      // > 1 TB/s in kB/s units
+    rate /= 1024.0 * 1024.0;
+    units = "GB/s";
+} else if (rate > 1024) {    // > 1 GB/s in kB/s units
+    rate /= 1024.0;
+    units = "MB/s";
+} else {
+    units = "kB/s";
+}
+code end
+
+paragraph start
+Note: The thresholds are in kB/s space. `rate > 1024` means the raw rate exceeds
+1024 kB/s (= 1 MB/s), so it scales to MB/s. `rate > 1024*1024` means it exceeds
+1024 MB/s (= 1 GB/s), so it scales to GB/s. The unit never goes above GB/s -
+extreme rates stay in GB/s with a large numeric value.
+paragraph end
+
+section start
+title start
+4. ETA algorithm
+title end
+section end
+
+paragraph start
+### Mid-transfer ETA
+paragraph end
+
+paragraph start
+The ETA is computed from the sliding-window rate at progress.c:106:
+paragraph end
+
+code start
+remain = rate ? (double)(size - ofs) / rate / 1000.0 : 0.0;
+code end
+
+paragraph start
+Where `rate` is in kB/s, so `(size - ofs)` bytes divided by `(rate * 1000)` gives
+seconds. When rate is zero (stalled transfer), remain collapses to `0.0`, rendering
+as `0:00:00` rather than an infinite/undefined ETA.
+paragraph end
+
+paragraph start
+### Final-tick ETA
+paragraph end
+
+paragraph start
+On the final tick, `remain` is replaced with the actual elapsed time
+(progress.c:99):
+paragraph end
+
+code start
+remain = (double)diff / 1000.0;
+code end
+
+paragraph start
+This switches from "estimated time remaining" to "total time taken" for the final
+progress line.
+paragraph end
+
+paragraph start
+### ETA rendering
+paragraph end
+
+paragraph start
+Rendered at progress.c:109-116:
+paragraph end
+
+code start
+if (remain < 0 || remain > 9999.0 * 3600.0)
+    strlcpy(rembuf, "  ??:??:??", sizeof rembuf);
+else {
+    snprintf(rembuf, sizeof rembuf, "%4u:%02u:%02u",
+             (unsigned int)(remain / 3600.0),
+             (unsigned int)(remain / 60.0) % 60,
+             (unsigned int)remain % 60);
+}
+code end
+
+paragraph start
+- Overflow guard: values exceeding 9999 hours (35,996,400 seconds) or negative
+  values render as `  ??:??:??` (10 chars including 2 leading spaces)
+- Normal format: `%4u:%02u:%02u` - hours right-justified in 4 chars, colon,
+  zero-padded minutes, colon, zero-padded seconds (10 chars total)
+paragraph end
+
+section start
+title start
+5. Update frequency / triggering mechanism
+title end
+section end
+
+paragraph start
+### Trigger: per `recv_token()` call in receiver
+paragraph end
+
+paragraph start
+`show_progress()` is called from three sites in receiver.c, all guarded by
+`INFO_GTE(PROGRESS, 1)`:
+paragraph end
+
+paragraph start
+1. **Append mode data copying** (receiver.c:294-295, 302-303): Called per
+   `CHUNK_SIZE` block while checksumming the existing portion of the file.
+paragraph end
+
+paragraph start
+2. **Delta token loop** (receiver.c:316-317): Called for every token received
+   from the sender - both literal data tokens (`i > 0`) and copy/match tokens
+   (`i < 0`). This is the primary update path.
+paragraph end
+
+paragraph start
+3. **File completion** (receiver.c:395-396): `end_progress(total_size)` called
+   after the delta token loop finishes.
+paragraph end
+
+paragraph start
+### Throttling: 1-second minimum between updates
+paragraph end
+
+paragraph start
+`show_progress()` (progress.c:220) enforces a 1-second minimum between ring
+rotations:
+paragraph end
+
+code start
+if (msdiff(&ph_list[newest_hpos].time, &now) < 1000)
+    return;
+code end
+
+paragraph start
+When less than 1 second has passed since the last sample, `show_progress()`
+returns without calling `rprint_progress()`. This prevents excessive terminal
+output and keeps the sliding window's time resolution at 1 second.
+paragraph end
+
+paragraph start
+### First call initialization
+paragraph end
+
+paragraph start
+On the first call (progress.c:201-218), all 5 ring slots are initialized to the
+same `(time, ofs)` sample. If recent data from a previous file was received
+within 1500ms, the start time inherits from that sample (progress.c:207) -
+this avoids a rate spike when a new file begins immediately after the previous
+one.
+paragraph end
+
+paragraph start
+### progress2 mode: overall byte counters
+paragraph end
+
+paragraph start
+In progress2 mode (`INFO_GTE(PROGRESS, 2)`), `show_progress()` at
+progress.c:196-199 transforms the per-file offset into overall transfer counters:
+paragraph end
+
+code start
+ofs = stats.total_transferred_size - size + ofs;
+size = stats.total_size;
+code end
+
+paragraph start
+The sliding window then tracks overall bytes/rate rather than per-file progress.
+Similarly, `end_progress()` at progress.c:168-170 uses `stats.total_transferred_size`
+and `stats.total_size` as the final values.
+paragraph end
+
+paragraph start
+### progress2 mode: per-file completion behavior
+paragraph end
+
+paragraph start
+In progress2 mode, `end_progress(0)` is called at phase boundaries
+(receiver.c:565-566) when `NDX_DONE` is received - not after each file. Per-file
+completions at receiver.c:395-396 still call `end_progress(total_size)`, but with
+`INFO_GTE(PROGRESS, 2)` the function uses overall stats, and the trailing `eol`
+is padded without a newline (progress.c:85-92). The visual effect: the single
+progress line continuously updates in place until the transfer completes.
+paragraph end
+
+paragraph start
+### SIGINFO instant progress
+paragraph end
+
+paragraph start
+On platforms with SIGINFO (macOS) or SIGVTALRM, a signal handler sets
+`want_progress_now = True` (main.c:1620-1621) when progress is not already
+enabled. The receiver checks this at receiver.c:895 after each file and calls
+`instant_progress()` for a one-shot status update.
+paragraph end
+
+section start
+title start
+6. The `xfr#` / `to-chk` counter format
+title end
+section end
+
+paragraph start
+### Counter semantics
+paragraph end
+
+paragraph start
+- `xfr#N`: The N-th file actually transferred in this session
+  (`stats.xferred_files`). Incremented only for files that involved data
+  transfer, not for skipped or up-to-date files.
+paragraph end
+
+paragraph start
+- `to-chk=R/T` or `ir-chk=R/T`: Files remaining to check out of total.
+  - `R = stats.num_files - current_file_index - 1`
+  - `T = stats.num_files`
+  - Prefix is `to` when `flist_eof` (file list complete), `ir` during
+    incremental recursion (INC_RECURSE)
+paragraph end
+
+paragraph start
+### `current_file_index` tracking
+paragraph end
+
+paragraph start
+`set_current_file_index()` (progress.c:143-152) is called from the receiver to
+track which file is currently being processed. It handles both sorted and
+unsorted file lists, adjusting for sub-list numbering in INC_RECURSE mode.
+paragraph end
+
+section start
+title start
+7. oc-rsync current progress infrastructure
+title end
+section end
+
+paragraph start
+### Option parsing
+paragraph end
+
+paragraph start
+- `crates/cli/src/frontend/execution/flags/info.rs`: `InfoFlagSpec` for
+  `progress` with `max_level: 2, strict_cap: true`. Both level 1 (PerFile) and
+  level 2 (Overall) are parsed.
+- `crates/cli/src/frontend/progress/mode.rs`: `ProgressSetting` enum with
+  `Unspecified`, `Disabled`, `PerFile`, `Overall`. Resolves to `ProgressMode`
+  (`PerFile` or `Overall`).
+- `crates/logging/src/levels/info.rs`: `InfoFlag::Progress` with `progress: u8`
+  level field. `config.apply_info_flag("progress2")` correctly sets level 2.
+paragraph end
+
+paragraph start
+### Format functions
+paragraph end
+
+paragraph start
+- `format_progress_bytes`: thousands-separated (non-human) or human-readable
+  suffixes. Maps to upstream `human_num()`.
+- `format_progress_percent`: `N%` or `??%` placeholder. Maps to upstream `pct`.
+- `format_progress_rate`: bytes/s -> kB/s/MB/s/GB/s with base-1024 scaling.
+  Matches upstream tier logic.
+- `format_progress_rate_decimal`: Base-1024 kB/s/MB/s/GB/s matching upstream
+  exactly.
+- `format_progress_elapsed`: `H:MM:SS` format. Matches upstream `%4u:%02u:%02u`
+  structure.
+paragraph end
+
+paragraph start
+### Sliding-window ETA estimator
+paragraph end
+
+paragraph start
+`RemainingTimeEstimator` in `crates/cli/src/frontend/progress/format/remaining.rs`:
+paragraph end
+
+paragraph start
+- 5-slot ring buffer (`HISTORY_SLOTS = 5`) matching upstream
+  `PROGRESS_HISTORY_SECS`
+- 1-second sample interval matching upstream's `msdiff < 1000` throttle
+- `9999 * 3600` second overflow guard matching upstream's `> 9999.0 * 3600.0`
+  clamp
+- Stall handling: returns `0.0` when bytes_delta is zero, matching upstream's
+  `rate ? ... : 0.0` behavior
+- Comprehensive tests verifying upstream parity
+paragraph end
+
+paragraph start
+### Live progress rendering
+paragraph end
+
+paragraph start
+`LiveProgress` in `crates/cli/src/frontend/progress/live.rs`:
+paragraph end
+
+paragraph start
+- Implements `ClientProgressObserver` for both `PerFile` and `Overall` modes
+- Uses `\r` carriage-return for in-place updates
+- Renders `xfr#N, to-chk=R/T` / `ir-chk=R/T` suffix
+- Per-file mode: prints filename on new line, then inline progress
+- Overall mode: single continuously-updated line
+- Uses `RemainingTimeEstimator` for mid-transfer ETA, switches to elapsed on
+  final tick
+paragraph end
+
+paragraph start
+### Batch/post-hoc progress rendering
+paragraph end
+
+paragraph start
+`emit_progress()` in `crates/cli/src/frontend/progress/render.rs`:
+paragraph end
+
+paragraph start
+- Renders progress lines from collected `ClientEvent` records (non-live)
+- Same field widths as upstream format string
+paragraph end
+
+paragraph start
+### Progress forwarding infrastructure
+paragraph end
+
+paragraph start
+`ClientProgressForwarder` in `crates/core/src/client/progress.rs`:
+paragraph end
+
+paragraph start
+- Wraps `LocalCopyRecordHandler` to convert per-file events into
+  `ClientProgressUpdate` objects
+- Tracks overall transferred bytes, total bytes, elapsed time
+- Handles both final updates (file complete) and intermediate progress
+- Local copies only - always sets `flist_eof: true` since file lists are
+  enumerated eagerly
+paragraph end
+
+section start
+title start
+8. Infrastructure gap analysis
+title end
+section end
+
+paragraph start
+### What exists and works
+paragraph end
+
+paragraph start
+1. **Option parsing**: `--progress`, `--no-progress`, `-P`, `--info=progress`,
+   `--info=progress2`, `--info=progress0` all parsed correctly
+2. **Format functions**: Bytes, percent, rate, elapsed/remaining all match
+   upstream field widths and scaling
+3. **Sliding-window estimator**: Faithful port of upstream's ring buffer algorithm
+4. **Live progress rendering**: Both per-file and overall modes implemented
+5. **`to-chk`/`ir-chk` prefix**: Correctly switches based on `flist_eof`
+paragraph end
+
+paragraph start
+### Gaps requiring implementation
+paragraph end
+
+paragraph start
+1. **progress2 final-tick padding** (progress.c:85-92): oc-rsync's `LiveProgress`
+   emits `writeln!` on final tick in both modes. Upstream progress2 strips the
+   newline and pads with spaces on the final per-file tick. Only the overall
+   transfer completion should emit a newline. The current implementation does
+   handle this for the overall mode (`final_tick` guard at live.rs:167), but the
+   per-file `end_progress` calls within progress2 mode still need the padding
+   behavior.
+paragraph end
+
+paragraph start
+2. **Rate unit base**: oc-rsync's `format_progress_rate` computes rate as
+   `bytes / seconds` (bytes/s), then scales with base-1024 thresholds. Upstream
+   computes rate as `bytes * 1000.0 / diff / 1024.0` (kB/s), then scales from
+   kB/s. The numeric output matches because both paths produce the same kB/s /
+   MB/s / GB/s values, but the oc-rsync code path is organized differently - the
+   rate starts in bytes/s and the `format_progress_rate_decimal` function applies
+   `/ 1024.0` for kB/s, `/ (1024^2)` for MB/s, `/ (1024^3)` for GB/s. This is
+   equivalent but should be verified for edge-case precision parity.
+paragraph end
+
+paragraph start
+3. **Remote/SSH transfer progress**: `ClientProgressForwarder` currently only
+   wraps local copy operations. SSH and daemon transfers need equivalent progress
+   forwarding from the receiver's delta token loop. The `from_transfer_event`
+   constructor exists but always sets `final_update: true` and
+   `overall_total_bytes: None` - intermediate progress ticks from remote
+   transfers are not yet wired.
+paragraph end
+
+paragraph start
+4. **ph_start time inheritance** (progress.c:205-209): When a new file begins
+   within 1500ms of the previous file's last data, upstream reuses the previous
+   timestamp to avoid rate spikes. oc-rsync's `RemainingTimeEstimator` creates a
+   fresh estimator per file (in per-file mode) or reuses a single estimator (in
+   overall mode). The per-file fresh-start behavior may cause rate spikes on the
+   first tick of small files.
+paragraph end
+
+paragraph start
+5. **SIGINFO handler**: Not implemented. Upstream exposes instant progress via
+   `want_progress_now` on SIGINFO (macOS Ctrl+T) or SIGVTALRM. oc-rsync does not
+   register these signal handlers.
+paragraph end
+
+paragraph start
+6. **Elapsed vs remaining on final tick**: In per-file mode, oc-rsync correctly
+   switches to elapsed time on `is_final()` (live.rs:119-120). In overall mode,
+   it only switches on `final_tick = remaining == 0 && is_final()` (live.rs:167).
+   Upstream switches to elapsed when `is_last` is true regardless of mode
+   (progress.c:95-99). This means the per-file end-of-file ticks in progress2
+   mode should show the cumulative elapsed time, not the ETA - but upstream uses
+   `ph_start` (overall start) for this, so the elapsed time is the overall
+   transfer duration so far.
+paragraph end
+
+paragraph start
+7. **`current_file_index` tracking**: The `to-chk=R/T` counter requires knowing
+   which file index is currently being processed. oc-rsync passes this through
+   `ClientProgressUpdate::remaining()` and `total()`, derived from the
+   `ClientProgressForwarder`'s count of progress events. For local copies this
+   works, but for remote transfers the counters need to track file-list indices
+   rather than transfer-event counts.
+paragraph end
+
+section start
+title start
+9. Summary
+title end
+section end
+
+paragraph start
+The upstream progress format is a single `rprintf` call with 6 fields:
+`\r` + 15-char bytes + 4-char percent + 11-char rate + 10-char time + variable
+trailer. Rate uses a 5-second sliding window with 1-second sample intervals;
+ETA divides remaining bytes by the windowed rate. Updates are triggered per
+`recv_token()` call but throttled to one per second by the ring rotation guard.
+progress2 mode transforms per-file offsets into overall transfer counters and
+suppresses per-file newlines.
+paragraph end
+
+paragraph start
+oc-rsync has substantial progress infrastructure already in place - format
+functions, sliding-window estimator, live rendering for both modes, and option
+parsing all match upstream semantics. The primary gaps are in wiring remote
+transfer progress updates, SIGINFO support, and minor behavioral details around
+final-tick padding in progress2 mode.
+paragraph end
+

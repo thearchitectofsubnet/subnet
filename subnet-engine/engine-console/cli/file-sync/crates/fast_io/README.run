@@ -1,0 +1,97 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/fast_io/README.md)
+title end
+
+chapter start
+title start
+fast_io
+title end
+chapter end
+
+paragraph start
+High-performance I/O abstractions with platform-specific optimizations and
+safe fallback paths.
+paragraph end
+
+section start
+title start
+Purpose
+title end
+section end
+
+paragraph start
+`fast_io` is the designated encapsulation layer for unsafe I/O optimizations.
+Consumer crates (`engine`, `transfer`, `core`) depend on it through safe public
+APIs only. Every unsafe optimization has a safe fallback so callers work on all
+platforms and filesystem types (NFS, FUSE, etc.).
+paragraph end
+
+section start
+title start
+Key Public Types and Modules
+title end
+section end
+
+paragraph start
+- `io_uring` - Linux 5.6+ batched syscalls (statx, rename, linkat, read, write)
+- `iocp` - Windows I/O Completion Ports for overlapped async file I/O
+- `platform_copy` - trait abstracting FICLONE/copy_file_range/clonefile/CopyFileExW
+- `copy_file_range` - zero-copy file-to-file on Linux 4.5+
+- `sendfile` - zero-copy file-to-socket
+- `splice` / `vmsplice_writer` - zero-copy socket-to-file (Linux)
+- `mmap_reader` - memory-mapped basis-file access
+- `syscall_batch` - batched metadata ops with runtime threshold tuning
+- `DirSandbox` - path-traversal-safe directory operations
+- `landlock` - Landlock LSM allowlist (Linux 5.13+)
+- `kqueue` - macOS readiness-driven event loop
+- `zero_detect` - 16-byte u128 zero-run detection for sparse writes
+paragraph end
+
+section start
+title start
+Dependencies (upstream)
+title end
+section end
+
+paragraph start
+`logging` (only workspace crate dependency)
+paragraph end
+
+section start
+title start
+Dependents (downstream)
+title end
+section end
+
+paragraph start
+`engine`, `transfer`, `daemon`, `core`, `cli`
+paragraph end
+
+section start
+title start
+I/O Fallback Chain
+title end
+section end
+
+paragraph start
+1. FICLONE - instant CoW reflink (Linux Btrfs/XFS/bcachefs)
+2. io_uring - batched syscalls (Linux 5.6+)
+3. copy_file_range - in-kernel copy (Linux 4.5+)
+4. sendfile - file-to-socket zero-copy
+5. Standard read/write - universal fallback
+paragraph end
+
+section start
+title start
+Platform Notes
+title end
+section end
+
+paragraph start
+- **Linux**: io_uring (5.6+), SQPOLL (5.13+), copy_file_range, splice,
+  vmsplice, sendfile, Landlock LSM, FICLONE
+- **macOS**: clonefile, fcopyfile, F_NOCACHE, writev, kqueue
+- **Windows**: CopyFileExW, IOCP, ReFS reflink, TransmitFile
+paragraph end
+

@@ -1,0 +1,24 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub(super) use super::common::*;
+pub(super) use super::*;
+pub(super) use std::ffi::{OsStr, OsString};
+
+mod acceptance;
+mod checksum;
+mod custom_format;
+mod formatting;
+#[cfg(unix)]
+mod identity;
+mod itemized;
+#[cfg(unix)]
+mod symlink;
+mod upstream_compat;
+code end

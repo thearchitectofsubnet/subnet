@@ -1,0 +1,9 @@
+title start
+kind: default
+name: brace_expansion (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/brace_expansion.txt)
+title end
+
+paragraph start
++ {foo,bar}.txt
+paragraph end
+

@@ -1,0 +1,9 @@
+title start
+kind: default
+name: pathspec-093 (subnet-engine/engine-console/core/git/gix-pathspec/fuzz/corpus/parse/pathspec-093.txt)
+title end
+
+paragraph start
+:(attr:one,attr:two)some/path
+paragraph end
+

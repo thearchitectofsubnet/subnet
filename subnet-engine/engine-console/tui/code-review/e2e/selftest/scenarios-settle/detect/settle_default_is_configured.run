@@ -1,0 +1,25 @@
+title start
+kind: default
+name: settle default is configured (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios-settle/detect/settle_default_is_configured.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios-settle/detect/settle_default_is_configured.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: settle_default_is_configured.py
+#!/usr/bin/env python3
+# Runner self-test (expect PASS when SETTLE_EXPECT matches): Tui.settle's default quiet period is the configured one
+# ([tool.tuicr-e2e] settle_quiet, or the E2E_SETTLE_QUIET override), not a hard-coded value.
+import inspect
+import os
+
+from e2e import Scenario, Tui, scenario
+
+EXPECTED = "PASS"  # asserted by e2e/selftest/run.py (which runs this dir separately)
+
+
+@scenario
+def main(s: Scenario) -> None:
+    default = inspect.signature(Tui.settle).parameters["quiet"].default
+    assert default == float(os.environ["SETTLE_EXPECT"]), f"settle default {default}"
+code end

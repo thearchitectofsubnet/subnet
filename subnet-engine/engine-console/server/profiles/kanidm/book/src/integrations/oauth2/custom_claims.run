@@ -1,0 +1,65 @@
+title start
+kind: default
+name: custom_claims (subnet-engine/engine-console/server/profiles/kanidm/book/src/integrations/oauth2/custom_claims.md)
+title end
+
+chapter start
+title start
+Custom Claim Maps
+title end
+chapter end
+
+paragraph start
+Some OAuth2 services may consume custom claims from an id token for access control or other policy decisions. Each
+custom claim is a key:values set, where there can be many values associated to a claim name. Different applications may
+expect these values to be formatted (joined) in different ways.
+paragraph end
+
+paragraph start
+Claim values are mapped based on membership to groups. When an account is a member of multiple groups that would receive
+the same claim, the values of these maps are merged.
+paragraph end
+
+paragraph start
+To create or update a claim map on a client:
+paragraph end
+
+code start
+kanidm system oauth2 update-claim-map <name> <claim_name> <kanidm_group_name> [values]...
+kanidm system oauth2 update-claim-map nextcloud account_role nextcloud_admins admin login ...
+code end
+
+paragraph start
+To change the join strategy for a claim name. Valid strategies are csv (comma separated value), ssv (space separated
+value) and array (a native json array). The default strategy is array.
+paragraph end
+
+code start
+kanidm system oauth2 update-claim-map-join <name> <claim_name> [csv|ssv|array]
+kanidm system oauth2 update-claim-map-join nextcloud account_role csv
+code end
+
+paragraph start
+Example claim formats:
+paragraph end
+
+code start
+# csv
+claim: "value_a,value_b"
+
+# ssv
+claim: "value_a value_b"
+
+# array
+claim: ["value_a", "value_b"]
+code end
+
+paragraph start
+To delete a group from a claim map
+paragraph end
+
+code start
+kanidm system oauth2 delete-claim-map <name> <claim_name> <kanidm_group_name>
+kanidm system oauth2 delete-claim-map nextcloud account_role nextcloud_admins
+code end
+

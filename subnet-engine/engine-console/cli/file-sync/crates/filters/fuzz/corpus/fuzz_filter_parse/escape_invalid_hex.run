@@ -1,0 +1,11 @@
+title start
+kind: default
+name: escape_invalid_hex (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/escape_invalid_hex.txt)
+title end
+
+paragraph start
+- \xzz/bad
++ \xgg/also
+- /escape/\x/path
+paragraph end
+

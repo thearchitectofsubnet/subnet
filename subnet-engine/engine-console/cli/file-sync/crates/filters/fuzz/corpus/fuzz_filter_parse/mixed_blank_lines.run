@@ -1,0 +1,17 @@
+title start
+kind: default
+name: mixed_blank_lines (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/mixed_blank_lines.txt)
+title end
+
+paragraph start
++ first.rs
+paragraph end
+
+paragraph start
+- middle.tmp
+paragraph end
+
+paragraph start
++ last/
+paragraph end
+

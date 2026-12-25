@@ -1,0 +1,11 @@
+title start
+kind: default
+name: sender_receiver_combined (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/sender_receiver_combined.txt)
+title end
+
+paragraph start
+-s /sender/only
++r /receiver/only
+-sr /both/sides
+paragraph end
+

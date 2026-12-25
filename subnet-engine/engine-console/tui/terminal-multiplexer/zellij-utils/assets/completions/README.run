@@ -1,0 +1,10 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/assets/completions/README.md)
+title end
+
+paragraph start
+Extra completion files that get appended to the
+clap output, in order to support dynamic commands.
+paragraph end
+

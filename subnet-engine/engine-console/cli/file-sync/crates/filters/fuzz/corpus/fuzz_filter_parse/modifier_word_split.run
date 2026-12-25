@@ -1,0 +1,9 @@
+title start
+kind: default
+name: modifier_word_split (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/modifier_word_split.txt)
+title end
+
+paragraph start
+-w foo bar baz
+paragraph end
+

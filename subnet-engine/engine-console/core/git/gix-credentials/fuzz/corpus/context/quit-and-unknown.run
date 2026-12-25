@@ -1,0 +1,12 @@
+title start
+kind: default
+name: quit-and-unknown (subnet-engine/engine-console/core/git/gix-credentials/fuzz/corpus/context/quit-and-unknown.txt)
+title end
+
+paragraph start
+protocol=https
+unknown=value
+quit=yes
+username=bob
+paragraph end
+

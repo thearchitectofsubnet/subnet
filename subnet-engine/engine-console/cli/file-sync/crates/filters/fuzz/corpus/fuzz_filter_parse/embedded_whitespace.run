@@ -1,0 +1,11 @@
+title start
+kind: default
+name: embedded_whitespace (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/embedded_whitespace.txt)
+title end
+
+paragraph start
+- foo bar/baz
++ path with spaces/file
+- /two  spaces/
+paragraph end
+

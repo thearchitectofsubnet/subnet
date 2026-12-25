@@ -1,0 +1,9 @@
+title start
+kind: default
+name: dir_exclude (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/dir_exclude.txt)
+title end
+
+paragraph start
+- cache/
+paragraph end
+

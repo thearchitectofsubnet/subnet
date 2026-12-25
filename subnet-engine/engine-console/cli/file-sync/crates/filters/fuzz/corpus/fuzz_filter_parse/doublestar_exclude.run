@@ -1,0 +1,9 @@
+title start
+kind: default
+name: doublestar_exclude (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/doublestar_exclude.txt)
+title end
+
+paragraph start
+- **/target/
+paragraph end
+

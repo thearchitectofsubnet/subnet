@@ -1,0 +1,15 @@
+title start
+kind: default
+name: comments_and_rules (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/comments_and_rules.txt)
+title end
+
+paragraph start
+# comment line
+; another comment
+paragraph end
+
+paragraph start
+- *.o
++ *.c
+paragraph end
+

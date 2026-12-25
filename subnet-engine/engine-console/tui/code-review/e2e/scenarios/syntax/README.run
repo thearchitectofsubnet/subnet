@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/syntax
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bad_user_grammar_skipped.run - converted from bad_user_grammar_skipped.py
+vue_script_block_colored.run - converted from vue_script_block_colored.py
+list end

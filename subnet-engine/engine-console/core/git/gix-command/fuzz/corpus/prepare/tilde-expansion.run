@@ -1,0 +1,9 @@
+title start
+kind: default
+name: tilde-expansion (subnet-engine/engine-console/core/git/gix-command/fuzz/corpus/prepare/tilde-expansion.txt)
+title end
+
+paragraph start
+ls --foo=~/path
+paragraph end
+

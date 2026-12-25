@@ -1,0 +1,15 @@
+title start
+kind: default
+name: draft (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/source/docs/draft.md)
+title end
+
+chapter start
+title start
+Draft
+title end
+chapter end
+
+paragraph start
+Unfinished - matched by `- draft.md` rule.
+paragraph end
+

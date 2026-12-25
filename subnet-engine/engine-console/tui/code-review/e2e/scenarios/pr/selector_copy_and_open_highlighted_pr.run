@@ -1,0 +1,33 @@
+title start
+kind: default
+name: selector copy and open highlighted pr (subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/selector_copy_and_open_highlighted_pr.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/selector_copy_and_open_highlighted_pr.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: selector_copy_and_open_highlighted_pr.py
+#!/usr/bin/env python3
+# Covers #1074.
+# Covers #546 follow-up: on the selector's Pull Requests tab `Y` copies and `O` opens the highlighted PR's URL (not
+# the first row's), like gh-dash; the opener is a recording fake `open`/`xdg-open`.
+from e2e import Scenario, repos, scenario
+
+URL = "https://github.com/octo/demo/pull/2"
+
+
+@scenario
+def main(s: Scenario) -> None:
+    clipboard = s.fake_clipboard()
+    opener = s.fake_opener()
+    repo = repos.pr_repo(s.dir / "repo")
+    tui = s.start(cwd=repo, env={"E2E_VARIANT": "second_pr"})
+    tui.wait_for("Pull Requests").settle().keys("Tab").wait_for("#2 ").keys("j").settle()
+
+    tui.keys("Y").wait_for(f"{URL} copied to clipboard")
+    assert clipboard.text() == URL, f"Y copied {clipboard.text()!r}, not the highlighted PR's URL"
+
+    tui.keys("O").wait_for(f"Opened {URL}")
+    assert opener.urls() == [URL], f"O opened {opener.urls()}, not the highlighted PR's URL"
+    tui.quit()
+code end

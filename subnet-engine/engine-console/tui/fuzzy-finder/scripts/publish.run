@@ -1,0 +1,23 @@
+title start
+kind: default
+name: publish (subnet-engine/engine-console/tui/fuzzy-finder/scripts/publish.sh)
+title end
+paragraph start
+subnet-engine/engine-console/tui/fuzzy-finder/scripts/publish.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: publish.sh
+cargo publish -p fzf-tui-derive
+sleep 10
+cargo publish -p fzf-tui-fuzzy
+sleep 10
+cargo publish -p fzf-tui-utils
+sleep 10
+cargo publish -p fzf-tui-channels
+sleep 10
+cargo publish -p fzf-tui-previewers
+sleep 10
+cargo publish -p fzf-tui-screen
+sleep 10
+cargo publish -p fzf-tui
+code end

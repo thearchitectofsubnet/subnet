@@ -1,0 +1,9 @@
+title start
+kind: default
+name: exclude_no_inherit (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/exclude_no_inherit.txt)
+title end
+
+paragraph start
+-n *.tmp
+paragraph end
+

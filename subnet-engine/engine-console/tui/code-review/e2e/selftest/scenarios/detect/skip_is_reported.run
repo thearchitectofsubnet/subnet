@@ -1,0 +1,20 @@
+title start
+kind: default
+name: skip is reported (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/skip_is_reported.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/skip_is_reported.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: skip_is_reported.py
+#!/usr/bin/env python3
+# Runner self-test (expect SKIP).
+from e2e import Scenario, scenario
+
+EXPECTED = "SKIP"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    s.skip("demonstrating a skip")
+code end

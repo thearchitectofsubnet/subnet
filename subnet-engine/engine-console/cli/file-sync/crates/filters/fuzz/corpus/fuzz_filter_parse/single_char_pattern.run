@@ -1,0 +1,12 @@
+title start
+kind: default
+name: single_char_pattern (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/single_char_pattern.txt)
+title end
+
+paragraph start
++ a
+- b
++ /c
+- d/
+paragraph end
+

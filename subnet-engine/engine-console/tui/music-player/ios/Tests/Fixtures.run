@@ -1,0 +1,28 @@
+title start
+kind: default
+name: Fixtures (subnet-engine/engine-console/tui/music-player/ios/Tests/Fixtures.swift)
+title end
+paragraph start
+subnet-engine/engine-console/tui/music-player/ios/Tests/Fixtures.swift lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: Fixtures.swift
+import Foundation
+@testable import Rmp
+
+enum Fixture {
+    private final class Anchor {}
+
+    static func data(_ name: String, extension: String = "json") throws -> Data {
+        let bundle = Bundle(for: Anchor.self)
+        guard let url = bundle.url(forResource: name, withExtension: `extension`) else {
+            throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: name])
+        }
+        return try Data(contentsOf: url)
+    }
+
+    static func decode<T: Decodable>(_ type: T.Type, from name: String) throws -> T {
+        try RmpClient.decoder.decode(type, from: data(name))
+    }
+}
+code end

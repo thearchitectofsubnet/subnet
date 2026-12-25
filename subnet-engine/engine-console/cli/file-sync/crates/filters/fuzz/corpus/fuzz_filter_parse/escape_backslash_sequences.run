@@ -1,0 +1,11 @@
+title start
+kind: default
+name: escape_backslash_sequences (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/escape_backslash_sequences.txt)
+title end
+
+paragraph start
+- \\literal
++ path/\\with\\backslash
+- end\\
+paragraph end
+

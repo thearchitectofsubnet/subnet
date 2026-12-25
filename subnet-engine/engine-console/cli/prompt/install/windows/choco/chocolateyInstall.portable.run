@@ -1,0 +1,34 @@
+title start
+kind: default
+name: chocolateyInstall.portable (subnet-engine/engine-console/cli/prompt/install/windows/choco/chocolateyInstall.portable.ps1)
+title end
+paragraph start
+subnet-engine/engine-console/cli/prompt/install/windows/choco/chocolateyInstall.portable.ps1 lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: chocolateyInstall.portable.ps1
+﻿$ErrorActionPreference = 'Stop'
+
+$packageName = $env:ChocolateyPackageName
+
+$url_x86_64_zip = ''
+$url_i686_zip = ''
+$checksum_x86_64_zip = ''
+$checksum_i686_zip = ''
+
+$toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
+$packageArgs = @{
+    packageName   = $packageName
+    fileType      = 'zip'
+    url           = $url_i686_zip
+    url64bit      = $url_x86_64_zip
+    checksum      = $checksum_i686_zip
+    checksum64    = $checksum_x86_64_zip
+    checksumType  = 'sha256'
+    unzipLocation = $toolsDir
+}
+Install-ChocolateyZipPackage @packageArgs
+
+# Add to Profile
+Write-Host "Add the following to the end of ~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1 'Invoke-Expression (&starship init powershell)'"
+code end

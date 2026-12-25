@@ -1,0 +1,96 @@
+title start
+kind: default
+name: THIRD_PARTY_INSTALL (subnet-engine/engine-console/tui/terminal-multiplexer/docs/THIRD_PARTY_INSTALL.md)
+title end
+
+chapter start
+title start
+Third Party Install
+title end
+chapter end
+
+paragraph start
+* [Packages](#packages)
+    * [Arch Linux](#arch-linux)
+    * [MacOS](#macos)
+    * [Fedora Linux](#fedora-linux)
+    * [Void Linux](#void-linux)
+paragraph end
+
+section start
+title start
+Packages
+title end
+section end
+
+paragraph start
+ :warning: **These packages are not affiliated with the Zellij maintainers and are provided here for convenience.**
+paragraph end
+
+paragraph start
+[![Packaging status](https://repology.org/badge/vertical-allrepos/zellij.svg)](https://repology.org/project/zellij/versions)
+paragraph end
+
+paragraph start
+### Arch Linux
+You can install the `zellij` package from the [official extra repository](https://archlinux.org/packages/extra/x86_64/zellij/):
+paragraph end
+
+code start
+pacman -S zellij
+code end
+
+paragraph start
+Or install from AUR repository with [AUR Helper](https://wiki.archlinux.org/title/AUR_helpers):
+paragraph end
+
+code start
+paru -S zellij-git
+code end
+
+paragraph start
+### Fedora Linux
+You can install the `zellij` package from the [COPR](https://copr.fedorainfracloud.org/coprs/varlad/zellij/)
+paragraph end
+
+code start
+sudo dnf copr enable varlad/zellij 
+sudo dnf install zellij
+code end
+
+paragraph start
+### MacOS
+You can install `zellij` with [Homebrew on MacOS](https://formulae.brew.sh/formula/zellij):
+paragraph end
+
+code start
+brew install zellij
+code end
+
+paragraph start
+Or install with [MacPorts](https://ports.macports.org/port/zellij/details/):
+paragraph end
+
+code start
+sudo port install zellij
+code end
+
+paragraph start
+### Void Linux
+paragraph end
+
+code start
+sudo xbps-install zellij
+code end
+
+section start
+title start
+Packaging the desktop app
+title end
+section end
+
+paragraph start
+Packagers adding the launcher, icons and software-centre listing will find the
+details in [PACKAGING_DESKTOP.md](PACKAGING_DESKTOP.md).
+paragraph end
+

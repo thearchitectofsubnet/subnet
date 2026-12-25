@@ -1,0 +1,168 @@
+title start
+kind: default
+name: readme (subnet-engine/engine-console/server/profiles/kanidm/book/src/repl/readme.md)
+title end
+
+chapter start
+title start
+Replication
+title end
+chapter end
+
+section start
+title start
+Introduction
+title end
+section end
+
+paragraph start
+Replication allows two or more Kanidm servers to exchange their databases and keep their content synchronised. This is
+critical to allow multiple servers to act in failover groups for highly available infrastructure.
+paragraph end
+
+paragraph start
+Kanidm replication is eventually consistent. This means that there are no elections or quorums required between nodes -
+all nodes can accept writes and distribute them to all other nodes. This is important for security and performance.
+paragraph end
+
+paragraph start
+Because replication is eventually consistent, this means that there can be small delays between different servers
+receiving a change. This may result in some users noticing discrepancies that are quickly resolved.
+paragraph end
+
+paragraph start
+To minimise this, when you operate replication in a highly available deployment you should use a load balancer which
+uses sticky sessions so that users are redirected to the same server unless a failover event occurs. Another option is
+an "active-passive" configuration where your load balancer targets a single node. Since replication is eventually
+consistent, there is no need for a manual failover or failback procedure in Kanidm.
+paragraph end
+
+paragraph start
+In this chapter we will cover the details of planning, deploying and maintaining replication between Kanidm servers.
+paragraph end
+
+section start
+title start
+Vocabulary
+title end
+section end
+
+paragraph start
+Replication requires us to use introduce specific words so that we can describe the replication environment.
+paragraph end
+
+paragraph start
+### Change
+paragraph end
+
+paragraph start
+An update made in the database.
+paragraph end
+
+paragraph start
+### Node
+paragraph end
+
+paragraph start
+A server that is participating in replication.
+paragraph end
+
+paragraph start
+### Pull
+paragraph end
+
+paragraph start
+The act of requesting data from a remote server.
+paragraph end
+
+paragraph start
+### Push
+paragraph end
+
+paragraph start
+The act of supplying data to a remote server.
+paragraph end
+
+paragraph start
+### Node Configuration
+paragraph end
+
+paragraph start
+A descriptor that allows a node to pull from another node.
+paragraph end
+
+paragraph start
+### Converge
+paragraph end
+
+paragraph start
+To approach the same database state.
+paragraph end
+
+paragraph start
+### Topology
+paragraph end
+
+paragraph start
+The collection of servers that are joined in replication and converge on the same database content. The topology is
+defined by the set of node configurations.
+paragraph end
+
+paragraph start
+### Replication
+paragraph end
+
+paragraph start
+The act of exchanging data from one node to another.
+paragraph end
+
+paragraph start
+### Supplier
+paragraph end
+
+paragraph start
+The node that is supplying data to another node.
+paragraph end
+
+paragraph start
+### Consumer
+paragraph end
+
+paragraph start
+The node that is receiving content from a supplier.
+paragraph end
+
+paragraph start
+### Refresh
+paragraph end
+
+paragraph start
+Deleting all of a consumer's database content, and replacing it with the content of a supplier.
+paragraph end
+
+paragraph start
+### Incremental Replication
+paragraph end
+
+paragraph start
+When a supplier provides a "differential" between the state of the consumer and the supplier for the consumer to apply,
+coverging toward the same database state.
+paragraph end
+
+paragraph start
+### Conflict
+paragraph end
+
+paragraph start
+If a consumer can not validate a change that a supplier provided, then the entry may move to a conflict state. All nodes
+will converge to the same conflict state over time.
+paragraph end
+
+paragraph start
+### Tombstone
+paragraph end
+
+paragraph start
+A marker entry that displays an entry has been deleted. This allow all servers to converge and delete the data.
+paragraph end
+

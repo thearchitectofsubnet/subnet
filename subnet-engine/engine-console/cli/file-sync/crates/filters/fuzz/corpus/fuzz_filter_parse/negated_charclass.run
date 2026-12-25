@@ -1,0 +1,9 @@
+title start
+kind: default
+name: negated_charclass (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/negated_charclass.txt)
+title end
+
+paragraph start
+- [\!a-z]*.txt
+paragraph end
+

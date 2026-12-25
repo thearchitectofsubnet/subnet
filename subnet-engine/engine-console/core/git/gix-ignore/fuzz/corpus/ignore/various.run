@@ -1,0 +1,28 @@
+title start
+kind: default
+name: various (subnet-engine/engine-console/core/git/gix-ignore/fuzz/corpus/ignore/various.txt)
+title end
+
+paragraph start
+# ignore objects and archives, anywhere in the tree.
+*.[oa]
+paragraph end
+
+paragraph start
+# ignore generated html files,
+*.html
+paragraph end
+
+paragraph start
+# except foo.html which is maintained by hand
+!foo.html
+paragraph end
+
+paragraph start
+# exclude everything except directory foo/bar
+/*
+!/foo
+/foo/*
+!/foo/bar
+paragraph end
+

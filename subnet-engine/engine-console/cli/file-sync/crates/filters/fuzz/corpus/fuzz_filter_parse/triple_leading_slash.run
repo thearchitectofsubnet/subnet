@@ -1,0 +1,11 @@
+title start
+kind: default
+name: triple_leading_slash (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/triple_leading_slash.txt)
+title end
+
+paragraph start
+- ///triple/anchor
++ //double/anchor
+- /single/anchor
+paragraph end
+

@@ -1,10 +1,13 @@
 title start
 kind: default
-name: Directory map: subnet-engine/engine-console/cli/console/scripts
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/console/scripts
 title end
 paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-build.run - converted from build.rs
+build-all-maclin.run - converted from build-all-maclin.sh
+build.run - existing .run page
+coverage-local.run - converted from coverage-local.sh
+uninstall-all.run - converted from uninstall-all.sh
 list end

@@ -1,0 +1,21 @@
+title start
+kind: default
+name: typical (subnet-engine/engine-console/core/git/gix-mailmap/fuzz/corpus/mailmap/typical.txt)
+title end
+
+paragraph start
+# from the mailmap docs
+paragraph end
+
+paragraph start
+Joe R. Developer <joe@example.com>
+Joe R. Developer <joe@example.com> Joe <bugs@example.com>
+paragraph end
+
+paragraph start
+Jane Doe <jane@example.com> <jane@laptop.(none)>
+Jane Doe <jane@example.com> <jane@desktop.(none)>
+Jane Doe <jane@example.com> Jane <bugs@example.com>
+<jane@example.com> Jane <Jane@ipad.(none)>
+paragraph end
+

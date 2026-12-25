@@ -1,0 +1,26 @@
+title start
+kind: default
+name: precious (subnet-engine/engine-console/core/git/gix-ignore/fuzz/corpus/ignore/precious.txt)
+title end
+
+paragraph start
+$.config
+\$starts-with-dollar
+# html files are now precious and won't be discarded
+$*.html
+paragraph end
+
+paragraph start
+!foo.html
+paragraph end
+
+paragraph start
+# this isn't allowed and ignored
+!$foo.html
+paragraph end
+
+paragraph start
+# but this is a literal !/* that is precious
+$!/*
+paragraph end
+

@@ -1,0 +1,9 @@
+title start
+kind: default
+name: anchored_include (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/anchored_include.txt)
+title end
+
+paragraph start
++ /src/
+paragraph end
+

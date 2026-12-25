@@ -1,0 +1,13 @@
+title start
+kind: default
+name: conflicting_rules (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/conflicting_rules.txt)
+title end
+
+paragraph start
++ *
+- *
++ *
+- *
++ *.txt
+paragraph end
+

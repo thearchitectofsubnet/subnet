@@ -1,0 +1,9 @@
+title start
+kind: default
+name: long_form_hide (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/long_form_hide.txt)
+title end
+
+paragraph start
+hide *.bak
+paragraph end
+

@@ -1,0 +1,9 @@
+title start
+kind: default
+name: modifier_sender_only (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/modifier_sender_only.txt)
+title end
+
+paragraph start
+-s *.secret
+paragraph end
+

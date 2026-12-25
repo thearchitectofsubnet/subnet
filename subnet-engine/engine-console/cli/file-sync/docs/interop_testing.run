@@ -1,0 +1,585 @@
+title start
+kind: default
+name: interop_testing (subnet-engine/engine-console/cli/file-sync/docs/interop_testing.md)
+title end
+
+chapter start
+title start
+Interoperability Testing Guide
+title end
+chapter end
+
+paragraph start
+This document describes the comprehensive interoperability test suite for oc-rsync, covering both directions of client-daemon communication.
+paragraph end
+
+section start
+title start
+Overview
+title end
+section end
+
+paragraph start
+The interop test suite consists of two complementary test files:
+paragraph end
+
+paragraph start
+1. **`daemon_client_interop.rs`** - Tests oc-rsync client connecting to upstream rsync daemon
+2. **`upstream_client_to_oc_daemon_interop.rs`** - Tests upstream rsync client connecting to oc-rsync daemon ⭐ NEW
+paragraph end
+
+paragraph start
+Together, these tests ensure complete protocol compatibility with upstream rsync across multiple versions.
+paragraph end
+
+section start
+title start
+Test Architecture
+title end
+section end
+
+paragraph start
+### Test Infrastructure
+paragraph end
+
+paragraph start
+Both test suites use similar infrastructure:
+paragraph end
+
+paragraph start
+- **Daemon Management**: `UpstreamDaemon` and `OcDaemon` helper structs manage daemon lifecycle
+- **Port Allocation**: Each test uses a unique port (18873+) to avoid conflicts
+- **Temporary Directories**: All tests use `tempfile::tempdir()` for isolation
+- **Graceful Cleanup**: Daemon processes are killed on drop, ports are released
+paragraph end
+
+paragraph start
+### Supported Upstream Versions
+paragraph end
+
+paragraph start
+Tests verify compatibility with:
+paragraph end
+
+paragraph start
+- **rsync 3.4.2** - Latest stable, protocol 32
+- **rsync 3.4.1** - Previous stable, protocol 32
+- **rsync 3.1.3** - Common production version, protocol 30/31
+- **rsync 3.0.9** - Older widely-deployed version, protocol 30
+- **rsync 2.6.9** - Protocol-28 cutoff peer; advertises protocol 29, accepts down to 28. Always built from source by `tools/ci/run_interop.sh`.
+paragraph end
+
+section start
+title start
+Prerequisites
+title end
+section end
+
+paragraph start
+### Building Upstream rsync Binaries
+paragraph end
+
+paragraph start
+Upstream rsync binaries must be built and installed in the repository:
+paragraph end
+
+code start
+# Create interop directory structure
+mkdir -p target/interop/{upstream-src,upstream-install}
+
+# Build rsync 3.4.1
+cd target/interop/upstream-src
+wget https://download.samba.org/pub/rsync/src/rsync-3.4.1.tar.gz
+tar xzf rsync-3.4.1.tar.gz
+cd rsync-3.4.1
+./configure --prefix=$(pwd)/target/interop/upstream-install/3.4.1
+make
+make install
+
+# Build rsync 3.1.3
+cd ../
+wget https://download.samba.org/pub/rsync/src/rsync-3.1.3.tar.gz
+tar xzf rsync-3.1.3.tar.gz
+cd rsync-3.1.3
+./configure --prefix=$(pwd)/target/interop/upstream-install/3.1.3
+make
+make install
+
+# Build rsync 3.0.9
+cd ../
+wget https://download.samba.org/pub/rsync/src/rsync-3.0.9.tar.gz
+tar xzf rsync-3.0.9.tar.gz
+cd rsync-3.0.9
+./configure --prefix=$(pwd)/target/interop/upstream-install/3.0.9
+make
+make install
+
+cd ../../../../
+code end
+
+paragraph start
+### Building oc-rsync
+paragraph end
+
+code start
+# Release build (preferred for performance testing)
+cargo build --release
+
+# Debug build (fallback)
+cargo build
+code end
+
+section start
+title start
+Running Tests
+title end
+section end
+
+paragraph start
+### Quick Start
+paragraph end
+
+code start
+# Run all upstream client → oc-rsync daemon tests
+bash tools/run_upstream_client_interop_tests.sh
+
+# List all available tests
+bash tools/run_upstream_client_interop_tests.sh --list
+
+# Run specific test
+bash tools/run_upstream_client_interop_tests.sh --test test_upstream_3_4_1_client_handshake
+
+# Verbose output
+bash tools/run_upstream_client_interop_tests.sh --verbose
+code end
+
+paragraph start
+### Manual Test Execution
+paragraph end
+
+code start
+# Run all tests (with ignored tests included)
+cargo test --package core --test upstream_client_to_oc_daemon_interop -- --ignored --show-output
+
+# Run specific test
+cargo test --package core --test upstream_client_to_oc_daemon_interop test_upstream_3_4_1_client_handshake -- --ignored --show-output
+
+# Run only tests that don't require binaries (basic checks)
+cargo test --package core --test upstream_client_to_oc_daemon_interop
+code end
+
+section start
+title start
+Test Categories
+title end
+section end
+
+paragraph start
+### 1. Daemon Startup Tests
+paragraph end
+
+paragraph start
+Verify basic daemon functionality:
+paragraph end
+
+paragraph start
+- `test_oc_daemon_starts_and_accepts_connections` - Smoke test for daemon startup
+- `test_oc_daemon_sends_protocol_greeting` - Verify @RSYNCD: greeting format
+- `test_oc_daemon_shutdown_cleanup` - Clean process termination
+paragraph end
+
+paragraph start
+### 2. Client Compatibility Tests
+paragraph end
+
+paragraph start
+Protocol negotiation with different upstream versions:
+paragraph end
+
+paragraph start
+- `test_upstream_3_4_1_client_handshake` - Latest upstream client (protocol 31)
+- `test_upstream_3_1_3_client_handshake` - Common production version (protocol 30/31)
+- `test_upstream_3_0_9_client_handshake` - Older version (protocol 30)
+paragraph end
+
+paragraph start
+### 3. File Transfer Tests (Pull)
+paragraph end
+
+paragraph start
+Upstream client pulling files from oc-rsync daemon:
+paragraph end
+
+paragraph start
+- `test_pull_single_file_from_oc_daemon` - Single file transfer
+- `test_pull_directory_tree_from_oc_daemon` - Recursive directory transfer
+- `test_pull_large_file_from_oc_daemon` - 1MB+ file transfer
+- `test_pull_files_with_special_chars_from_oc_daemon` - Path encoding
+paragraph end
+
+paragraph start
+### 4. File Transfer Tests (Push)
+paragraph end
+
+paragraph start
+Upstream client pushing files to oc-rsync daemon:
+paragraph end
+
+paragraph start
+- `test_push_single_file_to_oc_daemon` - Single file upload
+- `test_push_directory_tree_to_oc_daemon` - Recursive upload
+paragraph end
+
+paragraph start
+### 5. Metadata Preservation Tests
+paragraph end
+
+paragraph start
+Verify file attributes are preserved:
+paragraph end
+
+paragraph start
+- `test_pull_preserves_permissions` - Unix permissions (Unix only)
+- `test_pull_preserves_mtime` - Modification times
+paragraph end
+
+paragraph start
+### 6. Protocol-Level Tests
+paragraph end
+
+paragraph start
+Low-level protocol verification:
+paragraph end
+
+paragraph start
+- `test_module_listing_from_upstream_client` - #list request/response
+- `test_manual_protocol_handshake_with_oc_daemon` - Raw protocol handshake
+paragraph end
+
+paragraph start
+### 7. Error Handling Tests
+paragraph end
+
+paragraph start
+Verify proper error responses:
+paragraph end
+
+paragraph start
+- `test_error_nonexistent_module_from_upstream_client` - @ERROR for unknown module
+- `test_error_connection_refused` - Connection timeout handling
+paragraph end
+
+paragraph start
+### 8. Compression and Checksum Tests
+paragraph end
+
+paragraph start
+Algorithm negotiation:
+paragraph end
+
+paragraph start
+- `test_pull_with_compression` - zlib/zstd compression
+- `test_pull_with_checksum_algorithm` - Checksum algorithm selection
+paragraph end
+
+paragraph start
+### 9. Stress and Edge Case Tests
+paragraph end
+
+paragraph start
+Boundary conditions:
+paragraph end
+
+paragraph start
+- `test_pull_many_small_files` - 100+ small files
+- `test_pull_empty_file` - Zero-length file
+- `test_pull_whitespace_only_file` - Whitespace content
+paragraph end
+
+section start
+title start
+Test Patterns
+title end
+section end
+
+paragraph start
+### Daemon Lifecycle Pattern
+paragraph end
+
+code start
+let daemon = OcDaemon::start(port).expect("start oc-rsync daemon");
+daemon.wait_ready(Duration::from_secs(5)).expect("daemon ready");
+
+// Create test files in daemon.module_path()
+create_test_file(&daemon.module_path().join("test.txt"), b"content");
+
+// Run upstream client
+let status = Command::new(UPSTREAM_3_4_1)
+    .arg("-av")
+    .arg(format!("{}/test.txt", daemon.url()))
+    .arg(dest_dir.path())
+    .status()
+    .expect("run upstream client");
+
+assert!(status.success());
+// Daemon automatically cleaned up on drop
+code end
+
+paragraph start
+### Manual Protocol Testing Pattern
+paragraph end
+
+code start
+let stream = TcpStream::connect(format!("127.0.0.1:{}", daemon.port))
+    .expect("connect to daemon");
+
+let reader_stream = stream.try_clone().expect("clone stream");
+let mut writer_stream = stream;
+let mut reader = BufReader::new(reader_stream);
+
+// Read greeting
+let mut greeting = String::new();
+reader.read_line(&mut greeting).expect("read greeting");
+assert!(greeting.starts_with("@RSYNCD: "));
+
+// Send client version
+writer_stream.write_all(b"@RSYNCD: 31.0 sha512 sha256 sha1 md5 md4\n")
+    .expect("send version");
+code end
+
+section start
+title start
+Debugging Test Failures
+title end
+section end
+
+paragraph start
+### Check Daemon Logs
+paragraph end
+
+code start
+// In test code
+if !status.success() {
+    eprintln!("Daemon log:\n{}", daemon.log_contents().unwrap());
+}
+code end
+
+paragraph start
+### Run with Verbose Output
+paragraph end
+
+code start
+bash tools/run_upstream_client_interop_tests.sh --verbose --test test_name
+code end
+
+paragraph start
+### Check Binary Availability
+paragraph end
+
+code start
+# Verify all binaries exist
+ls -la target/release/oc-rsync
+ls -la target/interop/upstream-install/3.4.1/bin/rsync
+ls -la target/interop/upstream-install/3.1.3/bin/rsync
+ls -la target/interop/upstream-install/3.0.9/bin/rsync
+code end
+
+paragraph start
+### Manual Daemon Testing
+paragraph end
+
+paragraph start
+Start daemon manually for debugging:
+paragraph end
+
+code start
+# Create test config
+cat > /tmp/test.conf << EOF
+port = 8873
+use chroot = false
+numeric ids = yes
+
+[testmodule]
+    path = /tmp/testdata
+    read only = false
+    list = yes
+EOF
+
+# Start daemon
+target/release/oc-rsync --daemon --config=/tmp/test.conf --no-detach
+
+# In another terminal, test with upstream client
+target/interop/upstream-install/3.4.1/bin/rsync -av rsync://localhost:8873/testmodule/ /tmp/dest/
+code end
+
+section start
+title start
+Common Issues
+title end
+section end
+
+paragraph start
+### Port Already in Use
+paragraph end
+
+paragraph start
+If tests fail with "address already in use":
+paragraph end
+
+code start
+# Find process using port
+lsof -i :18873
+
+# Kill stuck daemon
+pkill -f "oc-rsync --daemon"
+code end
+
+paragraph start
+### Missing Binary
+paragraph end
+
+paragraph start
+Tests are marked with `#[ignore]` and skip gracefully if binaries are missing:
+paragraph end
+
+code start
+test test_upstream_3_4_1_client_handshake ... ignored
+code end
+
+paragraph start
+Build missing binaries following the prerequisites section.
+paragraph end
+
+paragraph start
+### Timeout Errors
+paragraph end
+
+paragraph start
+If daemon doesn't become ready:
+paragraph end
+
+paragraph start
+1. Check daemon stderr in test output
+2. Verify port is not blocked by firewall
+3. Increase timeout in test code if needed
+paragraph end
+
+paragraph start
+### Protocol Mismatch
+paragraph end
+
+paragraph start
+If handshake fails:
+paragraph end
+
+paragraph start
+1. Check protocol version in greeting
+2. Verify auth digest list format (protocol 30+)
+3. Compare with upstream clientserver.c handshake sequence
+paragraph end
+
+section start
+title start
+CI Integration
+title end
+section end
+
+paragraph start
+Add to `.github/workflows/ci.yml`:
+paragraph end
+
+code start
+- name: Run interop tests
+  run: |
+    # Build upstream binaries (cached)
+    bash tools/build_upstream_binaries.sh
+
+    # Run interop tests
+    cargo test --package core --test upstream_client_to_oc_daemon_interop -- --ignored --show-output
+code end
+
+section start
+title start
+Test Maintenance
+title end
+section end
+
+paragraph start
+### Adding New Tests
+paragraph end
+
+paragraph start
+1. Follow existing test pattern
+2. Use unique port number (increment from highest)
+3. Add descriptive doc comment
+4. Mark with `#[ignore]` if requires binaries
+5. Update this documentation
+paragraph end
+
+paragraph start
+### Updating for New Protocol Versions
+paragraph end
+
+paragraph start
+When upstream rsync releases new protocol version:
+paragraph end
+
+paragraph start
+1. Add new binary to prerequisites
+2. Add constant for binary path
+3. Create handshake test for new version
+4. Verify all existing tests pass with new version
+paragraph end
+
+paragraph start
+### Verifying Test Coverage
+paragraph end
+
+code start
+# Check which protocol versions are tested
+grep -r "UPSTREAM_" crates/core/tests/upstream_client_to_oc_daemon_interop.rs
+
+# Check test count
+grep -c "^fn test_" crates/core/tests/upstream_client_to_oc_daemon_interop.rs
+code end
+
+section start
+title start
+Related Documentation
+title end
+section end
+
+paragraph start
+- [Protocol Documentation](../crates/protocol/README.md) - Wire protocol details
+- [Daemon Implementation](../crates/daemon/README.md) - Daemon internals
+paragraph end
+
+section start
+title start
+Upstream References
+title end
+section end
+
+paragraph start
+Key upstream rsync source files for protocol reference:
+paragraph end
+
+paragraph start
+- `clientserver.c` - Daemon protocol implementation
+- `main.c:1267-1388` - Client `client_run()` function
+- `compat.c` - Compatibility flags and negotiation
+- `authenticate.c` - Authentication protocol
+- `checksum.c` - Checksum algorithm negotiation
+- `io.c` - Multiplexed I/O
+paragraph end
+
+paragraph start
+Clone upstream source for reference:
+paragraph end
+
+code start
+git clone https://github.com/RsyncProject/rsync.git target/interop/upstream-reference
+cd target/interop/upstream-reference
+git checkout v3.4.1
+code end
+

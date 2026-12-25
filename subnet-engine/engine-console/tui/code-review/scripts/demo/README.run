@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/scripts/demo
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+drive_demo.run - converted from drive_demo.py
+record-demo.run - converted from record-demo.sh
+setup-fixture.run - converted from setup-fixture.sh
+list end

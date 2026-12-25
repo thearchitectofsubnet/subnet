@@ -1,0 +1,11 @@
+title start
+kind: default
+name: unicode_multibyte_prefix (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/unicode_multibyte_prefix.txt)
+title end
+
+paragraph start
+- café/**
++ 日本語/keep
+- Ω/omega
+paragraph end
+

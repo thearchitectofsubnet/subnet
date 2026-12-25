@@ -1,0 +1,34 @@
+title start
+kind: default
+name: vim undo ctrl w word deletion (subnet-engine/engine-console/tui/code-review/e2e/scenarios/comments/vim_undo_ctrl_w_word_deletion.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/comments/vim_undo_ctrl_w_word_deletion.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: vim_undo_ctrl_w_word_deletion.py
+#!/usr/bin/env python3
+# Follow-up to #951: one Normal-mode undo restores the word deleted by Insert-mode Ctrl-W.
+from e2e import Scenario, repos, scenario
+
+
+@scenario
+def main(s: Scenario) -> None:
+    repo = repos.git_repo(s.dir / "repo")
+    repos.write(s.dir / "config" / "tuicr" / "config.toml", "comment_vim = true\n")
+    tui = s.start("-r", "HEAD~2..HEAD", cwd=repo, keep=True)
+    tui.wait_for("Files · 0/8").keys("Escape")
+    tui.cursor_on("4 ▌ second line")
+    tui.keys("c").wait_for("INSERT")  # vim editor active
+    tui.keys("keepme dropme").wait_for("keepme dropme")
+    tui.keys("C-w").wait_gone("dropme")
+    tui.wait_for("keepme")
+    tui.keys("Escape").keys("u")
+    tui.keys("Enter").keys("Enter")  # Normal mode: Enter arms, a second Enter saves
+    tui.keys("m").wait_for("keepme")  # jump to the saved comment
+    tui.save()
+    assert s.session_comments() == ["keepme dropme"], (
+        f"one undo should restore `keepme dropme` after Ctrl-W: {s.session_comments()}"
+    )
+    tui.quit()
+code end

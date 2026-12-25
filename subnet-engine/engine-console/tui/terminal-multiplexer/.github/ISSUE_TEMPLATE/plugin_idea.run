@@ -1,0 +1,54 @@
+title start
+kind: default
+name: plugin_idea (subnet-engine/engine-console/tui/terminal-multiplexer/.github/ISSUE_TEMPLATE/plugin_idea.md)
+title end
+
+paragraph start
+---
+name: "💡 Plugin idea"
+about: I would love if the community could bring a feature to life
+title: ''
+labels: ["Plugin Idea"]
+assignees: ''
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!--
+paragraph end
+
+paragraph start
+The best way to extend the Zellij functionality is through plugins. If you have a plugin idea that you would like to see others implement, you can write it here so that others can find it and implement it.
+paragraph end
+
+paragraph start
+-->
+paragraph end
+
+chapter start
+title start
+General description
+title end
+chapter end
+
+paragraph start
+<!-- I would like to be able to … -->
+paragraph end
+
+chapter start
+title start
+Uses cases
+title end
+chapter end
+
+paragraph start
+<!-- 1. With a keybinding I would like to … -->
+paragraph end
+
+paragraph start
+<!-- 2. Invoked from a pipe it will … -->
+paragraph end
+

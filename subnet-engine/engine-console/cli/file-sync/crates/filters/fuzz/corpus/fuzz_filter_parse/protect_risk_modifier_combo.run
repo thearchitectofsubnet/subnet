@@ -1,0 +1,10 @@
+title start
+kind: default
+name: protect_risk_modifier_combo (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/protect_risk_modifier_combo.txt)
+title end
+
+paragraph start
+P!p /protected/**
+R!p /risky/\*
+paragraph end
+

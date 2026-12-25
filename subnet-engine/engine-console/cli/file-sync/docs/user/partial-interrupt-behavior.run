@@ -1,0 +1,260 @@
+title start
+kind: default
+name: partial-interrupt-behavior (subnet-engine/engine-console/cli/file-sync/docs/user/partial-interrupt-behavior.md)
+title end
+
+chapter start
+title start
+Partial file retention on interrupt
+title end
+chapter end
+
+paragraph start
+This guide describes how `oc-rsync` handles interrupted transfers and how
+the `--partial`, `--partial-dir`, and `--delay-updates` options interact
+to enable resumable transfers. All behavior mirrors upstream rsync 3.4.x.
+paragraph end
+
+section start
+title start
+Default behavior (no flags)
+title end
+section end
+
+paragraph start
+When a transfer is interrupted - by a signal (SIGINT, SIGTERM), a
+connection drop, or an I/O error - `oc-rsync` deletes the temporary file
+for the in-progress transfer. The destination tree is left unchanged:
+either the previous version of the file remains or no file exists if this
+was an initial copy.
+paragraph end
+
+code start
+# Transfer interrupted - temp file is cleaned up, dest unchanged
+oc-rsync -a source/ dest/
+code end
+
+paragraph start
+This is the safest default. No partially written files appear at the
+destination, and other processes reading from the destination tree never
+see incomplete data.
+paragraph end
+
+section start
+title start
+--partial
+title end
+section end
+
+paragraph start
+With `--partial`, the incomplete temporary file is renamed to the final
+destination path when the transfer is interrupted. The partial file
+replaces any existing file at that path.
+paragraph end
+
+paragraph start
+On Unix, the retained file's modification time is set to the epoch
+(1970-01-01 00:00:00 UTC, i.e. mtime = 0). This is deliberate - it
+ensures that a subsequent `--update` run will not skip the partial file,
+because the epoch mtime is always older than any real source file.
+paragraph end
+
+code start
+# First run - interrupted mid-transfer
+oc-rsync -a --partial source/ dest/
+
+# Second run - resumes from the partial file
+oc-rsync -a --partial source/ dest/
+code end
+
+paragraph start
+On the second run, `oc-rsync` detects that the destination file differs
+from the source (by size and mtime) and uses the partial file as a delta
+basis. Only the missing data is transferred.
+paragraph end
+
+paragraph start
+### Windows note
+paragraph end
+
+paragraph start
+Windows NTFS cannot represent a modification time of 1970-01-01 00:00:00
+UTC. On Windows, partial files keep whatever mtime they had at the time
+of interruption. This means `--update` may skip the partial file if its
+mtime is newer than the source. Workarounds:
+paragraph end
+
+paragraph start
+- Omit `--update` on the retry run.
+- Use `--partial-dir` instead so partial files do not occupy the final
+  destination path.
+paragraph end
+
+section start
+title start
+--partial-dir DIR
+title end
+section end
+
+paragraph start
+With `--partial-dir`, interrupted transfers are moved into the specified
+directory rather than to the final destination. This implies `--partial`.
+paragraph end
+
+code start
+# First run - interrupted mid-transfer
+oc-rsync -a --partial-dir=.rsync-partial source/ dest/
+
+# Second run - resumes from partial files in .rsync-partial/
+oc-rsync -a --partial-dir=.rsync-partial source/ dest/
+code end
+
+paragraph start
+The destination tree remains unchanged after an interrupt - no incomplete
+files appear at their final paths. On a subsequent run, the receiver
+checks the partial directory for a matching basis file and uses it for
+delta transfer.
+paragraph end
+
+paragraph start
+This is the recommended approach when other processes read from the
+destination tree and must not encounter incomplete files.
+paragraph end
+
+section start
+title start
+--delay-updates
+title end
+section end
+
+paragraph start
+With `--delay-updates`, all transferred files are staged in a temporary
+directory and renamed to their final destinations only after the entire
+transfer completes successfully. This provides atomic updates - either
+all files are updated or none are.
+paragraph end
+
+paragraph start
+When no explicit `--partial-dir` is specified, `--delay-updates`
+implicitly sets `--partial-dir` to `.~tmp~` and enables `--partial`.
+paragraph end
+
+code start
+# Atomic update - all files land at once on success
+oc-rsync -a --delay-updates source/ dest/
+code end
+
+paragraph start
+If the transfer is interrupted before the final rename sweep:
+paragraph end
+
+paragraph start
+- All completed files remain in the staging directory (`.~tmp~` or the
+  configured `--partial-dir`).
+- The destination tree is untouched.
+- A subsequent run picks up the staged files and resumes.
+paragraph end
+
+section start
+title start
+Interaction with --update
+title end
+section end
+
+paragraph start
+The `--update` flag skips files where the destination is newer than the
+source. The epoch mtime (mtime = 0) on partial files prevents `--update`
+from skipping them on Unix:
+paragraph end
+
+paragraph start
+| Scenario | --update behavior |
+|----------|-------------------|
+| No partial file at dest | Normal transfer |
+| Partial file, mtime = 0 (Unix) | Transfers - epoch is older than source |
+| Partial file, mtime preserved (Windows) | May skip if dest mtime >= source mtime |
+| Partial file in --partial-dir | Transfers - dest path has no partial file |
+paragraph end
+
+section start
+title start
+Resume mechanics
+title end
+section end
+
+paragraph start
+When `oc-rsync` finds an existing file at the destination (or in the
+partial directory), it uses that file as a basis for delta transfer:
+paragraph end
+
+paragraph start
+1. The generator compares the destination file's size and mtime against
+   the source. A mismatch triggers a transfer.
+2. The generator computes rolling checksums over the basis file (the
+   existing partial or destination file) and sends them to the sender.
+3. The sender matches source data against the rolling checksums and
+   sends only the non-matching blocks.
+4. The receiver reconstructs the complete file by copying matched blocks
+   from the basis and inserting new data from the sender.
+paragraph end
+
+paragraph start
+This means the resume is not a simple byte-offset append - it uses the
+same delta-transfer algorithm as any update, which handles insertions and
+deletions anywhere in the file.
+paragraph end
+
+section start
+title start
+Option combinations
+title end
+section end
+
+paragraph start
+| Flags | On interrupt | Dest tree changed? | Resume source |
+|-------|-------------|-------------------|---------------|
+| (none) | Temp file deleted | No | Full re-transfer |
+| `--partial` | Partial file at dest path | Yes | Dest file as delta basis |
+| `--partial-dir=DIR` | Partial file in DIR | No | DIR file as delta basis |
+| `--delay-updates` | Files staged in .~tmp~ | No | Staged files as delta basis |
+| `--delay-updates --partial-dir=DIR` | Files staged in DIR | No | DIR files as delta basis |
+paragraph end
+
+section start
+title start
+Examples
+title end
+section end
+
+paragraph start
+Resumable transfer with partial files at the destination:
+paragraph end
+
+code start
+oc-rsync -avz --partial source/ dest/
+code end
+
+paragraph start
+Resumable transfer with partial files in a separate directory:
+paragraph end
+
+code start
+oc-rsync -avz --partial-dir=.rsync-partial source/ dest/
+code end
+
+paragraph start
+Atomic update with automatic resume on interrupt:
+paragraph end
+
+code start
+oc-rsync -avz --delay-updates source/ dest/
+code end
+
+paragraph start
+Atomic update with a custom staging directory:
+paragraph end
+
+code start
+oc-rsync -avz --delay-updates --partial-dir=/tmp/staging source/ dest/
+code end
+

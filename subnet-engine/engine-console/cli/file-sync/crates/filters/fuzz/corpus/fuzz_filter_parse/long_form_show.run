@@ -1,0 +1,9 @@
+title start
+kind: default
+name: long_form_show (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/long_form_show.txt)
+title end
+
+paragraph start
+show logs/**
+paragraph end
+

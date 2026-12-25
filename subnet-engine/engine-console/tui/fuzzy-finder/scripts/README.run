@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/fuzzy-finder/scripts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bump.run - converted from bump.sh
+generate_cable_docs.run - converted from generate_cable_docs.py
+get_version.run - converted from get_version.py
+publish.run - converted from publish.sh
+update-channels.run - converted from update-channels.sh
+list end

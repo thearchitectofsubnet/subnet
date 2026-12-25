@@ -1,0 +1,9 @@
+title start
+kind: default
+name: modifier_anchor_wildcard_escape (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/modifier_anchor_wildcard_escape.txt)
+title end
+
+paragraph start
+-!ps /dir/**/\*.\?[abc]/foo
+paragraph end
+

@@ -1,0 +1,9 @@
+title start
+kind: default
+name: manual-split (subnet-engine/engine-console/core/git/gix-command/fuzz/corpus/prepare/manual-split.txt)
+title end
+
+paragraph start
+echo first second third
+paragraph end
+

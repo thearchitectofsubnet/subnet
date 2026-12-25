@@ -1,0 +1,199 @@
+title start
+kind: default
+name: deployment (subnet-engine/engine-console/server/profiles/kanidm/book/src/repl/deployment.md)
+title end
+
+chapter start
+title start
+Deployment
+title end
+chapter end
+
+section start
+title start
+Node Setup
+title end
+section end
+
+paragraph start
+On the servers that you wish to participate in the replication topology, you must enable replication in their
+server.toml to allow identity certificates to be generated.
+paragraph end
+
+code start
+# server.toml
+
+[replication]
+# The hostname and port of the server that other nodes will connect to.
+origin = "repl://localhost:8444"
+# The bind address of the replication port.
+bindaddress = "127.0.0.1:8444"
+code end
+
+paragraph start
+Once configured, deploy this config to your servers and restart the nodes.
+paragraph end
+
+paragraph start
+> [!NOTE]
+>
+> The example uses localhost as the bindaddress. You need to change it accordingly if you want to have it reachable over
+> the network. If you want to test replication locally, use different ports on each server.toml config file.
+paragraph end
+
+section start
+title start
+Manual Node Configurations
+title end
+section end
+
+paragraph start
+> [!NOTE]
+>
+> In the future we will develop a replication coordinator so that you don't have to manually configure this. But for
+> now, if you want replication, you have to do it the hard way.
+paragraph end
+
+paragraph start
+Each node has an identify certificate that is internally generated and used to communicate with other nodes in the
+topology. This certificate is also used by other nodes to validate this node.
+paragraph end
+
+paragraph start
+Let's assume we have two servers - A and B. We want B to consume (pull) data from A initially as A is our "first
+server".
+paragraph end
+
+paragraph start
+First display the identity certificate of A.
+paragraph end
+
+code start
+# Server A
+docker exec -i -t <container name> \
+  kanidmd show-replication-certificate
+# certificate: "MII....."
+code end
+
+paragraph start
+Now on node B, configure the replication node config.
+paragraph end
+
+code start
+[replication]
+# ...
+
+[replication."repl://origin_of_A:port"]
+type = "mutual-pull"
+partner_cert = "MII... <as output from A show-replication-cert>"
+code end
+
+paragraph start
+Now we must configure A to pull from B.
+paragraph end
+
+code start
+# Server B
+docker exec -i -t <container name> \
+  kanidmd show-replication-certificate
+# certificate: "MII....."
+code end
+
+paragraph start
+Now on node A, configure the replication node config.
+paragraph end
+
+code start
+[replication]
+# ...
+
+[replication."repl://origin_of_B:port"]
+type = "mutual-pull"
+partner_cert = "MII... <as output from B show-replication-cert>"
+code end
+
+paragraph start
+Then restart both servers. Initially the servers will refuse to synchronise as their databases do not have matching
+`domain_uuids`. To resolve this you can instruct B to manually refresh from A with:
+paragraph end
+
+code start
+# Server B
+docker exec -i -t <container name> \
+  kanidmd refresh-replication-consumer
+code end
+
+section start
+title start
+Partially Automated Node Configurations
+title end
+section end
+
+paragraph start
+> [!NOTE]
+>
+> In the future we will develop a replication coordinator so that you don't have to manually configure this. But for
+> now, if you want replication, you have to do it the hard way.
+paragraph end
+
+paragraph start
+This is the same as the manual process, but a single server is defined as the "primary" and the partner server is the
+"secondary". This means that if database issues occur the content of the primary will take precedence over the
+secondary. For our example we will define A as the primary and B as the secondary.
+paragraph end
+
+paragraph start
+First display the identity certificate
+paragraph end
+
+code start
+# Server A
+docker exec -i -t <container name> \
+  kanidmd show-replication-certificate
+# certificate: "MII....."
+code end
+
+paragraph start
+Now a secondary, configure the replication node config.
+paragraph end
+
+code start
+[replication]
+# ...
+
+[replication."repl://origin_of_A:port"]
+type = "mutual-pull"
+partner_cert = "MII... <as output from A show-replication-cert>"
+automatic_refresh = true
+code end
+
+paragraph start
+Now we must configure A to pull from B.
+paragraph end
+
+code start
+# Server B
+docker exec -i -t <container name> \
+  kanidmd show-replication-certificate
+# certificate: "MII....."
+code end
+
+paragraph start
+Now on node A, configure the replication node config. It is critical here that you do NOT set `automatic_refresh`.
+paragraph end
+
+code start
+[replication]
+# ...
+
+[replication."repl://origin_of_B:port"]
+type = "mutual-pull"
+partner_cert = "MII... <as output from B show-replication-cert>"
+# automatic_refresh = false
+code end
+
+paragraph start
+Then restart both servers. B (secondary) will automatically refresh from A (primary) and then replication will continue
+bi-directionally from that point.
+paragraph end
+

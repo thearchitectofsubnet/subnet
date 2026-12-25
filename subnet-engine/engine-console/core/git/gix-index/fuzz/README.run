@@ -1,0 +1,58 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/core/git/gix-index/fuzz/README.md)
+title end
+
+chapter start
+title start
+Fuzz Testing
+title end
+chapter end
+
+paragraph start
+This directory contains fuzz tests for `gix-index` using [cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html).
+paragraph end
+
+section start
+title start
+Running Fuzz Tests
+title end
+section end
+
+paragraph start
+### Prerequisites
+- Nightly Rust toolchain: `rustup install nightly`
+- cargo-fuzz: `cargo install cargo-fuzz`
+paragraph end
+
+paragraph start
+### Targets
+- `index_file`: exercises index decoding, entry/path access, extension access, verification, and round-trip serialization.
+paragraph end
+
+paragraph start
+### Running the target
+paragraph end
+
+code start
+cargo +nightly fuzz run index_file -- -max_total_time=60
+code end
+
+section start
+title start
+Artifact Reproducers
+title end
+section end
+
+paragraph start
+The `artifacts/index_file` directory contains minimized reproducer inputs produced by libFuzzer or Google OSS-Fuzz.
+paragraph end
+
+paragraph start
+The integration test module `fuzzed` reads every regular file in that directory and runs it through the parser under test. This lets `cargo test -p gix-index fuzzed` reproduce known fuzz failures without starting a fuzzing session.
+paragraph end
+
+paragraph start
+When OSS-Fuzz reports a new failure, place the minimized testcase in `artifacts/index_file`, then run `cargo test -p gix-index fuzzed`. To confirm it against the original harness, run `cargo fuzz run index_file artifacts/index_file/<reproducer>` from this directory.
+paragraph end
+

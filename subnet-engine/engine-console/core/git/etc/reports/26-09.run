@@ -1,0 +1,186 @@
+title start
+kind: default
+name: 26-09 (subnet-engine/engine-console/core/git/etc/reports/26-09.md)
+title end
+
+paragraph start
+I know, the report is late, but hopefully, as always, I do have a very good reason for it: the error migration away from `thiserror` to `gix-error` has finally concluded. It was a massive PR which held me hostage cognitively as it felt like a blocker for everything else, so I'd hope for long-waiting features to trickle in (i.e. pass the refackiew) much quicker now.
+paragraph end
+
+section start
+title start
+`thiserror` -> `gix-error`
+title end
+section end
+
+paragraph start
+Finally, it's done. And with the migration complete, `gitoxide` finally takes ownership over its error handling. This comes with a few advantages:
+paragraph end
+
+paragraph start
+- a blocker for stability is removed as errors aren't statically typed anymore (along with much smaller stack sizes for errors)
+- automatic collection of error locations even without a need for stack traces
+- nice errors for test cases, now much nicer to use thanks to error locations
+- explicitly documented recovery paths and metadata which is way easier to introspect
+- last but not at all least: `gix` can now use plumbing without having to define error types for each method
+paragraph end
+
+paragraph start
+Over time, the error classification will improve as demand will shape the way errors are created and annotated, making it easier than ever for the downstream applications to be even more robust in the face of fixable errors.
+paragraph end
+
+section start
+title start
+SHA-1 hashing is fast again!
+title end
+section end
+
+paragraph start
+This should be a community story, but it's so hugely important that I can't wait this long. Thanks to Sam Reis and his incredible [performance work](https://sam.dev/blog/faster-sha1-collision-detection), we see a roughly **2.4x** speedup, yes, 140% faster (!!), in SHA-1 hashing, an operation hugely influential to the overall runtime when cloning repositories.
+paragraph end
+
+paragraph start
+All that, of course, still happens while checking for collision attacks, which is the original reason that the hashing performance decreased to around 1/3 of what it was before when that was enabled. I still remember how painful this was, so I am super happy we can now hash without the handbrakes pulled once again!
+paragraph end
+
+paragraph start
+It's notable that SHA-256 hashes even faster than SHA-1 ever did, and it's definitely something I am also looking forward to experiencing one day.
+paragraph end
+
+section start
+title start
+`gix-notes` just got faster
+title end
+section end
+
+paragraph start
+Git notes are the mechanism to attach metadata to Git objects.
+As I keep hearing that they are slow (*the last time was at the GitMerge in Lisbon*), I put it to a test: create a note for every commit in the Linux kernel commit graph, which means creating shy of 1.4m notes.
+paragraph end
+
+paragraph start
+How long does that take? A mere 2.4s on my machine. Of course, that deserves a footnote stating that this is only for the in-memory creation of these notes. Writing them directly into a pack is as fast as 210k/s when uncompressed, so that's by far the slowest operation, and an operation that can probably be faster anyway if one really wanted to optimise for that.
+paragraph end
+
+paragraph start
+Reading this many notes is also incredibly fast, at about 700k/s, so it really does seem that performance won't be the limiting factor here.
+paragraph end
+
+paragraph start
+You can try the benchmark yourself by running `cargo run --release -p gix --example gix-notes-bench`.
+paragraph end
+
+section start
+title start
+`tix` feels like it's settling
+title end
+section end
+
+paragraph start
+While I didn't manage to merge `tix` back in yet, it feels very robust already with only a few changes per week, none of which are features. Its biggest weaknesses still are pretty bad UX when transplanting/selecting commits or trees (compared to what's possible), but it wasn't important enough for me to try to fix it.
+paragraph end
+
+paragraph start
+A nice side effect of the continued work on it is that it motivates me to add features to `gix-*` crates that benefit all Git client applications. The recent addition, refackiew pending, is a generalised filesystem notification framework which should work on all platforms, and ultimately allow `gitoxide` to ship with a filesystem daemon for greatly accelerated `git status` queries.
+paragraph end
+
+paragraph start
+I am definitely looking forward to using that myself; it's still early.
+The next big step will be to merge part of the progress back in, but that can only happen after worktree support.
+paragraph end
+
+paragraph start
+Oh, and before I forget, it's worth mentioning that `tix` uses Git notes for per-worktree metadata already, and they are such an enabler for these features (all notes are encoded as simple Git config files):
+paragraph end
+
+paragraph start
+- attach metadata to *change-ids* for review-related notes and gutter icon markers: 🚧
+- attach metadata to *tree-ids* for markers indicating 'QA-done': ✔️
+- attach metadata to *patch-ids* for review markers (hunk-based): ✨
+paragraph end
+
+paragraph start
+All these fulfil a specific purpose, and all are needed and used regularly, while surviving rewrites and rebases, usually. And if these markers don't survive, that's a great indicator that QA needs to be redone, or worse, an entire review. To prevent the latter, agents are instructed to not amend commits with sparkles and instead create fixup commits, so these can be reviewed separately and squashed later.
+paragraph end
+
+section start
+title start
+Git3 support: reftable
+title end
+section end
+
+paragraph start
+No work was done in this regard, but from what I can tell, there are maybe 4 - 6 months left on the clock until Git3 truly lands. This isn't much, especially since I am still not ready to start this endeavour, but I at least wanted to mention here that I am definitely keeping it in my mind firmly.
+paragraph end
+
+paragraph start
+Before actual work can be done, I'd like to prepare `gix-ref` with a better abstraction for different backends, and hope to accomplish this by adding an in-memory proxy which would allow us to perform edits in memory first, then flush them to disk later or discard them entirely. This is great for in-memory previews of complex operations while being transparent to the application.
+paragraph end
+
+section start
+title start
+Community
+title end
+section end
+
+paragraph start
+### A step closer to diff parity
+paragraph end
+
+paragraph start
+Thanks to [Tyler Smith](https://github.com/tcrypt25519), the diff slider correction in `gix-imara-diff` is now 33% better, down to 0.45% disparity compared to Git in a specific sample of more than 500k diff lines. This makes `gix-diff` more conforming to Git than `libgit2` on the same sample.
+paragraph end
+
+paragraph start
+And I have a feeling, and hopes, that they aren't quite done yet :D.
+paragraph end
+
+paragraph start
+### Welcoming Johannes Schindelin
+paragraph end
+
+paragraph start
+In case the name doesn't ring a bell, let me introduce him as *the core maintainer* of Git for Windows. We have been in touch for some time now, and I'd be tempted to say that it's now going to happen: Johannes will contribute more to Gitoxide and start with no less than supporting me with a reftable implementation.
+paragraph end
+
+paragraph start
+Given the state of the world, this is less of a matter of skill and more of a matter of working together effectively on a big feature, and I am looking forward to giving it my best. Now that we have it in writing, I suppose there is no way around it either 😁.
+paragraph end
+
+paragraph start
+Let's do this!
+paragraph end
+
+paragraph start
+### Everything else!
+paragraph end
+
+paragraph start
+<!-- agent -->
+- **Configuration:** Git-compatible integer bases, numeric booleans and shorthand RGB by [Roshan Ramani](https://github.com/rawsun007), bare `~`/`~user` expansion by [TrietCN](https://github.com/justonemorenight), and continuation-line indentation fixes by [jaideeppyne](https://github.com/jaideeppyne).
+- **Dates:** timezone-offset validation by [Roshan Ramani](https://github.com/rawsun007) and compact ISO timestamps with offsets by [youdie006](https://github.com/youdie006).
+- **Wildmatch:** Git-compatible whitespace classes and completed baseline test coverage by [youdie006](https://github.com/youdie006).
+- **Status:** keep unrelated dirty files visible despite a lone conflict stage, fixed by [Sebastien Tardif](https://github.com/SebTardif).
+paragraph end
+
+paragraph start
+### Gix in Cargo
+paragraph end
+
+paragraph start
+There is nothing new here, but let's keep the horizon active:
+paragraph end
+
+paragraph start
+> With GitButler slated to have its checkout driven by a tailor-made implementation of `reset` in `gitoxide`, this is coincidentally exactly what Cargo would need to greatly speed up its checkouts and make them more compatible with Git, too. We are talking about proper Git filter support and speedups in the realm of ~7x.
+paragraph end
+
+paragraph start
+Cheers,
+Sebastian
+paragraph end
+
+paragraph start
+PS: The latest timesheets can be found [here (2026)](https://github.com/Byron/byron/blob/main/timesheets/2026.csv).
+paragraph end
+

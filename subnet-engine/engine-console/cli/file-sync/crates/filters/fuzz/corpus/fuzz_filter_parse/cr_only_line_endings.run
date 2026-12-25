@@ -1,0 +1,10 @@
+title start
+kind: default
+name: cr_only_line_endings (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/cr_only_line_endings.txt)
+title end
+
+paragraph start
++ keep.txt
+- drop.bak
+paragraph end
+

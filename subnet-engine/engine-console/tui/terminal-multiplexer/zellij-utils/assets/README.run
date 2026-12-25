@@ -1,0 +1,16 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/assets/README.md)
+title end
+
+chapter start
+title start
+Assets for the Utils Crate
+title end
+chapter end
+
+paragraph start
+Here reside assets, that are especially needed for
+setup eg. a default configuration file.
+paragraph end
+

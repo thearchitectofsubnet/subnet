@@ -1,0 +1,147 @@
+title start
+kind: default
+name: fedora (subnet-engine/engine-console/server/profiles/kanidm/book/src/integrations/pam_and_nsswitch/fedora.md)
+title end
+
+chapter start
+title start
+Fedora / CentOS
+title end
+chapter end
+
+paragraph start
+> [!WARNING]
+>
+> Kanidm currently has no support for SELinux policy - this may mean you need to run the daemon with permissive mode for
+> the `unconfined_service_t` daemon type. To do this run: `semanage permissive -a unconfined_service_t`. To undo this
+> run `semanage permissive -d unconfined_service_t`.
+>
+> You may also need to run `audit2allow` for sshd and other types to be able to access the UNIX daemon sockets.
+paragraph end
+
+paragraph start
+These files are managed by authselect as symlinks. You can either work with authselect, or remove the symlinks first.
+paragraph end
+
+section start
+title start
+Without authselect
+title end
+section end
+
+paragraph start
+If you just remove the symlinks:
+paragraph end
+
+paragraph start
+Edit the content.
+paragraph end
+
+code start
+# /etc/pam.d/system-auth
+auth        required                                     pam_env.so
+auth        required                                     pam_faildelay.so delay=2000000
+auth        sufficient                                   pam_fprintd.so
+auth        sufficient                                   pam_kanidm.so ignore_unknown_user
+auth        sufficient                                   pam_unix.so nullok
+auth        required                                     pam_deny.so
+
+account     sufficient                                   pam_kanidm.so ignore_unknown_user
+account     required                                     pam_unix.so
+
+password    requisite                                    pam_pwquality.so
+password    sufficient                                   pam_unix.so yescrypt shadow nullok use_authtok
+password    required                                     pam_deny.so
+
+session     optional                                     pam_keyinit.so revoke
+session     required                                     pam_limits.so
+-session    optional                                     pam_systemd.so
+session     [success=1 default=ignore]                   pam_succeed_if.so service in crond quiet use_uid
+session     optional                                     pam_kanidm.so
+session     required                                     pam_unix.so
+
+# /etc/pam.d/password-auth
+auth        required                                     pam_env.so
+auth        required                                     pam_faildelay.so delay=2000000
+auth        sufficient                                   pam_kanidm.so ignore_unknown_user
+auth        sufficient                                   pam_unix.so nullok
+auth        required                                     pam_deny.so
+
+account     sufficient                                   pam_kanidm.so
+account     required                                     pam_unix.so
+
+password    requisite                                    pam_pwquality.so
+password    sufficient                                   pam_unix.so yescrypt shadow nullok use_authtok
+password    required                                     pam_deny.so
+
+session     optional                                     pam_keyinit.so revoke
+session     required                                     pam_limits.so
+-session    optional                                     pam_systemd.so
+session     [success=1 default=ignore]                   pam_succeed_if.so service in crond quiet use_uid
+session     optional                                     pam_kanidm.so
+session     required                                     pam_unix.so
+code end
+
+section start
+title start
+With authselect
+title end
+section end
+
+paragraph start
+To work with authselect:
+paragraph end
+
+paragraph start
+You will need to
+[create a new profile](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_authentication_and_authorization_in_rhel/configuring-user-authentication-using-authselect_configuring-authentication-and-authorization-in-rhel#creating-and-deploying-your-own-authselect-profile_configuring-user-authentication-using-authselect).
+paragraph end
+
+paragraph start
+<!--TODO this URL is too short -->
+paragraph end
+
+paragraph start
+First run the following command:
+paragraph end
+
+code start
+authselect create-profile kanidm -b sssd
+code end
+
+paragraph start
+A new folder, /etc/authselect/custom/kanidm, should be created. Inside that folder, create or overwrite the following
+three files: nsswitch.conf, password-auth, system-auth. password-auth and system-auth should be the same as above.
+nsswitch should be modified for your use case. A working example looks like this:
+paragraph end
+
+code start
+passwd: kanidm compat systemd
+group:  kanidm compat systemd
+shadow:     files
+hosts:      files dns myhostname
+services:   files
+netgroup:   files
+automount:  files
+
+aliases:    files
+ethers:     files
+gshadow:    files
+networks:   files dns
+protocols:  files
+publickey:  files
+rpc:        files
+code end
+
+paragraph start
+Then run:
+paragraph end
+
+code start
+authselect select custom/kanidm
+code end
+
+paragraph start
+to update your profile.
+paragraph end
+

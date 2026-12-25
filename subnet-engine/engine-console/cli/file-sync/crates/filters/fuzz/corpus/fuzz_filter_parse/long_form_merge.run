@@ -1,0 +1,9 @@
+title start
+kind: default
+name: long_form_merge (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/long_form_merge.txt)
+title end
+
+paragraph start
+merge /etc/rsync/global.rules
+paragraph end
+

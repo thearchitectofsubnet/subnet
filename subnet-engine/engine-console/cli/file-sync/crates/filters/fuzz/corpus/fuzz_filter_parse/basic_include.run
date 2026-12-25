@@ -1,0 +1,9 @@
+title start
+kind: default
+name: basic_include (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/basic_include.txt)
+title end
+
+paragraph start
++ *.txt
+paragraph end
+

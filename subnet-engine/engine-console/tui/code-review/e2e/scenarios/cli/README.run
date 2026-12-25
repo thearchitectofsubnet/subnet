@@ -1,0 +1,32 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/cli
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+conflicting_flags_rejected.run - converted from conflicting_flags_rejected.py
+help_names_supported_forges.run - converted from help_names_supported_forges.py
+install_script_without_tty.run - converted from install_script_without_tty.py
+not_repo_error.run - converted from not_repo_error.py
+review_add_live.run - converted from review_add_live.py
+review_cleanup_rejects_corrupt_sessions.run - converted from review_cleanup_rejects_corrupt_sessions.py
+review_cleanup_reports_partial_deletion.run - converted from review_cleanup_reports_partial_deletion.py
+review_clear_keeps_session_open_in_tui.run - converted from review_clear_keeps_session_open_in_tui.py
+review_json_input_delete_clear.run - converted from review_json_input_delete_clear.py
+review_list_keeps_long_open_tui_active.run - converted from review_list_keeps_long_open_tui_active.py
+review_list_recovers_damaged_index.run - converted from review_list_recovers_damaged_index.py
+review_list_repo_selector_gerrit_path.run - converted from review_list_repo_selector_gerrit_path.py
+review_mutations_preserve_session_identity.run - converted from review_mutations_preserve_session_identity.py
+review_prune_empty.run - converted from review_prune_empty.py
+review_prune_respects_repo_host.run - converted from review_prune_respects_repo_host.py
+review_rm_symlink_deletes_backing.run - converted from review_rm_symlink_deletes_backing.py
+rex_wrapper_without_rex_session.run - converted from rex_wrapper_without_rex_session.py
+skill_export.run - converted from skill_export.py
+stdin_diff.run - converted from stdin_diff.py
+stdin_diff_blank_context_line.run - converted from stdin_diff_blank_context_line.py
+stdin_diff_no_prefix_prefix_path.run - converted from stdin_diff_no_prefix_prefix_path.py
+update_detects_cargo_install_via_symlink.run - converted from update_detects_cargo_install_via_symlink.py
+update_upgrades_matching_homebrew_formula.run - converted from update_upgrades_matching_homebrew_formula.py
+list end

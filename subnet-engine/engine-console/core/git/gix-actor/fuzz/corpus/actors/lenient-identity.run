@@ -1,0 +1,9 @@
+title start
+kind: default
+name: lenient-identity (subnet-engine/engine-console/core/git/gix-actor/fuzz/corpus/actors/lenient-identity.txt)
+title end
+
+paragraph start
+First Last<<fl <First Last<fl@openoffice.org >> >
+paragraph end
+

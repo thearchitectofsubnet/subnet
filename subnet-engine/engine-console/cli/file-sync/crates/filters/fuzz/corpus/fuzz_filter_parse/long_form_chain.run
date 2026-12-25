@@ -1,0 +1,14 @@
+title start
+kind: default
+name: long_form_chain (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/long_form_chain.txt)
+title end
+
+paragraph start
+include *.rs
+exclude *.tmp
+protect /vendor/**
+risk /vendor/build/
+hide secrets/
+show secrets/public.txt
+paragraph end
+

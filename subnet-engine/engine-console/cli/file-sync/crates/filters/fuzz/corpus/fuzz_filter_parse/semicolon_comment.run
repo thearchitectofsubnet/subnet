@@ -1,0 +1,12 @@
+title start
+kind: default
+name: semicolon_comment (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/semicolon_comment.txt)
+title end
+
+paragraph start
+; semicolon comment line
++ keep
+; another comment
+- drop
+paragraph end
+

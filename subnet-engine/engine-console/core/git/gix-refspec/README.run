@@ -1,0 +1,28 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/core/git/gix-refspec/README.md)
+title end
+
+chapter start
+title start
+`gix-refspec`
+title end
+chapter end
+
+paragraph start
+### Testing
+paragraph end
+
+paragraph start
+#### Fuzzing
+paragraph end
+
+paragraph start
+`cargo fuzz` is used for fuzzing, installable with `cargo install cargo-fuzz`.
+paragraph end
+
+paragraph start
+Targets can be listed with `cargo fuzz list` and executed via `cargo +nightly fuzz run <target>`,
+where `<target>` can be `parse` for example.
+paragraph end
+

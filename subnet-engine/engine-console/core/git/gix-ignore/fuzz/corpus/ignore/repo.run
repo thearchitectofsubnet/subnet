@@ -1,0 +1,12 @@
+title start
+kind: default
+name: repo (subnet-engine/engine-console/core/git/gix-ignore/fuzz/corpus/ignore/repo.txt)
+title end
+
+paragraph start
+# a sample .gitignore
+top-level-local-file-anywhere
+d/e/*
+e/f
+paragraph end
+

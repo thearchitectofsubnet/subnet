@@ -1,0 +1,21 @@
+title start
+kind: default
+name: failing plain assert fails (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/failing_plain_assert_fails.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/failing_plain_assert_fails.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: failing_plain_assert_fails.py
+#!/usr/bin/env python3
+# Runner self-test (expect FAIL): a plain Python `assert` that is false must fail the scenario,
+# with file:line in the log.
+from e2e import Scenario, scenario
+
+EXPECTED = "FAIL"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    assert 1 + 1 == 3, "arithmetic broke"
+code end

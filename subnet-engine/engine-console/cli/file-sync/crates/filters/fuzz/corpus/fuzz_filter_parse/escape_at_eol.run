@@ -1,0 +1,10 @@
+title start
+kind: default
+name: escape_at_eol (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/escape_at_eol.txt)
+title end
+
+paragraph start
+- foo\
++ bar\
+paragraph end
+

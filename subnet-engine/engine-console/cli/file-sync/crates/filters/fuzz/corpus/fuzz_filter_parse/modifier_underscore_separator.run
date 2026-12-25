@@ -1,0 +1,10 @@
+title start
+kind: default
+name: modifier_underscore_separator (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/modifier_underscore_separator.txt)
+title end
+
+paragraph start
+-!p_*.swp
++p_keep/**
+paragraph end
+

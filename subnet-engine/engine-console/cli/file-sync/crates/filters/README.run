@@ -1,0 +1,78 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/filters/README.md)
+title end
+
+chapter start
+title start
+filters
+title end
+chapter end
+
+paragraph start
+Ordered include/exclude/protect pattern evaluation implementing the Chain of
+Responsibility pattern.
+paragraph end
+
+section start
+title start
+Purpose
+title end
+section end
+
+paragraph start
+`filters` reproduces rsync's filter grammar governing `--include`/`--exclude`/
+`--filter` handling. Rules are evaluated sequentially with first-match-wins
+semantics, matching upstream `check_filter()` in `exclude.c`. Two independent
+chains are maintained: one for transfer decisions (include/exclude) and one for
+deletion protection (protect/risk).
+paragraph end
+
+section start
+title start
+Key Public Types
+title end
+section end
+
+paragraph start
+- `FilterRule` - parsed rule with action (Include/Exclude/Protect/Risk/Clear/Merge/DirMerge)
+- `FilterSet` - compiled rule collection with glob matchers and deduplication
+- `FilterChain` - ordered evaluation chain (first match wins)
+- `FilterAction` - Include, Exclude, or no-match result
+- `EntryFilter` - high-level filter applied to file entries during transfer
+paragraph end
+
+section start
+title start
+Dependencies (upstream)
+title end
+section end
+
+paragraph start
+`logging`, `globset`
+paragraph end
+
+section start
+title start
+Dependents (downstream)
+title end
+section end
+
+paragraph start
+`engine`, `transfer`, `core`, `cli`, `batch`
+paragraph end
+
+section start
+title start
+Design Notes
+title end
+section end
+
+paragraph start
+- Patterns honour anchored matches (leading `/`), directory-only rules
+  (trailing `/`), and recursive wildcards (`**`)
+- Protect directives prevent matched paths from deletion during `--delete`
+- Merge/DirMerge rules load per-directory `.rsync-filter` files
+- Property tests validate correctness against edge cases
+paragraph end
+

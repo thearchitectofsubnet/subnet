@@ -1,0 +1,9 @@
+title start
+kind: default
+name: tab_separator (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/tab_separator.txt)
+title end
+
+paragraph start
+- 	*.tmp
+paragraph end
+

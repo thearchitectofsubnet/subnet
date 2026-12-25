@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/help
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+open_search_close.run - converted from open_search_close.py
+scroll_clamped_on_resize.run - converted from scroll_clamped_on_resize.py
+list end

@@ -1,0 +1,22 @@
+title start
+kind: default
+name: failing assertion fails (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/failing_assertion_fails.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/failing_assertion_fails.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: failing_assertion_fails.py
+#!/usr/bin/env python3
+# Runner self-test (expect FAIL): text that is not on screen is a failure, with the screen in the log.
+from e2e import Scenario, scenario
+
+EXPECTED = "FAIL"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    tui = s.start_cmd(["sh", "-c", "echo hello; sleep 60"])
+    tui.wait_for("hello", 5)
+    tui.expect("goodbye", 1)
+code end

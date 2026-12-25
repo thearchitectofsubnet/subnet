@@ -1,0 +1,189 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/contrib/security/README.md)
+title end
+
+chapter start
+title start
+LSM profile templates for oc-rsyncd
+title end
+chapter end
+
+paragraph start
+This directory ships AppArmor and SELinux templates for the `oc-rsyncd` daemon. They are starting points for distribution packagers and site operators, not strict requirements. Operators are expected to extend the module-root and tmpdir stanzas to match their deployment.
+paragraph end
+
+paragraph start
+These templates compose with the `--features landlock` defense-in-depth layer documented in [docs/packaging/landlock-feature-guidance.md](../../docs/packaging/landlock-feature-guidance.md). Landlock is purely additive and stacks with both AppArmor and SELinux.
+paragraph end
+
+section start
+title start
+AppArmor (Ubuntu LTS, openSUSE, Debian)
+title end
+section end
+
+paragraph start
+File: `usr.sbin.oc-rsyncd.apparmor`
+paragraph end
+
+paragraph start
+### Install
+paragraph end
+
+code start
+sudo cp usr.sbin.oc-rsyncd.apparmor /etc/apparmor.d/usr.sbin.oc-rsyncd
+sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.oc-rsyncd
+code end
+
+paragraph start
+### Verify
+paragraph end
+
+code start
+sudo aa-status | grep oc-rsyncd
+code end
+
+paragraph start
+The profile should appear in the "profiles are in enforce mode" list.
+paragraph end
+
+paragraph start
+### Customize
+paragraph end
+
+paragraph start
+Before reloading, edit the profile and add the module roots your `oc-rsyncd.conf` exposes. The shipped template includes commented examples:
+paragraph end
+
+code start
+# /srv/backups/** rw,
+# /var/lib/oc-rsync-modules/** rw,
+# /tmp/oc-rsync-stage/** rw,
+code end
+
+paragraph start
+Uncomment and adjust to match your `path =` lines.
+paragraph end
+
+paragraph start
+### Troubleshooting
+paragraph end
+
+paragraph start
+If the daemon hits a permission denied that does not appear in `oc-rsyncd.log`, check the kernel audit log:
+paragraph end
+
+code start
+sudo journalctl -k --grep="apparmor.*DENIED.*oc-rsyncd"
+code end
+
+paragraph start
+Add the missing path to the profile and reload with `apparmor_parser -r`.
+paragraph end
+
+section start
+title start
+SELinux (RHEL, Fedora, CentOS Stream)
+title end
+section end
+
+paragraph start
+Files: `oc_rsyncd.te`, `oc_rsyncd.fc`, `oc_rsyncd.if`
+paragraph end
+
+paragraph start
+### Build
+paragraph end
+
+paragraph start
+Install the SELinux policy development tooling first:
+paragraph end
+
+code start
+sudo dnf install selinux-policy-devel
+code end
+
+paragraph start
+Then build the policy module:
+paragraph end
+
+code start
+make -f /usr/share/selinux/devel/Makefile oc_rsyncd.pp
+code end
+
+paragraph start
+### Install
+paragraph end
+
+code start
+sudo semodule -i oc_rsyncd.pp
+sudo chcon -t oc_rsyncd_exec_t /usr/sbin/oc-rsyncd
+code end
+
+paragraph start
+If the binary lives elsewhere (for example `/usr/local/sbin/oc-rsyncd` from a source build), edit `oc_rsyncd.fc` to match before building.
+paragraph end
+
+paragraph start
+### Verify
+paragraph end
+
+code start
+ls -Z /usr/sbin/oc-rsyncd
+sudo semodule -l | grep oc_rsyncd
+code end
+
+paragraph start
+The first command should show `oc_rsyncd_exec_t`; the second should list `oc_rsyncd` as an installed module.
+paragraph end
+
+paragraph start
+### Customize
+paragraph end
+
+paragraph start
+The template grants read/write on `rsync_data_t`, which is the existing label used by upstream rsync. Run
+paragraph end
+
+code start
+sudo semanage fcontext -a -t rsync_data_t '/srv/backups(/.*)?'
+sudo restorecon -Rv /srv/backups
+code end
+
+paragraph start
+to apply the label to your module roots. Repeat for each `path =` directory in `oc-rsyncd.conf`.
+paragraph end
+
+paragraph start
+### Troubleshooting
+paragraph end
+
+paragraph start
+If the daemon hits an AVC denial, capture it:
+paragraph end
+
+code start
+sudo ausearch -m AVC -c oc-rsyncd --start recent
+code end
+
+paragraph start
+Generate a supplemental policy stanza with `audit2allow` and review it before installing:
+paragraph end
+
+code start
+sudo ausearch -m AVC -c oc-rsyncd --start recent | audit2allow -M oc_rsyncd_local
+sudo semodule -i oc_rsyncd_local.pp
+code end
+
+section start
+title start
+Cross-references
+title end
+section end
+
+paragraph start
+- [docs/packaging/landlock-feature-guidance.md](../../docs/packaging/landlock-feature-guidance.md) - Landlock build/runtime guidance for the same distro audience.
+- Upstream rsync ships no AppArmor or SELinux templates of its own, so these files do not have a one-to-one counterpart in `target/interop/upstream-src/rsync-3.4.4/packaging/`. The `rsync_data_t` SELinux label referenced in `oc_rsyncd.te` is provided by the base `selinux-policy` package and is the same label upstream `rsync` uses.
+paragraph end
+

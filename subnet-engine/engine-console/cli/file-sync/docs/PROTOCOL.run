@@ -1,0 +1,331 @@
+title start
+kind: default
+name: PROTOCOL (subnet-engine/engine-console/cli/file-sync/docs/PROTOCOL.md)
+title end
+
+chapter start
+title start
+oc-rsync Protocol 32 Implementation
+title end
+chapter end
+
+paragraph start
+This document describes the wire protocol negotiation, framing, roles, and state machine logic used to implement upstream rsync 3.4.4 Protocol 32.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Protocol Version
+title end
+section end
+
+paragraph start
+- oc-rsync must always emit: `protocol version = 32`
+- Must accept fallback negotiation to 28–32
+- Fails with explicit error for unsupported versions
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Multiplex Protocol
+title end
+section end
+
+paragraph start
+### Wire Format
+paragraph end
+
+paragraph start
+Multiplex frames use a **4-byte little-endian header** followed by payload:
+paragraph end
+
+code start
+[byte 0: length low]
+[byte 1: length mid]
+[byte 2: length high]
+[byte 3: tag]
+[payload bytes...]
+code end
+
+paragraph start
+The tag is computed as: `MPLEX_BASE + message_code` where `MPLEX_BASE = 7`.
+paragraph end
+
+paragraph start
+**Example**: A 21-byte MSG_DATA frame (code=0):
+- Wire bytes: `[0x15, 0x00, 0x00, 0x07]` + 21 payload bytes
+- Tag = 7 (MPLEX_BASE + 0)
+- Length = 0x000015 (21 decimal)
+paragraph end
+
+paragraph start
+### Message Codes
+paragraph end
+
+paragraph start
+| Code | Tag | Name             | Purpose                                            |
+|------|-----|------------------|----------------------------------------------------|
+| 0    | 7   | `MSG_DATA`       | File list, file content blocks                     |
+| 1    | 8   | `MSG_ERROR_XFER` | Transfer error (FERROR_XFER); causes exit code 23  |
+| 2    | 9   | `MSG_INFO`       | Informational messages                             |
+| 3    | 10  | `MSG_ERROR`      | Non-fatal remote error (FERROR); protocol >= 30    |
+| 4    | 11  | `MSG_WARNING`    | Warning messages                                   |
+| 5    | 12  | `MSG_ERROR_SOCKET` | Error from receiver/generator pipe (FERROR_SOCKET) |
+| 6    | 13  | `MSG_LOG`        | Daemon-log-only message (FLOG)                     |
+| 7    | 14  | `MSG_CLIENT`     | Client-only message (FCLIENT)                      |
+| 8    | 15  | `MSG_ERROR_UTF8` | UTF-8 conversion error (FERROR_UTF8)               |
+| 9    | 16  | `MSG_REDO`       | Request to reprocess a file-list index             |
+| 10   | 17  | `MSG_STATS`      | Transfer statistics for the generator              |
+| 22   | 29  | `MSG_IO_ERROR`   | I/O error during transfer                          |
+| 33   | 40  | `MSG_IO_TIMEOUT` | Daemon communicates its timeout value              |
+| 42   | 49  | `MSG_NOOP`       | Keep-alive / flow control                          |
+| 86   | 93  | `MSG_ERROR_EXIT` | Synchronize error exit (protocol >= 31)            |
+| 100  | 107 | `MSG_SUCCESS`    | Transfer success notification                      |
+| 101  | 108 | `MSG_DELETED`    | Receiver reports a deleted file                    |
+| 102  | 109 | `MSG_NO_SEND`    | Sender failed to open a requested file             |
+paragraph end
+
+paragraph start
+### Activation Sequence
+paragraph end
+
+paragraph start
+**CRITICAL**: Multiplex activation must follow this exact sequence to match upstream rsync:
+paragraph end
+
+paragraph start
+1. **Setup Phase** (protocol negotiation, pre-multiplex):
+   - Daemon: `@RSYNCD:` text handshake
+   - Exchange protocol version
+   - Server calls `setup_protocol(f_out, f_in)` which:
+     - Sends compatibility flags as **plain varint** (if protocol >= 30)
+     - Does NOT flush; the flush happens in `io_start_multiplex_out()`
+paragraph end
+
+paragraph start
+2. **Multiplex Activation** (happens AFTER setup_protocol):
+   ```
+   if (protocol_version >= 23)
+       io_start_multiplex_out(f_out);  // OUTPUT only! Also flushes.
+   ```
+   - **OUTPUT multiplex activated immediately** (includes flush of compat flags)
+   - **INPUT multiplex deferred** until after filter list exchange
+paragraph end
+
+paragraph start
+3. **Input Multiplex and Filter List Exchange**:
+   - For **sender role** (`am_sender=true` on server):
+     - `io_start_multiplex_in(f_in)` — enables multiplexed reads (main.c:1254-1255)
+     - `recv_filter_list(f_in)` — reads filter list as **multiplexed data** (main.c:1258)
+   - **Protocol < 30**: Uses `io_start_buffering_in(f_in)` instead (main.c:1257)
+paragraph end
+
+paragraph start
+4. **Transfer Phase**:
+   - File list sent via multiplex (MSG_DATA frames)
+   - All subsequent I/O uses multiplex protocol
+paragraph end
+
+paragraph start
+### Stream Handling
+paragraph end
+
+paragraph start
+**Daemon mode** uses `dup()` (Rust: `try_clone()`) to create independent file descriptors for read/write:
+paragraph end
+
+code start
+// Clone ONCE, before any protocol exchange
+let read_stream = tcp_stream.try_clone()?;
+let write_stream = tcp_stream;
+
+// Use these same handles throughout - do NOT clone again!
+setup_protocol(protocol, &mut write_stream, &mut read_stream)?;
+// ... multiplex activation on both handles
+// ... role execution with same handles
+code end
+
+paragraph start
+**Key invariants**:
+- Both handles point to the same kernel socket
+- No buffering mismatch between clones
+- Compat flags sent on write_stream BEFORE any subsequent clones
+- Never clone after protocol negotiation starts
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Compatibility Flags (Protocol >= 30)
+title end
+section end
+
+paragraph start
+Sent as **plain varint** inside `setup_protocol()`, before multiplex activation.
+paragraph end
+
+paragraph start
+Server-to-client flags (unidirectional):
+paragraph end
+
+paragraph start
+| Bit  | Flag                      | Meaning                                |
+|------|---------------------------|----------------------------------------|
+| 0x01 | `CF_INC_RECURSE`          | Incremental recursion supported        |
+| 0x02 | `CF_SYMLINK_TIMES`        | Symlink timestamps can be preserved    |
+| 0x04 | `CF_SYMLINK_ICONV`        | Symlink payload requires iconv         |
+| 0x08 | `CF_SAFE_FLIST`           | Receiver requests safe file list       |
+| 0x10 | `CF_AVOID_XATTR_OPTIM`    | Receiver cannot use xattr optimization |
+| 0x20 | `CF_CHKSUM_SEED_FIX`      | Proper checksum seed ordering          |
+| 0x40 | `CF_INPLACE_PARTIAL_DIR`  | Use partial dir with `--inplace`       |
+| 0x80 | `CF_VARINT_FLIST_FLAGS`   | File list flags use varint encoding    |
+| 0x100| `CF_ID0_NAMES`            | File-list entries support id0 names    |
+paragraph end
+
+paragraph start
+**Wire encoding**: For flags=0xa1 (161), varint encodes as `[0x80, 0xa1]` (2 bytes)
+paragraph end
+
+paragraph start
+**Varint Format** (from io.c:write_varint):
+- Values 0-127: Single byte (MSB=0)
+- Values 128+: Multi-byte with continuation marker
+  - First byte has MSB set, encodes tag and partial value
+  - Subsequent bytes encode remaining value in little-endian order
+- Example: 0xa1 (161) → `[0x80, 0xa1]`
+  - 0x80 = tag byte (indicates 1 extra byte follows)
+  - 0xa1 = value byte
+paragraph end
+
+paragraph start
+**CRITICAL**: Server-to-client compat flags are **unidirectional** (compat.c:745-747):
+- Server (`am_server=true`): calls `write_varint(f_out, compat_flags)`
+- Client (`am_server=false`): calls `read_varint(f_in)`
+- No bidirectional exchange
+paragraph end
+
+paragraph start
+When `CF_VARINT_FLIST_FLAGS` is set, checksum/compression name lists are then
+exchanged per `negotiate_the_strings()`; unknown names in a peer's list are
+skipped (compat.c:351), so future additions stay interoperable. WATCH: upstream
+PR #1007 proposes `sha256` as a negotiable transfer checksum - add it here once
+that merges.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Roles
+title end
+section end
+
+paragraph start
+| Role     | Description                              |
+|----------|------------------------------------------|
+| Sender   | Emits file list and blocks               |
+| Receiver | Applies deltas and writes to disk        |
+| Generator| Builds file list, coordinates transfer   |
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Daemon Mode Protocol Flow
+title end
+section end
+
+paragraph start
+1. **TCP Accept**: Daemon accepts connection on port 873
+2. **@RSYNCD Handshake**:
+   - Server sends `@RSYNCD: <version>` greeting
+   - Client sends module name
+   - Server responds with `@RSYNCD: OK`
+3. **Argument Exchange**:
+   - Client sends command-line arguments as line-delimited text
+   - Server parses and validates
+4. **Binary Protocol**:
+   - Server calls `setup_protocol()`:
+     - Sends compatibility flags (plain varint)
+   - Server calls `io_start_multiplex_out()` (flushes + enables output multiplex)
+   - Server calls `start_server()`:
+     - Activates INPUT multiplex (sender role, protocol >= 30)
+     - Reads filter list (multiplexed)
+     - Dispatches to Generator/Receiver roles
+5. **Transfer Phase**: Multiplexed I/O for file list and content
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Wire Format References
+title end
+section end
+
+paragraph start
+Based on upstream rsync 3.4.4 source code:
+- `io.c`: Multiplex frame construction (SIVAL macro, little-endian)
+- `main.c:1245-1265`: `start_server()` multiplex activation sequence
+- `compat.c:711-753`: Compatibility flags exchange
+- `clientserver.c:1132-1214`: Daemon protocol flow
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Troubleshooting
+title end
+section end
+
+paragraph start
+### Common Protocol Errors
+paragraph end
+
+paragraph start
+**"unexpected tag N"** - Byte synchronization error in multiplex stream:
+- Check multiplex activation sequence (OUTPUT before INPUT)
+- Verify compat flags sent as plain data before OUTPUT multiplex
+- Confirm stream flush happens in `io_start_multiplex_out()`
+- Verify no duplicate stream cloning after protocol negotiation
+paragraph end
+
+paragraph start
+**"protocol mismatch"** - Version negotiation failure:
+- Server must support protocol 28-32
+- Check @RSYNCD handshake for daemon mode
+- Verify binary protocol exchange for SSH mode
+paragraph end
+
+paragraph start
+**"invalid multi-message"** - Malformed multiplex frame:
+- Verify little-endian byte order: `[len_low, len_mid, len_high, tag]`
+- Check tag calculation: `tag = MPLEX_BASE + message_code` (MPLEX_BASE=7)
+- Ensure payload length matches actual data
+paragraph end
+
+paragraph start
+---
+paragraph end
+

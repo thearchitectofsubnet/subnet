@@ -1,0 +1,11 @@
+title start
+kind: default
+name:   init   (subnet-engine/engine-console/tui/code-review/e2e/fakeforge/__init__.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/fakeforge/__init__.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: __init__.py
+
+code end

@@ -1,0 +1,22 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/core/git/gix-index/README.md)
+title end
+
+paragraph start
+#### Test fixtures
+paragraph end
+
+paragraph start
+Most of the test indices are snatched directly from the unit test suite of `git` itself, usually by running something like the following
+paragraph end
+
+code start
+ ./t1700-split-index.sh -r 2 --debug 
+code end
+
+paragraph start
+Then one finds all test state and the index in particular in `trash directory/t1700-split-index/.git/index` and can possibly copy it over and use as fixture.
+The preferred way is to find a test of interest, and use its setup code within one of our own fixture scripts that are executed once to generate the file of interest.
+paragraph end
+

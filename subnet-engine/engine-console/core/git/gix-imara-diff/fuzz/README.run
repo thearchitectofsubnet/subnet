@@ -1,0 +1,80 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/core/git/gix-imara-diff/fuzz/README.md)
+title end
+
+chapter start
+title start
+Fuzz Testing
+title end
+chapter end
+
+paragraph start
+This directory contains fuzz tests for imara-diff using [cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html).
+paragraph end
+
+section start
+title start
+Running Fuzz Tests
+title end
+section end
+
+paragraph start
+### Prerequisites
+- Nightly Rust toolchain: `rustup install nightly`
+- cargo-fuzz: `cargo install cargo-fuzz`
+paragraph end
+
+paragraph start
+### Running a specific target
+paragraph end
+
+code start
+# Run for a specific time (e.g., 60 seconds)
+cargo +nightly fuzz run comprehensive_diff -- -max_total_time=60
+
+# Run with a specific number of runs
+cargo +nightly fuzz run comprehensive_diff -- -runs=1000000
+code end
+
+paragraph start
+### Running all targets
+paragraph end
+
+code start
+for target in comprehensive_diff diff_compute_with postprocess_heuristics unified_diff_printer; do
+    cargo +nightly fuzz run --release $target -- -max_total_time=60
+done
+code end
+
+paragraph start
+### Analyzing coverage
+paragraph end
+
+code start
+cargo +nightly fuzz coverage comprehensive_diff
+code end
+
+section start
+title start
+CI Integration
+title end
+section end
+
+paragraph start
+Fuzz tests are automatically run in CI for 3 minutes total (45 seconds per target × 4 targets) to ensure no regressions in robustness.
+paragraph end
+
+section start
+title start
+Adding New Fuzz Targets
+title end
+section end
+
+paragraph start
+1. Create a new file in `fuzz_targets/` directory
+2. Add a new `[[bin]]` entry in `Cargo.toml`
+3. Update the CI workflow to run the new target
+4. Update this README with a description of the new target
+paragraph end
+

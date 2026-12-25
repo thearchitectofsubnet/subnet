@@ -1,0 +1,376 @@
+title start
+kind: default
+name: post-3-master-clippy-debt (subnet-engine/engine-console/cli/file-sync/docs/audits/post-3-master-clippy-debt.md)
+title end
+
+chapter start
+title start
+Post-Session Master Clippy / MSRV Debt Audit
+title end
+chapter end
+
+paragraph start
+Snapshot of `cargo clippy --workspace --all-targets --all-features --no-deps -- -D warnings`
+against `origin/master` after the mass-merge cascade. Rust toolchain is pinned to
+`1.88.0` in `rust-toolchain.toml`, so the same run doubles as the MSRV check.
+paragraph end
+
+paragraph start
+This is a pure inventory. No source changes were made. Severity rankings:
+paragraph end
+
+paragraph start
+- P0: hard compile error - breaks `-D warnings` CI on at least one platform.
+- P1: clippy-only lint promoted to error by `-D warnings`.
+- P2: informational warning (cfg conditions, doc style).
+paragraph end
+
+section start
+title start
+Already fixed in prior PRs
+title end
+section end
+
+paragraph start
+Master already shipped the following fixes that earlier sessions flagged:
+paragraph end
+
+paragraph start
+- `fix(fast_io): import FileReader trait for IoUringFileReader::open` (PR #4452,
+  commit `8ab66e6a5`) - resolved the missing trait import on the io_uring file
+  reader open path.
+- `fix(fast_io): clippy compliance in nvme_data_path bench` (PR #4454, commit
+  `c2b0d94d2`) - addressed doc-quote and format-string lints in the benchmark.
+paragraph end
+
+paragraph start
+The lints listed below were not covered by either PR.
+paragraph end
+
+section start
+title start
+Remaining lint failures
+title end
+section end
+
+paragraph start
+### P0 - hard compile errors
+paragraph end
+
+paragraph start
+#### 1. `crates/rsync_io/src/ssh/embedded/sync_bridge.rs:122` (and `:133`, `:140`)
+paragraph end
+
+paragraph start
+Lint: `E0596` (cannot borrow as mutable, immutable binding).
+paragraph end
+
+paragraph start
+Three identical occurrences in the synchronous `io::Read` / `io::Write` bridge
+over the embedded SSH runtime. The bindings produced by
+`self.stream.as_mut()` are not declared `mut`, but `AsyncRead::read`,
+`AsyncWriteExt::write_all`, and `AsyncWriteExt::flush` all require `&mut Self`.
+paragraph end
+
+code start
+error[E0596]: cannot borrow `stream` as mutable, as it is not declared as mutable
+   --> crates/rsync_io/src/ssh/embedded/sync_bridge.rs:122:44
+    |
+122 |         self.runtime.block_on(async move { stream.read(buf).await })
+code end
+
+paragraph start
+Recommended fix: declare each `stream` binding `let mut stream = self.stream.as_mut();`
+in the three impl methods (`read`, `write`, `flush`). Triggers only with the
+`embedded-ssh` feature on.
+paragraph end
+
+paragraph start
+#### 2. `crates/fast_io/src/sendfile.rs:881`
+paragraph end
+
+paragraph start
+Lint: `E0382` (borrow of moved value `expected_content`).
+paragraph end
+
+paragraph start
+The test `expected_content` `Vec<u8>` is moved into the reader thread closure on
+line 851, then re-borrowed on line 881 for an `assert_eq!` length comparison.
+paragraph end
+
+paragraph start
+Recommended fix: stash the expected length in a `usize` before the spawn, or
+clone the `Vec` again before the closure consumes it. macOS-only test target.
+paragraph end
+
+paragraph start
+#### 3. `crates/engine/src/concurrent_delta/parallel_apply.rs:739`
+paragraph end
+
+paragraph start
+Lint: `E0277` (`dyn Write + Send` does not implement `Debug`).
+paragraph end
+
+paragraph start
+`expect_err("slot is still referenced by leaked clone")` requires `T: Debug` on
+the `Ok` branch payload. The current `Result<Box<dyn Write + Send>, _>` carries
+a non-`Debug` value.
+paragraph end
+
+paragraph start
+Recommended fix: pattern-match with `assert!(matches!(result, Err(_)))` instead
+of `.expect_err(...)`, or store an opaque marker type in the `Ok` arm for the
+test.
+paragraph end
+
+paragraph start
+#### 4. `crates/engine/src/delete/context.rs:872` and `:893`
+paragraph end
+
+paragraph start
+Lint: `E0277` (`DeleteEmitter<RecordingDeleteFs>` and `DrainOutcome<...>` do
+not implement `Debug`).
+paragraph end
+
+paragraph start
+Same root cause as item 3.
+paragraph end
+
+paragraph start
+Recommended fix: derive or hand-implement `Debug` on `DeleteEmitter` and
+`DrainOutcome` (both test-helper types), or replace `.expect_err(...)` with a
+`matches!`-based assertion. The audit prefers the `derive(Debug)` route since
+both types are recorder/observer structs already trivial to debug-print.
+paragraph end
+
+paragraph start
+#### 5. `crates/engine/src/concurrent_delta/consumer.rs:497` (and three siblings)
+paragraph end
+
+paragraph start
+Lint: `E0004` (non-exhaustive `match`).
+paragraph end
+
+paragraph start
+The `match` on `reorder.insert(...)` covers `Ok(())` and
+`Err(SpillError::Capacity(_))` but does not bind the new `SpillError::Io(_)`
+variant introduced by the spill error-type refactor. Three additional sites in
+`crates/engine/src/concurrent_delta/spill/mod.rs:1435` and the test module hit
+the same gap when expanding `SpillError` patterns.
+paragraph end
+
+paragraph start
+Recommended fix: add the missing `SpillError::Io(_)` arm in each match (the
+spill module test in particular should re-export it through the local error
+wildcard). The consumer hot loop must propagate `Io(_)` as a fatal failure,
+not silently retry as it does for `Capacity`.
+paragraph end
+
+paragraph start
+#### 6. `crates/engine/src/concurrent_delta/spill/mod.rs:1755` and `:1781`
+paragraph end
+
+paragraph start
+Lint: `E0425` (cannot find `tempfile` in scope).
+paragraph end
+
+paragraph start
+Test-only import of `tempfile::tempdir` is missing under the
+`spill-compression` feature path; the symbol is referenced but never imported
+in the `#[cfg(feature = "spill-compression")]` block.
+paragraph end
+
+paragraph start
+Recommended fix: add `use tempfile;` (or the explicit
+`use tempfile::tempdir;`) inside the test module so both
+`compression_none_writes_uncompressed_tag` and
+`compression_zstd_writes_compressed_tag` compile.
+paragraph end
+
+paragraph start
+#### 7. `crates/fast_io/src/kqueue/mod.rs:40`
+paragraph end
+
+paragraph start
+Lint: `duplicated attribute`.
+paragraph end
+
+paragraph start
+`#![cfg(target_os = "macos")]` is set both on the module file
+(`kqueue/mod.rs:40`) and on the `pub mod kqueue;` declaration in
+`crates/fast_io/src/lib.rs:177`. The inner attribute is redundant and clippy
+escalates the duplication to a warning that fails under `-D warnings` (counts
+3x because every macOS build target re-emits the diagnostic).
+paragraph end
+
+paragraph start
+Recommended fix: drop the `#![cfg(target_os = "macos")]` from
+`crates/fast_io/src/kqueue/mod.rs` and rely on the outer `#[cfg(...)]` in
+`lib.rs`.
+paragraph end
+
+paragraph start
+#### 8. `crates/fast_io/src/macos_io.rs:336`
+paragraph end
+
+paragraph start
+Lint: `clippy::borrow_deref_ref`.
+paragraph end
+
+code start
+let mut file_ref = &*file;
+code end
+
+paragraph start
+`&*file` reborrows an immutable reference; clippy flags it as a no-op.
+paragraph end
+
+paragraph start
+Recommended fix: rebind directly with `let mut file_ref = file;` or omit the
+intermediate altogether and call `file.write_all(&buf[remaining..])?;` on the
+caller-provided reference.
+paragraph end
+
+paragraph start
+### P1 - clippy-only lints promoted to errors
+paragraph end
+
+paragraph start
+#### 9. `crates/engine/src/concurrent_delta/strategy.rs:358`
+paragraph end
+
+paragraph start
+Lint: `unreachable_code`.
+paragraph end
+
+paragraph start
+A `let _ = len;` "silence unused-variable" line lives after the
+`#[cfg(not(...))]` block that already returns; clippy reports the trailing
+statement as unreachable on the `iouring-data-reads`-on configuration.
+paragraph end
+
+paragraph start
+Recommended fix: collapse the cfg-gated silencer into a single `let _ = len;`
+at the top of the function (before the cfg-on branch) so both feature
+permutations consume the binding exactly once.
+paragraph end
+
+paragraph start
+#### 10. `crates/engine/src/concurrent_delta/spill/mod.rs:62`
+paragraph end
+
+paragraph start
+Lint: `unused_imports` (`Seek`).
+paragraph end
+
+paragraph start
+`std::io::Seek` is imported alongside `Read`, `SeekFrom`, and `Write`, but no
+call site uses the trait directly after the recent `BufReader`-driven rewrite.
+Counts twice because the lint fires once per feature column.
+paragraph end
+
+paragraph start
+Recommended fix: drop `Seek` from the import list. `SeekFrom` is still used and
+must stay.
+paragraph end
+
+paragraph start
+#### 11. `crates/engine/src/local_copy/buffer_pool/page_aligned.rs:30`
+paragraph end
+
+paragraph start
+Lint: `unused_imports` (`page_size`).
+paragraph end
+
+paragraph start
+Imported from `fast_io` along with `PageAlignedBuffer` and `round_up_to_page`,
+but no longer referenced after the page-rounding logic moved into
+`round_up_to_page`.
+paragraph end
+
+paragraph start
+Recommended fix: drop `page_size` from the brace-import list.
+paragraph end
+
+paragraph start
+### P2 - informational warnings
+paragraph end
+
+paragraph start
+#### 12. `crates/fast_io/benches/nvme_data_path.rs:22-28` (7 occurrences)
+paragraph end
+
+paragraph start
+Lint: `clippy::doc_list_item_without_indentation`.
+paragraph end
+
+paragraph start
+The module-level doc comment uses bullet items whose continuation lines start
+in column 4 instead of column 5, so clippy parses the trailing prose as a
+separate top-level paragraph. Repeats once per bullet.
+paragraph end
+
+paragraph start
+Recommended fix: re-indent the wrapped lines of each `-` bullet to align under
+the bullet text (one extra space). This is purely cosmetic - the bench still
+runs - but the lint fails under `-D warnings` when clippy targets benches.
+paragraph end
+
+paragraph start
+#### 13. `crates/engine/src/local_copy/executor/file/copy/transfer/execute.rs:958` (and `:967`, `:983`, +1 more)
+paragraph end
+
+paragraph start
+Lint: `unexpected_cfg_condition_value` (`iouring-data-writes`).
+paragraph end
+
+paragraph start
+The engine source gates four items on
+`#[cfg(all(target_os = "linux", feature = "iouring-data-writes"))]`, but
+`crates/engine/Cargo.toml` only declares `iouring-data-reads` in its
+`[features]` table. `fast_io` does declare `iouring-data-writes`; engine
+either needs its own pass-through feature
+(`iouring-data-writes = ["fast_io/iouring-data-writes"]`) or the cfg gate must
+be rewritten to reference the upstream crate directly.
+paragraph end
+
+paragraph start
+Recommended fix: add a pass-through feature flag in
+`crates/engine/Cargo.toml` that re-exports
+`fast_io/iouring-data-writes`, mirroring the existing
+`iouring-data-reads` line, and keep the existing cfg gates.
+paragraph end
+
+section start
+title start
+MSRV (`1.88.0`) status
+title end
+section end
+
+paragraph start
+The workspace toolchain is pinned to `1.88.0`, so the clippy run above is the
+MSRV check. No additional MSRV-only regressions surfaced beyond the items
+listed above. All P0 errors above reproduce identically on `1.88.0`; none of
+them depend on a newer language or library feature.
+paragraph end
+
+section start
+title start
+Summary tally
+title end
+section end
+
+paragraph start
+- P0 hard errors: 8 distinct lint clusters, ~22 individual diagnostics.
+- P1 clippy errors: 3 distinct clusters (5 diagnostics counting duplicates).
+- P2 informational: 2 clusters (11 diagnostics counting duplicates).
+- MSRV-specific regressions: none.
+paragraph end
+
+paragraph start
+CI status reproduces locally with the pinned toolchain. The
+`embedded-ssh`-gated and `iouring-data-writes`-gated regressions account for
+half the P0 cluster and merit prioritisation because they hide behind
+non-default feature combinations.
+paragraph end
+

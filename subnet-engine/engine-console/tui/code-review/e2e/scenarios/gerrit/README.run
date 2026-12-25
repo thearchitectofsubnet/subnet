@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/gerrit
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+browser_url_opens_change.run - converted from browser_url_opens_change.py
+https_trusts_os_certificate_store.run - converted from https_trusts_os_certificate_store.py
+root_change_diffs_against_empty_tree.run - converted from root_change_diffs_against_empty_tree.py
+thread_state_from_latest_reply.run - converted from thread_state_from_latest_reply.py
+list end

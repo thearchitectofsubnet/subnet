@@ -1,0 +1,97 @@
+title start
+kind: default
+name: anonymous_account (subnet-engine/engine-console/server/profiles/kanidm/book/src/accounts/anonymous_account.md)
+title end
+
+chapter start
+title start
+Anonymous Account
+title end
+chapter end
+
+paragraph start
+Within Kanidm there is a single "special" account. This is the anonymous service account. This allows clients without
+any credentials to perform limited read actions against Kanidm.
+paragraph end
+
+paragraph start
+The anonymous account is primarily used by stateless unix clients to read account and group information.
+paragraph end
+
+section start
+title start
+Authentication
+title end
+section end
+
+paragraph start
+Even though anonymous does not have credentials it still must authenticate to establish a session to access Kanidm. To
+achieve this there is a special `anonymous` credential method. Anonymous is the only account that may use this
+credential method.
+paragraph end
+
+section start
+title start
+OAuth2 / OIDC
+title end
+section end
+
+paragraph start
+Anonymous is a service account which prevents it from using OAuth2/OIDC to access other applications.
+paragraph end
+
+section start
+title start
+Access
+title end
+section end
+
+paragraph start
+By default anonymous has limited access to information in Kanidm. Anonymous may read the following data.
+paragraph end
+
+paragraph start
+> NOTE: The `Name` attribute is the user's public username. This is different to their private and sensitive `LegalName`
+> attribute.
+paragraph end
+
+paragraph start
+### People
+paragraph end
+
+paragraph start
+- Name
+- DisplayName
+- MemberOf
+- Uuid
+- GidNumber
+- LoginShell
+- SshPublicKey
+paragraph end
+
+paragraph start
+### Groups
+paragraph end
+
+paragraph start
+- Name
+- Member
+- DynMember
+- GidNumber
+paragraph end
+
+section start
+title start
+Disabling the Anonymous Account
+title end
+section end
+
+paragraph start
+The anonymous is like any other and can be expired to prevent its use. See the
+[account validity section](./people_accounts.md#account-validity)
+paragraph end
+
+paragraph start
+When disabled, this will prevent stateless unix clients from authenticating to Kanidm.
+paragraph end
+

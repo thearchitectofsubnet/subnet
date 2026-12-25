@@ -1,0 +1,72 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/compress/README.md)
+title end
+
+chapter start
+title start
+compress
+title end
+chapter end
+
+paragraph start
+Compression primitives shared across the workspace - provides streaming encoders
+and decoders for zlib, zstd, and LZ4 with zero internal output allocations.
+paragraph end
+
+section start
+title start
+Key Public Types
+title end
+section end
+
+paragraph start
+- `CompressionAlgorithm` - enum of supported algorithms (Zlib, Zstd, Lz4)
+- `CompressionStrategy` - trait for algorithm-specific encode/decode behavior
+- `ZlibStrategy` / `ZstdStrategy` / `Lz4Strategy` - concrete strategy implementations
+- `NegotiationPipeline<S>` - type-state pipeline for protocol-level codec negotiation
+- `CompressionStrategySelector` - selects strategy from negotiated parameters
+- `ProtocolCompressionProfile` - wire-level algorithm profile
+- `AdaptiveLevelStrategy` - trait for dynamic compression level adjustment
+- `CountingSink` - discard writer used by counting encoders
+paragraph end
+
+section start
+title start
+Modules
+title end
+section end
+
+paragraph start
+- `zlib` - streaming zlib encoder/decoder (`CountingZlibEncoder`)
+- `zstd` - zstandard codec with optional multi-threaded mode
+- `lz4` - LZ4 frame codec
+- `strategy` - algorithm selection, negotiation, and adaptive level control
+- `algorithm` - `CompressionAlgorithm` enum and default level constants
+paragraph end
+
+section start
+title start
+Dependencies
+title end
+section end
+
+paragraph start
+- **Upstream:** `flate2` (zlib backend), `zstd` (optional), `lz4_flex` (optional)
+- **Downstream:** `protocol`, `engine`
+paragraph end
+
+section start
+title start
+Features
+title end
+section end
+
+paragraph start
+- `zstd` - Zstandard support
+- `zstdmt` - multi-threaded zstd compression
+- `lz4` - LZ4 frame support
+- `zlib-ng` - C-based zlib with SIMD (SSE2, AVX2, NEON) - fastest
+- `zlib-rs` - pure Rust zlib fallback (no C compiler required)
+paragraph end
+

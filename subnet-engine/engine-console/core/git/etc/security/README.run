@@ -1,0 +1,46 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/core/git/etc/security/README.md)
+title end
+
+chapter start
+title start
+Security process documents
+title end
+chapter end
+
+paragraph start
+> [!NOTE]
+> To *report* a vulnerability, see the [**security policy**](https://github.com/GitoxideLabs/gitoxide/security/policy), which can also be read in the top-level [`SECURITY.md`](https://github.com/GitoxideLabs/gitoxide/blob/main/SECURITY.md).
+paragraph end
+
+section start
+title start
+Table of Contents
+title end
+section end
+
+paragraph start
+The documents in this directory are things we use when managing vulnerabilities:
+paragraph end
+
+paragraph start
+### Incident Response Plan
+paragraph end
+
+paragraph start
+- [***`irp.md`***](irp.md) is our incident response plan.
+paragraph end
+
+paragraph start
+### Threat Model
+paragraph end
+
+paragraph start
+- [***`threat-model.md`***](threat-model.md) is our provisional threat model outline.
+paragraph end
+
+paragraph start
+- [*`threat-model-notes.md`*](threat-model-notes.md) are some notes, in a different form, that have informed it. It overlaps significantly with `threat-model.md`, but it may also occasionally be useful to refer to. (These notes are less detailed in some significant ways, including not mentioning all significant concerns and not indicating STRIDE categories.)
+paragraph end
+

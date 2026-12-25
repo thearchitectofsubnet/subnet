@@ -1,0 +1,322 @@
+title start
+kind: default
+name: filter-precedence (subnet-engine/engine-console/cli/file-sync/docs/daemon/filter-precedence.md)
+title end
+
+chapter start
+title start
+Daemon Filter Precedence
+title end
+chapter end
+
+paragraph start
+Filter rules in oc-rsync's daemon mode come from three sources. Rules from
+each source are concatenated into a single ordered list and then evaluated
+first-match-wins by `FilterChain`. Because daemon-config rules sit at the
+front of that list, they cannot be overridden by anything the client sends.
+paragraph end
+
+paragraph start
+This document describes the order, the wire mechanics, and the resulting
+operator-visible behavior. It is wire-equivalent to upstream rsync 3.4.1.
+paragraph end
+
+paragraph start
+**Last verified:** 2026-05-01 against `crates/daemon/src/daemon/sections/module_access/helpers.rs`,
+`crates/transfer/src/receiver/transfer.rs`, and
+`crates/protocol/src/filters/wire.rs`.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Sources, in evaluation order
+title end
+section end
+
+paragraph start
+| # | Source                              | Configured in              | Per-request? | Can override #1? |
+|---|-------------------------------------|----------------------------|--------------|------------------|
+| 1 | Daemon-module filters               | `oc-rsyncd.conf` (module)  | No (server)  | -                |
+| 2 | Client CLI filters                  | `--filter` / `--include` / `--exclude` / `--include-from` / `--exclude-from` | Yes | No |
+| 3 | Per-directory `.rsync-filter` merge | Loaded only when a `dir-merge` rule from #1 or #2 references it | Yes (during walk) | No |
+paragraph end
+
+paragraph start
+The receiver builds the evaluated list as `[#1, #2]` and hands it to
+`FilterChain`. Source #3 is layered on at directory-entry time by
+`FilterChain` itself, but only when a `dir-merge` (`:`) rule is already
+present in the chain.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Source 1: Daemon module filters
+title end
+section end
+
+paragraph start
+Set in the module section of `oc-rsyncd.conf`:
+paragraph end
+
+code start
+[backups]
+    path = /srv/backups
+    read only = false
+    # Mandatory rules - the client cannot override these.
+    filter = - *.tmp + *.rs - *
+    include = src/ tests/
+    exclude = .git/ target/
+    include from = /etc/oc-rsync/include.txt
+    exclude from = /etc/oc-rsync/exclude.txt
+code end
+
+paragraph start
+`build_daemon_filter_rules()` in
+[`crates/daemon/src/daemon/sections/module_access/helpers.rs:223`](../../crates/daemon/src/daemon/sections/module_access/helpers.rs)
+parses these into a `Vec<FilterRuleWireFormat>` in the upstream-mandated order:
+paragraph end
+
+paragraph start
+1. `filter`        - full filter syntax, word-split
+2. `include from`  - one pattern per line from file (treated as `include`)
+3. `include`       - bare patterns, word-split
+4. `exclude from`  - one pattern per line from file (treated as `exclude`)
+5. `exclude`       - bare patterns, word-split
+paragraph end
+
+paragraph start
+This mirrors `clientserver.c:878-897` (`rsync_module()`) in upstream rsync 3.4.1.
+`filter` lines support `FILTRULE_WORD_SPLIT`, so a single line can carry
+multiple rules (`+ *.txt + *.rs - *` is three rules).
+paragraph end
+
+paragraph start
+The result is stored on the receiver as `config.daemon_filter_rules` and is
+**always evaluated before any client-supplied rule**.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Source 2: Client CLI filters
+title end
+section end
+
+paragraph start
+The client sends its `--filter` / `--include` / `--exclude` /
+`--include-from` / `--exclude-from` rules over the wire as a single filter
+list during the filter-exchange phase of the protocol.
+paragraph end
+
+paragraph start
+Wire format (see
+[`crates/protocol/src/filters/wire.rs:181`](../../crates/protocol/src/filters/wire.rs)):
+paragraph end
+
+paragraph start
+- One rule at a time: a 4-byte little-endian length prefix followed by the
+  rule bytes (NOT a varint - upstream uses `read_int()` / `write_int()`,
+  matching `exclude.c:1658`).
+- A 4-byte zero terminates the list.
+- For protocol < 29, only old-style prefixes (`+ `, `- `, `!`) are accepted;
+  modifier characters are rejected.
+paragraph end
+
+paragraph start
+The receiver reads these via `read_filter_list()` into `wire_rules`.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Source 3: `.rsync-filter` merge files
+title end
+section end
+
+paragraph start
+Per-directory `.rsync-filter` files are loaded only when a `dir-merge` (`:`)
+rule from sources #1 or #2 instructs the engine to do so. Without such a
+rule, `.rsync-filter` files on disk are ignored.
+paragraph end
+
+paragraph start
+When a `dir-merge` rule is present, `FilterChain::enter_directory()` reads
+the file as the walk descends, applies its rules under the configured
+modifiers (`n` no-inherit, `e` exclude-self, `+`/`-` default action), and
+pops them as the walk ascends. This is layered on top of sources #1 and #2
+- it cannot remove or shadow them, only add to them in narrower scopes.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+How they combine
+title end
+section end
+
+paragraph start
+The receiver builds the combined list verbatim (no merging, no dedup):
+paragraph end
+
+code start
+// upstream: clientserver.c:rsync_module() - daemon_filter_list is applied
+// on top of client filters. Daemon rules take precedence (prepended).
+let daemon_rules = &self.config.daemon_filter_rules;
+let combined = if daemon_rules.is_empty() {
+    wire_rules
+} else if wire_rules.is_empty() {
+    daemon_rules.clone()
+} else {
+    let mut combined = daemon_rules.clone();
+    combined.extend(wire_rules);
+    combined
+};
+code end
+
+paragraph start
+[`crates/transfer/src/receiver/transfer.rs:868-879`](../../crates/transfer/src/receiver/transfer.rs)
+paragraph end
+
+paragraph start
+Evaluation is first-match-wins against this ordered list. Because daemon
+rules are prepended, any path matched by a daemon rule reaches its verdict
+before the client's rules are consulted.
+paragraph end
+
+paragraph start
+### Worked example
+paragraph end
+
+paragraph start
+Module config:
+paragraph end
+
+code start
+[mod]
+    exclude = secrets/
+code end
+
+paragraph start
+Client invocation:
+paragraph end
+
+code start
+rsync -av --include='secrets/' --include='secrets/api.key' rsync://host/mod/ ./
+code end
+
+paragraph start
+Combined chain (daemon first):
+paragraph end
+
+code start
+- secrets/        # from module config
++ secrets/        # from client --include
++ secrets/api.key # from client --include
+code end
+
+paragraph start
+`secrets/` matches the daemon `- secrets/` rule before the client's
+`+ secrets/` is consulted. The directory is excluded; the client cannot
+override it. This is the security-relevant property of daemon filters.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Wire format note
+title end
+section end
+
+paragraph start
+Daemon-side rules are not sent over the wire. The client sends only its own
+rules (source #2), and the daemon prepends its module-local rules
+(source #1) on the receiver side. This means:
+paragraph end
+
+paragraph start
+- The client cannot see the daemon's filter list.
+- The daemon's filter list is not auditable from the client side.
+- Adding a daemon `exclude` does not require a protocol bump or capability
+  flag.
+paragraph end
+
+paragraph start
+The wire payload uses `write_int()` / `read_int()` (4-byte little-endian
+integer length, zero terminator). See
+[`crates/protocol/src/filters/wire.rs:217`](../../crates/protocol/src/filters/wire.rs)
+and upstream `exclude.c:1658` (`send_filter_list()`).
+paragraph end
+
+paragraph start
+For protocol < 29 the daemon strips modifier characters when serializing
+rules originating from source #1, since the client cannot parse them
+(`XFLG_OLD_PREFIXES`).
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Common pitfalls
+title end
+section end
+
+paragraph start
+- **Operators expect `--include` to override daemon `exclude`.** It does
+  not. The daemon's rule is evaluated first. Use a daemon-side `+` rule
+  in `filter` if you need to allow a path that a daemon `exclude` would
+  reject.
+- **`.rsync-filter` only takes effect when a `dir-merge` rule activates it.**
+  Dropping a `.rsync-filter` into a module path with no corresponding
+  `dir-merge` rule in the daemon or client config is a no-op.
+- **`exclude from` and `include from` are paths, not patterns.** They name
+  files on the server's filesystem from which patterns are read, one per
+  line. Empty lines and `#` / `;` comments are skipped.
+- **Order within source #1 is fixed.** `filter` rules always take effect
+  before `include`/`exclude` lines. To make an `exclude` win over a
+  `filter +`, encode the negation directly in `filter`.
+- **`!` (clear) does not span sources.** A client-sent `!` clears only the
+  scope it was added to; it cannot clear daemon-config rules.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+See also
+title end
+section end
+
+paragraph start
+- `docs/filter-coverage-matrix.md` - test coverage per filter rule type.
+- `docs/audits/rsync-filter-inheritance.md` - inheritance / `dir-merge`
+  semantics audit (#2050).
+- Upstream: `clientserver.c:rsync_module()`, `exclude.c:send_filter_list()`,
+  `exclude.c:parse_filter_str()` in
+  `target/interop/upstream-src/rsync-3.4.1/`.
+paragraph end
+

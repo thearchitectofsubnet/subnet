@@ -1,0 +1,9 @@
+title start
+kind: default
+name: traversal_exclude (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/traversal_exclude.txt)
+title end
+
+paragraph start
+- ../../../../etc/shadow
+paragraph end
+

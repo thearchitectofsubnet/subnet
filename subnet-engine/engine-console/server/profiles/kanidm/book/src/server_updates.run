@@ -1,0 +1,204 @@
+title start
+kind: default
+name: server_updates (subnet-engine/engine-console/server/profiles/kanidm/book/src/server_updates.md)
+title end
+
+chapter start
+title start
+Server Updates
+title end
+chapter end
+
+section start
+title start
+Supported Version Upgrades
+title end
+section end
+
+paragraph start
+When upgrading, Kanidm requires you to upgrade through each server version in sequence. For example, if you have a 1.5
+instance, and you want to upgrade to 1.7, you must upgrade from 1.5 to 1.6, and then 1.6 to 1.7. Skip upgrades such as
+1.5 to 1.7 are not supported.
+paragraph end
+
+paragraph start
+More details about supported versions of Kanidm can be found in our [support](support.md) page.
+paragraph end
+
+section start
+title start
+General Update Notes
+title end
+section end
+
+paragraph start
+During some upgrades the Kanidm project must apply new constraints or limits on your data. If we are unable to migrate
+these without disruption, we rely on administrators to make informed choices before the upgrade can proceed.
+paragraph end
+
+paragraph start
+When these are required, we will give you one release cycle ahead of time to make changes. To check for changes that
+will affect your instance you should run.
+paragraph end
+
+code start
+kanidmd domain upgrade-check
+
+# Running domain upgrade check ...
+# domain_name            : localhost
+# domain_uuid            : 7dcc7a71-b488-4e2c-ad4d-d89fc49678cb
+# ------------------------
+# upgrade_item           : gidnumber range validity
+# status                 : PASS
+code end
+
+paragraph start
+If _any_ task yields a `FAIL` then a future upgrade will also fail. A `FAIL` status will provide you a list of actions
+and affected entries that must be resolved before the next upgrade can complete successfully. If all tasks yield a
+`PASS` status then you can begin the upgrade process.
+paragraph end
+
+section start
+title start
+Docker Update Procedure
+title end
+section end
+
+paragraph start
+Docker doesn't follow a "traditional" method of updates. Rather you remove the old version of the container and recreate
+it with a newer version. This document will help walk you through that process.
+paragraph end
+
+paragraph start
+> [!TIP]
+>
+> You should have documented and preserved your Kanidm container create / run command from the server preparation guide.
+> If not, you'll need to use `docker inspect` to work out how to recreate these parameters.
+paragraph end
+
+paragraph start
+### Upgrade Check
+paragraph end
+
+paragraph start
+Perform the pre-upgrade check.
+paragraph end
+
+code start
+docker exec -i -t <container name> \
+  kanidmd domain upgrade-check
+
+# Running domain upgrade check ...
+# domain_name            : localhost
+# domain_uuid            : 7dcc7a71-b488-4e2c-ad4d-d89fc49678cb
+# ------------------------
+# upgrade_item           : gidnumber range validity
+# status                 : PASS
+code end
+
+paragraph start
+### Preserving the Previous Image
+paragraph end
+
+paragraph start
+You may wish to preserve the previous image before updating. This is useful if an issue is encountered in upgrades.
+paragraph end
+
+code start
+docker tag kanidm/server:latest kanidm/server:<DATE>
+docker tag kanidm/server:latest kanidm/server:2022-10-24
+code end
+
+paragraph start
+### Update your Image
+paragraph end
+
+paragraph start
+Pull the latest version of Kanidm.
+paragraph end
+
+code start
+docker pull kanidm/server:latest
+docker pull kanidm/radius:latest
+docker pull kanidm/tools:latest
+code end
+
+paragraph start
+### Perform a backup
+paragraph end
+
+paragraph start
+See [backup and restore](backup_and_restore.md)
+paragraph end
+
+paragraph start
+### Update your Instance
+paragraph end
+
+paragraph start
+> [!WARNING]
+>
+> Downgrades are not possible. It is critical you know how to backup and restore before you proceed with this step.
+paragraph end
+
+paragraph start
+Docker updates operate by deleting and recreating the container. All state that needs to be preserved is within your
+storage volume.
+paragraph end
+
+code start
+docker stop <previous instance name>
+code end
+
+paragraph start
+You can test that your configuration is correct with the new version, and the server should correctly start.
+paragraph end
+
+code start
+docker run --rm -i -t -v kanidmd:/data \
+    kanidm/server:latest /sbin/kanidmd configtest
+code end
+
+paragraph start
+You can then follow through with the upgrade by running the create / run command with your existing volume.
+paragraph end
+
+code start
+docker run [Your Arguments Here] -v kanidmd:/data \
+    OTHER_CUSTOM_OPTIONS \
+    kanidm/server:latest
+code end
+
+paragraph start
+Once you confirm the upgrade is successful you can delete the previous instance
+paragraph end
+
+code start
+docker rm <previous instance name>
+code end
+
+paragraph start
+If you encounter an issue you can revert to the previous version. Upgrades are performed in a single transaction and no
+changes to your data are made unless the upgrade was successful.
+paragraph end
+
+code start
+docker stop <new instance name>
+docker start <previous instance name>
+code end
+
+paragraph start
+If you deleted the previous instance, you can recreate it from your preserved tag instead.
+paragraph end
+
+code start
+docker run [Your Arguments Here] -v kanidmd:/data \
+    OTHER_CUSTOM_OPTIONS \
+    kanidm/server:<DATE>
+code end
+
+paragraph start
+In rare and exceptional cases, if the server from your previous version fails to start, you will need to restore from
+backup.
+paragraph end
+

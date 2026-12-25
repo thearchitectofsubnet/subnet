@@ -1,0 +1,14 @@
+title start
+kind: default
+name: mixed_short_long_forms (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/mixed_short_long_forms.txt)
+title end
+
+paragraph start
++ *.rs
+exclude *.tmp
+- /build/
+include /important/
+P /protected/
+risk /risky/
+paragraph end
+

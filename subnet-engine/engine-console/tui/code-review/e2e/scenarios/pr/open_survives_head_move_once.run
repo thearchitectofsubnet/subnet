@@ -1,0 +1,28 @@
+title start
+kind: default
+name: open survives head move once (subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/open_survives_head_move_once.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/open_survives_head_move_once.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: open_survives_head_move_once.py
+#!/usr/bin/env python3
+# Covers #893: head moves once while PR #1 opens (fake gh: head 2222.. until the first data call, 4444.. after).
+# Fixed: the open re-reads the head, sees it changed, retries once and settles on 4444.. (session keyed to it).
+# Baseline: opens silently pairing the old head's metadata with the newer diff, session keyed to 2222...
+import re
+
+from e2e import Scenario, pr_comment, scenario
+
+
+@scenario
+def main(s: Scenario) -> None:
+    tui = s.pr_open(env={"E2E_HEAD_MODE": "once"})
+    pr_comment(tui, "SNAPSHOT-DRAFT")
+    tui.save()
+    j = s.session_json()
+    assert re.search(r'"head_sha": *"4{40}"', j), "session not keyed to the settled head"
+    assert not re.search(r'"head_sha": *"2{40}"', j), "session pinned to the stale head"
+    tui.quit()
+code end

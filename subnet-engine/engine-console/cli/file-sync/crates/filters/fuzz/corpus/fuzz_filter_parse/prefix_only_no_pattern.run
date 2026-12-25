@@ -1,0 +1,14 @@
+title start
+kind: default
+name: prefix_only_no_pattern (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/prefix_only_no_pattern.txt)
+title end
+
+paragraph start
+-
++
+.
+:
+P
+R
+paragraph end
+

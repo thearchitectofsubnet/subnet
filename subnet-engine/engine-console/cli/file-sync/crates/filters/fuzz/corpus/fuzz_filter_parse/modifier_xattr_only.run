@@ -1,0 +1,9 @@
+title start
+kind: default
+name: modifier_xattr_only (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/modifier_xattr_only.txt)
+title end
+
+paragraph start
+-x user.*
+paragraph end
+

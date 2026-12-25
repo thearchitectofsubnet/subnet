@@ -1,0 +1,93 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/server/profiles/kanidm/tools/orca/README.md)
+title end
+
+chapter start
+title start
+Orca - A Kanidm Load Testing Tool
+title end
+chapter end
+
+paragraph start
+Make a profile.toml
+paragraph end
+
+code start
+orca setup-wizard --idm-admin-password ... \
+  --admin-password ... \
+  --control-uri 'https://localhost:8443' \
+  --profile ./profile.toml
+code end
+
+paragraph start
+Test the connection
+paragraph end
+
+code start
+orca conntest --profile ./profile.toml
+code end
+
+paragraph start
+Generate a State File
+paragraph end
+
+code start
+orca generate --profile ./profile.toml --state ./state.json
+code end
+
+paragraph start
+Run the test preflight to populate the sample data
+paragraph end
+
+code start
+orca populate --state ./state.json
+code end
+
+paragraph start
+Run the load test
+paragraph end
+
+code start
+orca run --state ./state.json
+code end
+
+section start
+title start
+Design Choices
+title end
+section end
+
+paragraph start
+### What is a profile?
+paragraph end
+
+paragraph start
+A profile defines the connection parameters and test randomisation seed. From a profile you define the parameters of the
+test you wish to perform.
+paragraph end
+
+paragraph start
+### What is a state file?
+paragraph end
+
+paragraph start
+A statefile is the fully generated state of all entries that will be created and then used in the load test. The state
+file can be recreated from a profile and it's seed at anytime. The reason to separate these is that state files may get
+quite large, when what you really just need is the ability to recreate them when needed.
+paragraph end
+
+paragraph start
+This state file also contains all the details about accounts and entries so that during test execution orca knows what
+it can and can not interact with.
+paragraph end
+
+paragraph start
+### Why have a separate generate and preflight?
+paragraph end
+
+paragraph start
+Because generating the data is single thread limited, this would also bottleneck entry creation. By generating the data
+first, we can then execute preflight entry creation in parallel.
+paragraph end
+

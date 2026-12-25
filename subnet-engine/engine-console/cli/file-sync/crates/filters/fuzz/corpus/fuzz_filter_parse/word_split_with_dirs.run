@@ -1,0 +1,9 @@
+title start
+kind: default
+name: word_split_with_dirs (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/word_split_with_dirs.txt)
+title end
+
+paragraph start
+-w build/ target/ dist/ node_modules/
+paragraph end
+

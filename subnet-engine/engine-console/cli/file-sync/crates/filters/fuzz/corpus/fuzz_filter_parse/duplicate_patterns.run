@@ -1,0 +1,10 @@
+title start
+kind: default
+name: duplicate_patterns (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/duplicate_patterns.txt)
+title end
+
+paragraph start
+- *.txt
++ *.txt
+paragraph end
+

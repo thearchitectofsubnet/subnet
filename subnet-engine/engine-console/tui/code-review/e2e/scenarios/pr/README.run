@@ -1,0 +1,49 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+commit_selector_base_merge_diff.run - converted from commit_selector_base_merge_diff.py
+commit_selector_narrow_cycle_widen.run - converted from commit_selector_narrow_cycle_widen.py
+commits_command_reaches_local_checkout.run - converted from commits_command_reaches_local_checkout.py
+copy_and_open_pr_url_keys.run - converted from copy_and_open_pr_url_keys.py
+current_branch_without_pr_errors.run - converted from current_branch_without_pr_errors.py
+description_panel.run - converted from description_panel.py
+diff_too_large_reads_local_checkout.run - converted from diff_too_large_reads_local_checkout.py
+editor_snapshot_long_namespace.run - converted from editor_snapshot_long_namespace.py
+editor_snapshot_private_dir.run - converted from editor_snapshot_private_dir.py
+forge_paths_special_chars_encoded.run - converted from forge_paths_special_chars_encoded.py
+graphql_coordinates_sent_as_strings.run - converted from graphql_coordinates_sent_as_strings.py
+head_move_resets_narrowed_selection.run - converted from head_move_resets_narrowed_selection.py
+hidden_reviewed_opens_at_description.run - converted from hidden_reviewed_opens_at_description.py
+info_panel_laid_out_at_diff_width.run - converted from info_panel_laid_out_at_diff_width.py
+late_reload_dropped_after_switching_pr.run - converted from late_reload_dropped_after_switching_pr.py
+local_comment_export.run - converted from local_comment_export.py
+local_targets_from_subdirectory.run - converted from local_targets_from_subdirectory.py
+long_branch_wraps.run - converted from long_branch_wraps.py
+missing_session_file_does_not_block_open.run - converted from missing_session_file_does_not_block_open.py
+open_current_branch.run - converted from open_current_branch.py
+open_rejected_while_head_keeps_moving.run - converted from open_rejected_while_head_keeps_moving.py
+open_survives_head_move_once.run - converted from open_survives_head_move_once.py
+probe_commands_disable_lazy_fetch.run - converted from probe_commands_disable_lazy_fetch.py
+ready_and_draft_toggle.run - converted from ready_and_draft_toggle.py
+reload_refreshes_cumulative_diff.run - converted from reload_refreshes_cumulative_diff.py
+remote_threads_visibility.run - converted from remote_threads_visibility.py
+selector_copy_and_open_highlighted_pr.run - converted from selector_copy_and_open_highlighted_pr.py
+selector_load_more_failure_keeps_rows.run - converted from selector_load_more_failure_keeps_rows.py
+selector_long_title_fills_width.run - converted from selector_long_title_fills_width.py
+selector_pr_search_reaches_list_query.run - converted from selector_pr_search_reaches_list_query.py
+smoke_open_and_quit.run - converted from smoke_open_and_quit.py
+submit_approve_and_request_changes.run - converted from submit_approve_and_request_changes.py
+submit_comment_on_merged_pr.run - converted from submit_comment_on_merged_pr.py
+submit_comment_on_subset_only_file.run - converted from submit_comment_on_subset_only_file.py
+submit_comment_posts_payload.run - converted from submit_comment_posts_payload.py
+submit_comment_type_format.run - converted from submit_comment_type_format.py
+submit_draft_pending_review.run - converted from submit_draft_pending_review.py
+submit_old_side_range_maps_inline.run - converted from submit_old_side_range_maps_inline.py
+submit_resolver_clips_tall_item.run - converted from submit_resolver_clips_tall_item.py
+submit_resolver_scrolls_selection.run - converted from submit_resolver_scrolls_selection.py
+list end

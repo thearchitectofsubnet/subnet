@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/music-player/scripts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+build-icons.run - converted from build-icons.py
+capture-window.run - converted from capture-window.swift
+check-media-keys.run - converted from check-media-keys.py
+check-radio.run - converted from check-radio.py
+check-video.run - converted from check-video.py
+send-media-key.run - converted from send-media-key.swift
+test_tmux_plugin.run - converted from test_tmux_plugin.py
+test_video_cpu.run - converted from test_video_cpu.py
+test_video_cursor.run - converted from test_video_cursor.py
+tmux-status.run - converted from tmux-status.sh
+list end

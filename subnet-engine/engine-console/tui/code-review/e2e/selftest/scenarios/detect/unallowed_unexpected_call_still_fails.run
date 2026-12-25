@@ -1,0 +1,24 @@
+title start
+kind: default
+name: unallowed unexpected call still fails (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/unallowed_unexpected_call_still_fails.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/unallowed_unexpected_call_still_fails.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: unallowed_unexpected_call_still_fails.py
+#!/usr/bin/env python3
+# Runner self-test (expect FAIL): an allowance covers only calls matching its pattern; an unexpected call outside it
+# still fails the scenario.
+from e2e import Scenario, scenario
+
+EXPECTED = "FAIL"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    s.allow_unexpected_forge_calls(r"repos/octo/demo/nonexistent", 1, "the one call this scenario provokes")
+    cmd = "gh api repos/octo/demo/nonexistent >/dev/null 2>&1; gh api repos/octo/demo/other >/dev/null 2>&1; sleep 30"
+    tui = s.start_cmd(["sh", "-c", cmd])
+    tui.wait_forge_log("UNEXPECTED", 10, count=2, notes=True)
+code end

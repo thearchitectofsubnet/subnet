@@ -1,0 +1,15 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/server/profiles/kanidm/scripts/pykanidm/README.md)
+title end
+
+chapter start
+title start
+Kanidm Python test things
+title end
+chapter end
+
+paragraph start
+Only run this on a test instance, beware.
+paragraph end
+

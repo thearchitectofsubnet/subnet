@@ -1,0 +1,9 @@
+title start
+kind: default
+name: shell-script (subnet-engine/engine-console/core/git/gix-command/fuzz/corpus/prepare/shell-script.txt)
+title end
+
+paragraph start
+echo "$@" >&2
+paragraph end
+

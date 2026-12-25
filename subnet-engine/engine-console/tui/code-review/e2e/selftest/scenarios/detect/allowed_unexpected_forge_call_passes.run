@@ -1,0 +1,22 @@
+title start
+kind: default
+name: allowed unexpected forge call passes (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/allowed_unexpected_forge_call_passes.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/allowed_unexpected_forge_call_passes.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: allowed_unexpected_forge_call_passes.py
+#!/usr/bin/env python3
+# Runner self-test (expect PASS): a scenario that provokes unexpected calls on purpose declares it.
+from e2e import Scenario, scenario
+
+EXPECTED = "PASS"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    s.allow_unexpected_forge_calls(r"repos/octo/demo/nonexistent", 1, "no fixture for this route, on purpose")
+    tui = s.start_cmd(["sh", "-c", "gh api repos/octo/demo/nonexistent >/dev/null 2>&1; sleep 30"])
+    tui.wait_forge_log("UNEXPECTED", 10, notes=True)
+code end

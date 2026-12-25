@@ -1,0 +1,624 @@
+title start
+kind: default
+name: ffb-wd-barrier-overhead-bench (subnet-engine/engine-console/cli/file-sync/docs/design/ffb-wd-barrier-overhead-bench.md)
+title end
+
+chapter start
+title start
+flush_workers barrier overhead benchmark (FFB-W.d)
+title end
+chapter end
+
+paragraph start
+Status: Design (task FFB-W.d; depends on FFB-1..4 flush_workers/drain_inflight
+barrier scaffold in `ParallelDeltaApplier`)
+Audience: engine maintainers evaluating barrier cost vs transfer throughput.
+Scope: a criterion bench harness isolating Condvar signal/wait overhead at
+varied worker and file counts, with a sequential baseline for comparison.
+paragraph end
+
+paragraph start
+Out of scope: I/O throughput, delta-apply correctness, wire-byte parity. This
+bench measures only the synchronisation primitive cost.
+paragraph end
+
+section start
+title start
+1. Motivation
+title end
+section end
+
+paragraph start
+FFB-1..4 scaffolded the `flush_workers`/`drain_inflight` barrier API for
+`ParallelDeltaApplier`. Each per-file boundary executes a Condvar wait cycle:
+the caller parks until every outstanding `SlotHandle` drops its
+`DecrementGuard`, which decrements an in-flight counter and fires
+`notify_all`. The `finish_file` path then spins on `Arc::try_unwrap` to
+reclaim the writer.
+paragraph end
+
+paragraph start
+For transfers with many small files, the barrier fires once per file. If
+barrier latency is comparable to per-file transfer time, the synchronisation
+overhead dominates and the parallel pipeline collapses to sequential
+throughput. FFB-W.d quantifies this cost so the team can decide whether:
+paragraph end
+
+paragraph start
+- The current per-file barrier is acceptable at production worker counts.
+- A batch-drain variant (flush every N files) is needed to amortise cost.
+- The `Arc::try_unwrap` spin-then-yield window (lines 84-103 of `drain.rs`)
+  contributes measurable overhead beyond the Condvar path itself.
+paragraph end
+
+section start
+title start
+2. Bench target
+title end
+section end
+
+paragraph start
+Pure barrier overhead - Condvar signal/wait cycle plus Arc bookkeeping -
+isolated from all I/O. No disk reads, no delta apply, no file creation. The
+measured path is:
+paragraph end
+
+paragraph start
+1. `BarrierState::increment_inflight` (N times, one per simulated worker)
+2. Worker threads call `BarrierState::decrement_inflight` (fires `notify_all`)
+3. Caller thread blocks on `BarrierState::wait_until_idle`
+4. Caller observes idle, proceeds to next file
+paragraph end
+
+paragraph start
+This matches the hot path in `flush_workers` (drain.rs:146-158) without the
+DashMap lookup or `finish_file` Arc unwrap overhead. A separate sub-bench
+includes the full `finish_file` path (DashMap remove + Arc spin + unwrap) to
+measure the additional cost of the reclaim step.
+paragraph end
+
+section start
+title start
+3. Synthetic workload
+title end
+section end
+
+paragraph start
+### 3.1 No-op chunk model
+paragraph end
+
+paragraph start
+Each simulated file dispatches W chunks to W worker threads. Each worker
+performs no payload work - just holds a `DecrementGuard` (or calls
+`decrement_inflight` directly), then drops it. The caller waits for all W
+workers to complete via the barrier, then moves to the next file.
+paragraph end
+
+code start
+fn barrier_cycle(barrier: &Arc<BarrierState>, worker_count: usize) {
+    // Simulate dispatch: bump inflight W times
+    for _ in 0..worker_count {
+        barrier.increment_inflight();
+    }
+    // Simulate workers completing: decrement from W threads
+    let handles: Vec<_> = (0..worker_count)
+        .map(|_| {
+            let b = Arc::clone(barrier);
+            std::thread::spawn(move || {
+                b.decrement_inflight();
+            })
+        })
+        .collect();
+    // Caller waits for idle
+    barrier
+        .wait_until_idle(FileNdx::new(0), "bench")
+        .expect("barrier wait failed");
+    for h in handles {
+        h.join().expect("worker panicked");
+    }
+}
+code end
+
+paragraph start
+### 3.2 Rayon variant
+paragraph end
+
+paragraph start
+Production code uses rayon, not raw threads. A second sub-bench replaces
+`std::thread::spawn` with `rayon::scope` to measure the barrier under rayon's
+work-stealing scheduler, which may exhibit different wake latency:
+paragraph end
+
+code start
+fn barrier_cycle_rayon(barrier: &Arc<BarrierState>, pool: &rayon::ThreadPool) {
+    let worker_count = pool.current_num_threads();
+    for _ in 0..worker_count {
+        barrier.increment_inflight();
+    }
+    pool.scope(|s| {
+        for _ in 0..worker_count {
+            let b = Arc::clone(barrier);
+            s.spawn(move |_| {
+                b.decrement_inflight();
+            });
+        }
+    });
+    barrier
+        .wait_until_idle(FileNdx::new(0), "bench")
+        .expect("barrier wait failed");
+}
+code end
+
+paragraph start
+### 3.3 Full finish_file variant
+paragraph end
+
+paragraph start
+A third sub-bench exercises the complete `finish_file` path including
+DashMap lookup, barrier wait, DashMap remove, barrier Arc drop, spin-yield
+loop, and `Arc::try_unwrap`. Uses a `ParallelDeltaApplier` instance with
+`Vec<u8>` writers:
+paragraph end
+
+code start
+fn finish_file_cycle(applier: &ParallelDeltaApplier, ndx: FileNdx) {
+    // register_file + dispatch workers + finish_file
+    // (setup creates the applier and registers the file outside timed section)
+    let _writer = applier.finish_file(ndx).expect("finish_file failed");
+}
+code end
+
+section start
+title start
+4. Parameter sweeps
+title end
+section end
+
+paragraph start
+### 4.1 Worker count sweep
+paragraph end
+
+paragraph start
+| Workers | Rationale |
+|---------|-----------|
+| 4 | Minimum parallel configuration; typical CI runner core count |
+| 8 | Common developer workstation |
+| 16 | Server-class; stress-tests Condvar wake fan-out |
+| 32 | High-end; exposes contention scaling on the inflight Mutex |
+paragraph end
+
+paragraph start
+Each worker count uses a dedicated `rayon::ThreadPool` for the rayon variant
+and a pre-spawned thread set for the raw-thread variant.
+paragraph end
+
+paragraph start
+### 4.2 File count sweep
+paragraph end
+
+paragraph start
+| Files | Rationale |
+|-------|-----------|
+| 100 | Baseline; barrier overhead should be negligible |
+| 1,000 | Moderate; common delta transfer size |
+| 10,000 | Stress; many-small-file transfers where overhead matters most |
+paragraph end
+
+paragraph start
+Each file executes one barrier cycle (W increments, W decrements, 1 wait).
+Total barrier invocations = file_count. Criterion measures wall-clock for the
+entire file sweep, then reports per-file cost as `total / file_count`.
+paragraph end
+
+paragraph start
+### 4.3 Combined matrix
+paragraph end
+
+paragraph start
+The full benchmark matrix is 4 worker counts x 3 file counts x 3 variants
+(raw-thread, rayon, finish_file) = 36 parameter points. Each is a separate
+criterion `BenchmarkId`.
+paragraph end
+
+section start
+title start
+5. Comparison baseline: sequential path
+title end
+section end
+
+paragraph start
+The sequential baseline replaces the barrier with a direct function call on
+the same thread - no Condvar, no Mutex, no Arc bookkeeping. Each "file"
+executes a no-op closure W times sequentially:
+paragraph end
+
+code start
+fn sequential_cycle(worker_count: usize) {
+    for _ in 0..worker_count {
+        black_box(());  // simulate per-chunk work slot
+    }
+}
+code end
+
+paragraph start
+This measures the irreducible per-file overhead (loop + function call) so the
+barrier cost can be expressed as a multiplier over the sequential baseline.
+The sequential path appears as a fourth variant in the benchmark group.
+paragraph end
+
+section start
+title start
+6. Metrics
+title end
+section end
+
+paragraph start
+### 6.1 Primary metrics
+paragraph end
+
+paragraph start
+| Metric | Source | Unit |
+|--------|--------|------|
+| Wall-clock per file | criterion total / file_count | ns/file |
+| Barrier latency | Instant::now() around wait_until_idle | ns/call |
+| Barrier overhead ratio | (parallel - sequential) / sequential | percentage |
+paragraph end
+
+paragraph start
+### 6.2 Barrier latency instrumentation
+paragraph end
+
+paragraph start
+Inside the timed section, a lightweight `Instant::now()` pair brackets the
+`wait_until_idle` call to capture raw barrier latency (time between the
+caller entering the wait and the caller waking). This captures the
+last-worker-done-to-caller-wakes interval, which is the fundamental cost of
+the Condvar path.
+paragraph end
+
+code start
+let t0 = Instant::now();
+barrier.wait_until_idle(ndx, "bench").unwrap();
+let barrier_ns = t0.elapsed().as_nanos();
+barrier_latency_sum += barrier_ns;
+code end
+
+paragraph start
+The accumulated `barrier_latency_sum` is emitted as a custom measurement
+via criterion's `black_box` (to prevent elision) and reported in the
+summary script alongside the wall-clock numbers.
+paragraph end
+
+paragraph start
+### 6.3 Overhead as percentage of transfer time
+paragraph end
+
+paragraph start
+The bench does not perform I/O, so "transfer time" is estimated from
+production baselines. The summary script computes:
+paragraph end
+
+code start
+overhead_pct = (barrier_ns_per_file / estimated_transfer_ns_per_file) * 100
+code end
+
+paragraph start
+Where `estimated_transfer_ns_per_file` is parameterised at 100 us (small
+file with delta apply + temp-file rename on SSD) and 1 ms (medium file with
+checksumming). Both values are documented in the summary output so reviewers
+can substitute their own measurements.
+paragraph end
+
+section start
+title start
+7. Pass/fail criteria
+title end
+section end
+
+paragraph start
+| Metric | Target | Rationale |
+|--------|--------|-----------|
+| Barrier overhead < 1% of transfer time | At 8+ workers, 10K files, using 100 us/file estimate | The barrier must not dominate small-file transfers |
+| Barrier latency < 10 us per file | At 8 workers, raw-thread variant | Condvar wake + mutex acquire should be sub-10 us on modern kernels |
+| Linear scaling with file count | Barrier cost per file constant (+/- 20%) across 100/1K/10K | Confirms O(1) per-file barrier cost, not O(files) |
+| Rayon variant within 2x of raw-thread | Same worker count, same file count | Rayon's work-stealing should not double the wake path |
+| finish_file within 5x of raw barrier | Same worker count, same file count | DashMap + Arc spin overhead is bounded |
+paragraph end
+
+paragraph start
+If the 1% target fails at 8 workers on 10K files, the batch-drain alternative
+(section 9) becomes the recommended path.
+paragraph end
+
+section start
+title start
+8. Implementation structure
+title end
+section end
+
+paragraph start
+### 8.1 File location
+paragraph end
+
+paragraph start
+`crates/engine/benches/barrier_overhead.rs`
+paragraph end
+
+paragraph start
+### 8.2 Cargo.toml addition
+paragraph end
+
+code start
+[[bench]]
+name = "barrier_overhead"
+harness = false
+code end
+
+paragraph start
+No feature gate - the barrier types are always compiled (they are part of the
+`concurrent_delta` module). The bench imports `BarrierState` and
+`ParallelDeltaApplier` directly.
+paragraph end
+
+paragraph start
+### 8.3 Module layout
+paragraph end
+
+code start
+// crates/engine/benches/barrier_overhead.rs
+
+use std::sync::Arc;
+use std::time::Instant;
+
+use criterion::{
+    BenchmarkId, Criterion, Throughput,
+    criterion_group, criterion_main,
+};
+use std::hint::black_box;
+
+const WORKER_COUNTS: [usize; 4] = [4, 8, 16, 32];
+const FILE_COUNTS: [usize; 3] = [100, 1_000, 10_000];
+
+fn bench_barrier_raw_thread(c: &mut Criterion) { /* ... */ }
+fn bench_barrier_rayon(c: &mut Criterion) { /* ... */ }
+fn bench_finish_file(c: &mut Criterion) { /* ... */ }
+fn bench_sequential_baseline(c: &mut Criterion) { /* ... */ }
+
+criterion_group!(
+    name = barrier_overhead;
+    config = Criterion::default()
+        .sample_size(50)
+        .measurement_time(std::time::Duration::from_secs(10))
+        .warm_up_time(std::time::Duration::from_secs(3))
+        .noise_threshold(0.05);
+    targets =
+        bench_barrier_raw_thread,
+        bench_barrier_rayon,
+        bench_finish_file,
+        bench_sequential_baseline,
+);
+criterion_main!(barrier_overhead);
+code end
+
+paragraph start
+### 8.4 Criterion configuration rationale
+paragraph end
+
+paragraph start
+- `sample_size = 50`: barrier cycles are cheap (microseconds), so 50 samples
+  yields tight confidence intervals without excessive runtime.
+- `measurement_time = 10s`: sufficient for criterion to auto-calibrate
+  iteration count at sub-microsecond per-file cost.
+- `noise_threshold = 0.05`: Condvar latency varies with OS scheduler load;
+  5% noise floor prevents false regression signals.
+paragraph end
+
+paragraph start
+### 8.5 Iteration structure
+paragraph end
+
+paragraph start
+Each benchmark uses `iter_batched` with `BatchSize::SmallInput`:
+paragraph end
+
+paragraph start
+1. **Setup** (untimed): construct `Arc<BarrierState>` (or `ParallelDeltaApplier`
+   for the finish_file variant), pre-spawn worker threads or build rayon pool.
+2. **Measured**: loop over `file_count` files, each executing one barrier cycle.
+3. **Teardown** (untimed): join threads, drop applier.
+paragraph end
+
+paragraph start
+The rayon pool is built once per parameter point (outside the benchmark
+closure) and reused across iterations via `pool.install(|| ...)`.
+paragraph end
+
+section start
+title start
+9. Batch-drain alternative
+title end
+section end
+
+paragraph start
+If the per-file barrier exceeds the 1% overhead target, a batch-drain
+variant amortises the Condvar cost across N files.
+paragraph end
+
+paragraph start
+### 9.1 Design
+paragraph end
+
+paragraph start
+Instead of flushing after every file, the caller accumulates completed file
+indices and flushes in batches of N:
+paragraph end
+
+code start
+fn batch_flush(
+    applier: &ParallelDeltaApplier,
+    completed: &mut Vec<FileNdx>,
+    batch_size: usize,
+) {
+    if completed.len() >= batch_size {
+        for &ndx in completed.iter() {
+            applier.flush_workers(ndx).unwrap();
+        }
+        completed.clear();
+    }
+}
+code end
+
+paragraph start
+### 9.2 Batch size sweep
+paragraph end
+
+paragraph start
+| Batch size | Expected overhead reduction |
+|------------|----------------------------|
+| 1 (baseline) | 0% - same as per-file flush |
+| 10 | ~10x fewer Condvar waits |
+| 100 | ~100x fewer Condvar waits |
+| 1000 | ~1000x fewer Condvar waits; risks memory pressure from held writers |
+paragraph end
+
+paragraph start
+### 9.3 Bench integration
+paragraph end
+
+paragraph start
+The batch-drain variant is a fifth benchmark group in the same file. It
+sweeps batch_size x worker_count at a fixed file_count of 10K:
+paragraph end
+
+code start
+const BATCH_SIZES: [usize; 4] = [1, 10, 100, 1_000];
+
+fn bench_batch_drain(c: &mut Criterion) {
+    let mut group = c.benchmark_group("batch_drain");
+    for &batch in &BATCH_SIZES {
+        for &workers in &WORKER_COUNTS {
+            group.throughput(Throughput::Elements(10_000));
+            group.bench_with_input(
+                BenchmarkId::new(
+                    "batch_drain",
+                    format!("batch{batch}/{workers}w"),
+                ),
+                &(batch, workers),
+                |b, &(batch, workers)| { /* ... */ },
+            );
+        }
+    }
+    group.finish();
+}
+code end
+
+paragraph start
+### 9.4 Decision criteria
+paragraph end
+
+paragraph start
+Adopt batch-drain if:
+- Per-file barrier overhead exceeds 1% at 8 workers on 10K files, AND
+- Batch size 10 reduces overhead below 0.5%, AND
+- Memory pressure from holding 10 writers concurrently is acceptable
+  (estimated at 10 x buffer_pool_size, typically 10 x 256 KB = 2.5 MB).
+paragraph end
+
+section start
+title start
+10. CI integration
+title end
+section end
+
+paragraph start
+### 10.1 Workflow file
+paragraph end
+
+paragraph start
+`.github/workflows/bench-barrier-overhead.yml`
+paragraph end
+
+paragraph start
+Follows the pattern from `bench-daemon-coldstart.yml` (DIS-8.a) and
+`bench-delete-throughput.yml` (DEL-4.a):
+paragraph end
+
+paragraph start
+- **Triggers**: `workflow_dispatch`, nightly cron (`42 7 * * *` - offset from
+  existing bench cells), and `pull_request` on paths:
+  - `crates/engine/src/concurrent_delta/parallel_apply/**`
+  - `crates/engine/benches/barrier_overhead.rs`
+  - `.github/workflows/bench-barrier-overhead.yml`
+- **Runner**: `ubuntu-latest` (2-core).
+- **Timeout**: 15 minutes job-level.
+- **Status**: non-required (advisory). Does not block PR merge.
+- **Concurrency**: `bench-barrier-overhead-${{ github.ref }}`,
+  `cancel-in-progress: true`.
+paragraph end
+
+paragraph start
+### 10.2 Artifact and summary
+paragraph end
+
+paragraph start
+The workflow uploads the criterion HTML report as a build artifact
+(`criterion-barrier-overhead/`) and emits a step summary table:
+paragraph end
+
+code start
+| Variant | Workers | Files | ns/file | Barrier ns | Overhead % (100us) |
+|---------|---------|-------|---------|------------|-------------------|
+| raw-thread | 8 | 10K | ... | ... | ... |
+| rayon | 8 | 10K | ... | ... | ... |
+| finish_file | 8 | 10K | ... | ... | ... |
+| sequential | 8 | 10K | ... | ... | (baseline) |
+code end
+
+paragraph start
+Extracted via `tools/ci/extract_barrier_bench_summary.sh` from criterion's
+JSON output at `target/criterion/*/new/estimates.json`.
+paragraph end
+
+paragraph start
+### 10.3 Regression detection
+paragraph end
+
+paragraph start
+Criterion's built-in regression detection (`noise_threshold = 0.05`,
+`significance_level = 0.01`) flags regressions. The CI step uses
+`continue-on-error: true` so regressions surface in the summary without
+blocking the PR.
+paragraph end
+
+section start
+title start
+11. Relationship to other tasks
+title end
+section end
+
+paragraph start
+| Task | Relationship |
+|------|-------------|
+| FFB-1 | Option D barrier baked into `finish_file` - the path this bench measures |
+| FFB-2 | Condvar wait protocol in `wait_until_idle` - the primitive under test |
+| FFB-3 | `DecrementGuard` RAII pairing - the decrement side of the barrier |
+| FFB-4 | `SlotEntry` DashMap carrier - the DashMap overhead in finish_file variant |
+| DG-3.c | `DecrementGuard` retype to `Arc<BarrierState>` - current barrier shape |
+| SSC-1 | `registrations_done` atomic + yield-loop fix - prerequisite for concurrent dispatch correctness |
+| PIP-3 | Pipelined verify-write - would benefit from batch-drain if per-file barrier is too expensive |
+paragraph end
+
+section start
+title start
+12. Upstream reference
+title end
+section end
+
+paragraph start
+The upstream C rsync does not use a barrier - it processes files sequentially
+in the generator/receiver pipeline. The barrier is an artefact of the
+parallel delta-apply architecture unique to oc-rsync. There is no upstream
+code path to benchmark against; the sequential baseline (section 5) serves
+as the comparison point.
+paragraph end
+

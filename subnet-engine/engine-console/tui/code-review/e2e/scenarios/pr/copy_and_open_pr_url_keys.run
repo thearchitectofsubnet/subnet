@@ -1,0 +1,34 @@
+title start
+kind: default
+name: copy and open pr url keys (subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/copy_and_open_pr_url_keys.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/copy_and_open_pr_url_keys.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: copy_and_open_pr_url_keys.py
+#!/usr/bin/env python3
+# Covers #1074.
+# Covers #546 follow-up: in PR mode `;y` copies the open PR's URL, and `;o` and `:open-url` hand it to the system
+# opener (a recording fake `open`/`xdg-open`) as a single argument, saying so on the status line.
+from e2e import Scenario, scenario
+
+URL = "https://github.com/octo/demo/pull/1"
+
+
+@scenario
+def main(s: Scenario) -> None:
+    clipboard = s.fake_clipboard()
+    opener = s.fake_opener()
+    tui = s.pr_open()
+
+    tui.keys(";y").wait_for(f"{URL} copied to clipboard")
+    assert clipboard.text() == URL, f";y copied {clipboard.text()!r}, not the PR URL"
+
+    tui.keys(";o").wait_for(f"Opened {URL}")
+    assert opener.urls() == [URL], f";o opened {opener.urls()}, not the PR URL"
+
+    tui.cmd("open-url")
+    assert opener.urls(2) == [URL, URL], f":open-url opened {opener.urls()}, not the PR URL"
+    tui.quit()
+code end

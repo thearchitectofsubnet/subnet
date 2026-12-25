@@ -1,0 +1,9 @@
+title start
+kind: default
+name: long_form_include (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/long_form_include.txt)
+title end
+
+paragraph start
+include *.rs
+paragraph end
+

@@ -1,0 +1,11 @@
+title start
+kind: default
+name: exclude_after_include (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/exclude_after_include.txt)
+title end
+
+paragraph start
++ src/**
++ docs/**
+- *
+paragraph end
+

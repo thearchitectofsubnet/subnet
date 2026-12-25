@@ -1,0 +1,9 @@
+title start
+kind: default
+name: short_protect (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/short_protect.txt)
+title end
+
+paragraph start
+P /important
+paragraph end
+

@@ -1,0 +1,214 @@
+title start
+kind: default
+name: freeipa (subnet-engine/engine-console/server/profiles/kanidm/book/src/sync/freeipa.md)
+title end
+
+chapter start
+title start
+FreeIPA
+title end
+chapter end
+
+paragraph start
+FreeIPA is a popular opensource LDAP and Kerberos provider, aiming to be "Active Directory" for Linux.
+paragraph end
+
+paragraph start
+Kanidm is able to synchronise from FreeIPA for the purposes of coexistence or migration.
+paragraph end
+
+section start
+title start
+Installing the FreeIPA Sync Tool
+title end
+section end
+
+paragraph start
+See [installing the client tools](../installing_client_tools.md). The ipa sync tool is part of the
+[tools container](../installing_client_tools.md#tools-container).
+paragraph end
+
+section start
+title start
+Configure the FreeIPA Sync Tool
+title end
+section end
+
+paragraph start
+The sync tool is a bridge between FreeIPA and Kanidm, meaning that the tool must be configured to communicate to both
+sides.
+paragraph end
+
+paragraph start
+Like other components of Kanidm, the FreeIPA sync tool will read your /etc/kanidm/config if present to understand how to
+connect to Kanidm.
+paragraph end
+
+paragraph start
+The sync tool specific components are configured in its own configuration file.
+paragraph end
+
+code start
+{{#rustdoc_include ../../../examples/kanidm-ipa-sync}}
+code end
+
+paragraph start
+This example is located in
+[examples/kanidm-ipa-sync](https://github.com/kanidm/kanidm/blob/master/examples/kanidm-ipa-sync).
+paragraph end
+
+paragraph start
+In addition to this, you must make some configuration changes to FreeIPA to enable synchronisation.
+paragraph end
+
+paragraph start
+You can find the name of your 389 Directory Server instance with:
+paragraph end
+
+code start
+# Run on the FreeIPA server
+dsctl --list
+> slapd-DEV-KANIDM-COM
+code end
+
+paragraph start
+Using this you can show the current status of the retro changelog plugin to see if you need to change it's
+configuration.
+paragraph end
+
+code start
+# Run on the FreeIPA server
+dsconf <instance name> plugin retro-changelog show
+dsconf slapd-DEV-KANIDM-COM plugin retro-changelog show
+code end
+
+paragraph start
+You must modify the retro changelog plugin to include the full scope of the database suffix so that the sync tool can
+view the changes to the database. Currently dsconf can not modify the include-suffix so you must do this manually.
+paragraph end
+
+paragraph start
+You need to change the `nsslapd-include-suffix` to match your FreeIPA baseDN here. You can access the basedn with:
+paragraph end
+
+code start
+ldapsearch -H ldaps://<IPA SERVER HOSTNAME/IP> -x -b '' -s base namingContexts
+# namingContexts: dc=ipa,dc=dev,dc=kanidm,dc=com
+code end
+
+paragraph start
+You should ignore `cn=changelog` and `o=ipaca` as these are system internal namingContexts. You can then create an
+ldapmodify like the following.
+paragraph end
+
+code start
+{{#rustdoc_include ../../../tools/iam_migrations/freeipa/00config-mod.ldif}}
+code end
+
+paragraph start
+And apply it with:
+paragraph end
+
+code start
+ldapmodify -f change.ldif -H ldaps://<IPA SERVER HOSTNAME/IP> -x -D 'cn=Directory Manager' -W
+# Enter LDAP Password:
+code end
+
+paragraph start
+You must then reboot your FreeIPA server.
+paragraph end
+
+section start
+title start
+Running the Sync Tool Manually
+title end
+section end
+
+paragraph start
+You can perform a dry run with the sync tool manually to check your configurations are correct and that the tool can
+synchronise from FreeIPA.
+paragraph end
+
+code start
+kanidm-ipa-sync [-c /path/to/kanidm/config] -i /path/to/kanidm-ipa-sync -n
+kanidm-ipa-sync -i /etc/kanidm/ipa-sync -n
+code end
+
+paragraph start
+As the sync tool is part of the tools container, you can run this with:
+paragraph end
+
+code start
+docker run --rm -i -t \
+  --user uid:gid \
+  -p 12345:12345 \
+  -v /etc/kanidm/config:/etc/kanidm/config:ro \
+  -v /path/to/kanidm.ca.pem:/path/to/kanidm.ca.pem:ro
+  -v /path/to/ipa-ca.pem:/etc/kanidm/ipa-ca.pem:ro \
+  -v /path/to/ipa-sync:/etc/kanidm/ipa-sync:ro \
+  kanidm/tools:latest \
+  kanidm-ipa-sync -i /etc/kanidm/ipa-sync -
+code end
+
+section start
+title start
+Running the Sync Tool Automatically
+title end
+section end
+
+paragraph start
+The sync tool can be run on a schedule if you configure the `schedule` parameter, and provide the option "--schedule" on
+the cli
+paragraph end
+
+code start
+kanidm-ipa-sync [-c /path/to/kanidm/config] -i /path/to/kanidm-ipa-sync --schedule
+kanidm-ipa-sync -i /etc/kanidm/ipa-sync --schedule
+code end
+
+paragraph start
+As the sync tool is part of the tools container, you can run this with:
+paragraph end
+
+code start
+docker run --name kanidm-ipa-sync \
+  --user uid:gid \
+  -p 12345:12345 \
+  -v /etc/kanidm/config:/etc/kanidm/config:ro \
+  -v /path/to/kanidm.ca.pem:/path/to/kanidm.ca.pem:ro
+  -v /path/to/ipa-ca.pem:/etc/kanidm/ipa-ca.pem:ro \
+  -v /path/to/ipa-sync:/etc/kanidm/ipa-sync:ro \
+  kanidm/tools:latest \
+  kanidm-ipa-sync -i /etc/kanidm/ipa-sync --schedule
+code end
+
+section start
+title start
+Monitoring the Sync Tool
+title end
+section end
+
+paragraph start
+When running in schedule mode, you may wish to monitor the sync tool for failures. Since failures block the sync
+process, this is important to ensuring a smooth and reliable synchronisation process.
+paragraph end
+
+paragraph start
+You can configure a status listener that can be monitored via tcp with the parameter `status_bind`.
+paragraph end
+
+paragraph start
+An example of monitoring this with netcat is:
+paragraph end
+
+code start
+# status_bind = "[::1]:12345"
+# nc ::1 12345
+Ok
+code end
+
+paragraph start
+It's important to note no details are revealed via the status socket, and is purely for Ok or Err status of the last
+sync. This status socket is suitable for monitoring from tools such as Nagios.
+paragraph end
+

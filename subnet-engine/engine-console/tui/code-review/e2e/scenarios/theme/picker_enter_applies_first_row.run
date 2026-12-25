@@ -1,0 +1,24 @@
+title start
+kind: default
+name: picker enter applies first row (subnet-engine/engine-console/tui/code-review/e2e/scenarios/theme/picker_enter_applies_first_row.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/theme/picker_enter_applies_first_row.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: picker_enter_applies_first_row.py
+#!/usr/bin/env python3
+# Covers #901: `:theme` then Enter without moving must apply the selected (first) row. Baseline only announced it
+# ("Theme: dark") and kept the running theme. Start on --theme light; first picker row is `dark`.
+from e2e import Scenario, scenario
+
+
+@scenario
+def main(s: Scenario) -> None:
+    tui = s.open("--theme", "light", "-r", "HEAD~2..HEAD").wait_for("Files · 0/8").keys("Escape")
+    base = tui.colors_hash(1, (3, 30))
+    tui.cmd("theme").wait_for("Switch Theme")
+    tui.keys("Enter").wait_gone("Switch Theme").wait_for(r"Theme: dark \(this session").settle()
+    assert tui.colors_hash(1, (3, 30)) != base, "Enter on the first picker row did not apply that theme"
+    tui.quit()
+code end

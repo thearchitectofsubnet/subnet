@@ -1,0 +1,9 @@
+title start
+kind: default
+name: basic_exclude (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/basic_exclude.txt)
+title end
+
+paragraph start
+- *.log
+paragraph end
+

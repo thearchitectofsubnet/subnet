@@ -1,0 +1,104 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/cli/file-sync/crates/transfer/README.md)
+title end
+
+chapter start
+title start
+transfer
+title end
+chapter end
+
+paragraph start
+Server-side transfer coordination between sender, receiver, and generator roles.
+paragraph end
+
+section start
+title start
+Purpose
+title end
+section end
+
+paragraph start
+`transfer` provides the `--server` mode entry points, implementing the rsync
+delta transfer algorithm with full protocol 32 compatibility. It orchestrates
+the pipeline of protocol phases - handshake, setup, multiplex activation, and
+role-based transfer - while overlapping network I/O with disk operations for
+maximum throughput.
+paragraph end
+
+section start
+title start
+Key Public Types
+title end
+section end
+
+paragraph start
+- `GeneratorContext` - sender/generator role: walks file tree, sends file list,
+  generates and transmits delta streams
+- `ReceiverContext` - receiver role: receives file list, produces signatures,
+  applies deltas, commits metadata
+- `ServerRole` - enum selecting generator or receiver mode
+- `TransferConfig` / `TransferConfigBuilder` - transfer parameter assembly
+- `DiskCommitChannel` - SPSC channel decoupling network receives from disk writes
+- `Pipeline` - bounded-concurrency request pipeline overlapping I/O with processing
+- `TokenReader` / `TokenBuffer` - delta token stream decoding
+paragraph end
+
+section start
+title start
+Architecture
+title end
+section end
+
+code start
+Handshake -> Protocol Setup -> Multiplex Activation -> Role Dispatch
+                                                        |
+                                          Generator (sender) or Receiver
+code end
+
+section start
+title start
+Dependencies (upstream)
+title end
+section end
+
+paragraph start
+`protocol`, `metadata`, `engine`, `signature`, `filters`, `compress`,
+`logging`, `fast_io`, `checksums`
+paragraph end
+
+section start
+title start
+Dependents (downstream)
+title end
+section end
+
+paragraph start
+`core`
+paragraph end
+
+section start
+title start
+Features
+title end
+section end
+
+paragraph start
+- `io_uring` / `iocp` - async I/O forwarded to `fast_io`
+- `zstd` / `lz4` / `zlib-ng` - compression codec selection
+- `incremental-flist` - incremental file list processing (INC_RECURSE)
+- `iconv` - filename charset transcoding
+paragraph end
+
+section start
+title start
+Platform Notes
+title end
+section end
+
+paragraph start
+- Unix: `O_NOATIME` for source file opens, `openat` for temp-file sandbox
+- macOS: `apple-fs` for clonefile during local operations
+paragraph end
+

@@ -1,0 +1,24 @@
+title start
+kind: default
+name: session has without session fails (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/session_has_without_session_fails.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/session_has_without_session_fails.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: session_has_without_session_fails.py
+#!/usr/bin/env python3
+# Runner self-test (expect PASS): session_has() with no saved session at all raises (a `not session_has(...)` would
+# otherwise pass without checking anything); allow_missing=True opts out. The parsed accessors fail too.
+from e2e import Scenario, must_fail, scenario
+
+EXPECTED = "PASS"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    must_fail(lambda: s.session_has("anything"), "session_has passed with no saved session")
+    assert not s.session_has("anything", allow_missing=True)
+    must_fail(s.session_comments, "session_comments passed with no saved session")
+    must_fail(lambda: s.session_reviewed("a.txt"), "session_reviewed passed with no saved session")
+code end

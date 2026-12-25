@@ -1,0 +1,9 @@
+title start
+kind: default
+name: merge_directive (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/merge_directive.txt)
+title end
+
+paragraph start
+. .rsync-filter
+paragraph end
+

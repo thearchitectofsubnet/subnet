@@ -1,0 +1,11 @@
+title start
+kind: default
+name: crlf_line_endings (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/crlf_line_endings.txt)
+title end
+
+paragraph start
++ *.rs
+- *.tmp
++ /src/
+paragraph end
+

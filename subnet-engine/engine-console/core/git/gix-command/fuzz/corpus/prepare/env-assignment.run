@@ -1,0 +1,9 @@
+title start
+kind: default
+name: env-assignment (subnet-engine/engine-console/core/git/gix-command/fuzz/corpus/prepare/env-assignment.txt)
+title end
+
+paragraph start
+PATH= echo hi
+paragraph end
+

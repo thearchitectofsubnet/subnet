@@ -1,0 +1,658 @@
+title start
+kind: default
+name: gitmerge-2024.marp (subnet-engine/engine-console/core/git/etc/speak/gitmerge-2024.marp.md)
+title end
+
+paragraph start
+---
+marp: true
+theme: gaia
+_class: lead
+paginate: false
+backgroundColor: white
+---
+paragraph end
+
+paragraph start
+<style>
+  :root {
+    --color-foreground: #333;
+    --color-highlight: #dea584;
+  }
+  a {
+    --color-highlight: #aaa;
+  }
+</style>
+paragraph end
+
+chapter start
+title start
+**Gitoxide**
+title end
+chapter end
+
+paragraph start
+**What it is, and isn't**
+paragraph end
+
+paragraph start
+https://github.com/Byron/gitoxide
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!-- _class: lead -->
+paragraph end
+
+chapter start
+title start
+**Gitoxide**
+title end
+chapter end
+
+paragraph start
+**(and wants to be)**
+paragraph end
+
+paragraph start
+https://github.com/Byron/gitoxide
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+![bg 80% sepia right](https://www.svgrepo.com/show/484850/traffic-sign-stop.svg)
+paragraph end
+
+chapter start
+title start
+Terms
+title end
+chapter end
+
+paragraph start
+* `git2` - A Rust crate :heart: binding to `libgit2` 
+* `libgit2` 
+    * needs no introduction 🙇‍♂️
+* Git - the mothership :ship:
+    * `libgit-rs` - a Rust crate binding to `libgit.a`
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!-- _class: "lead" -->
+paragraph end
+
+chapter start
+title start
+**Gitoxide**
+title end
+chapter end
+
+paragraph start
+### **is**
+paragraph end
+
+paragraph start
+**the high-performance Rust crate that acts like Git would**
+paragraph end
+
+paragraph start
+<!-- benefits clients, no need to re-implement stuff users expect from you -->
+<!-- respect configuration, but allow overrides -->
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!-- _class: "lead" -->
+paragraph end
+
+chapter start
+title start
+**Gitoxide**
+title end
+chapter end
+
+paragraph start
+### **is**
+paragraph end
+
+paragraph start
+**the binaries `gix` and `ein`**
+paragraph end
+
+paragraph start
+<!-- `gix` dev tool, `ein` client + tooling -->
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!-- _class: "lead" -->
+paragraph end
+
+chapter start
+title start
+**`Gi`to`x`ide**
+title end
+chapter end
+
+paragraph start
+### **isn't**
+paragraph end
+
+paragraph start
+**a Git replica**
+paragraph end
+
+paragraph start
+<!-- `gix` will never be `git`, never stable, won't mimmick it -->
+<!-- But `gitoxide` should be versatile enough to implement the majority of Git -->
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!-- _class: "lead" -->
+paragraph end
+
+chapter start
+title start
+**Gitoxide**
+title end
+chapter end
+
+paragraph start
+### **isn't**
+paragraph end
+
+paragraph start
+**always quite as easy-to-use as `git2`**
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!-- _class: "lead" -->
+paragraph end
+
+chapter start
+title start
+**Gitoxide**
+title end
+chapter end
+
+paragraph start
+### **isn't**
+paragraph end
+
+paragraph start
+**usable from any other language but Rust**
+paragraph end
+
+paragraph start
+<!-- in great contrast to `git2`  -->
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+<!-- _class: "lead" -->
+paragraph end
+
+chapter start
+title start
+**Gitoxide**
+title end
+chapter end
+
+paragraph start
+### **isn't**
+paragraph end
+
+paragraph start
+**stable (yet)**
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+Aspirations of **Gitoxide** :star:
+title end
+chapter end
+
+paragraph start
+* be the go-to Git library for anyone, usable from any language
+* be the best choice for large monorepos
+* power an entire Git forge
+  * most-efficient on server 
+* be the first with new (experimental) Git features 
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+Who uses **Gitoxide** :zany_face:
+title end
+chapter end
+
+paragraph start
+<!-- disclaimer: not entirely just yet, still `git2` in there -->
+paragraph end
+
+paragraph start
+* Cargo
+* rustsec & cargo-deny
+* starship
+* OneFetch
+* `jj`
+* Sapling
+* GitButler 
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+Why would you use **Gitoxide** :question:
+title end
+chapter end
+
+paragraph start
+- new project with Git integration, `gitoxide` features suffice
+    * or you want to contribute what's missing
+    * and you can figure out how to use it (`gix::Repository`)
+* need Git-level repository compatbility
+* need to read from untrusted repositories
+* need next-level performance and fearless concurrency
+* you deal with massive monorepos
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+**Gitoxide** includes
+title end
+chapter end
+
+paragraph start
+- read & write thread-safe & lock-free object database
+    * decode and encode all object types
+      * *also step-wise*
+* read + write ref-database
+* lossless git-config reading and writing
+* read and write index
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+**Gitoxide** includes
+title end
+chapter end
+
+paragraph start
+- .gitignore (with *precious* files) & .gitattributes
+* pathspecs: `/**hello.*`
+* revspecs: `@~1` 
+* refspecs: `refs/heads/*:refs/remotes/origin/*`
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+**Gitoxide** includes
+title end
+chapter end
+
+paragraph start
+- read commit-graphs and use them for traversals
+   * describe commit
+   * find merge-base
+   * perform fetch negotiations
+* rev-parse
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+**Gitoxide** includes
+title end
+chapter end
+
+paragraph start
+- diff
+    - tree-tree
+    - index-worktree
+    - (*missing*: tree-index)
+* find untracked files/classify worktree
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+**Gitoxide** includes
+title end
+chapter end
+
+paragraph start
+- (shallow) fetch 
+   - ssh
+   - http/https
+   - git-native
+* first checkout after fetch
+   - with built-in filters
+   - with custom filters (all protocols)
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+![bg](https://github.com/user-attachments/assets/ad337f05-dc5a-427d-bc25-923911280712)
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+paragraph start
+![bg](https://github.com/user-attachments/assets/6eb59416-4f93-4ffa-b22c-8299a3cd2680)
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+**Gitoxide** lacks
+title end
+chapter end
+
+paragraph start
+- *full* status (tree-index diff missing)
+* commit (index-add, index-to-tree)
+* merge (blob-diff works🎉, but WIP)
+* push (but can build packs by object-copy)
+* rebase
+* cherry-pick
+* reset/checkout
+* blame (but [WIP](https://github.com/Byron/gitoxide/pull/1453))
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+Principles during Development
+title end
+chapter end
+
+section start
+title start
+**Correctness**
+title end
+section end
+
+paragraph start
+* baseline tests with Git where possible
+* fence-post tests (at least)
+* leave notes and TODOs if corners were cut
+* fuzzing of parsers
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+chapter start
+title start
+Principles during Development
+title end
+chapter end
+
+section start
+title start
+**Performance**
+title end
+section end
+
+paragraph start
+* be mindful about allocations
+* stepwise computation when feasible
+* optional multi-threading where possible 
+paragraph end
+
+paragraph start
+--- 
+paragraph end
+
+chapter start
+title start
+Principles during Development
+title end
+chapter end
+
+section start
+title start
+**Everything Else**
+title end
+section end
+
+paragraph start
+- progress-reporting and are interrupt-handling
+* easy-to-use API without hiding any knob
+* `async`-support for networked IO
+* [exhaustive docs](https://docs.rs/gix/latest/gix/)
+* **Security**
+  - by Eliah Kagan (and sponsored by the **Radicle Foundation**)
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Bonus Round: API still needs improvements
+title end
+section end
+
+paragraph start
+Real world code written by a real API user, courtesy of GitButler.
+paragraph end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Bonus Round: API still needs improvements
+title end
+section end
+
+paragraph start
+### **git2**
+paragraph end
+
+code start
+#[tauri::command(async)]
+pub fn git_clone_repository(repository_url: &str, target_dir: &Path) -> Result<(), Error> {
+  git2::Repository::clone(repository_url, target_dir).context("Cloning failed")?;
+  Ok(())
+}
+code end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Bonus Round: API still needs improvements
+title end
+section end
+
+paragraph start
+### **Gitoxide**
+paragraph end
+
+code start
+#[tauri::command(async)]
+pub fn git_clone_repository(repository_url: &str, target_dir: &Path) -> Result<(), Error> {
+    let url =
+        gix::url::parse(repository_url).context("Failed to parse repository URL")?;
+    let should_interrupt = AtomicBool::new(false);
+    let mut prepared_clone =
+        gix::prepare_clone(url, target_dir).context("Failed to prepare clone")?;
+    let (mut prepared_checkout, _) = prepared_clone
+        .fetch_then_checkout(Discard, &should_interrupt)
+        .context("Failed to fetch")?;
+    let should_interrupt = AtomicBool::new(false);
+    prepared_checkout
+        .main_worktree(Discard, &should_interrupt)
+        .context("Failed to checkout main worktree")?;
+    Ok(())
+}
+code end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Bonus Round: API still needs improvements
+title end
+section end
+
+paragraph start
+### **Gitoxide** - less noisy
+paragraph end
+
+code start
+#[tauri::command(async)]
+pub fn git_clone_repository(repository_url: &str, target_dir: &Path) -> Result<(), Error> {
+    let url = gix::url::parse(repository_url).map_err(anyhow::Error::from)?;
+    let should_interrupt = AtomicBool::new(false);
+
+    let (mut checkout, _outcome) = gix::prepare_clone(url, target_dir)
+        .map_err(anyhow::Error::from)?
+        .fetch_then_checkout(Discard, &should_interrupt)
+        .map_err(anyhow::Error::from)?;
+    checkout
+        .main_worktree(Discard, &should_interrupt)
+        .map_err(anyhow::Error::from)?;
+    Ok(())
+}
+code end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Bonus Round: API still needs improvements
+title end
+section end
+
+paragraph start
+### **Gitoxide** - *even* less noisy
+paragraph end
+
+code start
+#[tauri::command(async)]
+pub fn git_clone_repository(repository_url: &str, target_dir: &Path) -> Result<(), UnmarkedError> {
+    let should_interrupt = AtomicBool::new(false);
+
+    gix::prepare_clone(repository_url, target_dir)?
+        .fetch_then_checkout(gix::progress::Discard, &should_interrupt)
+        .map(|(checkout, _outcome)| checkout)?
+        .main_worktree(gix::progress::Discard, &should_interrupt)?;
+    Ok(())
+}
+code end
+
+paragraph start
+---
+paragraph end
+
+section start
+title start
+Bonus Round: API still needs improvements
+title end
+section end
+
+paragraph start
+### Comparison
+paragraph end
+
+code start
+#[tauri::command(async)]
+pub fn git_clone_repository(repository_url: &str, target_dir: &Path) -> Result<(), Error> {
+  git2::Repository::clone(repository_url, target_dir).context("Cloning failed")?;
+  Ok(())
+}
+code end
+
+code start
+#[tauri::command(async)]
+pub fn git_clone_repository(repository_url: &str, target_dir: &Path) -> Result<(), UnmarkedError> {
+    let should_interrupt = AtomicBool::new(false);
+
+    gix::prepare_clone(repository_url, target_dir)?
+        .fetch_then_checkout(gix::progress::Discard, &should_interrupt)
+        .map(|(checkout, _outcome)| checkout)?
+        .main_worktree(gix::progress::Discard, &should_interrupt)?;
+    Ok(())
+}
+code end
+

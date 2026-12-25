@@ -1,0 +1,12 @@
+title start
+kind: default
+name: slash-and-excludes (subnet-engine/engine-console/core/git/gix-ignore/fuzz/corpus/ignore/slash-and-excludes.txt)
+title end
+
+paragraph start
+# a lone slash does nothing
+/
+# a file that was never ignored to begin
+!file
+paragraph end
+

@@ -1,0 +1,114 @@
+title start
+kind: default
+name: freebsd (subnet-engine/engine-console/server/profiles/kanidm/book/src/integrations/pam_and_nsswitch/freebsd.md)
+title end
+
+chapter start
+title start
+FreeBSD
+title end
+chapter end
+
+section start
+title start
+Nsswitch
+title end
+section end
+
+paragraph start
+Unlike Linux, FreeBSD requires you to change `compat` to `files` in `/etc/nsswitch.conf`.
+paragraph end
+
+code start
+group: kanidm files
+passwd: kanidm files
+code end
+
+section start
+title start
+PAM
+title end
+section end
+
+paragraph start
+Backup your PAM files:
+paragraph end
+
+code start
+cp -a /etc/pam.d /root/pam.d.backup
+code end
+
+code start
+# /etc/pam.d/common
+# auth
+auth            required        /usr/local/lib/libpam_kanidm.so try_first_pass
+
+# account
+account         required        pam_login_access.so
+account         required        /usr/local/lib/libpam_kanidm.so
+
+# session
+session         required        /usr/local/lib/libpam_kanidm.so
+
+# password
+password        required        pam_unix.so             no_warn try_first_pass
+# Password changes via pam_kanidm.so are not yet supported.
+# password        required        /usr/local/lib/libpam_kanidm.so             no_warn try_first_pass
+code end
+
+code start
+# /etc/pam.d/system
+
+# auth
+auth            include         common
+
+# account
+account         include         common
+
+# session
+session         required        pam_lastlog.so          no_fail
+session         required        pam_xdg.so
+session         include         common
+
+# password
+password          include         common
+code end
+
+code start
+# /etc/pam.d/sshd
+
+# auth
+auth            include         common
+
+# account
+account         required        pam_nologin.so
+account         include         common
+
+# session
+session         include         common
+
+# password
+password          include         common
+code end
+
+paragraph start
+### Optional
+paragraph end
+
+code start
+# /etc/pam.d/atrun
+
+# Note well: enabling pam_nologin for atrun will currently result
+# in jobs discarded, not just delayed, during a no-login period.
+
+# account         required        pam_nologin.so
+account         include         common
+code end
+
+code start
+# /etc/pam.d/cron
+
+account         required        pam_nologin.so
+account         include         common
+code end
+

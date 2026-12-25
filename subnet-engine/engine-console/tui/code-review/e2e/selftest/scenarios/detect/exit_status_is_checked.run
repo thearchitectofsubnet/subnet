@@ -1,0 +1,25 @@
+title start
+kind: default
+name: exit status is checked (subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/exit_status_is_checked.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/selftest/scenarios/detect/exit_status_is_checked.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: exit_status_is_checked.py
+#!/usr/bin/env python3
+# Runner self-test (expect PASS): wait_exit verifies the exit status (default 0); a crash is not "exited fine".
+from e2e import Scenario, must_fail, scenario
+
+EXPECTED = "PASS"  # asserted by e2e/selftest/run.py
+
+
+@scenario
+def main(s: Scenario) -> None:
+    tui = s.start_cmd(["sh", "-c", "exit 3"])
+    must_fail(lambda: tui.wait_exit(5), "wait_exit accepted status 3 as success")
+    tui.wait_exit(5, 3)  # the expected status passes
+    tui.wait_exit(5, "any")
+    ok = s.start_cmd(["sh", "-c", "exit 0"], name=s.name + "_ok")
+    ok.wait_exit(5)
+code end

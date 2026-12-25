@@ -1,0 +1,9 @@
+title start
+kind: default
+name: short_hide (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/short_hide.txt)
+title end
+
+paragraph start
+H *.bak
+paragraph end
+

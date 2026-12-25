@@ -1,0 +1,27 @@
+title start
+kind: default
+name: selector long title fills width (subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/selector_long_title_fills_width.py)
+title end
+paragraph start
+subnet-engine/engine-console/tui/code-review/e2e/scenarios/pr/selector_long_title_fills_width.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: selector_long_title_fills_width.py
+#!/usr/bin/env python3
+# The Pull Requests tab capped titles at 60 cells, so on a wide terminal each row ended mid-screen and a longer
+# title was cut with room to spare. At 200 columns the whole title must show, followed by its author.
+import re
+
+from e2e import Scenario, repos, scenario
+
+TITLE = "Resolve revision ranges oldest-first and quote the user's revset in every error message"
+
+
+@scenario
+def main(s: Scenario) -> None:
+    repo = repos.pr_repo(s.dir / "repo")
+    tui = s.start(cwd=repo, cols=200, env={"E2E_VARIANT": "long_title"})
+    tui.wait_for("Pull Requests").settle().keys("Tab").wait_for("#1 ")
+    tui.expect(re.escape(TITLE) + " +alice", 2)  # else: the title was cut although the row had room
+    tui.quit()
+code end

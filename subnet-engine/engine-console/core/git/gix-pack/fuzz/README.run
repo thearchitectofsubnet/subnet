@@ -1,0 +1,72 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/core/git/gix-pack/fuzz/README.md)
+title end
+
+chapter start
+title start
+Fuzz Testing
+title end
+chapter end
+
+paragraph start
+This directory contains fuzz tests for `gix-pack` using [cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html).
+paragraph end
+
+section start
+title start
+Running Fuzz Tests
+title end
+section end
+
+paragraph start
+### Prerequisites
+- Nightly Rust toolchain: `rustup install nightly`
+- cargo-fuzz: `cargo install cargo-fuzz`
+paragraph end
+
+paragraph start
+### Targets
+- `data_file`: exercises `.pack` parsing, checksum verification, entry lookup, and entry decoding.
+- `index_file`: exercises `.idx` parsing, checksum verification, lookups, prefix lookups, and iteration.
+- `multi_index_file`: exercises multi-pack-index parsing, checksum verification, lookups, prefix lookups, and iteration.
+paragraph end
+
+paragraph start
+### Running a specific target
+paragraph end
+
+code start
+cargo +nightly fuzz run data_file -- -max_total_time=60
+cargo +nightly fuzz run index_file -- -max_total_time=60
+cargo +nightly fuzz run multi_index_file -- -max_total_time=60
+code end
+
+paragraph start
+### Running all targets
+paragraph end
+
+code start
+for target in data_file index_file multi_index_file; do
+    cargo +nightly fuzz run "$target" -- -max_total_time=60
+done
+code end
+
+section start
+title start
+Artifact Reproducers
+title end
+section end
+
+paragraph start
+The `artifacts/<target>` directories contain minimized reproducer inputs produced by libFuzzer or Google OSS-Fuzz.
+paragraph end
+
+paragraph start
+The integration test module `fuzzed` reads every regular file in the populated artifact directories and runs it through the parser under test. This lets `cargo test -p gix-pack fuzzed` reproduce known fuzz failures without starting a fuzzing session.
+paragraph end
+
+paragraph start
+When OSS-Fuzz reports a new failure, place the minimized testcase in the matching `artifacts/<target>` directory, then run `cargo test -p gix-pack fuzzed`. To confirm it against the original harness, run `cargo fuzz run <target> artifacts/<target>/<reproducer>` from this directory.
+paragraph end
+

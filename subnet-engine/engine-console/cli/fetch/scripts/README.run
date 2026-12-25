@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/fetch/scripts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ci-windows.run - converted from ci-windows.sh
+ci.run - converted from ci.ps1
+generate_attributions.run - converted from generate_attributions.py
+test-cli-sandbox.run - converted from test-cli-sandbox.sh
+list end

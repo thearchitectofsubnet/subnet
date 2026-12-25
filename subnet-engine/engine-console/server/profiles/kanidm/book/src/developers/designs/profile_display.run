@@ -1,0 +1,227 @@
+title start
+kind: default
+name: profile_display (subnet-engine/engine-console/server/profiles/kanidm/book/src/developers/designs/profile_display.md)
+title end
+
+section start
+title start
+User Settings Display Web UI
+title end
+section end
+
+paragraph start
+We need a usable centralized location for users to view and manage their own user settings. User settings do not envelop
+credentials, these have their own flow as they are also used in user setup.
+paragraph end
+
+paragraph start
+- Writing new values requires a writable session -> we will make the user reauthenticate to obtain a temporary
+  profile-update-token when they want to update their user settings.
+- The UI must display and make editable the following categories:
+  - user attributes
+  - user ssh public-keys
+- The UI must display:
+  - user credential status as per [credential-display.rst](credential-display.rst)
+  - user groups
+paragraph end
+
+paragraph start
+### User attributes
+paragraph end
+
+paragraph start
+These consist of:
+paragraph end
+
+paragraph start
+- username
+- displayname
+- legal name
+- email address
+paragraph end
+
+paragraph start
+Future attributes we intend to add:
+paragraph end
+
+paragraph start
+- profile picture
+- zoneinfo/timezone
+- locale/preferred language
+- address
+- phone number
+paragraph end
+
+paragraph start
+#### Displaying attributes
+paragraph end
+
+paragraph start
+Attributes should be displayed with
+paragraph end
+
+paragraph start
+- their descriptive name with tooltips or links if the name may be confusing to non IT people.
+- their current value OR if not set: some clear indication that the attribute is not set.
+- A method to edit the attribute if it is editable
+paragraph end
+
+paragraph start
+#### Editing attributes
+paragraph end
+
+paragraph start
+Users must be able to edit attributes individually. Users should be able to see their changes before saving them. E.g.
+via a popup that shows the old vs new value asking to confirm.
+paragraph end
+
+paragraph start
+#### TODO: Personal Identifiable Information attributes (currently we don't have these attributes)
+paragraph end
+
+paragraph start
+Certain information should not be displayed in the UI without reauthentication:
+paragraph end
+
+paragraph start
+- addresses
+- phone numbers
+- personal emails
+- birthdate
+paragraph end
+
+paragraph start
+### SSH public keys
+paragraph end
+
+paragraph start
+Ssh public key entries in Kanidm consist of a:
+paragraph end
+
+paragraph start
+- label : practically the ID of the key in kanidm
+- value : the public key
+paragraph end
+
+paragraph start
+A user may want to change their laptop ssh key by updating the value while keeping the label the same. // TODO: Should a
+user be allowed to relabel their kanidm ssh keys ?
+paragraph end
+
+paragraph start
+#### Displaying ssh keys
+paragraph end
+
+paragraph start
+Due to their long length they should be line-wrapped into a text field so the entirety is visible when shown. To reduce
+visible clutter and inconsistent spacing we will put the values into collapsible elements.
+paragraph end
+
+paragraph start
+These collapsed elements must include:
+paragraph end
+
+paragraph start
+- label
+- value's key type (ECDSA, rsa, etc..) and may include:
+- value's comment, truncated to some max length
+paragraph end
+
+paragraph start
+#### Editing keys
+paragraph end
+
+paragraph start
+When editing keys users must be able to add keys, remove keys and update individual key values. Each action will be
+committed immediately, thus proper prompts and icons indicating this must be shown (like a floppy disk save icon ?)
+paragraph end
+
+paragraph start
+### Credential status
+paragraph end
+
+paragraph start
+Described in [credential-display.rst](credential-display.rst) Must inform the user of the credential update/reset page,
+since it is very related and might be what they were looking for instead.
+paragraph end
+
+paragraph start
+### User groups
+paragraph end
+
+paragraph start
+Mostly a technical piece of info, should not be in direct view to avoid confusing users. Could be displayed in tree
+form.
+paragraph end
+
+paragraph start
+### User profile HTML Structure
+paragraph end
+
+paragraph start
+To keep things organised each category will be their own page with a subnavigation bar to navigate between them. Since
+htmx cannot (without extensions) swap new scripts into the <head> on swap during boosted navigation, we must do
+non-boosted navigation to our profile page OR enable some htmx extension library.
+paragraph end
+
+paragraph start
+The same htmx limitation means that all JS for every profile categories must be loaded on all profile categories.
+Because want to use htmx to swap out content on form submission or page navigation to represent the new state as this is
+more efficient than triggering the client to do a redirect.
+paragraph end
+
+paragraph start
+Every category will get their own Askama template which requires the relevant fields described for each category above.
+And example would be
+paragraph end
+
+code start
+<!-- /profile_templates/ssh_keys_partial.html -->
+
+<!-- TODO: Depending on how we model modifiability of ssh keys this may change -->
+
+(% for ssh_key in ssh_keys %)
+<!-- Display ssh_key properties with respect to this doc -->
+(% if ssh_key_is_modifiable %)
+<!-- more clicky buttons to enable modification/deletion -->
+(% endif %) (% endfor %) (% if ssh_key_is_modifiable %)
+<!-- Add ssh_key button -->
+(% endif %)
+code end
+
+code start
+// ../static/profile.js -->
+
+// Magically gets called on page load and swaps
+function onProfileSshKeysSwapped() {
+  // Do implementation things like attaching event listeners
+}
+
+window.onload = function () {
+  // Event triggered by HTMX because we supply a HxTrigger response header when loading this profile category.
+  document.body.addEventListener("profileSshKeysSwapped", () => {
+    onProfileSshKeysSwapped();
+  });
+};
+code end
+
+code start
+#[derive(Template,WebTemplate)]
+#[template(path = "profile_templates/ssh_keys_partial.html")]
+struct SshKeysPartialView {
+    ssh_keys: Vec<SCIMSshKey>, // TODO: Use correct type
+    modifiable_state: SshKeysModifiabilityThing // ?
+}
+
+fn view_ssh_keys(...) {
+    // ...
+
+    let ssh_keys_swapped_trigger = HxResponseTrigger::after_swap([HxEvent::from(KanidmHxEventName::ProfileSshKeysSwapped)]);
+    Ok((
+        ssh_keys_swapped_trigger,
+        HxPushUrl("/ui/profile/ssh_keys".to_string()),
+        HtmlTemplate(SshKeysPartialView { ssh_keys,  })
+    ).into_response())
+}
+code end
+

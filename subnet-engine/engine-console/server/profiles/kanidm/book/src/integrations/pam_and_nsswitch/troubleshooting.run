@@ -1,0 +1,237 @@
+title start
+kind: default
+name: troubleshooting (subnet-engine/engine-console/server/profiles/kanidm/book/src/integrations/pam_and_nsswitch/troubleshooting.md)
+title end
+
+chapter start
+title start
+Troubleshooting PAM/nsswitch
+title end
+chapter end
+
+section start
+title start
+Check POSIX-status of Group and Configuration
+title end
+section end
+
+paragraph start
+If authentication is failing via PAM, make sure that you enabled the Kanidm provider and that a list of valid groups is
+configured in `/etc/kanidm/unixd`. The `[kanidm]` line is important!
+paragraph end
+
+paragraph start
+You can check the provider status, the second line is only shown if enabled:
+paragraph end
+
+code start
+> kanidm-unix status
+system: online
+Kanidm: online
+code end
+
+paragraph start
+Example of a minimum `/etc/kanidm/unixd` config:
+paragraph end
+
+code start
+[kanidm]
+pam_allowed_login_groups = ["example_group"]
+code end
+
+paragraph start
+Check the status of the group with `kanidm group posix show example_group`. If you get something similar to the
+following example:
+paragraph end
+
+code start
+> kanidm group posix show example_group
+Using cached token for name idm_admin
+Error -> Http(500, Some(InvalidAccountState("Missing class: account && posixaccount OR group && posixgroup")),
+    "b71f137e-39f3-4368-9e58-21d26671ae24")
+code end
+
+paragraph start
+POSIX-enable the group with `kanidm group posix set example_group`. You should get a result similar to this when you
+search for your group name:
+paragraph end
+
+code start
+> kanidm group posix show example_group
+[ spn: example_group@kanidm.example.com, gidnumber: 3443347205 name: example_group, uuid: b71f137e-39f3-4368-9e58-21d26671ae24 ]
+code end
+
+paragraph start
+Also, ensure the target user is in the group by running:
+paragraph end
+
+code start
+>  kanidm group list-members example_group
+code end
+
+section start
+title start
+Increase Logging
+title end
+section end
+
+paragraph start
+For the unixd daemon, you can increase the logging with:
+paragraph end
+
+code start
+systemctl edit kanidm-unixd.service
+code end
+
+paragraph start
+And add the lines:
+paragraph end
+
+code start
+[Service]
+Environment="RUST_LOG=kanidm=debug"
+code end
+
+paragraph start
+Then restart the kanidm-unixd.service.
+paragraph end
+
+paragraph start
+The same pattern is true for the kanidm-unixd-tasks.service daemon.
+paragraph end
+
+paragraph start
+To debug the pam module interactions add `debug` to the module arguments such as:
+paragraph end
+
+code start
+auth sufficient pam_kanidm.so debug
+code end
+
+section start
+title start
+Check the Socket Permissions
+title end
+section end
+
+paragraph start
+Check that the `/var/run/kanidm-unixd/sock` has permissions mode 777, and that non-root readers can see it with ls or
+other tools.
+paragraph end
+
+paragraph start
+Ensure that `/var/run/kanidm-unixd/task_sock` has permissions mode 700, and that it is owned by the kanidm unixd process
+user.
+paragraph end
+
+section start
+title start
+Verify that You Can Access the Kanidm Server
+title end
+section end
+
+paragraph start
+You can check this with the client tools:
+paragraph end
+
+code start
+kanidm self whoami --name anonymous
+code end
+
+section start
+title start
+Ensure the Libraries are Correct
+title end
+section end
+
+paragraph start
+You should have:
+paragraph end
+
+code start
+/usr/lib64/libnss_kanidm.so.2
+/usr/lib64/security/pam_kanidm.so
+code end
+
+paragraph start
+The exact path _may_ change depending on your distribution, `pam_unixd.so` should be co-located with pam_kanidm.so. Look
+for it with the find command:
+paragraph end
+
+code start
+find /usr/ -name 'pam_unix.so'
+code end
+
+paragraph start
+For example, on a Debian machine, it's located in `/usr/lib/x86_64-linux-gnu/security/`.
+paragraph end
+
+section start
+title start
+Increase Connection Timeout
+title end
+section end
+
+paragraph start
+In some high-latency environments, you may need to increase the connection timeout. We set this low to improve response
+on LANs, but over the internet this may need to be increased. By increasing the conn_timeout, you will be able to
+operate on higher latency links, but some operations may take longer to complete causing a degree of latency.
+paragraph end
+
+paragraph start
+By increasing the cache_timeout, you will need to refresh less often, but it may result in an account lockout or group
+change until cache_timeout takes effect. Note that this has security implications:
+paragraph end
+
+code start
+# /etc/kanidm/unixd
+# Seconds
+conn_timeout = 8
+# Cache timeout
+cache_timeout = 60
+code end
+
+section start
+title start
+Invalidate or Clear the Cache
+title end
+section end
+
+paragraph start
+You can invalidate the kanidm_unixd cache with:
+paragraph end
+
+code start
+kanidm-unix cache-invalidate
+code end
+
+paragraph start
+You can clear (wipe) the cache with:
+paragraph end
+
+code start
+kanidm-unix cache-clear
+code end
+
+paragraph start
+There is an important distinction between these two - invalidated cache items may still be yielded to a client request
+if the communication to the main Kanidm server is not possible. For example, you may have your laptop in a park without
+wifi.
+paragraph end
+
+paragraph start
+Clearing the cache, however, completely wipes all local data about all accounts and groups. If you are relying on this
+cached (but invalid) data, you may lose access to your accounts until other communication issues have been resolved.
+paragraph end
+
+section start
+title start
+Home directories are not created via SSH
+title end
+section end
+
+paragraph start
+Ensure that `UsePAM yes` is set in `sshd_config`. Without this the pam session module won't be triggered which prevents
+the background task being completed.
+paragraph end
+

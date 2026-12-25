@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/run-editor/console-install
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+runfile.run - converted from runfile.sh
+runtd-launcher.run - converted from runtd-launcher.sh
+list end

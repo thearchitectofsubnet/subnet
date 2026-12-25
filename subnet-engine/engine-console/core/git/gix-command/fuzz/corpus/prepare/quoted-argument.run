@@ -1,0 +1,9 @@
+title start
+kind: default
+name: quoted-argument (subnet-engine/engine-console/core/git/gix-command/fuzz/corpus/prepare/quoted-argument.txt)
+title end
+
+paragraph start
+ls --foo="a b"
+paragraph end
+

@@ -1,0 +1,9 @@
+title start
+kind: default
+name: pathspec-082 (subnet-engine/engine-console/core/git/gix-pathspec/fuzz/corpus/parse/pathspec-082.txt)
+title end
+
+paragraph start
+:(attr:v=inva\\lid)some/path
+paragraph end
+

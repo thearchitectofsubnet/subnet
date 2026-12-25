@@ -1,0 +1,148 @@
+title start
+kind: default
+name: database_maintenance (subnet-engine/engine-console/server/profiles/kanidm/book/src/database_maintenance.md)
+title end
+
+chapter start
+title start
+Database Maintenance
+title end
+chapter end
+
+section start
+title start
+Server Migration
+title end
+section end
+
+paragraph start
+There are three methods available to migrate your Kanidm instance between servers.
+paragraph end
+
+paragraph start
+### Backup/Restore
+paragraph end
+
+paragraph start
+1. Ensure the original server is stopped.
+1. [Backup](backup_and_restore.md) on the original server.
+1. Restore the data on the new server.
+1. Start the new server.
+paragraph end
+
+paragraph start
+### Data Copy
+paragraph end
+
+paragraph start
+1. Ensure the original server is stopped.
+1. Copy the full content of your `kanidmd` volume to the new server.
+1. Start the new server with the same docker arguments.
+paragraph end
+
+paragraph start
+### Replication
+paragraph end
+
+paragraph start
+1. Create a new server.
+1. Configure [replication](repl/) between the new and original server.
+1. Ensure that that the initial [refresh](repl/#refresh) is complete.
+1. Stop the original server.
+paragraph end
+
+section start
+title start
+Reindexing
+title end
+section end
+
+paragraph start
+In some (rare) cases you may need to reindex. Please note the server will sometimes reindex on startup as a result of
+the project changing its internal schema definitions. This is normal and expected - you may never need to start a
+reindex yourself as a result!
+paragraph end
+
+paragraph start
+You only need to reindex if you add custom schema elements and you see a message in your logs such as:
+paragraph end
+
+code start
+Index EQUALITY name not found
+Index {type} {attribute} not found
+code end
+
+paragraph start
+This indicates that an index of type equality has been added for `name`, but the indexing process has not been run. The
+server will continue to operate and the query execution code will correctly process the query - however it will not be
+the optimal method of delivering the results as we need to disregard this part of the query and act as though it's
+un-indexed.
+paragraph end
+
+paragraph start
+Reindexing will resolve this by forcing all indexes to be recreated based on their schema definitions.
+paragraph end
+
+code start
+docker stop <container name>
+docker run --rm -i -t -v kanidmd:/data \
+    kanidm/server:latest /sbin/kanidmd database reindex -c /data/server.toml
+docker start <container name>
+code end
+
+section start
+title start
+Vacuum
+title end
+section end
+
+paragraph start
+Vacuuming is the process of reclaiming un-used pages from the database freelists, as well as performing some data
+reordering tasks that may make some queries more efficient. It is recommended that you vacuum after a reindex is
+performed or when you wish to reclaim space in the database file.
+paragraph end
+
+paragraph start
+Vacuum is also able to change the pagesize of the database. After changing `db_fs_type` (which affects pagesize) in
+server.toml, you must run a vacuum for this to take effect:
+paragraph end
+
+code start
+docker stop <container name>
+docker run --rm -i -t -v kanidmd:/data \
+    kanidm/server:latest /sbin/kanidmd database vacuum -c /data/server.toml
+docker start <container name>
+code end
+
+section start
+title start
+Verification
+title end
+section end
+
+paragraph start
+The server ships with a number of verification utilities to ensure that data is consistent such as referential integrity
+or memberof.
+paragraph end
+
+paragraph start
+Note that verification really is a last resort - the server does _a lot_ to prevent and self-heal from errors at run
+time, so you should rarely if ever require this utility. This utility was developed to guarantee consistency during
+development!
+paragraph end
+
+paragraph start
+You can run a verification with:
+paragraph end
+
+code start
+docker stop <container name>
+docker run --rm -i -t -v kanidmd:/data \
+    kanidm/server:latest /sbin/kanidmd database verify -c /data/server.toml
+docker start <container name>
+code end
+
+paragraph start
+If you have errors, please contact the project to help support you to resolve these.
+paragraph end
+

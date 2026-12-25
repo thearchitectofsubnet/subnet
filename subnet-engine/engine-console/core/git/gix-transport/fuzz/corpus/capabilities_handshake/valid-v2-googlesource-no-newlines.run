@@ -1,0 +1,10 @@
+title start
+kind: default
+name: valid-v2-googlesource-no-newlines (subnet-engine/engine-console/core/git/gix-transport/fuzz/corpus/capabilities_handshake/valid-v2-googlesource-no-newlines.txt)
+title end
+
+paragraph start
+000dversion 2
+000bls-refs004dfetch=filter ref-in-want sideband-all packfile-uris wait-for-done shallow0011server-option000esession-id0000
+paragraph end
+

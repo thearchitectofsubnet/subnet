@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/code-review/e2e/fakeforge
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+__init__.run - converted from __init__.py
+bkt.run - converted from bkt.py
+core.run - converted from core.py
+gerrit.run - converted from gerrit.py
+gh.run - converted from gh.py
+glab.run - converted from glab.py
+main.run - converted from main.py
+tea.run - converted from tea.py
+list end

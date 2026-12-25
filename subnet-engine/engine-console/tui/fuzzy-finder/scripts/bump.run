@@ -1,0 +1,30 @@
+title start
+kind: default
+name: bump (subnet-engine/engine-console/tui/fuzzy-finder/scripts/bump.sh)
+title end
+paragraph start
+subnet-engine/engine-console/tui/fuzzy-finder/scripts/bump.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: bump.sh
+#!/bin/bash
+set -euo pipefail
+
+# get new version
+NEW_VERSION=$(python scripts/get_version.py)
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+cd "$SCRIPT_DIR/.."
+
+echo "Bumping version in workspace crates: $NEW_VERSION"
+
+TOML_FILES="$(git ls-files 'crates/fzf-tui-*/Cargo.toml')"
+perl -pi -e "s/^version .*= .*\$/version = \"$NEW_VERSION\"/" -- $TOML_FILES
+perl -pi -e "s/^(fzf-tui-[a-z]+)\\s*=\\s*{.*\$/\\1 = { path = \"..\/\\1\", version = \"$NEW_VERSION\" }/" -- $TOML_FILES
+
+echo "Bumping root Cargo.toml dependencies to $NEW_VERSION"
+
+perl -pi -e "s/^(fzf-tui-[a-z]+)\\s*=\\s*{.*\$/\\1 = { path = \"crates\/\\1\", version = \"$NEW_VERSION\" }/" -- Cargo.toml
+
+echo "Done"
+code end

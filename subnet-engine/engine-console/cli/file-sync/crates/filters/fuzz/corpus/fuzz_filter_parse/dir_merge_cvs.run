@@ -1,0 +1,9 @@
+title start
+kind: default
+name: dir_merge_cvs (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/corpus/fuzz_filter_parse/dir_merge_cvs.txt)
+title end
+
+paragraph start
+:C .cvsignore
+paragraph end
+
