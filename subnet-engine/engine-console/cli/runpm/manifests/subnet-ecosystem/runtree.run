@@ -18,7 +18,7 @@ identity start
 identity end
 
 origin start
-  local engine-console/file-tree
+  local engine-console/tui/file-tree
 origin end
 
 forge start

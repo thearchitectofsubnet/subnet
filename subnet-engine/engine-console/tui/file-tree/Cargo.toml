@@ -104,27 +104,27 @@ codegen-units = 1 # this removes a few hundred bytes from the final exec size
 strip = "symbols"
 
 [patch.crates-io]
-# bet = { path = "../bet" }
-# clap-help = { path = "../clap-help" }
-# coolor = { path = "../coolor" }
-# crokey = { path = "../crokey" }
-# crossterm = { path = "../crossterm-rs/crossterm" }
-# csv2svg = { path = "../csv2svg" }
-# deser-hjson = { path = "../deser-hjson" }
-# glassbench = { path = "../glassbench" }
-# lazy-regex = { path = "../lazy-regex" }
-# lfs-core = { path = "../lfs-core" }
-# minimad = { path = "../minimad" }
-# secular = { path = "../secular", features=["normalization"] }
-# syntect-no-panic = { path = "../syntect" }
-# terminal-clipboard = { path = "../terminal-clipboard" }
-# umask = { path = "../umask" }
-# cli-log = { path = "../cli-log" }
-# lazy-regex-proc_macros = { path = "../lazy-regex/src/proc_macros" }
-# strict = { path = "../strict" }
-# termimad = { path = "../termimad" }
-# terminal-light = { path = "../terminal-light" }
-# xterm-query = { path = "../xterm-query" }
+# bet = { path = "../../bet" }
+# clap-help = { path = "../../clap-help" }
+# coolor = { path = "../../coolor" }
+# crokey = { path = "../../crokey" }
+# crossterm = { path = "../../crossterm-rs/crossterm" }
+# csv2svg = { path = "../../csv2svg" }
+# deser-hjson = { path = "../../deser-hjson" }
+# glassbench = { path = "../../glassbench" }
+# lazy-regex = { path = "../../lazy-regex" }
+# lfs-core = { path = "../../lfs-core" }
+# minimad = { path = "../../minimad" }
+# secular = { path = "../../secular", features=["normalization"] }
+# syntect-no-panic = { path = "../../syntect" }
+# terminal-clipboard = { path = "../../terminal-clipboard" }
+# umask = { path = "../../umask" }
+# cli-log = { path = "../../cli-log" }
+# lazy-regex-proc_macros = { path = "../../lazy-regex/src/proc_macros" }
+# strict = { path = "../../strict" }
+# termimad = { path = "../../termimad" }
+# terminal-light = { path = "../../terminal-light" }
+# xterm-query = { path = "../../xterm-query" }
 
 [package.metadata.binstall]
 pkg-url = "{ repo }/releases/download/v{ version }/{ name }_{ version }{ archive-suffix }"

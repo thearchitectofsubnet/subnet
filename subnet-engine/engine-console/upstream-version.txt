@@ -30,12 +30,12 @@ commit 3969bf84d0e692f16008818e20ac0c49cef51e43
 version = "0.9.3"
 cloned 2026-11-22 depth 1
 
-git/git-tui https://github.com/NayJi7/gitoui
+tui/git-tui https://github.com/NayJi7/gitoui
 commit 667432fafa1bd08287241c600bcebe7ab64b03f7
 version = "0.5.0"
 cloned 2026-11-22 depth 1
 
-ssh/ssh-manager https://github.com/max-rh/sshelf
+tui/ssh-manager https://github.com/max-rh/sshelf
 commit ca04b79419e594562b0fd97011f2a06394586ede
 version = "0.16.3"
 cloned 2026-11-22 depth 1

@@ -64,7 +64,15 @@ exclude = [
   "cli/secrets",
   "cli/fetch-api",
   "cli/prompt",
-  "git/git-tui",
+  "tui/git-tui",
+  "tui/code-review",
+  "tui/file-tree",
+  "tui/music-player",
+  "tui/rss-reader",
+  "tui/system-dashboard",
+  "tui/web-ui",
+  "tui/glab-tui",
+  "tui/terminal-multiplexer",
 ]
 
 [workspace.dependencies]

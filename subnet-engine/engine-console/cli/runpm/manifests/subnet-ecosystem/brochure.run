@@ -18,7 +18,7 @@ identity start
 identity end
 
 origin start
-  local engine-console/rss-reader
+  local engine-console/tui/rss-reader
 origin end
 
 forge start

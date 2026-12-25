@@ -44,8 +44,8 @@ readers = [
   "console/editor/editor/editor/tui/style/style.rs",
   "console/console/crates/fzf-tui/src/config/themes/run.rs",
   "console/cli/git-secrets/src/style.rs",
-  "console/git/git-tui/src/run_style.rs",
-  "console/git/glab-tui/src/config.rs",
+  "console/tui/git-tui/src/run_style.rs",
+  "console/tui/glab-tui/src/config.rs",
   "console/console/crates/shell-history/src/style.rs",
   "console/core/core/line-editor/src/roles.rs",
   "console/orbit/src/theme.rs",
@@ -54,7 +54,7 @@ readers = [
   "console/core/core/runfile/rendering/style.rs",
   "console/screen/multiplexer/tui/style/style.rkt",
   "console/server/main.rs",
-  "console/ssh/ssh-manager/src/run_style.rs",
+  "console/tui/ssh-manager/src/run_style.rs",
   "console/tree-file-manager/src/skin/roles.rs",
   "console/core/style-engine/src/style.rs",
 ]
@@ -1170,8 +1170,8 @@ id = "ssh-manager"
 title = "SSH manager"
 path = "$HOME/.config/ssh-manager/config.toml"
 format = "toml"
-readers = ["console/ssh/ssh-manager/src/config.rs"]
-writer = "console/ssh/ssh-manager/src/config.rs (the F2 settings page)"
+readers = ["console/tui/ssh-manager/src/config.rs"]
+writer = "console/tui/ssh-manager/src/config.rs (the F2 settings page)"
 reload = "restart"
 notes = "SSH_MANAGER_CONFIG or --config points at another file. The same folder holds hosts.toml and the exported ssh_config; data lives in $XDG_DATA_HOME/ssh-manager."
 
@@ -1224,8 +1224,8 @@ id = "glab-tui"
 title = "GitLab/GitHub TUI (console glab)"
 path = "$XDG_CONFIG_HOME/glab-tui/config.toml"
 format = "toml"
-readers = ["console/git/glab-tui/src/config.rs"]
-writer = "console/git/glab-tui/src/config.rs (the in-app configuration page)"
+readers = ["console/tui/glab-tui/src/config.rs"]
+writer = "console/tui/glab-tui/src/config.rs (the in-app configuration page)"
 reload = "restart"
 notes = "Built into the console binary as `console glab`. Colours come from the style engine (see the styles surface), not from this file; the next launch picks up a changed style."
 
@@ -1234,10 +1234,10 @@ id = "git-tui"
 title = "Git TUI"
 path = "$HOME/.config/git_tui/config.toml"
 format = "toml"
-readers = ["console/git/git-tui/src/config.rs"]
-writer = "console/git/git-tui/src/config.rs (the in-app configuration page)"
+readers = ["console/tui/git-tui/src/config.rs"]
+writer = "console/tui/git-tui/src/config.rs (the in-app configuration page)"
 reload = "restart"
-notes = "GIT_TUI_CONFIG_FILE overrides the path. Some options apply at once from the config page, others at the next launch. Key bindings patch the defaults in console/git/git-tui/assets/default-keybind.toml; config.schema.json documents every field."
+notes = "GIT_TUI_CONFIG_FILE overrides the path. Some options apply at once from the config page, others at the next launch. Key bindings patch the defaults in console/tui/git-tui/assets/default-keybind.toml; config.schema.json documents every field."
 
   [[surface.entry]]
   key = "core.option.graph_renderer"
@@ -1853,10 +1853,10 @@ id = "zellij-config"
 title = "Zellij config"
 path = "$HOME/.config/zellij/config.kdl"
 format = "key-value"
-readers = ["console/screen/zellij/zellij-utils/src/input/config.rs"]
+readers = ["console/tui/terminal-tui/terminal-multiplexer-utils/src/input/config.rs"]
 writer = "the user; 'zellij setup' writes a default file"
 reload = "watch"
-notes = "KDL. ZELLIJ_CONFIG_FILE and ZELLIJ_CONFIG_DIR override the location; /etc/zellij is the system fallback. Zellij watches the file and reloads it. The repo copy console/screen/zellij/zellij-utils/assets/config/default.kdl is the compiled-in default. Keybindings live partly in keybinds/*.kdl now."
+notes = "KDL. ZELLIJ_CONFIG_FILE and ZELLIJ_CONFIG_DIR override the location; /etc/zellij is the system fallback. Zellij watches the file and reloads it. The repo copy console/tui/terminal-tui/terminal-multiplexer-utils/assets/config/default.kdl is the compiled-in default. Keybindings live partly in keybinds/*.kdl now."
 
   [[surface.entry]]
   key = "theme"
@@ -1907,20 +1907,20 @@ id = "zellij-layouts"
 title = "Zellij layouts"
 path = "$HOME/.config/zellij/layouts/*.kdl"
 format = "key-value"
-readers = ["console/screen/zellij/zellij-utils/src/input/layout.rs"]
+readers = ["console/tui/terminal-tui/terminal-multiplexer-utils/src/input/layout.rs"]
 writer = ""
 reload = "restart"
-notes = "KDL layout files, loaded by name when a session or tab starts (ZELLIJ_LAYOUT_DIR also applies). The repo copy console/screen/zellij/zellij-utils/assets/layouts holds the built-in layouts."
+notes = "KDL layout files, loaded by name when a session or tab starts (ZELLIJ_LAYOUT_DIR also applies). The repo copy console/tui/terminal-tui/terminal-multiplexer-utils/assets/layouts holds the built-in layouts."
 
 [[surface]]
 id = "zellij-keybinds"
 title = "Zellij keybinds"
 path = "$HOME/.config/zellij/keybinds/*.kdl"
 format = "key-value"
-readers = ["console/screen/zellij/zellij-utils/src/input/keybind_presets.rs", "console/screen/zellij/zellij-utils/src/home.rs"]
+readers = ["console/tui/terminal-tui/terminal-multiplexer-utils/src/input/keybind_presets.rs", "console/tui/terminal-tui/terminal-multiplexer-utils/src/home.rs"]
 writer = ""
 reload = "restart"
-notes = "Keybind presets and overrides in KDL. config.kdl's keybinds block and 'zellij options --keybinds-preset' choose them. The repo copies are console/screen/zellij/zellij-utils/assets/keybinds/default.kdl and unlock-first.kdl."
+notes = "Keybind presets and overrides in KDL. config.kdl's keybinds block and 'zellij options --keybinds-preset' choose them. The repo copies are console/tui/terminal-tui/terminal-multiplexer-utils/assets/keybinds/default.kdl and unlock-first.kdl."
 
   [[surface.entry]]
   key = "preset"
@@ -1956,17 +1956,17 @@ id = "zellij-themes"
 title = "Zellij themes"
 path = "$HOME/.config/zellij/themes/*.kdl"
 format = "key-value"
-readers = ["console/screen/zellij/zellij-utils/src/input/theme.rs"]
+readers = ["console/tui/terminal-tui/terminal-multiplexer-utils/src/input/theme.rs"]
 writer = ""
 reload = "restart"
-notes = "KDL theme files; the theme name is picked by config.kdl's theme setting. The repo copy console/screen/zellij/zellij-utils/assets/themes holds the built-in themes."
+notes = "KDL theme files; the theme name is picked by config.kdl's theme setting. The repo copy console/tui/terminal-tui/terminal-multiplexer-utils/assets/themes holds the built-in themes."
 
 [[surface]]
 id = "zellij-plugins"
 title = "Zellij plugins"
 path = "$HOME/.config/zellij/plugins/*.wasm"
 format = "key-value"
-readers = ["console/screen/zellij/zellij-utils/src/input/config.rs"]
+readers = ["console/tui/terminal-tui/terminal-multiplexer-utils/src/input/config.rs"]
 writer = ""
 reload = "restart"
 notes = "Plugin binaries referenced by the plugins block of config.kdl; changing an alias needs a restart."
@@ -2061,9 +2061,9 @@ readers = [
   "console/cli/cli/prompt/src/context/mod.rs",
   "console/console/crates/directory-jump/src/config.rs",
   "console/console/crates/shell-history-common/src/utils.rs",
-  "console/git/git-tui/src/config.rs",
-  "console/ssh/ssh-manager/src/paths.rs",
-  "console/screen/zellij/zellij-utils/src/consts.rs",
+  "console/tui/git-tui/src/config.rs",
+  "console/tui/ssh-manager/src/paths.rs",
+  "console/tui/terminal-tui/terminal-multiplexer-utils/src/consts.rs",
 ]
 writer = "the shell that starts the console"
 reload = "restart"
@@ -2458,7 +2458,7 @@ roles = "core-4"
 note = "same four roles; also honours NO_COLOR."
 
 [[duplicated_style_reader]]
-path = "console/git/git-tui/src/run_style.rs"
+path = "console/tui/git-tui/src/run_style.rs"
 roles = "core-4"
 note = "same four roles mapped onto the git-tui ColourTheme."
 
@@ -2468,7 +2468,7 @@ roles = "core-4"
 note = "same four roles; also honours NO_COLOR."
 
 [[duplicated_style_reader]]
-path = "console/ssh/ssh-manager/src/run_style.rs"
+path = "console/tui/ssh-manager/src/run_style.rs"
 roles = "core-4"
 note = "same four roles, read once."
 

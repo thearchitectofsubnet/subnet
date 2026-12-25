@@ -44,4 +44,4 @@ git-inspection = { path = "git-inspection" }
 # The FILE engine, by path: the parser the editor hosts. It has no
 # dependencies of its own and is never fetched, so the build stays offline;
 # the editor calls it in-process, so opening a page needs no second program.
-runfile = { path = "../../../core/runfile" }
+runfile = { path = "../../../../core/runfile" }

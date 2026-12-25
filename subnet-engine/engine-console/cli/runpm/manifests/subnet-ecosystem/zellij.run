@@ -18,7 +18,7 @@ identity start
 identity end
 
 origin start
-  local engine-console/multiplexer/zellij
+  local engine-console/tui/terminal-multiplexer
 origin end
 
 forge start

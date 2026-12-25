@@ -18,7 +18,7 @@ identity start
 identity end
 
 origin start
-  local engine-console/music-player
+  local engine-console/tui/music-player
 origin end
 
 forge start

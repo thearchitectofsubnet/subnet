@@ -27,7 +27,7 @@ forge start
     cargo build
       --release
       --target-dir target
-      --manifest-path git/git-tui/Cargo.toml
+      --manifest-path tui/git-tui/Cargo.toml
   stage end
 forge end
 

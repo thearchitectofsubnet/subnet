@@ -61,7 +61,7 @@ console-utils = { workspace = true, features = ["os"] }
 reedline = { workspace = true, features = ["bashisms"] }
 package-manager-tui = { workspace = true }
 fuzzy-finder = { path = "../../tui/fuzzy-finder" }
-glab-tui-crate = { path = "../../git/glab-tui" }
+glab-tui-crate = { path = "../../tui/glab-tui" }
 shell-history-server = { workspace = true }
 console-ctl = { path = "../console-ctl" }
 
