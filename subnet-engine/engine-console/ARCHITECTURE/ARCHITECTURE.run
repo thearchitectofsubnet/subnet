@@ -1,0 +1,105 @@
+title start
+name: title-architecture
+kind: architecture
+tags: architecture rules nasa never-break
+Architecture - the rules that never break
+title end
+
+paragraph start
+name: paragraph-this-file-is-law
+This file is law for the console. The running master plan cites it, every package obeys it, and any change that would break a rule here is wrong by definition, whatever else it improves. NASA's Power of Ten programming rules, adapted to this codebase, are the base; the console rules after them are the ones this project has already paid for once each.
+paragraph end
+
+chapter start
+title start
+The ten rules (NASA Power of Ten, adapted)
+title end
+list start
+- Rule 1: Keep control flow simple and visible. No goto-like jumps, no hidden flow behind macros or background threads; a reader follows the path top to bottom.
+- Rule 2: Every loop has a bound a reader can see. No unbounded watches, polls or retries; waiting is triggered by the owner (keybind, command), never by a watcher.
+- Rule 3: No allocation surprises at runtime. Build-time work happens in the package manager's work copies; the running program does not improvise new homes for its data.
+- Rule 4: Functions stay small - one job, a screenful at most. A function that needs a paragraph to explain is two functions.
+- Rule 5: Assertions carry weight. Check invariants at boundaries: paths exist, kinds match, versions agree. A failed check says what broke, not just that it broke.
+- Rule 6: Smallest scope wins. State lives in the smallest crate that owns it; core never reaches into cli, tui or server, and no package reaches into another's internals.
+- Rule 7: Every fallible call is checked. Spawned commands are bounded (timeout, captured output, exit checked) - the glab rule, now policy everywhere.
+- Rule 8: No clever preprocessor or macro machinery hiding behaviour. Plain code over magic; a reader greps and finds the truth.
+- Rule 9: One owner per datum. No shared mutable state without a single named owner; screens draw from values, the host owns the terminal.
+- Rule 10: Compile clean and check small. Warnings are fixed, not inherited; every change passes a targeted check before it lands.
+list end
+chapter end
+
+chapter start
+title start
+Never break: the layout
+title end
+paragraph start
+name: paragraph-four-dirs
+engine-console holds exactly four package dirs: core/ (shared libraries and engines), cli/ (commands and the console binary; the package manager's specs and tool live in cli/runpm), server/ (every server part), tui/ (every screen and the tui-core framework). The workspace root is engine-console/Cargo.toml, one workspace for the whole tree; members outside the root package's folder are normal and must stay under that root.
+paragraph end
+paragraph start
+name: paragraph-boundaries
+subnet-engine/Android (the phone app) and subnet-engine/ai-agent (the vendored opencode tree, excluded from the restructure) sit outside engine-console and are not console packages. Vendored trees are adapted at their edges only; their internals are not reorganised.
+paragraph end
+chapter end
+
+chapter start
+title start
+Never break: builds and the package manager
+title end
+paragraph start
+name: paragraph-pm-builds-outside
+The package manager does all builds and installs. Builds run in work copies under the state directory, entirely outside the repo tree; --target-dir target persists through the per-package cache symlink (state/cache/<pkg>/target), so a small change rebuilds in seconds to a minute. Ambient CARGO_TARGET_DIR is overridden on purpose; a spec's explicit --target-dir still wins. Every spec names one target dir.
+paragraph end
+paragraph start
+name: paragraph-owner-builds-gigantic
+The gigantic full build is started by the owner only. The agent runs small targeted checks and tests; that is the whole testing rule.
+paragraph end
+chapter end
+
+chapter start
+title start
+Never break: .run is the format
+title end
+paragraph start
+name: paragraph-two-kinds
+Every .run file is read two ways by kind, never mixed. kind: package is an install declaration the package manager alone interprets (identity, origin, forge, stage, deliver). Every other kind is a self-loading document the console and runfile read (plans, architecture, pages, index pages). Dispatch is by the kind declaration in the title block; a document is never fed to the installer and a package is never loaded as a page.
+paragraph end
+paragraph start
+name: paragraph-strict-format
+The format is strict: title block first holding kind, nested named blocks, no loose text anywhere. Prose files are converted into it, never renamed into it. The runfile type registry (compiled types, wired at load) enforces each kind; blocktypes ship with the runfile binary.
+paragraph end
+paragraph start
+name: paragraph-mindmap
+The mind map is the project's face: tui/web-ui draws what the runfile index (index.db) holds. Every converted file enters the index; the end state of the all-files conversion is the whole console visible in the browser mind map, and a file missing from the index is a bug, not a detail.
+paragraph end
+chapter end
+
+chapter start
+title start
+Never break: one toolbox, one screen system
+title end
+paragraph start
+name: paragraph-shared-libraries
+Shared behaviour lives once in core libraries (paths, dirs, text, process, config files, git ops, forge client). The same code in five packages is a defect; extract verbatim, rewire one package at a time, delete the local copy in the same commit.
+paragraph end
+paragraph start
+name: paragraph-one-tui
+Every screen is assembled from tui-core (theme from the style engine's four roles, geometry, widgets, input, one event loop in the host). No private terminal loops, no private themes. Screens swap live by trigger; core changes land by console rebuild. No watchers anywhere.
+paragraph end
+paragraph start
+name: paragraph-descriptive-names
+Names outside code describe exactly what the thing does: terminal-multiplexer not zellij, forge-download not ghgrab, style-engine not console-settings. A name a reader must guess at is a bug.
+paragraph end
+chapter end
+
+chapter start
+title start
+Never break: how changes land
+title end
+steps start
+1. Move or extract verbatim first; semantics change only in their own step, never smuggled into a move.
+2. Rewrite references by script (paths, names), then prove with rg and a targeted cargo check.
+3. Commit whole and push; deleted means deleted - done plans and dead code are removed, not kept.
+4. Live PM state is never hand-edited; installed names change at the next real install.
+steps end
+chapter end

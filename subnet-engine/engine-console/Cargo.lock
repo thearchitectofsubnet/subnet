@@ -5445,11 +5445,9 @@ dependencies = [
  "clap",
  "crossterm 0.29.0",
  "fuzzy-matcher",
- "graphql-parser",
  "libc",
  "pulldown-cmark",
  "ratatui",
- "rstest 0.29.1",
  "serde",
  "serde-saphyr 1.1.0",
  "serde_json",
@@ -5515,16 +5513,6 @@ checksum = "9bd04d0d9c7079b416b458d2317aea4aa964c81938cb7c20f559758c4f422dc8"
 dependencies = [
  "arraydeque",
  "smallvec",
-]
-
-[[package]]
-name = "graphql-parser"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7a818c0d883d7c0801df27be910917750932be279c7bc82dc541b8769425f409"
-dependencies = [
- "combine",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -10693,15 +10681,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rstest"
-version = "0.29.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddccc32d6bd1be19116efd2c550447d9bfc8f1751afa298ca10b97cf843dbcc7"
-dependencies = [
- "rstest_macros 0.29.1",
-]
-
-[[package]]
 name = "rstest_macros"
 version = "0.26.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10732,23 +10711,6 @@ dependencies = [
  "relative-path",
  "rustc_version",
  "syn 2.0.119",
- "unicode-ident",
-]
-
-[[package]]
-name = "rstest_macros"
-version = "0.29.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25018259fbc1cbcb0d01b5b3bc2296c1bbe2e20d0e72efe81dde11e860b7e3b4"
-dependencies = [
- "cfg-if",
- "glob",
- "proc-macro2",
- "quote",
- "regex",
- "relative-path",
- "rustc_version",
- "syn 3.0.10",
  "unicode-ident",
 ]
 

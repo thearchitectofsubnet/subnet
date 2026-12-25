@@ -263,7 +263,45 @@ pub struct FileType {
 static FILE_TYPES: OnceLock<RwLock<HashMap<String, FileType>>> = OnceLock::new();
 
 fn file_type_registry() -> &'static RwLock<HashMap<String, FileType>> {
-    FILE_TYPES.get_or_init(|| RwLock::new(HashMap::new()))
+    FILE_TYPES.get_or_init(|| RwLock::new(builtin_file_types()))
+}
+
+/// The types built into the engine, registered before any `.type` file is
+/// read. A `.type` file next to a page replaces its entry by name.
+///
+/// `default`, `ai` and `architecture` allow every block (an empty
+/// `allowed_blocks` is unrestricted, see `walk_type`). `plan` demands its
+/// four sections; `package` is what the package manager installs from.
+fn builtin_file_types() -> HashMap<String, FileType> {
+    let mut types = HashMap::new();
+    let mut add = |name: &str, allowed: &[&str], required: &[&str]| {
+        types.insert(
+            name.to_string(),
+            FileType {
+                name: name.to_string(),
+                allowed_blocks: allowed.iter().map(|b| b.to_string()).collect(),
+                required_sections: required.iter().map(|s| s.to_string()).collect(),
+                contracts: Vec::new(),
+            },
+        );
+    };
+    add("default", &[], &[]);
+    add("ai", &[], &[]);
+    add("architecture", &[], &[]);
+    add(
+        "plan",
+        &["title", "chapter", "section", "paragraph", "comment", "answer"],
+        &["Goal", "Steps", "Done when", "Open questions"],
+    );
+    add(
+        "package",
+        &[
+            "title", "summary", "description", "identity", "origin", "forge", "stage",
+            "deliver", "proof", "needs", "notes", "comment", "answer",
+        ],
+        &[],
+    );
+    types
 }
 
 /// Adds one file type to the process-wide table.
@@ -1116,10 +1154,13 @@ fn walk_type(lines: Option<&[String]>, who: &str, found: &FileType, n: &Node) ->
         return Vec::new();
     };
     let mut out = Vec::new();
-    if !found
-        .allowed_blocks
-        .iter()
-        .any(|allowed| allowed == &block.name)
+    // An empty allow-list is unrestricted (the `default` type); a listed
+    // one is the whole allowance.
+    if !found.allowed_blocks.is_empty()
+        && !found
+            .allowed_blocks
+            .iter()
+            .any(|allowed| allowed == &block.name)
     {
         out.push(finding(
             "block-not-in-type",
@@ -1444,7 +1485,7 @@ fn page_section_titles(lines: &[String], nodes: &[Node]) -> Vec<String> {
         let Node::Block(chapter) = n else {
             continue;
         };
-        if chapter.name != "chapter" {
+        if chapter.name != "chapter" && chapter.name != "section" {
             continue;
         }
         let title = chapter.children.iter().find_map(|child| match child {

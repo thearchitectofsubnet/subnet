@@ -11,6 +11,9 @@ title end
 paragraph start
 One console. Everything is shared libraries in core, thin cli commands, one tui host with screens on tui-core, and all server parts in server. My package manager does every build, install and swap. Nothing polls in the background: the reload keybind and console reload / console rebuild trigger everything live.
 paragraph end
+paragraph start
+The rules in engine-console/ARCHITECTURE/ARCHITECTURE.run are law and are never broken: NASA's ten programming rules adapted to this console, plus the console's own never-break rules. When any plan or change conflicts with ARCHITECTURE.run, ARCHITECTURE.run wins and the plan is wrong.
+paragraph end
 chapter end
 
 chapter start
@@ -84,6 +87,7 @@ steps start
 4. Git-ops and forge-client; forge family migrates.
 5. Picker family, then the rest; run-editor last.
 6. Final sweeps: no duplicated helpers, no private event loops, no watchers.
+7. All-files-to-.run conversion, then the final sweep.
 steps end
 chapter end
 
@@ -98,6 +102,22 @@ list start
 - Rebuilds are per-package through the package manager cache; small changes land in seconds to a minute.
 - The gigantic build was started and finished by the owner only.
 list end
+chapter end
+
+chapter start
+title start
+All files become .run
+title end
+paragraph start
+Every file in the tree ends up in my format. Documents, notes and text become .run pages (title first, blocks, no loose text - converted, never renamed). Source code stays native source next to its package, and each package's .run index page points at its modules, so the whole tree is readable and checkable through .run. Plans, specs and the architecture file already are. The mind map website (tui/web-ui) is the project's face: it draws only what the runfile index holds, so a file not in the index does not exist in the map.
+paragraph end
+steps start
+1. Convert prose: every .md and .txt becomes a .run page, content preserved, checked with runfile check.
+2. Machine formats (toml, json) stay as data files, named from their .run index page.
+3. Code is not converted. Each package gets a .run page listing its modules and what leaves the package; that page is how .run covers code.
+4. Sweep: no .md or .txt left; rg proves it.
+5. Mind map: runfile index over the whole converted tree builds index.db; the HTTP door serves tui/web-ui (index.html, loader.js, bridge.wasm) together with index.db, theme and files, and the browser draws the full project mind map - every file in console a node, links between them. Done when opening the website shows the entire project in the mind map.
+steps end
 chapter end
 
 chapter start
@@ -118,13 +138,13 @@ title start
 Can runfile carry all files as .run?
 title end
 paragraph start
-Verdict: mostly yes for documents and plans, with updates needed before .run can be the format for everything. Runfile parses the strict block format correctly: title first, nested named blocks, declarations under block starts, byte-for-byte roundtrip. PM specs are already .run files, but the package manager reads them with its own parser while runfile reads documents; same syntax family, different meaning for nested forge and stage blocks.
+Verdict: mostly yes for documents and plans, and the needed updates are done: the type registry is wired, the plan type accepts sections, and blocktypes ship with the binary. Runfile parses the strict block format correctly: title first, nested named blocks, declarations under block starts, byte-for-byte roundtrip. PM specs are already .run files, but the package manager reads them with its own parser while runfile reads documents; same syntax family, different meaning for nested forge and stage blocks.
 paragraph end
 list start
-- Type checking is not wired: kind declarations (plan, package) are not enforced because the compiled types are never registered and no .runfile/types files exist in the repo yet. Needed: register the compiled types or ship .type files at the repo root.
-- The plan type expects chapter blocks; the existing plan files use section blocks. Needed: align the plan type with section blocks or convert plans to chapters.
-- The installed runfile needs its blocktypes folder delivered beside it, or it cannot start from the prefix.
+- Type checking is wired: the compiled types register themselves at load (default, plan, package, ai, architecture and the rest), so kind declarations are enforced on every check.
+- The plan type accepts chapter and section blocks alike; required section titles are read from either.
+- The installed runfile ships its blocktypes folder (share/console/blocktypes) from its spec, so it starts from the prefix.
 - Strict format: any text file must be converted into blocks (title first, no loose text); renaming .md or .txt is not enough.
-- One reader question to decide: specs stay package-manager dialect, documents stay runfile dialect, or one parser serves both.
+- One syntax, two kinds, decided: kind package declares what to install and only the package manager installs it; every other kind is a self file the console loads as a document. The package manager dispatches on kind; runfile reads the documents.
 list end
 chapter end

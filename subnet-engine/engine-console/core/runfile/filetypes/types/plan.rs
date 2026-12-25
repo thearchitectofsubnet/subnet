@@ -32,5 +32,5 @@ pub const THE_SECTIONS: &[&str] = &["Goal", "Steps", "Done when", "Open question
 pub const THE_TYPE: FileType = FileType::new(
     "plan",
     "a goal, its steps, when it is done, what is open",
-    &["title", "chapter", "paragraph", "comment", "answer"],
+    &["title", "chapter", "section", "paragraph", "comment", "answer"],
 );

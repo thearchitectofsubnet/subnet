@@ -86,6 +86,103 @@ impl FileType for SimpleFileType {
     }
 }
 
+
+/// A built-in file type, registered at first load.
+///
+/// The modules in `types/` are data (a name, a description, the blocks a
+/// page may hold); this struct carries that data into the trait above so
+/// `load_file_types` can hand every type out by name. Registration used to
+/// expect each module to register itself, and none did, so nothing loaded.
+struct BuiltinFileType {
+    name: String,
+    description: String,
+    allowed_blocks: Option<Vec<String>>,
+    sections: Option<Vec<String>>,
+}
+
+impl FileType for BuiltinFileType {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn sections(&self) -> Option<&[String]> {
+        self.sections.as_deref()
+    }
+
+    fn description(&self) -> &str {
+        &self.description
+    }
+
+    fn allowed_blocks(&self) -> Option<&[String]> {
+        self.allowed_blocks.as_deref()
+    }
+}
+
+fn builtin(
+    name: &str,
+    description: &str,
+    allowed: Option<&[&str]>,
+    sections: Option<&[&str]>,
+) -> Arc<dyn FileType> {
+    Arc::new(BuiltinFileType {
+        name: name.to_string(),
+        description: description.to_string(),
+        allowed_blocks: allowed.map(|names| names.iter().map(|n| n.to_string()).collect()),
+        sections: sections.map(|names| names.iter().map(|n| n.to_string()).collect()),
+    })
+}
+
+static BUILTINS: OnceLock<()> = OnceLock::new();
+
+/// Registers every built-in type module once.
+fn register_builtin_types() {
+    BUILTINS.get_or_init(|| {
+        let package_blocks: &[&str] = &[
+            "title", "summary", "description", "identity", "origin", "forge", "stage",
+            "deliver", "proof", "needs", "notes", "comment", "answer",
+        ];
+        let plan_blocks: &[&str] = &["title", "chapter", "section", "paragraph", "comment", "answer"];
+        let builtins: &[(&str, Arc<dyn FileType>)] = &[
+            ("ai.rs", builtin("ai", "a saved conversation", None, None)),
+            ("dashboard.rs", builtin("dashboard", "a dashboard page", None, None)),
+            ("decision.rs", builtin("decision", "a decision record", None, None)),
+            ("default.rs", builtin("default", "any block is allowed", None, None)),
+            ("journal.rs", builtin("journal", "a journal page", None, None)),
+            ("module.rs", builtin("module", "a module page", None, None)),
+            ("note.rs", builtin("note", "a note page", None, None)),
+            (
+                "package.rs",
+                builtin(
+                    "package",
+                    "what to install: origin, stages, deliver lines",
+                    Some(package_blocks),
+                    None,
+                ),
+            ),
+            (
+                "plan.rs",
+                builtin(
+                    "plan",
+                    "a goal, its steps, when it is done, what is open",
+                    Some(plan_blocks),
+                    Some(&["Goal", "Steps", "Done when", "Open questions"]),
+                ),
+            ),
+            ("research.rs", builtin("research", "a research page", None, None)),
+            ("todo.rs", builtin("todo", "a todo page", None, None)),
+            ("track.rs", builtin("track", "a track page", None, None)),
+        ];
+        for (file, file_type) in builtins {
+            register_type_module(types_dir().join(file), Arc::clone(file_type));
+        }
+        register_type_module(
+            types_dir().join("book").join(TYPE_MODULE),
+            builtin("book", "a book page", None, None),
+        );
+    });
+}
+
+
 struct RegisteredType {
     path: PathBuf,
     file_type: Arc<dyn FileType>,
@@ -208,6 +305,7 @@ fn first_block(text: &str) -> Option<(String, Vec<&str>)> {
 
 /// Every file type, as a map from its name to its file type.
 pub fn load_file_types() -> io::Result<HashMap<String, Arc<dyn FileType>>> {
+    register_builtin_types();
     let mut file_types = HashMap::new();
 
     for entry in directory_list(&types_dir(), false)? {

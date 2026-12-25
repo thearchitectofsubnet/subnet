@@ -44,6 +44,8 @@ deliver start
     -> bin/runfile
   target-wasm/wasm32-unknown-unknown/release/runfile.wasm
     -> bin/runfile.wasm
+  tree blocktypes
+    -> share/console/blocktypes
 deliver end
 
 proof start
