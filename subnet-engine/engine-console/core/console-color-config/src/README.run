@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/console-color-config/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+color_config.run - converted from color_config.rs
+lib.run - converted from lib.rs
+matching_brackets_style.run - converted from matching_brackets_style.rs
+roles.run - converted from roles.rs
+shape_color.run - converted from shape_color.rs
+shell_style.run - converted from shell_style.rs
+style_computer.run - converted from style_computer.rs
+text_style.run - converted from text_style.rs
+list end

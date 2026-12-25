@@ -1,0 +1,35 @@
+title start
+kind: default
+name: multilife (subnet-engine/engine-console/core/console-utils/src/multilife.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-utils/src/multilife.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: multilife.rs
+use std::ops::Deref;
+
+pub enum MultiLife<'out, 'local, T>
+where
+    'out: 'local,
+    T: ?Sized,
+{
+    Out(&'out T),
+    Local(&'local T),
+}
+
+impl<'out, 'local, T> Deref for MultiLife<'out, 'local, T>
+where
+    'out: 'local,
+    T: ?Sized,
+{
+    type Target = T;
+
+    fn deref(&self) -> &Self::Target {
+        match *self {
+            MultiLife::Out(x) => x,
+            MultiLife::Local(x) => x,
+        }
+    }
+}
+code end

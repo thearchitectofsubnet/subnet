@@ -1,0 +1,29 @@
+title start
+kind: default
+name: const str (subnet-engine/engine-console/core/console-utils/src/const_str.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-utils/src/const_str.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: const_str.rs
+/// Check at const time the equality of two strings.
+pub const fn eq(a: &str, b: &str) -> bool {
+    let mut a_bytes = a.as_bytes();
+    let mut b_bytes = b.as_bytes();
+
+    if a_bytes.len() != b_bytes.len() {
+        return false;
+    }
+
+    while let ([a, a_rest @ ..], [b, b_rest @ ..]) = (a_bytes, b_bytes) {
+        a_bytes = a_rest;
+        b_bytes = b_rest;
+        if *a != *b {
+            return false;
+        }
+    }
+
+    true
+}
+code end

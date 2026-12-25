@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/console-glob/src/dc_glob
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+compiler.run - converted from compiler.rs
+globber.run - converted from globber.rs
+matcher.run - converted from matcher.rs
+mod.run - converted from mod.rs
+parser.run - converted from parser.rs
+list end
