@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/filters/skip
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+skip_.run - converted from skip_.rs
+skip_until.run - converted from skip_until.rs
+skip_while.run - converted from skip_while.rs
+list end

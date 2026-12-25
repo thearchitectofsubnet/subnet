@@ -1,0 +1,17 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/console-command/src/filters/skip/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-command/src/filters/skip/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod skip_;
+mod skip_until;
+mod skip_while;
+
+pub use skip_::Skip;
+pub use skip_until::SkipUntil;
+pub use skip_while::SkipWhile;
+code end

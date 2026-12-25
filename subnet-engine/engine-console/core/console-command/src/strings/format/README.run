@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/strings/format
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+date.run - converted from date.rs
+duration.run - converted from duration.rs
+filesize.run - converted from filesize.rs
+format_.run - converted from format_.rs
+mod.run - converted from mod.rs
+list end

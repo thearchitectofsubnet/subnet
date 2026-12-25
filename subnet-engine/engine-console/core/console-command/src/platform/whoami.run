@@ -1,0 +1,70 @@
+title start
+kind: default
+name: whoami (subnet-engine/engine-console/core/console-command/src/platform/whoami.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-command/src/platform/whoami.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: whoami.rs
+use console_engine::command_prelude::*;
+use console_protocol::shell_error::generic::GenericError;
+use uucore::{localized_help_template, translate};
+
+#[derive(Clone)]
+pub struct Whoami;
+
+impl Command for Whoami {
+    fn name(&self) -> &str {
+        "whoami"
+    }
+
+    fn description(&self) -> &str {
+        "Get the current username using uutils/coreutils whoami."
+    }
+
+    fn signature(&self) -> Signature {
+        Signature::build("whoami")
+            .input_output_types(vec![(Type::Nothing, Type::String)])
+            .allow_variants_without_examples(true)
+            .category(Category::Platform)
+    }
+
+    fn search_terms(&self) -> Vec<&str> {
+        vec!["username", "coreutils"]
+    }
+
+    fn run(
+        &self,
+        _engine_state: &EngineState,
+        _stack: &mut Stack,
+        call: &Call,
+        _input: PipelineData,
+    ) -> Result<PipelineData, ShellError> {
+        // setup the uutils error translation
+        let _ = localized_help_template("whoami");
+
+        let output = match uu_whoami::whoami() {
+            Ok(username) => username.to_string_lossy().to_string(),
+            Err(e) => {
+                return Err(ShellError::Generic(GenericError::new(
+                    format!("{e}"),
+                    translate!(&e.to_string()),
+                    call.head,
+                )));
+            }
+        };
+
+        Ok(Value::string(output, call.head).into_pipeline_data())
+    }
+
+    fn examples(&self) -> Vec<Example<'_>> {
+        vec![Example {
+            description: "Get the current username.",
+            example: "whoami",
+            result: None,
+        }]
+    }
+}
+
+code end

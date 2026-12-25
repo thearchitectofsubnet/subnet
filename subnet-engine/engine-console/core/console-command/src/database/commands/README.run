@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/database/commands
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+into_sqlite.run - converted from into_sqlite.rs
+mod.run - converted from mod.rs
+query.run - converted from query.rs
+query_db.run - converted from query_db.rs
+schema.run - converted from schema.rs
+list end

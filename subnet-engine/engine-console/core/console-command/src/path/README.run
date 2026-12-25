@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/path
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+basename.run - converted from basename.rs
+dirname.run - converted from dirname.rs
+exists.run - converted from exists.rs
+expand.run - converted from expand.rs
+join.run - converted from join.rs
+mod.run - converted from mod.rs
+parse.run - converted from parse.rs
+path_.run - converted from path_.rs
+relative_to.run - converted from relative_to.rs
+self_.run - converted from self_.rs
+split.run - converted from split.rs
+type.run - converted from type.rs
+list end

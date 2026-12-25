@@ -1,0 +1,36 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/console-command/src/network/tls/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-command/src/network/tls/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! TLS support for networking commands.
+//!
+//! This module is available when the `network` feature is enabled. It requires
+//! either the `native-tls` or `rustls-tls` feature to be selected.
+//!
+//! See [`tls_config`] for how to get a TLS connector.
+
+#[cfg(feature = "native-tls")]
+#[path = "impl_native_tls.rs"]
+mod impl_tls;
+
+#[cfg(feature = "rustls-tls")]
+#[path = "impl_rustls.rs"]
+mod impl_tls;
+
+#[cfg(all(not(feature = "native-tls"), not(feature = "rustls-tls")))]
+compile_error!(
+    "No TLS backend enabled. Please enable either the `native-tls` or `rustls-tls` feature."
+);
+
+#[cfg(all(feature = "native-tls", feature = "rustls-tls"))]
+compile_error!(
+    "Multiple TLS backends enabled. Please enable only one of `native-tls` or `rustls-tls`, not both."
+);
+
+pub use impl_tls::*;
+code end

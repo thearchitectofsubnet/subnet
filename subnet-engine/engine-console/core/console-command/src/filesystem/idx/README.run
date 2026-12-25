@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/filesystem/idx
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+dirs.run - converted from dirs.rs
+drop.run - converted from drop.rs
+files.run - converted from files.rs
+find.run - converted from find.rs
+idx_.run - converted from idx_.rs
+init.run - converted from init.rs
+mod.run - converted from mod.rs
+search.run - converted from search.rs
+state.run - converted from state.rs
+status.run - converted from status.rs
+watch.run - converted from watch.rs
+list end

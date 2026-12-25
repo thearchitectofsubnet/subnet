@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/misc
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+deferred_arguments.run - converted from deferred_arguments.rs
+mod.run - converted from mod.rs
+panic.run - converted from panic.rs
+run.run - converted from run.rs
+source.run - converted from source.rs
+tutor.run - converted from tutor.rs
+unlet.run - converted from unlet.rs
+list end

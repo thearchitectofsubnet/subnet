@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/system/sys
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cpu.run - converted from cpu.rs
+disks.run - converted from disks.rs
+host.run - converted from host.rs
+mem.run - converted from mem.rs
+mod.run - converted from mod.rs
+net.run - converted from net.rs
+sys_.run - converted from sys_.rs
+temp.run - converted from temp.rs
+users.run - converted from users.rs
+list end

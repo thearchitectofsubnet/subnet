@@ -1,0 +1,19 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/console-command/src/strings/format/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-command/src/strings/format/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod date;
+mod duration;
+mod filesize;
+mod format_;
+
+pub use date::FormatDate;
+pub use duration::FormatDuration;
+pub use filesize::FormatFilesize;
+pub use format_::Format;
+code end

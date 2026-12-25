@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/formats
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+alias_converter.run - converted from alias_converter.rs
+mod.run - converted from mod.rs
+shell_xml_format.run - converted from shell_xml_format.rs
+toml_utils.run - converted from toml_utils.rs
+list end

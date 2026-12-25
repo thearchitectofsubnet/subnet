@@ -1,0 +1,26 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/conversions/into
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+binary.run - converted from binary.rs
+bool.run - converted from bool.rs
+cell_path.run - converted from cell_path.rs
+command.run - converted from command.rs
+datetime.run - converted from datetime.rs
+duration.run - converted from duration.rs
+filesize.run - converted from filesize.rs
+float.run - converted from float.rs
+glob.run - converted from glob.rs
+int.run - converted from int.rs
+matrix.run - converted from matrix.rs
+mod.run - converted from mod.rs
+record.run - converted from record.rs
+semver.run - converted from semver.rs
+semver_range.run - converted from semver_range.rs
+string.run - converted from string.rs
+value.run - converted from value.rs
+list end

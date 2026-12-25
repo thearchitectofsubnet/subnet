@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: core/console-cmd-extra/src/extra/filters/roll
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+roll_.run - converted from roll_.rs
+roll_down.run - converted from roll_down.rs
+roll_left.run - converted from roll_left.rs
+roll_right.run - converted from roll_right.rs
+roll_up.run - converted from roll_up.rs
+list end

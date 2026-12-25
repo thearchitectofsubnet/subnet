@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/platform/term
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+term_.run - converted from term_.rs
+term_query.run - converted from term_query.rs
+term_size.run - converted from term_size.rs
+list end

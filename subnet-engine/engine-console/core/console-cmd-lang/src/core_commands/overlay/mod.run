@@ -1,0 +1,21 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/console-cmd-lang/src/core_commands/overlay/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-cmd-lang/src/core_commands/overlay/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod command;
+mod hide;
+mod list;
+mod new;
+mod use_;
+
+pub use command::Overlay;
+pub use hide::OverlayHide;
+pub use list::OverlayList;
+pub use new::OverlayNew;
+pub use use_::OverlayUse;
+code end

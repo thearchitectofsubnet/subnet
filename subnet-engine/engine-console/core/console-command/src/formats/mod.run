@@ -1,0 +1,22 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/console-command/src/formats/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-command/src/formats/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod alias_converter;
+mod from;
+pub(crate) mod kdl;
+mod shell_xml_format;
+mod to;
+mod toml_utils;
+
+pub use from::*;
+pub use to::*;
+
+pub(crate) use alias_converter::alias_converter_error;
+pub(crate) use toml_utils::{preserve_toml_document, read_toml_source_from_metadata};
+code end

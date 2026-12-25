@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: core/console-command/src/database/values/definitions
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+db_column.run - converted from db_column.rs
+db_constraint.run - converted from db_constraint.rs
+db_foreignkey.run - converted from db_foreignkey.rs
+db_index.run - converted from db_index.rs
+db_row.run - converted from db_row.rs
+db_table.run - converted from db_table.rs
+mod.run - converted from mod.rs
+list end
