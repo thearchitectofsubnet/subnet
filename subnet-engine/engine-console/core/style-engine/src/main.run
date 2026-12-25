@@ -1,3 +1,12 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/style-engine/src/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/style-engine/src/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
 //! `style-engine`: pick a theme and edit the console layout settings.
 //!
 //! `list`, `preview`, `set` and `check` print their result and exit; with no
@@ -62,3 +71,4 @@ fn run_or_exit(tab: StartTab) {
         std::process::exit(1);
     }
 }
+code end

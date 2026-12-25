@@ -1,3 +1,12 @@
+title start
+kind: default
+name: lib (subnet-engine/engine-console/cli/console-ctl/src/lib.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/console-ctl/src/lib.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: lib.rs
 // console-ctl: the command line front end for the console tree.
 #![allow(dead_code)]
 
@@ -2311,3 +2320,4 @@ pub fn cli_main(args: Vec<std::ffi::OsString>) -> std::process::ExitCode {
     let code = run(&args);
     std::process::ExitCode::from(u8::try_from(code).unwrap_or(1))
 }
+code end

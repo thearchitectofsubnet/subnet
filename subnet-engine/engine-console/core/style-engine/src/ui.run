@@ -1,3 +1,12 @@
+title start
+kind: default
+name: ui (subnet-engine/engine-console/core/style-engine/src/ui.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/style-engine/src/ui.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: ui.rs
 //! Drawing the three tabs.
 
 use ratatui::Frame;
@@ -435,3 +444,4 @@ fn draw_status(frame: &mut Frame, app: &App, area: Rect) {
         area,
     );
 }
+code end

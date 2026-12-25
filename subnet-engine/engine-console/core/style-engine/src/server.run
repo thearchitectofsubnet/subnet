@@ -1,3 +1,12 @@
+title start
+kind: default
+name: server (subnet-engine/engine-console/core/style-engine/src/server.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/style-engine/src/server.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: server.rs
 //! Talking to the console server: one line out, one line back on its socket.
 //!
 //! The settings TUI never starts the identity server itself; it asks
@@ -66,3 +75,4 @@ mod tests {
         );
     }
 }
+code end

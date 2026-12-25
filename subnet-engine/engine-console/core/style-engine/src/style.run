@@ -1,3 +1,12 @@
+title start
+kind: default
+name: style (subnet-engine/engine-console/core/style-engine/src/style.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/style-engine/src/style.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: style.rs
 //! Theme files: listing them, reading their roles, and the colours the
 //! interface draws itself with.
 
@@ -234,3 +243,4 @@ pub fn set_active(dir: &Path, name: &str) {
     }
     println!("active: {name}");
 }
+code end

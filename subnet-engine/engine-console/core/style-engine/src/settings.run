@@ -1,3 +1,12 @@
+title start
+kind: default
+name: settings (subnet-engine/engine-console/core/style-engine/src/settings.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/style-engine/src/settings.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: settings.rs
 //! The rows shown in the settings tab and how they are read from and written
 //! to the layout settings file.
 
@@ -518,3 +527,4 @@ fn post_reload() -> bool {
     let mut answer = [0u8; 64];
     matches!(stream.read(&mut answer), Ok(read) if read > 0)
 }
+code end
