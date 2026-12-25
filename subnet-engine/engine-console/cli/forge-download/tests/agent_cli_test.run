@@ -1,0 +1,62 @@
+title start
+kind: default
+name: agent cli test (subnet-engine/engine-console/cli/forge-download/tests/agent_cli_test.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/forge-download/tests/agent_cli_test.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: agent_cli_test.rs
+use serde_json::Value;
+use std::process::Command;
+
+fn run_agent_command(args: &[&str]) -> Value {
+    let output = Command::new(env!("CARGO_BIN_EXE_forge-download"))
+        .args(args)
+        .output()
+        .expect("failed to execute forge-download binary");
+
+    assert!(
+        output.status.success(),
+        "command failed: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+
+    serde_json::from_slice(&output.stdout).expect("stdout should be valid JSON")
+}
+
+#[test]
+fn agent_tree_invalid_url_returns_json_error() {
+    let payload = run_agent_command(&["agent", "tree", "not-a-url"]);
+
+    assert_eq!(payload["api_version"], "1");
+    assert_eq!(payload["ok"], false);
+    assert_eq!(payload["command"], "tree");
+    assert_eq!(payload["error"]["code"], "invalid_url");
+    assert!(payload["error"]["message"]
+        .as_str()
+        .unwrap_or_default()
+        .contains("Invalid URL"));
+}
+
+#[test]
+fn agent_download_conflicting_repo_flags_return_json_error() {
+    let payload = run_agent_command(&[
+        "agent",
+        "download",
+        "https://github.com/rust-lang/rust",
+        "README.md",
+        "--repo",
+        "--json",
+    ]);
+
+    assert_eq!(payload["api_version"], "1");
+    assert_eq!(payload["ok"], false);
+    assert_eq!(payload["command"], "download");
+    assert_eq!(payload["error"]["code"], "invalid_arguments");
+    assert!(payload["error"]["message"]
+        .as_str()
+        .unwrap_or_default()
+        .contains("--repo cannot be combined"));
+}
+code end

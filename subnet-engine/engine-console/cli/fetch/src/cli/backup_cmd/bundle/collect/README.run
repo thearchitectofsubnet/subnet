@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/fetch/src/cli/backup_cmd/bundle/collect
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+addons.run - converted from addons.rs
+files.run - converted from files.rs
+mod.run - converted from mod.rs
+references.run - converted from references.rs
+theme.run - converted from theme.rs
+list end

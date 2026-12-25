@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: core/shell-history/src/command
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+client.run - converted from client.rs
+external.run - converted from external.rs
+gen_completions.run - converted from gen_completions.rs
+mod.run - converted from mod.rs
+list end

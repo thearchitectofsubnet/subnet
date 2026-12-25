@@ -1,21 +1,20 @@
 [package]
-authors.workspace = true
+authors = ["The Nushell Project Developers"]
 description = "Macros for console-test-support"
 repository = "https://github.com/nushell/shell/tree/main/crates/console-test-support-macros"
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
+edition = "2024"
+rust-version = "1.97.1"
+license = "MIT"
 name = "console-test-support-macros"
-version.workspace = true
+version = "0.116.2"
 
 [lib]
 proc-macro = true
 
 [dependencies]
-console-experimental.workspace = true
 
-heck = { workspace = true }
-proc-macro-error3 = { workspace = true }
-proc-macro2 = { workspace = true }
-quote = { workspace = true }
-syn = { workspace = true, features = ["full"] }
+heck = "0.5.0"
+proc-macro-error3 = "3.1.1"
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.4", features = ["full"] }

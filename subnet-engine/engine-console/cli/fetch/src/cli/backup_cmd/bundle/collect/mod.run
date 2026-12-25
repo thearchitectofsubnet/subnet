@@ -1,0 +1,18 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/cli/backup_cmd/bundle/collect/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/cli/backup_cmd/bundle/collect/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod addons;
+mod files;
+mod references;
+mod theme;
+
+pub(super) use addons::collect_addons;
+pub(super) use files::add_file_text;
+pub(super) use references::collect_config_references;
+code end

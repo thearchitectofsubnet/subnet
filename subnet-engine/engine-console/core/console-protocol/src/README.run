@@ -1,0 +1,31 @@
+title start
+kind: default
+name: Directory map: core/console-protocol/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+alias.run - converted from alias.rs
+casing.run - converted from casing.rs
+collection_columns.run - converted from collection_columns.rs
+completion.run - converted from completion.rs
+deprecation.run - converted from deprecation.rs
+did_you_mean.run - converted from did_you_mean.rs
+eval_base.run - converted from eval_base.rs
+eval_const.run - converted from eval_const.rs
+example.run - converted from example.rs
+id.run - converted from id.rs
+last_result.run - converted from last_result.rs
+lev_distance.run - converted from lev_distance.rs
+lib.run - converted from lib.rs
+module.run - converted from module.rs
+one_of.run - converted from one_of.rs
+parser_path.run - converted from parser_path.rs
+signature.run - converted from signature.rs
+span.run - converted from span.rs
+syntax_shape.run - converted from syntax_shape.rs
+ty.run - converted from ty.rs
+ty_relation.run - converted from ty_relation.rs
+type_alias.run - converted from type_alias.rs
+list end

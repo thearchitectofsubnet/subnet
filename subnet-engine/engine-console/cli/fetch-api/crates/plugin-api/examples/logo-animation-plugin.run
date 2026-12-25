@@ -1,0 +1,28 @@
+title start
+kind: default
+name: logo-animation-plugin (subnet-engine/engine-console/cli/fetch-api/crates/plugin-api/examples/logo-animation-plugin.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch-api/crates/plugin-api/examples/logo-animation-plugin.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: logo-animation-plugin.rs
+use xfetch_plugin_api::{AnimationFrame, read_logo_animation_request, write_logo_animation_frames};
+
+fn main() {
+    let request = match read_logo_animation_request() {
+        Ok(value) => value,
+        Err(err) => {
+            eprintln!("{}", err);
+            std::process::exit(1);
+        }
+    };
+
+    let frames = vec![AnimationFrame::new(80, request.lines)];
+
+    if let Err(err) = write_logo_animation_frames(frames) {
+        eprintln!("{}", err);
+        std::process::exit(1);
+    }
+}
+code end

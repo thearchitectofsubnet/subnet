@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+agent.run - converted from agent.rs
+cli.run - converted from cli.rs
+config.run - converted from config.rs
+download.run - converted from download.rs
+github.run - converted from github.rs
+lib.run - converted from lib.rs
+main.run - converted from main.rs
+mcp.run - converted from mcp.rs
+mcp_install.run - converted from mcp_install.rs
+release.run - converted from release.rs
+list end

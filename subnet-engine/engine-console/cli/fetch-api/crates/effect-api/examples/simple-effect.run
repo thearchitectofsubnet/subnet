@@ -1,0 +1,20 @@
+title start
+kind: default
+name: simple-effect (subnet-engine/engine-console/cli/fetch-api/crates/effect-api/examples/simple-effect.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch-api/crates/effect-api/examples/simple-effect.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: simple-effect.rs
+//! Minimal effect: return the original lines as a single frame.
+
+use xfetch_effect_api::{EffectFrame, read_effect_request, write_effect_frames};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let request = read_effect_request()?;
+    let frame = EffectFrame::new(0, request.lines);
+    write_effect_frames(vec![frame])?;
+    Ok(())
+}
+code end

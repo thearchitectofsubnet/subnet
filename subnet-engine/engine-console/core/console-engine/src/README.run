@@ -1,0 +1,23 @@
+title start
+kind: default
+name: Directory map: core/console-engine/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+call_ext.run - converted from call_ext.rs
+closure_eval.run - converted from closure_eval.rs
+column.run - converted from column.rs
+command_prelude.run - converted from command_prelude.rs
+documentation.run - converted from documentation.rs
+env.run - converted from env.rs
+eval.run - converted from eval.rs
+eval_helpers.run - converted from eval_helpers.rs
+eval_ir.run - converted from eval_ir.rs
+exit.run - converted from exit.rs
+glob_from.run - converted from glob_from.rs
+lib.run - converted from lib.rs
+named_flags.run - converted from named_flags.rs
+scope.run - converted from scope.rs
+list end

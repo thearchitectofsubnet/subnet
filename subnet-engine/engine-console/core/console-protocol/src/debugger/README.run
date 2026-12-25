@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: core/console-protocol/src/debugger
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+debugger_trait.run - converted from debugger_trait.rs
+mod.run - converted from mod.rs
+profiler.run - converted from profiler.rs
+list end

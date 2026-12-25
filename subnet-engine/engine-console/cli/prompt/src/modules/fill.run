@@ -1,0 +1,33 @@
+title start
+kind: default
+name: fill (subnet-engine/engine-console/cli/prompt/src/modules/fill.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/prompt/src/modules/fill.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: fill.rs
+use super::{Context, Module};
+
+use crate::config::{ModuleConfig, parse_style_string};
+use crate::configs::fill::FillConfig;
+use crate::segment::Segment;
+
+/// Creates a module that fills the any extra space on the line.
+///
+pub fn module<'a>(context: &'a Context) -> Option<Module<'a>> {
+    let mut module = context.new_module("fill");
+    let config: FillConfig = FillConfig::try_load(module.config);
+
+    if config.disabled {
+        return None;
+    }
+
+    let style = parse_style_string(config.style, Some(context));
+
+    module.set_segments(vec![Segment::fill(style, config.symbol)]);
+
+    Some(module)
+}
+
+code end

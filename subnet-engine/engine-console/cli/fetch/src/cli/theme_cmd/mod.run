@@ -1,0 +1,40 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/cli/theme_cmd/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/cli/theme_cmd/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+use crate::cli::Context;
+use crate::cli::args::{Cli, ThemeCommands};
+use crate::error::FetchError;
+
+mod commands;
+mod registry;
+
+pub fn run(action: ThemeCommands, cli: &Cli, ctx: &Context) -> Result<(), FetchError> {
+    match action {
+        ThemeCommands::List => commands::list(cli),
+        ThemeCommands::Search { query } => commands::search(query.as_deref(), cli.json),
+        ThemeCommands::Info { name } => commands::info(&name, cli.json),
+        ThemeCommands::Install { name, force } => commands::install(&name, force, cli.json),
+        ThemeCommands::Update {
+            name,
+            all,
+            check,
+            force,
+        } => commands::update(name.as_deref(), all, check, force, cli.json),
+        ThemeCommands::Set { name } => commands::set(&name, cli, ctx),
+        ThemeCommands::Remove { name } => commands::remove(&name, cli),
+        ThemeCommands::Export { name } => commands::export(&name, cli, ctx),
+    }
+}
+
+#[cfg(test)]
+pub(crate) use registry::{validate_theme, version_newer};
+
+#[cfg(test)]
+mod tests;
+code end

@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: core/console-test-support/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+assertions.run - converted from assertions.rs
+fs.run - converted from fs.rs
+lib.run - converted from lib.rs
+locale_override.run - converted from locale_override.rs
+roles.run - converted from roles.rs
+value_types.run - converted from value_types.rs
+list end

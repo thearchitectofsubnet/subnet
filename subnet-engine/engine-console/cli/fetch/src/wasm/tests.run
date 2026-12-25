@@ -1,0 +1,31 @@
+title start
+kind: default
+name: tests (subnet-engine/engine-console/cli/fetch/src/wasm/tests.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/wasm/tests.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: tests.rs
+use super::*;
+
+/// The WIT package is canonical in the api repository; the core keeps a
+/// vendored copy for standalone builds. In a multi-repo checkout this test
+/// fails when the copies drift.
+// Vendored wit matches the api repository.
+#[test]
+fn vendored_wit_matches_the_api_repository() {
+    let canonical_path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../api/wit/fetch-runtime.wit");
+    if !canonical_path.is_file() {
+        // Standalone checkout: nothing to compare against.
+        return;
+    }
+
+    let canonical = std::fs::read_to_string(&canonical_path).expect("read canonical WIT");
+    assert_eq!(
+        WIT, canonical,
+        "wit/fetch-runtime.wit drifted from api/wit/fetch-runtime.wit; run `cp` to sync"
+    );
+}
+code end

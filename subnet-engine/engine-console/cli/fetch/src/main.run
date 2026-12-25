@@ -1,0 +1,42 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/cli/fetch/src/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+#![recursion_limit = "256"]
+
+mod addons;
+mod atomic_fs;
+mod cache;
+mod cli;
+mod commands;
+mod config;
+mod effects;
+mod error;
+mod extensions;
+mod hash;
+mod info;
+mod install_support;
+mod layers;
+mod logos;
+mod net;
+mod plugins;
+mod runtime;
+mod subprocess;
+mod themes;
+mod ui;
+#[cfg(feature = "update")]
+mod update;
+mod wasm;
+
+use clap::Parser;
+
+fn main() {
+    let cli = cli::Cli::parse();
+    error::exit_on_error(cli::run(cli));
+}
+code end

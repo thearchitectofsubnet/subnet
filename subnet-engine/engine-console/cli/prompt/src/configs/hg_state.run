@@ -1,0 +1,50 @@
+title start
+kind: default
+name: hg state (subnet-engine/engine-console/cli/prompt/src/configs/hg_state.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/prompt/src/configs/hg_state.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: hg_state.rs
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Deserialize, Serialize)]
+#[cfg_attr(
+    feature = "config-schema",
+    derive(schemars::JsonSchema),
+    schemars(deny_unknown_fields)
+)]
+#[serde(default)]
+pub struct HgStateConfig<'a> {
+    pub merge: &'a str,
+    pub rebase: &'a str,
+    pub update: &'a str,
+    pub bisect: &'a str,
+    pub shelve: &'a str,
+    pub graft: &'a str,
+    pub transplant: &'a str,
+    pub histedit: &'a str,
+    pub style: &'a str,
+    pub format: &'a str,
+    pub disabled: bool,
+}
+
+impl Default for HgStateConfig<'_> {
+    fn default() -> Self {
+        HgStateConfig {
+            merge: "MERGING",
+            rebase: "REBASING",
+            update: "UPDATING",
+            bisect: "BISECTING",
+            shelve: "SHELVING",
+            graft: "GRAFTING",
+            transplant: "TRANSPLANTING",
+            histedit: "HISTEDITING",
+            style: "bold yellow",
+            format: "\\([$state]($style)\\) ",
+            disabled: true,
+        }
+    }
+}
+code end

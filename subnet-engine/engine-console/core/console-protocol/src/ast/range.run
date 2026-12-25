@@ -1,0 +1,20 @@
+title start
+kind: default
+name: range (subnet-engine/engine-console/core/console-protocol/src/ast/range.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-protocol/src/ast/range.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: range.rs
+use super::{Expression, RangeOperator};
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Range {
+    pub from: Option<Expression>,
+    pub next: Option<Expression>,
+    pub to: Option<Expression>,
+    pub operator: RangeOperator,
+}
+code end

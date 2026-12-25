@@ -1,0 +1,52 @@
+title start
+kind: default
+name: singularity (subnet-engine/engine-console/cli/prompt/src/modules/singularity.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/prompt/src/modules/singularity.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: singularity.rs
+use super::{Context, Module, ModuleConfig};
+
+use crate::configs::singularity::SingularityConfig;
+use crate::formatter::StringFormatter;
+
+/// Creates a module with the current Singularity image
+///
+/// Will display the Singularity image if `$SINGULARITY_NAME` is set.
+pub fn module<'a>(context: &'a Context) -> Option<Module<'a>> {
+    let singularity_env = context.get_env("SINGULARITY_NAME")?;
+
+    let mut module = context.new_module("singularity");
+    let config: SingularityConfig = SingularityConfig::try_load(module.config);
+
+    let parsed = StringFormatter::new(config.format).and_then(|formatter| {
+        formatter
+            .map_meta(|variable, _| match variable {
+                "symbol" => Some(config.symbol),
+                _ => None,
+            })
+            .map_style(|variable| match variable {
+                "style" => Some(Ok(config.style)),
+                _ => None,
+            })
+            .map(|variable| match variable {
+                "env" => Some(Ok(&singularity_env)),
+                _ => None,
+            })
+            .parse(None, Some(context))
+    });
+
+    module.set_segments(match parsed {
+        Ok(segments) => segments,
+        Err(error) => {
+            log::warn!("Error in module `singularity`: \n{error}");
+            return None;
+        }
+    });
+
+    Some(module)
+}
+
+code end

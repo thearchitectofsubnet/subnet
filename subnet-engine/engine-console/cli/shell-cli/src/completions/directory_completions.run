@@ -1,0 +1,19 @@
+title start
+kind: default
+name: directory completions (subnet-engine/engine-console/cli/shell-cli/src/completions/directory_completions.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/shell-cli/src/completions/directory_completions.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: directory_completions.rs
+use crate::completions::{Completer, Context, Fetched, completion_common::complete_paths};
+
+pub struct DirectoryCompletion;
+
+impl Completer for DirectoryCompletion {
+    fn fetch(&mut self, ctx: &Context) -> Fetched {
+        complete_paths(ctx, true)
+    }
+}
+code end

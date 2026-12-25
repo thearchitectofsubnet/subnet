@@ -1,0 +1,24 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/line-editor/src/prompt/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/line-editor/src/prompt/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod base;
+mod default;
+
+pub use base::PromptHelixMode;
+pub use base::{
+    Prompt, PromptEditMode, PromptEditModeDiscriminants, PromptHistorySearch,
+    PromptHistorySearchStatus, PromptViMode,
+};
+
+pub use default::{
+    DefaultPrompt, DefaultPromptSegment, DEFAULT_INSERT_PROMPT_INDICATOR,
+    DEFAULT_MULTILINE_INDICATOR, DEFAULT_NORMAL_PROMPT_INDICATOR, DEFAULT_PROMPT_INDICATOR,
+    DEFAULT_SELECT_PROMPT_INDICATOR,
+};
+code end

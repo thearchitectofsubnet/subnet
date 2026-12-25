@@ -1,0 +1,21 @@
+title start
+kind: default
+name: prelude (subnet-engine/engine-console/core/console-protocol/src/config/prelude.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-protocol/src/config/prelude.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: prelude.rs
+#[doc(no_inline)]
+pub(super) use super::{ConfigPath, UpdateFromValue, error::ConfigErrors};
+
+#[doc(no_inline)]
+pub use crate::{IntoValue, ShellError, ShellWarning, Span, Type, Value, record};
+
+#[doc(no_inline)]
+pub use serde::{Deserialize, Serialize};
+
+#[doc(no_inline)]
+pub use std::str::FromStr;
+code end

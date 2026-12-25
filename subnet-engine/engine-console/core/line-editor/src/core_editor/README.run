@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: core/line-editor/src/core_editor
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+clip_buffer.run - converted from clip_buffer.rs
+cursor.run - converted from cursor.rs
+edit_stack.run - converted from edit_stack.rs
+editor.run - converted from editor.rs
+graphemes.run - converted from graphemes.rs
+line.run - converted from line.rs
+line_buffer.run - converted from line_buffer.rs
+mod.run - converted from mod.rs
+resolve.run - converted from resolve.rs
+rest_policy.run - converted from rest_policy.rs
+word.run - converted from word.rs
+list end

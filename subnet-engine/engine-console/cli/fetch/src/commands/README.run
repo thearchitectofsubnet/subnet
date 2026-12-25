@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/fetch/src/commands
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+install.run - converted from install.rs
+manage.run - converted from manage.rs
+mod.run - converted from mod.rs
+run.run - converted from run.rs
+list end

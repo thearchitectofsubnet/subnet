@@ -1,0 +1,29 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/fetch/src/cli
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+build_info_cmd.run - converted from build_info_cmd.rs
+completions.run - converted from completions.rs
+dispatch.run - converted from dispatch.rs
+env_cmd.run - converted from env_cmd.rs
+fetch.run - converted from fetch.rs
+jsonc_edit.run - converted from jsonc_edit.rs
+layer_cmd.run - converted from layer_cmd.rs
+logo_cmd.run - converted from logo_cmd.rs
+mod.run - converted from mod.rs
+modules.run - converted from modules.rs
+output.run - converted from output.rs
+overrides.run - converted from overrides.rs
+paths_cmd.run - converted from paths_cmd.rs
+run_cmd.run - converted from run_cmd.rs
+schema_cmd.run - converted from schema_cmd.rs
+settings.run - converted from settings.rs
+share.run - converted from share.rs
+uninstall_cmd.run - converted from uninstall_cmd.rs
+update_cmd.run - converted from update_cmd.rs
+wasm_cmd.run - converted from wasm_cmd.rs
+list end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: core/shell-history-client/src/settings
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+dotfiles.run - converted from dotfiles.rs
+kv.run - converted from kv.rs
+meta.run - converted from meta.rs
+scripts.run - converted from scripts.rs
+watcher.run - converted from watcher.rs
+list end

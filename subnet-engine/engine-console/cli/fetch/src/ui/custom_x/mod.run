@@ -1,0 +1,26 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/ui/custom_x/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/ui/custom_x/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod render;
+mod template;
+
+pub use render::render_custom_x;
+#[allow(unused_imports)]
+pub use template::{CustomX, CustomXWidth};
+#[cfg(test)]
+pub(crate) use template::{render_template, visual_len};
+
+#[cfg(test)]
+use crate::config::Config;
+#[cfg(test)]
+use crate::ui::nodes::RenderNode;
+
+#[cfg(test)]
+mod tests;
+code end

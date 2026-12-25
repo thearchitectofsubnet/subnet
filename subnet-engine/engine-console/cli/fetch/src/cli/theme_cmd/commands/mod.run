@@ -1,0 +1,17 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/cli/theme_cmd/commands/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/cli/theme_cmd/commands/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod install;
+mod list;
+mod manage;
+
+pub(super) use install::{install, update};
+pub(super) use list::{info, list, search};
+pub(super) use manage::{export, remove, set};
+code end

@@ -1,0 +1,27 @@
+title start
+kind: default
+name: windows (subnet-engine/engine-console/cli/fetch/src/cli/doctor/platform/windows.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/cli/doctor/platform/windows.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: windows.rs
+use super::{Detail, env_detail};
+
+pub fn collect() -> Vec<Detail> {
+    let mut details = Vec::new();
+    for name in [
+        "PROCESSOR_ARCHITECTURE",
+        "SESSIONNAME",
+        "WT_SESSION",
+        "HOMEDRIVE",
+        "USERPROFILE",
+    ] {
+        if let Some(detail) = env_detail(name) {
+            details.push(detail);
+        }
+    }
+    details
+}
+code end

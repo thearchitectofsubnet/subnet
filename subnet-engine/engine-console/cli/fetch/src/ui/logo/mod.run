@@ -1,0 +1,26 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/ui/logo/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/ui/logo/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod frames;
+mod print;
+mod source;
+mod style;
+
+pub use frames::build_logo_frames;
+pub use source::get_logo_data;
+pub(crate) use source::{LogoDiagnostics, diagnostics, get_logo_data_right, is_image_logo};
+#[allow(unused_imports)]
+pub(crate) use source::{auto_logo_width, is_image_file};
+#[cfg(test)]
+pub(crate) use source::{is_svg_file, printed_image_width};
+pub use style::apply_logo_style;
+
+#[cfg(test)]
+mod tests;
+code end

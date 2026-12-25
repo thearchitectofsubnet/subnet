@@ -1,0 +1,27 @@
+title start
+kind: default
+name: logout (subnet-engine/engine-console/core/shell-history-client/src/logout.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/shell-history-client/src/logout.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: logout.rs
+use eyre::Result;
+
+use crate::settings::Settings;
+
+pub async fn logout() -> Result<()> {
+    let meta = Settings::meta_store().await?;
+
+    if meta.logged_in().await? {
+        meta.delete_session().await?;
+        meta.delete_hub_session().await?;
+        println!("You have logged out!");
+    } else {
+        println!("You are not logged in");
+    }
+
+    Ok(())
+}
+code end

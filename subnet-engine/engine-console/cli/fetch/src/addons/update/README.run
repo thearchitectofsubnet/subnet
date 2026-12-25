@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/fetch/src/addons/update
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+check.run - converted from check.rs
+install_all.run - converted from install_all.rs
+mod.run - converted from mod.rs
+receipt_helpers.run - converted from receipt_helpers.rs
+rollback.run - converted from rollback.rs
+run.run - converted from run.rs
+tests.run - converted from tests.rs
+list end

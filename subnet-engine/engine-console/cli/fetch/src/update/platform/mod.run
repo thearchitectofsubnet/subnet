@@ -1,0 +1,30 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/update/platform/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/update/platform/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Platform-specific self-update policy.
+//!
+//! Shared orchestration lives in `update::mod`; every OS-specific decision
+//! (release asset target, executable name, cargo failure policy and winget
+//! delegation) lives in its own module so Windows and Unix code never share a
+//! runtime branch.
+
+#[cfg(unix)]
+mod unix;
+#[cfg(not(any(unix, windows)))]
+mod unsupported;
+#[cfg(windows)]
+mod windows;
+
+#[cfg(unix)]
+pub(super) use unix::*;
+#[cfg(not(any(unix, windows)))]
+pub(super) use unsupported::*;
+#[cfg(windows)]
+pub(super) use windows::*;
+code end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: core/line-editor/src/edit_mode
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+base.run - converted from base.rs
+cursors.run - converted from cursors.rs
+emacs.run - converted from emacs.rs
+keybindings.run - converted from keybindings.rs
+mod.run - converted from mod.rs
+list end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: core/line-editor/src/terminal_extensions
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bracketed_paste.run - converted from bracketed_paste.rs
+kitty.run - converted from kitty.rs
+mod.run - converted from mod.rs
+semantic_prompt.run - converted from semantic_prompt.rs
+tty_mode.run - converted from tty_mode.rs
+list end

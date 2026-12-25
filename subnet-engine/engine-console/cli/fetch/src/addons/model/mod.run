@@ -1,0 +1,28 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/addons/model/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/addons/model/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Addon identity, installed metadata and configuration snippets.
+
+mod entry;
+mod kind;
+mod snippet;
+
+pub use entry::AddonEntry;
+pub use kind::AddonKind;
+#[allow(unused_imports)]
+pub use kind::AddonRuntime;
+#[allow(unused_imports)]
+pub use snippet::config_snippet;
+
+#[cfg(test)]
+pub(crate) use entry::is_enabled;
+
+#[cfg(test)]
+mod tests;
+code end

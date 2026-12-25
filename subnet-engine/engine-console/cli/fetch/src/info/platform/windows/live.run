@@ -1,0 +1,25 @@
+title start
+kind: default
+name: live (subnet-engine/engine-console/cli/fetch/src/info/platform/windows/live.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/info/platform/windows/live.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: live.rs
+//! Live-refresh policy for Windows (`daemon_live`).
+//!
+//! The Windows daemon engine lives in `ui/win_daemon.rs`; this module only
+//! declares the module set and cadence it defaults to. Battery is excluded
+//! because it used to spawn `wmic`/PowerShell every tick — add it back with
+//! `daemon_live_modules` if wanted.
+
+/// Modules refreshed by the live daemon on Windows by default.
+pub const LIVE_MODULES: &[&str] = &["cpu", "memory", "swap", "disk", "uptime", "datetime"];
+
+/// Default refresh cadence (seconds) for the live daemon on Windows.
+pub const DEFAULT_LIVE_REFRESH_SECS: u64 = 5;
+
+#[cfg(test)]
+mod tests;
+code end

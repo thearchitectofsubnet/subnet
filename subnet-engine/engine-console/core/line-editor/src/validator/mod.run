@@ -1,0 +1,29 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/line-editor/src/validator/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/line-editor/src/validator/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod default;
+pub use default::DefaultValidator;
+
+/// The syntax validation trait. Implementers of this trait will check to see if the current input
+/// is incomplete and spans multiple lines
+pub trait Validator: Send {
+    /// The action that will handle the current buffer as a line and return the corresponding validation
+    fn validate(&self, line: &str) -> ValidationResult;
+}
+
+#[derive(Clone, Copy)]
+/// Whether or not the validation shows the input was complete
+pub enum ValidationResult {
+    /// An incomplete input which may need to span multiple lines to be complete
+    Incomplete,
+
+    /// An input that is complete as-is
+    Complete,
+}
+code end

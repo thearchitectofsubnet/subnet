@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: core/console-derive-value/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+attributes.run - converted from attributes.rs
+case.run - converted from case.rs
+error.run - converted from error.rs
+from.run - converted from from.rs
+into.run - converted from into.rs
+lib.run - converted from lib.rs
+names.run - converted from names.rs
+list end

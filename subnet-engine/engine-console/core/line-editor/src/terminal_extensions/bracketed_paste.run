@@ -1,0 +1,46 @@
+title start
+kind: default
+name: bracketed paste (subnet-engine/engine-console/core/line-editor/src/terminal_extensions/bracketed_paste.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/line-editor/src/terminal_extensions/bracketed_paste.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: bracketed_paste.rs
+use crossterm::{event, execute};
+
+/// Helper managing proper setup and teardown of bracketed paste mode
+///
+/// <https://en.wikipedia.org/wiki/Bracketed-paste>
+#[derive(Default)]
+pub(crate) struct BracketedPasteGuard {
+    enabled: bool,
+    active: bool,
+}
+
+impl BracketedPasteGuard {
+    pub fn set(&mut self, enable: bool) {
+        self.enabled = enable;
+    }
+    pub fn enter(&mut self) {
+        if self.enabled && !self.active {
+            let _ = execute!(std::io::stdout(), event::EnableBracketedPaste);
+            self.active = true;
+        }
+    }
+    pub fn exit(&mut self) {
+        if self.active {
+            let _ = execute!(std::io::stdout(), event::DisableBracketedPaste);
+            self.active = false;
+        }
+    }
+}
+
+impl Drop for BracketedPasteGuard {
+    fn drop(&mut self) {
+        if self.active {
+            let _ = execute!(std::io::stdout(), event::DisableBracketedPaste);
+        }
+    }
+}
+code end

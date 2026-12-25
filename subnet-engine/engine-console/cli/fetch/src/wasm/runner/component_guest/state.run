@@ -1,0 +1,32 @@
+title start
+kind: default
+name: state (subnet-engine/engine-console/cli/fetch/src/wasm/runner/component_guest/state.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/wasm/runner/component_guest/state.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: state.rs
+//! Store data shared by the component bindings and the runner.
+
+use crate::wasm::host::HostContext;
+use wasmtime::StoreLimits;
+use wasmtime_wasi::{ResourceTable, WasiCtx, WasiCtxView, WasiView};
+
+/// Store data for component guests.
+pub(super) struct ComponentState {
+    pub(super) wasi: WasiCtx,
+    pub(super) table: ResourceTable,
+    pub(super) limits: StoreLimits,
+    pub(super) host: HostContext,
+}
+
+impl WasiView for ComponentState {
+    fn ctx(&mut self) -> WasiCtxView<'_> {
+        WasiCtxView {
+            ctx: &mut self.wasi,
+            table: &mut self.table,
+        }
+    }
+}
+code end

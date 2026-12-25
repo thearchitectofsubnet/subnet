@@ -1,0 +1,26 @@
+title start
+kind: default
+name: cached file (subnet-engine/engine-console/core/console-protocol/src/engine/cached_file.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-protocol/src/engine/cached_file.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: cached_file.rs
+use crate::Span;
+use std::sync::Arc;
+
+/// Unit of cached source code
+#[derive(Clone, derive_more::Debug)]
+pub struct CachedFile {
+    // Use Arcs of slice types for more compact representation (capacity less)
+    // Could possibly become an `Arc<PathBuf>`
+    /// The file name with which the code is associated (also includes REPL input)
+    pub name: Arc<str>,
+    /// Source code as raw bytes
+    #[debug("[...]")]
+    pub content: Arc<[u8]>,
+    /// global span coordinates that are covered by this [`CachedFile`]
+    pub covered_span: Span,
+}
+code end

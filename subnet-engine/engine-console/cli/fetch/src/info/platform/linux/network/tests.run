@@ -1,0 +1,25 @@
+title start
+kind: default
+name: tests (subnet-engine/engine-console/cli/fetch/src/info/platform/linux/network/tests.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/info/platform/linux/network/tests.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: tests.rs
+use super::*;
+
+// Is virtual.
+#[test]
+fn test_is_virtual() {
+    assert!(is_virtual("docker0"));
+    assert!(is_virtual("veth8f3a2b"));
+    assert!(is_virtual("br-7e9a1c2d"));
+    assert!(is_virtual("virbr0"));
+    assert!(is_virtual("tun0"));
+    assert!(is_virtual("tailscale0"));
+    assert!(!is_virtual("enp2s0"));
+    assert!(!is_virtual("wlp3s0"));
+    assert!(!is_virtual("eth0"));
+}
+code end

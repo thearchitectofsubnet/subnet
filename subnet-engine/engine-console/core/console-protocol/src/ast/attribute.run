@@ -1,0 +1,23 @@
+title start
+kind: default
+name: attribute (subnet-engine/engine-console/core/console-protocol/src/ast/attribute.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-protocol/src/ast/attribute.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: attribute.rs
+use super::Expression;
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Attribute {
+    pub expr: Expression,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct AttributeBlock {
+    pub attributes: Vec<Attribute>,
+    pub item: Box<Expression>,
+}
+code end

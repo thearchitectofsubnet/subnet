@@ -1,0 +1,51 @@
+title start
+kind: default
+name: entrypoints (subnet-engine/engine-console/cli/fetch-api/crates/effect-api/src/entrypoints.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch-api/crates/effect-api/src/entrypoints.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: entrypoints.rs
+use crate::error::Result;
+use crate::io::{read_json_from_stdin, write_json_to_stdout};
+use crate::protocol::{EffectFrame, EffectRequest, EffectResponse};
+use crate::write_effect_description;
+
+/// Reads and validates an `EffectRequest` from stdin. The standard entrypoint
+/// for effect binaries.
+pub fn read_effect_request() -> Result<EffectRequest> {
+    let request: EffectRequest = read_json_from_stdin()?;
+    request.validate()?;
+    if request.operation == crate::EffectOperation::Describe {
+        write_effect_description(&crate::EffectDescription::new(
+            request
+                .admin
+                .as_ref()
+                .map(|a| a.name.as_str())
+                .unwrap_or_default(),
+            request
+                .admin
+                .as_ref()
+                .map(|a| a.version.as_str())
+                .unwrap_or_default(),
+            request.kind.clone(),
+            request
+                .admin
+                .as_ref()
+                .map(|a| a.description.as_str())
+                .unwrap_or_default(),
+        ))?;
+        std::process::exit(0);
+    }
+    Ok(request)
+}
+
+/// Validates and writes the effect frames to stdout. The standard exit for
+/// effect binaries.
+pub fn write_effect_frames(frames: Vec<EffectFrame>) -> Result<()> {
+    let response = EffectResponse::new(frames);
+    response.validate()?;
+    write_json_to_stdout(&response)
+}
+code end

@@ -1,0 +1,27 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/shell-cli/src/completions
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+arg_value_completion.run - converted from arg_value_completion.rs
+attribute_completions.run - converted from attribute_completions.rs
+base.run - converted from base.rs
+cell_path_completions.run - converted from cell_path_completions.rs
+command_completions.run - converted from command_completions.rs
+completer.run - converted from completer.rs
+completion_common.run - converted from completion_common.rs
+completion_options.run - converted from completion_options.rs
+directory_completions.run - converted from directory_completions.rs
+dotnu_completions.run - converted from dotnu_completions.rs
+env_var_completions.run - converted from env_var_completions.rs
+exportable_completions.run - converted from exportable_completions.rs
+file_completions.run - converted from file_completions.rs
+flag_completions.run - converted from flag_completions.rs
+mod.run - converted from mod.rs
+operator_completions.run - converted from operator_completions.rs
+static_completions.run - converted from static_completions.rs
+variable_completions.run - converted from variable_completions.rs
+list end

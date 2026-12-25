@@ -1,0 +1,30 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/fetch/src/info/platform/linux/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/info/platform/linux/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Linux implementations of OS-specific probes.
+//!
+//! Contract: every file exposes the same function names as `macos/` and
+//! `windows/`, and `crate::info::platform` re-exports the active one.
+
+pub mod battery;
+pub mod datetime;
+pub mod gpu;
+#[cfg(unix)]
+pub mod live;
+pub mod network;
+pub mod os_release;
+pub mod packages;
+mod xpm;
+
+pub use battery::get_battery_info;
+pub use datetime::get_datetime_info;
+pub use gpu::{get_gpu_info, gpu_fields};
+pub use network::get_local_ip_info;
+pub use packages::get_packages_breakdown;
+code end

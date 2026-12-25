@@ -1,0 +1,26 @@
+title start
+kind: default
+name: Directory map: core/console-protocol/src/ast
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+attribute.run - converted from attribute.rs
+block.run - converted from block.rs
+call.run - converted from call.rs
+cell_path.run - converted from cell_path.rs
+expr.run - converted from expr.rs
+expression.run - converted from expression.rs
+import_pattern.run - converted from import_pattern.rs
+keyword.run - converted from keyword.rs
+match_pattern.run - converted from match_pattern.rs
+mod.run - converted from mod.rs
+operator.run - converted from operator.rs
+pipeline.run - converted from pipeline.rs
+range.run - converted from range.rs
+table.run - converted from table.rs
+traverse.run - converted from traverse.rs
+unit.run - converted from unit.rs
+value_with_unit.run - converted from value_with_unit.rs
+list end

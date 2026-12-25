@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: core/console-dap/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+engine.run - converted from engine.rs
+eval_scratch.run - converted from eval_scratch.rs
+file_table.run - converted from file_table.rs
+lib.run - converted from lib.rs
+print_cmd.run - converted from print_cmd.rs
+source_map.run - converted from source_map.rs
+state.run - converted from state.rs
+stdio.run - converted from stdio.rs
+variables.run - converted from variables.rs
+list end

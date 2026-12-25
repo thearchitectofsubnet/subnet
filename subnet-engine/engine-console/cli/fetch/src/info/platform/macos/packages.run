@@ -1,0 +1,34 @@
+title start
+kind: default
+name: packages (subnet-engine/engine-console/cli/fetch/src/info/platform/macos/packages.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/info/platform/macos/packages.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: packages.rs
+use crate::info::platform::shared::packages::{
+    PACKAGE_CHECK_TIMEOUT, count_brew_output, format_package_count, run_package_check_stdout,
+};
+
+const BREW_CMD: &str = "brew";
+
+const CHECKS: &[(&str, &[&str])] = &[(BREW_CMD, &["list", "--formula"])];
+
+pub fn get_packages_breakdown() -> Vec<(String, String)> {
+    CHECKS
+        .iter()
+        .filter_map(|(cmd, args)| {
+            run_package_check_stdout(cmd, args, PACKAGE_CHECK_TIMEOUT).map(|out| {
+                (
+                    cmd.to_string(),
+                    format_package_count(count_brew_output(&out), cmd),
+                )
+            })
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests;
+code end

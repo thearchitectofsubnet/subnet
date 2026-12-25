@@ -1,0 +1,27 @@
+title start
+kind: default
+name: Directory map: core/shell-history-client/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+api_client.run - converted from api_client.rs
+auth.run - converted from auth.rs
+database.run - converted from database.rs
+distro.run - converted from distro.rs
+encryption.run - converted from encryption.rs
+history.run - converted from history.rs
+hub.run - converted from hub.rs
+lib.run - converted from lib.rs
+login.run - converted from login.rs
+logout.run - converted from logout.rs
+meta.run - converted from meta.rs
+ordering.run - converted from ordering.rs
+plugin.run - converted from plugin.rs
+register.run - converted from register.rs
+secrets.run - converted from secrets.rs
+settings.run - converted from settings.rs
+sync.run - converted from sync.rs
+utils.run - converted from utils.rs
+list end

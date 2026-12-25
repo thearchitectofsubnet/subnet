@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/fetch/src/wasm/install
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+artifact.run - converted from artifact.rs
+build.run - converted from build.rs
+download.run - converted from download.rs
+mod.run - converted from mod.rs
+plan.run - converted from plan.rs
+tests.run - converted from tests.rs
+util.run - converted from util.rs
+list end

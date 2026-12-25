@@ -1,0 +1,17 @@
+title start
+kind: default
+name: runpm (subnet-engine/engine-console/cli/console/src/bin/runpm.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/console/src/bin/runpm.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runpm.rs
+//! The `runpm` binary: the package manager's TUI and command line, delivered
+//! under the name installed tools and specs call. It is a thin wrapper over
+//! the same code `console pm ...` reaches.
+
+fn main() {
+    ::package_manager_tui::run(std::env::args().skip(1).collect());
+}
+code end

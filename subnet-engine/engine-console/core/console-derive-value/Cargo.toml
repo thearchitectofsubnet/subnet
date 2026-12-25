@@ -1,22 +1,20 @@
 [package]
-authors.workspace = true
+authors = ["The Nushell Project Developers"]
 description = "Macros implementation of #[derive(FromValue, IntoValue)]"
-edition.workspace = true
-license.workspace = true
+edition = "2024"
+license = "MIT"
 name = "console-derive-value"
 repository = "https://github.com/nushell/shell/tree/main/crates/console-derive-value"
-rust-version.workspace = true
-version.workspace = true
+rust-version = "1.97.1"
+version = "0.116.2"
 
 [lib]
 proc-macro = true
 
-[lints]
-workspace = true
 
 [dependencies]
-proc-macro2 = { workspace = true }
-syn = { workspace = true }
-quote = { workspace = true }
-proc-macro-error3 = { workspace = true }
-heck = { workspace = true }
+proc-macro2 = "1.0.107"
+syn = "3.0.4"
+quote = "1.0.47"
+proc-macro-error3 = "3.1.1"
+heck = "0.5.0"

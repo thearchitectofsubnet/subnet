@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/fetch-api/crates/guest-api/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+alloc.run - converted from alloc.rs
+error.run - converted from error.rs
+host.run - converted from host.rs
+lib.run - converted from lib.rs
+ops.run - converted from ops.rs
+list end

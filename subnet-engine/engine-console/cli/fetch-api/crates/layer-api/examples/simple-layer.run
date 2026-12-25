@@ -1,0 +1,27 @@
+title start
+kind: default
+name: simple-layer (subnet-engine/engine-console/cli/fetch-api/crates/layer-api/examples/simple-layer.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch-api/crates/layer-api/examples/simple-layer.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: simple-layer.rs
+//! Minimal layer: print its arguments, or pass the config through unchanged.
+
+use xfetch_layer_api::{LayerOperation, LayerResponse, read_layer_request, write_layer_response};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let request = read_layer_request()?;
+    let response = match request.operation {
+        LayerOperation::Command => {
+            LayerResponse::text(format!("hello {}\n", request.argv.join(" ")))
+        }
+        LayerOperation::PreFetch => LayerResponse::config(request.config.unwrap_or_default()),
+        LayerOperation::PostRender => LayerResponse::lines(request.lines.unwrap_or_default()),
+        LayerOperation::Describe => LayerResponse::default(),
+    };
+    write_layer_response(&response)?;
+    Ok(())
+}
+code end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: other (subnet-engine/engine-console/cli/fetch/src/cli/tui/platform/other.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/cli/tui/platform/other.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: other.rs
+pub(crate) fn logo_width_cells(term_width: usize, max: usize) -> usize {
+    let preferred = (term_width / 4).clamp(8, 32);
+    preferred.min(max).max(1)
+}
+code end

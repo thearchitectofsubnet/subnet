@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: core/line-editor/src/utils
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+environment.run - converted from environment.rs
+mod.run - converted from mod.rs
+query.run - converted from query.rs
+text_manipulation.run - converted from text_manipulation.rs
+list end

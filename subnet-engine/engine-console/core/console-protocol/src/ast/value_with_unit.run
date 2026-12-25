@@ -1,0 +1,19 @@
+title start
+kind: default
+name: value with unit (subnet-engine/engine-console/core/console-protocol/src/ast/value_with_unit.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-protocol/src/ast/value_with_unit.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: value_with_unit.rs
+use super::Expression;
+use crate::{Spanned, Unit};
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ValueWithUnit {
+    pub expr: Expression,
+    pub unit: Spanned<Unit>,
+}
+code end

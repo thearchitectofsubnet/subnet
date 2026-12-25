@@ -1,0 +1,15 @@
+title start
+kind: default
+name: logout (subnet-engine/engine-console/core/shell-history/src/command/client/account/logout.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/shell-history/src/command/client/account/logout.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: logout.rs
+use eyre::Result;
+
+pub async fn run() -> Result<()> {
+    shell_history_client::logout::logout().await
+}
+code end

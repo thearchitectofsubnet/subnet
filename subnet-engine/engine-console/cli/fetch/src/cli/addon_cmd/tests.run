@@ -1,0 +1,19 @@
+title start
+kind: default
+name: tests (subnet-engine/engine-console/cli/fetch/src/cli/addon_cmd/tests.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/fetch/src/cli/addon_cmd/tests.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: tests.rs
+use super::source::is_url;
+
+// Detects urls.
+#[test]
+fn detects_urls() {
+    assert!(is_url("https://example.com/a.wasm"));
+    assert!(is_url("http://example.com/a.wasm"));
+    assert!(!is_url("/tmp/a.wasm"));
+}
+code end

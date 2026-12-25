@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: core/console-engine/src/compile
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+builder.run - converted from builder.rs
+call.run - converted from call.rs
+expression.run - converted from expression.rs
+keyword.run - converted from keyword.rs
+mod.run - converted from mod.rs
+operator.run - converted from operator.rs
+redirect.run - converted from redirect.rs
+list end

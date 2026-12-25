@@ -1,0 +1,17 @@
+title start
+kind: default
+name: dotfiles (subnet-engine/engine-console/core/shell-history-client/src/settings/dotfiles.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/shell-history-client/src/settings/dotfiles.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: dotfiles.rs
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+pub struct Settings {
+    #[serde(alias = "enable")]
+    pub enabled: bool,
+}
+code end

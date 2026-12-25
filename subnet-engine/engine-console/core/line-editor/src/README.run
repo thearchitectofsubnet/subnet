@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: core/line-editor/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+auto_pairs.run - converted from auto_pairs.rs
+engine.run - converted from engine.rs
+enums.run - converted from enums.rs
+external_printer.run - converted from external_printer.rs
+lib.run - converted from lib.rs
+paste_burst_hook.run - converted from paste_burst_hook.rs
+paste_interceptor.run - converted from paste_interceptor.rs
+result.run - converted from result.rs
+roles.run - converted from roles.rs
+status_line.run - converted from status_line.rs
+list end

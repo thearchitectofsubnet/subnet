@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: core/line-editor/src/painting
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+painter.run - converted from painter.rs
+prompt_lines.run - converted from prompt_lines.rs
+styled_text.run - converted from styled_text.rs
+utils.run - converted from utils.rs
+list end

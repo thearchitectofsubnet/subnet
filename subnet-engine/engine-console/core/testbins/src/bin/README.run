@@ -1,0 +1,24 @@
+title start
+kind: default
+name: Directory map: core/testbins/src/bin
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+chop.run - converted from chop.rs
+cococo.run - converted from cococo.rs
+echo_env.run - converted from echo_env.rs
+echo_env_mixed.run - converted from echo_env_mixed.rs
+echo_env_stderr.run - converted from echo_env_stderr.rs
+echo_env_stderr_fail.run - converted from echo_env_stderr_fail.rs
+fail.run - converted from fail.rs
+iecho.run - converted from iecho.rs
+input_bytes_length.run - converted from input_bytes_length.rs
+meow.run - converted from meow.rs
+meowb.run - converted from meowb.rs
+nonu.run - converted from nonu.rs
+relay.run - converted from relay.rs
+repeat_bytes.run - converted from repeat_bytes.rs
+repeater.run - converted from repeater.rs
+list end

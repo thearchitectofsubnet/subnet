@@ -1,0 +1,43 @@
+title start
+kind: default
+name: rebuild (subnet-engine/engine-console/core/shell-history/src/command/client/store/rebuild.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/shell-history/src/command/client/store/rebuild.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: rebuild.rs
+use clap::Args;
+use eyre::{Result, bail};
+
+use shell_history_client::{
+    database::Database, encryption, history::store::HistoryStore,
+    record::sqlite_store::SqliteStore, settings::Settings,
+};
+
+#[derive(Args, Debug)]
+pub struct Rebuild {
+    pub tag: String,
+}
+
+impl Rebuild {
+    pub async fn run(
+        &self,
+        settings: &Settings,
+        store: SqliteStore,
+        database: &dyn Database,
+    ) -> Result<()> {
+        match self.tag.as_str() {
+            "history" => {
+                let encryption_key: [u8; 32] = encryption::load_key(settings)?.into();
+                let host_id = Settings::host_id().await?;
+                let history_store = HistoryStore::new(store, host_id, encryption_key);
+                history_store.build(database).await?;
+            }
+            tag => bail!("unknown tag: {tag}"),
+        }
+
+        Ok(())
+    }
+}
+code end
