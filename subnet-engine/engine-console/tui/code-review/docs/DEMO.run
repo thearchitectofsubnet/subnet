@@ -1,0 +1,149 @@
+title start
+kind: default
+name: DEMO (subnet/subnet-engine/engine-console/tui/code-review/docs/DEMO.md)
+title end
+
+chapter start
+title start
+Recording the README Demo
+title end
+chapter end
+
+paragraph start
+The README gif is generated from an asciinema recording so it can be
+re-recorded without manually stepping through tuicr.
+paragraph end
+
+section start
+title start
+Prerequisites
+title end
+section end
+
+paragraph start
+On macOS:
+paragraph end
+
+code start
+brew install asciinema agg
+python3 -m pip install pexpect
+code end
+
+paragraph start
+The recording also expects `cargo`, `git`, `pbcopy`, and `pbpaste`.
+paragraph end
+
+section start
+title start
+Re-record
+title end
+section end
+
+paragraph start
+From the repository root:
+paragraph end
+
+code start
+scripts/demo/record-demo.sh
+code end
+
+paragraph start
+This overwrites:
+paragraph end
+
+paragraph start
+- `public/tuicr-demo.cast`
+- `public/tuicr-demo.gif`
+paragraph end
+
+paragraph start
+The script builds `target/debug/tuicr`, generates a fresh temporary Rust
+fixture repository, records tuicr with `--theme tokyo-night-storm`, and renders
+the gif with `agg`. It clears `NO_COLOR` for the child recording so the cast
+contains the same ANSI colors the app emits in a normal terminal.
+paragraph end
+
+section start
+title start
+Demo Flow
+title end
+section end
+
+paragraph start
+The automated flow shows:
+paragraph end
+
+paragraph start
+1. The startup commit selector.
+2. Selecting two commits with `Space`, `Space`, `Enter`.
+3. A side-by-side diff with the inline commit selector visible.
+4. `/should_retry` search.
+5. One suggestion line comment.
+6. `:{N}` source-line jump.
+7. One issue line comment.
+8. `:clip`.
+9. `pbpaste | sed -n '1,14p'` to prove the clipboard contains agent-ready
+   markdown.
+paragraph end
+
+section start
+title start
+Tuning
+title end
+section end
+
+paragraph start
+The wrapper defaults to roughly the README-friendly size we want:
+paragraph end
+
+code start
+DEMO_COLS=144
+DEMO_ROWS=38
+DEMO_FONT_SIZE=12
+DEMO_LINE_HEIGHT=1.35
+scripts/demo/record-demo.sh
+code end
+
+paragraph start
+`DEMO_SPEED` is also forwarded to `agg`. Set `DEMO_PYTHON` when `pexpect`
+is installed for a non-default Python, for example:
+paragraph end
+
+code start
+DEMO_PYTHON=python3.11 scripts/demo/record-demo.sh
+code end
+
+section start
+title start
+Debugging
+title end
+section end
+
+paragraph start
+To inspect the fixture without recording:
+paragraph end
+
+code start
+fixture="$(scripts/demo/setup-fixture.sh)"
+cd "$fixture"
+git log --oneline
+cargo test
+code end
+
+paragraph start
+To run just the driver after building tuicr:
+paragraph end
+
+code start
+cargo build --bin tuicr
+python3 scripts/demo/drive_demo.py --tuicr target/debug/tuicr --fixture "$fixture"
+code end
+
+paragraph start
+The main recording path is macOS-oriented because the final proof step reads
+from the real clipboard with `pbpaste`. In headless pseudo-terminals, tuicr may
+use its OSC 52 fallback; the driver mirrors that payload into `pbcopy` before
+printing the `pbpaste` preview. If the sandboxed recorder cannot access
+`pbpaste`, it still previews the decoded OSC 52 content so the cast completes.
+paragraph end
+

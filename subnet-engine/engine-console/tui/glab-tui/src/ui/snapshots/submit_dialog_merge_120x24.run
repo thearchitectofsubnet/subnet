@@ -1,0 +1,21 @@
+title start
+kind: default
+name: submit_dialog_merge_120x24 (subnet/subnet-engine/engine-console/tui/glab-tui/src/ui/snapshots/submit_dialog_merge_120x24.txt)
+title end
+
+paragraph start
+                            ┌ + Merge Merge Request #2 ────────────────────────────────────┐
+                            │ Merging: feature/pagination → main                           │
+                            │                                                              │
+                            │ Merge method                                                 │
+                            │ o Merge commit  * Squash                                     │
+                            │                                                              │
+                            │ Options                                                      │
+                            │ + Delete source branch                                       │
+                            │ - Auto-merge                                                 │
+                            │ ──────────────────────────────────────────────────────────── │
+                            │           [ Merge ]                     [ Cancel ]           │
+                            │ h/l button  Tab next  Enter merge  Esc cancel                │
+                            └──────────────────────────────────────────────────────────────┘
+paragraph end
+

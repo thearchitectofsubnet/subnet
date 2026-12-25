@@ -1,0 +1,11 @@
+title start
+kind: default
+name: requirements (subnet/subnet-engine/engine-console/cli/forge-download/docs/requirements.txt)
+title end
+
+paragraph start
+sphinx>=7.2,<9
+qiskit-sphinx-theme>=2.0.0
+myst-parser>=2,<5
+paragraph end
+

@@ -1,0 +1,30 @@
+title start
+kind: default
+name: form_bulk_merge_80x24 (subnet/subnet-engine/engine-console/tui/glab-tui/src/ui/snapshots/form_bulk_merge_80x24.txt)
+title end
+
+paragraph start
+        ┌ + Merge 20 Merge Requests ───────────────────────────────────┐
+        │ Merging 20 MRs                                               │
+        │ !1                                                           │
+        │ !2: Feature: Add pagination support                          │
+        │ !3                                                           │
+        │ !4                                                           │
+        │ !5                                                           │
+        │ !6                                                           │
+        │ !7                                                           │
+        │ !8                                                           │
+        │ !9                                                           │
+        │ !10                                                          │
+        │ !11                                                          │
+        │ !12                                                          │
+        │ v 8 more                                                     │
+        │ Merge method o Merge commit  * Squash                        │
+        │ Options + Delete source branch                               │
+        │         - Auto-merge                                         │
+        │ ──────────────────────────────────────────────────────────── │
+        │           [ Merge ]                     [ Cancel ]           │
+        │ h/l button  Tab next  Enter merge  Esc cancel                │
+        └──────────────────────────────────────────────────────────────┘
+paragraph end
+

@@ -1,0 +1,443 @@
+title start
+kind: default
+name: README (subnet/subnet-engine/engine-console/cli/fetch/README.md)
+title end
+
+paragraph start
+<h1 align="center">
+<img src="https://raw.githubusercontent.com/xfetch-cli/assets/main/logo/banner/xfetch.svg" width="100%" alt="XFetch banner" /></h1>
+paragraph end
+
+paragraph start
+<div align="center">
+paragraph end
+
+paragraph start
+[![License](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](https://github.com/xfetch-cli/xfetch/blob/main/LICENSE)
+[![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20windows-lightgrey?style=flat-square)](https://github.com/xfetch-cli/xfetch/blob/main/docs/INSTALLATION.md)
+[![Build](https://img.shields.io/github/actions/workflow/status/xfetch-cli/xfetch/rust-tests.yml?style=flat-square&logo=github&label=build)](https://github.com/xfetch-cli/xfetch/actions/workflows/rust-tests.yml)
+[![Stars](https://img.shields.io/github/stars/xfetch-cli/xfetch?style=flat-square&logo=github)](https://github.com/xfetch-cli/xfetch/stargazers)
+paragraph end
+
+paragraph start
+<p>A cross-platform system information fetching tool written in Rust.</p>
+paragraph end
+
+paragraph start
+<a href="https://xfetch-cli.github.io/web/previews">
+<img src="https://xfetch-cli.github.io/web/previews/xfetch-demo.gif" width="900" alt="Demo" >
+</a>
+paragraph end
+
+paragraph start
+</div>
+paragraph end
+
+paragraph start
+<!--Menu-->
+<div align="left">
+  <h2>Menu</h2>
+  <ul>
+    <li><a href="#previews">Previews </a></li>
+    <li><a href="#quick-install">Quick Install </a></li>
+    <li><a href="#features">Features </a></li>
+    <li><a href="#quick-install">Installation </a></li>
+    <li><a href="#configuration">Configuration </a> </li>
+    <li><a href="#usage">Usage </a> </li>
+    <li><a href="#related-documents">Related Documents </a>
+    </li>
+    <li><a href="#related-repos">Related Repos </a> </li>
+    <li><a href="#about-the-developer">About X </a> </li>
+  </ul>
+</div>
+paragraph end
+
+paragraph start
+<!-- previews-->
+</div>
+paragraph end
+
+paragraph start
+<h2  id="previews" align="center"> Previews</h2>
+paragraph end
+
+paragraph start
+<p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-linux-2.webp" alt="Preview Linux" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+<details>
+  <summary>More... </summary>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-linux-1.gif" alt="Preview Linux" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-linux-3.webp" alt="Preview Linux" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-linux-4.webp" alt="Preview Linux" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-linux-5.webp" alt="Preview Linux" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-linux-6.webp" alt="Preview Linux" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-windows-1.webp" alt="Preview Windows" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-windows-2.webp" alt="Preview Windows" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/preview-windows-3.webp" alt="Preview Windows" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/macos-preview-1.gif" alt="Preview macOS" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/macos-preview-2.webp" alt="Preview macOS" width="850"/>
+  </p>
+paragraph end
+
+paragraph start
+  <p align="center">
+    <img src="https://xfetch-cli.github.io/web/previews/macos-preview-3.webp" alt="Preview macOS" width="850"/>
+  </p>
+</details>
+paragraph end
+
+paragraph start
+<h2 id="quick-install" align="center"> Quick Install</h2>
+paragraph end
+
+paragraph start
+**Linux / macOS** (no sudo required):
+paragraph end
+
+code start
+curl -fsSL https://raw.githubusercontent.com/xfetch-cli/xfetch/main/install.sh | bash
+code end
+
+paragraph start
+The installer asks automatically for anything missing (Rust, C compiler, git, curl) — sudo is
+only used to install those dependencies, after your confirmation. For non-interactive runs (CI):
+paragraph end
+
+code start
+curl -fsSL https://raw.githubusercontent.com/xfetch-cli/xfetch/main/install.sh | bash -s -- --install-deps
+code end
+
+paragraph start
+**Windows (PowerShell):**
+paragraph end
+
+code start
+# Prebuilt binary (no Rust needed)
+irm https://raw.githubusercontent.com/xfetch-cli/xfetch/main/install-prebuilt.ps1 | iex
+
+# From source
+irm https://raw.githubusercontent.com/xfetch-cli/xfetch/main/install.ps1 | iex
+code end
+
+paragraph start
+**Windows (winget):**
+paragraph end
+
+code start
+winget install xfetch
+code end
+
+paragraph start
+**Cargo (crates.io):**
+paragraph end
+
+code start
+cargo install xfetch-cli
+code end
+
+paragraph start
+**macOS (Homebrew):**
+paragraph end
+
+code start
+brew tap xfetch-cli/tap && brew install xfetch
+code end
+
+paragraph start
+**Arch Linux (AUR, via yay):**
+paragraph end
+
+code start
+yay -S xfetch-core-bin   # precompiled binary
+yay -S xfetch-git        # build from source
+code end
+
+paragraph start
+**X Linux (AUR, via xpm-aur):**
+paragraph end
+
+code start
+xpm-aur -S xfetch-core-bin   # precompiled binary
+xpm-aur -S xfetch-git        # build from source
+code end
+
+paragraph start
+**X Linux:** the installer detects `ID=x` and uses `xpm` for missing build
+dependencies and the Rust package, without falling back to pacman.
+paragraph end
+
+paragraph start
+> For detailed installation steps — prerequisites, manual builds, package managers, and uninstallation — see the [Installation Guide](docs/INSTALLATION.md).
+paragraph end
+
+paragraph start
+<h2 id="features" align="center"> Features</h2>
+paragraph end
+
+paragraph start
+- **Cross-platform**: Works on Linux, Windows, and macOS.
+- **Customizable**: Configure modules, layouts, icons and colors via `config.jsonc`.
+- **Fast**: Written in Rust for performance.
+- **Animated logos**: Animate the ASCII logo with plugins (e.g. `animate-logo`).
+- **Effects**: Installable intro animations that reveal the info with style (e.g. a "decrypt" effect) — opt-in via `"effects"` in the config.
+- **Daemon mode**: Pin an animated fetch at the top of the terminal and keep using the shell below.
+- **Live stats daemon**: Turn the pinned fetch into a live panel — re-probes cpu/memory/battery/... every few seconds (`daemon_live`), with hot reload of the config on the fly (`daemon_live_reload`).
+- **Themes, plugins, extensions, commands & layers**: Switch visual themes, extend info with plugins, transform the config with extensions, add CLI commands, and install complete layer features that run as `xfetch <name>` and can hook the fetch pipeline.
+- **WebAssembly guests**: Plugins, effects, extensions, commands and layers can be sandboxed `.wasm` artifacts written in Rust, Python, Go, C and more, with manifest-based capabilities. See [docs/WASM.md](docs/WASM.md).
+- **Share mode**: `xfetch --share` prints a plain report without logo, icons or colors and hides sensitive modules by default; add more with `share_hide` in the config.
+- **Interactive TUI**: `xfetch --tui` edits the config with a live preview, addon options, module groups and the JSONC file preserved on save.
+paragraph end
+
+paragraph start
+<h3>What's new in 1.0.7</h3>
+paragraph end
+
+paragraph start
+- **Prebuilt addons**: remote installs and updates download published artifacts
+  (wasm manifests and per-target native indexes) with SHA-256 verification, so a
+  fresh machine needs no Git or Rust toolchain. `--source` still rebuilds.
+- **Safer addon updates**: prebuilt failures are fail-closed, catalog refs are
+  pinned for source fallbacks, and switching runtimes removes the stale
+  artifact. `install --all` rejects `--repo`, and `update` exits non-zero on
+  failures.
+- **Windows addon fixes**: wasm artifacts use portable names (no `.exe.wasm`)
+  and native prebuilt installs resolve the published Windows artifacts.
+- **Cleaner output**: `--json` keeps install/update progress on stderr.
+paragraph end
+
+paragraph start
+<h2 id="configuration" align="center"> Configuration </h2>
+paragraph end
+
+paragraph start
+xfetch looks for a configuration file at:
+paragraph end
+
+paragraph start
+- **Linux**: `~/.config/xfetch/config.jsonc`
+- **Windows**: `%APPDATA%\xfetch\config.jsonc`
+- **macOS**: `~/Library/Application Support/xfetch/config.jsonc`
+paragraph end
+
+paragraph start
+Additional curated presets and example configs are maintained in
+[`xfetch-cli/configs`](https://github.com/xfetch-cli/configs).
+paragraph end
+
+paragraph start
+### Example Config (`config.jsonc`)
+paragraph end
+
+code start
+// Configuration for xfetch
+{
+  // Path to custom ASCII art file (optional)
+  "ascii": null, 
+  // Modules to display
+  "modules": [
+    "os",
+    "kernel",
+    "wm",
+    "packages",
+    "shell",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "battery",
+    "uptime",
+    "terminal"
+  ],
+  // Enable colors
+  "show_colors": true
+}
+code end
+
+paragraph start
+<h2 id="usage" align="center"> Usage</h2>
+paragraph end
+
+paragraph start
+Simply run `xfetch` in your terminal.
+paragraph end
+
+code start
+xfetch                          # render the fetch
+xfetch --json                   # machine-readable fetch
+xfetch --share                  # plain report with sensitive modules hidden
+xfetch --share --json           # filtered machine-readable report
+xfetch --get os,cpu,memory      # print specific values
+xfetch --modules os,kernel,cpu  # override the rendered modules
+xfetch --layout right           # runtime layout override
+xfetch --theme dracula          # runtime theme override
+xfetch --format 'os={{os}}'     # inline output template
+xfetch modules                  # list module keys
+xfetch doctor                   # diagnose config, terminal and addons
+xfetch doctor --fix             # apply safe fixes
+xfetch doctor --bench --image   # probe timings and logo preview
+xfetch paths                    # resolved config/addon/cache paths
+xfetch env                      # platform, environment and settings
+xfetch build-info               # build profile and enabled features
+xfetch config validate          # validate the config file
+xfetch config edit              # edit and validate the config
+xfetch --backup                 # back up the current config
+xfetch --restore                # restore the latest backup
+xfetch command install github   # install a command addon
+xfetch run github -- owner/repo # run it
+xfetch layer install demo       # install a layer
+xfetch demo -- hello            # run its top-level command
+xfetch theme search dark        # search the remote theme registry
+xfetch logo preview arch        # preview a catalog logo
+xfetch schema fetch             # JSON Schema for machine output
+xfetch --log-json --log-level debug  # structured logs on stderr
+xfetch completions zsh          # shell completions
+xfetch man                      # man page
+xfetch --daemon                 # pin an animated fetch at the top (daemon mode)
+xfetch --daemon-stop            # stop the daemon
+xfetch --no-daemon-live         # disable the live stats daemon (config: "daemon_live": true)
+xfetch --daemon-live-stop       # stop the live stats daemon
+xfetch --daemon-live-reload     # hot reload the live stats daemon ("daemon_live_reload": true)
+xfetch --config path/to/config.jsonc
+xfetch --gen-config             # generate a starter config
+xfetch --clean-cache            # clear the module cache
+xfetch plugin install <name>    # install a plugin
+xfetch plugin install --all      # install every catalog plugin
+xfetch plugin update --all       # update every installed plugin
+xfetch plugin search <query>    # search the plugin catalog
+xfetch plugin available         # list the plugin catalog
+xfetch extension install <name> # install an extension
+xfetch extension search <query> # search the extension catalog
+xfetch theme list               # list themes
+xfetch effects install <name>   # install an intro effect (e.g. decrypt)
+xfetch effects search <query>   # search the effect catalog
+xfetch update --check           # check for a newer release
+xfetch update                   # update to the latest release
+code end
+
+paragraph start
+> Full documentation: see the docs below.
+paragraph end
+
+paragraph start
+<h2 id="related-documents" align="center">Related Documents</h2>
+paragraph end
+
+paragraph start
+<div align="left">
+  <ul>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/INSTALLATION.md">Installation</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/CONFIGURATION.md">Config</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/CLI.md">CLI</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/submodules_configuration.md">Submodule Config (labels &amp; formats)</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/DAEMON.md">Daemon Mode</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/LAYOUTS.md">Layouts</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/PLUGINS.md">Plugins</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/EFFECTS.md">Effects</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/EXTENSIONS.md">Extensions</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/LAYERS.md">Layers</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/docs/UNINSTALLATION.md">Uninstall</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/ROADMAP.md">Roadmap</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/LICENSE">License</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/CONTRIBUTING.md">Contributing</a></li>
+    <li><a href="https://github.com/xfetch-cli/xfetch/blob/main/SECURITY.md">Security</a></li>
+  </ul>
+</div>
+paragraph end
+
+paragraph start
+<p align="center"><em>Contribute to the project, report issues, or connect with the developer using the links around</em></p>
+paragraph end
+
+paragraph start
+<h2 align="center" id="license">License</h2>
+<p align="center">
+  The xfetch core and first-party addons are licensed under GPL-3.0-only.
+  Third-party addons may use their own licenses under the addon exception
+  included in the <a href="./LICENSE">LICENSE</a>; a GPL-3.0-only compatible
+  license is recommended. Dependency licenses are listed in
+  <a href="./docs/ATTRIBUTIONS.md">docs/ATTRIBUTIONS.md</a>.
+</p>
+paragraph end
+
+paragraph start
+<h2 align="center" id="related-repos">Related Repos</h2>
+<ul>
+  <li><a href="https://github.com/xfetch-cli/api">XFetch API</a></li>
+  <li><a href="https://github.com/xfetch-cli/configs">XFetch Configs </a></li>
+  <li><a href="https://github.com/xfetch-cli/plugins">XFetch Plugins </a></li>
+  <li><a href="https://github.com/xfetch-cli/effects">XFetch Effects </a></li>
+  <li><a href="https://github.com/xfetch-cli/extensions">XFetch Extensions </a></li>
+  <li><a href="https://github.com/xfetch-cli/commands">XFetch Commands </a></li>
+</ul>
+paragraph end
+
+paragraph start
+<div id="about-the-developer" align="center">
+<h2>X</h2>
+paragraph end
+
+paragraph start
+<a href="https://xscriptor.io">Dev</a>
+ & 
+<a href="https://github.com/xscriptor">Git</a>
+ & 
+<a href="https://www.xscriptor.com">X</a>
+paragraph end
+
+paragraph start
+</div>
+paragraph end
+

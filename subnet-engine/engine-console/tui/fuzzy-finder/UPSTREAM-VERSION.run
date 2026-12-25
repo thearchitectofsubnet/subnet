@@ -1,0 +1,11 @@
+title start
+kind: default
+name: UPSTREAM-VERSION (subnet/subnet-engine/engine-console/tui/fuzzy-finder/UPSTREAM-VERSION.txt)
+title end
+
+paragraph start
+television 0.15.9
+commit b17cdfaa43c7e1300d52d2660fc9793a1fda7e21
+source https://github.com/alexpasmantier/television
+paragraph end
+

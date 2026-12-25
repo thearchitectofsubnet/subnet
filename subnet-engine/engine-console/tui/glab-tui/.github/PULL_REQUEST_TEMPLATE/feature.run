@@ -1,0 +1,33 @@
+title start
+kind: default
+name: feature (subnet/subnet-engine/engine-console/tui/glab-tui/.github/PULL_REQUEST_TEMPLATE/feature.md)
+title end
+
+section start
+title start
+Summary
+title end
+section end
+
+section start
+title start
+Motivation
+title end
+section end
+
+section start
+title start
+Implementation Notes
+title end
+section end
+
+section start
+title start
+Checklist
+title end
+section end
+
+paragraph start
+- [ ] Docs updated (module facts in the module's `//!` doc, reference in `docs/`, AGENTS.md only for rules that apply everywhere)
+paragraph end
+

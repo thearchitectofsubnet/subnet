@@ -1,0 +1,27 @@
+title start
+kind: default
+name: feature_request (subnet/subnet-engine/engine-console/tui/glab-tui/.github/ISSUE_TEMPLATE/feature_request.md)
+title end
+
+paragraph start
+---
+name: Feature Request
+about: Suggest an idea
+title: 'enhancement: '
+labels: enhancement
+assignees: ''
+---
+paragraph end
+
+paragraph start
+**Problem**
+paragraph end
+
+paragraph start
+**Proposed solution**
+paragraph end
+
+paragraph start
+**Alternatives considered**
+paragraph end
+

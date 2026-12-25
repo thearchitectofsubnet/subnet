@@ -1,0 +1,35 @@
+title start
+kind: default
+name: default (subnet/subnet-engine/engine-console/tui/glab-tui/.github/PULL_REQUEST_TEMPLATE/default.md)
+title end
+
+section start
+title start
+Description
+title end
+section end
+
+paragraph start
+Closes #
+paragraph end
+
+section start
+title start
+Changes
+title end
+section end
+
+paragraph start
+-
+paragraph end
+
+section start
+title start
+Testing
+title end
+section end
+
+paragraph start
+- [ ] Tested manually
+paragraph end
+

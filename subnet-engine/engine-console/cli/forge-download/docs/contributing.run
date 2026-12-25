@@ -1,0 +1,76 @@
+title start
+kind: default
+name: contributing (subnet/subnet-engine/engine-console/cli/forge-download/docs/contributing.md)
+title end
+
+chapter start
+title start
+Contributing
+title end
+chapter end
+
+paragraph start
+Contributions are welcome through issues and pull requests.
+paragraph end
+
+section start
+title start
+Report bugs
+title end
+section end
+
+paragraph start
+When reporting a bug, include:
+paragraph end
+
+paragraph start
+- your operating system,
+- your terminal emulator,
+- clear reproduction steps,
+- any relevant error output or screenshots.
+paragraph end
+
+section start
+title start
+Suggest enhancements
+title end
+section end
+
+paragraph start
+If you want to propose a feature or UX improvement, open an issue first so the approach can be discussed before implementation.
+paragraph end
+
+section start
+title start
+Pull request flow
+title end
+section end
+
+paragraph start
+1. Fork the repository.
+2. Create a feature branch.
+3. Make the change and add tests when appropriate.
+4. Run the local checks.
+5. Open a pull request.
+paragraph end
+
+section start
+title start
+Design expectations
+title end
+section end
+
+paragraph start
+The project favors:
+paragraph end
+
+paragraph start
+- responsive terminal interactions,
+- cross-platform behavior,
+- polished TUI details such as search, previews, and feedback states.
+paragraph end
+
+paragraph start
+For broader contribution guidance, see the repository root `CONTRIBUTING.md`.
+paragraph end
+

@@ -1,0 +1,44 @@
+title start
+kind: default
+name: CONTRIBUTORS (subnet/subnet-engine/engine-console/cli/fetch/CONTRIBUTORS.md)
+title end
+
+chapter start
+title start
+Contributors
+title end
+chapter end
+
+paragraph start
+This file lists the people who have contributed to xfetch, in the order they
+were first credited. It is informational: listing here does not change
+copyright ownership, license terms, or the rights of any contributor.
+paragraph end
+
+paragraph start
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
+paragraph end
+
+section start
+title start
+Contributors
+title end
+section end
+
+paragraph start
+1. Dex_CS ([@lnn882700-code](https://github.com/lnn882700-code))
+paragraph end
+
+section start
+title start
+Adding a contributor
+title end
+section end
+
+paragraph start
+- Add new entries at the end of the list, in the order they are first credited.
+- Use the contributor's preferred name and GitHub handle.
+- Keep the list to names and handles; do not add contribution descriptions.
+- Contributors may ask to be removed from this list at any time.
+paragraph end
+
