@@ -1,0 +1,23 @@
+title start
+kind: default
+name: tests (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/line_mode/tests.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/line_mode/tests.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: tests.rs
+use super::LineMode;
+
+#[test]
+fn line_mode_conversions_round_trip() {
+    assert_eq!(LineMode::from(true), LineMode::WithNewline);
+    assert_eq!(LineMode::from(false), LineMode::WithoutNewline);
+
+    let append: bool = LineMode::WithNewline.into();
+    assert!(append);
+
+    let append: bool = LineMode::WithoutNewline.into();
+    assert!(!append);
+}
+code end

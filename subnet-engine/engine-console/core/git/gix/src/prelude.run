@@ -1,0 +1,15 @@
+title start
+kind: default
+name: prelude (subnet-engine/engine-console/core/git/gix/src/prelude.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/prelude.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: prelude.rs
+pub use gix_object::{Find, FindExt, Write};
+pub use gix_odb::{Header, HeaderExt};
+pub use gix_parallel::Finalize;
+
+pub use crate::ext::*;
+code end

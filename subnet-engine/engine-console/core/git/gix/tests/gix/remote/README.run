@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix/tests/gix/remote
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+connect.run - converted from connect.rs
+default_branch.run - converted from default_branch.rs
+fetch.run - converted from fetch.rs
+mod.run - converted from mod.rs
+ref_map.run - converted from ref_map.rs
+save.run - converted from save.rs
+list end

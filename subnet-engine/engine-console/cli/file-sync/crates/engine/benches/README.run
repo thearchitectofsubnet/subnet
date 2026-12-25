@@ -1,0 +1,25 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/benches
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+adaptive_bufferpool.run - converted from adaptive_bufferpool.rs
+buffer_pool_benchmark.run - converted from buffer_pool_benchmark.rs
+buffer_pool_contention.run - converted from buffer_pool_contention.rs
+delete_emitter_unlink.run - converted from delete_emitter_unlink.rs
+delete_end_to_end.run - converted from delete_end_to_end.rs
+delete_plan_compute.run - converted from delete_plan_compute.rs
+delete_plan_map_contention.run - converted from delete_plan_map_contention.rs
+delta_transfer_benchmark.run - converted from delta_transfer_benchmark.rs
+dmb_a_dashmap_delete_bench.run - converted from dmb_a_dashmap_delete_bench.rs
+drain_parallel_alternatives.run - converted from drain_parallel_alternatives.rs
+drain_parallel_benchmark.run - converted from drain_parallel_benchmark.rs
+local_copy_bench.run - converted from local_copy_bench.rs
+optimizations_benchmark.run - converted from optimizations_benchmark.rs
+parallel_checksum.run - converted from parallel_checksum.rs
+per_op_thresholds.run - converted from per_op_thresholds.rs
+sp_vs_mp_workqueue.run - converted from sp_vs_mp_workqueue.rs
+list end

@@ -1,0 +1,23 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gix-ref/tests/refs/packed/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-ref/tests/refs/packed/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+use crate::Result;
+use std::path::PathBuf;
+
+pub fn write_packed_refs_with(input: &[u8]) -> Result<(gix_testtools::tempfile::TempDir, PathBuf)> {
+    let dir = gix_testtools::tempfile::tempdir()?;
+    let packed_refs_path = dir.path().join("packed-refs");
+    std::fs::write(&packed_refs_path, input)?;
+    Ok((dir, packed_refs_path))
+}
+
+mod find;
+pub mod iter;
+mod open;
+code end

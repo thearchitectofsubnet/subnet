@@ -1,0 +1,52 @@
+title start
+kind: default
+name: runtime options detach combines with other options (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_combines_with_other_options.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_combines_with_other_options.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_detach_combines_with_other_options.rs
+#[test]
+fn runtime_options_no_detach_combines_with_port_and_once() {
+    let _lock = ENV_LOCK.lock().expect("env lock");
+    let _config = EnvGuard::remove(BRANDED_CONFIG_ENV);
+    let _config_legacy = EnvGuard::remove(LEGACY_CONFIG_ENV);
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--no-detach"),
+        OsString::from("--port"),
+        OsString::from("9999"),
+        OsString::from("--once"),
+    ])
+    .expect("parse combined args");
+
+    assert!(
+        !options.detach(),
+        "--no-detach should remain in effect when combined with other options"
+    );
+}
+
+#[test]
+fn runtime_options_detach_combines_with_log_file() {
+    let _lock = ENV_LOCK.lock().expect("env lock");
+    let _config = EnvGuard::remove(BRANDED_CONFIG_ENV);
+    let _config_legacy = EnvGuard::remove(LEGACY_CONFIG_ENV);
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--detach"),
+        OsString::from("--log-file"),
+        OsString::from("/var/log/rsyncd.log"),
+    ])
+    .expect("parse --detach with --log-file");
+
+    assert!(
+        options.detach(),
+        "--detach should remain in effect when combined with other options"
+    );
+    assert_eq!(
+        options.log_file(),
+        Some(&PathBuf::from("/var/log/rsyncd.log"))
+    );
+}
+code end

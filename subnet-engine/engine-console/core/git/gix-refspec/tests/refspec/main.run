@@ -1,0 +1,21 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix-refspec/tests/refspec/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-refspec/tests/refspec/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+extern crate core;
+
+use gix_testtools::Result;
+
+mod impls;
+mod match_group;
+mod matching;
+mod parse;
+mod reverse;
+mod spec;
+mod write;
+code end

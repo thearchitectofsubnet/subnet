@@ -1,0 +1,24 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/plan/change_set/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/plan/change_set/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Change-set tracking for local-copy operations.
+//!
+//! `LocalCopyChangeSet` captures which file attributes changed during a
+//! local copy, and `TimeChange` describes how the modification time was
+//! adjusted. Together they feed the itemize output that mirrors upstream
+//! rsync's `log.c` behaviour.
+
+mod detection;
+mod types;
+
+pub use types::{LocalCopyChangeSet, TimeChange};
+
+#[cfg(test)]
+mod tests;
+code end

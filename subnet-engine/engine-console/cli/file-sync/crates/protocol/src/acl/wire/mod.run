@@ -1,0 +1,33 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! ACL wire protocol encoding and decoding functions.
+//!
+//! Implements the send/receive functions for ACL data exchange,
+//! mirroring upstream rsync's `acls.c` implementation.
+//!
+//! # Submodules
+//!
+//! - `encoding` - Access bit encoding/decoding for wire transmission
+//! - `recv` - Wire protocol receive functions
+//! - `send` - Wire protocol send functions
+//! - `types` - ACL wire protocol types
+
+mod encoding;
+mod recv;
+mod send;
+mod types;
+
+#[cfg(test)]
+mod tests;
+
+pub use recv::{receive_acl_cached, recv_acl, recv_ida_entries, recv_rsync_acl};
+pub use send::{send_acl, send_ida_entries, send_rsync_acl};
+pub use types::{AclType, RecvAclResult};
+code end

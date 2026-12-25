@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+batch_stat.run - converted from batch_stat.rs
+flist_checksums.run - converted from flist_checksums.rs
+hardlinks.run - converted from hardlinks.rs
+iconv.run - converted from iconv.rs
+inc_recurse.run - converted from inc_recurse.rs
+mod.run - converted from mod.rs
+walk.run - converted from walk.rs
+list end

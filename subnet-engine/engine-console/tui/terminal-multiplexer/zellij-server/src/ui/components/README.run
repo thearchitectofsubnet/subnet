@@ -1,0 +1,25 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-server/src/ui/components
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+button.run - converted from button.rs
+component_coordinates.run - converted from component_coordinates.rs
+dialog.run - converted from dialog.rs
+dropdown.run - converted from dropdown.rs
+menu.run - converted from menu.rs
+mod.run - converted from mod.rs
+nested_list.run - converted from nested_list.rs
+ribbon.run - converted from ribbon.rs
+scroll_indicator.run - converted from scroll_indicator.rs
+side_menu.run - converted from side_menu.rs
+stepper.run - converted from stepper.rs
+table.run - converted from table.rs
+text.run - converted from text.rs
+text_input.run - converted from text_input.rs
+toggle.run - converted from toggle.rs
+widget_common.run - converted from widget_common.rs
+list end

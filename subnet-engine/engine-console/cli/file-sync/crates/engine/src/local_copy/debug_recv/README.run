@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug_recv
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+tests.run - converted from tests.rs
+trace_functions.run - converted from trace_functions.rs
+tracer.run - converted from tracer.rs
+list end

@@ -1,0 +1,16 @@
+title start
+kind: default
+name: parse numeric identifier rejects blank or invalid input (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/parse_numeric_identifier_rejects_blank_or_invalid_input.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/parse_numeric_identifier_rejects_blank_or_invalid_input.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_numeric_identifier_rejects_blank_or_invalid_input.rs
+#[test]
+fn parse_numeric_identifier_rejects_blank_or_invalid_input() {
+    assert_eq!(parse_numeric_identifier("  42  "), Some(42));
+    assert_eq!(parse_numeric_identifier(""), None);
+    assert_eq!(parse_numeric_identifier("not-a-number"), None);
+}
+code end

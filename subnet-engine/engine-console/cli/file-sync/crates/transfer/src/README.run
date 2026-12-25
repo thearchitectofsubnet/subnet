@@ -1,0 +1,32 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+adaptive_buffer.run - converted from adaptive_buffer.rs
+constants.run - converted from constants.rs
+delta_config.run - converted from delta_config.rs
+delta_transfer.run - converted from delta_transfer.rs
+error.run - converted from error.rs
+error_exit.run - converted from error_exit.rs
+flags.run - converted from flags.rs
+flist_banner.run - converted from flist_banner.rs
+fork_point.run - converted from fork_point.rs
+full_fname.run - converted from full_fname.rs
+handshake.run - converted from handshake.rs
+lib.run - converted from lib.rs
+parallel_io.run - converted from parallel_io.rs
+progress.run - converted from progress.rs
+role.run - converted from role.rs
+role_trailer.run - converted from role_trailer.rs
+server_argv.run - converted from server_argv.rs
+symlink_safety.run - converted from symlink_safety.rs
+temp_cleanup.run - converted from temp_cleanup.rs
+temp_guard.run - converted from temp_guard.rs
+token_buffer.run - converted from token_buffer.rs
+token_reader.run - converted from token_reader.rs
+transfer_state.run - converted from transfer_state.rs
+list end

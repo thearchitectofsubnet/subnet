@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-client/src/unit/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-client/src/unit/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+#[cfg(test)]
+#[cfg(feature = "web_server_capability")]
+mod terminal_loop_tests;
+
+#[cfg(test)]
+mod teardown_tests;
+
+#[cfg(test)]
+mod ipc_pipe_length_tests;
+
+#[cfg(test)]
+mod cli_client_tests;
+
+#[cfg(test)]
+mod input_handler_tests;
+code end

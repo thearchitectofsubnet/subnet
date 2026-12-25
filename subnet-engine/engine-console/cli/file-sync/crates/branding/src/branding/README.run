@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+brand.run - converted from brand.rs
+constants.run - converted from constants.rs
+detection.run - converted from detection.rs
+json.run - converted from json.rs
+manifest.run - converted from manifest.rs
+mod.run - converted from mod.rs
+override_env.run - converted from override_env.rs
+profile.run - converted from profile.rs
+tests.run - converted from tests.rs
+list end

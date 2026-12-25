@@ -1,0 +1,28 @@
+title start
+kind: default
+name: hover (subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/hover.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/hover.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: hover.rs
+use std::cell::RefCell;
+
+use zellij_tile::prelude::actions::Action;
+
+thread_local! {
+    static HOVERED: RefCell<Option<Vec<Action>>> = RefCell::new(None);
+}
+
+pub fn with_hovered<T>(hovered: Option<Vec<Action>>, render: impl FnOnce() -> T) -> T {
+    HOVERED.with(|h| *h.borrow_mut() = hovered);
+    let result = render();
+    HOVERED.with(|h| *h.borrow_mut() = None);
+    result
+}
+
+pub fn is_hovered(actions: &[Action]) -> bool {
+    HOVERED.with(|h| h.borrow().as_deref() == Some(actions))
+}
+code end

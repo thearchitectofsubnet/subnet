@@ -1,0 +1,31 @@
+title start
+kind: default
+name: runtime options config lock file respects cli override (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_config_lock_file_respects_cli_override.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_config_lock_file_respects_cli_override.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_config_lock_file_respects_cli_override.rs
+#[test]
+fn runtime_options_config_lock_file_respects_cli_override() {
+    let dir = tempdir().expect("config dir");
+    let config_path = dir.path().join("rsyncd.conf");
+    writeln!(
+        File::create(&config_path).expect("create config"),
+        "lock file = config.lock\n[docs]\npath = /srv/docs\n"
+    )
+    .expect("write config");
+
+    let cli_lock = PathBuf::from("/var/run/override.lock");
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--lock-file"),
+        cli_lock.as_os_str().to_os_string(),
+        OsString::from("--config"),
+        config_path.as_os_str().to_os_string(),
+    ])
+    .expect("parse config with cli lock override");
+
+    assert_eq!(options.lock_file(), Some(cli_lock.as_path()));
+}
+code end

@@ -1,0 +1,21 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/flags/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/flags/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Parsing of `--info=` and `--debug=` flag words.
+
+mod debug;
+mod info;
+mod output_words;
+
+#[cfg(test)]
+mod tests;
+
+pub(crate) use debug::{DEBUG_HELP_TEXT, parse_debug_flags, parse_debug_flags_server};
+pub(crate) use info::{INFO_HELP_TEXT, parse_info_flags, parse_info_flags_server};
+code end

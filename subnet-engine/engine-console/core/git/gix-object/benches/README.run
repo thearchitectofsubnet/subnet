@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-object/benches
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+decode_objects.run - converted from decode_objects.rs
+edit_tree.run - converted from edit_tree.rs
+list end

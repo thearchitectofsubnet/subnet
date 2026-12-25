@@ -1,0 +1,23 @@
+title start
+kind: default
+name: runtime options inline module overrides chmod (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_inline_module_overrides_chmod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_inline_module_overrides_chmod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_inline_module_overrides_chmod.rs
+#[test]
+fn runtime_options_inline_module_overrides_chmod() {
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--module"),
+        OsString::from("cli=/srv/cli;incoming chmod=Fx;outgoing chmod=Dx"),
+    ])
+    .expect("parse inline module");
+
+    let module = &options.modules()[0];
+    assert_eq!(module.name, "cli");
+    assert_eq!(module.incoming_chmod(), Some("Fx"));
+    assert_eq!(module.outgoing_chmod(), Some("Dx"));
+}
+code end

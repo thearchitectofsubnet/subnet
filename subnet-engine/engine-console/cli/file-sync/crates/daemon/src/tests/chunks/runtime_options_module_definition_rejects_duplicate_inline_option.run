@@ -1,0 +1,25 @@
+title start
+kind: default
+name: runtime options module definition rejects duplicate inline option (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_rejects_duplicate_inline_option.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_rejects_duplicate_inline_option.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_module_definition_rejects_duplicate_inline_option.rs
+#[test]
+fn runtime_options_module_definition_rejects_duplicate_inline_option() {
+    let error = RuntimeOptions::parse(&[
+        OsString::from("--module"),
+        OsString::from("docs=/srv/docs;read only=yes;read only=no"),
+    ])
+    .expect_err("duplicate inline option should fail");
+
+    assert!(
+        error
+            .message()
+            .to_string()
+            .contains("duplicate module option")
+    );
+}
+code end

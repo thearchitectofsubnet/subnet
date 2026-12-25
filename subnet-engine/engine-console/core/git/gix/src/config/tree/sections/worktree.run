@@ -1,0 +1,30 @@
+title start
+kind: default
+name: worktree (subnet-engine/engine-console/core/git/gix/src/config/tree/sections/worktree.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/config/tree/sections/worktree.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: worktree.rs
+use crate::{
+    config,
+    config::tree::{Key, Section, Worktree, keys},
+};
+
+impl Worktree {
+    /// The `worktree.useRelativePaths` key, defaulting to false.
+    pub const USE_RELATIVE_PATHS: keys::Boolean =
+        keys::Boolean::new_boolean("useRelativePaths", &config::Tree::WORKTREE);
+}
+
+impl Section for Worktree {
+    fn name(&self) -> &str {
+        "worktree"
+    }
+
+    fn keys(&self) -> &[&dyn Key] {
+        &[&Self::USE_RELATIVE_PATHS]
+    }
+}
+code end

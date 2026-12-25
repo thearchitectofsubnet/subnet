@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-ai/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+agent.run - converted from agent.rs
+app.run - converted from app.rs
+input.run - converted from input.rs
+main.run - converted from main.rs
+pipe.run - converted from pipe.rs
+style.run - converted from style.rs
+terminal.run - converted from terminal.rs
+ui.run - converted from ui.rs
+list end

@@ -1,0 +1,34 @@
+title start
+kind: default
+name: config (subnet-engine/engine-console/core/git/gix/src/remote/connection/fetch/config.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/remote/connection/fetch/config.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: config.rs
+use crate::error::{ResultExt, message};
+use crate::{
+    Repository, Result,
+    config::{cache::util::ApplyLeniency, tree::Pack},
+};
+
+pub fn index_threads(repo: &Repository) -> Result<Option<usize>> {
+    Pack::THREADS
+        .try_into_usize(
+            repo.config
+                .resolved
+                .integer_filter(Pack::THREADS, repo.filter_config_section()),
+        )
+        .with_leniency(repo.options.lenient_config)
+        .or_raise(|| message("The configured pack thread count is invalid"))
+}
+
+pub fn pack_index_version(repo: &Repository) -> Result<gix_pack::index::Version> {
+    Ok(Pack::INDEX_VERSION
+        .try_into_index_version(repo.config.resolved.integer(Pack::INDEX_VERSION))
+        .with_leniency(repo.options.lenient_config)
+        .or_raise(|| message("The configured pack index version is invalid"))?
+        .unwrap_or(gix_pack::index::Version::V2))
+}
+code end

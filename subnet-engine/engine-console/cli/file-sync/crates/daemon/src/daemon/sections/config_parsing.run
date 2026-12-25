@@ -1,0 +1,32 @@
+title start
+kind: default
+name: config parsing (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config_parsing.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config_parsing.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: config_parsing.rs
+// Daemon configuration file parsing.
+//
+// Parses `rsyncd.conf` files into structured module definitions and global
+// settings. Supports the full upstream rsyncd.conf syntax including module
+// sections, global directives, and `include` directives with recursive
+// detection.
+
+include!("config_parsing/types.rs");
+
+include!("config_parsing/parameter_names.rs");
+
+include!("config_parsing/global_directives.rs");
+
+include!("config_parsing/include_merge.rs");
+
+include!("config_parsing/module_directives.rs");
+
+include!("config_parsing/parser.rs");
+
+include!("config_parsing/tests.rs");
+
+include!("config_parsing/corpus_tests.rs");
+code end

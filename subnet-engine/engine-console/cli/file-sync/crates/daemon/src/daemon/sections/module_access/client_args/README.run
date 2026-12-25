@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+arg_reading.run - converted from arg_reading.rs
+long_form_args.run - converted from long_form_args.rs
+module_directives.run - converted from module_directives.rs
+path_resolution.run - converted from path_resolution.rs
+request_line.run - converted from request_line.rs
+server_config.run - converted from server_config.rs
+tests.run - converted from tests.rs
+list end

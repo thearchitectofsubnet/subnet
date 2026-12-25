@@ -1,0 +1,23 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/testing
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+adversarial.run - converted from adversarial.rs
+differential.run - converted from differential.rs
+dump.run - converted from dump.rs
+equivalence.run - converted from equivalence.rs
+fixture.run - converted from fixture.rs
+goldens.run - converted from goldens.rs
+headless.run - converted from headless.rs
+mod.run - converted from mod.rs
+painter.run - converted from painter.rs
+projection.run - converted from projection.rs
+reference.run - converted from reference.rs
+replay.run - converted from replay.rs
+test_server.run - converted from test_server.rs
+vte_terminal.run - converted from vte_terminal.rs
+list end

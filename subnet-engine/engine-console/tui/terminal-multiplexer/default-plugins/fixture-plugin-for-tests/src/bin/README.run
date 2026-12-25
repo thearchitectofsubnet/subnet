@@ -1,0 +1,10 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/fixture-plugin-for-tests/src/bin
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+fixture-shared-plugin-for-tests.run - converted from fixture-shared-plugin-for-tests.rs
+list end

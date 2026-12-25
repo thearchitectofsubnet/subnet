@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/platform_copy
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cow_detect.run - converted from cow_detect.rs
+dispatch.run - converted from dispatch.rs
+mod.run - converted from mod.rs
+no_zero_copy.run - converted from no_zero_copy.rs
+refs_clone.run - converted from refs_clone.rs
+require_cow.run - converted from require_cow.rs
+tests.run - converted from tests.rs
+types.run - converted from types.rs
+list end

@@ -1,0 +1,18 @@
+title start
+kind: default
+name: runtime options parse bwlimit unlimited (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_bwlimit_unlimited.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_bwlimit_unlimited.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_parse_bwlimit_unlimited.rs
+#[test]
+fn runtime_options_parse_bwlimit_unlimited() {
+    let options = RuntimeOptions::parse(&[OsString::from("--bwlimit"), OsString::from("0")])
+        .expect("parse unlimited");
+
+    assert!(options.bandwidth_limit().is_none());
+    assert!(options.bandwidth_limit_configured());
+}
+code end

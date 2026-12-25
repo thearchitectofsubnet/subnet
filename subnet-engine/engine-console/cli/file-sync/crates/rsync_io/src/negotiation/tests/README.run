@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+legacy_daemon_message_tests.run - converted from legacy_daemon_message_tests.rs
+legacy_negotiation_sniffer_tests.run - converted from legacy_negotiation_sniffer_tests.rs
+legacy_negotiation_test_support.run - converted from legacy_negotiation_test_support.rs
+mod.run - converted from mod.rs
+negotiated_stream_buffer_tests.run - converted from negotiated_stream_buffer_tests.rs
+negotiated_stream_clone_tests.run - converted from negotiated_stream_clone_tests.rs
+negotiated_stream_parts_tests.run - converted from negotiated_stream_parts_tests.rs
+negotiation_error_handling_tests.run - converted from negotiation_error_handling_tests.rs
+list end

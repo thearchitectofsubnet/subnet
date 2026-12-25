@@ -1,0 +1,19 @@
+title start
+kind: default
+name: bandwidth (subnet-engine/engine-console/cli/file-sync/crates/core/src/bandwidth.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/core/src/bandwidth.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: bandwidth.rs
+#![deny(unsafe_code)]
+
+//! Re-export of shared bandwidth parsing and pacing utilities.
+//!
+//! The legacy location of the bandwidth helpers lives in this module so
+//! existing call sites within `core` continue to work while the logic has
+//! moved into the dedicated [`bandwidth`] crate.
+
+pub use bandwidth::*;
+code end

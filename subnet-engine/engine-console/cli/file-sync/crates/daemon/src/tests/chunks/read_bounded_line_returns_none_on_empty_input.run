@@ -1,0 +1,19 @@
+title start
+kind: default
+name: read bounded line returns none on empty input (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_returns_none_on_empty_input.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_returns_none_on_empty_input.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: read_bounded_line_returns_none_on_empty_input.rs
+#[test]
+fn read_bounded_line_returns_none_on_empty_input() {
+    let input: &[u8] = b"";
+    let mut reader = BufReader::new(input);
+
+    let result =
+        read_bounded_line(&mut reader, HANDSHAKE_LINE_BUFSIZ).expect("read should succeed");
+    assert!(result.is_none(), "empty input should return None");
+}
+code end

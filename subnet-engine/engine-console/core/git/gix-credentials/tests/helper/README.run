@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-credentials/tests/helper
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cascade.run - converted from cascade.rs
+context.run - converted from context.rs
+invoke.run - converted from invoke.rs
+mod.run - converted from mod.rs
+list end

@@ -1,0 +1,26 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix-utils/tests/utils/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-utils/tests/utils/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+mod backoff;
+mod bstr;
+mod btoi;
+mod buffers;
+mod str;
+
+#[test]
+fn git_is_space() {
+    for byte in u8::MIN..=u8::MAX {
+        assert_eq!(
+            gix_utils::git_is_space(byte),
+            b" \t\n\r".contains(&byte),
+            "only space, horizontal tab, newline and carriage return are Git whitespace, got {byte:#04x}"
+        );
+    }
+}
+code end

@@ -1,0 +1,36 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+use super::sniffer::map_reserve_error_for_io;
+use super::*;
+use crate::NegotiationError;
+use crate::legacy::{LEGACY_DAEMON_PREFIX, LEGACY_DAEMON_PREFIX_BYTES, LEGACY_DAEMON_PREFIX_LEN};
+use proptest::prelude::*;
+use std::{
+    collections::{HashSet, TryReserveError},
+    error::Error as _,
+    io::{self, Cursor, IoSliceMut, Read, Write},
+    ptr, slice,
+    str::FromStr,
+};
+
+include!("buffered_prefix/errors.rs");
+include!("buffered_prefix/reader_support.rs");
+include!("buffered_prefix/negotiation_prologue_type_tests.rs");
+include!("buffered_prefix/detect_prologue_tests.rs");
+include!("buffered_prefix/sniffer_buffer_tests.rs");
+include!("buffered_prefix/detector_tests.rs");
+include!("detector.rs");
+include!("detector_sniffer_properties.rs");
+include!("detector_sniffer.rs");
+include!("sniffer_read.rs");
+include!("sniffer_take.rs");
+include!("sniffer_reset.rs");
+include!("legacy.rs");
+code end

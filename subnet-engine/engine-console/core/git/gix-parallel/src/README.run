@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-parallel/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+eager_iter.run - converted from eager_iter.rs
+in_order.run - converted from in_order.rs
+in_parallel.run - converted from in_parallel.rs
+lib.run - converted from lib.rs
+reduce.run - converted from reduce.rs
+serial.run - converted from serial.rs
+threading.run - converted from threading.rs
+list end

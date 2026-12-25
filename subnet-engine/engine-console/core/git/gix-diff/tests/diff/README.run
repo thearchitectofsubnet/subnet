@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-diff/tests/diff
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+copy_sources.run - converted from copy_sources.rs
+index.run - converted from index.rs
+main.run - converted from main.rs
+tree.run - converted from tree.rs
+tree_with_rewrites.run - converted from tree_with_rewrites.rs
+list end

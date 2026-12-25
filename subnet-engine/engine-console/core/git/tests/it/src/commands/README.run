@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/tests/it/src/commands
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+blame_copy_royal.run - converted from blame_copy_royal.rs
+check_api.run - converted from check_api.rs
+check_mode.run - converted from check_mode.rs
+copy_royal.run - converted from copy_royal.rs
+create_diff_cases.run - converted from create_diff_cases.rs
+env.run - converted from env.rs
+git_to_sh.run - converted from git_to_sh.rs
+mod.run - converted from mod.rs
+yaml_to_json.run - converted from yaml_to_json.rs
+list end

@@ -1,0 +1,20 @@
+title start
+kind: default
+name: cached legacy daemon greeting matches per call bytes (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/cached_legacy_daemon_greeting_matches_per_call_bytes.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/cached_legacy_daemon_greeting_matches_per_call_bytes.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: cached_legacy_daemon_greeting_matches_per_call_bytes.rs
+/// Wire-byte parity check: the cached greeting bytes used on the hot accept
+/// path must be byte-identical to the per-call greeting that tests and
+/// non-hot paths still allocate. Guards against regressions in the greeting
+/// hoist that powers the cold-start latency fix.
+#[test]
+fn cached_legacy_daemon_greeting_matches_per_call_bytes() {
+    let cached = cached_legacy_daemon_greeting();
+    let allocated = legacy_daemon_greeting();
+    assert_eq!(cached, allocated.as_bytes());
+}
+code end

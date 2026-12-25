@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/io
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+async_recv.run - converted from async_recv.rs
+frame_reader.run - converted from frame_reader.rs
+mod.run - converted from mod.rs
+parity_tests.run - converted from parity_tests.rs
+recv.run - converted from recv.rs
+send.run - converted from send.rs
+tests.run - converted from tests.rs
+list end

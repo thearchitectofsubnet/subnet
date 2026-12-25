@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_apply
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+applicator.run - converted from applicator.rs
+block.run - converted from block.rs
+checksum.run - converted from checksum.rs
+mod.run - converted from mod.rs
+sparse.run - converted from sparse.rs
+list end

@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+concurrent_session_validation.run - converted from concurrent_session_validation.rs
+parse_remote_shell.run - converted from parse_remote_shell.rs
+public_api.run - converted from public_api.rs
+quic_loopback.run - converted from quic_loopback.rs
+ssh_config_compression.run - converted from ssh_config_compression.rs
+ssh_stderr_child_exit.run - converted from ssh_stderr_child_exit.rs
+ssh_wire_socketpair.run - converted from ssh_wire_socketpair.rs
+list end

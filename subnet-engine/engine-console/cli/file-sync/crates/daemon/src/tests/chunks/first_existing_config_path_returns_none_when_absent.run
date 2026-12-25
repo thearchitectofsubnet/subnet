@@ -1,0 +1,19 @@
+title start
+kind: default
+name: first existing config path returns none when absent (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/first_existing_config_path_returns_none_when_absent.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/first_existing_config_path_returns_none_when_absent.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: first_existing_config_path_returns_none_when_absent.rs
+#[test]
+fn first_existing_config_path_returns_none_when_absent() {
+    let dir = tempdir().expect("tempdir");
+    let missing_primary = dir.path().join("missing-primary.conf");
+    let missing_legacy = dir.path().join("missing-legacy.conf");
+    let result = first_existing_config_path([missing_primary.as_path(), missing_legacy.as_path()]);
+
+    assert!(result.is_none());
+}
+code end

@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/windows_shell
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app_registration.run - converted from app_registration.rs
+com.run - converted from com.rs
+console_events.run - converted from console_events.rs
+jump_list.run - converted from jump_list.rs
+launcher.run - converted from launcher.rs
+mod.run - converted from mod.rs
+session_end.run - converted from session_end.rs
+taskbar.run - converted from taskbar.rs
+unattended.run - converted from unattended.rs
+list end

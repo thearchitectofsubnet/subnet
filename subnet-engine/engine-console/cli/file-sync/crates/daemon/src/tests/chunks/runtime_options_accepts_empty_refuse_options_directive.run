@@ -1,0 +1,27 @@
+title start
+kind: default
+name: runtime options accepts empty refuse options directive (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_accepts_empty_refuse_options_directive.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_accepts_empty_refuse_options_directive.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_accepts_empty_refuse_options_directive.rs
+/// An empty `refuse options` loads and refuses nothing.
+///
+/// upstream: loadparm.c:do_parameter stores "" for an empty P_STRING, and an
+/// empty refuse list refuses no option.
+#[test]
+fn runtime_options_accepts_empty_refuse_options_directive() {
+    let mut file = NamedTempFile::new().expect("config file");
+    writeln!(file, "[docs]\npath = /srv/docs\nrefuse options =   \n").expect("write config");
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--config"),
+        file.path().as_os_str().to_os_string(),
+    ])
+    .expect("an empty refuse options must load");
+
+    assert!(options.modules()[0].refuse_options.is_empty());
+}
+code end

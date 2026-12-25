@@ -1,0 +1,11 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-client/src/remote_attach/unit/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-client/src/remote_attach/unit/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod remote_attach_tests;
+code end

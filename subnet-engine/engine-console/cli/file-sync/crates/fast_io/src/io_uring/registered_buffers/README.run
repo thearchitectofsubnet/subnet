@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registered_buffers
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+registry.run - converted from registry.rs
+stats.run - converted from stats.rs
+submit.run - converted from submit.rs
+list end

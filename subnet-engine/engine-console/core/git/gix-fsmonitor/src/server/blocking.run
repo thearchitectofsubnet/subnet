@@ -1,0 +1,26 @@
+title start
+kind: default
+name: blocking (subnet-engine/engine-console/core/git/gix-fsmonitor/src/server/blocking.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-fsmonitor/src/server/blocking.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: blocking.rs
+use super::*;
+use gix_macros::sync as maybe_async;
+
+fn prepare_cookies<S>(_source: &S, layout: &Layout) -> io::Result<()> {
+    layout.prepare_cookies()
+}
+fn create_cookie<S>(_source: &S, directory: &Path) -> io::Result<cookie::Cookie> {
+    cookie::Cookie::create(directory)
+}
+fn roots_lost<S>(_source: &S, layout: &Layout) -> io::Result<bool> {
+    Ok(layout.roots().any(|root| !root.exists()))
+}
+fn wait_for_cookie<S>(_source: &S, remaining: Duration, interval: Duration) {
+    std::thread::park_timeout(remaining.min(interval));
+}
+include!("monitor.rs");
+code end

@@ -1,0 +1,26 @@
+title start
+kind: default
+name: runtime options detach default matches platform (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_default_matches_platform.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_default_matches_platform.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_detach_default_matches_platform.rs
+#[test]
+fn runtime_options_detach_default_matches_platform() {
+    let _lock = ENV_LOCK.lock().expect("env lock");
+    let _config = EnvGuard::remove(BRANDED_CONFIG_ENV);
+    let _config_legacy = EnvGuard::remove(LEGACY_CONFIG_ENV);
+
+    let options = RuntimeOptions::default();
+
+    #[cfg(unix)]
+    assert!(options.detach(), "detach should default to true on Unix");
+    #[cfg(not(unix))]
+    assert!(
+        !options.detach(),
+        "detach should default to false on non-Unix"
+    );
+}
+code end

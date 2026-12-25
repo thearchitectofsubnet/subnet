@@ -1,0 +1,23 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+apply.run - converted from apply.rs
+default_perms.run - converted from default_perms.rs
+error.run - converted from error.rs
+local.run - converted from local.rs
+mod.run - converted from mod.rs
+perms.run - converted from perms.rs
+pinned.run - converted from pinned.rs
+pinned_extended.run - converted from pinned_extended.rs
+read.run - converted from read.rs
+reconstruct.run - converted from reconstruct.rs
+reset.run - converted from reset.rs
+special.run - converted from special.rs
+sync.run - converted from sync.rs
+tests.run - converted from tests.rs
+list end

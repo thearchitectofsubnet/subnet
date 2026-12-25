@@ -1,0 +1,51 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/filters/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+anchored_patterns.run - converted from anchored_patterns.rs
+apple_double.run - converted from apple_double.rs
+bracket_slash_dead_rule.run - converted from bracket_slash_dead_rule.rs
+clear_rules.run - converted from clear_rules.rs
+complex_combinations.run - converted from complex_combinations.rs
+complex_filter_scenarios.run - converted from complex_filter_scenarios.rs
+cvs_exclude.run - converted from cvs_exclude.rs
+cvs_patterns_advanced.run - converted from cvs_patterns_advanced.rs
+daemon_session_dir_merge_confinement.run - converted from daemon_session_dir_merge_confinement.rs
+dir_merge_abs_path_modifier.run - converted from dir_merge_abs_path_modifier.rs
+dir_merge_global_source_order.run - converted from dir_merge_global_source_order.rs
+dir_merge_parsing_comprehensive.run - converted from dir_merge_parsing_comprehensive.rs
+dir_merge_rules.run - converted from dir_merge_rules.rs
+directory_only_patterns.run - converted from directory_only_patterns.rs
+edge_cases.run - converted from edge_cases.rs
+exclude_from_file_parsing.run - converted from exclude_from_file_parsing.rs
+exclude_lsh_traversal.run - converted from exclude_lsh_traversal.rs
+exclude_patterns.run - converted from exclude_patterns.rs
+filter_chain_edge_cases.run - converted from filter_chain_edge_cases.rs
+filter_precedence.run - converted from filter_precedence.rs
+filter_rule_syntax.run - converted from filter_rule_syntax.rs
+glob_patterns.run - converted from glob_patterns.rs
+include_patterns.run - converted from include_patterns.rs
+include_then_exclude_all.run - converted from include_then_exclude_all.rs
+mdf_5_1_deletion_context_scope_leak.run - converted from mdf_5_1_deletion_context_scope_leak.rs
+mdf_5_2_negation_reset_scope_isolation.run - converted from mdf_5_2_negation_reset_scope_isolation.rs
+negated_directory_rule_non_dir.run - converted from negated_directory_rule_non_dir.rs
+negated_rules.run - converted from negated_rules.rs
+negated_wild3_suffix_walk.run - converted from negated_wild3_suffix_walk.rs
+non_utf8_covers.run - converted from non_utf8_covers.rs
+pattern_matching.run - converted from pattern_matching.rs
+perishable_rules.run - converted from perishable_rules.rs
+precedence_property.run - converted from precedence_property.rs
+proptest_fuzz.run - converted from proptest_fuzz.rs
+proptest_rule_evaluation.run - converted from proptest_rule_evaluation.rs
+protect_risk_rules.run - converted from protect_risk_rules.rs
+rule_evaluation_order.run - converted from rule_evaluation_order.rs
+sender_receiver_sides.run - converted from sender_receiver_sides.rs
+uts20_exclude_lsh_repro.run - converted from uts20_exclude_lsh_repro.rs
+uts_dd_exclude_3_dir_only_unanchored.run - converted from uts_dd_exclude_3_dir_only_unanchored.rs
+uts_dd_exclude_5_no_double_recursive_wildcard.run - converted from uts_dd_exclude_5_no_double_recursive_wildcard.rs
+wildmatch_bytes_property.run - converted from wildmatch_bytes_property.rs
+list end

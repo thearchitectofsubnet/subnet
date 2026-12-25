@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-fsmonitor/src/server
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+blocking.run - converted from blocking.rs
+cookie.run - converted from cookie.rs
+endpoint.run - converted from endpoint.rs
+filesystem.run - converted from filesystem.rs
+ipc.run - converted from ipc.rs
+journal.run - converted from journal.rs
+mod.run - converted from mod.rs
+monitor.run - converted from monitor.rs
+state.run - converted from state.rs
+list end

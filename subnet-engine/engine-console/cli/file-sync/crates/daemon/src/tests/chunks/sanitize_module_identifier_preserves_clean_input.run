@@ -1,0 +1,18 @@
+title start
+kind: default
+name: sanitize module identifier preserves clean input (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/sanitize_module_identifier_preserves_clean_input.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/sanitize_module_identifier_preserves_clean_input.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: sanitize_module_identifier_preserves_clean_input.rs
+#[test]
+fn sanitize_module_identifier_preserves_clean_input() {
+    let ident = "secure-module";
+    match sanitize_module_identifier(ident) {
+        Cow::Borrowed(value) => assert_eq!(value, ident),
+        Cow::Owned(_) => panic!("clean identifiers should not allocate"),
+    }
+}
+code end

@@ -1,0 +1,29 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/shared/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/transfer/src/shared/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Shared abstractions used by generator and receiver roles.
+//!
+//! This module contains common code extracted from generator.rs and receiver.rs
+//! to eliminate duplication and provide consistent behavior across both roles.
+//!
+//! # Modules
+//!
+//! - [`ChecksumFactory`] - Factory for creating signature algorithms from negotiated parameters
+//! - [`TransferDeadline`] - Monotonic deadline for `--stop-at` / `--stop-after` enforcement
+//! - [`check_shutdown`] - Cooperative interrupt check for the transfer loops
+
+pub mod checksum;
+/// Deadline enforcement for `--stop-at` / `--stop-after` / `--time-limit`.
+pub mod deadline;
+pub mod interrupt;
+
+pub use checksum::ChecksumFactory;
+pub use deadline::TransferDeadline;
+pub use interrupt::{SignalShutdown, check_shutdown, is_signal_shutdown};
+code end

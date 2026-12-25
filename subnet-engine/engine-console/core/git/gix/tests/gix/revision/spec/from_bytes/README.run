@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix/tests/gix/revision/spec/from_bytes
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ambiguous.run - converted from ambiguous.rs
+mod.run - converted from mod.rs
+peel.run - converted from peel.rs
+reflog.run - converted from reflog.rs
+regex.run - converted from regex.rs
+traverse.run - converted from traverse.rs
+util.run - converted from util.rs
+list end

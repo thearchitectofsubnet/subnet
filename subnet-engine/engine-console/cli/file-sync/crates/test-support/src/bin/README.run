@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+capture-rsh.run - converted from capture-rsh.rs
+lsh-stub.run - converted from lsh-stub.rs
+order-rsh.run - converted from order-rsh.rs
+rewrite-rsh.run - converted from rewrite-rsh.rs
+signal-rsh.run - converted from signal-rsh.rs
+sigterm-flag-stub.run - converted from sigterm-flag-stub.rs
+small-buffer-rsh.run - converted from small-buffer-rsh.rs
+stall-rsh.run - converted from stall-rsh.rs
+tmp-runner.run - converted from tmp-runner.rs
+transcript-ab.run - converted from transcript-ab.rs
+list end

@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/xtask/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+assets.run - converted from assets.rs
+build.run - converted from build.rs
+ci.run - converted from ci.rs
+flags.run - converted from flags.rs
+format.run - converted from format.rs
+integration_test.run - converted from integration_test.rs
+main.run - converted from main.rs
+metadata.run - converted from metadata.rs
+pipelines.run - converted from pipelines.rs
+test.run - converted from test.rs
+list end

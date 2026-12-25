@@ -1,0 +1,41 @@
+title start
+kind: default
+name: parse args no (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_no.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_no.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_no.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_no_bwlimit_overrides_bwlimit_value() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--bwlimit=2M"),
+        OsString::from("--no-bwlimit"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert!(matches!(parsed.bwlimit, Some(BandwidthArgument::Disabled)));
+}
+
+#[test]
+fn parse_args_no_compress_overrides_compress_flag() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("-z"),
+        OsString::from("--no-compress"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert!(!parsed.compress);
+    assert!(parsed.no_compress);
+}
+code end

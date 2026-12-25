@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bandwidth.run - converted from bandwidth.rs
+compress_request.run - converted from compress_request.rs
+filters.run - converted from filters.rs
+iconv.run - converted from iconv.rs
+mod.run - converted from mod.rs
+network.run - converted from network.rs
+reference.run - converted from reference.rs
+list end

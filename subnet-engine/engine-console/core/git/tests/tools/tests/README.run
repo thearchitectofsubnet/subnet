@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/tests/tools/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+env.run - converted from env.rs
+sbom.run - converted from sbom.rs
+umask.run - converted from umask.rs
+list end

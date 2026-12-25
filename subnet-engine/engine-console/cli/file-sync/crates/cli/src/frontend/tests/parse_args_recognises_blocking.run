@@ -1,0 +1,38 @@
+title start
+kind: default
+name: parse args recognises blocking (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_blocking.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_blocking.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_blocking.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_recognises_blocking_io_flag() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--blocking-io"),
+        OsString::from("src"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.blocking_io, Some(true));
+}
+
+#[test]
+fn parse_args_recognises_no_blocking_io_flag() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--no-blocking-io"),
+        OsString::from("src"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.blocking_io, Some(false));
+}
+code end

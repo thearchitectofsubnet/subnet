@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/tests/it/src/qa
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+catalog.run - converted from catalog.rs
+downstream.run - converted from downstream.rs
+features.run - converted from features.rs
+main.run - converted from main.rs
+native_tests.run - converted from native_tests.rs
+ops.run - converted from ops.rs
+plan.run - converted from plan.rs
+record.run - converted from record.rs
+requirements.run - converted from requirements.rs
+run.run - converted from run.rs
+scope.run - converted from scope.rs
+list end

@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/compress/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+algorithm_specific_tests.run - converted from algorithm_specific_tests.rs
+decoder_panic_freedom.run - converted from decoder_panic_freedom.rs
+level_zero_compression.run - converted from level_zero_compression.rs
+lz4_compression.run - converted from lz4_compression.rs
+roundtrip_property.run - converted from roundtrip_property.rs
+strategy_integration.run - converted from strategy_integration.rs
+streaming_and_edge_cases.run - converted from streaming_and_edge_cases.rs
+zlib_compression_levels.run - converted from zlib_compression_levels.rs
+zlib_ng_backend.run - converted from zlib_ng_backend.rs
+zstd_compression.run - converted from zstd_compression.rs
+list end

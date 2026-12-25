@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/benches
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+isi_g_sender_inc_recurse_start_time.run - converted from isi_g_sender_inc_recurse_start_time.rs
+map_file_benchmark.run - converted from map_file_benchmark.rs
+par_bridge_vs_deque.run - converted from par_bridge_vs_deque.rs
+parallel_stat_collector_contention.run - converted from parallel_stat_collector_contention.rs
+sync_channel_overhead.run - converted from sync_channel_overhead.rs
+token_buffer_benchmark.run - converted from token_buffer_benchmark.rs
+list end

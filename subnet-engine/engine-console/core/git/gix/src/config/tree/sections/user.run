@@ -1,0 +1,37 @@
+title start
+kind: default
+name: user (subnet-engine/engine-console/core/git/gix/src/config/tree/sections/user.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/config/tree/sections/user.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: user.rs
+use crate::{
+    config,
+    config::tree::{Key, Section, User, gitoxide, keys},
+};
+
+impl User {
+    /// The `user.name` key, used as fallback for author and committer names.
+    ///
+    /// Unlike [`EMAIL`](Self::EMAIL), it has no generic environment fallback. Git's remaining name fallback is derived from
+    /// the system account, which `gix` deliberately does not reproduce.
+    pub const NAME: keys::Any = keys::Any::new("name", &config::Tree::USER);
+    /// The `user.email` key, used as fallback for author and committer emails, with `EMAIL` as its own fallback.
+    pub const EMAIL: keys::Any =
+        keys::Any::new("email", &config::Tree::USER).with_fallback(&gitoxide::User::EMAIL_FALLBACK);
+    /// The `user.signingKey` key.
+    pub const SIGNING_KEY: keys::Any = keys::Any::new("signingKey", &config::Tree::USER);
+}
+
+impl Section for User {
+    fn name(&self) -> &str {
+        "user"
+    }
+
+    fn keys(&self) -> &[&dyn Key] {
+        &[&Self::NAME, &Self::EMAIL, &Self::SIGNING_KEY]
+    }
+}
+code end

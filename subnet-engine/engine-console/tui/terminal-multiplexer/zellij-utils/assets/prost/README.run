@@ -1,0 +1,26 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/assets/prost
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+api.action.run - converted from api.action.rs
+api.command.run - converted from api.command.rs
+api.event.run - converted from api.event.rs
+api.file.run - converted from api.file.rs
+api.input_mode.run - converted from api.input_mode.rs
+api.key.run - converted from api.key.rs
+api.message.run - converted from api.message.rs
+api.pane_frame_style.run - converted from api.pane_frame_style.rs
+api.pipe_message.run - converted from api.pipe_message.rs
+api.plugin_command.run - converted from api.plugin_command.rs
+api.plugin_ids.run - converted from api.plugin_ids.rs
+api.plugin_permission.run - converted from api.plugin_permission.rs
+api.prompt.run - converted from api.prompt.rs
+api.resize.run - converted from api.resize.rs
+api.shared_plugin.run - converted from api.shared_plugin.rs
+api.style.run - converted from api.style.rs
+generated_plugin_api.run - converted from generated_plugin_api.rs
+list end

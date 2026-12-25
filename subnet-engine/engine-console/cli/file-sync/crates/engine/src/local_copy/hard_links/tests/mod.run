@@ -1,0 +1,26 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_links/tests/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_links/tests/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Test modules for the `hard_links` decomposition.
+
+mod apply_tracker_tests;
+mod hard_link_dispatch_tests;
+mod tracker_tests;
+
+#[cfg(unix)]
+mod cross_device_tests;
+#[cfg(unix)]
+mod detection_tests;
+#[cfg(unix)]
+mod device_inode_tests;
+#[cfg(unix)]
+mod preservation_tests;
+#[cfg(unix)]
+mod scale_tests;
+code end

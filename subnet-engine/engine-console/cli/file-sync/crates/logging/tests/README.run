@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/logging/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+debug_flag_parsing.run - converted from debug_flag_parsing.rs
+debug_log_behavior.run - converted from debug_log_behavior.rs
+edge_cases.run - converted from edge_cases.rs
+info_flag_parsing.run - converted from info_flag_parsing.rs
+info_log_formatting.run - converted from info_log_formatting.rs
+log_level_filtering.run - converted from log_level_filtering.rs
+verbose_level_1_output.run - converted from verbose_level_1_output.rs
+verbose_level_2_output.run - converted from verbose_level_2_output.rs
+verbose_modes.run - converted from verbose_modes.rs
+verbosity_level_mapping.run - converted from verbosity_level_mapping.rs
+warn_log_reaches_stderr.run - converted from warn_log_reaches_stderr.rs
+list end

@@ -1,0 +1,29 @@
+title start
+kind: default
+name: parse (subnet-engine/engine-console/core/git/gix-config/fuzz/fuzz_targets/parse.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-config/fuzz/fuzz_targets/parse.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse.rs
+#![no_main]
+
+use arbitrary::Arbitrary;
+use gix_config::{File, parse::Events};
+use libfuzzer_sys::fuzz_target;
+use std::hint::black_box;
+
+#[derive(Debug, Arbitrary, Clone)]
+struct Ctx<'a> {
+    parse_from_bytes: &'a [u8],
+    parse_file: &'a str,
+    parse_events: &'a str,
+}
+
+fuzz_target!(|ctx: Ctx| {
+    _ = black_box(Events::from_bytes(ctx.parse_from_bytes, None));
+    _ = black_box(File::try_from(ctx.parse_file));
+    _ = black_box(Events::try_from(ctx.parse_events));
+});
+code end

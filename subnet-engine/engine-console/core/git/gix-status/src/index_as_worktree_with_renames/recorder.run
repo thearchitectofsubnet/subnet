@@ -1,0 +1,30 @@
+title start
+kind: default
+name: recorder (subnet-engine/engine-console/core/git/gix-status/src/index_as_worktree_with_renames/recorder.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-status/src/index_as_worktree_with_renames/recorder.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: recorder.rs
+use std::ops::ControlFlow;
+
+use crate::index_as_worktree_with_renames::{Entry, VisitEntry};
+
+/// Convenience implementation of [`VisitEntry`] that collects all changes into a `Vec`.
+#[derive(Debug, Default)]
+pub struct Recorder<'index, T = (), U = ()> {
+    /// The collected changes.
+    pub records: Vec<Entry<'index, T, U>>,
+}
+
+impl<'index, T: Send, U: Send> VisitEntry<'index> for Recorder<'index, T, U> {
+    type ContentChange = T;
+    type SubmoduleStatus = U;
+
+    fn visit_entry(&mut self, entry: Entry<'index, Self::ContentChange, Self::SubmoduleStatus>) -> ControlFlow<()> {
+        self.records.push(entry);
+        ControlFlow::Continue(())
+    }
+}
+code end

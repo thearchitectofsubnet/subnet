@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/segments/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/core/src/message/segments/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Helpers for rendering `Message` values as vectored slices.
+//!
+//! The [`MessageSegments`] type exposes the low-level representation that the
+//! logging subsystem streams into stdout/stderr. This submodule keeps the
+//! implementation split across focussed files so that each area - iterators,
+//! vectored I/O, and buffer-friendly helpers - remains under the workspace line
+//! limits while still providing comprehensive rustdoc coverage.
+
+mod base;
+mod buffer;
+mod error;
+mod io;
+
+pub use base::MessageSegments;
+pub use error::CopyToSliceError;
+code end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix-discover/tests/discover/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-discover/tests/discover/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+mod is_git;
+mod parse;
+mod path;
+mod upwards;
+code end

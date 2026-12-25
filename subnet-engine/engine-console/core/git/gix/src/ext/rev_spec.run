@@ -1,0 +1,27 @@
+title start
+kind: default
+name: rev spec (subnet-engine/engine-console/core/git/gix/src/ext/rev_spec.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/ext/rev_spec.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: rev_spec.rs
+/// Extensions for [revision specifications][gix_revision::Spec].
+pub trait RevSpecExt {
+    /// Attach [`Repository`][crate::Repository] to the given rev-spec.
+    fn attach(self, repo: &crate::Repository) -> crate::revision::Spec<'_>;
+}
+
+impl RevSpecExt for gix_revision::Spec {
+    fn attach(self, repo: &crate::Repository) -> crate::revision::Spec<'_> {
+        crate::revision::Spec {
+            inner: self,
+            path: None,
+            first_ref: None,
+            second_ref: None,
+            repo,
+        }
+    }
+}
+code end

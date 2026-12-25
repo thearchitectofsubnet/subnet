@@ -1,0 +1,36 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Batch file binary format definitions.
+//!
+//! This module defines the structures and serialization for the batch file
+//! format, maintaining byte-for-byte compatibility with upstream rsync.
+//!
+//! # Submodules
+//!
+//! - `flags` - Stream flags bitmap ([`BatchFlags`])
+//! - `header` - Protocol negotiation header ([`BatchHeader`])
+//! - `stats` - Transfer statistics ([`BatchStats`])
+//! - `file_entry` - Internal file metadata tracking ([`FileEntry`])
+//! - `wire` - Low-level read/write primitives (crate-internal)
+
+mod file_entry;
+mod flags;
+mod header;
+mod stats;
+pub(crate) mod wire;
+
+#[cfg(test)]
+mod tests;
+
+pub use file_entry::FileEntry;
+pub use flags::{BatchFlags, ReconciledFlags, check_batch_flags};
+pub use header::BatchHeader;
+pub use stats::BatchStats;
+code end

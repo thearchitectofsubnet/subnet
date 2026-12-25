@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/src/fuzzy
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+distance.run - converted from distance.rs
+mod.run - converted from mod.rs
+search.run - converted from search.rs
+trace.run - converted from trace.rs
+list end

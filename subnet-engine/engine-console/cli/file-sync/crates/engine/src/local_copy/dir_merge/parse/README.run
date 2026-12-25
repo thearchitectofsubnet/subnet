@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/dir_merge/parse
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+dir_merge.run - converted from dir_merge.rs
+line.run - converted from line.rs
+merge.run - converted from merge.rs
+mod.run - converted from mod.rs
+modifiers.run - converted from modifiers.rs
+types.run - converted from types.rs
+list end

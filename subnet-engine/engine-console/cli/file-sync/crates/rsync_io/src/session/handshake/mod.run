@@ -1,0 +1,21 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Session-level negotiation that unifies binary and legacy handshake flows.
+
+mod negotiate;
+mod session;
+
+pub use negotiate::{
+    negotiate_session, negotiate_session_from_stream, negotiate_session_parts,
+    negotiate_session_parts_from_stream, negotiate_session_parts_with_sniffer,
+    negotiate_session_with_sniffer,
+};
+pub use session::SessionHandshake;
+code end

@@ -1,0 +1,33 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix/tests/gix/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/tests/gix/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+mod util;
+use util::*;
+
+mod clone;
+mod clone_refs;
+mod commit;
+mod config;
+#[cfg(feature = "blob-diff")]
+mod diff;
+mod error;
+mod head;
+mod id;
+mod init;
+mod object;
+mod reference;
+mod remote;
+mod repository;
+#[cfg(feature = "revision")]
+mod revision;
+#[cfg(feature = "status")]
+mod status;
+#[cfg(feature = "attributes")]
+mod submodule;
+code end

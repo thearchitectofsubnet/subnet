@@ -1,0 +1,15 @@
+title start
+kind: default
+name: encode (subnet-engine/engine-console/core/git/gix-packetline/src/encode.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-packetline/src/encode.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: encode.rs
+pub(crate) fn u16_to_hex(value: u16) -> [u8; 4] {
+    let mut buf = [0u8; 4];
+    faster_hex::hex_encode(&value.to_be_bytes(), &mut buf).expect("two bytes to 4 hex chars never fails");
+    buf
+}
+code end

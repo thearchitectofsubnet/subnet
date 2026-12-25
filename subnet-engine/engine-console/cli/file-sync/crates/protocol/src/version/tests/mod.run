@@ -1,0 +1,24 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+#![allow(clippy::module_name_repetitions)]
+
+pub(super) use super::constants::UPSTREAM_PROTOCOL_RANGE;
+pub(super) use super::{
+    ParseProtocolVersionError, ParseProtocolVersionErrorKind, ProtocolVersion,
+    ProtocolVersionAdvertisement, SUPPORTED_PROTOCOL_BITMAP, SUPPORTED_PROTOCOL_BOUNDS,
+    SUPPORTED_PROTOCOL_COUNT, SUPPORTED_PROTOCOL_RANGE, SUPPORTED_PROTOCOLS, select_highest_mutual,
+};
+
+mod advertisement;
+mod common;
+mod property;
+mod protocol;
+mod selection;
+code end

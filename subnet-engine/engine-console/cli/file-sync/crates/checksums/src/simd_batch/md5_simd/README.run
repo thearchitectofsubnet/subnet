@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+avx2.run - converted from avx2.rs
+avx512.run - converted from avx512.rs
+mod.run - converted from mod.rs
+neon.run - converted from neon.rs
+sse2.run - converted from sse2.rs
+sse41.run - converted from sse41.rs
+ssse3.run - converted from ssse3.rs
+wasm.run - converted from wasm.rs
+list end

@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+daemon_process.run - converted from daemon_process.rs
+support.run - converted from support.rs
+list end

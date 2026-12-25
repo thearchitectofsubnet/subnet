@@ -1,0 +1,52 @@
+title start
+kind: default
+name: json dynamic (subnet-engine/engine-console/core/git/gix-reqwest/examples/json_dynamic.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-reqwest/examples/json_dynamic.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: json_dynamic.rs
+//! This example illustrates the way to send and receive arbitrary JSON.
+//!
+//! This is useful for some ad-hoc experiments and situations when you don't
+//! really care about the structure of the JSON and just need to display it or
+//! process it at runtime.
+
+// This is using the `tokio` runtime. You'll need the following dependency:
+//
+// `tokio = { version = "1", features = ["full"] }`
+#[tokio::main]
+async fn main() -> Result<(), gix_reqwest::Error> {
+    let echo_json: serde_json::Value = gix_reqwest::Client::new()
+        .post("https://jsonplaceholder.typicode.com/posts")
+        .json(&serde_json::json!({
+            "title": "Reqwest.rs",
+            "body": "https://docs.rs/reqwest",
+            "userId": 1
+        }))
+        .send()
+        .await?
+        .json()
+        .await?;
+
+    println!("{echo_json:#?}");
+    // Object(
+    //     {
+    //         "body": String(
+    //             "https://docs.rs/reqwest"
+    //         ),
+    //         "id": Number(
+    //             101
+    //         ),
+    //         "title": String(
+    //             "Reqwest.rs"
+    //         ),
+    //         "userId": Number(
+    //             1
+    //         )
+    //     }
+    // )
+    Ok(())
+}
+code end

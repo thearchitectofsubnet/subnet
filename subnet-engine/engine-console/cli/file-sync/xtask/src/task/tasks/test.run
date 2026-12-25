@@ -1,0 +1,36 @@
+title start
+kind: default
+name: test (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/test.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/test.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: test.rs
+//! Task implementations for the test command.
+
+use crate::task::Task;
+
+use super::common::CargoTestTask;
+
+/// Root task for test command.
+pub struct TestTask {
+    pub use_nextest: bool,
+}
+
+impl Task for TestTask {
+    fn name(&self) -> &'static str {
+        "test"
+    }
+
+    fn description(&self) -> &'static str {
+        "Run workspace test suite"
+    }
+
+    fn subtasks(&self) -> Vec<Box<dyn Task>> {
+        vec![Box::new(CargoTestTask {
+            use_nextest: self.use_nextest,
+        })]
+    }
+}
+code end

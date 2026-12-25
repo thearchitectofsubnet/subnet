@@ -1,0 +1,23 @@
+title start
+kind: default
+name: test helpers (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/emulation/color/test_helpers.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/emulation/color/test_helpers.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: test_helpers.rs
+use super::*;
+
+impl Contrast {
+    pub fn cached_pairs(&self) -> usize {
+        self.cache.borrow().len()
+    }
+}
+
+pub const DEFAULT_CURSOR: Srgb = DEFAULT_FOREGROUND;
+
+pub fn indexed(index: u8) -> Srgb {
+    Paints::default().indexed(index)
+}
+code end

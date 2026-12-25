@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/window/platform/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/window/platform/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+#[cfg_attr(not(target_os = "macos"), path = "stub/macos.rs")]
+mod macos;
+#[cfg_attr(not(freedesktop), path = "stub/wayland.rs")]
+mod wayland;
+#[cfg_attr(not(windows), path = "stub/windows.rs")]
+mod windows;
+
+pub(super) use macos::{
+    activate_app, set_accessory, set_option_as_alt, set_see_through, with_option_as_alt,
+};
+pub(super) use wayland::{is_wayland, named, with_activation_token, Activation};
+pub(super) use windows::{
+    bring_opened_window_forward, created_hidden, show_cloaked, skip_taskbar,
+    square_without_system_border, tray_work_area, uncloak, Shell, WindowMemory,
+};
+code end

@@ -1,0 +1,24 @@
+title start
+kind: default
+name: read bounded line strips crlf terminators (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_strips_crlf_terminators.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_strips_crlf_terminators.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: read_bounded_line_strips_crlf_terminators.rs
+#[test]
+fn read_bounded_line_strips_crlf_terminators() {
+    let input: &[u8] = b"payload data\r\n";
+    let mut reader = BufReader::new(input);
+
+    let line = read_bounded_line(&mut reader, HANDSHAKE_LINE_BUFSIZ)
+        .expect("read line")
+        .expect("line available");
+
+    assert_eq!(line, "payload data");
+
+    let eof = read_bounded_line(&mut reader, HANDSHAKE_LINE_BUFSIZ).expect("eof read");
+    assert!(eof.is_none());
+}
+code end

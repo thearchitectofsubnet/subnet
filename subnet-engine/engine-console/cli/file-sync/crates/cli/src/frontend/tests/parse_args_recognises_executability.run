@@ -1,0 +1,26 @@
+title start
+kind: default
+name: parse args recognises executability (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_executability.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_executability.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_executability.rs
+use std::ffi::OsString;
+
+use crate::frontend::arguments::parse_args;
+
+#[test]
+fn parse_args_recognises_executability_flag() {
+    let parsed = parse_args([
+        OsString::from("oc-rsync"),
+        OsString::from("--executability"),
+        OsString::from("/tmp/src"),
+        OsString::from("/tmp/dest"),
+    ])
+    .expect("parse succeeds");
+
+    assert_eq!(parsed.executability, Some(true));
+}
+code end

@@ -1,0 +1,24 @@
+title start
+kind: default
+name: sink (subnet-engine/engine-console/core/git/gix-odb/tests/odb/sink.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-odb/tests/odb/sink.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: sink.rs
+use gix_object::Write;
+
+use crate::store::loose::{locate_oid, object_ids};
+
+#[test]
+fn write() -> gix_testtools::TestResult {
+    let mut buf = Vec::new();
+    for oid in object_ids() {
+        let obj = locate_oid(oid, &mut buf);
+        let actual = gix_odb::sink(gix_hash::Kind::Sha1).write(&obj.decode()?)?;
+        assert_eq!(actual, oid);
+    }
+    Ok(())
+}
+code end

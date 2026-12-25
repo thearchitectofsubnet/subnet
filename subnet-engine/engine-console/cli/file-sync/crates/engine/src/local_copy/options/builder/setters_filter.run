@@ -1,0 +1,47 @@
+title start
+kind: default
+name: setters filter (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/builder/setters_filter.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/builder/setters_filter.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: setters_filter.rs
+//! Setter methods for filter and exclusion options.
+
+use filters::FilterSet;
+use protocol::iconv::FilenameConverter;
+
+use super::LocalCopyOptionsBuilder;
+use crate::local_copy::filter_program::FilterProgram;
+
+impl LocalCopyOptionsBuilder {
+    /// Sets the filter set.
+    #[must_use]
+    pub fn filters(mut self, filters: Option<FilterSet>) -> Self {
+        self.filters = filters;
+        self
+    }
+
+    /// Sets the filter program.
+    #[must_use]
+    pub fn filter_program(mut self, program: Option<FilterProgram>) -> Self {
+        self.filter_program = program;
+        self
+    }
+
+    /// Sets the optional filename charset converter resolved from
+    /// `--iconv=LOCAL,REMOTE`.
+    ///
+    /// Pass `None` to disable transcoding (the default). When `Some`, the
+    /// converter is propagated to
+    /// [`LocalCopyOptions::iconv`](crate::local_copy::LocalCopyOptions::iconv)
+    /// for later use by file-list emit, file-list ingest, and filter
+    /// matching once those producer wirings land.
+    #[must_use]
+    pub fn iconv(mut self, converter: Option<FilenameConverter>) -> Self {
+        self.iconv = converter;
+        self
+    }
+}
+code end

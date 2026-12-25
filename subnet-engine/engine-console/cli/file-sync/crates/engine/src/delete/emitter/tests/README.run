@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cohort.run - converted from cohort.rs
+daemon_escape.run - converted from daemon_escape.rs
+dispatch.run - converted from dispatch.rs
+error_policy.run - converted from error_policy.rs
+mod.run - converted from mod.rs
+sandbox.run - converted from sandbox.rs
+unconfined_escape.run - converted from unconfined_escape.rs
+list end

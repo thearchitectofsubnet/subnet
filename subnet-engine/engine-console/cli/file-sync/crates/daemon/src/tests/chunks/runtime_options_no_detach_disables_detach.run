@@ -1,0 +1,24 @@
+title start
+kind: default
+name: runtime options no detach disables detach (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_no_detach_disables_detach.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_no_detach_disables_detach.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_no_detach_disables_detach.rs
+#[test]
+fn runtime_options_no_detach_disables_detach() {
+    let _lock = ENV_LOCK.lock().expect("env lock");
+    let _config = EnvGuard::remove(BRANDED_CONFIG_ENV);
+    let _config_legacy = EnvGuard::remove(LEGACY_CONFIG_ENV);
+
+    let options =
+        RuntimeOptions::parse(&[OsString::from("--no-detach")]).expect("parse --no-detach");
+
+    assert!(
+        !options.detach(),
+        "--no-detach should disable detach regardless of platform"
+    );
+}
+code end

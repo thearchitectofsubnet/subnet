@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+draining_reader.run - converted from draining_reader.rs
+graceful_close.run - converted from graceful_close.rs
+io_progress.run - converted from io_progress.rs
+orchestration.run - converted from orchestration.rs
+sandbox.run - converted from sandbox.rs
+streams.run - converted from streams.rs
+list end

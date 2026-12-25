@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+clone.run - converted from clone.rs
+create.run - converted from create.rs
+lstat.run - converted from lstat.rs
+metadata.run - converted from metadata.rs
+metadata_ops.run - converted from metadata_ops.rs
+mod.run - converted from mod.rs
+nested.run - converted from nested.rs
+open.run - converted from open.rs
+read_dir.run - converted from read_dir.rs
+rename.run - converted from rename.rs
+tests.run - converted from tests.rs
+unlink.run - converted from unlink.rs
+list end

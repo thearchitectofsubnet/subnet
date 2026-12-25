@@ -1,0 +1,23 @@
+title start
+kind: default
+name: console events (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/session/client_loop/console_events.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/session/client_loop/console_events.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: console_events.rs
+use crate::session::connection::Detacher;
+use crate::windows_shell::console_events::end_on_console_event;
+
+pub fn detach_on_signal(detacher: Detacher) {
+    end_on_console_event(move || {
+        if let Err(e) = detacher.detach() {
+            report!(
+                "the console event could not be passed on to a session: {}",
+                e
+            );
+        }
+    });
+}
+code end

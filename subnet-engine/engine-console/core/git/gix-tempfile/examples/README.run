@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-tempfile/examples
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+delete-tempfiles-on-sigterm-interactive.run - converted from delete-tempfiles-on-sigterm-interactive.rs
+delete-tempfiles-on-sigterm.run - converted from delete-tempfiles-on-sigterm.rs
+try-deadlock-on-cleanup.run - converted from try-deadlock-on-cleanup.rs
+list end

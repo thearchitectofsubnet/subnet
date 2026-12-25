@@ -1,0 +1,17 @@
+title start
+kind: default
+name: cleanup (subnet-engine/engine-console/cli/file-sync/crates/core/src/signal/cleanup.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/core/src/signal/cleanup.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: cleanup.rs
+//! Cleanup coordination for temporary files and resources.
+//!
+//! Re-exports [`engine::CleanupManager`] so that both `core` and `transfer`
+//! share a single global registry. The canonical implementation lives in
+//! `engine::util::cleanup`.
+
+pub use engine::CleanupManager;
+code end

@@ -1,0 +1,74 @@
+title start
+kind: default
+name: zellij setup check (subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/data/zellij_setup_check.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/data/zellij_setup_check.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: zellij_setup_check.rs
+use crate::status_bar::unstyled_len;
+use ansi_term::{
+    ANSIString, ANSIStrings,
+    Color::{Fixed, RGB},
+    Style,
+};
+
+use crate::status_bar::LinePart;
+use zellij_tile::prelude::*;
+use zellij_tile_utils::palette_match;
+
+macro_rules! strings {
+    ($ANSIStrings:expr) => {{
+        let strings: &[ANSIString] = $ANSIStrings;
+
+        let ansi_strings = ANSIStrings(strings);
+
+        LinePart {
+            part: format!("{}", ansi_strings),
+            len: unstyled_len(&ansi_strings),
+            ..Default::default()
+        }
+    }};
+}
+
+pub fn zellij_setup_check_full(help: &ModeInfo) -> LinePart {
+    let orange_color = palette_match!(help.style.colors.text_unselected.emphasis_0);
+
+    strings!(&[
+        Style::new().paint(" Tip: "),
+        Style::new().paint("Having issues with Zellij? Try running "),
+        Style::new()
+            .fg(orange_color)
+            .bold()
+            .paint("zellij setup --check"),
+    ])
+}
+
+pub fn zellij_setup_check_medium(help: &ModeInfo) -> LinePart {
+    let orange_color = palette_match!(help.style.colors.text_unselected.emphasis_0);
+
+    strings!(&[
+        Style::new().paint(" Tip: "),
+        Style::new().paint("Run "),
+        Style::new()
+            .fg(orange_color)
+            .bold()
+            .paint("zellij setup --check"),
+        Style::new().paint(" to find issues"),
+    ])
+}
+
+pub fn zellij_setup_check_short(help: &ModeInfo) -> LinePart {
+    let orange_color = palette_match!(help.style.colors.text_unselected.emphasis_0);
+
+    strings!(&[
+        Style::new().paint(" Run "),
+        Style::new()
+            .fg(orange_color)
+            .bold()
+            .paint("zellij setup --check"),
+        Style::new().paint(" to find issues"),
+    ])
+}
+code end

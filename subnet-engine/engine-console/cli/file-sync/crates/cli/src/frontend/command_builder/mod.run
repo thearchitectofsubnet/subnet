@@ -1,0 +1,23 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Assembles the clap `Command` from staged option-group sections.
+
+mod sections;
+
+pub(super) use clap::{Arg, ArgAction, Command as ClapCommand, builder::OsStringValueParser};
+
+/// Builds the full clap command by layering the base, transfer-behaviour, and
+/// connection/logging argument groups.
+pub(crate) fn clap_command(program_name: &'static str) -> ClapCommand {
+    let command = sections::build_base_command(program_name);
+    let command = sections::add_transfer_behavior_options(command);
+    sections::add_connection_and_logging_options(command)
+}
+code end

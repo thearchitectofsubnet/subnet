@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-client/src/remote_attach
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+auth.run - converted from auth.rs
+config.run - converted from config.rs
+http_client.run - converted from http_client.rs
+mod.run - converted from mod.rs
+websockets.run - converted from websockets.rs
+list end

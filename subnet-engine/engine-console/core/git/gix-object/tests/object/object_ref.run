@@ -1,0 +1,19 @@
+title start
+kind: default
+name: object ref (subnet-engine/engine-console/core/git/gix-object/tests/object/object_ref.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-object/tests/object/object_ref.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: object_ref.rs
+mod from_loose {
+    use gix_object::ObjectRef;
+
+    #[test]
+    fn shorter_than_advertised() {
+        insta::assert_debug_snapshot!(ObjectRef::from_loose(b"tree 1000\x00", gix_testtools::object_hash(),)
+                .expect_err("shorter than advertised"), "shorter than advertised", @"object data was shorter than its size declared in the header");
+    }
+}
+code end

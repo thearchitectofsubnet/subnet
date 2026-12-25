@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-discover/tests/discover
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+is_git.run - converted from is_git.rs
+main.run - converted from main.rs
+parse.run - converted from parse.rs
+path.run - converted from path.rs
+list end

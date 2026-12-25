@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bgid_long_running_stress.run - converted from bgid_long_running_stress.rs
+connection_lifecycle_fsm.run - converted from connection_lifecycle_fsm.rs
+connection_scaling_stress.run - converted from connection_scaling_stress.rs
+seccomp_production_allowlist.run - converted from seccomp_production_allowlist.rs
+seccomp_worker_filter.run - converted from seccomp_worker_filter.rs
+list end

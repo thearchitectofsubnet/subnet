@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+basic.run - converted from basic.rs
+compression.run - converted from compression.rs
+device.run - converted from device.rs
+extended_flags.run - converted from extended_flags.rs
+filename.run - converted from filename.rs
+hardlink.run - converted from hardlink.rs
+mod.run - converted from mod.rs
+names.run - converted from names.rs
+protocol_boundaries.run - converted from protocol_boundaries.rs
+symlink.run - converted from symlink.rs
+xattr.run - converted from xattr.rs
+list end

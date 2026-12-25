@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/src/mux
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+agent_mail.run - converted from agent_mail.rs
+agent_state.run - converted from agent_state.rs
+grants.run - converted from grants.rs
+inbox.run - converted from inbox.rs
+layouts.run - converted from layouts.rs
+mod.run - converted from mod.rs
+mux_bar.run - converted from mux_bar.rs
+mux_box.run - converted from mux_box.rs
+mux_menu.run - converted from mux_menu.rs
+rail.run - converted from rail.rs
+state.run - converted from state.rs
+worktree.run - converted from worktree.rs
+list end

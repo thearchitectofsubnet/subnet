@@ -1,0 +1,59 @@
+title start
+kind: default
+name: detect prologue tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/detect_prologue_tests.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/detect_prologue_tests.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: detect_prologue_tests.rs
+#[test]
+fn detect_negotiation_prologue_requires_data() {
+    assert_eq!(
+        detect_negotiation_prologue(b""),
+        NegotiationPrologue::NeedMoreData
+    );
+}
+
+#[test]
+fn detect_negotiation_prologue_delegates_to_initial_byte_helper() {
+    for byte in 0u8..=u8::MAX {
+        assert_eq!(
+            detect_negotiation_prologue(&[byte]),
+            NegotiationPrologue::from_initial_byte(byte)
+        );
+    }
+}
+
+#[test]
+fn detect_negotiation_prologue_classifies_partial_prefix_as_legacy() {
+    assert_eq!(
+        detect_negotiation_prologue(b"@RS"),
+        NegotiationPrologue::LegacyAscii
+    );
+}
+
+#[test]
+fn detect_negotiation_prologue_flags_legacy_ascii() {
+    assert_eq!(
+        detect_negotiation_prologue(b"@RSYNCD: 31.0\n"),
+        NegotiationPrologue::LegacyAscii
+    );
+}
+
+#[test]
+fn detect_negotiation_prologue_flags_malformed_ascii_as_legacy() {
+    assert_eq!(
+        detect_negotiation_prologue(b"@RSYNCX"),
+        NegotiationPrologue::LegacyAscii
+    );
+}
+
+#[test]
+fn detect_negotiation_prologue_detects_binary() {
+    assert_eq!(
+        detect_negotiation_prologue(&[0x00, 0x20, 0x00, 0x00]),
+        NegotiationPrologue::Binary
+    );
+}
+code end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gix-config/tests/config/file/access/raw/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-config/tests/config/file/access/raw/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod raw_multi_value;
+mod raw_value;
+mod set_existing_raw_value;
+mod set_raw_value;
+code end

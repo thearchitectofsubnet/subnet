@@ -1,0 +1,28 @@
+title start
+kind: default
+name: runtime options loads syslog tag from config (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_syslog_tag_from_config.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_syslog_tag_from_config.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_loads_syslog_tag_from_config.rs
+#[test]
+fn runtime_options_loads_syslog_tag_from_config() {
+    let dir = tempdir().expect("config dir");
+    let config_path = dir.path().join("rsyncd.conf");
+    writeln!(
+        File::create(&config_path).expect("create config"),
+        "syslog tag = mybackup\n[docs]\npath = /srv/docs\nuse chroot = no\n"
+    )
+    .expect("write config");
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--config"),
+        config_path.as_os_str().to_os_string(),
+    ])
+    .expect("parse config with syslog tag");
+
+    assert_eq!(options.syslog_tag(), "mybackup");
+}
+code end

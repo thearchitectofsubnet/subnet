@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/src/ipc
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+attention_conversion.run - converted from attention_conversion.rs
+enum_conversions.run - converted from enum_conversions.rs
+protobuf_conversion.run - converted from protobuf_conversion.rs
+list end

@@ -1,0 +1,22 @@
+title start
+kind: default
+name: main-blocking (subnet-engine/engine-console/core/git/gix-packetline/tests/packetline/main-blocking.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-packetline/tests/packetline/main-blocking.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main-blocking.rs
+pub mod bisync {
+    pub use gix_macros::{discard as only_async, keep as only_sync, sync as bisync};
+}
+
+#[cfg(feature = "blocking-io")]
+mod decode;
+#[cfg(feature = "blocking-io")]
+mod encode;
+#[cfg(feature = "blocking-io")]
+mod read;
+#[cfg(feature = "blocking-io")]
+mod write;
+code end

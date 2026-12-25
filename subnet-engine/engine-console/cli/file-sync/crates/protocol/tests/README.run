@@ -1,0 +1,88 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acl_compat_309.run - converted from acl_compat_309.rs
+adversarial_stream_corpus.run - converted from adversarial_stream_corpus.rs
+async_flist_parity.run - converted from async_flist_parity.rs
+async_wire_read_leaves_parity.run - converted from async_wire_read_leaves_parity.rs
+compatibility_flags.run - converted from compatibility_flags.rs
+compressed_token_interop.run - converted from compressed_token_interop.rs
+daemon_handshake_roundtrip.run - converted from daemon_handshake_roundtrip.rs
+daemon_negotiation.run - converted from daemon_negotiation.rs
+debug_bind_emissions.run - converted from debug_bind_emissions.rs
+debug_chdir_emissions.run - converted from debug_chdir_emissions.rs
+debug_cmd_emissions.run - converted from debug_cmd_emissions.rs
+decoder_robustness.run - converted from decoder_robustness.rs
+device_file_encoding.run - converted from device_file_encoding.rs
+filter_colon_c_lsh_wire_byte.run - converted from filter_colon_c_lsh_wire_byte.rs
+filter_legal_len_parity.run - converted from filter_legal_len_parity.rs
+filter_rule_wire_conformance.run - converted from filter_rule_wire_conformance.rs
+filter_rule_wire_roundtrip.run - converted from filter_rule_wire_roundtrip.rs
+flist_sort_keys_rp28h.run - converted from flist_sort_keys_rp28h.rs
+flist_stress_tests.run - converted from flist_stress_tests.rs
+flist_wire_flags_rp28g.run - converted from flist_wire_flags_rp28g.rs
+golden_handshakes.run - converted from golden_handshakes.rs
+golden_inc_recurse_owner_names.run - converted from golden_inc_recurse_owner_names.rs
+golden_msg_deleted_wire.run - converted from golden_msg_deleted_wire.rs
+golden_protocol_v28_flist.run - converted from golden_protocol_v28_flist.rs
+golden_protocol_v28_handshake.run - converted from golden_protocol_v28_handshake.rs
+golden_protocol_v28_mplex_delta_stats.run - converted from golden_protocol_v28_mplex_delta_stats.rs
+golden_protocol_v28_wire.run - converted from golden_protocol_v28_wire.rs
+golden_protocol_v29_flist.run - converted from golden_protocol_v29_flist.rs
+golden_protocol_v29_wire.run - converted from golden_protocol_v29_wire.rs
+golden_relative_rooted_names.run - converted from golden_relative_rooted_names.rs
+goodbye_contract.run - converted from goodbye_contract.rs
+goodbye_handshake.run - converted from goodbye_handshake.rs
+handshake_wire_format.run - converted from handshake_wire_format.rs
+iconv_golden_bytes.run - converted from iconv_golden_bytes.rs
+keepalive.run - converted from keepalive.rs
+large_file_handling.run - converted from large_file_handling.rs
+lz4_golden_bytes.run - converted from lz4_golden_bytes.rs
+max_alloc_flist_growth.run - converted from max_alloc_flist_growth.rs
+mdf_2_1_dir_only_unanchored_wire.run - converted from mdf_2_1_dir_only_unanchored_wire.rs
+mdf_2_2_delete_excluded_sender_side_wire.run - converted from mdf_2_2_delete_excluded_sender_side_wire.rs
+mdf_2_3_no_double_star_prefix_wire.run - converted from mdf_2_3_no_double_star_prefix_wire.rs
+mplex_io_integration.run - converted from mplex_io_integration.rs
+msg_info_coalescing_parity.run - converted from msg_info_coalescing_parity.rs
+multiplex_validation.run - converted from multiplex_validation.rs
+ndx_codec_comprehensive.run - converted from ndx_codec_comprehensive.rs
+network_interruption.run - converted from network_interruption.rs
+proptest_codec_roundtrips.run - converted from proptest_codec_roundtrips.rs
+proptest_delta_roundtrip.run - converted from proptest_delta_roundtrip.rs
+proptest_delta_script_roundtrip.run - converted from proptest_delta_script_roundtrip.rs
+proptest_file_entry_roundtrip.run - converted from proptest_file_entry_roundtrip.rs
+proptest_varint_boundaries.run - converted from proptest_varint_boundaries.rs
+proptest_wire_format.run - converted from proptest_wire_format.rs
+proptest_wire_format_fuzz.run - converted from proptest_wire_format_fuzz.rs
+protocol_edge_cases.run - converted from protocol_edge_cases.rs
+protocol_feature_gates.run - converted from protocol_feature_gates.rs
+protocol_interop_matrix.run - converted from protocol_interop_matrix.rs
+protocol_v27_compat.run - converted from protocol_v27_compat.rs
+protocol_v28_v31_compat.run - converted from protocol_v28_v31_compat.rs
+protocol_v29_compat.run - converted from protocol_v29_compat.rs
+protocol_v30_compat.run - converted from protocol_v30_compat.rs
+protocol_v31_comprehensive.run - converted from protocol_v31_comprehensive.rs
+protocol_v32_compat.run - converted from protocol_v32_compat.rs
+protocol_version_compat.run - converted from protocol_version_compat.rs
+protocol_version_selection.run - converted from protocol_version_selection.rs
+public_api.run - converted from public_api.rs
+symlink_target_encoding.run - converted from symlink_target_encoding.rs
+timeout_handling.run - converted from timeout_handling.rs
+unicode_wire_format.run - converted from unicode_wire_format.rs
+varint_vstring_codec.run - converted from varint_vstring_codec.rs
+version_negotiation.run - converted from version_negotiation.rs
+wire_equivalence_tcpdump.run - converted from wire_equivalence_tcpdump.rs
+wire_format_fuzz.run - converted from wire_format_fuzz.rs
+xattr_fake_super_finalize.run - converted from xattr_fake_super_finalize.rs
+zlib_codec_proto_lt_31.run - converted from zlib_codec_proto_lt_31.rs
+zlib_golden_bytes.run - converted from zlib_golden_bytes.rs
+zstd_daemon_recv_golden.run - converted from zstd_daemon_recv_golden.rs
+zstd_golden_bytes.run - converted from zstd_golden_bytes.rs
+zstd_interop_golden_bytes.run - converted from zstd_interop_golden_bytes.rs
+zstd_token_output_is_bounded.run - converted from zstd_token_output_is_bounded.rs
+list end

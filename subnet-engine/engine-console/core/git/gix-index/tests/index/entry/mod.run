@@ -1,0 +1,26 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gix-index/tests/index/entry/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-index/tests/index/entry/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod flags {
+    use gix_index::entry::{Flags, Stage};
+
+    #[test]
+    fn from_stage() {
+        for stage in [Stage::Unconflicted, Stage::Base, Stage::Ours, Stage::Theirs] {
+            let actual = Flags::from_stage(stage);
+            assert_eq!(actual.stage(), stage);
+            let actual: Flags = stage.into();
+            assert_eq!(actual.stage(), stage);
+        }
+    }
+}
+mod mode;
+mod stat;
+mod time;
+code end

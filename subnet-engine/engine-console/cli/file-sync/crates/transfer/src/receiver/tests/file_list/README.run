@@ -1,0 +1,31 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/file_list
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+crtime_wire.run - converted from crtime_wire.rs
+dedup.run - converted from dedup.rs
+delete_backup.run - converted from delete_backup.rs
+delete_timing.run - converted from delete_timing.rs
+filter_chain.run - converted from filter_chain.rs
+filter_recheck.run - converted from filter_recheck.rs
+flist_size.run - converted from flist_size.rs
+iconv_wire_order.run - converted from iconv_wire_order.rs
+id_lists.run - converted from id_lists.rs
+implied_recheck.run - converted from implied_recheck.rs
+incremental_directories.run - converted from incremental_directories.rs
+missing_args_sentinel.run - converted from missing_args_sentinel.rs
+mod.run - converted from mod.rs
+ndx_convert.run - converted from ndx_convert.rs
+parent_check.run - converted from parent_check.rs
+proto_io_error.run - converted from proto_io_error.rs
+receive_counters.run - converted from receive_counters.rs
+segment_delete.run - converted from segment_delete.rs
+segment_parent.run - converted from segment_parent.rs
+segment_reclaim.run - converted from segment_reclaim.rs
+wire_attrs.run - converted from wire_attrs.rs
+xfer_error.run - converted from xfer_error.rs
+list end

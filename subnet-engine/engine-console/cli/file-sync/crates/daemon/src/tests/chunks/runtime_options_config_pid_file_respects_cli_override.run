@@ -1,0 +1,31 @@
+title start
+kind: default
+name: runtime options config pid file respects cli override (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_config_pid_file_respects_cli_override.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_config_pid_file_respects_cli_override.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_config_pid_file_respects_cli_override.rs
+#[test]
+fn runtime_options_config_pid_file_respects_cli_override() {
+    let dir = tempdir().expect("config dir");
+    let config_path = dir.path().join("rsyncd.conf");
+    writeln!(
+        File::create(&config_path).expect("create config"),
+        "pid file = config.pid\n[docs]\npath = /srv/docs\n"
+    )
+    .expect("write config");
+
+    let cli_pid = PathBuf::from("/var/run/override.pid");
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--pid-file"),
+        cli_pid.as_os_str().to_os_string(),
+        OsString::from("--config"),
+        config_path.as_os_str().to_os_string(),
+    ])
+    .expect("parse config with cli override");
+
+    assert_eq!(options.pid_file(), Some(cli_pid.as_path()));
+}
+code end

@@ -1,0 +1,26 @@
+title start
+kind: default
+name: runtime options ipv4 rejects ipv6 bind address (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_ipv4_rejects_ipv6_bind_address.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_ipv4_rejects_ipv6_bind_address.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_ipv4_rejects_ipv6_bind_address.rs
+#[test]
+fn runtime_options_ipv4_rejects_ipv6_bind_address() {
+    let error = RuntimeOptions::parse(&[
+        OsString::from("--bind"),
+        OsString::from("::1"),
+        OsString::from("--ipv4"),
+    ])
+    .expect_err("ipv6 bind with --ipv4 should fail");
+
+    assert!(
+        error
+            .message()
+            .to_string()
+            .contains("cannot use --ipv4 with an IPv6 bind address")
+    );
+}
+code end

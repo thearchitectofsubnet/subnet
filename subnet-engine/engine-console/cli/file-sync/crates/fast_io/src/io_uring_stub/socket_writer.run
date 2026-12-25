@@ -1,0 +1,48 @@
+title start
+kind: default
+name: socket writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/socket_writer.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/socket_writer.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: socket_writer.rs
+//! Stub io_uring socket writer mirroring
+//! [`crate::io_uring::socket_writer::IoUringSocketWriter`]. Not available on
+//! this platform.
+
+use crate::io_uring_common::IoUringConfig;
+use std::io::{self, Write};
+use std::os::unix::io::RawFd;
+
+/// Stub io_uring socket writer (not available on this platform).
+pub struct IoUringSocketWriter {
+    _private: (),
+}
+
+impl IoUringSocketWriter {
+    /// Always returns an `Unsupported` error on this platform.
+    pub fn from_raw_fd(_fd: RawFd, _config: &IoUringConfig) -> io::Result<Self> {
+        Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "io_uring is not available on this platform",
+        ))
+    }
+}
+
+impl Write for IoUringSocketWriter {
+    fn write(&mut self, _buf: &[u8]) -> io::Result<usize> {
+        Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "io_uring is not available on this platform",
+        ))
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "io_uring is not available on this platform",
+        ))
+    }
+}
+code end

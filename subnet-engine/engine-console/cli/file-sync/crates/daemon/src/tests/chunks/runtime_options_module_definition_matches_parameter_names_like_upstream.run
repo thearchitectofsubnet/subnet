@@ -1,0 +1,25 @@
+title start
+kind: default
+name: runtime options module definition matches parameter names like upstream (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_matches_parameter_names_like_upstream.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_matches_parameter_names_like_upstream.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_module_definition_matches_parameter_names_like_upstream.rs
+// upstream: loadparm.c:401 strwiEQ ignores case and whitespace, so every
+// spelling below names the `read only` and `incoming chmod` parameters.
+#[test]
+fn runtime_options_module_definition_matches_parameter_names_like_upstream() {
+    for spec in [
+        "docs=/srv/docs;readonly=yes;incomingchmod=Fx",
+        "docs=/srv/docs;Read Only=yes;Incoming  Chmod=Fx",
+    ] {
+        let options = RuntimeOptions::parse(&[OsString::from("--module"), OsString::from(spec)])
+            .expect("parameter name spelling should be accepted");
+        let module = &options.modules()[0];
+        assert!(module.read_only(), "read only not applied for {spec}");
+        assert_eq!(module.incoming_chmod(), Some("Fx"), "spec {spec}");
+    }
+}
+code end

@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/tests/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/tests/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Tests for the `splice` module, grouped by target platform.
+
+use super::*;
+
+#[test]
+fn test_is_splice_available_returns_bool() {
+    // On any platform, this should return a boolean without panicking.
+    let _available = is_splice_available();
+}
+
+#[cfg(not(target_os = "linux"))]
+mod non_linux;
+
+#[cfg(target_os = "linux")]
+mod linux;
+code end

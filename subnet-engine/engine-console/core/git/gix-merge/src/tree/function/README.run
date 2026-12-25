@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-merge/src/tree/function
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+change.run - converted from change.rs
+directories.run - converted from directories.rs
+entry.run - converted from entry.rs
+mod.run - converted from mod.rs
+normalize.run - converted from normalize.rs
+path.run - converted from path.rs
+pipeline.run - converted from pipeline.rs
+list end

@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-transport/src/client/blocking_io
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bufread_ext.run - converted from bufread_ext.rs
+connect.run - converted from connect.rs
+file.run - converted from file.rs
+mod.run - converted from mod.rs
+request.run - converted from request.rs
+traits.run - converted from traits.rs
+list end

@@ -1,0 +1,26 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+copy_basis_range_delta.run - converted from copy_basis_range_delta.rs
+io_optimizations.run - converted from io_optimizations.rs
+iocp_vs_iouring_matched.run - converted from iocp_vs_iouring_matched.rs
+iocp_vs_stdio.run - converted from iocp_vs_stdio.rs
+iouring_high_file_count.run - converted from iouring_high_file_count.rs
+iouring_multi_gb_scale.run - converted from iouring_multi_gb_scale.rs
+iouring_per_file_vs_shared.run - converted from iouring_per_file_vs_shared.rs
+iouring_sqpoll_vs_regular.run - converted from iouring_sqpoll_vs_regular.rs
+ius_3_send_zc_vs_send.run - converted from ius_3_send_zc_vs_send.rs
+landlock_overhead.run - converted from landlock_overhead.rs
+mmap_vs_read_fixed_basis.run - converted from mmap_vs_read_fixed_basis.rs
+nvme_data_path.run - converted from nvme_data_path.rs
+nvme_data_path_production.run - converted from nvme_data_path_production.rs
+platform_copy.run - converted from platform_copy.rs
+platform_copy_gap.run - converted from platform_copy_gap.rs
+splice_pipe.run - converted from splice_pipe.rs
+szcc_send_zc_100k_iops.run - converted from szcc_send_zc_100k_iops.rs
+list end

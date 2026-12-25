@@ -1,0 +1,14 @@
+title start
+kind: default
+name: fail (subnet-engine/engine-console/core/git/gix-trace/src/forest/fail.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-trace/src/forest/fail.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: fail.rs
+pub(crate) const SPAN_NOT_IN_CONTEXT: &str = "the registry retains a span during its layer callbacks";
+pub(crate) const OPENED_SPAN_NOT_IN_EXTENSIONS: &str =
+    "the forest layer stores an OpenedSpan when the registry creates a span";
+pub(crate) const PROCESSING_ERROR: &str = "processing a completed trace tree failed";
+code end

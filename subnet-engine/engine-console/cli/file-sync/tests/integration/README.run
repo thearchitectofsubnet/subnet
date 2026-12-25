@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/tests/integration
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acl_roundtrip.run - converted from acl_roundtrip.rs
+acl_xattr_interop_harness.run - converted from acl_xattr_interop_harness.rs
+delete_event_order_harness.run - converted from delete_event_order_harness.rs
+helpers.run - converted from helpers.rs
+isi_harness.run - converted from isi_harness.rs
+mod.run - converted from mod.rs
+xattr_roundtrip.run - converted from xattr_roundtrip.rs
+list end

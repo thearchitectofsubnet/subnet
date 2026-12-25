@@ -1,0 +1,40 @@
+title start
+kind: default
+name: parse args recognises human (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_human.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_human.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_human.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_recognises_human_readable_flag() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--human-readable"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.human_readable, Some(HumanReadableMode::DecimalUnits));
+}
+
+#[test]
+fn parse_args_recognises_double_short_h() {
+    // upstream: options.c:1712-1713 - each -h increments; -hh reaches level 3
+    // (base-1024 units, HumanReadableMode::BinaryUnits).
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("-hh"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.human_readable, Some(HumanReadableMode::BinaryUnits));
+}
+code end

@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Metadata preservation flag resolution for CLI-driven transfers.
+//!
+//! Translates raw CLI options into the derived [`MetadataSettings`] consumed
+//! by config construction. Handles archive-mode expansion, `--super` escalation,
+//! and platform-specific user/group mapping parsing.
+
+mod compute;
+mod mapping;
+mod types;
+
+pub(crate) use compute::compute_metadata_settings;
+pub(crate) use types::{MetadataInputs, MetadataSettings};
+
+#[cfg(test)]
+mod tests;
+code end

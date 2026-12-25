@@ -1,0 +1,13 @@
+title start
+kind: default
+name: submodule (subnet-engine/engine-console/core/git/gix-submodule/tests/submodule.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-submodule/tests/submodule.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: submodule.rs
+use gix_testtools::Result;
+
+mod file;
+code end

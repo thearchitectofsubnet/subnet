@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/ndx
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+codec.run - converted from codec.rs
+constants.run - converted from constants.rs
+goodbye.run - converted from goodbye.rs
+mod.run - converted from mod.rs
+state.run - converted from state.rs
+tests.run - converted from tests.rs
+list end

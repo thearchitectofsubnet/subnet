@@ -1,0 +1,23 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/src/index
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bithash.run - converted from bithash.rs
+bithash_tests.run - converted from bithash_tests.rs
+builder.run - converted from builder.rs
+chain_bound_tests.run - converted from chain_bound_tests.rs
+compact_key_tests.run - converted from compact_key_tests.rs
+compact_lookup.run - converted from compact_lookup.rs
+inplace_alignment_tests.run - converted from inplace_alignment_tests.rs
+mod.run - converted from mod.rs
+seq_match_tests.run - converted from seq_match_tests.rs
+sparse_match_tests.run - converted from sparse_match_tests.rs
+tests.run - converted from tests.rs
+trace.run - converted from trace.rs
+upstream_hash.run - converted from upstream_hash.rs
+upstream_hash_tests.run - converted from upstream_hash_tests.rs
+list end

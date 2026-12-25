@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/assets/prost_nested_session
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+generated_nested_session_api.run - converted from generated_nested_session_api.rs
+nested_session_contract.run - converted from nested_session_contract.rs
+list end

@@ -1,0 +1,22 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-client/src/web_client
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+authentication.run - converted from authentication.rs
+connection_manager.run - converted from connection_manager.rs
+control_message.run - converted from control_message.rs
+host_query_seed.run - converted from host_query_seed.rs
+http_handlers.run - converted from http_handlers.rs
+ipc_listener.run - converted from ipc_listener.rs
+message_handlers.run - converted from message_handlers.rs
+mod.run - converted from mod.rs
+server_listener.run - converted from server_listener.rs
+session_management.run - converted from session_management.rs
+types.run - converted from types.rs
+utils.run - converted from utils.rs
+websocket_handlers.run - converted from websocket_handlers.rs
+list end

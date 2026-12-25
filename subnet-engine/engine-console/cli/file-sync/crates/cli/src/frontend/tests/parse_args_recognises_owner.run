@@ -1,0 +1,38 @@
+title start
+kind: default
+name: parse args recognises owner (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_owner.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_owner.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_owner.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_recognises_owner_overrides() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--owner"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.owner, Some(true));
+    assert_eq!(parsed.group, None);
+
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("-a"),
+        OsString::from("--no-owner"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.owner, Some(false));
+    assert!(parsed.archive);
+}
+code end

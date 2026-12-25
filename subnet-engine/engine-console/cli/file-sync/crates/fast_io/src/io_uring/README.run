@@ -1,0 +1,33 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+batching.run - converted from batching.rs
+bgid_lease.run - converted from bgid_lease.rs
+cancel.run - converted from cancel.rs
+config.run - converted from config.rs
+data_reader.run - converted from data_reader.rs
+disk_batch.run - converted from disk_batch.rs
+file_factory.run - converted from file_factory.rs
+file_reader.run - converted from file_reader.rs
+file_writer.run - converted from file_writer.rs
+linked_chain.run - converted from linked_chain.rs
+mod.run - converted from mod.rs
+per_thread_ring.run - converted from per_thread_ring.rs
+renameat2.run - converted from renameat2.rs
+send_zc.run - converted from send_zc.rs
+send_zc_pipeline.run - converted from send_zc_pipeline.rs
+send_zc_test_env.run - converted from send_zc_test_env.rs
+session_pool.run - converted from session_pool.rs
+shared_ring.run - converted from shared_ring.rs
+socket_factory.run - converted from socket_factory.rs
+socket_reader.run - converted from socket_reader.rs
+socket_writer.run - converted from socket_writer.rs
+source_prefetch.run - converted from source_prefetch.rs
+statx.run - converted from statx.rs
+tests.run - converted from tests.rs
+list end

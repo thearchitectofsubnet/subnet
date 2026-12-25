@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-transport/src/client/git
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+async_io.run - converted from async_io.rs
+blocking_io.run - converted from blocking_io.rs
+mod.run - converted from mod.rs
+list end

@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod cache;
+pub mod consts;
+pub mod data;
+pub mod utils;
+
+use crate::status_bar::LinePart;
+use zellij_tile::prelude::*;
+
+pub type TipFn = fn(&ModeInfo) -> LinePart;
+
+pub struct TipBody {
+    pub short: TipFn,
+    pub medium: TipFn,
+    pub full: TipFn,
+}
+code end

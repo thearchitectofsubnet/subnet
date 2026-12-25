@@ -1,0 +1,21 @@
+title start
+kind: default
+name: runtime options bind resolves hostnames (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_bind_resolves_hostnames.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_bind_resolves_hostnames.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_bind_resolves_hostnames.rs
+#[test]
+fn runtime_options_bind_resolves_hostnames() {
+    let options = RuntimeOptions::parse(&[OsString::from("--bind"), OsString::from("localhost")])
+        .expect("parse hostname bind");
+
+    let address = options.bind_address();
+    assert!(
+        address == IpAddr::V4(Ipv4Addr::LOCALHOST) || address == IpAddr::V6(Ipv6Addr::LOCALHOST),
+        "unexpected resolved address {address}",
+    );
+}
+code end

@@ -1,0 +1,34 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+attribute_stack.run - converted from attribute_stack.rs
+clean.run - converted from clean.rs
+contains.run - converted from contains.rs
+create.run - converted from create.rs
+diff.run - converted from diff.rs
+discard.run - converted from discard.rs
+discover.run - converted from discover.rs
+env.run - converted from env.rs
+filter.run - converted from filter.rs
+id.run - converted from id.rs
+init.run - converted from init.rs
+interrupt.run - converted from interrupt.rs
+lib.run - converted from lib.rs
+mailmap.run - converted from mailmap.rs
+merge.run - converted from merge.rs
+note.run - converted from note.rs
+path.run - converted from path.rs
+pathspec.run - converted from pathspec.rs
+prelude.run - converted from prelude.rs
+progress.run - converted from progress.rs
+push.run - converted from push.rs
+shallow.run - converted from shallow.rs
+state.run - converted from state.rs
+tag.run - converted from tag.rs
+types.run - converted from types.rs
+list end

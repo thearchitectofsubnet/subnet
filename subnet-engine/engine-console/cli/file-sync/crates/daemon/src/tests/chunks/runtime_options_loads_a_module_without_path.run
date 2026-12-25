@@ -1,0 +1,27 @@
+title start
+kind: default
+name: runtime options loads a module without path (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_a_module_without_path.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_a_module_without_path.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_loads_a_module_without_path.rs
+/// A module with no `path` loads; it is refused only when selected.
+///
+/// upstream: rsync_module() replies `@ERROR: no path setting.` when a client
+/// selects it (clientserver.c:877-881); lp_load() accepts the section.
+#[test]
+fn runtime_options_loads_a_module_without_path() {
+    let mut file = NamedTempFile::new().expect("config file");
+    writeln!(file, "[docs]\ncomment = sample\n").expect("write config");
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--config"),
+        file.path().as_os_str().to_os_string(),
+    ])
+    .expect("a module without path must load");
+
+    assert!(options.modules()[0].path.as_os_str().is_empty());
+}
+code end

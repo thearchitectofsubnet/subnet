@@ -1,0 +1,20 @@
+title start
+kind: default
+name: fuzz commit (subnet-engine/engine-console/core/git/gix-object/fuzz/fuzz_targets/fuzz_commit.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-object/fuzz/fuzz_targets/fuzz_commit.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: fuzz_commit.rs
+#![no_main]
+use libfuzzer_sys::fuzz_target;
+use std::hint::black_box;
+
+fuzz_target!(|commit: &[u8]| {
+    _ = black_box(gix_object::CommitRef::from_bytes(commit, gix_hash::Kind::Sha1));
+    _ = black_box(gix_object::CommitRefIter::from_bytes(commit, gix_hash::Kind::Sha1)).count();
+    _ = black_box(gix_object::CommitRef::from_bytes(commit, gix_hash::Kind::Sha256));
+    _ = black_box(gix_object::CommitRefIter::from_bytes(commit, gix_hash::Kind::Sha256)).count();
+});
+code end

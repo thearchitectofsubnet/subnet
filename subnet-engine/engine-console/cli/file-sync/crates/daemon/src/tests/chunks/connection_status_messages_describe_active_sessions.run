@@ -1,0 +1,16 @@
+title start
+kind: default
+name: connection status messages describe active sessions (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/connection_status_messages_describe_active_sessions.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/connection_status_messages_describe_active_sessions.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: connection_status_messages_describe_active_sessions.rs
+#[test]
+fn connection_status_messages_describe_active_sessions() {
+    assert_eq!(format_connection_status(0), "Idle; waiting for connections");
+    assert_eq!(format_connection_status(1), "Serving 1 connection");
+    assert_eq!(format_connection_status(3), "Serving 3 connections");
+}
+code end

@@ -1,0 +1,27 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/tests/integration/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/tests/integration/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Integration test support modules.
+
+pub mod helpers;
+
+#[cfg(unix)]
+pub mod delete_event_order_harness;
+
+#[cfg(unix)]
+pub mod acl_xattr_interop_harness;
+
+pub mod acl_roundtrip;
+
+#[cfg(unix)]
+pub mod xattr_roundtrip;
+
+#[cfg(unix)]
+pub mod isi_harness;
+code end

@@ -1,0 +1,21 @@
+title start
+kind: default
+name: read bounded line strips lf only (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_strips_lf_only.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_strips_lf_only.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: read_bounded_line_strips_lf_only.rs
+#[test]
+fn read_bounded_line_strips_lf_only() {
+    let input: &[u8] = b"line content\n";
+    let mut reader = BufReader::new(input);
+
+    let line = read_bounded_line(&mut reader, HANDSHAKE_LINE_BUFSIZ)
+        .expect("read line")
+        .expect("line available");
+
+    assert_eq!(line, "line content");
+}
+code end

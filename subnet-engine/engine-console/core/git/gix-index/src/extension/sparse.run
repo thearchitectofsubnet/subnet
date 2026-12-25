@@ -1,0 +1,21 @@
+title start
+kind: default
+name: sparse (subnet-engine/engine-console/core/git/gix-index/src/extension/sparse.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-index/src/extension/sparse.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: sparse.rs
+use crate::extension::Signature;
+
+/// The signature of the sparse index extension, nothing more than an indicator at this time.
+pub const SIGNATURE: Signature = *b"sdir";
+
+/// Serialize the sparse index extension to `out`
+pub fn write_to(mut out: impl std::io::Write) -> Result<(), std::io::Error> {
+    out.write_all(&SIGNATURE)?;
+    out.write_all(&0_u32.to_be_bytes())?;
+    Ok(())
+}
+code end

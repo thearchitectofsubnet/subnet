@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config_parsing
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+corpus_tests.run - converted from corpus_tests.rs
+global_directives.run - converted from global_directives.rs
+include_merge.run - converted from include_merge.rs
+module_directives.run - converted from module_directives.rs
+parameter_names.run - converted from parameter_names.rs
+parser.run - converted from parser.rs
+tests.run - converted from tests.rs
+types.run - converted from types.rs
+list end

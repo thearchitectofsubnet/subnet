@@ -1,0 +1,27 @@
+title start
+kind: default
+name: runtime options reject duplicate log file argument (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_log_file_argument.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_log_file_argument.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_reject_duplicate_log_file_argument.rs
+#[test]
+fn runtime_options_reject_duplicate_log_file_argument() {
+    let error = RuntimeOptions::parse(&[
+        OsString::from("--log-file"),
+        OsString::from("/tmp/one.log"),
+        OsString::from("--log-file"),
+        OsString::from("/tmp/two.log"),
+    ])
+    .expect_err("duplicate log file should fail");
+
+    assert!(
+        error
+            .message()
+            .to_string()
+            .contains("duplicate daemon argument '--log-file'")
+    );
+}
+code end

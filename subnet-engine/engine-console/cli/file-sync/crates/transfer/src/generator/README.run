@@ -1,0 +1,30 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+context.run - converted from context.rs
+daemon_log_tests.run - converted from daemon_log_tests.rs
+delta.run - converted from delta.rs
+delta_context.run - converted from delta_context.rs
+diagnostics.run - converted from diagnostics.rs
+filters.run - converted from filters.rs
+flist_segment.run - converted from flist_segment.rs
+io_error_flags.run - converted from io_error_flags.rs
+item_flags.run - converted from item_flags.rs
+itemize.run - converted from itemize.rs
+lazy_flist.run - converted from lazy_flist.rs
+mod.run - converted from mod.rs
+ndx_map.run - converted from ndx_map.rs
+open_source.run - converted from open_source.rs
+protocol_io.run - converted from protocol_io.rs
+segments.run - converted from segments.rs
+source_prefetch.run - converted from source_prefetch.rs
+source_root_tests.run - converted from source_root_tests.rs
+stats.run - converted from stats.rs
+tests.run - converted from tests.rs
+timing.run - converted from timing.rs
+list end

@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-pathspec/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+defaults.run - converted from defaults.rs
+pathspec.run - converted from pathspec.rs
+threaded.run - converted from threaded.rs
+list end

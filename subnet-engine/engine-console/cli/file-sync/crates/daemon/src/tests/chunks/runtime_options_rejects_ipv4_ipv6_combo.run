@@ -1,0 +1,27 @@
+title start
+kind: default
+name: runtime options rejects ipv4 ipv6 combo (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_ipv4_ipv6_combo.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_ipv4_ipv6_combo.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_rejects_ipv4_ipv6_combo.rs
+#[test]
+fn runtime_options_rejects_ipv4_ipv6_combo() {
+    // `--ipv4 --ipv6` together is the explicit
+    // dual-stack opt-in (mirroring upstream rsync's `default_af_hint = 0`
+    // semantic in `socket.c::open_socket_in`) rather than a CLI conflict.
+    // The flag pair must succeed and surface as `dual_stack = true`
+    // so the accept loop binds both families and tolerates per-family
+    // bind failures. The bind-address conflict path is preserved
+    // separately and still errors when `--bind` is mixed with the
+    // opposite family flag.
+    let options = RuntimeOptions::parse(&[OsString::from("--ipv4"), OsString::from("--ipv6")])
+        .expect("--ipv4 --ipv6 must parse as the dual-stack opt-in");
+    assert!(
+        options.dual_stack(),
+        "dual_stack must be set when both family flags are given"
+    );
+}
+code end

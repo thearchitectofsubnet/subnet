@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/package
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+args.run - converted from args.rs
+build.run - converted from build.rs
+mod.run - converted from mod.rs
+tarball.run - converted from tarball.rs
+tests.run - converted from tests.rs
+list end

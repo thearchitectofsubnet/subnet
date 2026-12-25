@@ -1,0 +1,25 @@
+title start
+kind: default
+name: runtime options module definition supports escaped commas (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_supports_escaped_commas.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_supports_escaped_commas.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_module_definition_supports_escaped_commas.rs
+#[test]
+fn runtime_options_module_definition_supports_escaped_commas() {
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--module"),
+        OsString::from("docs=/srv/docs\\,archive,Project\\, Docs"),
+    ])
+    .expect("parse modules with escapes");
+
+    let modules = options.modules();
+    assert_eq!(modules.len(), 1);
+    assert_eq!(modules[0].name, "docs");
+    assert_eq!(modules[0].path, PathBuf::from("/srv/docs,archive"));
+    assert_eq!(modules[0].comment.as_deref(), Some("Project, Docs"));
+    assert!(modules[0].read_only());
+}
+code end

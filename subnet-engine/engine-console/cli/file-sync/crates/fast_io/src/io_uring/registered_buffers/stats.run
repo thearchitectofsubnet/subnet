@@ -1,0 +1,18 @@
+title start
+kind: default
+name: stats (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/stats.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/stats.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: stats.rs
+//! Telemetry types for [`super::RegisteredBufferGroup`].
+//!
+//! Re-exported from [`crate::io_uring_common`] so the registry impl can publish
+//! a single concrete type across both the synchronous group and the shared-ring
+//! pool. Keeping the definitions in `io_uring_common` avoids a cyclic dependency
+//! when the stub crate needs the same shapes on non-Linux targets.
+
+pub use crate::io_uring_common::{RegisteredBufferStats, RegisteredBufferStatus};
+code end

@@ -1,0 +1,20 @@
+title start
+kind: default
+name: version flag renders report (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/version_flag_renders_report.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/version_flag_renders_report.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: version_flag_renders_report.rs
+#[test]
+fn version_flag_renders_report() {
+    let (code, stdout, stderr) = run_with_args([OsStr::new(RSYNCD), OsStr::new("--version")]);
+
+    assert_eq!(code, 0);
+    assert!(stderr.is_empty());
+
+    let expected = VersionInfoReport::for_daemon_brand(Brand::Upstream).human_readable();
+    assert_eq!(stdout, expected.into_bytes());
+}
+code end

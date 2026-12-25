@@ -1,0 +1,28 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/src/plugin_api
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+action.run - converted from action.rs
+attention.run - converted from attention.rs
+command.run - converted from command.rs
+event.run - converted from event.rs
+file.run - converted from file.rs
+input_mode.run - converted from input_mode.rs
+key.run - converted from key.rs
+message.run - converted from message.rs
+mod.run - converted from mod.rs
+pane_frame_style.run - converted from pane_frame_style.rs
+pipe_message.run - converted from pipe_message.rs
+plugin_command.run - converted from plugin_command.rs
+plugin_ids.run - converted from plugin_ids.rs
+plugin_permission.run - converted from plugin_permission.rs
+prompt.run - converted from prompt.rs
+released_contract.run - converted from released_contract.rs
+resize.run - converted from resize.rs
+shared_plugin.run - converted from shared_plugin.rs
+style.run - converted from style.rs
+list end

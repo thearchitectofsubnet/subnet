@@ -1,0 +1,27 @@
+title start
+kind: default
+name: macos (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/window/platform/stub/macos.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/window/platform/stub/macos.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: macos.rs
+use winit::window::{Window, WindowAttributes};
+use zellij_utils::input::terminal::OptionAsAlt;
+
+pub(in crate::window) fn set_see_through(_window: &Window, _see_through: bool) {}
+
+pub(in crate::window) fn with_option_as_alt(
+    attributes: WindowAttributes,
+    _side: OptionAsAlt,
+) -> WindowAttributes {
+    attributes
+}
+
+pub(in crate::window) fn set_option_as_alt(_window: &Window, _side: OptionAsAlt) {}
+
+pub(in crate::window) fn set_accessory(_accessory: bool) {}
+
+pub(in crate::window) fn activate_app() {}
+code end

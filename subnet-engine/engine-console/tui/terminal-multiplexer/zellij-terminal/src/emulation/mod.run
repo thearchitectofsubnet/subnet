@@ -1,0 +1,18 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/emulation/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/emulation/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod color;
+pub mod damage;
+pub mod kitty;
+pub mod palette;
+pub mod screen_buffer;
+pub mod selection;
+pub mod sixel;
+pub mod terminal;
+code end

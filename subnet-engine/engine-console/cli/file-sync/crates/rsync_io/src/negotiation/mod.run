@@ -1,0 +1,33 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Negotiation stream infrastructure.
+//!
+//! Provides [`NegotiatedStream`] which wraps a transport after sniffing the
+//! negotiation prologue. The sniffed bytes are buffered and replayed exactly
+//! once so higher layers can parse daemon greetings or binary protocol
+//! advertisements without re-reading the underlying transport.
+
+mod buffer;
+mod errors;
+mod parts;
+mod sniffer;
+mod stream;
+
+pub use buffer::{BufferedCopyTooSmall, CopyToSliceError, NegotiationBufferedSlices};
+pub use parts::{NegotiatedStreamParts, TryMapInnerError};
+pub use sniffer::{sniff_negotiation_stream, sniff_negotiation_stream_with_sniffer};
+pub use stream::{NEGOTIATION_PROLOGUE_UNDETERMINED_MSG, NegotiatedStream};
+
+pub(crate) use buffer::{NegotiationBuffer, NegotiationBufferAccess};
+pub(crate) use errors::map_line_reserve_error_for_io;
+
+#[cfg(test)]
+mod tests;
+code end

@@ -1,0 +1,30 @@
+title start
+kind: default
+name: blocking-transport-http (subnet-engine/engine-console/core/git/gix-transport/tests/blocking-transport-http.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-transport/tests/blocking-transport-http.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: blocking-transport-http.rs
+extern crate core;
+
+pub mod bisync {
+    pub use gix_macros::{discard as only_async, keep as only_sync, sync as bisync};
+}
+
+use std::path::PathBuf;
+
+pub type Error = Box<dyn std::error::Error + Send + Sync>;
+pub use gix_testtools::TestResult;
+
+pub fn fixture_bytes(path: &str) -> Vec<u8> {
+    fn fixture_path(path: &str) -> PathBuf {
+        PathBuf::from("tests").join("fixtures").join(path)
+    }
+    std::fs::read(fixture_path(path)).expect("fixture to be present and readable")
+}
+
+mod client;
+mod http_helpers;
+code end

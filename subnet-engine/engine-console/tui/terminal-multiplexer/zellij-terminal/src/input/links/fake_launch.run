@@ -1,0 +1,31 @@
+title start
+kind: default
+name: fake launch (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/input/links/fake_launch.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/input/links/fake_launch.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: fake_launch.rs
+thread_local! {
+    static OPENED: std::cell::RefCell<Vec<(String, String)>> =
+        std::cell::RefCell::new(Vec::new());
+}
+
+pub(crate) fn launch(opener: &str, uri: &str) -> Result<(), String> {
+    OPENED.with(|opened| {
+        opened
+            .borrow_mut()
+            .push((opener.to_owned(), uri.to_owned()))
+    });
+    Ok(())
+}
+
+pub fn opened() -> Vec<(String, String)> {
+    OPENED.with(|opened| opened.borrow().clone())
+}
+
+pub fn forget_opened() {
+    OPENED.with(|opened| opened.borrow_mut().clear());
+}
+code end

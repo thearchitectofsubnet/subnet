@@ -1,0 +1,26 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix-worktree-state/tests/worktree-state/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-worktree-state/tests/worktree-state/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+mod checkout;
+mod discard;
+
+use std::path::{Path, PathBuf};
+
+pub use gix_testtools::Result;
+
+pub use gix_testtools::scripted_fixture_read_only;
+
+pub fn fixture_path(name: &str) -> PathBuf {
+    crate::scripted_fixture_read_only(Path::new(name).with_extension("sh")).expect("script works")
+}
+
+fn odb_at(objects_dir: impl Into<std::path::PathBuf>) -> Result<gix_odb::Handle> {
+    Ok(gix_odb::at(objects_dir, gix_testtools::object_hash())?)
+}
+code end

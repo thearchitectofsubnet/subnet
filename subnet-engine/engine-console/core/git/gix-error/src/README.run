@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-error/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+error.run - converted from error.rs
+lib.run - converted from lib.rs
+location.run - converted from location.rs
+test.run - converted from test.rs
+types.run - converted from types.rs
+list end

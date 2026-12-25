@@ -1,0 +1,22 @@
+title start
+kind: default
+name: module peer hostname missing resolution denies hostname only rules (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_missing_resolution_denies_hostname_only_rules.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_missing_resolution_denies_hostname_only_rules.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: module_peer_hostname_missing_resolution_denies_hostname_only_rules.rs
+#[test]
+fn module_peer_hostname_missing_resolution_denies_hostname_only_rules() {
+    clear_test_hostname_overrides();
+    let module = module_with_host_patterns(&["trusted.example.com"], &[]);
+    let peer = IpAddr::V4(Ipv4Addr::LOCALHOST);
+    let mut cache = None;
+    let resolved = module_peer_hostname(&module, &mut cache, peer, true);
+    if let Some(host) = resolved {
+        assert_ne!(host, "trusted.example.com");
+    }
+    assert!(!module.permits(peer, PeerHost::new(resolved, true)));
+}
+code end

@@ -1,0 +1,25 @@
+title start
+kind: default
+name: short (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/short.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/short.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: short.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn oc_short_version_flag_renders_oc_banner() {
+    let (code, stdout, stderr) = run_with_args([OsStr::new(OC_RSYNC), OsStr::new("-V")]);
+
+    assert_eq!(code, 0);
+    assert!(stderr.is_empty());
+
+    let expected = VersionInfoReport::default()
+        .with_client_brand(Brand::Oc)
+        .human_readable();
+    assert_eq!(stdout, expected.into_bytes());
+}
+code end

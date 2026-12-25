@@ -1,0 +1,21 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix-notify/tests/notify/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-notify/tests/notify/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+#[cfg(feature = "async")]
+mod asynchronous;
+#[cfg(target_os = "ios")]
+mod ios;
+#[cfg(target_os = "linux")]
+mod linux;
+#[cfg(target_os = "macos")]
+mod macos;
+mod watcher;
+#[cfg(windows)]
+mod windows;
+code end

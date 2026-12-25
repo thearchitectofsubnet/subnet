@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/format
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+event.run - converted from event.rs
+list.run - converted from list.rs
+mod.run - converted from mod.rs
+progress.run - converted from progress.rs
+rate.run - converted from rate.rs
+remaining.run - converted from remaining.rs
+size.run - converted from size.rs
+list end

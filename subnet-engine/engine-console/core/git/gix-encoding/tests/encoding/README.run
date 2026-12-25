@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-encoding/tests/encoding
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+concurrent.run - converted from concurrent.rs
+convert.run - converted from convert.rs
+detect.run - converted from detect.rs
+features.run - converted from features.rs
+git_baseline.run - converted from git_baseline.rs
+legacy.run - converted from legacy.rs
+main.run - converted from main.rs
+stream.run - converted from stream.rs
+list end

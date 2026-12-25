@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/pool
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acquire.run - converted from acquire.rs
+memory.run - converted from memory.rs
+mod.run - converted from mod.rs
+resize.run - converted from resize.rs
+stats.run - converted from stats.rs
+list end

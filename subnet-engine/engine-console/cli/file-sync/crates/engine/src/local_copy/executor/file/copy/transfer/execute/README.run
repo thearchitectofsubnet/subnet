@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+clonefile.run - converted from clonefile.rs
+ficlone.run - converted from ficlone.rs
+iouring.run - converted from iouring.rs
+mod.run - converted from mod.rs
+skip.run - converted from skip.rs
+wincopy.run - converted from wincopy.rs
+list end

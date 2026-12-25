@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix/src/config/snapshot
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+_impls.run - converted from _impls.rs
+access.run - converted from access.rs
+credential_helpers.run - converted from credential_helpers.rs
+mod.run - converted from mod.rs
+list end

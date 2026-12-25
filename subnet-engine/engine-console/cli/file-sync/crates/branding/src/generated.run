@@ -1,0 +1,18 @@
+title start
+kind: default
+name: generated (subnet-engine/engine-console/cli/file-sync/crates/branding/src/generated.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/branding/src/generated.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: generated.rs
+//! Compile-time constants emitted by the build script.
+
+#[allow(clippy::doc_markdown)]
+mod generated_constants {
+    include!(concat!(env!("OUT_DIR"), "/workspace_generated.rs"));
+}
+
+pub use generated_constants::*;
+code end

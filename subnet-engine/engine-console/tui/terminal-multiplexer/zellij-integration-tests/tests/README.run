@@ -1,0 +1,94 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-integration-tests/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+about_pane.run - converted from about_pane.rs
+app.run - converted from app.rs
+app_notifications.run - converted from app_notifications.rs
+app_panel.run - converted from app_panel.rs
+app_wiring.run - converted from app_wiring.rs
+attach_parity.run - converted from attach_parity.rs
+attention.run - converted from attention.rs
+attention_sessions.run - converted from attention_sessions.rs
+bar_mouse.run - converted from bar_mouse.rs
+basic.run - converted from basic.rs
+cli.run - converted from cli.rs
+clients.run - converted from clients.rs
+close_confirmation.run - converted from close_confirmation.rs
+cold_attach.run - converted from cold_attach.rs
+config_editors.run - converted from config_editors.rs
+config_saving.run - converted from config_saving.rs
+context_menu.run - converted from context_menu.rs
+copy_key.run - converted from copy_key.rs
+desktop_app.run - converted from desktop_app.rs
+distribution.run - converted from distribution.rs
+draw_floating_pane.run - converted from draw_floating_pane.rs
+events.run - converted from events.rs
+focus_last_pane.run - converted from focus_last_pane.rs
+grapheme_clusters.run - converted from grapheme_clusters.rs
+hidden_bars.run - converted from hidden_bars.rs
+horizontal_stack_list.run - converted from horizontal_stack_list.rs
+inbox_keys.run - converted from inbox_keys.rs
+inbox_live_view.run - converted from inbox_live_view.rs
+initial_command.run - converted from initial_command.rs
+input_fragmentation.run - converted from input_fragmentation.rs
+keybind_presets.run - converted from keybind_presets.rs
+kitty_graphics.run - converted from kitty_graphics.rs
+launch_or_focus_plugin.run - converted from launch_or_focus_plugin.rs
+misc.run - converted from misc.rs
+modes.run - converted from modes.rs
+mouse.run - converted from mouse.rs
+mouse_bindings.run - converted from mouse_bindings.rs
+nested_fullscreen.run - converted from nested_fullscreen.rs
+nested_guest_modal.run - converted from nested_guest_modal.rs
+nested_hardening.run - converted from nested_hardening.rs
+nested_hint_reporting.run - converted from nested_hint_reporting.rs
+nested_session_handling_config.run - converted from nested_session_handling_config.rs
+nested_sessions.run - converted from nested_sessions.rs
+nested_status_hints.run - converted from nested_status_hints.rs
+no_focus.run - converted from no_focus.rs
+no_ui_fullscreen.run - converted from no_ui_fullscreen.rs
+origin_pane_id.run - converted from origin_pane_id.rs
+osc133_navigation.run - converted from osc133_navigation.rs
+osc133_selection.run - converted from osc133_selection.rs
+osc7_forwarding.run - converted from osc7_forwarding.rs
+pane_mirror.run - converted from pane_mirror.rs
+panes.run - converted from panes.rs
+paste_read.run - converted from paste_read.rs
+plugin_permissions.run - converted from plugin_permissions.rs
+plugin_prompt.run - converted from plugin_prompt.rs
+plugins.run - converted from plugins.rs
+prompt.run - converted from prompt.rs
+render_cadence.run - converted from render_cadence.rs
+rendering_width.run - converted from rendering_width.rs
+resize.run - converted from resize.rs
+resurrection.run - converted from resurrection.rs
+run_in_background.run - converted from run_in_background.rs
+scroll.run - converted from scroll.rs
+search.run - converted from search.rs
+session.run - converted from session.rs
+session_manager_layout.run - converted from session_manager_layout.rs
+session_manager_windows.run - converted from session_manager_windows.rs
+session_rename.run - converted from session_rename.rs
+session_suggestions.run - converted from session_suggestions.rs
+sessions_live_view.run - converted from sessions_live_view.rs
+set_pane_frame_style.run - converted from set_pane_frame_style.rs
+settings.run - converted from settings.rs
+setup_screen.run - converted from setup_screen.rs
+single_pane_tab_title.run - converted from single_pane_tab_title.rs
+stacked_pane_list.run - converted from stacked_pane_list.rs
+startup_host_query.run - converted from startup_host_query.rs
+tab_switch_after_background_stack.run - converted from tab_switch_after_background_stack.rs
+tabs.run - converted from tabs.rs
+theme_actions.run - converted from theme_actions.rs
+title_frame_hints.run - converted from title_frame_hints.rs
+title_frame_mouse.run - converted from title_frame_mouse.rs
+title_frame_scroll.run - converted from title_frame_scroll.rs
+web_structured_client.run - converted from web_structured_client.rs
+window_client.run - converted from window_client.rs
+window_layout.run - converted from window_layout.rs
+list end

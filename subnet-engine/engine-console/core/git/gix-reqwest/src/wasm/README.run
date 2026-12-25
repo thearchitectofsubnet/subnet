@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-reqwest/src/wasm
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+body.run - converted from body.rs
+client.run - converted from client.rs
+mod.run - converted from mod.rs
+multipart.run - converted from multipart.rs
+request.run - converted from request.rs
+response.run - converted from response.rs
+list end

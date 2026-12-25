@@ -1,0 +1,34 @@
+title start
+kind: default
+name: util (subnet-engine/engine-console/core/git/gix-pack/src/data/output/count/objects/util.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-pack/src/data/output/count/objects/util.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: util.rs
+pub trait InsertImmutable {
+    fn insert(&self, id: gix_hash::ObjectId) -> bool;
+}
+
+mod trait_impls {
+    use std::cell::RefCell;
+
+    use gix_hash::ObjectId;
+    use gix_hashtable::HashSet;
+
+    use super::InsertImmutable;
+
+    impl InsertImmutable for gix_hashtable::sync::ObjectIdMap<()> {
+        fn insert(&self, id: ObjectId) -> bool {
+            self.insert(id, ()).is_none()
+        }
+    }
+
+    impl InsertImmutable for RefCell<HashSet<ObjectId>> {
+        fn insert(&self, item: ObjectId) -> bool {
+            self.borrow_mut().insert(item)
+        }
+    }
+}
+code end

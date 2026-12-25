@@ -1,0 +1,27 @@
+title start
+kind: default
+name: capabilities from lines (subnet-engine/engine-console/core/git/gix-transport/fuzz/fuzz_targets/capabilities_from_lines.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-transport/fuzz/fuzz_targets/capabilities_from_lines.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: capabilities_from_lines.rs
+#![no_main]
+
+use gix_transport::client::Capabilities;
+use gix_transport_fuzz::inspect_capabilities;
+use libfuzzer_sys::fuzz_target;
+use std::hint::black_box;
+
+fuzz_target!(|input: &[u8]| {
+    match Capabilities::from_lines(input.into()) {
+        Ok(caps) => {
+            inspect_capabilities(&caps);
+        }
+        Err(err) => {
+            _ = black_box(err);
+        }
+    }
+});
+code end

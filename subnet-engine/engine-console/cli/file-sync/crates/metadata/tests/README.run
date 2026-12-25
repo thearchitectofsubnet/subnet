@@ -1,0 +1,29 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acl_default_perms_inherit.run - converted from acl_default_perms_inherit.rs
+acl_handling.run - converted from acl_handling.rs
+acl_root_root_interop.run - converted from acl_root_root_interop.rs
+atimes_crtimes_roundtrip.run - converted from atimes_crtimes_roundtrip.rs
+chmod_symlink_race.run - converted from chmod_symlink_race.rs
+chown_utimes_symlink_race.run - converted from chown_utimes_symlink_race.rs
+executability_entry_path.run - converted from executability_entry_path.rs
+metadata_degradation_pins.run - converted from metadata_degradation_pins.rs
+nfsv4_acl_unsupported_pin.run - converted from nfsv4_acl_unsupported_pin.rs
+operator_dest_symlink_confinement.run - converted from operator_dest_symlink_confinement.rs
+security_selinux_roundtrip.run - converted from security_selinux_roundtrip.rs
+timestamp_2038.run - converted from timestamp_2038.rs
+uidgid_integration.run - converted from uidgid_integration.rs
+windows_ads_xattrs_roundtrip.run - converted from windows_ads_xattrs_roundtrip.rs
+windows_long_path_metadata.run - converted from windows_long_path_metadata.rs
+windows_reparse_classify_path.run - converted from windows_reparse_classify_path.rs
+windows_reparse_fixtures.run - converted from windows_reparse_fixtures.rs
+windows_special_skip_with_warn.run - converted from windows_special_skip_with_warn.rs
+windows_symlink_junction_transfer.run - converted from windows_symlink_junction_transfer.rs
+windows_to_linux_acl_roundtrip.run - converted from windows_to_linux_acl_roundtrip.rs
+list end

@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_decode
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+checksum.run - converted from checksum.rs
+device.run - converted from device.rs
+flags.run - converted from flags.rs
+hardlink.run - converted from hardlink.rs
+mod.run - converted from mod.rs
+mode.run - converted from mode.rs
+name.run - converted from name.rs
+ownership.run - converted from ownership.rs
+size.run - converted from size.rs
+symlink.run - converted from symlink.rs
+tests.run - converted from tests.rs
+timestamps.run - converted from timestamps.rs
+list end

@@ -1,0 +1,29 @@
+title start
+kind: default
+name: parse args passes detach flags to remainder (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/parse_args_passes_detach_flags_to_remainder.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/parse_args_passes_detach_flags_to_remainder.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_passes_detach_flags_to_remainder.rs
+#[test]
+fn parse_args_passes_no_detach_to_remainder() {
+    let args = [OC_RSYNC_D, "--no-detach", "--port=8873"];
+    let parsed = crate::daemon::parse_args(args).expect("parse args");
+    assert!(
+        parsed.remainder.iter().any(|a| a == "--no-detach"),
+        "--no-detach should pass through to remainder"
+    );
+}
+
+#[test]
+fn parse_args_passes_detach_to_remainder() {
+    let args = [OC_RSYNC_D, "--detach"];
+    let parsed = crate::daemon::parse_args(args).expect("parse args");
+    assert!(
+        parsed.remainder.iter().any(|a| a == "--detach"),
+        "--detach should pass through to remainder"
+    );
+}
+code end

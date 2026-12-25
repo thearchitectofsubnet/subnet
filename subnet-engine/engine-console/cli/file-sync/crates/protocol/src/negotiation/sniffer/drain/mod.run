@@ -1,0 +1,21 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffer/drain/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffer/drain/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Drain operations for [`NegotiationPrologueSniffer`](super::NegotiationPrologueSniffer).
+//!
+//! Split into focused submodules by responsibility:
+//!
+//! - `take_prefix` - drain the sniffed negotiation prefix only
+//! - `take_buffered` - drain all buffered bytes (prefix + remainder)
+//! - `take_remainder` - drain the buffered remainder while retaining the prefix
+
+mod take_buffered;
+mod take_prefix;
+mod take_remainder;
+code end

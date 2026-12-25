@@ -1,0 +1,25 @@
+title start
+kind: default
+name: module definition only deny allows non matching (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_only_deny_allows_non_matching.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_only_deny_allows_non_matching.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: module_definition_only_deny_allows_non_matching.rs
+#[test]
+fn module_definition_only_deny_allows_non_matching() {
+    // upstream: access.c - when only hosts_deny is set, anything not denied
+    // is allowed.
+    let module = module_with_host_patterns(&[], &["10.0.0.0/8"]);
+    assert!(!module.permits(
+        IpAddr::V4(Ipv4Addr::new(10, 1, 2, 3)),
+        PeerHost::new(None, true)
+    ));
+    assert!(module.permits(
+        IpAddr::V4(Ipv4Addr::new(192, 168, 1, 1)),
+        PeerHost::new(None, true)
+    ));
+    assert!(module.permits(IpAddr::V6(Ipv6Addr::LOCALHOST), PeerHost::new(None, true)));
+}
+code end

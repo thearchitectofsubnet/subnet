@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/benches
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+delta_wire_benchmark.run - converted from delta_wire_benchmark.rs
+file_entry_memory.run - converted from file_entry_memory.rs
+flist_benchmark.run - converted from flist_benchmark.rs
+flist_rss_fixture.run - converted from flist_rss_fixture.rs
+flist_rss_regression.run - converted from flist_rss_regression.rs
+wire_protocol_bench.run - converted from wire_protocol_bench.rs
+list end

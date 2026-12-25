@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-refspec/tests/refspec
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+impls.run - converted from impls.rs
+main.run - converted from main.rs
+match_group.run - converted from match_group.rs
+matching.run - converted from matching.rs
+reverse.run - converted from reverse.rs
+spec.run - converted from spec.rs
+write.run - converted from write.rs
+list end

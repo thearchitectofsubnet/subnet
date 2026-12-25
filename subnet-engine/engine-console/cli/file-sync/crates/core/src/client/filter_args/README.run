@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+apple_double.run - converted from apple_double.rs
+build.run - converted from build.rs
+cvs.run - converted from cvs.rs
+directive.run - converted from directive.rs
+filter_str.run - converted from filter_str.rs
+merge.run - converted from merge.rs
+mod.run - converted from mod.rs
+module.run - converted from module.rs
+order.run - converted from order.rs
+refusal.run - converted from refusal.rs
+server_argv.run - converted from server_argv.rs
+sources.run - converted from sources.rs
+list end

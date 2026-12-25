@@ -1,0 +1,23 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/tests/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/core/src/version/tests/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+use super::*;
+pub(super) const ACL_FROM_LABEL: Option<CompiledFeature> = CompiledFeature::from_label("ACLs");
+pub(super) const UNKNOWN_FROM_LABEL: Option<CompiledFeature> =
+    CompiledFeature::from_label("unknown");
+
+mod compiled_features;
+mod compiled_features_display;
+mod compiled_features_iter;
+mod compiled_features_static;
+mod golden;
+mod metadata;
+mod report;
+mod secluded_args;
+code end

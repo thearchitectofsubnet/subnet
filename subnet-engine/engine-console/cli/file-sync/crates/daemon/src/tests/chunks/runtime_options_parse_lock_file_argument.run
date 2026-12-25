@@ -1,0 +1,20 @@
+title start
+kind: default
+name: runtime options parse lock file argument (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_lock_file_argument.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_lock_file_argument.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_parse_lock_file_argument.rs
+#[test]
+fn runtime_options_parse_lock_file_argument() {
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--lock-file"),
+        OsString::from("/var/run/rsyncd.lock"),
+    ])
+    .expect("parse lock file argument");
+
+    assert_eq!(options.lock_file(), Some(Path::new("/var/run/rsyncd.lock")));
+}
+code end

@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+async_signature.run - converted from async_signature.rs
+messages.run - converted from messages.rs
+mod.run - converted from mod.rs
+pending.run - converted from pending.rs
+receiver.run - converted from receiver.rs
+spsc.run - converted from spsc.rs
+state.run - converted from state.rs
+list end

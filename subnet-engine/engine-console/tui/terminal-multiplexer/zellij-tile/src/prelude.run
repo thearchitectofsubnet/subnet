@@ -1,0 +1,32 @@
+title start
+kind: default
+name: prelude (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-tile/src/prelude.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-tile/src/prelude.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: prelude.rs
+pub use crate::shim::*;
+pub use crate::*;
+pub use zellij_utils::attention::{
+    sanitize_display_text, AttentionCounts, AttentionItem, AttentionSource, AttentionStatus,
+    BlockedKind, CommandOutcome, CommandResult, GlobalAttention, GlobalAttentionItem,
+    GlobalSessionAttention, MuteScope, PaneAttention, RememberedStatus, SessionAttention,
+    TabAttention, CURRENT_SESSION_LABEL,
+};
+pub use zellij_utils::consts::VERSION;
+pub use zellij_utils::data::*;
+pub use zellij_utils::desktop_integration;
+pub use zellij_utils::errors::prelude::*;
+pub use zellij_utils::input::actions;
+pub use zellij_utils::input::attention::StartupCard;
+pub use zellij_utils::input::keybinds::shortcut_for_action;
+pub use zellij_utils::pane_size::Size;
+pub use zellij_utils::prompt::{
+    ChoiceItem, FormField, FormFieldKind, FormSpec, PromptElement, PromptPlacement, PromptRequest,
+    PromptResult, PromptSpec, PromptValue,
+};
+pub use zellij_utils::session_history::SwitchContext;
+pub use zellij_utils::session_history::{SessionArrival, SessionHistoryInfo};
+code end

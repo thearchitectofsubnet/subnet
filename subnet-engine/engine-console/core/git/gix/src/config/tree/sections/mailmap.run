@@ -1,0 +1,31 @@
+title start
+kind: default
+name: mailmap (subnet-engine/engine-console/core/git/gix/src/config/tree/sections/mailmap.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/config/tree/sections/mailmap.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mailmap.rs
+use crate::config::{
+    Tree,
+    tree::{Key, Mailmap, Section, keys},
+};
+
+impl Mailmap {
+    /// The `mailmap.blob` key
+    pub const BLOB: keys::String = keys::String::new_string("blob", &Tree::MAILMAP);
+    /// The `mailmap.file` key
+    pub const FILE: keys::Path = keys::Path::new_path("file", &Tree::MAILMAP);
+}
+
+impl Section for Mailmap {
+    fn name(&self) -> &str {
+        "mailmap"
+    }
+
+    fn keys(&self) -> &[&dyn Key] {
+        &[&Self::BLOB, &Self::FILE]
+    }
+}
+code end

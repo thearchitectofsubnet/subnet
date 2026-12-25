@@ -1,0 +1,18 @@
+title start
+kind: default
+name: module definition ipv4 deny blocks matching ip (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_deny_blocks_matching_ip.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_deny_blocks_matching_ip.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: module_definition_ipv4_deny_blocks_matching_ip.rs
+#[test]
+fn module_definition_ipv4_deny_blocks_matching_ip() {
+    let module = module_with_host_patterns(&[], &["192.168.1.100"]);
+    let blocked = IpAddr::V4(Ipv4Addr::new(192, 168, 1, 100));
+    let allowed = IpAddr::V4(Ipv4Addr::new(192, 168, 1, 101));
+    assert!(!module.permits(blocked, PeerHost::new(None, true)));
+    assert!(module.permits(allowed, PeerHost::new(None, true)));
+}
+code end

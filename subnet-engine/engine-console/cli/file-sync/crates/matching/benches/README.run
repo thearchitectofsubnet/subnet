@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/benches
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bithash_rejection.run - converted from bithash_rejection.rs
+compact_keys_cache.run - converted from compact_keys_cache.rs
+delta_matching_benchmark.run - converted from delta_matching_benchmark.rs
+parallel_delta_scan.run - converted from parallel_delta_scan.rs
+profiling_analysis.run - converted from profiling_analysis.rs
+seq_match_redundant.run - converted from seq_match_redundant.rs
+zsync_medium_dataset.run - converted from zsync_medium_dataset.rs
+zsync_optimizations.run - converted from zsync_optimizations.rs
+list end

@@ -1,0 +1,18 @@
+title start
+kind: default
+name: parse auth user list keeps names that differ only in case (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/parse_auth_user_list_keeps_names_that_differ_only_in_case.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/parse_auth_user_list_keeps_names_that_differ_only_in_case.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_auth_user_list_keeps_names_that_differ_only_in_case.rs
+#[test]
+fn parse_auth_user_list_keeps_names_that_differ_only_in_case() {
+    // upstream: authenticate.c:369 matches names with the case-sensitive
+    // wildmatch, so `alice` and `ALICE` are two rules, not one.
+    let users = parse_auth_user_list(" alice,BOB, ALICE ,  Carol ");
+    let usernames: Vec<&str> = users.iter().map(|u| u.username.as_str()).collect();
+    assert_eq!(usernames, ["alice", "BOB", "ALICE", "Carol"]);
+}
+code end

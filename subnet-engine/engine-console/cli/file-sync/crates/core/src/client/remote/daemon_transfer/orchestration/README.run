@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+arguments.run - converted from arguments.rs
+mod.run - converted from mod.rs
+server_config.run - converted from server_config.rs
+stats.run - converted from stats.rs
+tests.run - converted from tests.rs
+transfer.run - converted from transfer.rs
+list end

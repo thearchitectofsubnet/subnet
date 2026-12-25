@@ -1,0 +1,12 @@
+title start
+kind: default
+name: consts (subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/consts.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/consts.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: consts.rs
+pub const DEFAULT_CACHE_FILE_PATH: &str = "/tmp/status-bar-tips.cache";
+pub const MAX_CACHE_HITS: usize = 20;
+code end

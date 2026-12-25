@@ -1,0 +1,32 @@
+title start
+kind: default
+name: prepare (subnet-engine/engine-console/core/git/gix-command/fuzz/fuzz_targets/prepare.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-command/fuzz/fuzz_targets/prepare.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: prepare.rs
+#![no_main]
+
+use libfuzzer_sys::fuzz_target;
+use std::hint::black_box;
+
+fn inspect_prepare(command: &str) {
+    for prep in [
+        gix_command::prepare(command),
+        gix_command::prepare(command).command_may_be_shell_script(),
+        gix_command::prepare(command).command_may_be_shell_script_allow_manual_argument_splitting(),
+        gix_command::prepare(command).command_may_be_shell_script_disallow_manual_argument_splitting(),
+        gix_command::prepare(command).with_shell(),
+        gix_command::prepare(command).with_shell().with_quoted_command(),
+    ] {
+        let command = std::process::Command::try_from(prep);
+        _ = black_box(format!("{command:?}"));
+    }
+}
+
+fuzz_target!(|command: &str| {
+    inspect_prepare(command);
+});
+code end

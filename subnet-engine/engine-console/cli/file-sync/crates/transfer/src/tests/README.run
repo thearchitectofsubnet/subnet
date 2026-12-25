@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+allow_inc_recurse.run - converted from allow_inc_recurse.rs
+bwlimit_wiring.run - converted from bwlimit_wiring.rs
+client_args_zlib.run - converted from client_args_zlib.rs
+compress_off_level.run - converted from compress_off_level.rs
+config.run - converted from config.rs
+error_exit_gate.run - converted from error_exit_gate.rs
+filter_list_gate.run - converted from filter_list_gate.rs
+mod.run - converted from mod.rs
+multiplex_protocol_version.run - converted from multiplex_protocol_version.rs
+negotiated_algorithms.run - converted from negotiated_algorithms.rs
+protocol_restrictions_wiring.run - converted from protocol_restrictions_wiring.rs
+transfer_pipeline_wiring.run - converted from transfer_pipeline_wiring.rs
+list end

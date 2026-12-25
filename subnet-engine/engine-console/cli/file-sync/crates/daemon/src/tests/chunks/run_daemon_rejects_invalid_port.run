@@ -1,0 +1,26 @@
+title start
+kind: default
+name: run daemon rejects invalid port (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_invalid_port.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_invalid_port.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: run_daemon_rejects_invalid_port.rs
+#[test]
+fn run_daemon_rejects_invalid_port() {
+    let config = DaemonConfig::builder()
+        .disable_default_paths()
+        .arguments([OsString::from("--port"), OsString::from("not-a-number")])
+        .build();
+
+    let error = run_daemon(config).expect_err("invalid port should fail");
+    assert_eq!(error.exit_code(), FEATURE_UNAVAILABLE_EXIT_CODE);
+    assert!(
+        error
+            .message()
+            .to_string()
+            .contains("invalid value for --port")
+    );
+}
+code end

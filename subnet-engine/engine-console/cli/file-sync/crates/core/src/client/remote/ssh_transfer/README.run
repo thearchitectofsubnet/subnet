@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_transfer
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+connection.run - converted from connection.rs
+drive.run - converted from drive.rs
+exit_status.run - converted from exit_status.rs
+local_child.run - converted from local_child.rs
+mod.run - converted from mod.rs
+parse.run - converted from parse.rs
+progress.run - converted from progress.rs
+server_config.run - converted from server_config.rs
+list end

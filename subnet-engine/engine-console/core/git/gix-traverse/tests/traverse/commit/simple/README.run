@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-traverse/tests/traverse/commit/simple
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+adjusted_dates.run - converted from adjusted_dates.rs
+corrected_dates.run - converted from corrected_dates.rs
+different_date.run - converted from different_date.rs
+different_date_intermixed.run - converted from different_date_intermixed.rs
+hide.run - converted from hide.rs
+mod.run - converted from mod.rs
+same_date.run - converted from same_date.rs
+list end

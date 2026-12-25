@@ -1,0 +1,22 @@
+title start
+kind: default
+name: runtime options reject duplicate pid file argument (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_pid_file_argument.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_pid_file_argument.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_reject_duplicate_pid_file_argument.rs
+#[test]
+fn runtime_options_reject_duplicate_pid_file_argument() {
+    let error = RuntimeOptions::parse(&[
+        OsString::from("--pid-file"),
+        OsString::from("/var/run/one.pid"),
+        OsString::from("--pid-file"),
+        OsString::from("/var/run/two.pid"),
+    ])
+    .expect_err("duplicate pid file should fail");
+
+    assert!(error.message().to_string().contains("--pid-file"));
+}
+code end

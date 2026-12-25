@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/layout-manager/src/screens
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+import_layout.run - converted from import_layout.rs
+mod.run - converted from mod.rs
+new_layout_from_session.run - converted from new_layout_from_session.rs
+rename_layout.run - converted from rename_layout.rs
+list end

@@ -1,0 +1,26 @@
+title start
+kind: default
+name: parse args resets (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_resets.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_resets.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_resets.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_resets_delay_updates_with_no_delay_updates() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--delay-updates"),
+        OsString::from("--no-delay-updates"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert!(!parsed.delay_updates);
+}
+code end

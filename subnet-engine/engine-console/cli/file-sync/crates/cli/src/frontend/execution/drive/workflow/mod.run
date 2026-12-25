@@ -1,0 +1,22 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/workflow/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/workflow/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Client transfer workflow: operand checks, preflight validation and the run.
+
+#![deny(unsafe_code)]
+
+mod operands;
+mod preflight;
+mod run;
+
+pub(crate) use run::execute;
+
+#[cfg(test)]
+pub(crate) use operands::render_missing_operands_stdout;
+code end

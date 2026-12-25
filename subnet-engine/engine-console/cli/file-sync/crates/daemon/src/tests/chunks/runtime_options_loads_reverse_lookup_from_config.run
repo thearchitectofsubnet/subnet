@@ -1,0 +1,27 @@
+title start
+kind: default
+name: runtime options loads reverse lookup from config (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_reverse_lookup_from_config.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_reverse_lookup_from_config.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_loads_reverse_lookup_from_config.rs
+#[test]
+fn runtime_options_loads_reverse_lookup_from_config() {
+    let dir = tempdir().expect("config dir");
+    let config_path = dir.path().join("rsyncd.conf");
+    fs::write(
+        &config_path,
+        "reverse lookup = no\n[docs]\npath = /srv/docs\nuse chroot = no\n",
+    )
+    .expect("write config");
+
+    let args = [
+        OsString::from("--config"),
+        config_path.as_os_str().to_os_string(),
+    ];
+    let options = RuntimeOptions::parse(&args).expect("parse config");
+    assert!(!options.reverse_lookup());
+}
+code end

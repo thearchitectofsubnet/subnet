@@ -1,0 +1,23 @@
+title start
+kind: default
+name: use-askpass (subnet-engine/engine-console/core/git/gix-prompt/examples/use-askpass.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-prompt/examples/use-askpass.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: use-askpass.rs
+use gix_prompt::{Mode, Options};
+
+fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let pass = gix_prompt::ask(
+        "Password: ",
+        &Options {
+            askpass: Some(std::env::current_exe()?.parent().unwrap().join("askpass")),
+            mode: Mode::Disable,
+        },
+    )?;
+    eprintln!("{pass:?}");
+    Ok(())
+}
+code end

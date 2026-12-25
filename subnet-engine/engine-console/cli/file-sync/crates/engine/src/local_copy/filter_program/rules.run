@@ -1,0 +1,70 @@
+title start
+kind: default
+name: rules (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/filter_program/rules.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/filter_program/rules.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: rules.rs
+//! Per-directory merge rule descriptor used by `FilterProgram` to load
+//! `.rsync-filter`-style files during traversal.
+
+use std::path::{Path, PathBuf};
+
+use super::options::DirMergeOptions;
+
+/// Description of a `.rsync-filter` style per-directory rule.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct DirMergeRule {
+    pattern: PathBuf,
+    options: DirMergeOptions,
+}
+
+impl DirMergeRule {
+    /// Creates a new [`DirMergeRule`].
+    #[must_use]
+    pub fn new(pattern: impl Into<PathBuf>, options: DirMergeOptions) -> Self {
+        Self {
+            pattern: pattern.into(),
+            options,
+        }
+    }
+
+    /// Returns the configured filter file pattern.
+    #[must_use]
+    pub fn pattern(&self) -> &Path {
+        self.pattern.as_path()
+    }
+
+    /// Returns the behavioural modifiers applied to this merge rule.
+    #[must_use]
+    pub const fn options(&self) -> &DirMergeOptions {
+        &self.options
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dir_merge_rule_new() {
+        let rule = DirMergeRule::new("/filter", DirMergeOptions::default());
+        assert_eq!(rule.pattern(), Path::new("/filter"));
+    }
+
+    #[test]
+    fn dir_merge_rule_pattern() {
+        let rule = DirMergeRule::new(".rsync-filter", DirMergeOptions::default());
+        assert_eq!(rule.pattern(), Path::new(".rsync-filter"));
+    }
+
+    #[test]
+    fn dir_merge_rule_eq() {
+        let a = DirMergeRule::new("filter", DirMergeOptions::default());
+        let b = DirMergeRule::new("filter", DirMergeOptions::default());
+        assert_eq!(a, b);
+    }
+}
+code end

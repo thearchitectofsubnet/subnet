@@ -1,0 +1,23 @@
+title start
+kind: default
+name: test helpers (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/input/momentum/test_helpers.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/input/momentum/test_helpers.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: test_helpers.rs
+use super::*;
+
+impl Coast {
+    pub(super) fn speed_now(&self) -> f64 {
+        self.speed * (-self.friction * self.reached).exp()
+    }
+}
+
+impl Momentum {
+    pub fn current_speed(&self) -> Option<f64> {
+        self.coast.as_ref().map(Coast::speed_now)
+    }
+}
+code end

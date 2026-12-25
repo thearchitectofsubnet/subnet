@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-imara-diff/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+histogram.run - converted from histogram.rs
+intern.run - converted from intern.rs
+lib.run - converted from lib.rs
+myers.run - converted from myers.rs
+postprocess.run - converted from postprocess.rs
+slider_heuristic.run - converted from slider_heuristic.rs
+sources.run - converted from sources.rs
+tests.run - converted from tests.rs
+unified_diff.run - converted from unified_diff.rs
+util.run - converted from util.rs
+list end

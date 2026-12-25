@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+am_root.run - converted from am_root.rs
+debug_io.run - converted from debug_io.rs
+debug_trace.run - converted from debug_trace.rs
+error.run - converted from error.rs
+files_from.run - converted from files_from.rs
+fnamecmp.run - converted from fnamecmp.rs
+io_error.run - converted from io_error.rs
+lib.run - converted from lib.rs
+max_alloc.run - converted from max_alloc.rs
+protocol_violation.run - converted from protocol_violation.rs
+secluded_args.run - converted from secluded_args.rs
+syntax_violation.run - converted from syntax_violation.rs
+list end

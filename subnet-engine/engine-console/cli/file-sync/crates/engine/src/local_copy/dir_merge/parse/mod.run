@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/dir_merge/parse/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/dir_merge/parse/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Filter directive parser for per-directory merge files.
+//!
+//! Splits the `.rsync-filter` grammar into focused submodules: `line`
+//! dispatches a single line to the appropriate handler, `merge` and
+//! `dir_merge` parse the corresponding directives, `modifiers` shares the
+//! short and keyword modifier logic, and `types` carries the public AST.
+
+mod dir_merge;
+mod line;
+mod merge;
+mod modifiers;
+mod types;
+
+pub(crate) use line::parse_filter_directive_line;
+pub(crate) use types::{FilterParseError, ParsedFilterDirective};
+code end

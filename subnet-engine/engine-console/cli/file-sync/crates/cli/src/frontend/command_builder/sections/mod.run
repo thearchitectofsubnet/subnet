@@ -1,0 +1,19 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/sections/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/sections/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Option-group sections that extend the clap command in stages.
+
+mod build_base_command;
+mod connection_and_logging_options;
+mod transfer_behavior_options;
+
+pub(crate) use build_base_command::build_base_command;
+pub(crate) use connection_and_logging_options::add_connection_and_logging_options;
+pub(crate) use transfer_behavior_options::add_transfer_behavior_options;
+code end

@@ -1,0 +1,22 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-server/src/pane_mirror/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-server/src/pane_mirror/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod cells;
+pub mod live_view;
+pub mod source;
+pub mod view;
+
+pub use cells::LiveViewRect;
+pub use live_view::{
+    CaptureRefusal, LiveViewCaptures, LiveViewKey, LiveViewKeyOutcome, LiveViewReleaseKey,
+    LiveViewReport, LiveViewSlot, LiveViews, SharedLiveViewCaptures, SharedLiveViews,
+};
+pub use source::{MirrorOutbox, MirrorOutgoing, MirrorSubscriberId};
+pub use view::{MirrorEventRoute, MirrorRedraw, MirrorUpdate, MirrorView};
+code end

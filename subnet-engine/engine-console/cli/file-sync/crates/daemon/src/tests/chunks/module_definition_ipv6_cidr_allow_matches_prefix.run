@@ -1,0 +1,26 @@
+title start
+kind: default
+name: module definition ipv6 cidr allow matches prefix (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv6_cidr_allow_matches_prefix.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv6_cidr_allow_matches_prefix.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: module_definition_ipv6_cidr_allow_matches_prefix.rs
+#[test]
+fn module_definition_ipv6_cidr_allow_matches_prefix() {
+    let module = module_with_host_patterns(&["fd00::/8"], &[]);
+    assert!(module.permits(
+        IpAddr::V6(Ipv6Addr::new(0xfd00, 0, 0, 0, 0, 0, 0, 1)),
+        PeerHost::new(None, true)
+    ));
+    assert!(module.permits(
+        IpAddr::V6(Ipv6Addr::new(0xfdff, 0xffff, 0, 0, 0, 0, 0, 1)),
+        PeerHost::new(None, true)
+    ));
+    assert!(!module.permits(
+        IpAddr::V6(Ipv6Addr::new(0xfe80, 0, 0, 0, 0, 0, 0, 1)),
+        PeerHost::new(None, true)
+    ));
+}
+code end

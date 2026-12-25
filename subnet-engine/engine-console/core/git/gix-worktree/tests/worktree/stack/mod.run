@@ -1,0 +1,35 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gix-worktree/tests/worktree/stack/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-worktree/tests/worktree/stack/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+use crate::Result;
+use gix_glob::pattern::Case;
+
+mod create_directory;
+
+mod attributes;
+mod ignore;
+mod recovery;
+
+fn probe_case() -> Result<Case> {
+    Ok(
+        if gix_fs::Capabilities::probe(
+            &gix_discover::upwards(".".as_ref())?
+                .0
+                .into_repository_and_work_tree_directories()
+                .0,
+        )
+        .ignore_case
+        {
+            Case::Fold
+        } else {
+            Case::Sensitive
+        },
+    )
+}
+code end

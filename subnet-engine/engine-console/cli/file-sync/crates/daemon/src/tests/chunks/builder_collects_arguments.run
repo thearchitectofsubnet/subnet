@@ -1,0 +1,30 @@
+title start
+kind: default
+name: builder collects arguments (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/builder_collects_arguments.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/builder_collects_arguments.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: builder_collects_arguments.rs
+#[test]
+fn builder_collects_arguments() {
+    let config = DaemonConfig::builder()
+        .disable_default_paths()
+        .arguments([
+            OsString::from("--config"),
+            OsString::from("/tmp/rsyncd.conf"),
+        ])
+        .build();
+
+    assert_eq!(
+        config.arguments(),
+        &[
+            OsString::from("--config"),
+            OsString::from("/tmp/rsyncd.conf")
+        ]
+    );
+    assert!(config.has_runtime_request());
+    assert_eq!(config.brand(), Brand::Oc);
+}
+code end

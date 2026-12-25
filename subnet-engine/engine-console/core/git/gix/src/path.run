@@ -1,0 +1,21 @@
+title start
+kind: default
+name: path (subnet-engine/engine-console/core/git/gix/src/path.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/path.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: path.rs
+use std::path::PathBuf;
+
+pub use gix_path::*;
+
+pub(crate) fn install_dir() -> std::io::Result<PathBuf> {
+    std::env::current_exe().and_then(|exe| {
+        exe.parent()
+            .map(ToOwned::to_owned)
+            .ok_or_else(|| std::io::Error::other("no parent for current executable"))
+    })
+}
+code end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/parts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+accessors.run - converted from accessors.rs
+conversions.run - converted from conversions.rs
+mod.run - converted from mod.rs
+ownership.run - converted from ownership.rs
+state.run - converted from state.rs
+list end

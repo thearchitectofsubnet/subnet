@@ -1,0 +1,15 @@
+title start
+kind: default
+name: shallow (subnet-engine/engine-console/core/git/gix/src/shallow.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/shallow.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: shallow.rs
+pub(crate) type CommitsStorage =
+    gix_parallel::OwnShared<gix_fs::SharedFileSnapshotMut<nonempty::NonEmpty<gix_hash::ObjectId>>>;
+/// A lazily loaded and auto-updated list of commits which are at the shallow boundary (behind which there are no commits available),
+/// sorted to allow bisecting.
+pub type Commits = gix_fs::SharedFileSnapshot<nonempty::NonEmpty<gix_hash::ObjectId>>;
+code end

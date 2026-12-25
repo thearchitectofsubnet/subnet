@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/disk_commit
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+config.run - converted from config.rs
+mod.run - converted from mod.rs
+tests.run - converted from tests.rs
+tests_one_inplace.run - converted from tests_one_inplace.rs
+tests_partial_interrupt_parity.run - converted from tests_partial_interrupt_parity.rs
+tests_touched_blocks.run - converted from tests_touched_blocks.rs
+thread.run - converted from thread.rs
+writer.run - converted from writer.rs
+list end

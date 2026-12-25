@@ -1,0 +1,27 @@
+title start
+kind: default
+name: from str (subnet-engine/engine-console/core/git/gix-config/tests/config/file/init/from_str.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-config/tests/config/file/init/from_str.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: from_str.rs
+use crate::TestResult;
+
+#[test]
+fn empty_yields_default_file() -> TestResult {
+    let a: gix_config::File = "".parse()?;
+    assert_eq!(a, gix_config::File::default());
+    assert_eq!(a.to_string(), "");
+    Ok(())
+}
+
+#[test]
+fn whitespace_without_section_contains_front_matter() -> TestResult {
+    let input = "    \t";
+    let a: gix_config::File = input.parse()?;
+    assert_eq!(a.to_string(), input);
+    Ok(())
+}
+code end

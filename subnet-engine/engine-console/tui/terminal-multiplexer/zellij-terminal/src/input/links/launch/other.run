@@ -1,0 +1,13 @@
+title start
+kind: default
+name: other (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/input/links/launch/other.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/input/links/launch/other.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: other.rs
+pub fn open(_opener: &str, _uri: &str) -> Option<Result<(), String>> {
+    None
+}
+code end

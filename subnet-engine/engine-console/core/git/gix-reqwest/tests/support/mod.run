@@ -1,0 +1,22 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gix-reqwest/tests/support/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-reqwest/tests/support/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+#![allow(dead_code)]
+
+pub mod delay_layer;
+pub mod delay_server;
+pub mod error;
+pub mod not_tcp;
+pub mod server;
+
+// TODO: remove once done converting to new support server?
+#[allow(unused)]
+pub static DEFAULT_USER_AGENT: &str =
+    concat!(env!("CARGO_PKG_NAME"), "/", env!("CARGO_PKG_VERSION"));
+code end

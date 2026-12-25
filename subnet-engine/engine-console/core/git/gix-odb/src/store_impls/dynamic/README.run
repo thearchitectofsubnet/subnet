@@ -1,0 +1,24 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-odb/src/store_impls/dynamic
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+access.run - converted from access.rs
+find.run - converted from find.rs
+handle.run - converted from handle.rs
+header.run - converted from header.rs
+init.run - converted from init.rs
+iter.run - converted from iter.rs
+load_index.run - converted from load_index.rs
+load_one.run - converted from load_one.rs
+metrics.run - converted from metrics.rs
+mod.run - converted from mod.rs
+prefix.run - converted from prefix.rs
+structure.run - converted from structure.rs
+types.run - converted from types.rs
+verify.run - converted from verify.rs
+write.run - converted from write.rs
+list end

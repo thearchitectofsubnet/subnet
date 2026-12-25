@@ -1,0 +1,67 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+arc_drain_panic_recovery.run - converted from arc_drain_panic_recovery.rs
+atomic_rename.run - converted from atomic_rename.rs
+batch_id_lists_inc_recurse.run - converted from batch_id_lists_inc_recurse.rs
+created_dir_root_stats.run - converted from created_dir_root_stats.rs
+debug_backup_emissions.run - converted from debug_backup_emissions.rs
+delete_determinism_property.run - converted from delete_determinism_property.rs
+delete_emitter_timing_modes.run - converted from delete_emitter_timing_modes.rs
+delete_poison_recovery.run - converted from delete_poison_recovery.rs
+delta_reconstruction_tests.run - converted from delta_reconstruction_tests.rs
+fake_super_local_copy_xattr.run - converted from fake_super_local_copy_xattr.rs
+fake_super_pull_destination.run - converted from fake_super_pull_destination.rs
+fake_super_recorded_stat_parity.run - converted from fake_super_recorded_stat_parity.rs
+fake_super_symlink_placeholder.run - converted from fake_super_symlink_placeholder.rs
+filter_modifiers_interop.run - converted from filter_modifiers_interop.rs
+fuzzy_local_copy.run - converted from fuzzy_local_copy.rs
+iconv_filter_rules.run - converted from iconv_filter_rules.rs
+iconv_local_copy.run - converted from iconv_local_copy.rs
+iconv_skip_unconvertible_operand.run - converted from iconv_skip_unconvertible_operand.rs
+incremental_flist.run - converted from incremental_flist.rs
+large_file_handling.run - converted from large_file_handling.rs
+local_copy_preexisting_special_no_open.run - converted from local_copy_preexisting_special_no_open.rs
+macos_clonefile_resource_fork.run - converted from macos_clonefile_resource_fork.rs
+multi_producer_work_queue.run - converted from multi_producer_work_queue.rs
+multi_source_operand_order.run - converted from multi_source_operand_order.rs
+o_tmpfile_write_path.run - converted from o_tmpfile_write_path.rs
+only_write_batch_hard_links.run - converted from only_write_batch_hard_links.rs
+only_write_batch_round_trip.run - converted from only_write_batch_round_trip.rs
+only_write_batch_skips_destination.run - converted from only_write_batch_skips_destination.rs
+operand_notice_order.run - converted from operand_notice_order.rs
+parentdir_operand_is_a_dotdir.run - converted from parentdir_operand_is_a_dotdir.rs
+partial_dir_local_copy.run - converted from partial_dir_local_copy.rs
+per_dir_merge_traversal.run - converted from per_dir_merge_traversal.rs
+platform_copy_dispatch.run - converted from platform_copy_dispatch.rs
+read_batch_upstream_append.run - converted from read_batch_upstream_append.rs
+reflink_clone_file_range_concurrent.run - converted from reflink_clone_file_range_concurrent.rs
+reflink_ficlone_concurrent.run - converted from reflink_ficlone_concurrent.rs
+reflink_ficlone_executor.run - converted from reflink_ficlone_executor.rs
+relative_dot_dir_transfer_root.run - converted from relative_dot_dir_transfer_root.rs
+relative_dotdir_operand_link_stat.run - converted from relative_dotdir_operand_link_stat.rs
+relative_implied_parent_records.run - converted from relative_implied_parent_records.rs
+relative_intermediate_dir_mtime.run - converted from relative_intermediate_dir_mtime.rs
+relative_overlapping_operands_dedup.run - converted from relative_overlapping_operands_dedup.rs
+single_byte_transfer_tests.run - converted from single_byte_transfer_tests.rs
+size_limit_boundary.run - converted from size_limit_boundary.rs
+throughput_rope.run - converted from throughput_rope.rs
+upstream_compat_fake_super.run - converted from upstream_compat_fake_super.rs
+verbose_local_copy_no_debug_leak.run - converted from verbose_local_copy_no_debug_leak.rs
+wincopy_ads_xattr.run - converted from wincopy_ads_xattr.rs
+write_batch_append_tail.run - converted from write_batch_append_tail.rs
+write_batch_compression.run - converted from write_batch_compression.rs
+write_batch_delta_sum_head.run - converted from write_batch_delta_sum_head.rs
+write_batch_metaonly_nonfile_iflags.run - converted from write_batch_metaonly_nonfile_iflags.rs
+write_batch_new_file_iflags.run - converted from write_batch_new_file_iflags.rs
+write_batch_nonfile_iflags.run - converted from write_batch_nonfile_iflags.rs
+write_batch_single_read.run - converted from write_batch_single_read.rs
+write_batch_upstream_read_batch_itemize.run - converted from write_batch_upstream_read_batch_itemize.rs
+write_batch_upstream_read_batch_metaonly.run - converted from write_batch_upstream_read_batch_metaonly.rs
+write_batch_upstream_read_batch_nonfile.run - converted from write_batch_upstream_read_batch_nonfile.rs
+list end

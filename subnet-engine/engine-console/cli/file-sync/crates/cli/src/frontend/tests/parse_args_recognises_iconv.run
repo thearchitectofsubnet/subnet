@@ -1,0 +1,40 @@
+title start
+kind: default
+name: parse args recognises iconv (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_iconv.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_iconv.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_iconv.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_recognises_iconv_specification() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--iconv=utf8,iso88591"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.iconv, Some(OsString::from("utf8,iso88591")));
+    assert!(!parsed.no_iconv);
+}
+
+#[test]
+fn parse_args_recognises_no_iconv_flag() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--no-iconv"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert!(parsed.iconv.is_none());
+    assert!(parsed.no_iconv);
+}
+code end

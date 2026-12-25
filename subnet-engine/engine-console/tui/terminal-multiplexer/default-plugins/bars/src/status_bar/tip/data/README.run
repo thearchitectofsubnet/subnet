@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/data
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+compact_layout.run - converted from compact_layout.rs
+edit_scrollbuffer.run - converted from edit_scrollbuffer.rs
+floating_panes_mouse.run - converted from floating_panes_mouse.rs
+mod.run - converted from mod.rs
+move_focus_hjkl_tab_switch.run - converted from move_focus_hjkl_tab_switch.rs
+move_tabs.run - converted from move_tabs.rs
+quicknav.run - converted from quicknav.rs
+send_mouse_click_to_terminal.run - converted from send_mouse_click_to_terminal.rs
+sync_tab.run - converted from sync_tab.rs
+use_mouse.run - converted from use_mouse.rs
+zellij_setup_check.run - converted from zellij_setup_check.rs
+list end

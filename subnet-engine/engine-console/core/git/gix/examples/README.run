@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix/examples
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+clone.run - converted from clone.rs
+gix-notes-bench.run - converted from gix-notes-bench.rs
+gix-zlib-bench.run - converted from gix-zlib-bench.rs
+init-repo-and-commit.run - converted from init-repo-and-commit.rs
+interrupt-handler-allows-graceful-shutdown.run - converted from interrupt-handler-allows-graceful-shutdown.rs
+reversible-interrupt-handlers.run - converted from reversible-interrupt-handlers.rs
+stats.run - converted from stats.rs
+list end

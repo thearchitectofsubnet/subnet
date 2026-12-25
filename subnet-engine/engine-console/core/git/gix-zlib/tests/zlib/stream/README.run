@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-zlib/tests/zlib/stream
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+deflate.run - converted from deflate.rs
+inflate.run - converted from inflate.rs
+mod.run - converted from mod.rs
+list end

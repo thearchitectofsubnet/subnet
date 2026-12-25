@@ -1,0 +1,34 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-server/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+background_jobs.run - converted from background_jobs.rs
+desktop_app.run - converted from desktop_app.rs
+global_async_runtime.run - converted from global_async_runtime.rs
+host_query.run - converted from host_query.rs
+lib.run - converted from lib.rs
+logging_pipe.run - converted from logging_pipe.rs
+mobile_web.run - converted from mobile_web.rs
+nested_guest.run - converted from nested_guest.rs
+notifications.run - converted from notifications.rs
+os_input_output.run - converted from os_input_output.rs
+os_input_output_unix.run - converted from os_input_output_unix.rs
+os_input_output_windows.run - converted from os_input_output_windows.rs
+pane_groups.run - converted from pane_groups.rs
+pty.run - converted from pty.rs
+pty_writer.run - converted from pty_writer.rs
+route.run - converted from route.rs
+screen.run - converted from screen.rs
+session_layout_metadata.run - converted from session_layout_metadata.rs
+session_link.run - converted from session_link.rs
+session_previews.run - converted from session_previews.rs
+session_suggestions.run - converted from session_suggestions.rs
+socket_folder_watcher.run - converted from socket_folder_watcher.rs
+terminal_bytes.run - converted from terminal_bytes.rs
+thread_bus.run - converted from thread_bus.rs
+vt_parser.run - converted from vt_parser.rs
+list end

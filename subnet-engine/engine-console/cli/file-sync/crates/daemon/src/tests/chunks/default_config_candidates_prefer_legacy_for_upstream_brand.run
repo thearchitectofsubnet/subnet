@@ -1,0 +1,20 @@
+title start
+kind: default
+name: default config candidates prefer legacy for upstream brand (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/default_config_candidates_prefer_legacy_for_upstream_brand.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/default_config_candidates_prefer_legacy_for_upstream_brand.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: default_config_candidates_prefer_legacy_for_upstream_brand.rs
+#[test]
+fn default_config_candidates_prefer_legacy_for_upstream_brand() {
+    assert_eq!(
+        Brand::Upstream.config_path_candidate_strs(),
+        [
+            branding::LEGACY_DAEMON_CONFIG_PATH,
+            branding::OC_DAEMON_CONFIG_PATH,
+        ]
+    );
+}
+code end

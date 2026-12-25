@@ -1,0 +1,32 @@
+title start
+kind: default
+name: clone (subnet-engine/engine-console/core/git/gix/src/config/tree/sections/clone.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix/src/config/tree/sections/clone.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: clone.rs
+use crate::{
+    config,
+    config::tree::{Clone, Key, Section, keys},
+};
+
+impl Clone {
+    /// The `clone.defaultRemoteName` key.
+    pub const DEFAULT_REMOTE_NAME: keys::RemoteName =
+        keys::RemoteName::new_remote_name("defaultRemoteName", &config::Tree::CLONE).with_default(b"origin");
+    /// The `clone.rejectShallow` key.
+    pub const REJECT_SHALLOW: keys::Boolean = keys::Boolean::new_boolean("rejectShallow", &config::Tree::CLONE);
+}
+
+impl Section for Clone {
+    fn name(&self) -> &str {
+        "clone"
+    }
+
+    fn keys(&self) -> &[&dyn Key] {
+        &[&Self::DEFAULT_REMOTE_NAME, &Self::REJECT_SHALLOW]
+    }
+}
+code end

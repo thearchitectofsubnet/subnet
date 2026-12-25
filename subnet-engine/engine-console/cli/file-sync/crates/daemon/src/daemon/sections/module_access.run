@@ -1,0 +1,28 @@
+title start
+kind: default
+name: module access (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/module_access.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/module_access.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: module_access.rs
+// upstream: clientserver.c:rsync_module() processes a client's module
+// request after the `@RSYNCD:` greeting exchange.
+
+include!("module_access/listing.rs");
+
+include!("module_access/authentication.rs");
+
+include!("module_access/client_args.rs");
+
+include!("module_access/helpers.rs");
+
+include!("module_access/argv_filters.rs");
+
+include!("module_access/request.rs");
+
+include!("module_access/transfer.rs");
+
+include!("module_access/tests.rs");
+code end

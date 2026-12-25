@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-pack/fuzz/fuzz_targets
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+data_file.run - converted from data_file.rs
+index_file.run - converted from index_file.rs
+multi_index_file.run - converted from multi_index_file.rs
+list end

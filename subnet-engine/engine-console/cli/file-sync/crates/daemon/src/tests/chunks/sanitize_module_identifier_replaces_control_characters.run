@@ -1,0 +1,16 @@
+title start
+kind: default
+name: sanitize module identifier replaces control characters (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/sanitize_module_identifier_replaces_control_characters.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/sanitize_module_identifier_replaces_control_characters.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: sanitize_module_identifier_replaces_control_characters.rs
+#[test]
+fn sanitize_module_identifier_replaces_control_characters() {
+    let ident = "bad\nname\t";
+    let sanitized = sanitize_module_identifier(ident);
+    assert_eq!(sanitized.as_ref(), "bad?name?");
+}
+code end

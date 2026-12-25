@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/examples
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+generate_golden_handshakes.run - converted from generate_golden_handshakes.rs
+mplex_usage.run - converted from mplex_usage.rs
+list end

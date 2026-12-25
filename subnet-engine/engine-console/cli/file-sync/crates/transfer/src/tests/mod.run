@@ -1,0 +1,23 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Tests for server module.
+
+mod allow_inc_recurse;
+mod bwlimit_wiring;
+mod client_args_zlib;
+mod compress_off_level;
+mod config;
+mod error_exit_gate;
+mod filter_list_gate;
+mod multiplex_protocol_version;
+mod negotiated_algorithms;
+mod protocol_restrictions_wiring;
+mod transfer_pipeline_wiring;
+code end

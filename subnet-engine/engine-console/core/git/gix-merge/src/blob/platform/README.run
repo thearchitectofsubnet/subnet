@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-merge/src/blob/platform
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+merge.run - converted from merge.rs
+mod.run - converted from mod.rs
+prepare_merge.run - converted from prepare_merge.rs
+resource.run - converted from resource.rs
+set_resource.run - converted from set_resource.rs
+list end

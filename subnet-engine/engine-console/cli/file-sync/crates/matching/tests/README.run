@@ -1,0 +1,29 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+block_matching_accuracy.run - converted from block_matching_accuracy.rs
+collision_skip_eof.run - converted from collision_skip_eof.rs
+consecutive_match_bound.run - converted from consecutive_match_bound.rs
+consecutive_match_successor.run - converted from consecutive_match_successor.rs
+debug_hash_emissions.run - converted from debug_hash_emissions.rs
+deltasum_emissions.run - converted from deltasum_emissions.rs
+fuzzy_level_tests.run - converted from fuzzy_level_tests.rs
+integration_tests.run - converted from integration_tests.rs
+parallel_delta_bithash_order_neutral.run - converted from parallel_delta_bithash_order_neutral.rs
+parallel_delta_stripe_invariance.run - converted from parallel_delta_stripe_invariance.rs
+parallel_delta_wire_parity.run - converted from parallel_delta_wire_parity.rs
+parallel_inplace_bailout.run - converted from parallel_inplace_bailout.rs
+repeated_basis_block.run - converted from repeated_basis_block.rs
+rsum_collision_fixture.run - converted from rsum_collision_fixture.rs
+seq_match_golden.run - converted from seq_match_golden.rs
+shifted_insertion_fixture.run - converted from shifted_insertion_fixture.rs
+short_final_block_boundaries.run - converted from short_final_block_boundaries.rs
+short_final_block_match.run - converted from short_final_block_match.rs
+sparse_match_fixture.run - converted from sparse_match_fixture.rs
+zsync_wire_parity.run - converted from zsync_wire_parity.rs
+list end

@@ -1,0 +1,39 @@
+title start
+kind: default
+name: message (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/src/plugin_api/message.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/src/plugin_api/message.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: message.rs
+pub use super::generated_api::api::message::Message as ProtobufMessage;
+use crate::data::PluginMessage;
+
+use std::convert::TryFrom;
+
+impl TryFrom<ProtobufMessage> for PluginMessage {
+    type Error = &'static str;
+    fn try_from(protobuf_message: ProtobufMessage) -> Result<Self, &'static str> {
+        let name = protobuf_message.name;
+        let payload = protobuf_message.payload;
+        let worker_name = protobuf_message.worker_name;
+        Ok(PluginMessage {
+            name,
+            payload,
+            worker_name,
+        })
+    }
+}
+
+impl TryFrom<PluginMessage> for ProtobufMessage {
+    type Error = &'static str;
+    fn try_from(plugin_message: PluginMessage) -> Result<Self, &'static str> {
+        Ok(ProtobufMessage {
+            name: plugin_message.name,
+            payload: plugin_message.payload,
+            worker_name: plugin_message.worker_name,
+        })
+    }
+}
+code end

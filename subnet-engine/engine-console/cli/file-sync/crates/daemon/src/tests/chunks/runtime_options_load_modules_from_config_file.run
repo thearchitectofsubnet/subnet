@@ -1,0 +1,37 @@
+title start
+kind: default
+name: runtime options load modules from config file (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_load_modules_from_config_file.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_load_modules_from_config_file.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_load_modules_from_config_file.rs
+#[test]
+fn runtime_options_load_modules_from_config_file() {
+    let mut file = NamedTempFile::new().expect("config file");
+    writeln!(
+        file,
+        "[docs]\npath = /srv/docs\ncomment = Documentation\n\n[logs]\npath=/var/log\n"
+    )
+    .expect("write config");
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--config"),
+        file.path().as_os_str().to_os_string(),
+    ])
+    .expect("parse config modules");
+
+    let modules = options.modules();
+    assert_eq!(modules.len(), 2);
+    assert_eq!(modules[0].name, "docs");
+    assert_eq!(modules[0].path, PathBuf::from("/srv/docs"));
+    assert_eq!(modules[0].comment.as_deref(), Some("Documentation"));
+    assert!(modules[0].listable());
+    assert_eq!(modules[1].name, "logs");
+    assert_eq!(modules[1].path, PathBuf::from("/var/log"));
+    assert!(modules[1].comment.is_none());
+    assert!(modules[1].listable());
+    assert!(modules.iter().all(ModuleDefinition::use_chroot));
+}
+code end

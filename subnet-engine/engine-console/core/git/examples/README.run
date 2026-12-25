@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/examples
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+log.run - converted from log.rs
+ls-tree.run - converted from ls-tree.rs
+rev-walk-bench.run - converted from rev-walk-bench.rs
+list end

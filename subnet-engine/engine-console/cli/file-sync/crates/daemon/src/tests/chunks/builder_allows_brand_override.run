@@ -1,0 +1,21 @@
+title start
+kind: default
+name: builder allows brand override (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/builder_allows_brand_override.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/builder_allows_brand_override.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: builder_allows_brand_override.rs
+#[test]
+fn builder_allows_brand_override() {
+    let config = DaemonConfig::builder()
+        .disable_default_paths()
+        .brand(Brand::Upstream)
+        .arguments([OsString::from("--daemon")])
+        .build();
+
+    assert_eq!(config.brand(), Brand::Upstream);
+    assert_eq!(config.arguments(), &[OsString::from("--daemon")]);
+}
+code end

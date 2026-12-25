@@ -1,0 +1,30 @@
+title start
+kind: default
+name: bind (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/bind.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/bind.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: bind.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn bind_address_argument_accepts_ipv4_literal() {
+    let parsed = parse_bind_address_argument(OsStr::new("192.0.2.1")).expect("parse bind address");
+    let expected = "192.0.2.1".parse::<IpAddr>().expect("ip literal");
+    assert_eq!(parsed.socket().ip(), expected);
+    assert_eq!(parsed.raw(), OsStr::new("192.0.2.1"));
+}
+
+#[test]
+fn bind_address_argument_rejects_empty_value() {
+    let error = parse_bind_address_argument(OsStr::new(" ")).unwrap_err();
+    assert!(
+        error
+            .to_string()
+            .contains("--address requires a non-empty value")
+    );
+}
+code end

@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/message
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+errors.run - converted from errors.rs
+macros.run - converted from macros.rs
+mod.run - converted from mod.rs
+numbers.run - converted from numbers.rs
+role.run - converted from role.rs
+scratch.run - converted from scratch.rs
+severity.run - converted from severity.rs
+source.run - converted from source.rs
+strings.run - converted from strings.rs
+list end

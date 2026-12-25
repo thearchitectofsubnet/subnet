@@ -1,0 +1,33 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix-tix/src/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-tix/src/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+#![forbid(unsafe_code)]
+
+use gix::Result;
+
+fn main() -> Result<()> {
+    gix_tix::command::parse().run()
+}
+
+#[test]
+fn main_errors_include_caller_locations() {
+    use gix::error::{ErrorExt, message};
+
+    let error = message("command failed").raise();
+    let source = file!().replace('\\', "/");
+    assert!(
+        format!("{error:?}").contains(&source),
+        "standalone binary diagnostics include captured caller locations"
+    );
+    assert!(
+        !format!("{error:#?}").contains(&source),
+        "alternate formatting still omits caller locations"
+    );
+}
+code end

@@ -1,0 +1,30 @@
+title start
+kind: default
+name: runtime options rejects duplicate module across config and cli (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_duplicate_module_across_config_and_cli.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_duplicate_module_across_config_and_cli.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_rejects_duplicate_module_across_config_and_cli.rs
+#[test]
+fn runtime_options_rejects_duplicate_module_across_config_and_cli() {
+    let mut file = NamedTempFile::new().expect("config file");
+    writeln!(file, "[docs]\npath = /srv/docs\n").expect("write config");
+
+    let error = RuntimeOptions::parse(&[
+        OsString::from("--config"),
+        file.path().as_os_str().to_os_string(),
+        OsString::from("--module"),
+        OsString::from("docs=/other/path"),
+    ])
+    .expect_err("duplicate module should fail");
+
+    assert!(
+        error
+            .message()
+            .to_string()
+            .contains("duplicate module definition 'docs'")
+    );
+}
+code end

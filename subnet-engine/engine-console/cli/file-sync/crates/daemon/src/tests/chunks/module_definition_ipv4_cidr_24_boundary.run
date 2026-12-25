@@ -1,0 +1,32 @@
+title start
+kind: default
+name: module definition ipv4 cidr 24 boundary (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_cidr_24_boundary.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_cidr_24_boundary.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: module_definition_ipv4_cidr_24_boundary.rs
+#[test]
+fn module_definition_ipv4_cidr_24_boundary() {
+    let module = module_with_host_patterns(&["192.168.1.0/24"], &[]);
+    // First and last address in /24.
+    assert!(module.permits(
+        IpAddr::V4(Ipv4Addr::new(192, 168, 1, 0)),
+        PeerHost::new(None, true)
+    ));
+    assert!(module.permits(
+        IpAddr::V4(Ipv4Addr::new(192, 168, 1, 255)),
+        PeerHost::new(None, true)
+    ));
+    // One address outside the /24 boundary on each side.
+    assert!(!module.permits(
+        IpAddr::V4(Ipv4Addr::new(192, 168, 0, 255)),
+        PeerHost::new(None, true)
+    ));
+    assert!(!module.permits(
+        IpAddr::V4(Ipv4Addr::new(192, 168, 2, 0)),
+        PeerHost::new(None, true)
+    ));
+}
+code end

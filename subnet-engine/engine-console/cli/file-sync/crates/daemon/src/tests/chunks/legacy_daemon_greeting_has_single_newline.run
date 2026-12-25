@@ -1,0 +1,25 @@
+title start
+kind: default
+name: legacy daemon greeting has single newline (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/legacy_daemon_greeting_has_single_newline.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/legacy_daemon_greeting_has_single_newline.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: legacy_daemon_greeting_has_single_newline.rs
+#[test]
+fn legacy_daemon_greeting_has_single_newline() {
+    let greeting = legacy_daemon_greeting();
+
+    // Greeting should end with exactly one newline
+    assert!(greeting.ends_with('\n'));
+    assert!(
+        !greeting.ends_with("\n\n"),
+        "should not have double newline"
+    );
+
+    // The newline should be at the very end
+    let newline_count = greeting.matches('\n').count();
+    assert_eq!(newline_count, 1, "should have exactly one newline");
+}
+code end

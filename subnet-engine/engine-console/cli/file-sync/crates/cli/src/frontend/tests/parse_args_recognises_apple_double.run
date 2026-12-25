@@ -1,0 +1,37 @@
+title start
+kind: default
+name: parse args recognises apple double (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_apple_double.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_apple_double.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_apple_double.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_recognises_apple_double_skip_flag() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--apple-double-skip"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert!(parsed.apple_double_skip);
+}
+
+#[test]
+fn parse_args_apple_double_skip_defaults_off() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert!(!parsed.apple_double_skip);
+}
+code end

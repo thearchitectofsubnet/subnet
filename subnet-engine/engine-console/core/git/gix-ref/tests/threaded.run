@@ -1,0 +1,16 @@
+title start
+kind: default
+name: threaded (subnet-engine/engine-console/core/git/gix-ref/tests/threaded.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-ref/tests/threaded.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: threaded.rs
+#[test]
+fn is_send_and_sync() {
+    fn assert_send_sync<T: Send + Sync>() {}
+    assert_send_sync::<gix_ref::file::Store>();
+    assert_send_sync::<gix_ref::file::iter::LooseThenPacked<'_, '_>>();
+}
+code end

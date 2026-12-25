@@ -1,0 +1,36 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/platform/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+c_types.run - converted from c_types.rs
+daemonize.run - converted from daemonize.rs
+env.run - converted from env.rs
+error.run - converted from error.rs
+fd_pass.run - converted from fd_pass.rs
+group.run - converted from group.rs
+lib.run - converted from lib.rs
+local_time.run - converted from local_time.rs
+locale.run - converted from locale.rs
+memory.run - converted from memory.rs
+name_resolution.run - converted from name_resolution.rs
+net_interface.run - converted from net_interface.rs
+netgroup.run - converted from netgroup.rs
+peer_name.run - converted from peer_name.rs
+priority.run - converted from priority.rs
+privilege.run - converted from privilege.rs
+process.run - converted from process.rs
+resource.run - converted from resource.rs
+seccomp.run - converted from seccomp.rs
+secrets.run - converted from secrets.rs
+session_fork.run - converted from session_fork.rs
+session_process.run - converted from session_process.rs
+signal.run - converted from signal.rs
+user_db.run - converted from user_db.rs
+user_switch.run - converted from user_switch.rs
+windows_gnu_eh.run - converted from windows_gnu_eh.rs
+windows_service.run - converted from windows_service.rs
+list end

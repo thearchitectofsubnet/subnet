@@ -1,0 +1,37 @@
+title start
+kind: default
+name: clipboard utils (subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/compact_bar/clipboard_utils.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/compact_bar/clipboard_utils.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: clipboard_utils.rs
+use crate::compact_bar::LinePart;
+use zellij_tile::prelude::*;
+
+pub fn text_copied_hint(copy_destination: CopyDestination) -> LinePart {
+    let hint = match copy_destination {
+        CopyDestination::Command => "Text piped to external command",
+        #[cfg(not(target_os = "macos"))]
+        CopyDestination::Primary => "Text copied to system primary selection",
+        #[cfg(target_os = "macos")]
+        CopyDestination::Primary => "Text copied to system clipboard",
+        CopyDestination::System => "Text copied to system clipboard",
+    };
+    LinePart {
+        part: serialize_text(&Text::from(hint).color_range(2, ..).opaque()),
+        len: hint.len(),
+        tab_index: None,
+    }
+}
+
+pub fn system_clipboard_error() -> LinePart {
+    let hint = " Error using the system clipboard.";
+    LinePart {
+        part: serialize_text(&Text::from(hint).color_range(2, ..).opaque()),
+        len: hint.len(),
+        tab_index: None,
+    }
+}
+code end

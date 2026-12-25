@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/app/policy
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+engine.run - converted from engine.rs
+mod.run - converted from mod.rs
+model.run - converted from model.rs
+route.run - converted from route.rs
+state.run - converted from state.rs
+list end

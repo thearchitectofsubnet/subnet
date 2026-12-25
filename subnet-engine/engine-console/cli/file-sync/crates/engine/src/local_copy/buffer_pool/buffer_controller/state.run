@@ -1,0 +1,26 @@
+title start
+kind: default
+name: state (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/state.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/state.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: state.rs
+//! Mutable PID state guarded by a single mutex.
+
+use std::time::Instant;
+
+/// Inner mutable state guarded by a single mutex.
+///
+/// Contains the integrator, the previous error sample, and the timestamp of
+/// the previous sample. A single mutex is used because all three values are
+/// updated atomically on every call to
+/// [`AdaptiveBufferController::observe`](super::controller::AdaptiveBufferController::observe).
+#[derive(Debug, Default)]
+pub(super) struct ControllerState {
+    pub(super) integral: f64,
+    pub(super) prev_error: f64,
+    pub(super) prev_sample_at: Option<Instant>,
+}
+code end

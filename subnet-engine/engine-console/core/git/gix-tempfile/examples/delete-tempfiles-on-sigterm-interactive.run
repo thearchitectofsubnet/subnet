@@ -1,0 +1,34 @@
+title start
+kind: default
+name: delete-tempfiles-on-sigterm-interactive (subnet-engine/engine-console/core/git/gix-tempfile/examples/delete-tempfiles-on-sigterm-interactive.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-tempfile/examples/delete-tempfiles-on-sigterm-interactive.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: delete-tempfiles-on-sigterm-interactive.rs
+#[cfg(not(feature = "signals"))]
+fn main() {
+    panic!("The `signals` feature needs to be set to compile this example");
+}
+
+#[cfg(feature = "signals")]
+fn main() -> std::io::Result<()> {
+    use std::path::PathBuf;
+
+    use gix_tempfile::{AutoRemove, ContainingDirectory};
+
+    gix_tempfile::signal::setup(Default::default());
+    let filepath = PathBuf::new().join("writable-tempfile.ext");
+    let markerpath = PathBuf::new().join("marker.ext");
+    let _tempfile = gix_tempfile::writable_at(&filepath, ContainingDirectory::Exists, AutoRemove::Tempfile)?;
+    let _markerfile = gix_tempfile::mark_at(&markerpath, ContainingDirectory::Exists, AutoRemove::Tempfile)?;
+    eprintln!(
+        "Observe the tempfiles at {} and {} and hit Ctrl+C to see it vanish. I will go to sleep now…",
+        filepath.display(),
+        markerpath.display()
+    );
+    std::thread::sleep(std::time::Duration::from_hours(8));
+    Ok(())
+}
+code end

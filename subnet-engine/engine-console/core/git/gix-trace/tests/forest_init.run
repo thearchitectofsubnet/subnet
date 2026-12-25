@@ -1,0 +1,26 @@
+title start
+kind: default
+name: forest init (subnet-engine/engine-console/core/git/gix-trace/tests/forest_init.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-trace/tests/forest_init.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: forest_init.rs
+#![cfg(feature = "forest")]
+
+// Keep global initialization in its own test executable: the subscriber cannot be reset.
+#[test]
+fn repeated_initialization_returns_errors() -> gix_error::TestResult {
+    gix_trace::forest::init()?;
+    assert!(
+        gix_trace::forest::init().is_err(),
+        "installing a second global forest subscriber returns an error instead of panicking"
+    );
+    assert!(
+        gix_trace::forest::test_init().is_err(),
+        "the test initializer also leaves the existing global subscriber installed"
+    );
+    Ok(())
+}
+code end

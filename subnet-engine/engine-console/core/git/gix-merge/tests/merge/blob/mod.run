@@ -1,0 +1,28 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gix-merge/tests/merge/blob/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-merge/tests/merge/blob/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod builtin_driver;
+mod pipeline;
+mod platform;
+
+mod util {
+    use gix_object::Write;
+
+    pub type ObjectDb = gix_odb::memory::Proxy<gix_object::find::Never>;
+
+    pub fn object_db() -> ObjectDb {
+        gix_odb::memory::Proxy::new(gix_object::find::Never, gix_hash::Kind::Sha1)
+    }
+
+    /// Insert `data` and return its hash. That can be used to find it again.
+    pub fn insert(db: &ObjectDb, data: &str) -> gix_error::Result<gix_hash::ObjectId> {
+        db.write_buf(gix_object::Kind::Blob, data.as_bytes())
+    }
+}
+code end

@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+build.run - converted from build.rs
+commands.run - converted from commands.rs
+double_click.run - converted from double_click.rs
+lib.run - converted from lib.rs
+macos_app.run - converted from macos_app.rs
+main.run - converted from main.rs
+list end

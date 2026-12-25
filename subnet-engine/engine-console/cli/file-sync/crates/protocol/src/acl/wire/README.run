@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+encoding.run - converted from encoding.rs
+mod.run - converted from mod.rs
+recv.run - converted from recv.rs
+send.run - converted from send.rs
+tests.run - converted from tests.rs
+types.run - converted from types.rs
+list end

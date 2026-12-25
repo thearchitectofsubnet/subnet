@@ -1,0 +1,23 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/metadata/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/metadata/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Metadata preservation setters, accessors, and privilege helpers for
+//! [`LocalCopyOptions`](super::types::LocalCopyOptions).
+//!
+//! Setter methods consume `self` and return a modified instance for fluent
+//! configuration chains. Accessor methods borrow `&self` and return the
+//! current value. The split follows the single-responsibility pattern used
+//! throughout the options module hierarchy.
+
+mod accessors;
+mod setters;
+
+#[cfg(test)]
+mod tests;
+code end

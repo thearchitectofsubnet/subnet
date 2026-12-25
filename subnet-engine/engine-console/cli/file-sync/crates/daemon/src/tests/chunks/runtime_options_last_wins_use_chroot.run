@@ -1,0 +1,34 @@
+title start
+kind: default
+name: runtime options last wins use chroot (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_use_chroot.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_use_chroot.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_last_wins_use_chroot.rs
+/// A `use chroot` directive repeated inside one module section keeps its last
+/// value instead of failing the load.
+///
+/// upstream: loadparm.c:498-592 do_parameter() has no duplicate check, so
+/// rsync 3.5.1 starts and serves the module with `use chroot = no`.
+#[test]
+fn runtime_options_last_wins_use_chroot() {
+    let mut file = NamedTempFile::new().expect("config file");
+    writeln!(
+        file,
+        "[docs]\npath = /srv/docs\nuse chroot = yes\nuse chroot = no\n",
+    )
+    .expect("write config");
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--config"),
+        file.path().as_os_str().to_os_string(),
+    ])
+    .expect("repeated use chroot is accepted");
+
+    let modules = options.modules();
+    assert_eq!(modules.len(), 1);
+    assert!(!modules[0].use_chroot());
+}
+code end

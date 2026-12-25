@@ -1,0 +1,25 @@
+title start
+kind: default
+name: time (subnet-engine/engine-console/core/git/gix-index/tests/index/entry/time.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-index/tests/index/entry/time.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: time.rs
+use std::time::SystemTime;
+
+use gix_index::entry;
+
+#[test]
+fn conversion_roundtrip() {
+    for sample in [entry::stat::Time::default(), entry::stat::Time { secs: 42, nsecs: 100 }] {
+        let other: SystemTime = sample.into();
+        let new_sample: entry::stat::Time = other.try_into().unwrap();
+        assert_eq!(
+            new_sample, sample,
+            "sample is still the same after conversion to system-time and back"
+        );
+    }
+}
+code end

@@ -1,0 +1,30 @@
+title start
+kind: default
+name: run daemon rejects unknown argument (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_unknown_argument.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_unknown_argument.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: run_daemon_rejects_unknown_argument.rs
+#[test]
+fn run_daemon_rejects_unknown_argument() {
+    let config = DaemonConfig::builder()
+        .disable_default_paths()
+        .arguments([OsString::from("--unknown")])
+        .build();
+
+    let error = run_daemon(config).expect_err("unknown argument should fail");
+    assert_eq!(error.exit_code(), FEATURE_UNAVAILABLE_EXIT_CODE);
+    // The cause line is a preamble printed before the trailer (options.c:1576).
+    let rendered = error.to_string();
+    assert!(
+        rendered.contains("unknown option"),
+        "diagnostic should classify unknown daemon flags"
+    );
+    assert!(
+        rendered.contains("--help"),
+        "diagnostic should point operators to the help output"
+    );
+}
+code end

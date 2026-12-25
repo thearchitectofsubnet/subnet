@@ -1,0 +1,38 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+block_stats_goodbye.run - converted from block_stats_goodbye.rs
+create_specials.run - converted from create_specials.rs
+daemon_log_sink.run - converted from daemon_log_sink.rs
+delta_apply.run - converted from delta_apply.rs
+dest_parent_swap.run - converted from dest_parent_swap.rs
+dry_run_pre29.run - converted from dry_run_pre29.rs
+existence_gate.run - converted from existence_gate.rs
+generator_keepalive.run - converted from generator_keepalive.rs
+hard_links.run - converted from hard_links.rs
+incremental_flist_banner.run - converted from incremental_flist_banner.rs
+mod.run - converted from mod.rs
+mode_dispatch.run - converted from mode_dispatch.rs
+munge_symlinks.run - converted from munge_symlinks.rs
+network_failure_settles_disk_results.run - converted from network_failure_settles_disk_results.rs
+partial_resume.run - converted from partial_resume.rs
+post_decision_name_emission.run - converted from post_decision_name_emission.rs
+push_metadata_itemize.run - converted from push_metadata_itemize.rs
+ranged_post_passes.run - converted from ranged_post_passes.rs
+replay_basis.run - converted from replay_basis.rs
+sanitize_symlink_targets.run - converted from sanitize_symlink_targets.rs
+sender_stats.run - converted from sender_stats.rs
+skipped_non_regular_notice.run - converted from skipped_non_regular_notice.rs
+support.run - converted from support.rs
+symlinks_and_devices.run - converted from symlinks_and_devices.rs
+verbose_dir_names.run - converted from verbose_dir_names.rs
+windows_receiver_symlinks.run - converted from windows_receiver_symlinks.rs
+windows_special_skip.run - converted from windows_special_skip.rs
+xattr_filter.run - converted from xattr_filter.rs
+xattr_root_namespace.run - converted from xattr_root_namespace.rs
+list end

@@ -1,0 +1,41 @@
+title start
+kind: default
+name: lib (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-tile-utils/src/lib.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-tile-utils/src/lib.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: lib.rs
+#[macro_export]
+macro_rules! rgb {
+    ($a:expr) => {
+        ansi_term::Color::Rgb($a.0, $a.1, $a.2)
+    };
+}
+
+#[macro_export]
+macro_rules! palette_match {
+    ($palette_color:expr) => {
+        match $palette_color {
+            PaletteColor::Rgb((r, g, b)) => RGB(r, g, b),
+            PaletteColor::EightBit(color) => Fixed(color),
+        }
+    };
+}
+
+#[macro_export]
+macro_rules! style {
+    ($fg:expr, $bg:expr) => {
+        ansi_term::Style::new()
+            .fg(match $fg {
+                PaletteColor::Rgb((r, g, b)) => ansi_term::Color::RGB(r, g, b),
+                PaletteColor::EightBit(color) => ansi_term::Color::Fixed(color),
+            })
+            .on(match $bg {
+                PaletteColor::Rgb((r, g, b)) => ansi_term::Color::RGB(r, g, b),
+                PaletteColor::EightBit(color) => ansi_term::Color::Fixed(color),
+            })
+    };
+}
+code end

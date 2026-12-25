@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src/apply
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+ownership.run - converted from ownership.rs
+permissions.run - converted from permissions.rs
+platform_warn.run - converted from platform_warn.rs
+tests.run - converted from tests.rs
+timestamps.run - converted from timestamps.rs
+list end

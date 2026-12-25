@@ -1,0 +1,33 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acl_diff.run - converted from acl_diff.rs
+acl_idmap.run - converted from acl_idmap.rs
+acl_noop.run - converted from acl_noop.rs
+acl_stub.run - converted from acl_stub.rs
+copy_as.run - converted from copy_as.rs
+dest_pin.run - converted from dest_pin.rs
+device_size.run - converted from device_size.rs
+error.run - converted from error.rs
+fake_super.run - converted from fake_super.rs
+fake_super_link.run - converted from fake_super_link.rs
+identity.run - converted from identity.rs
+lib.run - converted from lib.rs
+mapping_win.run - converted from mapping_win.rs
+modify_window.run - converted from modify_window.rs
+nfsv4_acl.run - converted from nfsv4_acl.rs
+nfsv4_acl_stub.run - converted from nfsv4_acl_stub.rs
+special.run - converted from special.rs
+stat_cache.run - converted from stat_cache.rs
+symlink_munge.run - converted from symlink_munge.rs
+xattr.run - converted from xattr.rs
+xattr_send.run - converted from xattr_send.rs
+xattr_stub.run - converted from xattr_stub.rs
+xattr_unix.run - converted from xattr_unix.rs
+xattr_windows.run - converted from xattr_windows.rs
+list end

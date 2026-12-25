@@ -1,0 +1,99 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acl_fd.run - converted from acl_fd.rs
+alternate_streams.run - converted from alternate_streams.rs
+cached_sort.run - converted from cached_sort.rs
+checked_close.run - converted from checked_close.rs
+clone_file_range.run - converted from clone_file_range.rs
+commit_failure.run - converted from commit_failure.rs
+confined_fallback.run - converted from confined_fallback.rs
+confined_open.run - converted from confined_open.rs
+confined_readdir.run - converted from confined_readdir.rs
+confinement.run - converted from confinement.rs
+container.run - converted from container.rs
+copy_basis_range.run - converted from copy_basis_range.rs
+copy_file_ex.run - converted from copy_file_ex.rs
+copy_file_range.run - converted from copy_file_range.rs
+destination_at.run - converted from destination_at.rs
+device_size.run - converted from device_size.rs
+dontcache_writer.run - converted from dontcache_writer.rs
+entry_metadata.run - converted from entry_metadata.rs
+errno.run - converted from errno.rs
+ewma.run - converted from ewma.rs
+file_times.run - converted from file_times.rs
+files_from_walk.run - converted from files_from_walk.rs
+guard_page.run - converted from guard_page.rs
+heap_stats.run - converted from heap_stats.rs
+held_dir.run - converted from held_dir.rs
+inplace_open.run - converted from inplace_open.rs
+io_uring_common.run - converted from io_uring_common.rs
+io_uring_depth.run - converted from io_uring_depth.rs
+io_uring_ops.run - converted from io_uring_ops.rs
+kernel_version.run - converted from kernel_version.rs
+kqueue_stub.run - converted from kqueue_stub.rs
+landlock.run - converted from landlock.rs
+landlock_stub.run - converted from landlock_stub.rs
+lib.run - converted from lib.rs
+libc_calls.run - converted from libc_calls.rs
+linux_capabilities.run - converted from linux_capabilities.rs
+lsm.run - converted from lsm.rs
+macos_io.run - converted from macos_io.rs
+mmap_reader.run - converted from mmap_reader.rs
+mmap_reader_stub.run - converted from mmap_reader_stub.rs
+net_reader.run - converted from net_reader.rs
+nofollow_open.run - converted from nofollow_open.rs
+open_flags.run - converted from open_flags.rs
+owner_walk.run - converted from owner_walk.rs
+page_aligned.run - converted from page_aligned.rs
+parallel.run - converted from parallel.rs
+path_limit.run - converted from path_limit.rs
+path_node.run - converted from path_node.rs
+physical_memory.run - converted from physical_memory.rs
+pinned_root.run - converted from pinned_root.rs
+policy.run - converted from policy.rs
+preallocate.run - converted from preallocate.rs
+punch_hole.run - converted from punch_hole.rs
+range_lock.run - converted from range_lock.rs
+readiness.run - converted from readiness.rs
+readonly_inplace.run - converted from readonly_inplace.rs
+refs_detect.run - converted from refs_detect.rs
+refusal_errno.run - converted from refusal_errno.rs
+reparse_point.run - converted from reparse_point.rs
+same_fs.run - converted from same_fs.rs
+secure_dir.run - converted from secure_dir.rs
+security_descriptor.run - converted from security_descriptor.rs
+send_zc_stats.run - converted from send_zc_stats.rs
+sendfile_macos.run - converted from sendfile_macos.rs
+socket_options.run - converted from socket_options.rs
+source_prefetch.run - converted from source_prefetch.rs
+source_roots.run - converted from source_roots.rs
+sparse_seek.run - converted from sparse_seek.rs
+sqpoll_basis.run - converted from sqpoll_basis.rs
+status.run - converted from status.rs
+statx.run - converted from statx.rs
+stdio_blocking.run - converted from stdio_blocking.rs
+stdio_shutdown.run - converted from stdio_shutdown.rs
+syncfs.run - converted from syncfs.rs
+syscall_batch.run - converted from syscall_batch.rs
+temp_file_strategy.run - converted from temp_file_strategy.rs
+test_seams.run - converted from test_seams.rs
+traits.run - converted from traits.rs
+transport.run - converted from transport.rs
+vmsplice_writer.run - converted from vmsplice_writer.rs
+walk_depth.run - converted from walk_depth.rs
+win_atomic_commit.run - converted from win_atomic_commit.rs
+win_path.run - converted from win_path.rs
+win_sparse.run - converted from win_sparse.rs
+win_symlink.run - converted from win_symlink.rs
+windows_chunked_reader.run - converted from windows_chunked_reader.rs
+windows_chunked_reader_stub.run - converted from windows_chunked_reader_stub.rs
+xattr.run - converted from xattr.rs
+xattr_macos.run - converted from xattr_macos.rs
+zero_detect.run - converted from zero_detect.rs
+list end

@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+checksum_variants_upstream_compat.run - converted from checksum_variants_upstream_compat.rs
+comprehensive_tests.run - converted from comprehensive_tests.rs
+md4_protocol_compat.run - converted from md4_protocol_compat.rs
+md4_tests.run - converted from md4_tests.rs
+md5_tests.run - converted from md5_tests.rs
+rolling_signed_byte_regression.run - converted from rolling_signed_byte_regression.rs
+rolling_simd_parity.run - converted from rolling_simd_parity.rs
+rsync_rolling_compat.run - converted from rsync_rolling_compat.rs
+simd_audit_guard_page.run - converted from simd_audit_guard_page.rs
+simd_override.run - converted from simd_override.rs
+xxh3_128_tests.run - converted from xxh3_128_tests.rs
+xxh64_tests.run - converted from xxh64_tests.rs
+list end

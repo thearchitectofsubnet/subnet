@@ -1,0 +1,23 @@
+title start
+kind: default
+name: encoding (subnet-engine/engine-console/core/git/gix-filter/src/worktree/encoding.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-filter/src/worktree/encoding.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: encoding.rs
+use bstr::BStr;
+use gix_encoding::Encoding;
+use gix_error::{OptionExt, Result};
+
+/// Try to produce a new `Encoding` for `label` or report an error if it is not known.
+///
+/// Byte-order mark requirements are checked when converting worktree content to Git.
+pub fn for_label<'a>(label: impl Into<&'a BStr>) -> Result<Encoding> {
+    let label = label.into();
+    let enc = Encoding::for_label(label.as_ref())
+        .ok_or_raise(|| gix_error::message!("An encoding named '{label}' is not known").validation())?;
+    Ok(enc)
+}
+code end

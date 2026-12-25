@@ -1,0 +1,48 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/test-support/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+capture_rsh.run - converted from capture_rsh.rs
+daemon_pull_every_operand.run - converted from daemon_pull_every_operand.rs
+daemon_push_only_write_batch.run - converted from daemon_push_only_write_batch.rs
+deadline_drain.run - converted from deadline_drain.rs
+delete_delay_limits.run - converted from delete_delay_limits.rs
+delete_excluded_rule_order.run - converted from delete_excluded_rule_order.rs
+delete_missing_args_relative.run - converted from delete_missing_args_relative.rs
+dest_root_get_local_name.run - converted from dest_root_get_local_name.rs
+dir_diff.run - converted from dir_diff.rs
+exclude_wild3_backslash_stem.run - converted from exclude_wild3_backslash_stem.rs
+files_from_iconv_implied.run - converted from files_from_iconv_implied.rs
+files_from_stdin_remote_pull.run - converted from files_from_stdin_remote_pull.rs
+files_from_trailing_backslash.run - converted from files_from_trailing_backslash.rs
+flist_invalid_parent.run - converted from flist_invalid_parent.rs
+hard_link_follower_records_do_not_stall.run - converted from hard_link_follower_records_do_not_stall.rs
+implied_include_filter_trace.run - converted from implied_include_filter_trace.rs
+lazy_flist_daemon_past_max.run - converted from lazy_flist_daemon_past_max.rs
+lazy_flist_io_error_trailer.run - converted from lazy_flist_io_error_trailer.rs
+local_copy_default_perms_dir_name.run - converted from local_copy_default_perms_dir_name.rs
+lsh_stub.run - converted from lsh_stub.rs
+read_only_module_source_removal.run - converted from read_only_module_source_removal.rs
+reap_on_drop.run - converted from reap_on_drop.rs
+receiver_write_failure.run - converted from receiver_write_failure.rs
+remove_source_generator_success.run - converted from remove_source_generator_success.rs
+require_tool_compat.run - converted from require_tool_compat.rs
+server_first_keepalive.run - converted from server_first_keepalive.rs
+server_flagless_argv.run - converted from server_flagless_argv.rs
+server_message_route.run - converted from server_message_route.rs
+server_receiver_forwards_peer_info.run - converted from server_receiver_forwards_peer_info.rs
+server_signal.run - converted from server_signal.rs
+signal_stops_blocked_transfer.run - converted from signal_stops_blocked_transfer.rs
+temp_paths.run - converted from temp_paths.rs
+tmp_runner.run - converted from tmp_runner.rs
+upstream_delta_token_parity.run - converted from upstream_delta_token_parity.rs
+upstream_flist_checksum_parity.run - converted from upstream_flist_checksum_parity.rs
+wire_transcript_byte_neutrality.run - converted from wire_transcript_byte_neutrality.rs
+wire_transcript_daemon_byte_neutrality.run - converted from wire_transcript_daemon_byte_neutrality.rs
+wire_transcript_lazy_flist_matrix.run - converted from wire_transcript_lazy_flist_matrix.rs
+wire_transcript_pull_byte_neutrality.run - converted from wire_transcript_pull_byte_neutrality.rs
+list end

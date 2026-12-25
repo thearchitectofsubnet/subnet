@@ -1,0 +1,13 @@
+title start
+kind: default
+name: platform windows (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/app/desktop/platform_windows.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/app/desktop/platform_windows.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: platform_windows.rs
+pub fn wide(text: &str) -> Vec<u16> {
+    text.encode_utf16().chain(std::iter::once(0)).collect()
+}
+code end

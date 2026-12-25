@@ -1,0 +1,28 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Concrete task implementations for xtask commands.
+
+mod common;
+mod docs;
+mod package;
+mod preflight;
+mod release;
+mod sbom;
+mod test;
+
+#[allow(unused_imports)]
+pub use common::*;
+pub use docs::*;
+pub use package::*;
+pub use preflight::*;
+pub use release::*;
+pub use sbom::*;
+pub use test::*;
+code end

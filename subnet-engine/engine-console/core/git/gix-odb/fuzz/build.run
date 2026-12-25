@@ -1,0 +1,29 @@
+title start
+kind: default
+name: build (subnet-engine/engine-console/core/git/gix-odb/fuzz/build.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-odb/fuzz/build.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: build.rs
+use std::{env, fs::File, path::PathBuf};
+
+fn main() -> gix_testtools::Result {
+    println!("cargo::rerun-if-changed=../tests/fixtures/make_odb_scenarios.sh");
+    let output = PathBuf::from(env::var_os("OUT_DIR").expect("Cargo provides a build output directory"));
+    let fixture = gix_testtools::tempfile::tempdir()?;
+    gix_testtools::invoke_bash(
+        fixture.path(),
+        concat!(
+            "export GIT_DEFAULT_HASH=sha256\n",
+            include_str!("../tests/fixtures/make_odb_scenarios.sh")
+        ),
+    );
+    gix_testtools::write_fixture_tar(
+        fixture.path(),
+        File::create(output.join("make_odb_scenarios_sha256.tar"))?,
+    )?;
+    Ok(())
+}
+code end

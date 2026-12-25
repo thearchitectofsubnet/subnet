@@ -1,0 +1,28 @@
+title start
+kind: default
+name: session link (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-server/src/session_link.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-server/src/session_link.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: session_link.rs
+pub use zellij_utils::session_link::*;
+
+pub fn local_session_attention(
+    senders: &crate::thread_bus::ThreadSenders,
+    include_command_text: bool,
+) -> zellij_utils::attention::SessionAttention {
+    let (response_sender, response_receiver) = crossbeam::channel::bounded(1);
+    let sent = senders.send_to_screen(crate::screen::ScreenInstruction::GetSessionAttention {
+        include_command_text,
+        response_channel: response_sender,
+    });
+    if sent.is_err() {
+        return zellij_utils::attention::SessionAttention::default();
+    }
+    response_receiver
+        .recv_timeout(zellij_utils::session_link::LOCAL_ANSWER_TIMEOUT)
+        .unwrap_or_default()
+}
+code end

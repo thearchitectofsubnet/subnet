@@ -1,0 +1,36 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/deletion/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/deletion/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Deletion decision logic for rsync --delete variants.
+//!
+//! Determines which destination entries are extraneous (not present in the
+//! source) and whether they should be deleted. `should_delete_entry` checks:
+//!
+//! - whether deletion is enabled,
+//! - the `--max-delete=NUM` limit,
+//! - membership in the source entry list,
+//! - a caller-supplied filter predicate.
+//!
+//! `DeletionContext` also carries the `--delete-excluded`, `--force` and
+//! `--dry-run` settings; acting on them is left to the caller.
+//!
+//! Deletion timing (`--delete-before`, `--delete-during`, `--delete-after`,
+//! `--delete-delay`) is represented by the `DeleteTiming` enum and handled
+//! by the caller.
+
+mod strategy;
+
+pub use strategy::{
+    DeletionContext, DeletionError, DeletionResult, build_keep_set, is_extraneous_entry,
+    should_delete_entry,
+};
+
+#[cfg(test)]
+mod tests;
+code end

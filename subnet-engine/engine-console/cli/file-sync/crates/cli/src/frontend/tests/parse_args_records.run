@@ -1,0 +1,25 @@
+title start
+kind: default
+name: parse args records (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_records.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_records.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_records.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_records_compress_level_value() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--compress-level=5"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.compress_level, Some(OsString::from("5")));
+}
+code end

@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_options
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+accessors.run - converted from accessors.rs
+config.run - converted from config.rs
+parsing.run - converted from parsing.rs
+quic_identity.run - converted from quic_identity.rs
+resolve.run - converted from resolve.rs
+setters.run - converted from setters.rs
+tests.run - converted from tests.rs
+types.run - converted from types.rs
+list end

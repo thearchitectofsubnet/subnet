@@ -1,0 +1,12 @@
+title start
+kind: default
+name: arrow (subnet-engine/engine-console/core/git/gix-filter/examples/arrow.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-filter/examples/arrow.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: arrow.rs
+// Preserve the example interface for other workspace tests while keeping one helper implementation.
+include!("../tests/helpers/arrow.rs");
+code end

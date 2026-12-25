@@ -1,0 +1,20 @@
+title start
+kind: default
+name: ein (subnet-engine/engine-console/core/git/src/ein.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/src/ein.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: ein.rs
+#![deny(unsafe_code)]
+
+use gix::Result;
+
+fn main() -> Result<()> {
+    gitoxide::porcelain::main()
+}
+
+#[cfg(not(feature = "pretty-cli"))]
+compile_error!("Please set 'pretty-cli' feature flag");
+code end

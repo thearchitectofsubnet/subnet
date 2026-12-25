@@ -1,0 +1,28 @@
+title start
+kind: default
+name: runtime options rejects invalid max connections (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_invalid_max_connections.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_invalid_max_connections.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_rejects_invalid_max_connections.rs
+#[test]
+fn runtime_options_max_connections_atoi_leniency() {
+    // upstream: loadparm.c:550-551 - `max connections` is P_INTEGER, parsed
+    // with atoi(), so a non-numeric value yields 0 (unlimited), not an error.
+    let mut file = NamedTempFile::new().expect("config file");
+    writeln!(file, "[docs]\npath = /srv/docs\nmax connections = nope\n").expect("write config");
+
+    let options = RuntimeOptions::parse(&[
+        OsString::from("--config"),
+        file.path().as_os_str().to_os_string(),
+    ])
+    .expect("atoi-lenient max connections must not abort the load");
+
+    assert_eq!(
+        options.modules()[0].max_connections(),
+        MaxConnections::Unlimited
+    );
+}
+code end

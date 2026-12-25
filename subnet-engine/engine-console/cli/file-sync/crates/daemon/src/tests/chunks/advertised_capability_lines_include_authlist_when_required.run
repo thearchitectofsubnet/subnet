@@ -1,0 +1,24 @@
+title start
+kind: default
+name: advertised capability lines include authlist when required (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/advertised_capability_lines_include_authlist_when_required.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/advertised_capability_lines_include_authlist_when_required.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: advertised_capability_lines_include_authlist_when_required.rs
+#[test]
+fn advertised_capability_lines_include_authlist_when_required() {
+    let mut definition = base_module("secure");
+    definition
+        .auth_users
+        .push(AuthUser::new(String::from("alice")));
+    definition.secrets_file = Some(PathBuf::from("secrets.txt"));
+    let module = ModuleRuntime::from(definition);
+
+    assert_eq!(
+        advertised_capability_lines(&[module]),
+        vec![String::from("modules authlist")]
+    );
+}
+code end

@@ -1,0 +1,25 @@
+title start
+kind: default
+name: long (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/long.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/long.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: long.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn long_archive_flag_is_parsed() {
+    let parsed = super::parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--archive"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse succeeds");
+
+    assert!(parsed.archive);
+}
+code end

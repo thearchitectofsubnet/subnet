@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-imara-diff/fuzz/fuzz_targets
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+comprehensive_diff.run - converted from comprehensive_diff.rs
+diff_compute_with.run - converted from diff_compute_with.rs
+postprocess_heuristics.run - converted from postprocess_heuristics.rs
+unified_diff_printer.run - converted from unified_diff_printer.rs
+list end

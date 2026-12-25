@@ -1,0 +1,30 @@
+title start
+kind: default
+name: setup (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer/setup.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer/setup.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: setup.rs
+//! Common transfer setup shared by every receiver entry point.
+//!
+//! `setup_transfer` activates input multiplex, reads the filter list, receives
+//! the (possibly incremental) file list, sanitizes paths, and builds the
+//! `PipelineSetup` used by `run_pipelined` and
+//! `run_pipelined_incremental`. Filter-list wire parsing lives alongside it in
+//! `parse_wire_filters_for_receiver`.
+
+mod context;
+mod wire_filters;
+
+pub(in crate::receiver) use wire_filters::{
+    dir_merge_config_from_wire, parse_wire_filters_for_receiver,
+};
+
+#[cfg(unix)]
+mod sandbox;
+
+#[cfg(test)]
+mod tests;
+code end

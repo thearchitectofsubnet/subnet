@@ -1,0 +1,51 @@
+title start
+kind: default
+name: parse args recognises append (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_append.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_append.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_append.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_recognises_append_flags() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--append"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.append, Some(true));
+    assert!(!parsed.append_verify);
+
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--no-append"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.append, Some(false));
+    assert!(!parsed.append_verify);
+}
+
+#[test]
+fn parse_args_recognises_append_verify_flag() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--append-verify"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.append, Some(true));
+    assert!(parsed.append_verify);
+}
+code end

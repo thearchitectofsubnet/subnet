@@ -1,0 +1,21 @@
+title start
+kind: default
+name: module definition hostname wildcard handles multiple asterisks (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_wildcard_handles_multiple_asterisks.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_wildcard_handles_multiple_asterisks.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: module_definition_hostname_wildcard_handles_multiple_asterisks.rs
+#[test]
+fn module_definition_hostname_wildcard_handles_multiple_asterisks() {
+    let module = module_with_host_patterns(&["*build*node*.example.com"], &[]);
+    let peer = IpAddr::V4(Ipv4Addr::LOCALHOST);
+    assert!(module.permits(
+        peer,
+        PeerHost::new(Some("fastbuild-node1.example.com"), true)
+    ));
+    assert!(module.permits(peer, PeerHost::new(Some("build-node.example.com"), true)));
+    assert!(!module.permits(peer, PeerHost::new(Some("build.example.org"), true)));
+}
+code end

@@ -1,0 +1,25 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+algorithms.run - converted from algorithms.rs
+auth.run - converted from auth.rs
+cipher.run - converted from cipher.rs
+config.run - converted from config.rs
+connect.run - converted from connect.rs
+connect_failure_oracle.run - converted from connect_failure_oracle.rs
+error.run - converted from error.rs
+handler.run - converted from handler.rs
+mod.run - converted from mod.rs
+proxy.run - converted from proxy.rs
+resolve.run - converted from resolve.rs
+ssh_config.run - converted from ssh_config.rs
+ssh_config_differential.run - converted from ssh_config_differential.rs
+sync_bridge.run - converted from sync_bridge.rs
+token_expand.run - converted from token_expand.rs
+types.run - converted from types.rs
+list end

@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gitoxide-core/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+discover.run - converted from discover.rs
+lib.run - converted from lib.rs
+mailmap.run - converted from mailmap.rs
+net.run - converted from net.rs
+notify.run - converted from notify.rs
+organize.run - converted from organize.rs
+remote.run - converted from remote.rs
+trace.run - converted from trace.rs
+list end

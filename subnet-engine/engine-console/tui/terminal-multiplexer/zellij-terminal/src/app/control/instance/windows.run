@@ -1,0 +1,29 @@
+title start
+kind: default
+name: windows (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/app/control/instance/windows.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/app/control/instance/windows.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: windows.rs
+use std::path::Path;
+
+use crate::app::control::instance::Handler;
+
+pub struct Guard;
+
+impl Guard {
+    pub fn new(_control: &Path) -> Self {
+        Guard
+    }
+
+    pub fn start(&self, _control: &Path, _handle: Handler) -> std::io::Result<()> {
+        Ok(())
+    }
+
+    pub fn release(&self, control: &Path) {
+        let _ = std::fs::remove_file(control);
+    }
+}
+code end

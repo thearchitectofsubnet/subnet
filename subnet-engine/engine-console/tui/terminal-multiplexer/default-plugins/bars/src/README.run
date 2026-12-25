@@ -1,0 +1,22 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+click_actions.run - converted from click_actions.rs
+double_click.run - converted from double_click.rs
+keybinds.run - converted from keybinds.rs
+main.run - converted from main.rs
+mode_hints.run - converted from mode_hints.rs
+mux.run - converted from mux.rs
+mux_bar.run - converted from mux_bar.rs
+mux_box.run - converted from mux_box.rs
+mux_menu.run - converted from mux_menu.rs
+session_indicator.run - converted from session_indicator.rs
+tab_drag.run - converted from tab_drag.rs
+tab_marker.run - converted from tab_marker.rs
+timers.run - converted from timers.rs
+list end

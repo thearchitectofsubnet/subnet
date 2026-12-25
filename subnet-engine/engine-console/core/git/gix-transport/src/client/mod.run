@@ -1,0 +1,33 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gix-transport/src/client/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-transport/src/client/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+///
+#[cfg(feature = "async-client")]
+pub mod async_io;
+
+mod traits;
+pub use traits::TransportWithoutIO;
+
+///
+#[cfg(feature = "blocking-client")]
+pub mod blocking_io;
+
+///
+pub mod capabilities;
+#[doc(inline)]
+pub use capabilities::Capabilities;
+
+mod non_io_types;
+pub use gix_sec::identity::Credentials;
+pub use non_io_types::{AuthenticationRequired, Error, MessageKind, WriteMode};
+
+///
+#[cfg(any(feature = "blocking-client", feature = "async-client"))]
+pub mod git;
+code end

@@ -1,0 +1,32 @@
+title start
+kind: default
+name: runtime options last wins reverse lookup (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_reverse_lookup.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_reverse_lookup.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_last_wins_reverse_lookup.rs
+/// A `reverse lookup` directive repeated in the global section keeps its last
+/// value.
+///
+/// upstream: loadparm.c:498-592 do_parameter() assigns the BOOL slot
+/// unconditionally, so the second `no` wins over the first `yes`.
+#[test]
+fn runtime_options_last_wins_reverse_lookup() {
+    let dir = tempdir().expect("config dir");
+    let config_path = dir.path().join("rsyncd.conf");
+    fs::write(
+        &config_path,
+        "reverse lookup = yes\nreverse lookup = no\n[docs]\npath = /srv/docs\n",
+    )
+    .expect("write config");
+
+    let args = [
+        OsString::from("--config"),
+        config_path.as_os_str().to_os_string(),
+    ];
+    let options = RuntimeOptions::parse(&args).expect("repeated reverse lookup is accepted");
+    assert!(!options.reverse_lookup());
+}
+code end

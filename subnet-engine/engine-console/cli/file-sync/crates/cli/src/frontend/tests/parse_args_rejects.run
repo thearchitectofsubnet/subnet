@@ -1,0 +1,26 @@
+title start
+kind: default
+name: parse args rejects (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_rejects.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_rejects.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_rejects.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_rejects_invalid_checksum_choice() {
+    let error = match parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--checksum-choice=invalid"),
+    ]) {
+        Ok(_) => panic!("parse should fail"),
+        Err(error) => error,
+    };
+
+    assert_eq!(error.kind(), clap::error::ErrorKind::ValueValidation);
+    assert!(error.to_string().contains("unknown checksum name: invalid"));
+}
+code end

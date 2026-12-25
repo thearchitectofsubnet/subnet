@@ -1,0 +1,40 @@
+title start
+kind: default
+name: dirty (subnet-engine/engine-console/core/git/gitoxide-core/src/repository/dirty.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gitoxide-core/src/repository/dirty.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: dirty.rs
+use crate::OutputFormat;
+use gix::{
+    Result,
+    error::{ResultExt, bail},
+};
+
+pub enum Mode {
+    IsClean,
+    IsDirty,
+}
+
+pub fn check(repo: gix::Repository, mode: Mode, out: &mut dyn std::io::Write, format: OutputFormat) -> Result<()> {
+    if format != OutputFormat::Human {
+        bail!(gix::error::unsupported("JSON output isn't implemented yet"));
+    }
+    let is_dirty = repo.is_dirty()?;
+    let res = match (is_dirty, mode) {
+        (false, Mode::IsClean) => Ok("The repository is clean"),
+        (true, Mode::IsClean) => Err("The repository has changes"),
+        (false, Mode::IsDirty) => Err("The repository is clean"),
+        (true, Mode::IsDirty) => Ok("The repository has changes"),
+    };
+
+    let suffix = "(not counting untracked files)";
+    match res {
+        Ok(msg) => writeln!(out, "{msg} {suffix}").or_error()?,
+        Err(msg) => bail!("{msg} {suffix}".conflict()),
+    }
+    Ok(())
+}
+code end

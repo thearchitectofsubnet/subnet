@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/sections
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+connection_and_logging_options.run - converted from connection_and_logging_options.rs
+mod.run - converted from mod.rs
+transfer_behavior_options.run - converted from transfer_behavior_options.rs
+list end

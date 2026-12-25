@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-server/src/panes/tiled_panes/unit
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mock_pane.run - converted from mock_pane.rs
+pane_resizer_tests.run - converted from pane_resizer_tests.rs
+stacked_panes_tests.run - converted from stacked_panes_tests.rs
+list end

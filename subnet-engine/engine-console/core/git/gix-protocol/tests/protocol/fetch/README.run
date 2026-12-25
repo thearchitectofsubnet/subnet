@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-protocol/tests/protocol/fetch
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+_impl.run - converted from _impl.rs
+arguments.run - converted from arguments.rs
+mod.run - converted from mod.rs
+ref_map.run - converted from ref_map.rs
+response.run - converted from response.rs
+v1.run - converted from v1.rs
+v2.run - converted from v2.rs
+list end

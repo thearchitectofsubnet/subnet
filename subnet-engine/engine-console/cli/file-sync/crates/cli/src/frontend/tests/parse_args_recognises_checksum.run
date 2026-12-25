@@ -1,0 +1,25 @@
+title start
+kind: default
+name: parse args recognises checksum (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_checksum.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_checksum.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_checksum.rs
+use super::common::*;
+use super::*;
+
+#[test]
+fn parse_args_recognises_checksum_choice() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--checksum-choice=XXH128"),
+    ])
+    .expect("parse");
+
+    let expected = StrongChecksumChoice::parse("xxh128").expect("choice");
+    assert_eq!(parsed.checksum_choice, Some(expected));
+    assert_eq!(parsed.checksum_choice_arg, Some(OsString::from("xxh128")));
+}
+code end

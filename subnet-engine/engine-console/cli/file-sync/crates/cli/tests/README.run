@@ -1,0 +1,73 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+archive_flag_completeness.run - converted from archive_flag_completeness.rs
+archive_flag_ordering.run - converted from archive_flag_ordering.rs
+archive_mode.run - converted from archive_mode.rs
+argument_defaults_boolean.run - converted from argument_defaults_boolean.rs
+argument_defaults_special.run - converted from argument_defaults_special.rs
+argument_defaults_values.run - converted from argument_defaults_values.rs
+argument_errors.run - converted from argument_errors.rs
+backup_dir_unusual_values.run - converted from backup_dir_unusual_values.rs
+client_output_locale_escaping.run - converted from client_output_locale_escaping.rs
+client_stderr_control_byte_escaping.run - converted from client_stderr_control_byte_escaping.rs
+contimeout_daemon_only.run - converted from contimeout_daemon_only.rs
+daemon_module_change_dir.run - converted from daemon_module_change_dir.rs
+daemon_over_rsh_exit_status.run - converted from daemon_over_rsh_exit_status.rs
+daemon_over_rsh_log.run - converted from daemon_over_rsh_log.rs
+daemon_over_rsh_stderr.run - converted from daemon_over_rsh_stderr.rs
+delta_total_line_oracle.run - converted from delta_total_line_oracle.rs
+deprecated_option_aliases.run - converted from deprecated_option_aliases.rs
+dir_merge_x_modifier.run - converted from dir_merge_x_modifier.rs
+environment_variable_defaults.run - converted from environment_variable_defaults.rs
+excluded_operand_implied_dirs.run - converted from excluded_operand_implied_dirs.rs
+feature_propagation.run - converted from feature_propagation.rs
+files_from_iconv_protect_args.run - converted from files_from_iconv_protect_args.rs
+files_from_recursion_survives.run - converted from files_from_recursion_survives.rs
+filter_trailing_slash_wild3.run - converted from filter_trailing_slash_wild3.rs
+hard_links_devices_pairing.run - converted from hard_links_devices_pairing.rs
+inc_recurse_capability_gate.run - converted from inc_recurse_capability_gate.rs
+last_wins_option_pairs.run - converted from last_wins_option_pairs.rs
+links_copy_links_pairing.run - converted from links_copy_links_pairing.rs
+live_diagnostic_order.run - converted from live_diagnostic_order.rs
+local_delta_short_sum_redo.run - converted from local_delta_short_sum_redo.rs
+local_listing_order.run - converted from local_listing_order.rs
+local_vvv_role_traces.run - converted from local_vvv_role_traces.rs
+log_file_control_char_escape.run - converted from log_file_control_char_escape.rs
+lone_h_help.run - converted from lone_h_help.rs
+max_alloc_zero.run - converted from max_alloc_zero.rs
+mkpath_through_a_regular_file.run - converted from mkpath_through_a_regular_file.rs
+mutually_exclusive_options.run - converted from mutually_exclusive_options.rs
+option_combinations_delete.run - converted from option_combinations_delete.rs
+option_combinations_flags.run - converted from option_combinations_flags.rs
+option_precedence_tri_state.run - converted from option_precedence_tri_state.rs
+option_validation_parity.run - converted from option_validation_parity.rs
+output_parity.run - converted from output_parity.rs
+pipeline_debug_word.run - converted from pipeline_debug_word.rs
+pull_temp_open_failure.run - converted from pull_temp_open_failure.rs
+receiver_preflight_refusals.run - converted from receiver_preflight_refusals.rs
+reflink_flag.run - converted from reflink_flag.rs
+relative_absolute_operand_names.run - converted from relative_absolute_operand_names.rs
+relative_absolute_operand_push_names.run - converted from relative_absolute_operand_push_names.rs
+relative_dot_root_row.run - converted from relative_dot_root_row.rs
+relative_dot_root_skipped_directory.run - converted from relative_dot_root_skipped_directory.rs
+remote_name_before_data.run - converted from remote_name_before_data.rs
+remote_option_server_parse.run - converted from remote_option_server_parse.rs
+remote_shell_child_env.run - converted from remote_shell_child_env.rs
+remote_to_remote_refused.run - converted from remote_to_remote_refused.rs
+rsh_daemon_early_eof.run - converted from rsh_daemon_early_eof.rs
+rsh_daemon_module_refusal.run - converted from rsh_daemon_module_refusal.rs
+rsh_daemon_refused_request.run - converted from rsh_daemon_refused_request.rs
+rsync_rsh_env_daemon_socket.run - converted from rsync_rsh_env_daemon_socket.rs
+server_io_timeout.run - converted from server_io_timeout.rs
+stderr_whole_line_writes.run - converted from stderr_whole_line_writes.rs
+upstream_arg_fidelity.run - converted from upstream_arg_fidelity.rs
+upstream_compat_filter_rule_parse.run - converted from upstream_compat_filter_rule_parse.rs
+windows_source_glob.run - converted from windows_source_glob.rs
+write_batch_choice_refusal.run - converted from write_batch_choice_refusal.rs
+list end

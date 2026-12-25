@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/buffer/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/buffer/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Replay buffer used during negotiation prologue detection.
+//!
+//! Bytes read while sniffing the connection are stored here and replayed
+//! to higher layers through [`NegotiationBufferAccess`].
+
+mod access;
+mod errors;
+mod slices;
+mod storage;
+
+pub use errors::{BufferedCopyTooSmall, CopyToSliceError};
+pub use slices::NegotiationBufferedSlices;
+
+pub(crate) use access::NegotiationBufferAccess;
+pub(crate) use storage::NegotiationBuffer;
+code end

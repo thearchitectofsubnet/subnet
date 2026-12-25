@@ -1,0 +1,23 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/app/desktop/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/app/desktop/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod bundle;
+#[cfg(target_os = "linux")]
+pub mod dbus;
+pub mod icon;
+#[cfg(target_os = "macos")]
+pub mod macos_delegate;
+#[cfg(target_os = "macos")]
+pub mod macos_open;
+pub mod notifier;
+#[cfg(windows)]
+pub mod platform_windows;
+pub mod services;
+pub mod tray;
+code end

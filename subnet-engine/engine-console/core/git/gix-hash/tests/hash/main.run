@@ -1,0 +1,23 @@
+title start
+kind: default
+name: main (subnet-engine/engine-console/core/git/gix-hash/tests/hash/main.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-hash/tests/hash/main.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: main.rs
+use gix_hash::ObjectId;
+
+mod change_id;
+mod comparisons;
+mod hasher;
+mod kind;
+mod object_id;
+mod oid;
+mod prefix;
+
+fn hex_to_id(hex: &str) -> ObjectId {
+    ObjectId::from_hex(hex.as_bytes()).expect("40 bytes hex")
+}
+code end

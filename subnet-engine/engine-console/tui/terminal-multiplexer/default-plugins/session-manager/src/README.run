@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/session-manager/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app_panel.run - converted from app_panel.rs
+badge_colors.run - converted from badge_colors.rs
+help.run - converted from help.rs
+inbox.run - converted from inbox.rs
+main.run - converted from main.rs
+new_session_info.run - converted from new_session_info.rs
+panel.run - converted from panel.rs
+resurrectable_sessions.run - converted from resurrectable_sessions.rs
+session_list.run - converted from session_list.rs
+session_tree.run - converted from session_tree.rs
+single_screen.run - converted from single_screen.rs
+timers.run - converted from timers.rs
+list end

@@ -1,0 +1,40 @@
+title start
+kind: default
+name: fuzz packed buffer (subnet-engine/engine-console/core/git/gix-ref/fuzz/fuzz_targets/fuzz_packed_buffer.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-ref/fuzz/fuzz_targets/fuzz_packed_buffer.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: fuzz_packed_buffer.rs
+#![no_main]
+
+use arbitrary::Arbitrary;
+use bstr::BStr;
+use gix_ref::{packed::Buffer, FullNameRef};
+use libfuzzer_sys::fuzz_target;
+use std::hint::black_box;
+
+#[derive(Debug, Arbitrary)]
+struct Ctx<'a> {
+    packed_file_contents: &'a [u8],
+    name: &'a [u8],
+}
+
+fn fuzz(ctx: Ctx) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let buffer = Buffer::from_bytes(ctx.packed_file_contents, gix_hash::Kind::Sha1)?;
+    _ = black_box(buffer.iter()?.count());
+
+    let full_name_ref: &FullNameRef = BStr::new(ctx.name).try_into()?;
+    let name = full_name_ref.as_partial_name();
+
+    _ = black_box(buffer.try_find(name));
+    _ = black_box(buffer.find(name));
+
+    Ok(())
+}
+
+fuzz_target!(|ctx: Ctx| {
+    _ = black_box(fuzz(ctx));
+});
+code end

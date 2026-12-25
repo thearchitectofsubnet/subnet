@@ -1,0 +1,37 @@
+title start
+kind: default
+name: transfer request with owner (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_owner.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_owner.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: transfer_request_with_owner.rs
+use super::common::*;
+use super::*;
+
+#[cfg(unix)]
+#[test]
+fn transfer_request_with_owner_group_preserves_flags() {
+    let tmp = test_support::create_tempdir();
+    let source = tmp.path().join("source.txt");
+    let destination = tmp.path().join("destination.txt");
+    std::fs::write(&source, b"metadata").expect("write source");
+
+    let (code, stdout, stderr) = run_with_args([
+        OsString::from(RSYNC),
+        OsString::from("--owner"),
+        OsString::from("--group"),
+        source.into_os_string(),
+        destination.clone().into_os_string(),
+    ]);
+
+    assert_eq!(code, 0);
+    assert!(stdout.is_empty());
+    assert!(stderr.is_empty());
+    assert_eq!(
+        std::fs::read(destination).expect("read destination"),
+        b"metadata"
+    );
+}
+code end

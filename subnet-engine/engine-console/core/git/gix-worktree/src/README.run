@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-worktree/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+add.run - converted from add.rs
+lib.run - converted from lib.rs
+lock.run - converted from lock.rs
+remove.run - converted from remove.rs
+sparse.run - converted from sparse.rs
+list end

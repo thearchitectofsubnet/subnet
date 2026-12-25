@@ -1,0 +1,59 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+acl_xattr.run - converted from acl_xattr.rs
+adhoc_flags.run - converted from adhoc_flags.rs
+append_inplace.run - converted from append_inplace.rs
+atimes.run - converted from atimes.rs
+backup.run - converted from backup.rs
+banner.run - converted from banner.rs
+capability_string.run - converted from capability_string.rs
+checksum.run - converted from checksum.rs
+chmod.run - converted from chmod.rs
+chown.run - converted from chown.rs
+compare_dest.run - converted from compare_dest.rs
+compress.run - converted from compress.rs
+crtimes.run - converted from crtimes.rs
+cvs_exclude.run - converted from cvs_exclude.rs
+delete.run - converted from delete.rs
+devices.run - converted from devices.rs
+dirs.run - converted from dirs.rs
+dry_run.run - converted from dry_run.rs
+duplicates.run - converted from duplicates.rs
+executability.run - converted from executability.rs
+files_from.run - converted from files_from.rs
+filters.run - converted from filters.rs
+fuzzy.run - converted from fuzzy.rs
+hard_links.run - converted from hard_links.rs
+itemize.run - converted from itemize.rs
+link_dest.run - converted from link_dest.rs
+metadata.run - converted from metadata.rs
+mkpath.run - converted from mkpath.rs
+mod.run - converted from mod.rs
+modify_window.run - converted from modify_window.rs
+one_file_system.run - converted from one_file_system.rs
+out_format.run - converted from out_format.rs
+progress.run - converted from progress.rs
+protected_regular.run - converted from protected_regular.rs
+prune_empty_dirs.run - converted from prune_empty_dirs.rs
+relative.run - converted from relative.rs
+remove_source_files.run - converted from remove_source_files.rs
+rsync_path.run - converted from rsync_path.rs
+safe_links.run - converted from safe_links.rs
+sparse.run - converted from sparse.rs
+special_bits.run - converted from special_bits.rs
+stats.run - converted from stats.rs
+symlinks.run - converted from symlinks.rs
+total_size.run - converted from total_size.rs
+transfer_conditions.run - converted from transfer_conditions.rs
+trimslash.run - converted from trimslash.rs
+verbosity.run - converted from verbosity.rs
+verify_redo.run - converted from verify_redo.rs
+whole_file.run - converted from whole_file.rs
+xattr.run - converted from xattr.rs
+list end

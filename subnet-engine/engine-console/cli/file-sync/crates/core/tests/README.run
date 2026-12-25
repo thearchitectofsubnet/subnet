@@ -1,0 +1,35 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cleanup_manager.run - converted from cleanup_manager.rs
+client_daemon_interop.run - converted from client_daemon_interop.rs
+client_integration.run - converted from client_integration.rs
+compression_integration.run - converted from compression_integration.rs
+daemon_client_interop.run - converted from daemon_client_interop.rs
+daemon_port_option.run - converted from daemon_port_option.rs
+error_recovery.run - converted from error_recovery.rs
+error_recovery_permission_denied.run - converted from error_recovery_permission_denied.rs
+exit_code_comprehensive.run - converted from exit_code_comprehensive.rs
+incremental_recursion.run - converted from incremental_recursion.rs
+local_copy_protocol_restrictions.run - converted from local_copy_protocol_restrictions.rs
+local_recursion_shapes.run - converted from local_recursion_shapes.rs
+memory_limits.run - converted from memory_limits.rs
+no_partial_temp_cleanup.run - converted from no_partial_temp_cleanup.rs
+partial_mid_transfer_kill.run - converted from partial_mid_transfer_kill.rs
+quic_exit_code_mapping.run - converted from quic_exit_code_mapping.rs
+sigint_temp_cleanup.run - converted from sigint_temp_cleanup.rs
+signal_integration.run - converted from signal_integration.rs
+ssh_transfer.run - converted from ssh_transfer.rs
+symlink_owner_seam.run - converted from symlink_owner_seam.rs
+test_daemon_harness.run - converted from test_daemon_harness.rs
+test_timeout.run - converted from test_timeout.rs
+untrusted_destination_symlink.run - converted from untrusted_destination_symlink.rs
+upstream_client_to_oc_daemon_interop.run - converted from upstream_client_to_oc_daemon_interop.rs
+uts_9_daemon_gzip_download_goodbye.run - converted from uts_9_daemon_gzip_download_goodbye.rs
+workspace_metadata.run - converted from workspace_metadata.rs
+list end

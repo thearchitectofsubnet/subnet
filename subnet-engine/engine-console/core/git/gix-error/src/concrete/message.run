@@ -1,0 +1,18 @@
+title start
+kind: default
+name: message (subnet-engine/engine-console/core/git/gix-error/src/concrete/message.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-error/src/concrete/message.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: message.rs
+use crate::Message;
+
+/// Return a new statically allocated `message`.
+///
+/// Use the [message!-macro](crate::message!) for convenient `format!`-like behavior.
+pub fn message(message: &'static str) -> Message {
+    Message::new(message)
+}
+code end

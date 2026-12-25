@@ -1,0 +1,55 @@
+title start
+kind: default
+name: parse args recognises stop (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_stop.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_stop.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parse_args_recognises_stop.rs
+use super::common::*;
+use super::*;
+use crate::frontend::arguments::StopOption;
+
+#[test]
+fn parse_args_recognises_stop_after_option() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--stop-after=5"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.stop_options, [StopOption::After("5".into())]);
+}
+
+#[test]
+fn parse_args_recognises_time_limit_alias() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--time-limit=15"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(parsed.stop_options, [StopOption::After("15".into())]);
+}
+
+#[test]
+fn parse_args_recognises_stop_at_option() {
+    let parsed = parse_args([
+        OsString::from(RSYNC),
+        OsString::from("--stop-at=2099-12-31T23:59"),
+        OsString::from("source"),
+        OsString::from("dest"),
+    ])
+    .expect("parse");
+
+    assert_eq!(
+        parsed.stop_options,
+        [StopOption::At("2099-12-31T23:59".into())]
+    );
+}
+code end

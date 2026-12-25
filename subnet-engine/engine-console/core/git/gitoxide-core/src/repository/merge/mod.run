@@ -1,0 +1,18 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/git/gitoxide-core/src/repository/merge/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gitoxide-core/src/repository/merge/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod file;
+pub use file::file;
+
+pub mod tree;
+pub use tree::function::tree;
+
+mod commit;
+pub use commit::commit;
+code end

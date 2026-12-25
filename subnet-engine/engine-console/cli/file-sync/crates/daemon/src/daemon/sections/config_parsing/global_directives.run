@@ -1,0 +1,19 @@
+title start
+kind: default
+name: global directives (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/global_directives.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/global_directives.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: global_directives.rs
+// Global-section directive parsing.
+//
+// Handles `key = value` directives that appear in the global section.
+
+include!("global_directives/module_defaults.rs");
+
+include!("global_directives/parse_state.rs");
+
+include!("global_directives/dispatch.rs");
+code end

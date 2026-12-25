@@ -1,0 +1,49 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+confine_root_merge_alias.run - converted from confine_root_merge_alias.rs
+confined_clone_file.run - converted from confined_clone_file.rs
+confined_create_new.run - converted from confined_create_new.rs
+confined_open_rename_race.run - converted from confined_open_rename_race.rs
+confined_readdir.run - converted from confined_readdir.rs
+confined_rename.run - converted from confined_rename.rs
+daemon_destination_beneath_root.run - converted from daemon_destination_beneath_root.rs
+destination_root_pin.run - converted from destination_root_pin.rs
+io_uring_byte_identical.run - converted from io_uring_byte_identical.rs
+io_uring_mmap_pressure.run - converted from io_uring_mmap_pressure.rs
+io_uring_probe_fallback.run - converted from io_uring_probe_fallback.rs
+io_uring_renameat2.run - converted from io_uring_renameat2.rs
+io_uring_send_zc.run - converted from io_uring_send_zc.rs
+io_uring_shared_ring.run - converted from io_uring_shared_ring.rs
+iocp_completion_port_integration.run - converted from iocp_completion_port_integration.rs
+iocp_disk_full_simulation.run - converted from iocp_disk_full_simulation.rs
+iocp_high_concurrency_stress.run - converted from iocp_high_concurrency_stress.rs
+iocp_partial_write_integration.run - converted from iocp_partial_write_integration.rs
+iouring_data_reads_roundtrip.run - converted from iouring_data_reads_roundtrip.rs
+iouring_data_writes_dispatch.run - converted from iouring_data_writes_dispatch.rs
+iouring_fixed_batch_short_reads.run - converted from iouring_fixed_batch_short_reads.rs
+iouring_probe_fallback_mock.run - converted from iouring_probe_fallback_mock.rs
+landlock_owner_walk_traversal.run - converted from landlock_owner_walk_traversal.rs
+landlock_readable_roots.run - converted from landlock_readable_roots.rs
+landlock_rule_under_unsearchable_parent.run - converted from landlock_rule_under_unsearchable_parent.rs
+make_path_beneath_cwd.run - converted from make_path_beneath_cwd.rs
+ntfs_edge_cases.run - converted from ntfs_edge_cases.rs
+operator_open_create_new.run - converted from operator_open_create_new.rs
+operator_open_module_confinement.run - converted from operator_open_module_confinement.rs
+owner_walk.run - converted from owner_walk.rs
+pbuf_ring_probe.run - converted from pbuf_ring_probe.rs
+pinned_module_root_under_unsearchable_parent.run - converted from pinned_module_root_under_unsearchable_parent.rs
+repro_sqpoll_mmap.run - converted from repro_sqpoll_mmap.rs
+splice_integration.run - converted from splice_integration.rs
+sqpoll_mlock_fault_injection.run - converted from sqpoll_mlock_fault_injection.rs
+sqpoll_policy_gate.run - converted from sqpoll_policy_gate.rs
+sqpoll_rootless_fallback.run - converted from sqpoll_rootless_fallback.rs
+tcp_perf_socket_options.run - converted from tcp_perf_socket_options.rs
+unconfined_fallback_escape.run - converted from unconfined_fallback_escape.rs
+win_tmpfile_delete_on_close.run - converted from win_tmpfile_delete_on_close.rs
+list end

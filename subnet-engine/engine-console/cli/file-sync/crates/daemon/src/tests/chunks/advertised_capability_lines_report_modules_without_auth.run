@@ -1,0 +1,19 @@
+title start
+kind: default
+name: advertised capability lines report modules without auth (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/advertised_capability_lines_report_modules_without_auth.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/advertised_capability_lines_report_modules_without_auth.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: advertised_capability_lines_report_modules_without_auth.rs
+#[test]
+fn advertised_capability_lines_report_modules_without_auth() {
+    let module = ModuleRuntime::from(base_module("docs"));
+
+    assert_eq!(
+        advertised_capability_lines(&[module]),
+        vec![String::from("modules")]
+    );
+}
+code end

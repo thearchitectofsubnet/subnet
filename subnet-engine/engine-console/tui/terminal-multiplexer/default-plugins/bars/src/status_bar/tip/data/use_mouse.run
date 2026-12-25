@@ -1,0 +1,63 @@
+title start
+kind: default
+name: use mouse (subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/data/use_mouse.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/default-plugins/bars/src/status_bar/tip/data/use_mouse.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: use_mouse.rs
+use crate::status_bar::unstyled_len;
+use ansi_term::{
+    ANSIString, ANSIStrings,
+    Color::{Fixed, RGB},
+    Style,
+};
+
+use crate::status_bar::LinePart;
+use zellij_tile::prelude::*;
+use zellij_tile_utils::palette_match;
+
+macro_rules! strings {
+    ($ANSIStrings:expr) => {{
+        let strings: &[ANSIString] = $ANSIStrings;
+
+        let ansi_strings = ANSIStrings(strings);
+
+        LinePart {
+            part: format!("{}", ansi_strings),
+            len: unstyled_len(&ansi_strings),
+            ..Default::default()
+        }
+    }};
+}
+
+pub fn use_mouse_full(help: &ModeInfo) -> LinePart {
+    let green_color = palette_match!(help.style.colors.text_unselected.emphasis_2);
+
+    strings!(&[
+        Style::new().paint(" Tip: "),
+        Style::new().fg(green_color).bold().paint("Use the mouse"),
+        Style::new().paint(" to switch pane focus, scroll through the pane scrollbuffer, switch or scroll through the tabs."),
+    ])
+}
+
+pub fn use_mouse_medium(help: &ModeInfo) -> LinePart {
+    let green_color = palette_match!(help.style.colors.text_unselected.emphasis_2);
+
+    strings!(&[
+        Style::new().paint(" Tip: "),
+        Style::new().fg(green_color).bold().paint("Use the mouse"),
+        Style::new().paint(" to switch pane/tabs or scroll through the pane scrollbuffer."),
+    ])
+}
+
+pub fn use_mouse_short(help: &ModeInfo) -> LinePart {
+    let green_color = palette_match!(help.style.colors.text_unselected.emphasis_2);
+
+    strings!(&[
+        Style::new().fg(green_color).bold().paint(" Use the mouse"),
+        Style::new().paint(" to switch pane/tabs or scroll."),
+    ])
+}
+code end

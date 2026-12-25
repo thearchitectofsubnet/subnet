@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-encoding/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+convert.run - converted from convert.rs
+encoding.run - converted from encoding.rs
+fast.run - converted from fast.rs
+legacy.run - converted from legacy.rs
+lib.run - converted from lib.rs
+read.run - converted from read.rs
+table.run - converted from table.rs
+unicode.run - converted from unicode.rs
+write.run - converted from write.rs
+list end

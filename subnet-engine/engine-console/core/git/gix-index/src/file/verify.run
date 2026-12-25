@@ -1,0 +1,41 @@
+title start
+kind: default
+name: verify (subnet-engine/engine-console/core/git/gix-index/src/file/verify.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-index/src/file/verify.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: verify.rs
+use gix_error::Result;
+
+use crate::File;
+
+impl File {
+    /// Verify the integrity of the index to assure its consistency.
+    pub fn verify_integrity(&self) -> Result {
+        use gix_error::{ResultExt, message};
+
+        let _span = gix_trace::coarse!("gix_index::File::verify_integrity()");
+        if let Some(checksum) = self.checksum {
+            let num_bytes_to_hash = self
+                .path
+                .metadata()
+                .or_raise(|| message("Could not read index file to generate hash"))?
+                .len()
+                - checksum.as_bytes().len() as u64;
+            gix_hash::bytes_of_file(
+                &self.path,
+                num_bytes_to_hash,
+                checksum.kind(),
+                &mut gix_utils::progress::Discard,
+                || false,
+            )
+            .or_raise(|| message("Could not read index file to generate hash"))?
+            .verify(&checksum)
+            .or_raise(|| message("Index checksum mismatch"))?;
+        }
+        Ok(())
+    }
+}
+code end

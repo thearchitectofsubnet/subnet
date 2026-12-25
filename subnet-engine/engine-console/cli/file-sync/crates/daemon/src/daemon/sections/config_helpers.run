@@ -1,0 +1,20 @@
+title start
+kind: default
+name: config helpers (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config_helpers.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config_helpers.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: config_helpers.rs
+// Daemon configuration helper functions: value parsing, secrets file
+// validation, and host pattern matching for allow/deny access control.
+
+include!("config_helpers/value_parsing.rs");
+
+include!("config_helpers/secrets_validation.rs");
+
+include!("config_helpers/host_pattern.rs");
+
+include!("config_helpers/tests.rs");
+code end

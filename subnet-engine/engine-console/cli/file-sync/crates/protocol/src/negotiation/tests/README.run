@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+detector.run - converted from detector.rs
+detector_sniffer.run - converted from detector_sniffer.rs
+detector_sniffer_properties.run - converted from detector_sniffer_properties.rs
+legacy.run - converted from legacy.rs
+mod.run - converted from mod.rs
+sniffer_read.run - converted from sniffer_read.rs
+sniffer_reset.run - converted from sniffer_reset.rs
+sniffer_take.run - converted from sniffer_take.rs
+list end

@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+detect_prologue_tests.run - converted from detect_prologue_tests.rs
+detector_tests.run - converted from detector_tests.rs
+errors.run - converted from errors.rs
+negotiation_prologue_type_tests.run - converted from negotiation_prologue_type_tests.rs
+reader_support.run - converted from reader_support.rs
+sniffer_buffer_tests.run - converted from sniffer_buffer_tests.rs
+list end

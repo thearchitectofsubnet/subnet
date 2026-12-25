@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+encoding.run - converted from encoding.rs
+metadata.run - converted from metadata.rs
+mod.run - converted from mod.rs
+xflags.run - converted from xflags.rs
+list end

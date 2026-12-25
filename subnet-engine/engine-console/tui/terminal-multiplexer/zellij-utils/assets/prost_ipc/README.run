@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/terminal-multiplexer/zellij-utils/assets/prost_ipc
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+client_server_contract.run - converted from client_server_contract.rs
+generated_client_server_api.run - converted from generated_client_server_api.rs
+list end

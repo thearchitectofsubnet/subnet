@@ -1,0 +1,18 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/windows_shell/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/tui/terminal-multiplexer/zellij-terminal/src/windows_shell/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod app_registration;
+pub mod com;
+pub mod console_events;
+pub mod jump_list;
+pub mod launcher;
+pub mod session_end;
+pub mod taskbar;
+pub mod unattended;
+code end

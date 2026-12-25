@@ -1,0 +1,18 @@
+title start
+kind: default
+name: runtime options bind accepts bracketed ipv6 (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_bind_accepts_bracketed_ipv6.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_bind_accepts_bracketed_ipv6.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: runtime_options_bind_accepts_bracketed_ipv6.rs
+#[test]
+fn runtime_options_bind_accepts_bracketed_ipv6() {
+    let options = RuntimeOptions::parse(&[OsString::from("--bind"), OsString::from("[::1]")])
+        .expect("parse bracketed ipv6");
+
+    assert_eq!(options.bind_address(), IpAddr::V6(Ipv6Addr::LOCALHOST));
+    assert_eq!(options.address_family(), Some(AddressFamily::Ipv6));
+}
+code end

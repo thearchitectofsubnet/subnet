@@ -1,0 +1,24 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/filter_rules/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/filter_rules/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! Collecting the CLI's filter options in argv order.
+//!
+//! The rules themselves are built by `core::client::filter_args`, the one
+//! parser the client and a remote-shell server share.
+
+mod arguments;
+mod files;
+
+pub(crate) use arguments::build_filter_order;
+pub(crate) use core::client::filter_args::FilterOrderToken;
+pub(crate) use files::ProcessFilterFiles;
+
+#[cfg(test)]
+pub(crate) use files::set_filter_stdin_input;
+code end
