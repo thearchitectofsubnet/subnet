@@ -6,6 +6,23 @@ title end
 
 chapter start
 title start
+Latest updates
+title end
+paragraph start
+This summary records the changes integrated into the sections below. Existing architecture decisions and implementation order remain authoritative.
+paragraph end
+list start
+- TUI boundaries are explicit: the host owns the terminal, event loop, navigation, global input, screen registry and reload coordination; tui-core owns shared UI primitives; screens own application state and view composition; core libraries own operations; the package manager owns builds and generations.
+- Screens use a mechanism-neutral lifecycle and versioned checkpoints. Replacement is transactional with state migration, safe activation, rollback and explicit data/screen/core reload classes. No watcher is introduced; rendering is dirty-driven and expensive work uses bounded workers.
+- Package and screen classification axes are recorded once. Runtime selection remains open; native modules, Wasmtime components, subprocesses and current in-process screens remain compared without a new runtime commitment. The existing rollout order is preserved.
+- README.run is both the directory introduction and its mind-map layout. Indexing rejects missing or incomplete maps before replacing the index; runfile new creates a missing map and records placement.
+- The Runfile demo fixture directory and eight dependent layouts were removed. The existing generated Runfile index still needs regeneration after remaining directories satisfy the map contract.
+- .run is the sole source for human-readable content. Before removing legacy document files, migrate compile-time, test, package and runtime consumers; compatibility artifacts may be generated from .run in isolated work directories, never kept as source.
+list end
+chapter end
+
+chapter start
+title start
 The one rule
 title end
 paragraph start
@@ -161,13 +178,15 @@ title end
 paragraph start
 Every file in the tree ends up in my format. Documents, notes and text become .run pages (title first, blocks, no loose text - converted, never renamed). Code itself also lives in .run: explained, literate code blocks (name:/file: declarations, <<name>> links between blocks, babel-style), so the tree holds .run files only for code - no .run-plus-.rs pairs. Tangling stays as on-demand capacity (runfile and the PM tangle verb): when a native file is ever needed it is generated on demand and is a throwaway artifact, never a source; nothing auto-tangles code into files. Plans, specs and the architecture file already are. The mind map website (tui/web-ui) is the project's face: it draws only what the runfile index holds, so a file not in the index does not exist in the map.
 
+The .run page is the sole source for human-readable content; builds, tests, packaging and runtime code must not require a checked-in .md, .txt, .rst or similar document. Before removing any such file, find and migrate every consumer: Rust include_str!/include_bytes!/doc attributes, package readme metadata, test fixtures, prompts, scripts and documentation tooling. Consumers read named content from .run through Runfile, or the package manager generates a disposable compatibility artifact from .run in its isolated work directory when an external tool requires a legacy format. Generated artifacts are never source, are not kept in the repository, and are produced before the consuming build or package step. Do not remove the original until its replacement path builds and passes the relevant tests.
+
 Every directory containing .run pages has a sibling README.run that serves as both its introduction and mind-map layout. The README places every .run file with a target, map position and description; nested directories are laid out with boxes targeting their named layouts. runfile new creates a missing directory README and asks where to place the page. runfile index errors before replacing the index when a README, named layout, page placement, title or description is missing. README.run remains hand-editable for richer maps.
 paragraph end
 steps start
-1. Convert prose: every .md and .txt becomes a .run page, content preserved, checked with runfile check; keep each page's title and description available to its directory README map.
+1. Close the legacy-document dependency graph: inventory every .md, .txt, .rst and similar document plus all source, build, test, package and runtime references to it. Move its content into typed .run blocks and migrate each consumer to Runfile or package-manager-generated compatibility output; preserve prompt text, fixtures and embedded crate documentation as content, not as paths to checked-in legacy files. Keep each page's title and description available to its directory README map.
 2. Machine formats (toml, json) stay as data files, named from their .run index page.
-3. Code becomes .run pages: each module is explained in code blocks inside its package .run (name:/file: on blocks, <<name>> links between them); the .run file is the only source kept in the tree, and tangling to native files happens only on demand as generated artifacts, never as kept sources.
-4. Sweep: no .md or .txt left; rg proves it.
+3. Code becomes .run pages: each module is explained in code blocks inside its package .run (name:/file: on blocks, <<name>> links between blocks); the .run file is the only source kept in the tree, and tangling to native files happens only on demand as generated artifacts, never as kept sources.
+4. Prove independence from legacy document files: no checked-in .md, .txt, .rst or equivalent docs remain; source/build/test/package/runtime scans find no dependency on their paths. Build, test, package and run affected consumers using only .run sources, including README metadata, embedded docs, prompts and text fixtures. Any compatibility files are generated from .run and discarded from isolated work directories.
 5. Mind map: every populated directory has a README.run layout with a placed, described card for each .run file and boxes for nested maps; runfile index refuses incomplete maps before replacing index.db. The HTTP door serves tui/web-ui (index.html, loader.js, bridge.wasm) together with index.db, theme and files, and the browser draws the full project mind map - every file in console a node, links between them. Done when opening the website shows the entire project in the mind map.
 steps end
 chapter end
