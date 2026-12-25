@@ -1,3 +1,12 @@
+title start
+kind: default
+name: helpers (subnet-engine/engine-console/core/console-path/src/helpers.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-path/src/helpers.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: helpers.rs
 use std::path::Path;
 #[cfg(windows)]
 use std::path::{Component, Prefix};
@@ -65,3 +74,4 @@ pub fn is_windows_device_path(_path: &Path) -> bool {
     false
 }
 
+code end

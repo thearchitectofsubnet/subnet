@@ -1,3 +1,12 @@
+title start
+kind: default
+name: tilde (subnet-engine/engine-console/core/console-path/src/tilde.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-path/src/tilde.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: tilde.rs
 #[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]
 use pwd::Passwd;
 use std::path::{Path, PathBuf};
@@ -155,3 +164,4 @@ pub fn expand_tilde(path: impl AsRef<Path>) -> PathBuf {
     expand_tilde_with_home(path, dirs::home_dir())
 }
 
+code end

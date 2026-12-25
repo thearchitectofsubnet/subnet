@@ -1,3 +1,12 @@
+title start
+kind: default
+name: form (subnet-engine/engine-console/core/console-path/src/form.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-path/src/form.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: form.rs
 use std::ffi::OsStr;
 
 mod private {
@@ -156,3 +165,4 @@ impl PathSet for Absolute {}
 pub trait PathPush: PathSet {}
 impl PathPush for Any {}
 impl PathPush for Absolute {}
+code end

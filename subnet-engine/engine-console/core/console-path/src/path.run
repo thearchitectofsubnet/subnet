@@ -1,3 +1,12 @@
+title start
+kind: default
+name: path (subnet-engine/engine-console/core/console-path/src/path.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-path/src/path.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: path.rs
 use crate::form::{
     Absolute, Any, Canonical, IsAbsolute, MaybeRelative, PathCast, PathForm, PathJoin, PathPush,
     PathSet, Relative,
@@ -3095,3 +3104,4 @@ impl_cmp_std!(<> OsStr, PathBuf<Form>);
 impl_cmp_std!(<'a> &'a OsStr, PathBuf<Form>);
 impl_cmp_std!(<'a> Cow<'a, OsStr>, PathBuf<Form>);
 impl_cmp_std!(<> OsString, PathBuf<Form>);
+code end

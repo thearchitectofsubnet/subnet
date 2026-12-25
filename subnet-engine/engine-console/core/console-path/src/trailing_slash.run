@@ -1,3 +1,12 @@
+title start
+kind: default
+name: trailing slash (subnet-engine/engine-console/core/console-path/src/trailing_slash.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-path/src/trailing_slash.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: trailing_slash.rs
 use std::{
     borrow::Cow,
     path::{Path, PathBuf},
@@ -43,3 +52,4 @@ pub fn has_trailing_slash(path: &Path) -> bool {
     path.to_str().is_some_and(|s| s.ends_with('/'))
 }
 
+code end

@@ -1,3 +1,12 @@
+title start
+kind: default
+name: text - display-width text fitting: measuring, ellipsizing, wrapping styled spans
+title end
+paragraph start
+Explained code for text.rs. This .run page is the only kept source; the code tangles on demand (PM tangle verb) to text.rs. Generated native files are throwaway artifacts, never edited or kept.
+paragraph end
+code start
+file: text.rs
 //! Fitting text into the room a screen has for it. Two behaviours, never a
 //! crop:
 //!
@@ -856,3 +865,4 @@ mod more_tests {
         assert_eq!(cap_rows(rows.clone(), 10, 20), rows);
     }
 }
+code end

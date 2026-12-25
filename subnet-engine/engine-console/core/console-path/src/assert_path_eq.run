@@ -1,3 +1,12 @@
+title start
+kind: default
+name: assert path eq (subnet-engine/engine-console/core/console-path/src/assert_path_eq.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/console-path/src/assert_path_eq.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: assert_path_eq.rs
 //! Path equality in Rust is defined by comparing their `components()`. However,
 //! `Path::components()` will perform its own normalization, which makes
 //! `assert_eq!` not suitable testing.
@@ -26,3 +35,4 @@ macro_rules! assert_path_ne {
     };
 }
 
+code end

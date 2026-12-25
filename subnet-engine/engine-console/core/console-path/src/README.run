@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/console-path/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+assert_path_eq.run - converted from assert_path_eq.rs
+components.run - converted from components.rs
+dots.run - converted from dots.rs
+expansions.run - converted from expansions.rs
+form.run - converted from form.rs
+helpers.run - converted from helpers.rs
+lib.run - converted from lib.rs
+path.run - converted from path.rs
+tilde.run - converted from tilde.rs
+trailing_slash.run - converted from trailing_slash.rs
+list end
