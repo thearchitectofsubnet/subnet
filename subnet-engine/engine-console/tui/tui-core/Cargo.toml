@@ -7,3 +7,4 @@ license = "MIT"
 
 [dependencies]
 ratatui = "0.30"
+console = "0.16.3"
