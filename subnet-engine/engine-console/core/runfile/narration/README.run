@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/narration
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+events.run - converted from events.rs
+narration.run - converted from narration.rs
+print-console.run - converted from print-console.rs
+wait-door.run - converted from wait-door.rs
+list end

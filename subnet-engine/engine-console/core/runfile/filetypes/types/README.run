@@ -1,0 +1,22 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/filetypes/types
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+_base.run - converted from _base.rs
+ai.run - converted from ai.rs
+dashboard.run - converted from dashboard.rs
+decision.run - converted from decision.rs
+default.run - converted from default.rs
+journal.run - converted from journal.rs
+module.run - converted from module.rs
+note.run - converted from note.rs
+package.run - converted from package.rs
+plan.run - converted from plan.rs
+research.run - converted from research.rs
+todo.run - converted from todo.rs
+track.run - converted from track.rs
+list end

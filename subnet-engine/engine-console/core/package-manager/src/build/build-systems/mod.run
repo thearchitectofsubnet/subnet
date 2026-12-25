@@ -1,0 +1,22 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/core/package-manager/src/build/build-systems/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/package-manager/src/build/build-systems/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! The build systems the package manager can drive.
+
+#[path = "cargo.rs"]
+pub mod cargo;
+#[path = "cmake.rs"]
+pub mod cmake;
+#[path = "configure.rs"]
+pub mod configure;
+#[path = "make.rs"]
+pub mod make;
+#[path = "run.rs"]
+pub mod run;
+code end

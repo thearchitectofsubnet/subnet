@@ -1,0 +1,26 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/package-manager/src/spec
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+console-file.run - converted from console-file.rs
+flags.run - converted from flags.rs
+plan-actions.run - converted from plan-actions.rs
+plan-conflicts.run - converted from plan-conflicts.rs
+plan-derive.run - converted from plan-derive.rs
+plan-hash.run - converted from plan-hash.rs
+plan-lower.run - converted from plan-lower.rs
+plan.run - converted from plan.rs
+resolve.run - converted from resolve.rs
+run-file.run - converted from run-file.rs
+spec-build-steps.run - converted from spec-build-steps.rs
+spec-fields.run - converted from spec-fields.rs
+spec-read.run - converted from spec-read.rs
+spec-source.run - converted from spec-source.rs
+spec-typos.run - converted from spec-typos.rs
+spec.run - converted from spec.rs
+version.run - converted from version.rs
+list end
