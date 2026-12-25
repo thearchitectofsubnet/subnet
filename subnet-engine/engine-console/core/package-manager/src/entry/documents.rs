@@ -374,6 +374,7 @@ pub fn display_help() {
         "  ai session [ID]    show or set the AI session (--clear removes it)",
         "  errors             show the last failed apply and its first error",
         "  errors resume      re-apply the recorded manifest",
+        "  tangle FILE [OUT]  pull code blocks out of a literate .run into their files",
         "  mcp                serve read-only MCP tools over stdio",
         "  --format           output shape, sexp (default) or json",
     ]);

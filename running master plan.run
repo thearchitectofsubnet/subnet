@@ -109,12 +109,12 @@ title start
 All files become .run
 title end
 paragraph start
-Every file in the tree ends up in my format. Documents, notes and text become .run pages (title first, blocks, no loose text - converted, never renamed). Source code stays native source next to its package, and each package's .run index page points at its modules, so the whole tree is readable and checkable through .run. Plans, specs and the architecture file already are. The mind map website (tui/web-ui) is the project's face: it draws only what the runfile index holds, so a file not in the index does not exist in the map.
+Every file in the tree ends up in my format. Documents, notes and text become .run pages (title first, blocks, no loose text - converted, never renamed). Code itself also lives in .run: explained, literate code blocks (name:/file: declarations, <<name>> links between blocks, babel-style), so the tree holds .run files only for code - no .run-plus-.rs pairs. Tangling stays as on-demand capacity (runfile and the PM tangle verb): when a native file is ever needed it is generated on demand and is a throwaway artifact, never a source; nothing auto-tangles code into files. Plans, specs and the architecture file already are. The mind map website (tui/web-ui) is the project's face: it draws only what the runfile index holds, so a file not in the index does not exist in the map.
 paragraph end
 steps start
 1. Convert prose: every .md and .txt becomes a .run page, content preserved, checked with runfile check.
 2. Machine formats (toml, json) stay as data files, named from their .run index page.
-3. Code is not converted. Each package gets a .run page listing its modules and what leaves the package; that page is how .run covers code.
+3. Code becomes .run pages: each module is explained in code blocks inside its package .run (name:/file: on blocks, <<name>> links between them); the .run file is the only source kept in the tree, and tangling to native files happens only on demand as generated artifacts, never as kept sources.
 4. Sweep: no .md or .txt left; rg proves it.
 5. Mind map: runfile index over the whole converted tree builds index.db; the HTTP door serves tui/web-ui (index.html, loader.js, bridge.wasm) together with index.db, theme and files, and the browser draws the full project mind map - every file in console a node, links between them. Done when opening the website shows the entire project in the mind map.
 steps end

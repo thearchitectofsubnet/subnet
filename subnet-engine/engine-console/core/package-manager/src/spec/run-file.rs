@@ -71,10 +71,28 @@ pub fn load_run(path: &Path) -> io::Result<RunFile> {
         Some(kind) if kind != "package" => Ok(RunFile::Document { kind, lines }),
         Some(_) => Ok(RunFile::Package),
         None => {
-            let is_package = lines.iter().any(|line| {
+            let mut in_code = false;
+            let mut has_identity = false;
+            let mut has_code = false;
+            let mut has_tangle_target = false;
+            for line in &lines {
                 let trimmed = line.trim();
-                trimmed == "identity start" || trimmed == "code start"
-            });
+                match trimmed {
+                    "identity start" => has_identity = true,
+                    "code start" => {
+                        in_code = true;
+                        has_code = true;
+                    }
+                    "code end" => in_code = false,
+                    _ if in_code && trimmed.starts_with("file:") => {
+                        has_tangle_target = true;
+                    }
+                    _ => {}
+                }
+            }
+            // A code block that declares a `file:` target is a literate
+            // code file, not a legacy spec: `tangle` turns it into files.
+            let is_package = has_identity || (has_code && !has_tangle_target);
             if is_package {
                 Ok(RunFile::Package)
             } else {
@@ -97,6 +115,155 @@ pub fn load_document(path: &Path) -> io::Result<(String, Vec<String>)> {
             "{}: kind 'package' declares what to install; it is not a self document",
             path.display()
         ))),
+    }
+}
+/// One tangled output file: a `file:` target and its full text.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TangledFile {
+    pub target: String,
+    pub text: String,
+}
+
+/// The code blocks of a literate `.run` document (org-babel style), pulled
+/// out as real files. A code block may declare, as its first lines:
+///
+/// - `name: <id>` — the block can be linked from other blocks as `<<id>>`
+///   (alone on a line); tangling expands the link with the named block.
+/// - `file: <path>` — the block tangles into this relative path; blocks
+///   naming the same file concatenate in document order.
+///
+/// Blocks with neither are examples for the reader only. This is how code
+/// keeps its explanation in the one `.run` format and still becomes the
+/// files the tools read: the tangled files are generated, never edited.
+pub fn tangle_document(lines: &[String]) -> io::Result<Vec<TangledFile>> {
+    #[derive(Default)]
+    struct Block {
+        name: Option<String>,
+        file: Option<String>,
+        body: Vec<String>,
+    }
+    let mut blocks: Vec<Block> = Vec::new();
+    let mut current: Option<Block> = None;
+    for line in lines {
+        let trimmed = line.trim_end();
+        if trimmed == "code start" {
+            current = Some(Block::default());
+        } else if trimmed == "code end" {
+            if let Some(block) = current.take() {
+                blocks.push(block);
+            }
+        } else if let Some(block) = current.as_mut() {
+            // Declarations lead the block: `name:`/`file:` lines before
+            // any code line.
+            let declared = block.body.is_empty()
+                && (trimmed.starts_with("name: ") || trimmed.starts_with("file: "));
+            if declared && trimmed.starts_with("name: ") {
+                block.name = Some(trimmed["name: ".len()..].trim().to_string());
+            } else if declared && trimmed.starts_with("file: ") {
+                block.file = Some(trimmed["file: ".len()..].trim().to_string());
+            } else {
+                block.body.push(line.clone());
+            }
+        }
+    }
+    if current.is_some() {
+        return Err(run_file_error("unclosed code block".to_string()));
+    }
+    let mut named: HashMap<String, Vec<String>> = HashMap::new();
+    for block in &blocks {
+        if let Some(name) = &block.name {
+            if named.insert(name.clone(), block.body.clone()).is_some() {
+                return Err(run_file_error(format!(
+                    "duplicate code block name {name:?}"
+                )));
+            }
+        }
+    }
+    let mut order: Vec<String> = Vec::new();
+    let mut grouped: HashMap<String, Vec<String>> = HashMap::new();
+    for block in &blocks {
+        if let Some(target) = &block.file {
+            let expanded = expand_noweb(&block.body, &named, &mut Vec::new())?;
+            if !grouped.contains_key(target) {
+                order.push(target.clone());
+            }
+            grouped.entry(target.clone()).or_default().extend(expanded);
+        }
+    }
+    Ok(order
+        .into_iter()
+        .map(|target| {
+            let body = grouped.remove(&target).unwrap_or_default();
+            let text = if body.is_empty() {
+                String::new()
+            } else {
+                format!("{}\n", body.join("\n"))
+            };
+            TangledFile { target, text }
+        })
+        .collect())
+}
+
+/// Expands `<<name>>` link lines (a link alone on its line) with the named
+/// block's body, recursively; a cycle or an unknown name is an error.
+fn expand_noweb(
+    lines: &[String],
+    named: &HashMap<String, Vec<String>>,
+    visiting: &mut Vec<String>,
+) -> io::Result<Vec<String>> {
+    let mut out: Vec<String> = Vec::new();
+    for line in lines {
+        let trimmed = line.trim();
+        let link = trimmed
+            .strip_prefix("<<")
+            .and_then(|rest| rest.strip_suffix(">>"));
+        match link {
+            None => out.push(line.clone()),
+            Some(name) => {
+                let body = named.get(name).ok_or_else(|| {
+                    run_file_error(format!("code block <<{name}>> is not defined"))
+                })?;
+                if visiting.iter().any(|seen| seen == name) {
+                    return Err(run_file_error(format!(
+                        "code block <<{name}>> links to itself"
+                    )));
+                }
+                visiting.push(name.to_string());
+                let expanded = expand_noweb(body, named, visiting)?;
+                visiting.pop();
+                out.extend(expanded);
+            }
+        }
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tangle_tests {
+    use super::*;
+
+    fn lines(text: &str) -> Vec<String> {
+        text.lines().map(str::to_string).collect()
+    }
+
+    #[test]
+    fn tangle_expands_links_and_groups_by_file() {
+        let doc = lines(
+            "title start\nkind: code\ntitle end\nparagraph start\nExplained code.\nparagraph end\ncode start\nname: lib\nfn helper() {}\ncode end\ncode start\nfile: src/main.rs\nfn main() {\n<<lib>>\n}\ncode end\ncode start\nfile: src/main.rs\nfn tail() {}\ncode end\n",
+        );
+        let tangled = tangle_document(&doc).unwrap();
+        assert_eq!(tangled.len(), 1);
+        assert_eq!(tangled[0].target, "src/main.rs");
+        assert_eq!(
+            tangled[0].text,
+            "fn main() {\nfn helper() {}\n}\nfn tail() {}\n"
+        );
+    }
+
+    #[test]
+    fn tangle_rejects_unknown_link() {
+        let doc = lines("code start\nfile: a.rs\n<<missing>>\ncode end\n");
+        assert!(tangle_document(&doc).is_err());
     }
 }
 

@@ -11,7 +11,7 @@
 
 use std::collections::HashMap;
 use std::fmt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::entry::documents::{
     activate_document, apply_document, apply_preview, apply_rows_json, check_ok_lines, default_vault_dir, dir_text,
@@ -169,6 +169,13 @@ pub enum Command {
         resume: bool,
         format: Format,
     },
+    /// `tangle`: pull the code blocks out of a literate `.run` document
+    /// into the real files they declare.
+    Tangle {
+        file: String,
+        outdir: Option<String>,
+        format: Format,
+    },
 }
 
 impl Command {
@@ -191,7 +198,8 @@ impl Command {
             | Command::Status { format, .. }
             | Command::Held { format, .. }
             | Command::Outdated { format, .. }
-            | Command::Ai { format, .. } => *format,
+            | Command::Ai { format, .. }
+            | Command::Tangle { format, .. } => *format,
             Command::Errors { format, .. } => *format,
             Command::Help => Format::Sexp,
             Command::Mcp => Format::Sexp,
@@ -334,6 +342,7 @@ pub fn is_command(value: &Command) -> bool {
             | Command::Held { .. }
             | Command::Outdated { .. }
             | Command::Ai { .. }
+            | Command::Tangle { .. }
             | Command::Errors { .. }
     )
 }
@@ -411,6 +420,14 @@ fn make_apply(operands: &[String], format: Format) -> Command {
         specs: operands[0].clone(),
         lock: None,
         confirm: false,
+        format,
+    }
+}
+
+fn make_tangle(operands: &[String], format: Format) -> Command {
+    Command::Tangle {
+        file: operands[0].clone(),
+        outdir: operands.get(1).cloned(),
         format,
     }
 }
@@ -551,6 +568,13 @@ pub const COMMAND_TABLE: &[CommandEntry] = &[
         name: "apply",
         operands: 1,
         make: make_apply,
+    },
+    // tangle is lifted out of this table by parse_args (1-2 operands);
+    // the entry stays so a lookup still finds the name.
+    CommandEntry {
+        name: "tangle",
+        operands: 2,
+        make: make_tangle,
     },
     CommandEntry {
         name: "update",
@@ -716,6 +740,18 @@ pub fn parse_args(argv: &[String]) -> Result<Command, StateError> {
             specs: operands[1].clone(),
             state: operands[2].clone(),
             lock,
+            format,
+        });
+    }
+    if args[0] == "tangle" {
+        if args.len() < 2 || args.len() > 3 {
+            return Err(config_error("tangle takes a .run file and an optional output directory")
+                .with_field("args", args.join(" "))
+                .with_hint("state tangle <file.run> [outdir]"));
+        }
+        return Ok(Command::Tangle {
+            file: args[1].clone(),
+            outdir: args.get(2).cloned(),
             format,
         });
     }
@@ -948,6 +984,17 @@ pub fn command_to_datum(cmd: &Command) -> CommandDatum {
                 vec!["resume".to_string()]
             } else {
                 Vec::new()
+            },
+        },
+        Command::Tangle { file, outdir, format } => CommandDatum {
+            name: "tangle",
+            format: *format,
+            operands: {
+                let mut operands = vec![file.clone()];
+                if let Some(outdir) = outdir {
+                    operands.push(outdir.clone());
+                }
+                operands
             },
         },
         Command::Mcp => CommandDatum {
@@ -1192,6 +1239,7 @@ pub fn command_json(cmd: &Command) -> Result<String, StateError> {
         // The report is produced once by run_cli; rendering it again here
         // would run the whole job a second time.
         Command::Ai { .. } => Ok(close_envelope(envelope, &[])),
+        Command::Tangle { .. } => Ok(close_envelope(envelope, &[])),
         Command::Errors { .. } => Ok(close_envelope(envelope, &[])),
         Command::Mcp => Ok(close_envelope(envelope, &[])),
         Command::Apply { .. } => {
@@ -1375,6 +1423,56 @@ impl From<crate::store::lockfile::StateError> for CliFailure {
 
 /// Turns argv into an exit code. The run opens before parsing and closes
 /// on every path, including the failing ones.
+/// Tangling: a literate `.run` document's code blocks become the real
+/// files they declare. Targets are relative to the outdir (default: the
+/// document's own directory); absolute or `..` targets are refused.
+fn run_tangle(file: &Path, outdir: Option<&str>) -> Result<Vec<String>, CliFailure> {
+    let (_kind, lines) = crate::spec::run_file::load_document(file)
+        .map_err(|error| CliFailure::Fail(Box::new(error)))?;
+    let base = match outdir {
+        Some(dir) => PathBuf::from(dir),
+        None => file
+            .parent()
+            .map(Path::to_path_buf)
+            .unwrap_or_else(|| PathBuf::from(".")),
+    };
+    let mut written = Vec::new();
+    for tangled in crate::spec::run_file::tangle_document(&lines)
+        .map_err(|error| CliFailure::Fail(Box::new(error)))?
+    {
+        let target = Path::new(&tangled.target);
+        let safe = !tangled.target.is_empty()
+            && target
+                .components()
+                .all(|c| matches!(c, std::path::Component::Normal(_)));
+        if !safe {
+            return Err(CliFailure::Fail(Box::new(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                format!("tangle target {:?} must be a relative path inside the output directory", tangled.target),
+            ))));
+        }
+        let dest = base.join(target);
+        if let Some(parent) = dest.parent() {
+            std::fs::create_dir_all(parent)
+                .map_err(|error| CliFailure::Fail(Box::new(error)))?;
+        }
+        std::fs::write(&dest, &tangled.text)
+            .map_err(|error| CliFailure::Fail(Box::new(error)))?;
+        written.push(format!(
+            "wrote {} ({} lines)",
+            dest.display(),
+            tangled.text.lines().count()
+        ));
+    }
+    if written.is_empty() {
+        written.push(format!(
+            "{}: no code block declares a file: target",
+            file.display()
+        ));
+    }
+    Ok(written)
+}
+
 pub fn run_cli(raw_args: &[String]) -> i32 {
     let (cancel_evt, trigger_cancel) = make_cancel_source();
 
@@ -1466,6 +1564,13 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
                 }
             }
             Ok(if report.ok { 0 } else { 1 })
+        }
+        Command::Tangle { file, outdir, .. } => {
+            let written = run_tangle(Path::new(file), outdir.as_deref())?;
+            for line in &written {
+                display_result(&[line.as_str()]);
+            }
+            Ok(0)
         }
         Command::Mcp => {
             let stdin = std::io::stdin();

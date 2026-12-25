@@ -83,6 +83,10 @@ name: paragraph-shared-libraries
 Shared behaviour lives once in core libraries (paths, dirs, text, process, config files, git ops, forge client). The same code in five packages is a defect; extract verbatim, rewire one package at a time, delete the local copy in the same commit.
 paragraph end
 paragraph start
+name: paragraph-run-only-code
+Code lives in .run only: explained literate code blocks (name:/file: declarations, <<name>> links, babel-style). The tree never keeps .run-plus-native pairs. Tangling is on-demand capacity only (runfile, PM tangle verb); generated native files are throwaway artifacts, never sources, and nothing auto-tangles code into files.
+paragraph end
+paragraph start
 name: paragraph-one-tui
 Every screen is assembled from tui-core (theme from the style engine's four roles, geometry, widgets, input, one event loop in the host). No private terminal loops, no private themes. Screens swap live by trigger; core changes land by console rebuild. No watchers anywhere.
 paragraph end
