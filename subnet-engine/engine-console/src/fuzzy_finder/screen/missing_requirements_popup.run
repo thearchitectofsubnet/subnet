@@ -7,15 +7,13 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/missing_requirements_popup.
 paragraph end
 code start
 file: missing_requirements_popup.rs
-use crate::::{
-    screen::colors::Colorscheme, fzf_tui::MissingRequirementsPopup,
-};
+use crate::fuzzy_finder::{fzf_tui::MissingRequirementsPopup, screen::colors::Colorscheme};
 use ratatui::{
     Frame,
     layout::{Alignment, Rect},
     style::Style,
     text::{Line, Span},
-    widgets::{Block, BorderType, Borders, Clear, Padding, Paragraph},
+    widgets::{Clear, Paragraph},
 };
 
 const MIN_POPUP_WIDTH: u16 = 30;
@@ -33,7 +31,7 @@ pub fn draw_missing_requirements_popup(
 ) {
     let (popup_width, popup_height) =
         calculate_popup_size(popup, area.width, area.height);
-    let popup_area = centered_rect(popup_width, popup_height, area);
+    let popup_area = crate::tui_core::widgets::popup_area(popup_width, popup_height, area);
 
     if popup_area.width < MIN_POPUP_WIDTH
         || popup_area.height < MIN_POPUP_HEIGHT
@@ -45,24 +43,11 @@ pub fn draw_missing_requirements_popup(
 
     f.render_widget(Clear, popup_area);
 
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .border_type(BorderType::Rounded)
-        .border_style(Style::default().fg(colorscheme.input.results_count_fg))
-        .title_top(
-            Line::from(Span::styled(
-                " Missing Requirements ",
-                Style::default()
-                    .fg(colorscheme.input.results_count_fg)
-                    .bold(),
-            ))
-            .alignment(Alignment::Center),
-        )
-        .style(
-            Style::default()
-                .bg(colorscheme.general.background.unwrap_or_default()),
-        )
-        .padding(Padding::horizontal(1));
+    let block = crate::tui_core::widgets::popup_block(
+        "Missing Requirements",
+        Style::default().fg(colorscheme.input.results_count_fg),
+        colorscheme.general.background.unwrap_or_default(),
+    );
 
     let paragraph = Paragraph::new(content)
         .block(block)
@@ -146,9 +131,4 @@ fn calculate_popup_size(
     (required_width, required_height)
 }
 
-fn centered_rect(width: u16, height: u16, area: Rect) -> Rect {
-    // Shared geometry lives in tui-core; kept as a local name so the
-    // call sites above stay unchanged.
-    crate::::tui_core::centered_rect_fixed(width, height, area)
-}
 code end

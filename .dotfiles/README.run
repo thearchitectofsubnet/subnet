@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Dotfiles store (subnet-engine/.dotfiles/README.run)
+title end
+paragraph start
+The live dotfiles store the Dotfiles Manager (core/dotfiles-manager) reads and writes. profiles.toml is the shared manifest (profiles of apps, each app one path under ~/.config moved here and symlinked back); local.toml is this machine's active profile and is gitignored. Store roots resolve through the dotfiles-dir console pointer (~/.local/state/console/), which points here.
+paragraph end
+list start
+- profiles.toml - shared profiles manifest (phone profile, apps added with a)
+- local.toml - active profile on this machine (gitignored)
+- .gitignore - keeps local.toml out of git
+list end

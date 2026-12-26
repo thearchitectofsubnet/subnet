@@ -839,6 +839,11 @@ const GROUPS: &[Group] = &[
         label: "git TUI",
     },
     Group {
+        command: "open-tui-dotfiles-manager",
+        group: "app",
+        label: "dotfiles manager",
+    },
+    Group {
         command: "pane-focus-left",
         group: "focus",
         label: "left",

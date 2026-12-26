@@ -1,0 +1,45 @@
+title start
+kind: default
+name: Widgets (subnet-engine/engine-console/src/tui_core/widgets.run)
+title end
+paragraph start
+Shared widgets every hosted screen assembles from, so borders, titles and padding stay identical across the console instead of each screen hand-rolling its popup boxes. Currently the standard centered popup frame (popup_area + popup_block).
+paragraph end
+code start
+file: widgets.rs
+//! Shared widgets every hosted screen assembles from.
+//!
+//! Screens render through these instead of hand-rolling popup boxes
+//! and panes per app, so borders, titles and padding stay identical
+//! across the console.
+
+use ratatui::layout::{Alignment, Rect};
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Block, BorderType, Borders, Padding};
+
+/// Centered popup rectangle: the screen's title box, centered in the
+/// frame. Thin named wrapper over
+/// [`super::geometry::centered_rect_fixed`] so call sites read as
+/// intent, not arithmetic.
+pub fn popup_area(width: u16, height: u16, area: Rect) -> Rect {
+    super::geometry::centered_rect_fixed(width, height, area)
+}
+
+/// The standard popup frame: all borders, rounded corners, the given
+/// border style, a centered bold title, a background fill
+/// (`Color::Reset` = terminal default), and one cell of horizontal
+/// padding inside.
+pub fn popup_block(title: &str, border_style: Style, background: Color) -> Block<'static> {
+    Block::default()
+        .borders(Borders::ALL)
+        .border_type(BorderType::Rounded)
+        .border_style(border_style)
+        .title_top(
+            Line::from(Span::styled(format!(" {title} "), border_style.add_modifier(Modifier::BOLD)))
+                .alignment(Alignment::Center),
+        )
+        .style(Style::default().bg(background))
+        .padding(Padding::horizontal(1))
+}
+code end

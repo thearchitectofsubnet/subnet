@@ -1,0 +1,104 @@
+title start
+kind: default
+name: Host checkpoint protocol (subnet-engine/engine-console/src/tui_core/host.run)
+title end
+paragraph start
+The checkpoint protocol between the host and hosted screens: a Checkpoint is serialized state only (screen name, version, JSON blob) — never Rust pointers or layouts — and Checkpointable screens restore through a screen+version gate so stale blobs are rejected instead of mis-restored. HostedScreen adds the mount/unmount/resume lifecycle hooks the host calls.
+paragraph end
+code start
+file: host.rs
+//! Host/screen lifecycle + versioned checkpoints.
+//!
+//! A screen never owns the terminal: the host (the console binary's
+//! screen runtime) owns the loop, global input and navigation, and
+//! mounts screens that implement [`HostedScreen`]. On suspend/rebuild
+//! the host asks the screen for a [`Checkpoint`] — serialized state
+//! only (`serde_json::Value`), never Rust pointers or layouts — and
+//! restores it into a fresh screen instance later.
+
+/// One saved screen state: which screen, which checkpoint version,
+/// and the JSON state blob. Version is the screen's own contract:
+/// bump it when the state shape changes; old blobs are rejected by
+/// [`Checkpointable::restore_checked`] instead of mis-restored.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Checkpoint {
+    pub screen: String,
+    pub version: u32,
+    pub state: serde_json::Value,
+}
+
+impl Checkpoint {
+    pub fn new(screen: impl Into<String>, version: u32, state: serde_json::Value) -> Self {
+        Self {
+            screen: screen.into(),
+            version,
+            state,
+        }
+    }
+
+    pub fn to_json(&self) -> serde_json::Value {
+        serde_json::json!({
+            "screen": self.screen,
+            "version": self.version,
+            "state": self.state,
+        })
+    }
+
+    pub fn from_json(value: &serde_json::Value) -> Option<Self> {
+        let object = value.as_object()?;
+        Some(Self {
+            screen: object.get("screen")?.as_str()?.to_string(),
+            version: object.get("version")?.as_u64()? as u32,
+            state: object
+                .get("state")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
+        })
+    }
+}
+
+/// A screen whose state can be checkpointed and restored.
+pub trait Checkpointable {
+    const SCREEN: &'static str;
+    const VERSION: u32;
+
+    fn checkpoint(&self) -> Checkpoint;
+    fn restore(&mut self, state: &serde_json::Value);
+
+    fn checkpoint_json(&self) -> serde_json::Value {
+        self.checkpoint().to_json()
+    }
+
+    fn restore_json(&mut self, value: &serde_json::Value) -> Result<(), String> {
+        let checkpoint =
+            Checkpoint::from_json(value).ok_or_else(|| format!("{}: malformed checkpoint", Self::SCREEN))?;
+        self.restore_checked(&checkpoint)
+    }
+
+    /// Restore only if the blob belongs to this screen at this version.
+    fn restore_checked(&mut self, checkpoint: &Checkpoint) -> Result<(), String> {
+        if checkpoint.screen != Self::SCREEN {
+            return Err(format!(
+                "{}: checkpoint is for screen {}",
+                Self::SCREEN, checkpoint.screen
+            ));
+        }
+        if checkpoint.version != Self::VERSION {
+            return Err(format!(
+                "{}: checkpoint version {} != {}",
+                Self::SCREEN, checkpoint.version, Self::VERSION
+            ));
+        }
+        self.restore(&checkpoint.state);
+        Ok(())
+    }
+}
+
+/// Lifecycle hooks the host calls around mount/unmount/resume.
+/// Defaults do nothing: a screen opts in per hook.
+pub trait HostedScreen: Checkpointable {
+    fn on_mount(&mut self) {}
+    fn on_unmount(&mut self) {}
+    fn on_resume(&mut self) {}
+}
+code end

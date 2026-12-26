@@ -1,0 +1,4 @@
+ignores = []
+
+[profiles.phone]
+apps = []

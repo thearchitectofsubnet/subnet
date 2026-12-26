@@ -11,15 +11,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 fn dir() -> Option<PathBuf> {
-    if let Ok(d) = std::env::var("CONSOLE_STYLE_DIR") {
-        let p = PathBuf::from(d);
-        if p.is_dir() { return Some(p); }
-    }
-    let h = std::env::var("HOME").ok()?;
-    let f = Path::new(&h).join(".config/run/style-dir");
-    let d = std::fs::read_to_string(f).ok()?;
-    let p = PathBuf::from(d.trim());
-    if p.is_dir() { Some(p) } else { None }
+    style_engine::style::style_dir()
 }
 
 fn roles() -> Option<HashMap<String, String>> {
@@ -50,17 +42,10 @@ fn get(m: &HashMap<String, String>, r: &str) -> String {
     }
 }
 
-fn hex_ok(v: &str) -> bool {
-    !v.starts_with("#")
-        || (v.len() == 7 && v[1..].chars().all(|x| x.is_ascii_hexdigit()))
-}
-
 use super::{Color, Theme};
 
 fn c(v: &str) -> Option<Color> {
-    let v = if v == "gray" { "bright-black" } else { v };
-    if !hex_ok(v) { return None; }
-    Color::from_str(v)
+    crate::tui_core::theme::parse_color(v).map(Into::into)
 }
 
 pub fn apply(mut t: Theme) -> Theme {

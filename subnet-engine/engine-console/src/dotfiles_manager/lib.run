@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Dotfiles Manager lib (subnet-engine/engine-console/src/dotfiles_manager/lib.run)
+title end
+paragraph start
+Module root: the store engine plus the hosted TUI screen, exported as one run() entry for the dotfiles-manager binary and the console host.
+paragraph end
+code start
+file: lib.rs
+pub mod app;
+pub mod store;
+
+pub use app::run;
+pub use store::{LinkState, Store};
+code end

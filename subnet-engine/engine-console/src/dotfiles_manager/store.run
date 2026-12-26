@@ -1,0 +1,560 @@
+title start
+kind: default
+name: Dotfiles store (subnet-engine/engine-console/src/dotfiles_manager/store.run)
+title end
+paragraph start
+The store engine: named profiles of apps, each app a path (by default under ~/.config) moved into the store directory and symlinked back. Ported from roost's feature set to what the console needs — per-device profiles, symlink farm, doctor, git save/sync — with paths from console_dirs pointers, saves through console_config_file, and git through console_process. local.toml (active profile) is machine-local and gitignored; git only ever touches the .dotfiles directory itself.
+paragraph end
+code start
+file: store.rs
+//! The dotfiles store: profiles of apps, each app a path under
+//! `~/.config` (or an absolute/tilde target) moved into the store
+//! directory and symlinked back. This is the roost feature set the
+//! console actually needed — per-device profiles, symlink farm,
+//! doctor, git save/sync — hosted in the one package instead of a
+//! standalone binary with its own TUI.
+//!
+//! The store lives at `<repo>/.dotfiles` when the `dotfiles-dir`
+//! console pointer is set (it is, for this repo); otherwise
+//! `CONSOLE_DOTFILES_DIR`, otherwise `~/.dotfiles`. `local.toml`
+//! (the active profile) is machine-local and gitignored; git
+//! operations only ever touch the `.dotfiles` directory itself.
+
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+/// Where the store root is: env override, then the `dotfiles-dir`
+/// console pointer, then `~/.dotfiles`.
+pub fn store_root() -> PathBuf {
+    if let Ok(value) = std::env::var("CONSOLE_DOTFILES_DIR") {
+        let value = value.trim();
+        if !value.is_empty() {
+            return PathBuf::from(value);
+        }
+    }
+    if let Some(pointer) = crate::console_dirs::read_pointer("dotfiles-dir") {
+        let pointer = pointer.trim();
+        if !pointer.is_empty() {
+            return PathBuf::from(pointer);
+        }
+    }
+    crate::console_dirs::home_dir().join(".dotfiles")
+}
+
+/// The repository root holding the store (`<repo>/.dotfiles`).
+pub fn repo_root(root: &Path) -> PathBuf {
+    root.parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| PathBuf::from("."))
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Profiles {
+    #[serde(default)]
+    pub profiles: BTreeMap<String, Profile>,
+    #[serde(default)]
+    pub ignores: Vec<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Profile {
+    #[serde(default)]
+    pub apps: Vec<App>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct App {
+    pub name: String,
+    pub target: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Local {
+    #[serde(default)]
+    pub active_profile: String,
+}
+
+#[derive(Debug, Clone)]
+pub struct Store {
+    pub root: PathBuf,
+    pub profiles: Profiles,
+    pub local: Local,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum LinkState {
+    Linked,
+    NotLinked,
+    Missing,
+    Broken,
+    Conflict,
+}
+
+#[derive(Debug, Clone)]
+pub struct AppStatus {
+    pub app: App,
+    pub target: PathBuf,
+    pub store: PathBuf,
+    pub state: LinkState,
+}
+
+
+impl Store {
+    pub fn load_default() -> Self {
+        Self::load(&store_root())
+    }
+
+    pub fn load(root: &Path) -> Self {
+        let read = |name: &str| -> Option<String> {
+            fs::read_to_string(root.join(name)).ok()
+        };
+        let profiles = read("profiles.toml")
+            .and_then(|text| toml::from_str(&text).ok())
+            .unwrap_or_default();
+        let local = read("local.toml")
+            .and_then(|text| toml::from_str(&text).ok())
+            .unwrap_or_default();
+        Self {
+            root: root.to_path_buf(),
+            profiles,
+            local,
+        }
+    }
+
+    /// Atomically rewrite both manifests (create the root first).
+    pub fn save(&self) -> Result<(), String> {
+        fs::create_dir_all(&self.root)
+            .map_err(|error| format!("cannot create {}: {error}", self.root.display()))?;
+        let profiles_toml = toml::to_string(&self.profiles)
+            .map_err(|error| format!("cannot serialize profiles: {error}"))?;
+        crate::console_config_file::write_atomic(
+            &self.root.join("profiles.toml"),
+            profiles_toml.as_bytes(),
+        )
+        .map_err(|error| format!("cannot write profiles.toml: {error}"))?;
+        let local_toml = toml::to_string(&self.local)
+            .map_err(|error| format!("cannot serialize local state: {error}"))?;
+        crate::console_config_file::write_atomic(
+            &self.root.join("local.toml"),
+            local_toml.as_bytes(),
+        )
+        .map_err(|error| format!("cannot write local.toml: {error}"))?;
+        Ok(())
+    }
+
+    /// The active profile: the local choice when it still exists,
+    /// else the first profile by name, else `phone`.
+    pub fn active_profile(&self) -> String {
+        if !self.local.active_profile.is_empty()
+            && self.profiles.profiles.contains_key(&self.local.active_profile)
+        {
+            return self.local.active_profile.clone();
+        }
+        self.profiles
+            .profiles
+            .keys()
+            .next()
+            .cloned()
+            .unwrap_or_else(|| "phone".to_string())
+    }
+
+    pub fn profile_names(&self) -> Vec<String> {
+        self.profiles.profiles.keys().cloned().collect()
+    }
+
+    pub fn store_path(&self, profile: &str, app_name: &str) -> PathBuf {
+        self.root.join(profile).join(app_name)
+    }
+
+    /// Resolve a target spec: `~` and `~/...` under home, absolute
+    /// paths as-is, anything else under the config home.
+    pub fn resolve_target(&self, target: &str) -> PathBuf {
+        if target == "~" {
+            return crate::console_dirs::home_dir();
+        }
+        if let Some(rest) = target.strip_prefix("~/") {
+            return crate::console_dirs::home_dir().join(rest);
+        }
+        let path = Path::new(target);
+        if path.is_absolute() {
+            return path.to_path_buf();
+        }
+        crate::console_dirs::config_home().join(target)
+    }
+
+    /// Classify one app's target path against its store copy.
+    pub fn link_state(&self, target: &Path, store: &Path) -> LinkState {
+        match fs::symlink_metadata(target) {
+            Ok(metadata) => {
+                if metadata.file_type().is_symlink() {
+                    match fs::read_link(target) {
+                        Ok(dest) if dest == store => LinkState::Linked,
+                        Ok(_) if store.exists() => LinkState::Conflict,
+                        _ => LinkState::Broken,
+                    }
+                } else {
+                    LinkState::Conflict
+                }
+            }
+            Err(_) => {
+                if store.exists() {
+                    LinkState::NotLinked
+                } else {
+                    LinkState::Missing
+                }
+            }
+        }
+    }
+
+    pub fn status(&self, profile: &str) -> Vec<AppStatus> {
+        let Some(profile_data) = self.profiles.profiles.get(profile) else {
+            return Vec::new();
+        };
+        profile_data
+            .apps
+            .iter()
+            .map(|app| {
+                let target = self.resolve_target(&app.target);
+                let store = self.store_path(profile, &app.name);
+                let state = self.link_state(&target, &store);
+                AppStatus {
+                    app: app.clone(),
+                    target,
+                    store,
+                    state,
+                }
+            })
+            .collect()
+    }
+
+    /// Move a live path into the store, symlink it back, record it.
+    pub fn add(&mut self, profile: &str, name: &str, target: &str) -> Result<String, String> {
+        if !valid_name(name) {
+            return Err(format!("invalid app name: {name}"));
+        }
+        if self
+            .profiles
+            .profiles
+            .get(profile)
+            .is_some_and(|p| p.apps.iter().any(|a| a.name == name))
+        {
+            return Err(format!("{name} is already in profile {profile}"));
+        }
+        let target_path = self.resolve_target(target);
+        let store_path = self.store_path(profile, name);
+        if fs::symlink_metadata(&store_path).is_ok() {
+            return Err(format!("{} already exists in the store", store_path.display()));
+        }
+        if fs::symlink_metadata(&target_path).is_err() {
+            return Err(format!("{} does not exist", target_path.display()));
+        }
+        move_path(&target_path, &store_path)
+            .map_err(|e| format!("cannot move {} into the store: {e}", target_path.display()))?;
+        if let Err(error) = make_link(&store_path, &target_path) {
+            let _ = move_path(&store_path, &target_path);
+            return Err(format!("cannot link {} back: {error}", target_path.display()));
+        }
+        self.profiles
+            .profiles
+            .entry(profile.to_string())
+            .or_default()
+            .apps
+            .push(App {
+                name: name.to_string(),
+                target: target.to_string(),
+            });
+        self.save()?;
+        Ok(format!("added {name} to profile {profile}"))
+    }
+
+    /// Unlink our symlink, move the real path back, forget it.
+    pub fn remove(&mut self, profile: &str, name: &str) -> Result<String, String> {
+        let Some(profile_data) = self.profiles.profiles.get(profile) else {
+            return Err(format!("no such profile: {profile}"));
+        };
+        let Some(app) = profile_data.apps.iter().find(|a| a.name == name).cloned() else {
+            return Err(format!("{name} is not in profile {profile}"));
+        };
+        let target_path = self.resolve_target(&app.target);
+        let store_path = self.store_path(profile, name);
+        if self.link_state(&target_path, &store_path) == LinkState::Linked {
+            fs::remove_file(&target_path)
+                .map_err(|e| format!("cannot unlink {}: {e}", target_path.display()))?;
+        }
+        if fs::symlink_metadata(&store_path).is_ok() {
+            move_path(&store_path, &target_path)
+                .map_err(|e| format!("cannot restore {}: {e}", store_path.display()))?;
+        }
+        if let Some(profile_data) = self.profiles.profiles.get_mut(profile) {
+            profile_data.apps.retain(|a| a.name != name);
+        }
+        self.save()?;
+        Ok(format!(
+            "removed {name} from profile {profile} (restored to {})",
+            target_path.display()
+        ))
+    }
+
+    /// Unlink the old profile's links, link the new profile's apps,
+    /// persist the choice. Returns human-readable warnings.
+    pub fn switch_profile(&mut self, to: &str) -> Result<Vec<String>, String> {
+        if !self.profiles.profiles.contains_key(to) {
+            return Err(format!("no such profile: {to}"));
+        }
+        let mut warnings = Vec::new();
+        let from = self.active_profile();
+        if from != to {
+            if let Some(old) = self.profiles.profiles.get(&from).cloned() {
+                for app in &old.apps {
+                    let target_path = self.resolve_target(&app.target);
+                    let store_path = self.store_path(&from, &app.name);
+                    match self.link_state(&target_path, &store_path) {
+                        LinkState::Linked | LinkState::Broken => {
+                            let _ = fs::remove_file(&target_path);
+                        }
+                        LinkState::NotLinked | LinkState::Missing => {}
+                        LinkState::Conflict => warnings
+                            .push(format!("{}: left in place (not our link)", app.name)),
+                    }
+                }
+            }
+        }
+        self.local.active_profile = to.to_string();
+        if let Some(new_profile) = self.profiles.profiles.get(to).cloned() {
+            for app in &new_profile.apps {
+                let target_path = self.resolve_target(&app.target);
+                let store_path = self.store_path(to, &app.name);
+                match self.link_state(&target_path, &store_path) {
+                    LinkState::Linked => {}
+                    LinkState::NotLinked => {
+                        if let Err(error) = make_link(&store_path, &target_path) {
+                            warnings.push(format!("{}: cannot link: {error}", app.name));
+                        }
+                    }
+                    LinkState::Conflict => {
+                        warnings.push(format!("{}: not linked (path in the way)", app.name));
+                    }
+                    LinkState::Broken | LinkState::Missing => {
+                        warnings.push(format!("{}: store copy missing", app.name));
+                    }
+                }
+            }
+        }
+        self.save()?;
+        Ok(warnings)
+    }
+
+    pub fn create_profile(&mut self, name: &str, from: Option<&str>) -> Result<String, String> {
+        if !valid_name(name) {
+            return Err(format!("invalid profile name: {name}"));
+        }
+        if self.profiles.profiles.contains_key(name) {
+            return Err(format!("profile {name} already exists"));
+        }
+        let apps = from
+            .and_then(|source| self.profiles.profiles.get(source))
+            .map(|p| p.apps.clone())
+            .unwrap_or_default();
+        self.profiles
+            .profiles
+            .insert(name.to_string(), Profile { apps });
+        self.save()?;
+        Ok(format!("created profile {name}"))
+    }
+
+    /// Health report: one `error:`/`warn:`/`info:` line per problem,
+    /// plus unmanaged entries under the config home (capped).
+    pub fn doctor(&self) -> Vec<String> {
+        let mut lines = Vec::new();
+        for profile_name in self.profile_names() {
+            for status in self.status(&profile_name) {
+                let target = status.target.display();
+                match status.state {
+                    LinkState::Linked => {}
+                    LinkState::Broken => lines.push(format!(
+                        "error: {} ({profile_name}): broken link at {target}",
+                        status.app.name
+                    )),
+                    LinkState::Missing => lines.push(format!(
+                        "error: {} ({profile_name}): no store copy and no live path at {target}",
+                        status.app.name
+                    )),
+                    LinkState::Conflict => lines.push(format!(
+                        "warn: {} ({profile_name}): {target} is not the store link",
+                        status.app.name
+                    )),
+                    LinkState::NotLinked => lines.push(format!(
+                        "warn: {} ({profile_name}): store copy exists but {target} is not linked",
+                        status.app.name
+                    )),
+                }
+            }
+        }
+        let active = self.active_profile();
+        let managed: Vec<String> = self
+            .profiles
+            .profiles
+            .get(&active)
+            .map(|p| p.apps.iter().map(|a| a.name.clone()).collect())
+            .unwrap_or_default();
+        if let Ok(entries) = fs::read_dir(crate::console_dirs::config_home()) {
+            let mut extra = Vec::new();
+            for entry in entries.flatten() {
+                let name = entry.file_name().to_string_lossy().into_owned();
+                if !managed.contains(&name) && !self.profiles.ignores.contains(&name) {
+                    extra.push(name);
+                }
+            }
+            extra.sort();
+            for name in extra.iter().take(50) {
+                lines.push(format!(
+                    "info: ~/.config/{name} is not managed by profile {active}"
+                ));
+            }
+            if extra.len() > 50 {
+                lines.push(format!("info: ... and {} more unmanaged", extra.len() - 50));
+            }
+        }
+        if lines.is_empty() {
+            lines.push("ok: no problems found".to_string());
+        }
+        lines
+    }
+
+    fn git(&self, args: &[&str]) -> (i32, String) {
+        let mut full: Vec<std::ffi::OsString> =
+            vec!["-C".into(), repo_root(&self.root).into_os_string()];
+        full.extend(args.iter().map(std::ffi::OsString::from));
+        let mut cmd = std::process::Command::new("git");
+        cmd.args(&full);
+        match crate::console_process::capture(cmd, Some(std::time::Duration::from_secs(120))) {
+            Ok(captured) => {
+                let mut text = String::from_utf8_lossy(&captured.stdout).into_owned();
+                text.push_str(&String::from_utf8_lossy(&captured.stderr));
+                (captured.code_or(1), text.trim().to_string())
+            }
+            Err(error) => (1, error.to_string()),
+        }
+    }
+
+    fn git_guard(&self) -> Result<(), String> {
+        match self.root.file_name().and_then(|n| n.to_str()) {
+            Some(".dotfiles") => Ok(()),
+            _ => Err(format!(
+                "git operations need the store at <repo>/.dotfiles, not {}",
+                self.root.display()
+            )),
+        }
+    }
+
+    /// Stage the store directory and commit it when something changed.
+    pub fn git_save(&self, message: Option<&str>) -> Result<String, String> {
+        self.git_guard()?;
+        let dir_name = self
+            .root
+            .file_name()
+            .unwrap()
+            .to_string_lossy()
+            .into_owned();
+        let (code, _) = self.git(&["add", "--", &dir_name]);
+        if code != 0 {
+            return Err("git add failed".to_string());
+        }
+        let (code, status) = self.git(&["status", "--porcelain", "--", &dir_name]);
+        if code != 0 {
+            return Err("git status failed".to_string());
+        }
+        if status.is_empty() {
+            return Ok("nothing to save".to_string());
+        }
+        let message = message.unwrap_or("dotfiles: save");
+        let (code, text) = self.git(&["commit", "-m", message]);
+        if code != 0 {
+            return Err(format!("git commit failed: {text}"));
+        }
+        Ok(format!("saved: {message}"))
+    }
+
+    /// Pull (rebase), save, push — each step's failure is reported
+    /// in the returned note instead of aborting the rest.
+    pub fn git_sync(&self) -> Result<String, String> {
+        self.git_guard()?;
+        let mut notes = Vec::new();
+        let (code, text) = self.git(&["pull", "--rebase"]);
+        if code != 0 {
+            notes.push(format!("pull failed: {text}"));
+        }
+        match self.git_save(None) {
+            Ok(message) => notes.push(message),
+            Err(error) => notes.push(format!("save failed: {error}")),
+        }
+        let (code, text) = self.git(&["push"]);
+        if code != 0 {
+            notes.push(format!("push failed: {text}"));
+        } else {
+            notes.push("pushed".to_string());
+        }
+        Ok(notes.join("; "))
+    }
+}
+
+/// App/profile names are single path components (a leading dot is
+/// fine: `.config`-style names, hidden dirs).
+pub fn valid_name(name: &str) -> bool {
+    !name.is_empty()
+        && name != "."
+        && name != ".."
+        && !name.contains('/')
+        && !name.contains('\\')
+}
+
+fn move_path(from: &Path, to: &Path) -> std::io::Result<()> {
+    if let Some(parent) = to.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    match fs::rename(from, to) {
+        Ok(()) => Ok(()),
+        Err(_) => {
+            copy_path(from, to)?;
+            remove_path(from)
+        }
+    }
+}
+
+fn copy_path(from: &Path, to: &Path) -> std::io::Result<()> {
+    if from.is_dir() {
+        fs::create_dir_all(to)?;
+        for entry in fs::read_dir(from)? {
+            let entry = entry?;
+            copy_path(&entry.path(), &to.join(entry.file_name()))?;
+        }
+        Ok(())
+    } else {
+        fs::copy(from, to)?;
+        Ok(())
+    }
+}
+
+fn remove_path(path: &Path) -> std::io::Result<()> {
+    if path.is_dir() && !path.is_symlink() {
+        fs::remove_dir_all(path)
+    } else {
+        fs::remove_file(path)
+    }
+}
+
+#[cfg(unix)]
+fn make_link(original: &Path, link: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(original, link)
+}
+
+#[cfg(not(unix))]
+fn make_link(_original: &Path, _link: &Path) -> std::io::Result<()> {
+    Err(std::io::Error::new(
+        std::io::ErrorKind::Unsupported,
+        "symlinks need unix",
+    ))
+}
+code end

@@ -16,6 +16,9 @@ file: tui_core.rs
 
 pub mod geometry;
 pub mod text;
+pub mod host;
+pub mod theme;
+pub mod widgets;
 
 pub use geometry::{
     centered_rect_fixed, centered_rect_percent, centered_rect_percent_min,

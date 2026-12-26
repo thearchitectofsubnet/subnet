@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/dotfiles_manager
+title end
+paragraph start
+Dotfiles Manager implementation (one-package law: organisation index in core/dotfiles-manager/, code here). Store engine: profiles, symlink farm, doctor, git save/sync. App: hosted TUI screen over tui_core theme/widgets/host checkpoint protocol.
+paragraph end
+list start
+- app.run - Dotfiles Manager TUI screen (list/doctor/input/help, checkpoint v1)
+- lib.run - module root, run() entry
+- store.run - profiles + symlink farm + doctor + git ops engine
+list end

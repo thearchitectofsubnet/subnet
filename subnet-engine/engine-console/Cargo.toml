@@ -39,6 +39,10 @@ path = "src/bin/console-runpm.rs"
 name = "console-orchestrator"
 path = "src/bin/console-orchestrator.rs"
 
+[[bin]]
+name = "dotfiles-manager"
+path = "src/bin/dotfiles-manager.rs"
+
 [features]
 shell_cli__plugin = []
 shell_cli__system-clipboard = ["reedline/system_clipboard"]

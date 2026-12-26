@@ -8,4 +8,7 @@ paragraph end
 list start
 geometry.run - converted from geometry.rs
 text.run - converted from text.rs
+host.run - Checkpoint/Checkpointable/HostedScreen host protocol
+theme.run - canonical theme colours (style engine parse point)
+widgets.run - shared popup widgets
 list end

@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/dotfiles-manager
+title end
+paragraph start
+Organisation index for the Dotfiles Manager — git-adjacent work lives beside core/git per owner order. Implementation is in the one package at src/dotfiles_manager/ (store engine + hosted TUI screen on tui_core theme/widgets/host), binary src/bin/dotfiles-manager.run, menu entry open-tui-dotfiles-manager in console_screen. Live store: /root/subnet/.dotfiles via the dotfiles-dir console pointer. Ported from roost: profiles, symlink farm, add/remove/switch, doctor, git save/sync; paths via console_dirs, saves via console_config_file, git via console_process. Git ops only run when the store root is a .dotfiles directory (the repo guard in store.rs).
+paragraph end
+list start
+- (implementation) ../../src/dotfiles_manager/store.run - profiles, symlink farm, doctor, git save/sync engine
+- (implementation) ../../src/dotfiles_manager/app.run - Dotfiles Manager TUI screen (checkpoint dotfiles-manager v1)
+- (implementation) ../../src/bin/dotfiles-manager.run - dotfiles-manager binary entry
+list end

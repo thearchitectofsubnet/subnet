@@ -1,0 +1,16 @@
+title start
+kind: default
+name: dotfiles-manager binary (subnet-engine/engine-console/src/bin/dotfiles-manager.run)
+title end
+paragraph start
+The dotfiles-manager binary entry: runs the hosted Dotfiles Manager screen standalone (same screen the console host mounts via the open-tui-dotfiles-manager menu command).
+paragraph end
+code start
+file: dotfiles-manager.rs
+fn main() {
+    if let Err(error) = console::dotfiles_manager::run() {
+        eprintln!("dotfiles-manager: {error}");
+        std::process::exit(1);
+    }
+}
+code end

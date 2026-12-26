@@ -1,0 +1,406 @@
+title start
+kind: default
+name: Dotfiles Manager app (subnet-engine/engine-console/src/dotfiles_manager/app.run)
+title end
+paragraph start
+The Dotfiles Manager screen: profiles and their apps with live link states, add/remove under ~/.config, [ ] profile switching, doctor output, and git save (s) / sync (S). Renders through tui_core theme colours, follows the host checkpoint protocol (screen dotfiles-manager v1: active profile, selection, mode), and owns only its own key handling — the terminal loop shape matches every other hosted screen.
+paragraph end
+code start
+file: app.rs
+//! Dotfiles Manager screen: profiles and apps at a glance, add/remove
+//! under `~/.config`, profile switching, doctor and git save/sync —
+//! the roost workflow, hosted like every other screen.
+
+use crate::dotfiles_manager::store::{AppStatus, LinkState, Store};
+use crate::tui_core::host::{Checkpoint, Checkpointable, HostedScreen};
+use crate::tui_core::theme::{active_colors, role_color};
+use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
+use ratatui::backend::Backend;
+use ratatui::layout::{Constraint, Layout};
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::text::{Line, Span};
+use ratatui::widgets::{Block, BorderType, Borders, List, ListItem, ListState, Paragraph};
+use ratatui::{Frame, Terminal};
+use std::io;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Mode {
+    List,
+    Doctor,
+    Input,
+    Help,
+}
+
+struct App {
+    store: Store,
+    selected: usize,
+    mode: Mode,
+    input: String,
+    doctor_scroll: u16,
+    message: String,
+}
+
+impl App {
+    fn new() -> Self {
+        Self {
+            store: Store::load_default(),
+            selected: 0,
+            mode: Mode::List,
+            input: String::new(),
+            doctor_scroll: 0,
+            message: String::new(),
+        }
+    }
+
+    fn statuses(&self) -> Vec<AppStatus> {
+        self.store.status(&self.store.active_profile())
+    }
+
+    fn clamped(&self, len: usize) -> usize {
+        if len == 0 {
+            0
+        } else {
+            self.selected.min(len - 1)
+        }
+    }
+
+    fn move_selection(&mut self, delta: i32) {
+        let len = self.statuses().len();
+        if len == 0 {
+            return;
+        }
+        let next = self.selected as i32 + delta;
+        self.selected = next.clamp(0, len as i32 - 1) as usize;
+    }
+
+    fn cycle_profile(&mut self, delta: i32) {
+        let names = self.store.profile_names();
+        if names.len() <= 1 {
+            self.message = "only one profile".to_string();
+            return;
+        }
+        let active = self.store.active_profile();
+        let index = names.iter().position(|n| n == &active).unwrap_or(0) as i32;
+        let next = &names[(index + delta).rem_euclid(names.len() as i32) as usize];
+        match self.store.switch_profile(next) {
+            Ok(warnings) => {
+                self.selected = 0;
+                self.message = if warnings.is_empty() {
+                    format!("profile {next}")
+                } else {
+                    format!("profile {next}: {}", warnings.join("; "))
+                };
+            }
+            Err(error) => self.message = error,
+        }
+    }
+
+    fn remove_selected(&mut self) {
+        let statuses = self.statuses();
+        if statuses.is_empty() {
+            self.message = "no apps in this profile".to_string();
+            return;
+        }
+        let name = statuses[self.clamped(statuses.len())].app.name.clone();
+        let active = self.store.active_profile();
+        self.message = match self.store.remove(&active, &name) {
+            Ok(message) => message,
+            Err(error) => error,
+        };
+    }
+
+    fn submit_input(&mut self) {
+        let name = self.input.trim().to_string();
+        self.input.clear();
+        self.mode = Mode::List;
+        if name.is_empty() {
+            self.message = "add cancelled: empty name".to_string();
+            return;
+        }
+        let active = self.store.active_profile();
+        self.message = match self.store.add(&active, &name, &name) {
+            Ok(message) => message,
+            Err(error) => error,
+        };
+    }
+
+    /// Returns true when the screen should quit.
+    fn handle_key(&mut self, key: KeyEvent) -> bool {
+        match self.mode {
+            Mode::List => match key.code {
+                KeyCode::Char('q') => return true,
+                KeyCode::Char('j') | KeyCode::Down => self.move_selection(1),
+                KeyCode::Char('k') | KeyCode::Up => self.move_selection(-1),
+                KeyCode::Char('[') => self.cycle_profile(-1),
+                KeyCode::Char(']') => self.cycle_profile(1),
+                KeyCode::Char('a') => {
+                    self.mode = Mode::Input;
+                    self.input.clear();
+                }
+                KeyCode::Char('x') => self.remove_selected(),
+                KeyCode::Char('d') => {
+                    self.mode = Mode::Doctor;
+                    self.doctor_scroll = 0;
+                }
+                KeyCode::Char('s') => {
+                    self.message = match self.store.git_save(None) {
+                        Ok(message) => message,
+                        Err(error) => error,
+                    };
+                }
+                KeyCode::Char('S') => {
+                    self.message = match self.store.git_sync() {
+                        Ok(message) => message,
+                        Err(error) => error,
+                    };
+                }
+                KeyCode::Char('?') => self.mode = Mode::Help,
+                KeyCode::Enter => {
+                    let active = self.store.active_profile();
+                    self.message = format!(
+                        "profile {active} · store {} · {} app(s)",
+                        self.store.root.display(),
+                        self.statuses().len()
+                    );
+                }
+                _ => {}
+            },
+            Mode::Input => match key.code {
+                KeyCode::Enter => self.submit_input(),
+                KeyCode::Esc => {
+                    self.mode = Mode::List;
+                    self.input.clear();
+                }
+                KeyCode::Backspace => {
+                    self.input.pop();
+                }
+                KeyCode::Char(c) => self.input.push(c),
+                _ => {}
+            },
+            Mode::Doctor => match key.code {
+                KeyCode::Char('q') => return true,
+                KeyCode::Char('j') | KeyCode::Down => {
+                    self.doctor_scroll = self.doctor_scroll.saturating_add(1);
+                }
+                KeyCode::Char('k') | KeyCode::Up => {
+                    self.doctor_scroll = self.doctor_scroll.saturating_sub(1);
+                }
+                KeyCode::Esc | KeyCode::Char('d') => self.mode = Mode::List,
+                _ => {}
+            },
+            Mode::Help => match key.code {
+                KeyCode::Char('q') => return true,
+                KeyCode::Esc | KeyCode::Char('?') => self.mode = Mode::List,
+                _ => {}
+            },
+        }
+        false
+    }
+
+    fn draw(&self, frame: &mut Frame) {
+        let theme = active_colors();
+        let text = role_color(&theme, "text");
+        let dim = role_color(&theme, "dim");
+        let error = role_color(&theme, "error");
+        let active = self.store.active_profile();
+
+        let chunks = Layout::vertical([
+            Constraint::Length(3),
+            Constraint::Min(0),
+            Constraint::Length(3),
+        ])
+        .split(frame.area());
+
+        let header = Paragraph::new(vec![
+            Line::from(Span::styled(
+                " Dotfiles Manager ",
+                Style::default().fg(text).add_modifier(Modifier::BOLD),
+            )),
+            Line::from(vec![
+                Span::raw(" profile: "),
+                Span::styled(
+                    active.clone(),
+                    Style::default().fg(text).add_modifier(Modifier::BOLD),
+                ),
+                Span::styled(
+                    format!("   [ / ] switch profile · store: {}", self.store.root.display()),
+                    Style::default().fg(dim),
+                ),
+            ]),
+        ])
+        .block(frame_block(" manager ", dim));
+        frame.render_widget(header, chunks[0]);
+
+        match self.mode {
+            Mode::Doctor => {
+                let lines = self.store.doctor().join("\n");
+                frame.render_widget(
+                    Paragraph::new(lines)
+                        .block(frame_block(" doctor ", dim))
+                        .scroll((self.doctor_scroll, 0)),
+                    chunks[1],
+                );
+            }
+            Mode::Help => {
+                frame.render_widget(
+                    Paragraph::new(HELP_TEXT).block(frame_block(" keys ", dim)),
+                    chunks[1],
+                );
+            }
+            _ => {
+                let statuses = self.statuses();
+                if statuses.is_empty() {
+                    frame.render_widget(
+                        Paragraph::new(
+                            "No apps in this profile yet. Press a, type a name under ~/.config/, Enter to add it.",
+                        )
+                        .block(frame_block(" apps ", dim)),
+                        chunks[1],
+                    );
+                } else {
+                    let items: Vec<ListItem> = statuses
+                        .iter()
+                        .map(|status| {
+                            let (glyph, color): (&str, Color) = match status.state {
+                                LinkState::Linked => ("✓", text),
+                                LinkState::NotLinked => ("○", dim),
+                                LinkState::Broken => ("✗", error),
+                                LinkState::Conflict => ("!", error),
+                                LinkState::Missing => ("?", error),
+                            };
+                            ListItem::new(Line::from(vec![
+                                Span::styled(format!("{glyph} "), Style::default().fg(color)),
+                                Span::styled(status.app.name.clone(), Style::default().fg(color)),
+                                Span::styled(
+                                    format!("   {}", status.target.display()),
+                                    Style::default().fg(dim),
+                                ),
+                            ]))
+                        })
+                        .collect();
+                    let mut state = ListState::default();
+                    state.select(Some(self.clamped(statuses.len())));
+                    frame.render_stateful_widget(
+                        List::new(items)
+                            .block(frame_block(" apps ", dim))
+                            .highlight_style(Style::default().add_modifier(Modifier::BOLD)),
+                        chunks[1],
+                        &mut state,
+                    );
+                }
+            }
+        }
+
+        let footer_text = if self.mode == Mode::Input {
+            format!(
+                "add app (name under ~/.config/): {}  Enter=add Esc=cancel",
+                self.input
+            )
+        } else if !self.message.is_empty() {
+            self.message.clone()
+        } else {
+            "j/k move · [ ] profile · a add · x remove · d doctor · s save · S sync · ? help · q quit"
+                .to_string()
+        };
+        frame.render_widget(
+            Paragraph::new(footer_text).block(frame_block(" ", dim)),
+            chunks[2],
+        );
+    }
+}
+
+fn frame_block(title: &str, border_color: Color) -> Block<'static> {
+    Block::default()
+        .title(title.to_string())
+        .borders(Borders::ALL)
+        .border_type(BorderType::Rounded)
+        .border_style(Style::default().fg(border_color))
+}
+
+const HELP_TEXT: &str = "\
+j / k            move through the app list
+[ ]            previous / next profile (relinks ~/.config)
+a              add an app (name under ~/.config/)
+x              remove the selected app (restores the real path)
+d              doctor: broken links, conflicts, unmanaged entries
+s              git save (stage the store, commit when changed)
+S              git sync (pull --rebase, save, push)
+Enter          show store location and app count
+?              this help
+q              quit
+Esc            back to the list";
+
+impl Checkpointable for App {
+    const SCREEN: &'static str = "dotfiles-manager";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> Checkpoint {
+        Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({
+                "active_profile": self.store.active_profile(),
+                "selected": self.selected,
+                "mode": match self.mode {
+                    Mode::Doctor => "doctor",
+                    Mode::Help => "help",
+                    _ => "list",
+                },
+            }),
+        )
+    }
+
+    fn restore(&mut self, state: &serde_json::Value) {
+        if let Some(profile) = state.get("active_profile").and_then(|v| v.as_str()) {
+            if self.store.profile_names().iter().any(|n| n == profile) {
+                let _ = self.store.switch_profile(profile);
+            }
+        }
+        self.selected = state
+            .get("selected")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(0) as usize;
+        self.mode = match state.get("mode").and_then(|v| v.as_str()) {
+            Some("doctor") => Mode::Doctor,
+            Some("help") => Mode::Help,
+            _ => Mode::List,
+        };
+        self.clamp_after_restore();
+    }
+}
+
+impl App {
+    fn clamp_after_restore(&mut self) {
+        let len = self.statuses().len();
+        self.selected = if len == 0 { 0 } else { self.selected.min(len - 1) };
+    }
+}
+
+impl HostedScreen for App {}
+
+pub fn run() -> io::Result<()> {
+    let mut terminal = ratatui::init();
+    let mut app = App::new();
+    let result = run_loop(&mut terminal, &mut app);
+    ratatui::restore();
+    result
+}
+
+fn run_loop<B: Backend>(terminal: &mut Terminal<B>, app: &mut App) -> io::Result<()>
+where
+    B::Error: Into<io::Error>,
+{
+    loop {
+        terminal.draw(|frame| app.draw(frame))?;
+        let Event::Key(key) = event::read()? else {
+            continue;
+        };
+        if key.kind == KeyEventKind::Release {
+            continue;
+        }
+        if app.handle_key(key) {
+            return Ok(());
+        }
+    }
+}
+code end

@@ -1,0 +1,64 @@
+title start
+kind: default
+name: Theme (subnet-engine/engine-console/src/tui_core/theme.run)
+title end
+paragraph start
+The one colour-parse point for hosted screens: canonical theme colours come from the style engine (style directory of <name>.style files plus the active-theme pointer); this module parses colour values the same way everywhere instead of each screen re-implementing it (empty/none reset, #rrggbb, named colours, gray/grey to the style engine's dim grey).
+paragraph end
+code start
+file: theme.rs
+//! Theme colours shared by every hosted screen.
+//!
+//! The canonical source is the style engine (`style_engine::style`):
+//! a style directory of `<name>.style` files plus an active-theme
+//! pointer. This module is the one parse point screens use instead of
+//! re-implementing colour parsing per app.
+
+use ratatui::style::Color;
+use std::str::FromStr;
+
+pub use style_engine::style::ThemeColors;
+
+/// Parse one colour value from a style file or config line.
+///
+/// `#rrggbb` becomes `Rgb`; `gray`/`grey` map to the style engine's
+/// dim grey; anything else goes through ratatui's named-colour parser.
+/// Empty and `none` mean "reset / unset". Returns `None` for values
+/// that are not colours at all.
+pub fn parse_color(value: &str) -> Option<Color> {
+    let value = value.trim();
+    if value.is_empty() || value.eq_ignore_ascii_case("none") {
+        return Some(Color::Reset);
+    }
+    if value.eq_ignore_ascii_case("gray") || value.eq_ignore_ascii_case("grey") {
+        return Some(Color::Rgb(110, 110, 110));
+    }
+    if let Some(hex) = value.strip_prefix('#') {
+        if hex.len() == 6 && hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+            let r = u8::from_str_radix(&hex[0..2], 16).ok()?;
+            let g = u8::from_str_radix(&hex[2..4], 16).ok()?;
+            let b = u8::from_str_radix(&hex[4..6], 16).ok()?;
+            return Some(Color::Rgb(r, g, b));
+        }
+        return None;
+    }
+    Color::from_str(value).ok()
+}
+
+/// The active theme from the style engine: the `CONSOLE_STYLE_DIR`
+/// directory, or the `~/.config/run/style-dir` pointer, or defaults
+/// when neither exists.
+pub fn active_colors() -> ThemeColors {
+    style_engine::style::load_theme(style_engine::style::style_dir())
+}
+
+/// One role of a theme as a ratatui colour (`text`, `dim`, `error`, `bg`).
+pub fn role_color(theme: &ThemeColors, role: &str) -> Color {
+    match role {
+        "dim" => theme.dim,
+        "error" => theme.error,
+        "bg" => theme.bg,
+        _ => theme.text,
+    }
+}
+code end

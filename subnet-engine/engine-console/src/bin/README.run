@@ -12,4 +12,5 @@ console.run - converted from console.rs
 directory-jump.run - converted from directory-jump.rs
 runpm.run - converted from runpm.rs
 shell-history.run - converted from shell-history.rs
+dotfiles-manager.run - dotfiles manager binary (converted from dotfiles-manager.rs)
 list end
