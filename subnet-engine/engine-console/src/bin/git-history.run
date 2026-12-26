@@ -1,0 +1,13 @@
+title start
+kind: default
+name: git-history (subnet-engine/engine-console/src/bin/git-history.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/bin/git-tui.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: git-history.rs
+fn main() -> console::git::history::Result<()> {
+    console::git::history::run()
+}
+code end

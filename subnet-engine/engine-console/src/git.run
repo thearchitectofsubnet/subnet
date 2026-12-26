@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Git (src/git.rs)
+title end
+paragraph start
+All git work lives in ONE module home (owner order): history/ is the git log/graph/diff/rebase TUI (bin git-history), forge/ is the GitHub/GitLab browser TUI (bin forge; no brand names anywhere), ops is the shared bounded-git-command surface every screen and tool calls. The vendored core/git tree (gitoxide) is upstream and stays as-is.
+paragraph end
+code start
+file: git.rs
+pub mod forge;
+pub mod history;
+pub mod ops;
+code end

@@ -928,7 +928,7 @@ impl InputState {
                             self.dispatch_tui_command("open-tui-settings");
                         }
                         "v" => {
-                            self.dispatch_tui_command("open-tui-git-tui");
+                            self.dispatch_tui_command("open-tui-git-history");
                         }
                         "r" => {
                             self.dispatch_tui_command("open-tui-ssh-manager");

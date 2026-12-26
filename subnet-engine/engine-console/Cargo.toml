@@ -44,12 +44,12 @@ name = "dotfiles-manager"
 path = "src/bin/dotfiles-manager.rs"
 
 [[bin]]
-name = "git-tui"
-path = "src/bin/git-tui.rs"
+name = "git-history"
+path = "src/bin/git-history.rs"
 
 [[bin]]
-name = "glab-tui"
-path = "src/bin/glab-tui.rs"
+name = "forge"
+path = "src/bin/forge.rs"
 [features]
 shell_cli__plugin = []
 shell_cli__system-clipboard = ["reedline/system_clipboard"]

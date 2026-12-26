@@ -1,0 +1,38 @@
+title start
+kind: default
+name: Git ops (src/git/ops.rs)
+title end
+paragraph start
+src/git/ops.rs lives here as .run only (owner law: no .run-plus-native pairs). Forge and history backend git calls migrate onto this surface.
+paragraph end
+code start
+file: ops.rs
+//! Shared bounded git commands: the one surface every screen and tool
+//! calls for git (owner order: one git home). Built on console_process
+//! capture with a hard 120s timeout; output is trimmed lossy text.
+
+use std::path::Path;
+use std::process::Command;
+use std::time::Duration;
+
+/// Run `git -C <repo> <args>`, returning (exit code, trimmed
+/// stdout+stderr). Spawn failure and timeout report code 1.
+pub fn git_output(repo: &Path, args: &[&str]) -> (i32, String) {
+    match crate::console_process::capture(
+        Command::new("git").arg("-C").arg(repo).args(args),
+        Some(Duration::from_secs(120)),
+    ) {
+        Ok(c) => {
+            let mut s = String::from_utf8_lossy(&c.stdout).into_owned();
+            s.push_str(&String::from_utf8_lossy(&c.stderr));
+            (c.code_or(1), s.trim().to_owned())
+        }
+        Err(_) => (1, String::new()),
+    }
+}
+
+/// True when the command exits 0.
+pub fn git_ok(repo: &Path, args: &[&str]) -> bool {
+    git_output(repo, args).0 == 0
+}
+code end

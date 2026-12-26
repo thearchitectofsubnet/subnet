@@ -216,7 +216,7 @@ pub const TUI_PACKAGES: [(&str, &str, &str); 10] = [
     ("fzf-tui", "fzf-tui", "space d"),
     ("shell-history", "shell-history", "space y"),
     ("ssh-manager", "ssh-manager", "space h"),
-    ("git-tui", "git-tui", "space g"),
+    ("git-history", "git-history", "space g"),
     ("runtree", "runtree", "space e"),
     ("profiles", "profiles", "space i"),
 ];

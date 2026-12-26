@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/handlers/overlays
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+configure.run - converted from configure.rs
+date_picker.run - converted from date_picker.rs
+edit_menu.run - converted from edit_menu.rs
+help.run - converted from help.rs
+mod.run - converted from mod.rs
+review_threads.run - converted from review_threads.rs
+selector.run - converted from selector.rs
+submit_dialog.run - converted from submit_dialog.rs
+switch_repo.run - converted from switch_repo.rs
+text_input.run - converted from text_input.rs
+list end

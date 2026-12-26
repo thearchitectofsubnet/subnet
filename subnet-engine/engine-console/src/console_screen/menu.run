@@ -834,14 +834,14 @@ const GROUPS: &[Group] = &[
         label: "ssh manager",
     },
     Group {
-        command: "open-tui-git-tui",
+        command: "open-tui-git-history",
         group: "app",
-        label: "git TUI",
+        label: "git history",
     },
     Group {
-        command: "open-tui-glab-tui",
+        command: "open-tui-forge",
         group: "app",
-        label: "glab",
+        label: "forge",
     },
     Group {
         command: "open-tui-dotfiles-manager",

@@ -444,7 +444,7 @@ impl App {
             "open-settings" => crate::_screen::command_runner::toggle_tui_settings(),
             "open-tui-settings" => crate::_screen::command_runner::toggle_tui_settings(),
             "open-git" => crate::_screen::command_runner::request_fullscreen(&format!(
-                "{} git-tui",
+                "{} git-history",
                 crate::_screen::command_runner::self_bin().display()
             )),
             "open-ssh" => crate::_screen::command_runner::request_fullscreen(&format!(

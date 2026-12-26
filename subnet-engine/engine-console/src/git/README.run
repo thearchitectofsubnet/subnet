@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/git
+title end
+paragraph start
+The one git home (owner order): the git history TUI and the forge (GitHub/GitLab) browser TUI side by side, plus shared bounded git commands. Bin and menu names say exactly what each thing does: git-history and forge.
+paragraph end
+list start
+history.run - git history TUI module root (log/graph/diff/rebase)
+history/ - history TUI pages (git, github, graph, view, widget, shell)
+forge.run - forge browser TUI module root
+forge/ - forge pages (backend, cli, domain, handlers, ui, config)
+ops.run - shared bounded git commands (console_process capture, 120s)
+list end
