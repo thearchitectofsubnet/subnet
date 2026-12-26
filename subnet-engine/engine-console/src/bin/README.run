@@ -14,4 +14,5 @@ runpm.run - converted from runpm.rs
 shell-history.run - converted from shell-history.rs
 dotfiles-manager.run - dotfiles manager binary (converted from dotfiles-manager.rs)
 git-tui.run - git TUI binary (restored pilot, step 2)
+glab-tui.run - glab TUI binary (folded from tui/glab-tui crate)
 list end

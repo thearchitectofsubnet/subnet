@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/glab_tui/ui/list_tab
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+branches.run - converted from branches.rs
+environments.run - converted from environments.rs
+issues.run - converted from issues.rs
+jobs.run - converted from jobs.rs
+milestones.run - converted from milestones.rs
+mod.run - converted from mod.rs
+mrs.run - converted from mrs.rs
+pipelines.run - converted from pipelines.rs
+releases.run - converted from releases.rs
+runners.run - converted from runners.rs
+todos.run - converted from todos.rs
+list end

@@ -1,0 +1,25 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/glab_tui/handlers/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/glab_tui/handlers/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod confirm;
+pub mod custom_commands;
+pub mod diff_view;
+pub mod editor_result;
+pub mod list_actions;
+pub mod mouse;
+pub mod overlays;
+pub mod pipeline_watch;
+pub mod refresh;
+pub mod review_submit;
+pub mod scope;
+pub mod search;
+pub mod tabs;
+pub mod terminal;
+pub mod todos;
+code end

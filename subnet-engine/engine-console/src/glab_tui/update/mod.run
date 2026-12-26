@@ -1,0 +1,3617 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/glab_tui/update/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/glab_tui/update/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! The state transition at the heart of the event loop: `update` applies one
+//! event to `App` and returns what the loop has to do about it.
+
+mod events;
+mod keys;
+mod tick;
+
+use crate::glab_tui::app::App;
+use crate::glab_tui::effect::{Effect, Effects};
+use crate::glab_tui::event::Event;
+
+pub fn update(app: &mut App, event: Event) -> Vec<Effect> {
+    let event = match event {
+        Event::TabReply {
+            tab,
+            request,
+            reply,
+        } => {
+            if !app.tab_fetches.is_current(tab, request) {
+                return Vec::new();
+            }
+            *reply
+        }
+        event => event,
+    };
+    let mut fx = Effects::default();
+    let tx = app.tx.clone();
+    let may_move_highlight = may_move_highlight(&event);
+    match event {
+        Event::Tick(now) => tick::tick(app, now, &tx, &mut fx),
+        Event::KeyPress(key_event) => keys::handle_key(app, &key_event, &tx, &mut fx),
+        event => events::apply(app, event, &tx, &mut fx),
+    }
+    if may_move_highlight {
+        crate::glab_tui::fetch::prefetch_highlighted(app, &tx, &mut fx);
+    }
+    crate::glab_tui::fetch::dispatch_state_query_refetch(app, &tx, &mut fx);
+    crate::glab_tui::fetch::fetch_missing_merge_methods(app, &tx, &mut fx);
+    fx.into_vec()
+}
+
+/// Whether `event` can change which row is highlighted, or what is cached
+/// for it. The rest only log, notify or start fetches whose results arrive
+/// as events of their own, so the preview's prefetch skips them.
+fn may_move_highlight(event: &Event) -> bool {
+    !matches!(
+        event,
+        Event::Tick(_)
+            | Event::Resize(..)
+            | Event::CommandStarted(_)
+            | Event::Notice(_)
+            | Event::MrWorktreeCheckedOut { .. }
+            | Event::TerminalCommandLogged(_)
+            | Event::CommandRerun { .. }
+            | Event::ViewerFailed(_)
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::glab_tui::app::{TextInput, TextInputAction};
+    use crate::glab_tui::effect::{EditPurpose, ForegroundJob};
+    use crate::glab_tui::event::CommandOutcome;
+    use crate::glab_tui::keybinding::KeyPress;
+    use crate::glab_tui::tab::Tab;
+    use crate::glab_tui::tab_fetches::minutes;
+    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+    use rstest::rstest;
+
+    fn app_with_client() -> App {
+        let mut app = App::default();
+        app.gitlab_client = Some(crate::glab_tui::domain::client::GitlabClient {
+            is_github: false,
+            backend: crate::glab_tui::backend::create_backend(false),
+            tx: None,
+            page_size: 30,
+            api_per_page: 30,
+            show_read_notifications: false,
+            opened_pipeline: None,
+        });
+        app
+    }
+
+    fn with_open_diff(mut app: App) -> App {
+        app.open_diff_view(crate::glab_tui::app::DiffView::new(
+            4,
+            "group/project".to_string(),
+            String::new(),
+        ));
+        app
+    }
+
+    fn spawned(effects: &[Effect]) -> usize {
+        effects
+            .iter()
+            .filter(|effect| matches!(effect, Effect::Spawn(_)))
+            .count()
+    }
+
+    fn press(code: KeyCode, modifiers: KeyModifiers) -> Event {
+        Event::KeyPress(KeyPress::from(KeyEvent::new(code, modifiers)))
+    }
+
+    const README_DIFF: &str = "diff --git a/README.md b/README.md\n--- a/README.md\n\
+                               +++ b/README.md\n@@ -1,1 +1,1 @@\n-old\n+new\n";
+
+    fn readme_diff() -> crate::glab_tui::app::DiffView {
+        crate::glab_tui::app::DiffView::new(42, "org/project".to_string(), README_DIFF.to_string())
+    }
+
+    fn diff_fetched(
+        viewed_files: Option<Result<Box<crate::glab_tui::domain::viewed_files::PrViewedFiles>, String>>,
+    ) -> Event {
+        Event::DiffFetched {
+            diff_view: Box::new(readme_diff()),
+            comments: Ok(vec![]),
+            viewed_files,
+            fetched_at: crate::glab_tui::domain::viewed_files::SettleCount::default(),
+        }
+    }
+
+    fn github_diff_fetched(pull_request_id: &str) -> Event {
+        diff_fetched_with(README_DIFF, pull_request_id)
+    }
+
+    fn diff_fetched_with(raw_diff: &str, pull_request_id: &str) -> Event {
+        Event::DiffFetched {
+            diff_view: Box::new(crate::glab_tui::app::DiffView::new(
+                42,
+                "org/project".to_string(),
+                raw_diff.to_string(),
+            )),
+            comments: Ok(vec![]),
+            viewed_files: Some(Ok(Box::new(crate::glab_tui::domain::viewed_files::PrViewedFiles {
+                pull_request_id: pull_request_id.to_string(),
+                files: std::collections::HashMap::new(),
+            }))),
+            fetched_at: crate::glab_tui::domain::viewed_files::SettleCount::default(),
+        }
+    }
+
+    #[test]
+    fn a_failed_viewed_state_fetch_raises_one_error_and_keeps_the_local_marks() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = App::default();
+        let marks = readme_diff().marks_on_this_diff(&["README.md"]);
+        app.store_review_marks("org/project", 42, marks);
+
+        update(&mut app, diff_fetched(Some(Err("HTTP 403".to_string()))));
+
+        let diff_view = app.diff_view().expect("diff opens");
+        assert!(diff_view.reviewed_files.contains("README.md"));
+        assert_eq!(diff_view.pull_request_id, None);
+        assert!(app.viewed_syncs.is_empty());
+        assert_eq!(
+            app.toast_notice().map(crate::glab_tui::notice::Notice::text),
+            Some(
+                "Failed to load GitHub viewed state, so marks stay local until the next open \
+                 replaces them with GitHub's (sync_viewed_files = false keeps them local): \
+                 HTTP 403"
+            )
+        );
+    }
+
+    fn app_with_a_draft_off_the_readme_diff() -> App {
+        let mut app = App::default();
+        app.draft_comments = vec![crate::glab_tui::domain::review::DraftComment {
+            file_path: "README.md".to_string(),
+            line_num: Some(9),
+            old_line_num: None,
+            end_line_num: None,
+            end_old_line_num: None,
+            body: "nit".to_string(),
+        }];
+        app.persist_draft_comments("org/project", 42);
+        app
+    }
+
+    #[test]
+    fn a_failed_viewed_state_fetch_keeps_the_held_back_drafts_in_its_toast() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_a_draft_off_the_readme_diff();
+
+        update(&mut app, diff_fetched(Some(Err("HTTP 403".to_string()))));
+
+        let toast = app.toast_notice().expect("an error toast");
+        assert_eq!(
+            toast.text(),
+            "1 draft comment no longer matches the diff and was set aside. Failed to load \
+             GitHub viewed state, so marks stay local until the next open replaces them with \
+             GitHub's (sync_viewed_files = false keeps them local): HTTP 403"
+        );
+        assert_eq!(toast.detail(), Some(crate::glab_tui::notice::CLI_LOG_HINT));
+    }
+
+    #[test]
+    fn held_back_drafts_alone_do_not_point_at_the_terminal_log() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_a_draft_off_the_readme_diff();
+
+        update(&mut app, diff_fetched(None));
+
+        let toast = app.toast_notice().expect("an error toast");
+        assert_eq!(
+            toast.text(),
+            "1 draft comment no longer matches the diff and was set aside"
+        );
+        assert_eq!(toast.detail(), None);
+    }
+
+    fn flush(app: &mut App, pull_request_id: &str) -> usize {
+        spawned(&update(
+            app,
+            Event::ViewedSyncFlush(pull_request_id.to_string()),
+        ))
+    }
+
+    #[test]
+    fn a_viewed_mark_queued_just_before_closing_the_diff_still_reaches_github() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        update(&mut app, github_diff_fetched("PR_1"));
+        assert!(app.queue_viewed_sync("PR_1", &["README.md".to_string()], true));
+
+        app.close_diff_view();
+
+        assert_eq!(flush(&mut app, "PR_1"), 1);
+    }
+
+    #[test]
+    fn a_request_sent_before_closing_the_diff_still_holds_back_the_reopened_ones() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        update(&mut app, github_diff_fetched("PR_1"));
+        app.queue_viewed_sync("PR_1", &["README.md".to_string()], true);
+        assert_eq!(flush(&mut app, "PR_1"), 1);
+        app.close_diff_view();
+
+        update(&mut app, github_diff_fetched("PR_1"));
+        assert!(
+            app.diff_view()
+                .unwrap()
+                .reviewed_files
+                .contains("README.md"),
+            "the mark in flight shows on the reopened diff"
+        );
+        app.queue_viewed_sync("PR_1", &["README.md".to_string()], false);
+        assert_eq!(flush(&mut app, "PR_1"), 0, "the first request is in flight");
+
+        let effects = update(
+            &mut app,
+            Event::ViewedFilesSynced {
+                pull_request_id: "PR_1".to_string(),
+                changes: vec![("README.md".to_string(), true)],
+                result: Ok(vec![]),
+            },
+        );
+        assert_eq!(spawned(&effects), 1, "the follow-up flush");
+        assert_eq!(flush(&mut app, "PR_1"), 1);
+    }
+
+    #[test]
+    fn a_diff_fetched_before_a_viewed_request_settled_keeps_the_mark_it_left() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        update(&mut app, github_diff_fetched("PR_1"));
+        app.queue_viewed_sync("PR_1", &["README.md".to_string()], true);
+        assert_eq!(flush(&mut app, "PR_1"), 1);
+        // A refetch reads GitHub before the mark lands and arrives after it.
+        let fetched_before_the_mark = github_diff_fetched("PR_1");
+        update(
+            &mut app,
+            Event::ViewedFilesSynced {
+                pull_request_id: "PR_1".to_string(),
+                changes: vec![("README.md".to_string(), true)],
+                result: Ok(vec![]),
+            },
+        );
+
+        update(&mut app, fetched_before_the_mark);
+
+        assert_eq!(
+            app.diff_view().expect("diff stays open").reviewed_files,
+            std::collections::HashSet::from(["README.md".to_string()])
+        );
+        assert_eq!(
+            app.review_marks_for_mr("org/project", 42),
+            readme_diff().marks_on_this_diff(&["README.md"])
+        );
+    }
+
+    #[test]
+    fn viewed_marks_queued_before_a_scope_switch_still_reach_github() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        update(&mut app, github_diff_fetched("PR_1"));
+        let paths: Vec<String> = (0..=crate::glab_tui::domain::viewed_files::VIEWED_SYNC_BATCH)
+            .map(|i| format!("f{i:03}.rs"))
+            .collect();
+        app.queue_viewed_sync("PR_1", &paths, true);
+        assert_eq!(flush(&mut app, "PR_1"), 1, "the first batch");
+        app.close_diff_view();
+
+        app.drill_into("org/other".to_string());
+        // The new scope's client is still being built.
+        app.gitlab_client = None;
+
+        let first_batch = paths[..crate::glab_tui::domain::viewed_files::VIEWED_SYNC_BATCH]
+            .iter()
+            .map(|path| (path.clone(), true))
+            .collect();
+        let effects = update(
+            &mut app,
+            Event::ViewedFilesSynced {
+                pull_request_id: "PR_1".to_string(),
+                changes: first_batch,
+                result: Ok(vec![]),
+            },
+        );
+        assert_eq!(spawned(&effects), 1, "the follow-up flush");
+        assert_eq!(flush(&mut app, "PR_1"), 1, "the batch left over");
+    }
+
+    fn app_with_a_readme_mark_on_its_way_and_the_diff_closed() -> App {
+        let mut app = app_with_client();
+        update(&mut app, github_diff_fetched("PR_1"));
+        let marks = readme_diff().marks_on_this_diff(&["README.md"]);
+        app.store_review_marks("org/project", 42, marks);
+        app.queue_viewed_sync("PR_1", &["README.md".to_string()], true);
+        assert_eq!(flush(&mut app, "PR_1"), 1);
+        app.close_diff_view();
+        app
+    }
+
+    fn readme_mark_failed() -> Event {
+        Event::ViewedFilesSynced {
+            pull_request_id: "PR_1".to_string(),
+            changes: vec![("README.md".to_string(), true)],
+            result: Err("HTTP 502".to_string()),
+        }
+    }
+
+    #[test]
+    fn a_viewed_mark_that_failed_after_its_diff_closed_drops_its_saved_mark() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_a_readme_mark_on_its_way_and_the_diff_closed();
+
+        update(&mut app, readme_mark_failed());
+
+        assert_eq!(
+            app.review_marks_for_mr("org/project", 42),
+            std::collections::HashMap::new()
+        );
+    }
+
+    #[test]
+    fn a_viewed_mark_that_failed_after_a_scope_switch_drops_it_from_the_scope_it_was_saved_in() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_a_readme_mark_on_its_way_and_the_diff_closed();
+        let saved_in = app.scope.clone();
+        app.drill_into("org/other".to_string());
+        app.project_cache = crate::glab_tui::utils::cache::load_cache(app.scope.as_str());
+
+        update(&mut app, readme_mark_failed());
+
+        let saved = crate::glab_tui::utils::cache::load_cache(saved_in.as_str());
+        assert_eq!(saved.prefs.review_marks, std::collections::HashMap::new());
+    }
+
+    #[test]
+    fn a_viewed_mark_that_failed_drops_it_from_the_scope_its_reopened_diff_saved_it_in() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        update(&mut app, github_diff_fetched("PR_1"));
+        app.close_diff_view();
+        app.drill_into("org/project".to_string());
+        app.project_cache = crate::glab_tui::utils::cache::load_cache(app.scope.as_str());
+        let reopened_in = app.scope.clone();
+        update(&mut app, github_diff_fetched("PR_1"));
+        let marks = readme_diff().marks_on_this_diff(&["README.md"]);
+        app.store_review_marks("org/project", 42, marks);
+        app.queue_viewed_sync("PR_1", &["README.md".to_string()], true);
+        assert_eq!(flush(&mut app, "PR_1"), 1);
+        app.close_diff_view();
+        app.drill_into("org/other".to_string());
+        app.project_cache = crate::glab_tui::utils::cache::load_cache(app.scope.as_str());
+
+        update(&mut app, readme_mark_failed());
+
+        let saved = crate::glab_tui::utils::cache::load_cache(reopened_in.as_str());
+        assert_eq!(saved.prefs.review_marks, std::collections::HashMap::new());
+    }
+
+    #[test]
+    fn a_viewed_mark_that_failed_reverts_on_a_diff_reopened_without_github_state() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_a_readme_mark_on_its_way_and_the_diff_closed();
+        update(&mut app, diff_fetched(Some(Err("HTTP 403".to_string()))));
+        let reopened = app.diff_view().expect("diff opens");
+        assert_eq!(reopened.pull_request_id, None);
+        assert!(reopened.reviewed_files.contains("README.md"));
+
+        update(&mut app, readme_mark_failed());
+
+        let diff_view = app.diff_view().expect("diff stays open");
+        assert_eq!(diff_view.reviewed_files, std::collections::HashSet::new());
+        assert_eq!(
+            app.review_marks_for_mr("org/project", 42),
+            std::collections::HashMap::new()
+        );
+    }
+
+    #[test]
+    fn a_partly_refused_viewed_sync_reverts_only_the_refused_marks() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        update(
+            &mut app,
+            diff_fetched_with(
+                "diff --git a/a.rs b/a.rs\n--- a/a.rs\n+++ b/a.rs\n@@ -1,1 +1,1 @@\n-old\n+new\n\
+                 diff --git a/b.rs b/b.rs\n--- a/b.rs\n+++ b/b.rs\n@@ -1,1 +1,1 @@\n-old\n+new\n",
+                "PR_1",
+            ),
+        );
+        let both = vec!["a.rs".to_string(), "b.rs".to_string()];
+        app.queue_viewed_sync("PR_1", &both, true);
+        app.diff_view_mut()
+            .expect("diff opens")
+            .apply_review_corrections(&[("a.rs".to_string(), true), ("b.rs".to_string(), true)]);
+        assert_eq!(flush(&mut app, "PR_1"), 1);
+
+        update(
+            &mut app,
+            Event::ViewedFilesSynced {
+                pull_request_id: "PR_1".to_string(),
+                changes: vec![("a.rs".to_string(), true), ("b.rs".to_string(), true)],
+                result: Ok(vec![crate::glab_tui::domain::viewed_files::RejectedViewedPath {
+                    path: "b.rs".to_string(),
+                    reason: "Path is not part of the pull request".to_string(),
+                }]),
+            },
+        );
+
+        let diff_view = app.diff_view().expect("diff stays open");
+        assert_eq!(
+            diff_view.reviewed_files,
+            std::collections::HashSet::from(["a.rs".to_string()])
+        );
+        assert_eq!(
+            app.toast_notice().map(crate::glab_tui::notice::Notice::text),
+            Some(
+                "GitHub refused the viewed state of 1 of 2 file(s), reverted: b.rs: Path is not \
+                 part of the pull request"
+            )
+        );
+    }
+
+    #[test]
+    fn opening_a_page_in_the_browser_refetches_neither_the_tab_nor_the_diff() {
+        let mut app = with_open_diff(app_with_client());
+
+        let effects = update(
+            &mut app,
+            Event::CommandCompleted(Tab::Issues, Ok(CommandOutcome::ReadOnly)),
+        );
+
+        assert_eq!(spawned(&effects), 0);
+        assert!(!app.tab_fetches.is_loading(Tab::Issues));
+    }
+
+    #[test]
+    fn a_mutation_refetches_its_tab_and_the_open_diff() {
+        let mut app = with_open_diff(app_with_client());
+
+        let effects = update(
+            &mut app,
+            Event::CommandCompleted(Tab::Issues, Ok(CommandOutcome::Mutated)),
+        );
+
+        assert_eq!(spawned(&effects), 2);
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+    }
+
+    #[test]
+    fn a_viewed_sync_result_for_another_projects_pull_request_with_the_same_number_is_dropped() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        let mut diff_view = crate::glab_tui::app::DiffView::new(
+            42,
+            "org/project-b".to_string(),
+            "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n\
+             @@ -1,1 +1,1 @@\n-old\n+new\n"
+                .to_string(),
+        );
+        diff_view.restore_review_state(
+            &std::collections::HashMap::new(),
+            Some(crate::glab_tui::domain::viewed_files::PrViewedFiles {
+                pull_request_id: "PR_B".to_string(),
+                files: std::collections::HashMap::new(),
+            }),
+            false,
+        );
+        app.reload_viewed_sync(
+            &mut diff_view,
+            crate::glab_tui::domain::viewed_files::SettleCount::default(),
+        );
+        app.open_diff_view(diff_view);
+
+        // Project A's #42 marked README.md and was closed before it landed.
+        update(
+            &mut app,
+            Event::ViewedFilesSynced {
+                pull_request_id: "PR_A".to_string(),
+                changes: vec![("README.md".to_string(), true)],
+                result: Ok(vec![]),
+            },
+        );
+
+        let diff_view = app.diff_view().expect("diff stays open");
+        assert!(diff_view.reviewed_files.is_empty());
+        let entry = app.viewed_syncs.get_mut("PR_B").expect("GitHub sync");
+        entry.sync.queue(&["README.md".to_string()], true);
+        assert_eq!(
+            entry.sync.take_changes(),
+            vec![("README.md".to_string(), true)],
+            "project B's own mark still reaches GitHub"
+        );
+    }
+
+    #[test]
+    fn opening_another_projects_pull_request_with_the_same_number_leaves_its_marks_alone() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = App::default();
+        let diff = |added: &str| {
+            format!(
+                "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md\n\
+                 @@ -1,1 +1,1 @@\n-old\n+{added}\n"
+            )
+        };
+        let reviewed = crate::glab_tui::app::DiffView::new(42, "org/project-a".to_string(), diff("new"));
+        let marks = reviewed.marks_on_this_diff(&["README.md"]);
+        app.store_review_marks("org/project-a", 42, marks.clone());
+
+        update(
+            &mut app,
+            Event::DiffFetched {
+                diff_view: Box::new(crate::glab_tui::app::DiffView::new(
+                    42,
+                    "org/project-b".to_string(),
+                    diff("other"),
+                )),
+                comments: Ok(vec![]),
+                viewed_files: None,
+                fetched_at: crate::glab_tui::domain::viewed_files::SettleCount::default(),
+            },
+        );
+
+        assert_eq!(app.review_marks_for_mr("org/project-a", 42), marks);
+        let diff_view = app.diff_view().expect("diff opens");
+        assert!(diff_view.reviewed_files.is_empty());
+        assert!(diff_view.changed_since_review.is_empty());
+    }
+
+    #[test]
+    fn since_review_marks_come_back_when_the_same_range_is_reopened() {
+        let mut app = App::default();
+        let since_review_fetched = || {
+            let mut diff_view = readme_diff();
+            diff_view.since_review = Some(crate::glab_tui::domain::review::ReviewedRange {
+                reviewed_sha: "a".repeat(40),
+                head_sha: "b".repeat(40),
+                base_sha: "c".repeat(40),
+            });
+            Event::DiffFetched {
+                diff_view: Box::new(diff_view),
+                comments: Ok(vec![]),
+                viewed_files: None,
+                fetched_at: crate::glab_tui::domain::viewed_files::SettleCount::default(),
+            }
+        };
+        update(&mut app, since_review_fetched());
+        update(&mut app, press(KeyCode::Char('m'), KeyModifiers::NONE));
+        let diff_view = app.diff_view_mut().expect("diff opens");
+        diff_view.focus_on_files = false;
+        diff_view.cursor_idx = diff_view
+            .lines
+            .iter()
+            .position(|line| line.content == "+new")
+            .expect("added line");
+        update(&mut app, press(KeyCode::Char('H'), KeyModifiers::SHIFT));
+        app.close_diff_view();
+
+        update(&mut app, since_review_fetched());
+
+        let diff_view = app.diff_view().expect("diff reopens");
+        assert_eq!(
+            diff_view.reviewed_files,
+            std::collections::HashSet::from(["README.md".to_string()])
+        );
+        assert_eq!(diff_view.hunk_marks().len(), 1);
+        assert!(app.project_cache.prefs.review_marks.is_empty());
+        assert!(app.project_cache.prefs.hunk_marks.is_empty());
+    }
+
+    #[test]
+    fn since_review_marks_stay_with_their_project_when_another_projects_range_replaces_it() {
+        let mut app = App::default();
+        let since_review_fetched = |project: &str| {
+            let mut diff_view =
+                crate::glab_tui::app::DiffView::new(42, project.to_string(), README_DIFF.to_string());
+            diff_view.since_review = Some(crate::glab_tui::domain::review::ReviewedRange {
+                reviewed_sha: "a".repeat(40),
+                head_sha: "b".repeat(40),
+                base_sha: "c".repeat(40),
+            });
+            Event::DiffFetched {
+                diff_view: Box::new(diff_view),
+                comments: Ok(vec![]),
+                viewed_files: None,
+                fetched_at: crate::glab_tui::domain::viewed_files::SettleCount::default(),
+            }
+        };
+        update(&mut app, since_review_fetched("org/project-b"));
+        update(&mut app, press(KeyCode::Char('m'), KeyModifiers::NONE));
+        let diff_view = app.diff_view_mut().expect("diff opens");
+        diff_view.focus_on_files = false;
+        diff_view.cursor_idx = diff_view
+            .lines
+            .iter()
+            .position(|line| line.content == "+new")
+            .expect("added line");
+        update(&mut app, press(KeyCode::Char('H'), KeyModifiers::SHIFT));
+
+        update(&mut app, since_review_fetched("org/project-a"));
+
+        let diff_view = app.diff_view().expect("project A's diff opens");
+        assert_eq!(diff_view.project_path, "org/project-a");
+        assert!(diff_view.reviewed_files.is_empty());
+        assert!(diff_view.hunk_marks().is_empty());
+    }
+
+    #[test]
+    fn diff_fetched_updates_diff_in_place_without_lifting_it_above_review_threads() {
+        let mut app = with_open_diff(app_with_client());
+        let overview = crate::glab_tui::app::ReviewThreadsOverview::new(&[], app.diff_view().unwrap());
+        app.open_review_threads(overview);
+        assert!(matches!(
+            app.top_modal(),
+            Some(crate::glab_tui::app::Modal::ReviewThreads(_))
+        ));
+
+        let updated_diff = crate::glab_tui::app::DiffView::new(
+            4,
+            "group/project".to_string(),
+            "diff --git a/a b/b\n--- a/a\n+++ b/b\n@@ -1 +1 @@\n-old\n+new\n".to_string(),
+        );
+        update(
+            &mut app,
+            Event::DiffFetched {
+                diff_view: Box::new(updated_diff),
+                comments: Ok(vec![]),
+                viewed_files: None,
+                fetched_at: crate::glab_tui::domain::viewed_files::SettleCount::default(),
+            },
+        );
+
+        assert!(
+            matches!(app.top_modal(), Some(crate::glab_tui::app::Modal::ReviewThreads(_))),
+            "top modal must remain ReviewThreads, not Diff"
+        );
+        assert_eq!(
+            app.diff_view().map(|d| d.lines.len()),
+            Some(6),
+            "diff view content was updated in place"
+        );
+    }
+
+    #[test]
+    fn diff_fetched_when_help_open_inserts_diff_at_bottom_preserving_help_on_top() {
+        let mut app = App::default();
+        app.open_help();
+        assert!(matches!(app.top_modal(), Some(crate::glab_tui::app::Modal::Help)));
+
+        let diff = crate::glab_tui::app::DiffView::new(
+            4,
+            "group/project".to_string(),
+            "diff --git a/a b/b\n--- a/a\n+++ b/b\n@@ -1 +1 @@\n-old\n+new\n".to_string(),
+        );
+        update(
+            &mut app,
+            Event::DiffFetched {
+                diff_view: Box::new(diff),
+                comments: Ok(vec![]),
+                viewed_files: None,
+                fetched_at: crate::glab_tui::domain::viewed_files::SettleCount::default(),
+            },
+        );
+
+        assert!(
+            matches!(app.top_modal(), Some(crate::glab_tui::app::Modal::Help)),
+            "top modal must remain Help after a newly fetched diff arrives"
+        );
+        assert!(app.diff_view().is_some());
+    }
+
+    #[test]
+    fn pr_stack_fetched_does_not_open_dialog_when_modal_open() {
+        let mut app = App::default();
+        let pr = ("group/project".to_string(), 42);
+        app.pending_stack_action = Some((pr.clone(), crate::glab_tui::app::StackAction::Merge));
+        app.open_help();
+        assert!(matches!(app.top_modal(), Some(crate::glab_tui::app::Modal::Help)));
+
+        update(
+            &mut app,
+            Event::PrStackFetched {
+                project_path: pr.0,
+                pr_number: pr.1,
+                result: Ok(None),
+            },
+        );
+
+        assert!(
+            matches!(app.top_modal(), Some(crate::glab_tui::app::Modal::Help)),
+            "Help must remain on top without merge dialog being pushed"
+        );
+        assert!(app.submit_dialog().is_none());
+    }
+
+    #[test]
+    fn diff_search_enter_keeps_query_and_clears_active() {
+        let mut app = App::default();
+        let mut view = crate::glab_tui::app::DiffView::new(
+            1,
+            "owner/repo".to_string(),
+            "diff --git a/b b/b\n--- a/b\n+++ b/b\n@@ -1 +1,2 @@\n-old\n+new\n".to_string(),
+        );
+        view.focus_on_files = false;
+        view.search_active = true;
+        app.open_diff_view(view);
+
+        update(&mut app, press(KeyCode::Char('n'), KeyModifiers::NONE));
+        assert_eq!(app.diff_view().unwrap().search_query, "n");
+        assert!(app.diff_view().unwrap().search_active);
+
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let diff = app.diff_view().expect("diff view open");
+        assert_eq!(diff.search_query, "n");
+        assert!(!diff.search_active);
+    }
+
+    #[test]
+    fn diff_search_ctrl_key_does_not_append_to_query() {
+        let mut app = App::default();
+        let mut view = crate::glab_tui::app::DiffView::new(
+            1,
+            "owner/repo".to_string(),
+            "diff --git a/b b/b\n--- a/b\n+++ b/b\n@@ -1 +1,2 @@\n-old\n+new\n".to_string(),
+        );
+        view.focus_on_files = false;
+        view.search_active = true;
+        app.open_diff_view(view);
+
+        update(&mut app, press(KeyCode::Char('n'), KeyModifiers::NONE));
+        assert_eq!(app.diff_view().unwrap().search_query, "n");
+
+        update(&mut app, press(KeyCode::Char('x'), KeyModifiers::CONTROL));
+        assert_eq!(app.diff_view().unwrap().search_query, "n");
+    }
+
+    #[test]
+    fn a_tick_does_not_fetch_the_highlighted_pipelines_jobs_but_a_new_list_does() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent.on_screen_mut().set_items(vec![
+            serde_json::from_str(
+                r#"{"id": 7, "status": "failed", "ref": "main", "updated_at": "2026-01-01T00:00:00Z"}"#,
+            )
+            .expect("pipeline fixture"),
+        ]);
+        let id = app.pipeline_descent.on_screen().items()[0].id();
+        app.pipeline_descent.on_screen_mut().select(&id);
+
+        let effects = update(&mut app, Event::Tick(std::time::Instant::now()));
+
+        assert_eq!(spawned(&effects), 0);
+        assert!(app.fetching_pipelines.is_empty());
+
+        let pipelines = app.pipeline_descent.on_screen().items().to_vec();
+        update(&mut app, Event::PipelinesFetched(pipelines));
+
+        assert_eq!(app.fetching_pipelines, std::collections::HashSet::from([7]));
+    }
+
+    #[test]
+    fn a_refetched_child_level_drops_the_cached_jobs_of_children_whose_status_changed() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let level = |children| crate::glab_tui::domain::pipelines::ChildLevel {
+            children,
+            pending: Vec::new(),
+        };
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(1002, "running")]);
+        let id = app.pipeline_descent.on_screen().items()[0].id();
+        app.pipeline_descent.on_screen_mut().select(&id);
+        app.descend_into(
+            1002,
+            level(vec![pipeline(2001, "running"), pipeline(2002, "success")]),
+        );
+        for id in [2001, 2002] {
+            app.pipeline_jobs.insert(id, Vec::new());
+        }
+        let request = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+
+        update(
+            &mut app,
+            Event::ChildLevelFetched(
+                request,
+                Some(level(vec![
+                    pipeline(2001, "failed"),
+                    pipeline(2002, "success"),
+                ])),
+            ),
+        );
+
+        let cached: Vec<u64> = app.pipeline_jobs.keys().copied().collect();
+        assert_eq!(cached, vec![2002]);
+        assert_eq!(app.pipeline_descent.on_screen().cursor_pos(), Some(0));
+        assert_eq!(
+            app.fetching_pipelines,
+            std::collections::HashSet::from([2001])
+        );
+    }
+
+    #[test]
+    fn a_top_level_refresh_inside_a_descent_keeps_the_jobs_above_and_caches_the_top_level() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_with_client();
+        app.scope = crate::glab_tui::scope::Scope::Repository("descent/cache-test".to_string());
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(1001, "success"), pipeline(1002, "running")]);
+        app.pipeline_descent.on_screen_mut().select(&1002);
+        app.descend_into(
+            1002,
+            crate::glab_tui::domain::pipelines::ChildLevel {
+                children: vec![pipeline(2001, "running")],
+                pending: Vec::new(),
+            },
+        );
+        for id in [1001, 1002, 2001] {
+            app.pipeline_jobs.insert(id, jobs(&[id * 10]));
+        }
+        app.fetching_pipelines.insert(2001);
+
+        update(
+            &mut app,
+            Event::PipelinesFetched(vec![pipeline(1001, "success"), pipeline(1002, "running")]),
+        );
+
+        let cached: std::collections::BTreeSet<u64> = app.pipeline_jobs.keys().copied().collect();
+        assert_eq!(cached, std::collections::BTreeSet::from([1001, 1002, 2001]));
+        assert!(app.fetching_pipelines.contains(&2001));
+        let saved: Vec<u64> = crate::glab_tui::utils::cache::load_cache(app.scope.as_str())
+            .data
+            .pipelines
+            .iter()
+            .map(|p| p.id())
+            .collect();
+        assert_eq!(saved, vec![1001, 1002]);
+    }
+
+    fn descended_app() -> App {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.refresh_timer_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(1002, "running")]);
+        app.pipeline_descent.on_screen_mut().select(&1002);
+        app.descend_into(
+            1002,
+            crate::glab_tui::domain::pipelines::ChildLevel {
+                children: vec![pipeline(2001, "running")],
+                pending: Vec::new(),
+            },
+        );
+        app
+    }
+
+    fn child_level(status: &str) -> crate::glab_tui::domain::pipelines::ChildLevel {
+        crate::glab_tui::domain::pipelines::ChildLevel {
+            children: vec![pipeline(2001, status)],
+            pending: Vec::new(),
+        }
+    }
+
+    fn shown_status(app: &App) -> &str {
+        &app.pipeline_descent.on_screen().items()[0].status
+    }
+
+    #[test]
+    fn a_periodic_refresh_inside_a_descent_refetches_only_the_level_on_screen() {
+        let mut app = descended_app();
+        app.config.refresh_interval_seconds = 1;
+        let now = std::time::Instant::now();
+        app.last_list_refresh = now - std::time::Duration::from_secs(2);
+
+        update(&mut app, Event::Tick(now));
+
+        assert!(app.pipeline_descent.is_refetching());
+        assert!(!app.tab_fetches.is_loading(Tab::Pipelines));
+    }
+
+    #[test]
+    fn a_periodic_refresh_waits_for_the_refetch_of_the_level_on_screen() {
+        let mut app = descended_app();
+        app.config.refresh_interval_seconds = 1;
+        let now = std::time::Instant::now();
+        app.last_list_refresh = now - std::time::Duration::from_secs(2);
+        let before = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+
+        update(&mut app, Event::Tick(now));
+        update(
+            &mut app,
+            Event::ChildLevelFetched(before, Some(child_level("failed"))),
+        );
+
+        assert_eq!(
+            shown_status(&app),
+            "failed",
+            "the tick began no later refetch"
+        );
+    }
+
+    #[test]
+    fn a_failed_refetch_of_the_level_on_screen_lets_the_next_tick_refetch_it() {
+        let mut app = descended_app();
+        app.config.refresh_interval_seconds = 1;
+        let now = std::time::Instant::now();
+        app.last_list_refresh = now - std::time::Duration::from_secs(2);
+        let before = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+
+        update(&mut app, Event::ChildLevelFetched(before, None));
+        update(&mut app, Event::Tick(now));
+
+        assert_eq!(
+            shown_status(&app),
+            "running",
+            "a failed refetch keeps the rows"
+        );
+        assert!(
+            !app.pipeline_descent.accepts(before),
+            "the tick began a later refetch"
+        );
+    }
+
+    #[test]
+    fn a_failed_mutation_inside_a_descent_reverts_the_saved_top_level_row() {
+        let mut app = descended_app();
+
+        update(
+            &mut app,
+            Event::PipelineStatusRevert {
+                pipeline_id: 1002,
+                status: "failed".to_string(),
+            },
+        );
+
+        assert_eq!(app.root_pipelines()[0].status, "failed");
+    }
+
+    #[test]
+    fn a_page_size_change_inside_a_descent_refetches_only_the_level_on_screen() {
+        let mut app = descended_app();
+        let before = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+        let tx = app.tx.clone();
+
+        crate::glab_tui::handlers::refresh::change_page_size(&mut app, 50, &tx, &mut Effects::default());
+
+        assert!(
+            !app.pipeline_descent.accepts(before),
+            "a refetch with the old page size is superseded"
+        );
+        assert!(!app.tab_fetches.is_loading(Tab::Pipelines));
+    }
+
+    #[test]
+    fn a_failed_top_level_fetch_does_not_refetch_the_level_on_screen_every_tick() {
+        let mut app = descended_app();
+        app.config.refresh_interval_seconds = 60;
+        let failed_at = std::time::Instant::now();
+        let now = failed_at + std::time::Duration::from_secs(3600);
+        app.last_list_refresh = now;
+        app.last_attr_refresh = now;
+        app.tab_fetches
+            .fail(Tab::Pipelines, crate::glab_tui::tab_fetches::Kept::Rows, failed_at);
+
+        let effects = update(&mut app, Event::Tick(now));
+
+        assert_eq!(spawned(&effects), 0);
+    }
+
+    #[test]
+    fn refresh_inside_a_descent_refetches_only_the_level_on_screen() {
+        let mut app = descended_app();
+        let before = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        update(
+            &mut app,
+            Event::ChildLevelFetched(before, Some(child_level("failed"))),
+        );
+
+        assert!(!app.tab_fetches.is_loading(Tab::Pipelines));
+        assert_eq!(
+            shown_status(&app),
+            "running",
+            "the refresh began a later refetch"
+        );
+    }
+
+    #[test]
+    fn a_refetched_level_shows_the_status_of_its_latest_refetch() {
+        let mut app = descended_app();
+        let earlier = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+        let latest = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+
+        update(
+            &mut app,
+            Event::ChildLevelFetched(latest, Some(child_level("failed"))),
+        );
+        update(
+            &mut app,
+            Event::ChildLevelFetched(earlier, Some(child_level("running"))),
+        );
+
+        assert_eq!(shown_status(&app), "failed");
+    }
+
+    #[test]
+    fn a_level_reply_is_dropped_once_the_user_left_the_level() {
+        let mut app = descended_app();
+        let request = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+        app.ascend();
+        app.descend_into(1002, child_level("running"));
+
+        update(
+            &mut app,
+            Event::ChildLevelFetched(request, Some(child_level("failed"))),
+        );
+
+        assert_eq!(shown_status(&app), "running");
+    }
+
+    #[test]
+    fn esc_shows_the_level_above_at_once_and_refetches_it_with_the_cursor_kept() {
+        let _home = crate::glab_tui::config::isolate_home();
+        let mut app = descended_app();
+        app.detail_visible = false;
+
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        assert_eq!(app.nav_depth(), 0);
+        assert_eq!(
+            app.pipeline_descent
+                .on_screen()
+                .cursor_row()
+                .map(|p| p.id()),
+            Some(1002)
+        );
+        assert!(app.tab_fetches.is_loading(Tab::Pipelines));
+
+        update(
+            &mut app,
+            Event::PipelinesFetched(vec![pipeline(1001, "success"), pipeline(1002, "failed")]),
+        );
+
+        let cursor = app
+            .pipeline_descent
+            .on_screen()
+            .cursor_row()
+            .expect("a highlighted pipeline");
+        assert_eq!((cursor.id(), cursor.status.as_str()), (1002, "failed"));
+    }
+
+    #[test]
+    fn a_top_level_reply_inside_a_descent_waits_for_esc_and_leaves_the_child_level_on_screen() {
+        let _home = crate::glab_tui::config::isolate_home();
+        let mut app = descended_app();
+        app.detail_visible = false;
+
+        update(
+            &mut app,
+            Event::PipelinesFetched(vec![pipeline(1002, "failed")]),
+        );
+
+        assert_eq!(app.pipeline_descent.on_screen().items()[0].id(), 2001);
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+        assert_eq!(shown_status(&app), "failed");
+    }
+
+    #[test]
+    fn the_jobs_of_a_child_pipeline_refresh_on_the_list_interval() {
+        let mut app = descended_app();
+        app.pipeline_descent.on_screen_mut().select(&2001);
+        app.open_pipeline_in_jobs_tab(2001);
+        app.active_tab = Tab::Jobs;
+        app.refresh_timer_tab = Tab::Jobs;
+        app.config.refresh_interval_seconds = 1;
+        let now = std::time::Instant::now();
+        app.last_list_refresh = now - std::time::Duration::from_secs(2);
+
+        update(&mut app, Event::Tick(now));
+
+        assert!(app.tab_fetches.is_loading(Tab::Jobs));
+        let opened = app
+            .gitlab_client
+            .as_ref()
+            .and_then(|client| client.opened_pipeline.as_ref())
+            .expect("an opened pipeline");
+        assert_eq!((opened.id, opened.parents.clone()), (2001, vec![1002]));
+    }
+
+    #[test]
+    fn a_child_from_another_project_is_acted_on_and_refetched_in_that_project() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(1002, "running")]);
+        app.pipeline_descent.on_screen_mut().select(&1002);
+        let bridges: Vec<crate::glab_tui::domain::pipelines::Bridge> =
+            serde_json::from_value(serde_json::json!([{
+                "id": 91, "status": "success", "name": "trigger:deploy",
+                "downstream_pipeline": {
+                    "id": 2001, "status": "running", "ref": "main", "sha": "f62a4b2",
+                    "created_at": null, "updated_at": "2026-09-05T10:05:00.000Z",
+                    "web_url": "https://gitlab.example.com/ops/deploy/-/pipelines/2001"
+                }
+            }]))
+            .expect("bridges fixture");
+        let opened = |pipeline_id, level| Event::PipelineOpened {
+            pipeline_id,
+            opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+            result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Downstream(level)),
+        };
+
+        update(
+            &mut app,
+            opened(1002, crate::glab_tui::domain::pipelines::bridges_to_level(bridges)),
+        );
+        app.pipeline_descent.on_screen_mut().select(&2001);
+        assert_eq!(app.project_path_for_pipeline(2001), "ops/deploy");
+        update(
+            &mut app,
+            opened(2001, crate::glab_tui::domain::pipelines::ChildLevel::default()),
+        );
+
+        assert_eq!(app.pipeline_descent.project(), Some("ops/deploy"));
+    }
+
+    #[test]
+    fn a_mutation_inside_a_descent_refetches_the_level_on_screen_and_the_top_level() {
+        let mut app = descended_app();
+        let before = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+
+        update(
+            &mut app,
+            Event::CommandCompleted(Tab::Pipelines, Ok(CommandOutcome::Mutated)),
+        );
+        update(
+            &mut app,
+            Event::ChildLevelFetched(before, Some(child_level("failed"))),
+        );
+
+        assert!(
+            app.tab_fetches.is_loading(Tab::Pipelines),
+            "a pipeline the mutation started is in the top-level list"
+        );
+        assert_eq!(
+            shown_status(&app),
+            "running",
+            "the mutation began a later refetch"
+        );
+    }
+
+    #[test]
+    fn a_top_level_reply_read_before_a_mutation_inside_a_descent_is_dropped() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = descended_app();
+        app.scope = crate::glab_tui::scope::Scope::Repository("descent/stale-reply".to_string());
+        let stale = app
+            .start_tab_fetch(Tab::Pipelines, app.tx.clone())
+            .request();
+
+        update(
+            &mut app,
+            Event::CommandCompleted(Tab::Pipelines, Ok(CommandOutcome::Mutated)),
+        );
+        update(
+            &mut app,
+            reply(
+                Tab::Pipelines,
+                stale,
+                Event::PipelinesFetched(vec![pipeline(1002, "failed")]),
+            ),
+        );
+
+        let saved: Vec<&str> = app
+            .pipeline_descent
+            .top()
+            .iter()
+            .map(|p| p.status.as_str())
+            .collect();
+        assert_eq!(saved, vec!["running"], "the mutation began a later request");
+        assert!(
+            crate::glab_tui::utils::cache::load_cache(app.scope.as_str())
+                .data
+                .pipelines
+                .is_empty()
+        );
+        assert!(app.tab_fetches.is_loading(Tab::Pipelines));
+    }
+
+    #[test]
+    fn esc_to_a_child_level_refetches_that_level() {
+        let mut app = descended_app();
+        app.detail_visible = false;
+        let before_descending = app
+            .pipeline_descent
+            .begin_refetch()
+            .expect("inside a descent");
+        app.pipeline_descent.on_screen_mut().select(&2001);
+        app.descend_into(
+            2001,
+            crate::glab_tui::domain::pipelines::ChildLevel {
+                children: vec![pipeline(3001, "running")],
+                pending: Vec::new(),
+            },
+        );
+
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        assert_eq!(app.nav_depth(), 1);
+        assert_eq!(
+            app.pipeline_descent
+                .on_screen()
+                .cursor_row()
+                .map(|p| p.id()),
+            Some(2001)
+        );
+        assert!(!app.tab_fetches.is_loading(Tab::Pipelines));
+        update(
+            &mut app,
+            Event::ChildLevelFetched(before_descending, Some(child_level("failed"))),
+        );
+        assert_eq!(shown_status(&app), "running", "Esc began a later refetch");
+    }
+
+    fn finish_highlighted_watch(app: &mut App) {
+        crate::glab_tui::handlers::pipeline_watch::toggle(app, 7);
+        let interval = app.config.watch_interval();
+        let polls: Vec<_> = app
+            .pipeline_watches
+            .take_due_polls(std::time::Instant::now(), interval)
+            .map(|poll| poll.number)
+            .collect();
+        let [poll] = polls[..] else {
+            panic!("expected one due poll, got {} polls", polls.len());
+        };
+        update(
+            app,
+            Event::WatchedPipelinePolled(crate::glab_tui::pipeline_watch::PollReply {
+                pipeline_id: 7,
+                poll,
+                result: Ok("success".to_string()),
+            }),
+        );
+    }
+
+    fn app_highlighting_running_pipeline_7() -> App {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(7, "running")]);
+        app.refresh_list_view(Tab::Pipelines);
+        app
+    }
+
+    #[test]
+    fn a_highlighted_watched_pipeline_that_finished_refetches_its_jobs_at_once() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_highlighting_running_pipeline_7();
+        app.pipeline_jobs.insert(7, Vec::new());
+
+        finish_highlighted_watch(&mut app);
+
+        assert!(!app.pipeline_jobs.contains_key(&7));
+        assert_eq!(app.fetching_pipelines, std::collections::HashSet::from([7]));
+    }
+
+    #[test]
+    fn a_jobs_reply_read_before_a_watched_pipeline_finished_is_dropped_for_a_fresh_fetch() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let mut app = app_highlighting_running_pipeline_7();
+        let stale = app.begin_jobs_request();
+        app.fetching_pipelines.insert(7);
+
+        finish_highlighted_watch(&mut app);
+        update(
+            &mut app,
+            Event::PipelineJobs {
+                pipeline_id: 7,
+                request: stale,
+                jobs: Vec::new(),
+            },
+        );
+
+        assert!(!app.pipeline_jobs.contains_key(&7));
+        assert_eq!(app.fetching_pipelines, std::collections::HashSet::from([7]));
+    }
+
+    #[test]
+    fn entering_a_pipeline_again_drops_the_cached_jobs_of_its_children() {
+        let _guard = crate::glab_tui::config::lock_test_env();
+        let home = tempfile::tempdir().unwrap();
+        let _env = crate::glab_tui::config::EnvGuard::isolate_home(home.path());
+        let opened = |status: &str| Event::PipelineOpened {
+            pipeline_id: 1002,
+            opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+            result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Downstream(
+                crate::glab_tui::domain::pipelines::ChildLevel {
+                    children: vec![pipeline(2001, status)],
+                    pending: Vec::new(),
+                },
+            )),
+        };
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(1002, "running")]);
+        let id = app.pipeline_descent.on_screen().items()[0].id();
+        app.pipeline_descent.on_screen_mut().select(&id);
+        update(&mut app, opened("running"));
+        let request = app.begin_jobs_request();
+        update(
+            &mut app,
+            Event::PipelineJobs {
+                pipeline_id: 2001,
+                request,
+                jobs: Vec::new(),
+            },
+        );
+        assert!(app.ascend());
+
+        update(&mut app, opened("failed"));
+
+        assert!(!app.pipeline_jobs.contains_key(&2001));
+        assert_eq!(
+            app.fetching_pipelines,
+            std::collections::HashSet::from([2001])
+        );
+    }
+
+    #[test]
+    fn ctrl_e_in_a_text_input_hands_its_value_to_the_editor_and_takes_the_result_back() {
+        let mut app = App::default();
+        app.open_text_input(TextInput::new(
+            " Page Size ",
+            "30".to_string(),
+            TextInputAction::EditPageSize,
+        ));
+
+        let effects = update(&mut app, press(KeyCode::Char('e'), KeyModifiers::CONTROL));
+
+        let [Effect::Suspend(job)] = effects.as_slice() else {
+            panic!("expected one editor handoff, got {effects:?}");
+        };
+        assert!(matches!(
+            job.as_ref(),
+            ForegroundJob::Edit { text, purpose: EditPurpose::TextInput, .. } if text == "30"
+        ));
+
+        update(
+            &mut app,
+            Event::EditorClosed {
+                purpose: EditPurpose::TextInput,
+                text: Some("50".to_string()),
+            },
+        );
+
+        assert_eq!(app.text_input().map(|ti| ti.value()), Some("50"));
+    }
+
+    #[test]
+    fn the_quit_key_asks_the_loop_to_stop() {
+        let mut app = App::default();
+
+        let effects = update(&mut app, press(KeyCode::Char('q'), KeyModifiers::NONE));
+
+        assert!(matches!(effects.as_slice(), [Effect::Quit]));
+    }
+
+    #[test]
+    fn keys_typed_into_a_dialog_field_reach_the_field_not_quit_or_help() {
+        use crate::glab_tui::form::{Button, ButtonRow, ButtonTone, Form, Group, GroupKind, LineInput};
+        let mut app = App::default();
+        let mut dialog =
+            crate::glab_tui::app::SubmitDialog::build(crate::glab_tui::app::ConfirmAction::RebaseMr(12), &app);
+        dialog.form = Form::new(
+            "Rebase",
+            vec![Group::new(GroupKind::LineInput(LineInput::new(
+                String::new(),
+                None,
+            )))],
+            ButtonRow::new(
+                Button::new("Rebase", ButtonTone::Positive),
+                [],
+                Button::new("Cancel", ButtonTone::Neutral),
+            ),
+        );
+        app.open_submit_dialog(dialog);
+        update(&mut app, press(KeyCode::Tab, KeyModifiers::NONE));
+        assert!(app.is_capturing_text());
+
+        let quit = update(&mut app, press(KeyCode::Char('q'), KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Char('?'), KeyModifiers::NONE));
+
+        assert!(quit.is_empty(), "{quit:?}");
+        assert!(!app.show_help());
+        let typed = app.submit_dialog().and_then(|dialog| {
+            dialog
+                .form
+                .groups()
+                .iter()
+                .find_map(|group| match &group.kind {
+                    GroupKind::LineInput(input) => Some(input.buffer.value().to_string()),
+                    _ => None,
+                })
+        });
+        assert_eq!(typed.as_deref(), Some("q?"));
+    }
+
+    #[test]
+    fn q_in_the_diff_view_closes_the_diff_instead_of_quitting() {
+        let mut app = with_open_diff(App::default());
+
+        let effects = update(&mut app, press(KeyCode::Char('q'), KeyModifiers::NONE));
+
+        assert!(!effects.iter().any(|effect| matches!(effect, Effect::Quit)));
+        assert!(app.diff_view().is_none());
+    }
+
+    #[test]
+    fn q_on_a_confirmation_dialog_keeps_it_open_instead_of_quitting() {
+        let mut app = App::default();
+        app.open_submit_dialog(crate::glab_tui::app::SubmitDialog::build(
+            crate::glab_tui::app::ConfirmAction::MarkAllTodosRead,
+            &app,
+        ));
+
+        let effects = update(&mut app, press(KeyCode::Char('q'), KeyModifiers::NONE));
+
+        assert!(!effects.iter().any(|effect| matches!(effect, Effect::Quit)));
+        assert!(app.submit_dialog().is_some());
+    }
+
+    #[test]
+    fn only_esc_returns_from_a_project_narrowed_from_its_group_and_reloads_it() {
+        let _home = crate::glab_tui::config::isolate_home();
+        let group = crate::glab_tui::scope::Scope::Group("group".to_string());
+        let project = crate::glab_tui::scope::Scope::Repository("group/project".to_string());
+        let mut app = App::default();
+        app.scope = group.clone();
+        app.drill_into("group/project".to_string());
+
+        update(&mut app, press(KeyCode::Backspace, KeyModifiers::NONE));
+        assert_eq!(app.scope, project);
+
+        let effects = update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+        assert_eq!(app.scope, group);
+        assert!(app.tab_fetches.is_loading(app.active_tab));
+        assert_eq!(spawned(&effects), 1, "the group's client is built again");
+    }
+
+    fn app_with_searched_job_trace() -> App {
+        let mut app = App::default();
+        app.active_tab = Tab::Jobs;
+        app.job_trace = Some(crate::glab_tui::ui::job_trace::JobTraceView::new(
+            crate::glab_tui::domain::job_trace::JobTrace::from_read(b"error: boom\n", false),
+        ));
+        app.job_trace_search_query = "boom".to_string();
+        app
+    }
+
+    #[test]
+    fn esc_clears_the_job_trace_search_and_keeps_the_trace() {
+        let mut app = app_with_searched_job_trace();
+
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        assert!(app.job_trace.is_some());
+        assert_eq!(app.job_trace_search_query, "");
+    }
+
+    #[test]
+    fn backspace_closes_the_job_trace_without_leaving_its_search_behind() {
+        let mut app = app_with_searched_job_trace();
+
+        update(&mut app, press(KeyCode::Backspace, KeyModifiers::NONE));
+
+        assert!(app.job_trace.is_none());
+        assert_eq!(app.job_trace_search_query, "");
+    }
+
+    fn pipeline(id: u64, status: &str) -> crate::glab_tui::domain::pipelines::Pipeline {
+        serde_json::from_value(serde_json::json!({
+            "id": id, "status": status, "ref": "main", "updated_at": "2026-01-01T00:00:00Z"
+        }))
+        .expect("pipeline fixture")
+    }
+
+    fn job(id: u64) -> crate::glab_tui::domain::pipelines::Job {
+        serde_json::from_value(serde_json::json!({
+            "id": id, "status": "running", "stage": "test", "name": format!("job-{id}")
+        }))
+        .expect("job fixture")
+    }
+
+    fn jobs(ids: &[u64]) -> Vec<crate::glab_tui::domain::pipelines::Job> {
+        ids.iter().copied().map(job).collect()
+    }
+
+    fn open_log() -> crate::glab_tui::ui::job_trace::JobTraceView {
+        crate::glab_tui::ui::job_trace::JobTraceView::new(crate::glab_tui::domain::job_trace::JobTrace::from_read(
+            b"line 1\n",
+            false,
+        ))
+    }
+
+    /// The Jobs tab showing pipeline 7 with job 71 selected and its log open.
+    fn jobs_tab_showing_pipeline_7() -> App {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Jobs;
+        app.active_pipeline_id = Some(7);
+        app.jobs.set_items(jobs(&[70, 71]));
+        app.jobs.select(&71);
+        app.job_trace = Some(open_log());
+        app
+    }
+
+    #[test]
+    fn a_refresh_of_the_shown_pipeline_keeps_the_selected_job_and_its_log() {
+        let mut app = jobs_tab_showing_pipeline_7();
+
+        update(&mut app, Event::JobsTabFetched(7, jobs(&[69, 70, 71])));
+
+        assert_eq!(app.selected_job().map(|job| job.id), Some(71));
+        assert!(app.job_trace.is_some());
+    }
+
+    #[test]
+    fn a_refresh_after_which_a_filter_hides_the_selected_job_closes_its_log() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.job_trace_follow = true;
+        app.column_filters.insert(
+            Tab::Jobs,
+            std::collections::HashMap::from([(
+                "Status".to_string(),
+                std::collections::HashSet::from(["RUNNING".to_string()]),
+            )]),
+        );
+        let mut finished = job(71);
+        finished.status = "success".to_string();
+
+        update(&mut app, Event::JobsTabFetched(7, vec![job(70), finished]));
+
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+        assert!(app.job_trace.is_none());
+        assert!(!app.job_trace_follow);
+    }
+
+    #[test]
+    fn a_refresh_that_no_longer_lists_the_selected_job_closes_its_log() {
+        let mut app = jobs_tab_showing_pipeline_7();
+
+        update(&mut app, Event::JobsTabFetched(7, jobs(&[70])));
+
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+        assert!(app.job_trace.is_none());
+    }
+
+    #[test]
+    fn a_filter_preset_that_hides_the_selected_job_closes_its_log() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.job_trace_follow = true;
+        app.config.filter_presets.upsert(
+            Tab::Jobs,
+            crate::glab_tui::config::filter_presets::FilterPreset {
+                name: "first".to_string(),
+                search: "job-70".to_string(),
+                ..Default::default()
+            },
+        );
+
+        app.switch_to_filter_preset(Tab::Jobs, "first");
+
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+        assert!(app.job_trace.is_none());
+        assert!(!app.job_trace_follow);
+    }
+
+    #[test]
+    fn a_retried_job_stays_selected_under_its_new_id_and_its_old_log_closes() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        let mut retry = job(72);
+        retry.name = "job-71".to_string();
+
+        update(&mut app, Event::JobsTabFetched(7, vec![job(70), retry]));
+
+        assert_eq!(app.selected_job().map(|job| job.id), Some(72));
+        assert!(app.job_trace.is_none());
+    }
+
+    #[test]
+    fn a_new_branch_pipeline_replaces_the_shown_one() {
+        let mut app = jobs_tab_showing_pipeline_7();
+
+        update(&mut app, Event::JobsTabFetched(8, jobs(&[80, 81])));
+
+        assert_eq!(app.active_pipeline_id, Some(8));
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(80));
+        assert!(app.job_trace.is_none());
+    }
+
+    #[test]
+    fn a_pipeline_picked_on_the_jobs_tab_replaces_the_opened_one() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        if let Some(client) = app.gitlab_client.as_mut() {
+            client.opened_pipeline = Some(Box::new(crate::glab_tui::domain::client::OpenedPipeline {
+                id: 7,
+                project: "group/project".to_string(),
+                parents: Vec::new(),
+            }));
+        }
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let refresh = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the refresh is a request");
+        app.open_selector(crate::glab_tui::app::Selector {
+            title: " Select Pipeline ".to_string(),
+            all_items: vec!["#9 — main".to_string()],
+            selected_items: Default::default(),
+            cursor_idx: 0,
+            search_query: String::new(),
+            is_filtering: false,
+            is_loading: false,
+            entity_iid: 0,
+            entity_type: String::new(),
+            purpose: crate::glab_tui::app::SelectorPurpose::PipelineSelect,
+            multi_select: false,
+            state: ratatui::widgets::ListState::default(),
+            request: None,
+        });
+
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let pick = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the pick is a request");
+        update(
+            &mut app,
+            reply(Tab::Jobs, refresh, Event::JobsTabFetched(7, jobs(&[72]))),
+        );
+        update(
+            &mut app,
+            reply(Tab::Jobs, pick, Event::JobsTabFetched(9, jobs(&[90]))),
+        );
+
+        let opened = app
+            .gitlab_client
+            .as_ref()
+            .and_then(|client| client.opened_pipeline.as_ref())
+            .map(|pipeline| pipeline.id);
+        assert_eq!(opened, Some(9));
+        assert_eq!(app.active_pipeline_id, Some(9));
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(90));
+    }
+
+    #[test]
+    fn a_retried_job_is_found_in_its_own_stage() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        let in_stage = |id, name: &str, stage: &str| {
+            let mut job = job(id);
+            job.name = name.to_string();
+            job.stage = stage.to_string();
+            job
+        };
+        app.jobs.set_items(vec![
+            in_stage(70, "deploy", "staging"),
+            in_stage(71, "deploy", "production"),
+        ]);
+        app.jobs.select(&71);
+
+        update(
+            &mut app,
+            Event::JobsTabFetched(
+                7,
+                vec![
+                    in_stage(70, "deploy", "staging"),
+                    in_stage(72, "deploy", "production"),
+                ],
+            ),
+        );
+
+        assert_eq!(app.selected_job().map(|job| job.id), Some(72));
+    }
+
+    #[test]
+    fn opening_a_pipeline_without_jobs_of_its_own_leaves_the_jobs_tab_alone() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent.on_screen_mut().set_items(vec![
+            serde_json::from_str(
+                r#"{"id": 9, "status": "running", "ref": "main", "updated_at": "2026-01-01T00:00:00Z"}"#,
+            )
+            .expect("pipeline fixture"),
+        ]);
+
+        update(
+            &mut app,
+            Event::PipelineOpened {
+                pipeline_id: 9,
+                opening: crate::glab_tui::handlers::tabs::PipelineOpening::OwnJobs,
+                result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(Vec::new())),
+            },
+        );
+
+        let opened = app
+            .gitlab_client
+            .as_ref()
+            .and_then(|client| client.opened_pipeline.as_ref());
+        assert!(opened.is_none());
+        assert_eq!(app.active_pipeline_id, Some(7));
+        assert_eq!(app.selected_job().map(|job| job.id), Some(71));
+    }
+
+    fn opened_pipeline_id(app: &App) -> Option<u64> {
+        app.gitlab_client
+            .as_ref()
+            .and_then(|client| client.opened_pipeline.as_ref())
+            .map(|pipeline| pipeline.id)
+    }
+
+    #[test]
+    fn esc_back_to_the_pipelines_tab_ends_the_opened_pipeline() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.open_pipeline_in_jobs_tab(7);
+        app.tab_fetches.succeed(Tab::Jobs);
+        app.job_trace = None;
+        app.detail_visible = false;
+        app.details_zoomed = false;
+
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        assert_eq!(app.active_tab, Tab::Pipelines);
+        assert_eq!(opened_pipeline_id(&app), None);
+        assert!(
+            !app.tab_fetches.is_refreshed(Tab::Jobs),
+            "the jobs still listed belong to the pipeline that was open"
+        );
+    }
+
+    /// The Jobs tab showing opened pipeline 7, left with `Esc` while a
+    /// refresh of it is in flight. Returns the refresh's request.
+    fn pipeline_7_closed_while_its_refresh_runs() -> (App, crate::glab_tui::tab_fetches::RequestId) {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.open_pipeline_in_jobs_tab(7);
+        app.tab_fetches.succeed(Tab::Jobs);
+        app.job_trace = None;
+        app.detail_visible = false;
+        app.details_zoomed = false;
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let refresh = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the refresh is a request");
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+        (app, refresh)
+    }
+
+    #[test]
+    fn a_reply_for_a_pipeline_closed_meanwhile_changes_nothing() {
+        let (mut app, refresh) = pipeline_7_closed_while_its_refresh_runs();
+
+        update(
+            &mut app,
+            reply(Tab::Jobs, refresh, Event::JobsTabFetched(7, jobs(&[72]))),
+        );
+
+        assert!(
+            !app.tab_fetches.is_loaded(Tab::Jobs),
+            "the next visit fetches the branch pipeline"
+        );
+        assert!(!app.tab_fetches.is_refreshed(Tab::Jobs));
+        let shown: Vec<u64> = app.jobs.items().iter().map(|job| job.id).collect();
+        assert_eq!(shown, vec![70, 71]);
+    }
+
+    #[test]
+    fn returning_to_the_jobs_tab_after_esc_fetches_the_branch_pipeline() {
+        let (mut app, _) = pipeline_7_closed_while_its_refresh_runs();
+        assert!(!app.tab_fetches.is_loading(Tab::Jobs));
+
+        app.active_tab = Tab::Jobs;
+        let effects = update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+
+        assert!(app.tab_fetches.is_loading(Tab::Jobs));
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Spawn(_)))
+        );
+    }
+
+    #[test]
+    fn refreshing_a_tab_the_scope_cannot_list_leaves_no_loading_mark() {
+        let mut app = app_with_client();
+        app.scope = crate::glab_tui::scope::Scope::Group("grp".to_string());
+        app.active_tab = Tab::Branches;
+
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+
+        assert!(!app.tab_fetches.is_loading(Tab::Branches));
+    }
+
+    #[test]
+    fn a_branch_reply_dropped_after_opening_a_pipeline_leaves_the_tab_refreshable() {
+        let (mut app, branch) = pipelines_tab_while_a_branch_jobs_fetch_runs();
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let opening = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("opening the pipeline is a request");
+        update(
+            &mut app,
+            reply(
+                Tab::Jobs,
+                opening,
+                Event::PipelineOpened {
+                    pipeline_id: 7,
+                    opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+                    result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(jobs(&[70]))),
+                },
+            ),
+        );
+
+        update(
+            &mut app,
+            reply(Tab::Jobs, branch, Event::JobsTabFetched(3, jobs(&[30]))),
+        );
+        assert!(!app.tab_fetches.is_loading(Tab::Jobs));
+        let effects = update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Spawn(_)))
+        );
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+    }
+
+    #[test]
+    fn the_jobs_tab_title_names_the_opened_pipeline_and_its_descent() {
+        let mut app = app_with_client();
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(1002, "running")]);
+        assert_eq!(
+            app.jobs_breadcrumb(),
+            "",
+            "the branch pipeline needs no path"
+        );
+
+        app.descend_into(
+            1002,
+            crate::glab_tui::domain::pipelines::ChildLevel {
+                children: vec![pipeline(2001, "running")],
+                pending: Vec::new(),
+            },
+        );
+        app.open_pipeline_in_jobs_tab(2001);
+
+        assert_eq!(app.jobs_breadcrumb(), "#1002 › #2001");
+    }
+
+    #[test]
+    fn a_pipelines_tab_preview_leaves_the_jobs_tab_rows_alone() {
+        let _home = crate::glab_tui::config::isolate_home();
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.open_pipeline_in_jobs_tab(7);
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent.on_screen_mut().set_items(vec![
+            serde_json::from_str(
+                r#"{"id": 9, "status": "running", "ref": "main", "updated_at": "2026-01-01T00:00:00Z"}"#,
+            )
+            .expect("pipeline fixture"),
+        ]);
+        let id = app.pipeline_descent.on_screen().items()[0].id();
+        app.pipeline_descent.on_screen_mut().select(&id);
+
+        let request = app.begin_jobs_request();
+        update(
+            &mut app,
+            Event::PipelineJobs {
+                pipeline_id: 9,
+                request,
+                jobs: jobs(&[90]),
+            },
+        );
+
+        let shown: Vec<u64> = app.jobs.items().iter().map(|job| job.id).collect();
+        assert_eq!(shown, vec![70, 71]);
+        assert!(app.pipeline_jobs.contains_key(&9));
+    }
+
+    #[test]
+    fn a_jobs_tab_mutation_refresh_dropped_by_a_finished_watch_refetches_the_jobs_tab() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        let mutation_refresh = app.begin_jobs_request();
+        app.forget_pipeline_jobs(7);
+
+        update(
+            &mut app,
+            Event::PipelineJobs {
+                pipeline_id: 7,
+                request: mutation_refresh,
+                jobs: jobs(&[72]),
+            },
+        );
+
+        let shown: Vec<u64> = app.jobs.items().iter().map(|job| job.id).collect();
+        assert_eq!(shown, vec![70, 71]);
+        assert!(app.tab_fetches.is_loading(Tab::Jobs));
+    }
+
+    #[test]
+    fn esc_on_the_pipelines_tab_leaves_the_jobs_tab_rows_and_log_alone() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.active_tab = Tab::Pipelines;
+        app.detail_visible = true;
+        app.details_zoomed = true;
+
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        let shown: Vec<u64> = app.jobs.items().iter().map(|job| job.id).collect();
+        assert_eq!(shown, vec![70, 71]);
+        assert_eq!(app.selected_job().map(|job| job.id), Some(71));
+        assert!(app.job_trace.is_some());
+    }
+
+    #[test]
+    fn a_job_log_arriving_on_the_pipelines_tab_is_not_shown_there() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.job_trace = None;
+        app.job_trace_loading = true;
+        app.active_tab = Tab::Pipelines;
+
+        update(
+            &mut app,
+            Event::JobTraceFetched(
+                71,
+                Ok(crate::glab_tui::domain::job_trace::JobTrace::from_read(
+                    b"line 1\n",
+                    false,
+                )),
+            ),
+        );
+
+        assert!(app.job_trace.is_none());
+        assert!(!app.details_zoomed);
+        assert!(!app.job_trace_loading);
+    }
+
+    /// The Jobs tab with job 71's log open and followed, shown beside the
+    /// job list.
+    fn jobs_tab_following_job_71() -> App {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.job_trace_follow = true;
+        app.detail_visible = true;
+        app.details_zoomed = false;
+        app
+    }
+
+    #[test]
+    fn esc_on_the_zoomed_job_log_closes_it_and_ends_follow_mode() {
+        let mut app = jobs_tab_following_job_71();
+        app.details_zoomed = true;
+
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        assert!(app.job_trace.is_none());
+        assert!(!app.job_trace_follow, "the next log opens unfollowed");
+    }
+
+    #[test]
+    fn esc_on_the_jobs_tab_with_the_detail_pane_hidden_closes_the_log_and_ends_follow_mode() {
+        let mut app = jobs_tab_following_job_71();
+        app.detail_visible = false;
+        app.detail_scroll_to_bottom = true;
+        app.job_trace_scroll_to_line = Some(3);
+
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        assert!(app.job_trace.is_none());
+        assert!(!app.job_trace_follow, "the next log opens unfollowed");
+        assert!(
+            !app.detail_scroll_to_bottom,
+            "the next pane opens at its top"
+        );
+        assert_eq!(
+            app.job_trace_scroll_to_line, None,
+            "the next log does not jump to a line of this one"
+        );
+    }
+
+    #[test]
+    fn a_refresh_that_retried_the_followed_job_ends_follow_mode() {
+        let mut app = jobs_tab_following_job_71();
+        let mut retry = job(72);
+        retry.name = "job-71".to_string();
+
+        update(&mut app, Event::JobsTabFetched(7, vec![job(70), retry]));
+
+        assert!(app.job_trace.is_none());
+        assert!(!app.job_trace_follow, "the next log opens unfollowed");
+    }
+
+    #[test]
+    fn a_new_branch_pipeline_ends_follow_mode_of_the_replaced_log() {
+        let mut app = jobs_tab_following_job_71();
+
+        update(&mut app, Event::JobsTabFetched(8, jobs(&[80, 81])));
+
+        assert!(app.job_trace.is_none());
+        assert!(!app.job_trace_follow, "the next log opens unfollowed");
+    }
+
+    #[test]
+    fn opening_a_pipeline_ends_follow_mode_of_the_replaced_log() {
+        let mut app = jobs_tab_following_job_71();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent.on_screen_mut().set_items(vec![
+            serde_json::from_str(
+                r#"{"id": 9, "status": "running", "ref": "main", "updated_at": "2026-01-01T00:00:00Z"}"#,
+            )
+            .expect("pipeline fixture"),
+        ]);
+        let id = app.pipeline_descent.on_screen().items()[0].id();
+        app.pipeline_descent.on_screen_mut().select(&id);
+
+        update(
+            &mut app,
+            Event::PipelineOpened {
+                pipeline_id: 9,
+                opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+                result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(jobs(&[90]))),
+            },
+        );
+
+        assert!(app.job_trace.is_none());
+        assert!(!app.job_trace_follow, "the next log opens unfollowed");
+    }
+
+    fn dashboard_with_failing_issues() -> App {
+        let mut app = app_with_client();
+        app.config.dashboard.enabled = true;
+        app.scope = crate::glab_tui::scope::Scope::Repository("group/project".to_string());
+        app.active_tab = Tab::Dashboard;
+        update(
+            &mut app,
+            Event::FetchFailed(Tab::Issues, "issues are disabled".to_string()),
+        );
+        app.show_error("newer error".to_string());
+        app
+    }
+
+    #[test]
+    fn a_dashboard_card_counts_rows_a_later_failed_refresh_kept() {
+        let mut app = dashboard_with_failing_issues();
+        update(&mut app, Event::IssueFetched(1, Ok(Box::new(issue(1)))));
+
+        update(
+            &mut app,
+            Event::FetchFailed(Tab::Issues, "HTTP 502".to_string()),
+        );
+
+        assert_eq!(app.tab_fetches.failure_reason(Tab::Issues), None);
+        assert_eq!(
+            app.tab_fetches.stale(Tab::Issues),
+            Some(crate::glab_tui::app::StaleData::RefreshFailed)
+        );
+    }
+
+    fn toast_text(app: &App) -> Option<&str> {
+        app.toast_notice().map(|notice| notice.text())
+    }
+
+    fn issue(iid: u64) -> crate::glab_tui::domain::issues::Issue {
+        serde_json::from_value(serde_json::json!({
+            "iid": iid,
+            "title": format!("Issue {iid}"),
+            "state": "opened",
+            "updated_at": "2026-01-01T00:00:00Z",
+            "author": {"username": "alice"},
+        }))
+        .expect("issue fixture")
+    }
+
+    fn reply(tab: Tab, request: crate::glab_tui::tab_fetches::RequestId, event: Event) -> Event {
+        Event::TabReply {
+            tab,
+            request,
+            reply: Box::new(event),
+        }
+    }
+
+    /// The Issues tab with a refresh in flight, superseded by the refetch
+    /// that follows a mutation. Returns both requests, oldest first.
+    fn issues_refresh_superseded_by_a_refetch() -> (
+        App,
+        crate::glab_tui::tab_fetches::RequestId,
+        crate::glab_tui::tab_fetches::RequestId,
+    ) {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Issues;
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let refresh = app
+            .tab_fetches
+            .current_request(Tab::Issues)
+            .expect("the refresh is a request");
+        update(
+            &mut app,
+            Event::CommandCompleted(Tab::Issues, Ok(CommandOutcome::Mutated)),
+        );
+        let refetch = app
+            .tab_fetches
+            .current_request(Tab::Issues)
+            .expect("the refetch is a request");
+        assert_ne!(refresh, refetch);
+        (app, refresh, refetch)
+    }
+
+    #[test]
+    fn issues_listed_for_a_superseded_request_are_dropped() {
+        let (mut app, refresh, refetch) = issues_refresh_superseded_by_a_refetch();
+        let listed = app.requested_state_queries().issues;
+
+        update(
+            &mut app,
+            reply(
+                Tab::Issues,
+                refresh,
+                Event::IssuesFetched(listed, vec![issue(1)]),
+            ),
+        );
+
+        assert!(app.issues.items().is_empty());
+        assert!(app.project_cache.data.issues.is_empty());
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+        assert!(!app.tab_fetches.is_refreshed(Tab::Issues));
+
+        update(
+            &mut app,
+            reply(
+                Tab::Issues,
+                refetch,
+                Event::IssuesFetched(listed, vec![issue(2)]),
+            ),
+        );
+
+        let shown: Vec<u64> = app.issues.items().iter().map(|issue| issue.iid).collect();
+        assert_eq!(shown, vec![2]);
+        assert!(!app.tab_fetches.is_loading(Tab::Issues));
+    }
+
+    #[test]
+    fn a_superseded_issues_request_that_fails_reports_nothing() {
+        let (mut app, refresh, _) = issues_refresh_superseded_by_a_refetch();
+
+        update(
+            &mut app,
+            reply(
+                Tab::Issues,
+                refresh,
+                Event::FetchFailed(Tab::Issues, "HTTP 502".to_string()),
+            ),
+        );
+
+        assert_eq!(toast_text(&app), None);
+        assert_eq!(app.tab_fetches.failure_reason(Tab::Issues), None);
+        assert_eq!(app.tab_fetches.stale(Tab::Issues), None);
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+    }
+
+    #[test]
+    fn a_list_fetched_with_the_old_page_size_is_dropped_and_read_again_on_the_next_visit() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::MergeRequests;
+        let prefetch = app.start_tab_fetch(Tab::Issues, app.tx.clone()).request();
+        let listed = app.requested_state_queries().issues;
+        app.open_configure();
+        if let Some(configure) = app.configure_mut() {
+            configure.editing_page_size = true;
+        }
+        app.page_size_input = "200".to_string();
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+
+        update(
+            &mut app,
+            reply(
+                Tab::Issues,
+                prefetch,
+                Event::IssuesFetched(listed, vec![issue(1)]),
+            ),
+        );
+
+        assert!(app.issues.items().is_empty());
+        assert!(!app.tab_fetches.is_loading(Tab::Issues));
+        assert!(!app.tab_fetches.is_refreshed(Tab::Issues));
+        assert!(app.tab_fetches.is_due(
+            Tab::Issues,
+            app.last_tick,
+            crate::glab_tui::tab_fetches::Trigger::Unrefreshed
+        ));
+        assert!(app.tab_fetches.is_loading(Tab::MergeRequests));
+    }
+
+    /// Refreshes the shown Issues tab with F5 and fails the refresh.
+    fn fail_issues_refresh(app: &mut App) {
+        update(app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let refresh = app
+            .tab_fetches
+            .current_request(Tab::Issues)
+            .expect("the refresh is a request");
+        update(
+            app,
+            reply(
+                Tab::Issues,
+                refresh,
+                Event::FetchFailed(Tab::Issues, "HTTP 502".to_string()),
+            ),
+        );
+    }
+
+    /// The Issues tab showing one cached issue, whose F5 refresh failed at
+    /// the returned time.
+    fn issues_tab_whose_refresh_failed_over_cached_rows() -> (App, std::time::Instant) {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Issues;
+        app.issues.set_items(vec![issue(1)]);
+        app.mark_cached_tabs_restored();
+        let base = std::time::Instant::now();
+        update(&mut app, Event::Tick(base));
+        fail_issues_refresh(&mut app);
+        (app, base)
+    }
+
+    #[test]
+    fn a_failed_refresh_keeps_the_cached_rows_stale_and_the_tab_unrefreshed() {
+        let (app, _) = issues_tab_whose_refresh_failed_over_cached_rows();
+
+        assert_eq!(app.issues.items().len(), 1);
+        assert_eq!(
+            app.tab_fetches.stale(Tab::Issues),
+            Some(crate::glab_tui::app::StaleData::RefreshFailed)
+        );
+        assert!(!app.tab_fetches.is_loading(Tab::Issues));
+        assert!(!app.tab_fetches.is_refreshed(Tab::Issues));
+        assert_eq!(toast_text(&app), None);
+    }
+
+    #[test]
+    fn entering_a_failed_tab_retries_only_once_its_backoff_passed() {
+        let (mut app, base) = issues_tab_whose_refresh_failed_over_cached_rows();
+        let failed = app.tab_fetches.current_request(Tab::Issues);
+        let next_tab = press(KeyCode::Char('l'), KeyModifiers::NONE);
+        let prev_tab = press(KeyCode::Char('h'), KeyModifiers::NONE);
+
+        update(&mut app, Event::Tick(base + minutes(1) / 2));
+        update(&mut app, next_tab.clone());
+        update(&mut app, prev_tab.clone());
+        assert_eq!(app.active_tab, Tab::Issues);
+        assert_eq!(app.tab_fetches.current_request(Tab::Issues), failed);
+
+        update(&mut app, next_tab);
+        update(&mut app, Event::Tick(base + minutes(1)));
+        update(&mut app, prev_tab);
+        assert_ne!(app.tab_fetches.current_request(Tab::Issues), failed);
+    }
+
+    #[test]
+    fn the_tick_leaves_the_retry_that_entering_a_failed_tab_started() {
+        let (mut app, base) = issues_tab_whose_refresh_failed_over_cached_rows();
+        update(&mut app, press(KeyCode::Char('l'), KeyModifiers::NONE));
+        update(&mut app, Event::Tick(base + minutes(1)));
+        update(&mut app, press(KeyCode::Char('h'), KeyModifiers::NONE));
+        let retry = app.tab_fetches.current_request(Tab::Issues);
+
+        update(&mut app, Event::Tick(base + minutes(1)));
+        update(
+            &mut app,
+            Event::Tick(base + minutes(1) + std::time::Duration::from_millis(250)),
+        );
+
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+        assert_eq!(app.tab_fetches.current_request(Tab::Issues), retry);
+    }
+
+    #[test]
+    fn entering_a_failed_tab_after_a_page_size_change_refetches_it_at_once() {
+        let (mut app, base) = issues_tab_whose_refresh_failed_over_cached_rows();
+        let failed = app.tab_fetches.current_request(Tab::Issues);
+        update(&mut app, press(KeyCode::Char('l'), KeyModifiers::NONE));
+        app.open_text_input(TextInput::new(
+            " Page Size ",
+            "50".to_string(),
+            TextInputAction::EditPageSize,
+        ));
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+
+        update(&mut app, Event::Tick(base + minutes(1) / 2));
+        update(&mut app, press(KeyCode::Char('h'), KeyModifiers::NONE));
+
+        assert_eq!(app.active_tab, Tab::Issues);
+        assert_ne!(app.tab_fetches.current_request(Tab::Issues), failed);
+    }
+
+    #[test]
+    fn the_tick_retries_a_failed_tab_once_its_backoff_passed() {
+        let (mut app, base) = issues_tab_whose_refresh_failed_over_cached_rows();
+        let failed = app.tab_fetches.current_request(Tab::Issues);
+
+        update(&mut app, Event::Tick(base + minutes(1) / 2));
+        assert_eq!(app.tab_fetches.current_request(Tab::Issues), failed);
+
+        update(&mut app, Event::Tick(base + minutes(1)));
+        assert_ne!(app.tab_fetches.current_request(Tab::Issues), failed);
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+    }
+
+    #[test]
+    fn a_second_failure_in_a_row_doubles_the_wait() {
+        let (mut app, base) = issues_tab_whose_refresh_failed_over_cached_rows();
+        update(&mut app, Event::Tick(base + minutes(1)));
+        let retry = app
+            .tab_fetches
+            .current_request(Tab::Issues)
+            .expect("the tick retried");
+        update(
+            &mut app,
+            reply(
+                Tab::Issues,
+                retry,
+                Event::FetchFailed(Tab::Issues, "HTTP 502".to_string()),
+            ),
+        );
+
+        update(&mut app, Event::Tick(base + minutes(2)));
+        assert_eq!(app.tab_fetches.current_request(Tab::Issues), Some(retry));
+
+        update(&mut app, Event::Tick(base + minutes(3)));
+        assert_ne!(app.tab_fetches.current_request(Tab::Issues), Some(retry));
+    }
+
+    #[test]
+    fn f5_retries_a_failed_tab_at_once() {
+        let (mut app, _) = issues_tab_whose_refresh_failed_over_cached_rows();
+        let failed = app.tab_fetches.current_request(Tab::Issues);
+
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+
+        assert_ne!(app.tab_fetches.current_request(Tab::Issues), failed);
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+    }
+
+    #[test]
+    fn a_success_resets_the_backoff() {
+        let (mut app, base) = issues_tab_whose_refresh_failed_over_cached_rows();
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let refresh = app
+            .tab_fetches
+            .current_request(Tab::Issues)
+            .expect("the refresh is a request");
+        let listed = app.requested_state_queries().issues;
+        update(
+            &mut app,
+            reply(
+                Tab::Issues,
+                refresh,
+                Event::IssuesFetched(listed, vec![issue(1)]),
+            ),
+        );
+        fail_issues_refresh(&mut app);
+        let failed = app.tab_fetches.current_request(Tab::Issues);
+
+        update(&mut app, Event::Tick(base + minutes(1)));
+
+        assert_ne!(app.tab_fetches.current_request(Tab::Issues), failed);
+    }
+
+    #[test]
+    fn the_dashboard_refetches_a_failed_source_only_once_its_backoff_passed() {
+        let mut app = dashboard_with_failing_issues();
+        let failed_at = app.last_tick;
+        let missing = crate::glab_tui::dashboard::DashboardRefresh::Missing;
+        assert!(
+            !app.dashboard_fetch_plan(missing)
+                .sources
+                .contains(&Tab::Issues)
+        );
+
+        update(&mut app, Event::Tick(failed_at + minutes(1)));
+
+        assert!(
+            app.dashboard_fetch_plan(missing)
+                .sources
+                .contains(&Tab::Issues)
+        );
+        assert!(
+            app.dashboard_fetch_plan(crate::glab_tui::dashboard::DashboardRefresh::Full)
+                .sources
+                .contains(&Tab::Issues)
+        );
+    }
+
+    #[test]
+    fn only_the_newest_jobs_request_is_applied() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        update(
+            &mut app,
+            Event::CommandCompleted(Tab::Jobs, Ok(CommandOutcome::Mutated)),
+        );
+        let first = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the first refetch is a request");
+        update(
+            &mut app,
+            Event::CommandCompleted(Tab::Jobs, Ok(CommandOutcome::Mutated)),
+        );
+        let second = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the second refetch is a request");
+
+        update(
+            &mut app,
+            reply(Tab::Jobs, first, Event::JobsTabFetched(7, jobs(&[99]))),
+        );
+        let shown: Vec<u64> = app.jobs.items().iter().map(|job| job.id).collect();
+        assert_eq!(shown, vec![70, 71]);
+
+        update(
+            &mut app,
+            reply(Tab::Jobs, second, Event::JobsTabFetched(7, jobs(&[72]))),
+        );
+        let shown: Vec<u64> = app.jobs.items().iter().map(|job| job.id).collect();
+        assert_eq!(shown, vec![72]);
+    }
+
+    #[test]
+    fn the_refresh_after_a_mutation_supersedes_one_the_tick_started_during_it() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.refresh_timer_tab = Tab::Pipelines;
+        let base = std::time::Instant::now();
+        update(&mut app, Event::Tick(base + minutes(10)));
+        let periodic = app
+            .tab_fetches
+            .current_request(Tab::Pipelines)
+            .expect("the tick began a refresh");
+
+        update(&mut app, Event::RefreshAfterMutation(Tab::Pipelines));
+
+        let after_mutation = app.tab_fetches.current_request(Tab::Pipelines);
+        assert!(after_mutation.is_some());
+        assert_ne!(after_mutation, Some(periodic));
+    }
+
+    /// The Pipelines tab listing pipeline 7, highlighted, while a fetch of
+    /// the Jobs tab's branch pipeline runs. Returns that fetch's request.
+    fn pipelines_tab_while_a_branch_jobs_fetch_runs() -> (App, crate::glab_tui::tab_fetches::RequestId) {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(7, "running")]);
+        let id = app.pipeline_descent.on_screen().items()[0].id();
+        app.pipeline_descent.on_screen_mut().select(&id);
+        app.start_loading_tab(Tab::Jobs);
+        let branch = app.tab_sender(Tab::Jobs, app.tx.clone()).request();
+        (app, branch)
+    }
+
+    #[test]
+    fn opening_a_pipeline_supersedes_the_branch_jobs_fetch_in_flight() {
+        let (mut app, branch) = pipelines_tab_while_a_branch_jobs_fetch_runs();
+
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let opening = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("opening the pipeline is a request");
+        assert_ne!(opening, branch);
+
+        update(
+            &mut app,
+            reply(
+                Tab::Jobs,
+                opening,
+                Event::PipelineOpened {
+                    pipeline_id: 7,
+                    opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+                    result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(jobs(&[70]))),
+                },
+            ),
+        );
+        update(
+            &mut app,
+            reply(Tab::Jobs, branch, Event::JobsTabFetched(3, jobs(&[30]))),
+        );
+
+        assert_eq!(opened_pipeline_id(&app), Some(7));
+        assert_eq!(app.active_pipeline_id, Some(7));
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+    }
+
+    #[rstest]
+    #[case::command_completed(Event::CommandCompleted(Tab::Jobs, Ok(CommandOutcome::Mutated)))]
+    #[case::refresh_after_mutation(Event::RefreshAfterMutation(Tab::Jobs))]
+    fn a_mutation_refetch_of_jobs_leaves_a_pipeline_opening_in_flight_alone(
+        #[case] refetch: Event,
+    ) {
+        let (mut app, _) = pipelines_tab_while_a_branch_jobs_fetch_runs();
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let opening = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("opening the pipeline is a request");
+
+        update(&mut app, refetch.clone());
+        update(
+            &mut app,
+            reply(
+                Tab::Jobs,
+                opening,
+                Event::PipelineOpened {
+                    pipeline_id: 7,
+                    opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+                    result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(jobs(&[70]))),
+                },
+            ),
+        );
+
+        assert_eq!(opened_pipeline_id(&app), Some(7));
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+
+        update(&mut app, refetch);
+        assert_ne!(
+            app.tab_fetches.current_request(Tab::Jobs),
+            Some(opening),
+            "a mutation refetch after the opening landed begins a request"
+        );
+    }
+
+    #[rstest]
+    #[case::command_completed_then_jobs(
+        Event::CommandCompleted(Tab::Jobs, Ok(CommandOutcome::Mutated)),
+        Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(jobs(&[70])))
+    )]
+    #[case::command_completed_then_failure(
+        Event::CommandCompleted(Tab::Jobs, Ok(CommandOutcome::Mutated)),
+        Err("Failed to fetch jobs".to_string())
+    )]
+    #[case::refresh_after_mutation_then_jobs(
+        Event::RefreshAfterMutation(Tab::Jobs),
+        Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(jobs(&[70])))
+    )]
+    #[case::refresh_after_mutation_then_failure(
+        Event::RefreshAfterMutation(Tab::Jobs),
+        Err("Failed to fetch jobs".to_string())
+    )]
+    fn a_mutation_refetch_of_jobs_skipped_for_an_opening_begins_once_its_reply_is_applied(
+        #[case] refetch: Event,
+        #[case] result: Result<crate::glab_tui::handlers::tabs::PipelineContents, String>,
+    ) {
+        let (mut app, _) = pipelines_tab_while_a_branch_jobs_fetch_runs();
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let opening = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("opening the pipeline is a request");
+
+        update(&mut app, refetch);
+        assert_eq!(app.tab_fetches.current_request(Tab::Jobs), Some(opening));
+        update(
+            &mut app,
+            reply(
+                Tab::Jobs,
+                opening,
+                Event::PipelineOpened {
+                    pipeline_id: 7,
+                    opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+                    result,
+                },
+            ),
+        );
+
+        let after = app.tab_fetches.current_request(Tab::Jobs);
+        assert!(after.is_some(), "the skipped refetch begins a Jobs request");
+        assert_ne!(after, Some(opening));
+        assert!(app.opening_pipeline.is_none());
+    }
+
+    /// A Jobs refetch that a pipeline opening supersedes begins again once
+    /// the opening's reply is applied, so the Jobs tab does not keep the rows
+    /// read before the mutation.
+    #[test]
+    fn a_jobs_refetch_superseded_by_a_pipeline_opening_begins_again() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.tab_fetches.complete(Tab::Jobs);
+        update(
+            &mut app,
+            Event::CommandCompleted(Tab::Jobs, Ok(CommandOutcome::Mutated)),
+        );
+        let refetch = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the mutation refetches Jobs");
+        app.active_tab = Tab::Pipelines;
+        app.pipeline_descent
+            .on_screen_mut()
+            .set_items(vec![pipeline(9, "running")]);
+        let id = app.pipeline_descent.on_screen().items()[0].id();
+        app.pipeline_descent.on_screen_mut().select(&id);
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(
+            app.opening_pipeline
+                .as_ref()
+                .is_some_and(|opening| opening.superseded_jobs_fetch)
+        );
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let opening = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("opening the pipeline again is a request");
+        assert!(
+            app.opening_pipeline
+                .as_ref()
+                .is_some_and(|waiting| waiting.request == opening && waiting.superseded_jobs_fetch),
+            "an opening carries the superseded fetch of the opening it replaces"
+        );
+
+        update(
+            &mut app,
+            reply(
+                Tab::Jobs,
+                refetch,
+                Event::JobsTabFetched(7, jobs(&[70, 72])),
+            ),
+        );
+        update(
+            &mut app,
+            reply(
+                Tab::Jobs,
+                opening,
+                Event::PipelineOpened {
+                    pipeline_id: 9,
+                    opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+                    result: Err("boom".to_string()),
+                },
+            ),
+        );
+        let again = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the superseded refetch begins again");
+        assert_ne!(again, opening);
+        update(
+            &mut app,
+            reply(Tab::Jobs, again, Event::JobsTabFetched(7, jobs(&[70, 72]))),
+        );
+
+        let ids: Vec<u64> = app.jobs.items().iter().map(|job| job.id).collect();
+        assert_eq!(ids, vec![70, 72]);
+    }
+
+    #[test]
+    fn a_page_size_change_begins_a_pipeline_opening_in_flight_again() {
+        let (mut app, _) = pipelines_tab_while_a_branch_jobs_fetch_runs();
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        let old = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("opening the pipeline is a request");
+        update(
+            &mut app,
+            Event::CommandCompleted(Tab::Jobs, Ok(CommandOutcome::Mutated)),
+        );
+
+        app.open_configure();
+        if let Some(configure) = app.configure_mut() {
+            configure.editing_page_size = true;
+        }
+        app.page_size_input = "200".to_string();
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+
+        let restarted = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the opening begins again");
+        assert_ne!(restarted, old);
+        assert_eq!(
+            app.opening_pipeline.as_ref().map(|opening| opening.request),
+            Some(restarted)
+        );
+        assert!(
+            app.opening_pipeline
+                .as_ref()
+                .is_some_and(|opening| opening.refetch_jobs)
+        );
+        assert!(
+            app.opening_pipeline
+                .as_ref()
+                .is_some_and(|opening| opening.superseded_jobs_fetch),
+            "the restarted opening keeps the branch fetch it superseded"
+        );
+        let opened = || Event::PipelineOpened {
+            pipeline_id: 7,
+            opening: crate::glab_tui::handlers::tabs::PipelineOpening::Descend,
+            result: Ok(crate::glab_tui::handlers::tabs::PipelineContents::Jobs(jobs(&[70]))),
+        };
+
+        update(&mut app, reply(Tab::Jobs, old, opened()));
+        assert_eq!(app.active_tab, Tab::Pipelines);
+        assert!(app.opening_pipeline.is_some());
+
+        update(&mut app, reply(Tab::Jobs, restarted, opened()));
+        assert_eq!(opened_pipeline_id(&app), Some(7));
+        assert_eq!(app.active_tab, Tab::Jobs);
+        app.sync_list_views();
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+    }
+
+    #[test]
+    fn a_deleted_issue_is_refetched_once() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Issues;
+        app.issues.set_items(vec![issue(1), issue(2)]);
+        let refetch = update(
+            &mut app,
+            Event::CommandCompleted(Tab::Issues, Ok(CommandOutcome::Mutated)),
+        );
+        let request = app.tab_fetches.current_request(Tab::Issues);
+
+        let deleted = update(&mut app, Event::IssueDeleted);
+
+        assert_eq!(spawned(&refetch), 1);
+        assert_eq!(spawned(&deleted), 0);
+        assert_eq!(app.tab_fetches.current_request(Tab::Issues), request);
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+        assert!(app.issues.items().is_empty());
+    }
+
+    #[test]
+    fn a_deleted_mr_is_refetched_once() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::MergeRequests;
+        let refetch = update(
+            &mut app,
+            Event::CommandCompleted(Tab::MergeRequests, Ok(CommandOutcome::Mutated)),
+        );
+        let request = app.tab_fetches.current_request(Tab::MergeRequests);
+
+        let deleted = update(&mut app, Event::MrDeleted);
+
+        assert_eq!(spawned(&refetch), 1);
+        assert_eq!(spawned(&deleted), 0);
+        assert_eq!(app.tab_fetches.current_request(Tab::MergeRequests), request);
+        assert!(app.tab_fetches.is_loading(Tab::MergeRequests));
+    }
+
+    #[test]
+    fn a_new_page_size_supersedes_the_fetch_of_the_shown_tab_in_flight() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Issues;
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let in_flight = app.tab_fetches.current_request(Tab::Issues);
+        app.open_configure();
+        if let Some(configure) = app.configure_mut() {
+            configure.editing_page_size = true;
+        }
+        app.page_size_input = "200".to_string();
+
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+
+        assert_eq!(app.page_size, 200);
+        let current = app.tab_fetches.current_request(Tab::Issues);
+        assert!(current.is_some());
+        assert_ne!(current, in_flight);
+    }
+
+    #[test]
+    fn todos_listed_before_toggling_read_ones_are_dropped() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Todos;
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let unread_only = app
+            .tab_fetches
+            .current_request(Tab::Todos)
+            .expect("the refresh is a request");
+
+        update(&mut app, press(KeyCode::Char('r'), KeyModifiers::NONE));
+        assert!(app.shows_read_todos());
+        let with_read = app
+            .tab_fetches
+            .current_request(Tab::Todos)
+            .expect("the toggle refetches");
+        update(
+            &mut app,
+            reply(
+                Tab::Todos,
+                unread_only,
+                Event::TodosFetched {
+                    notifications: Vec::new(),
+                },
+            ),
+        );
+
+        assert!(app.tab_fetches.is_loading(Tab::Todos));
+        assert!(!app.tab_fetches.is_refreshed(Tab::Todos));
+
+        update(
+            &mut app,
+            reply(
+                Tab::Todos,
+                with_read,
+                Event::TodosFetched {
+                    notifications: Vec::new(),
+                },
+            ),
+        );
+
+        assert!(app.tab_fetches.is_refreshed(Tab::Todos));
+    }
+
+    #[test]
+    fn issues_listed_for_a_narrower_state_filter_are_dropped_once_it_widens() {
+        let mut app = App::default();
+        app.gitlab_client = Some(crate::glab_tui::domain::client::GitlabClient {
+            is_github: true,
+            backend: crate::glab_tui::backend::create_backend(true),
+            tx: None,
+            page_size: 30,
+            api_per_page: 30,
+            show_read_notifications: false,
+            opened_pipeline: None,
+        });
+        app.scope = crate::glab_tui::scope::Scope::Repository("org/repo".to_string());
+        app.active_tab = Tab::Issues;
+        app.set_column_filter(
+            Tab::Issues,
+            "State",
+            std::collections::HashSet::from(["CLOSED".to_string()]),
+        );
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let closed_only = app
+            .tab_fetches
+            .current_request(Tab::Issues)
+            .expect("the refresh is a request");
+        app.open_selector(crate::glab_tui::app::Selector {
+            title: "Filter by State".to_string(),
+            all_items: vec!["CLOSED".to_string(), "OPEN".to_string()],
+            selected_items: Default::default(),
+            cursor_idx: 0,
+            search_query: String::new(),
+            is_filtering: false,
+            is_loading: false,
+            entity_iid: 0,
+            entity_type: String::new(),
+            purpose: crate::glab_tui::app::SelectorPurpose::ColumnFilter {
+                tab: Tab::Issues,
+                column: "State".to_string(),
+            },
+            multi_select: true,
+            state: ratatui::widgets::ListState::default(),
+            request: None,
+        });
+
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert_eq!(
+            app.state_filter_query(Tab::Issues),
+            crate::glab_tui::domain::state_query::StateQuery::All
+        );
+        let every_state = app
+            .tab_fetches
+            .current_request(Tab::Issues)
+            .expect("the widened filter refetches");
+        assert_ne!(every_state, closed_only);
+        update(
+            &mut app,
+            reply(
+                Tab::Issues,
+                closed_only,
+                Event::IssuesFetched(
+                    crate::glab_tui::domain::state_query::StateQuery::Closed,
+                    vec![issue(1)],
+                ),
+            ),
+        );
+
+        assert!(app.issues.items().is_empty());
+        assert!(app.tab_fetches.is_loading(Tab::Issues));
+    }
+
+    #[test]
+    fn mrs_listed_for_a_narrower_state_filter_are_dropped_once_it_widens() {
+        let mut app = App::default();
+        app.gitlab_client = Some(crate::glab_tui::domain::client::GitlabClient {
+            is_github: true,
+            backend: crate::glab_tui::backend::create_backend(true),
+            tx: None,
+            page_size: 30,
+            api_per_page: 30,
+            show_read_notifications: false,
+            opened_pipeline: None,
+        });
+        app.scope = crate::glab_tui::scope::Scope::Repository("org/repo".to_string());
+        app.active_tab = Tab::MergeRequests;
+        app.set_column_filter(
+            Tab::MergeRequests,
+            "State",
+            std::collections::HashSet::from(["CLOSED".to_string()]),
+        );
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let closed_only = app
+            .tab_fetches
+            .current_request(Tab::MergeRequests)
+            .expect("the refresh is a request");
+        app.open_selector(crate::glab_tui::app::Selector {
+            title: "Filter by State".to_string(),
+            all_items: vec!["CLOSED".to_string(), "OPEN".to_string()],
+            selected_items: Default::default(),
+            cursor_idx: 0,
+            search_query: String::new(),
+            is_filtering: false,
+            is_loading: false,
+            entity_iid: 0,
+            entity_type: String::new(),
+            purpose: crate::glab_tui::app::SelectorPurpose::ColumnFilter {
+                tab: Tab::MergeRequests,
+                column: "State".to_string(),
+            },
+            multi_select: true,
+            state: ratatui::widgets::ListState::default(),
+            request: None,
+        });
+
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert_eq!(
+            app.state_filter_query(Tab::MergeRequests),
+            crate::glab_tui::domain::state_query::StateQuery::All
+        );
+        let every_state = app
+            .tab_fetches
+            .current_request(Tab::MergeRequests)
+            .expect("the widened filter refetches");
+        assert_ne!(every_state, closed_only);
+        update(
+            &mut app,
+            reply(
+                Tab::MergeRequests,
+                closed_only,
+                Event::MrsFetched(
+                    crate::glab_tui::domain::state_query::StateQuery::Closed,
+                    vec![merge_request(1)],
+                ),
+            ),
+        );
+
+        assert!(app.mrs.items().is_empty());
+        assert!(app.tab_fetches.is_loading(Tab::MergeRequests));
+    }
+
+    fn merge_request(iid: u64) -> crate::glab_tui::domain::mr::MergeRequest {
+        serde_json::from_value(serde_json::json!({
+            "iid": iid,
+            "title": format!("MR {iid}"),
+            "state": "closed",
+            "updated_at": "2026-01-01T00:00:00Z",
+            "author": {"username": "alice"},
+            "target_branch": "main",
+            "source_branch": "feature",
+            "draft": false,
+        }))
+        .expect("merge request fixture")
+    }
+
+    #[test]
+    fn the_tick_starts_no_refresh_while_one_runs() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Pipelines;
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let in_flight = app.tab_fetches.current_request(Tab::Pipelines);
+        assert!(in_flight.is_some());
+        app.refresh_timer_tab = Tab::Pipelines;
+        let base = std::time::Instant::now();
+
+        let effects = update(&mut app, Event::Tick(base + minutes(2)));
+
+        assert_eq!(spawned(&effects), 0);
+        assert_eq!(app.tab_fetches.current_request(Tab::Pipelines), in_flight);
+    }
+
+    #[test]
+    fn the_prefetcher_skips_a_tab_whose_fetch_runs() {
+        let mut app = app_with_client();
+        app.active_tab = Tab::Issues;
+        app.start_loading_tab(Tab::MergeRequests);
+        let in_flight = app.tab_sender(Tab::MergeRequests, app.tx.clone()).request();
+        let client = app.gitlab_client.clone().expect("a client");
+        let tx = app.tx.clone();
+
+        crate::glab_tui::fetch::spawn_refresh_all_tabs(
+            &mut crate::glab_tui::effect::Effects::default(),
+            &client,
+            &mut app,
+            &tx,
+        );
+
+        assert_eq!(
+            app.tab_fetches.current_request(Tab::MergeRequests),
+            Some(in_flight)
+        );
+        assert!(app.tab_fetches.current_request(Tab::Pipelines).is_some());
+    }
+
+    #[test]
+    fn a_failed_refresh_of_a_pipeline_closed_meanwhile_leaves_the_jobs_tab_unloaded() {
+        let mut app = jobs_tab_showing_pipeline_7();
+        app.open_pipeline_in_jobs_tab(7);
+        app.tab_fetches.succeed(Tab::Jobs);
+        app.job_trace = None;
+        app.detail_visible = false;
+        app.details_zoomed = false;
+        update(&mut app, press(KeyCode::F(5), KeyModifiers::NONE));
+        let refresh = app
+            .tab_fetches
+            .current_request(Tab::Jobs)
+            .expect("the refresh is a request");
+        update(&mut app, press(KeyCode::Esc, KeyModifiers::NONE));
+
+        update(
+            &mut app,
+            reply(
+                Tab::Jobs,
+                refresh,
+                Event::FetchFailed(Tab::Jobs, "Failed to fetch jobs for pipeline 7".to_string()),
+            ),
+        );
+
+        assert!(
+            !app.tab_fetches.is_loaded(Tab::Jobs),
+            "the next visit fetches the branch pipeline"
+        );
+        assert!(!app.tab_fetches.is_refreshed(Tab::Jobs));
+        assert_eq!(toast_text(&app), None);
+    }
+
+    #[test]
+    fn a_failure_the_dashboard_card_already_shows_raises_no_second_toast() {
+        let mut app = dashboard_with_failing_issues();
+
+        update(
+            &mut app,
+            Event::FetchFailed(Tab::Issues, "issues are disabled".to_string()),
+        );
+        assert_eq!(toast_text(&app), Some("newer error"));
+
+        update(
+            &mut app,
+            Event::FetchFailed(Tab::Issues, "HTTP 500".to_string()),
+        );
+        assert_eq!(toast_text(&app), Some("HTTP 500"));
+    }
+
+    #[test]
+    fn a_full_dashboard_refresh_reports_an_unchanged_failure_again() {
+        let mut app = dashboard_with_failing_issues();
+        let client = app.gitlab_client.clone().expect("a client");
+        let (tx, _rx) = tokio::sync::mpsc::unbounded_channel();
+        crate::glab_tui::fetch::spawn_refresh_dashboard(
+            &mut crate::glab_tui::effect::Effects::default(),
+            &client,
+            &mut app,
+            crate::glab_tui::dashboard::DashboardRefresh::Full,
+            &tx,
+        );
+
+        update(
+            &mut app,
+            Event::FetchFailed(Tab::Issues, "issues are disabled".to_string()),
+        );
+        assert_eq!(toast_text(&app), Some("issues are disabled"));
+    }
+
+    #[test]
+    fn an_unchanged_failure_of_the_list_on_screen_is_still_raised() {
+        let mut app = dashboard_with_failing_issues();
+        app.active_tab = Tab::Issues;
+
+        update(
+            &mut app,
+            Event::FetchFailed(Tab::Issues, "issues are disabled".to_string()),
+        );
+        assert_eq!(toast_text(&app), Some("issues are disabled"));
+    }
+
+    #[test]
+    fn ctrl_s_while_review_threads_is_open_does_not_open_repo_switcher() {
+        let mut app = app_with_client();
+        app.open_review_threads(crate::glab_tui::app::ReviewThreadsOverview::new(
+            &[],
+            &crate::glab_tui::app::DiffView::new(1, "p".to_string(), String::new()),
+        ));
+        assert!(app.review_threads().is_some());
+
+        let effects = update(&mut app, press(KeyCode::Char('s'), KeyModifiers::CONTROL));
+
+        assert!(effects.is_empty());
+        assert!(app.selector().is_none());
+        assert!(app.review_threads().is_some());
+    }
+
+    #[test]
+    fn mouse_click_outside_modal_rect_does_not_fall_through_to_table() {
+        use crossterm::event::MouseEventKind;
+        let mut app = app_with_client();
+        app.active_tab = Tab::Issues;
+        app.issues.set_items(vec![
+            serde_json::from_str(r#"{"iid": 1, "title": "Test Issue", "state": "opened", "updated_at": "2026-01-01T00:00:00Z", "author": {"username": "user"}}"#).unwrap(),
+        ]);
+        app.refresh_list_view(Tab::Issues);
+        let content_area = ratatui::layout::Rect::new(0, 5, 80, 20);
+        app.content_rect = Some(content_area);
+        app.layout = Some(crate::glab_tui::ui::layout::LayoutPlan {
+            content_area,
+            ..Default::default()
+        });
+
+        app.open_configure();
+        assert!(app.has_modal());
+
+        let click_event = Event::Mouse(crossterm::event::MouseEvent {
+            kind: MouseEventKind::Down(crossterm::event::MouseButton::Left),
+            column: 10,
+            row: 10,
+            modifiers: KeyModifiers::NONE,
+        });
+
+        update(&mut app, click_event);
+
+        assert_eq!(app.issues.cursor_pos(), Some(0));
+    }
+
+    #[test]
+    fn sidebar_clicks_switch_tabs_inside_the_border_only() {
+        use crossterm::event::MouseEventKind;
+        let click = |row: u16, column: u16| {
+            Event::Mouse(crossterm::event::MouseEvent {
+                kind: MouseEventKind::Down(crossterm::event::MouseButton::Left),
+                column,
+                row,
+                modifiers: KeyModifiers::NONE,
+            })
+        };
+        let mut app = app_with_client();
+        app.active_tab = Tab::Issues;
+        let sidebar_rect = ratatui::layout::Rect::new(0, 0, 22, 12);
+        app.layout = Some(crate::glab_tui::ui::layout::LayoutPlan {
+            sidebar_rect,
+            ..Default::default()
+        });
+
+        update(&mut app, click(0, 5));
+        assert_eq!(app.active_tab, Tab::Issues, "top border row");
+        update(&mut app, click(11, 5));
+        assert_eq!(app.active_tab, Tab::Issues, "bottom border row");
+        update(&mut app, click(2, 0));
+        assert_eq!(app.active_tab, Tab::Issues, "left border column");
+
+        update(&mut app, click(2, 5));
+        assert_eq!(app.active_tab, Tab::MergeRequests);
+    }
+
+    fn mouse(kind: crossterm::event::MouseEventKind, row: u16) -> Event {
+        Event::Mouse(crossterm::event::MouseEvent {
+            kind,
+            column: 5,
+            row,
+            modifiers: KeyModifiers::NONE,
+        })
+    }
+
+    /// `jobs_tab_following_job_71` with the job list drawn at the top left
+    /// and the log beside it.
+    fn jobs_list_drawn_beside_the_followed_log() -> App {
+        let mut app = jobs_tab_following_job_71();
+        app.layout = Some(crate::glab_tui::ui::layout::LayoutPlan {
+            content_area: ratatui::layout::Rect::new(0, 0, 40, 20),
+            detail_rect: ratatui::layout::Rect::new(40, 0, 60, 20),
+            ..Default::default()
+        });
+        app
+    }
+
+    #[test]
+    fn scrolling_the_job_list_with_the_mouse_closes_the_log_and_ends_follow_mode() {
+        let mut app = jobs_list_drawn_beside_the_followed_log();
+
+        update(
+            &mut app,
+            mouse(crossterm::event::MouseEventKind::ScrollUp, 5),
+        );
+
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+        assert!(app.job_trace.is_none(), "the log shown is job 71's");
+        assert!(!app.job_trace_follow, "the next log opens unfollowed");
+    }
+
+    #[test]
+    fn clicking_another_job_closes_the_log_and_ends_follow_mode() {
+        let mut app = jobs_list_drawn_beside_the_followed_log();
+
+        // The first job row is drawn two rows below the top of the content area.
+        update(
+            &mut app,
+            mouse(
+                crossterm::event::MouseEventKind::Down(crossterm::event::MouseButton::Left),
+                2,
+            ),
+        );
+
+        assert_eq!(app.selected_job().map(|job| job.id), Some(70));
+        assert!(app.job_trace.is_none(), "the log shown is job 71's");
+        assert!(!app.job_trace_follow, "the next log opens unfollowed");
+    }
+
+    #[test]
+    fn clicking_the_highlighted_job_keeps_its_log_followed() {
+        let mut app = jobs_list_drawn_beside_the_followed_log();
+
+        // Job 71 is the second job row, one below the first.
+        update(
+            &mut app,
+            mouse(
+                crossterm::event::MouseEventKind::Down(crossterm::event::MouseButton::Left),
+                4,
+            ),
+        );
+
+        assert_eq!(app.selected_job().map(|job| job.id), Some(71));
+        assert!(app.job_trace.is_some());
+        assert!(app.job_trace_follow);
+    }
+
+    fn type_text(app: &mut App, text: &str) {
+        for c in text.chars() {
+            update(app, press(KeyCode::Char(c), KeyModifiers::NONE));
+        }
+    }
+
+    fn issues_view(app: &App) -> (String, Option<Vec<String>>, Option<String>, bool) {
+        let mut states: Option<Vec<String>> = app
+            .get_column_filter(Tab::Issues, "State")
+            .map(|values| values.iter().cloned().collect());
+        if let Some(states) = states.as_mut() {
+            states.sort();
+        }
+        (
+            app.search_query.clone(),
+            states,
+            app.group_by_column.get(&Tab::Issues).cloned().flatten(),
+            app.group_ascending
+                .get(&Tab::Issues)
+                .copied()
+                .unwrap_or(true),
+        )
+    }
+
+    #[test]
+    fn a_view_saved_as_a_filter_preset_is_switched_back_to_after_a_restart() {
+        let _config = crate::glab_tui::config::isolate_config();
+        let mut app = App::default();
+        app.active_tab = Tab::Issues;
+        app.search_query = "crash".to_string();
+        app.set_column_filter(
+            Tab::Issues,
+            "State",
+            ["OPEN".to_string(), "CLOSED".to_string()].into(),
+        );
+        app.group_by_column
+            .insert(Tab::Issues, Some("Labels".to_string()));
+        app.group_ascending.insert(Tab::Issues, false);
+        let saved_view = issues_view(&app);
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        type_text(&mut app, "my bugs");
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(!app.has_modal());
+
+        let mut restarted = App::default();
+        restarted.config = crate::glab_tui::config::Config::load();
+        restarted.apply_config();
+        restarted.active_tab = Tab::Issues;
+        assert_eq!(issues_view(&restarted), (String::new(), None, None, true));
+
+        update(
+            &mut restarted,
+            press(KeyCode::Char('F'), KeyModifiers::SHIFT),
+        );
+        assert_eq!(
+            restarted.selector().map(|s| s.all_items.clone()),
+            Some(vec![
+                crate::glab_tui::app::SAVE_FILTER_PRESET_ITEM.to_string(),
+                "my bugs".to_string()
+            ])
+        );
+        update(&mut restarted, press(KeyCode::Down, KeyModifiers::NONE));
+        update(&mut restarted, press(KeyCode::Enter, KeyModifiers::NONE));
+
+        assert!(!restarted.has_modal());
+        assert_eq!(issues_view(&restarted), saved_view);
+    }
+
+    #[test]
+    fn a_name_typed_into_the_preset_filter_saves_the_view_under_it() {
+        let _config = crate::glab_tui::config::isolate_config();
+        let mut app = App::default();
+        app.active_tab = Tab::Issues;
+        app.search_query = "old".to_string();
+        app.save_filter_preset(Tab::Issues, "mine");
+        app.search_query = "new".to_string();
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        update(&mut app, press(KeyCode::Char('/'), KeyModifiers::NONE));
+        type_text(&mut app, "fresh");
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert_eq!(
+            app.selector().map(|s| s.get_filtered_items()),
+            Some(vec!["+ Create \"fresh\"".to_string()])
+        );
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+
+        let saved: Vec<(String, String)> = crate::glab_tui::config::Config::load()
+            .filter_presets
+            .for_tab(Tab::Issues)
+            .iter()
+            .map(|preset| (preset.name.clone(), preset.search.clone()))
+            .collect();
+        assert_eq!(
+            saved,
+            vec![
+                ("mine".to_string(), "old".to_string()),
+                ("fresh".to_string(), "new".to_string())
+            ]
+        );
+    }
+
+    fn saved_issue_presets() -> Vec<(String, String)> {
+        crate::glab_tui::config::Config::load()
+            .filter_presets
+            .for_tab(Tab::Issues)
+            .iter()
+            .map(|preset| (preset.name.clone(), preset.search.clone()))
+            .collect()
+    }
+
+    #[test]
+    fn a_preset_is_renamed_and_deleted_from_the_picker() {
+        let _config = crate::glab_tui::config::isolate_config();
+        let mut app = App::default();
+        app.active_tab = Tab::Issues;
+        app.search_query = "crash".to_string();
+        app.save_filter_preset(Tab::Issues, "a");
+        app.save_filter_preset(Tab::Issues, "b");
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        update(&mut app, press(KeyCode::Down, KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Char('r'), KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Backspace, KeyModifiers::NONE));
+        type_text(&mut app, "b");
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert_eq!(
+            app.toast_notice().map(crate::glab_tui::notice::Notice::text),
+            Some("A filter preset named \"b\" already exists")
+        );
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        update(&mut app, press(KeyCode::Down, KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Char('r'), KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Backspace, KeyModifiers::NONE));
+        type_text(&mut app, "open bugs");
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert_eq!(
+            saved_issue_presets(),
+            vec![
+                ("open bugs".to_string(), "crash".to_string()),
+                ("b".to_string(), "crash".to_string())
+            ]
+        );
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        update(&mut app, press(KeyCode::Down, KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Char('d'), KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(!app.has_modal());
+        assert_eq!(
+            saved_issue_presets(),
+            vec![
+                ("open bugs".to_string(), "crash".to_string()),
+                ("b".to_string(), "crash".to_string())
+            ]
+        );
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        update(&mut app, press(KeyCode::Down, KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Char('d'), KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Char('h'), KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        assert!(!app.has_modal());
+        assert_eq!(
+            saved_issue_presets(),
+            vec![("b".to_string(), "crash".to_string())]
+        );
+    }
+
+    #[test]
+    fn the_preset_pickers_own_rows_cannot_be_renamed_or_deleted() {
+        let _config = crate::glab_tui::config::isolate_config();
+        let mut app = App::default();
+        app.active_tab = Tab::Issues;
+        app.save_filter_preset(Tab::Issues, "a");
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        update(&mut app, press(KeyCode::Char('d'), KeyModifiers::NONE));
+        update(&mut app, press(KeyCode::Char('r'), KeyModifiers::NONE));
+
+        assert!(app.submit_dialog().is_none());
+        assert_eq!(
+            app.selector().map(|s| s.all_items.clone()),
+            Some(vec![
+                crate::glab_tui::app::SAVE_FILTER_PRESET_ITEM.to_string(),
+                "a".to_string()
+            ])
+        );
+    }
+
+    #[test]
+    fn a_preset_name_starting_like_the_pickers_own_rows_is_refused_and_not_listed() {
+        let _config = crate::glab_tui::config::isolate_config();
+        let mut app = App::default();
+        app.active_tab = Tab::Issues;
+        app.config.filter_presets.upsert(
+            Tab::Issues,
+            crate::glab_tui::config::FilterPreset {
+                name: crate::glab_tui::app::SAVE_FILTER_PRESET_ITEM.to_string(),
+                ..Default::default()
+            },
+        );
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+        assert_eq!(
+            app.selector().map(|s| s.all_items.clone()),
+            Some(vec![crate::glab_tui::app::SAVE_FILTER_PRESET_ITEM.to_string()])
+        );
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+        type_text(&mut app, "+ Create \"x\"");
+        update(&mut app, press(KeyCode::Enter, KeyModifiers::NONE));
+
+        assert_eq!(
+            app.toast_notice().map(crate::glab_tui::notice::Notice::text),
+            Some(
+                "Filter preset \"+ Create \"x\"\" starts with \"+\", which the picker keeps for \
+                 its own rows"
+            )
+        );
+        assert_eq!(
+            crate::glab_tui::config::Config::load()
+                .filter_presets
+                .for_tab(Tab::Issues),
+            []
+        );
+    }
+
+    #[test]
+    fn the_filter_preset_key_on_a_tab_without_filters_opens_nothing() {
+        let mut app = App::default();
+        app.active_tab = Tab::Terminal;
+
+        update(&mut app, press(KeyCode::Char('F'), KeyModifiers::SHIFT));
+
+        assert!(!app.has_modal());
+        assert_eq!(
+            app.header_notice().map(crate::glab_tui::notice::Notice::text),
+            Some("This tab has no filters to save as a preset")
+        );
+    }
+}
+code end
