@@ -736,10 +736,8 @@ fn read_text(path: &Path, line: Option<u64>, limit: Option<u64>) -> Result<Strin
 }
 
 fn write_text(path: &Path, content: &str) -> Result<(), String> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
-    }
-    std::fs::write(path, content).map_err(|error| error.to_string())
+    crate::console_config_file::write_atomic(path, content.as_bytes())
+        .map_err(|error| error.to_string())
 }
 
 fn write_value(stdin: &Arc<Mutex<ChildStdin>>, value: &Value) -> std::io::Result<()> {

@@ -1326,12 +1326,13 @@ fn save_run_document_at(dir: &Path, text: &str, stamp: u64) -> Result<PathBuf, S
             format!("ai-{stamp}-{suffix}.run")
         };
         let path = dir.join(name);
-        if path.exists() {
-            continue;
+        match crate::console_config_file::write_atomic_no_clobber(&path, text.as_bytes()) {
+            Ok(true) => return Ok(path),
+            Ok(false) => continue,
+            Err(error) => {
+                return Err(format!("cannot write {}: {error}", path.display()));
+            }
         }
-        std::fs::write(&path, text)
-            .map_err(|error| format!("cannot write {}: {error}", path.display()))?;
-        return Ok(path);
     }
     Err(String::from("too many transcripts in the same second"))
 }

@@ -1,0 +1,11 @@
+title start
+kind: default
+name: console-config-file (organization index)
+title end
+paragraph start
+Organization index for the config-file toolbox library. The implementation lives in the single `console` package at `src/console_config_file/` (`.run` pages are the source of truth); this directory is the map entry for it, per the one-package law. The module provides typed JSON load with defaults (`load_json_or_default`), atomic saves via sibling temp + fsync + rename (`write_atomic`), owner-only (`0600`) files for secrets, and a no-clobber variant for never-overwrite outputs. Adopters so far: the AI client's text writer and the AI screen's transcript saver (hard-link no-clobber), the explore config editor's JSON save. The package manager's own journal/store writes stay PM-private (different error model, content-addressed); tiny state pointers stay in `console-dirs`.
+paragraph end
+list start
+- src/console_config_file/config_file.run - implementation (file: config_file.rs)
+- src/console_config_file/lib.run - module declaration and re-exports (file: lib.rs)
+list end

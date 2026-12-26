@@ -1,0 +1,182 @@
+title start
+kind: default
+name: config_file (subnet-engine/engine-console/src/console_config_file/config_file.rs)
+title end
+paragraph start
+Typed config files done once: `load_json_or_default` reads missing files as defaults and rejects malformed ones with the parse error intact; `write_atomic` never leaves a half-written file behind (sibling temp + fsync + rename), `FileMode::OwnerOnly` creates the temp `0600` so secrets are never briefly world-readable, and `write_atomic_no_clobber` hard-links the temp into place so it can never overwrite an existing file (transcripts, first-save outputs). Std-only for the write path; serde_json for the typed JSON helpers. Tiny string pointers under the state dir stay in `console_dirs` — this module is for structured config documents.
+paragraph end
+code start
+file: config_file.rs
+//! Atomic, typed config-file IO: load-with-defaults and crash-safe saves.
+
+use serde::de::DeserializeOwned;
+use std::fmt;
+use std::fs::{self, OpenOptions};
+use std::io::{self, Write};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+
+/// Permissions applied to a written file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FileMode {
+    /// Normal creation permissions (umask-based).
+    Shared,
+    /// Owner read/write only (`0600` on unix), set at creation time.
+    OwnerOnly,
+}
+
+/// Errors from typed config loading.
+#[derive(Debug)]
+pub enum ConfigError {
+    Io(io::Error),
+    Parse(String),
+}
+
+impl fmt::Display for ConfigError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ConfigError::Io(error) => write!(f, "{error}"),
+            ConfigError::Parse(message) => write!(f, "invalid config: {message}"),
+        }
+    }
+}
+
+impl std::error::Error for ConfigError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            ConfigError::Io(error) => Some(error),
+            ConfigError::Parse(_) => None,
+        }
+    }
+}
+
+impl From<io::Error> for ConfigError {
+    fn from(error: io::Error) -> Self {
+        ConfigError::Io(error)
+    }
+}
+
+static TEMP_COUNTER: AtomicU64 = AtomicU64::new(0);
+
+fn temp_sibling(path: &Path) -> PathBuf {
+    let counter = TEMP_COUNTER.fetch_add(1, Ordering::Relaxed);
+    let base = path
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "config".to_string());
+    let name = format!(".{base}.tmp-{}-{counter}", std::process::id());
+    match path.parent() {
+        Some(parent) if !parent.as_os_str().is_empty() => parent.join(name),
+        _ => PathBuf::from(name),
+    }
+}
+
+fn write_temp(path: &Path, bytes: &[u8], mode: FileMode) -> io::Result<PathBuf> {
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            fs::create_dir_all(parent)?;
+        }
+    }
+    let mut attempts = 0;
+    loop {
+        attempts += 1;
+        let temp = temp_sibling(path);
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        #[cfg(unix)]
+        if mode == FileMode::OwnerOnly {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o600);
+        }
+        match options.open(&temp) {
+            Ok(mut file) => {
+                let result = file.write_all(bytes).and_then(|()| file.sync_all());
+                drop(file);
+                return match result {
+                    Ok(()) => Ok(temp),
+                    Err(error) => {
+                        let _ = fs::remove_file(&temp);
+                        Err(error)
+                    }
+                };
+            }
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists && attempts < 16 => {}
+            Err(error) => return Err(error),
+        }
+    }
+}
+
+/// Write `bytes` to `path` atomically: sibling temp file, fsync, rename.
+/// A crash mid-write leaves either the old file or the new one, never a mix.
+pub fn write_atomic(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    write_atomic_mode(path, bytes, FileMode::Shared)
+}
+
+/// [`write_atomic`] with an explicit permission mode for the result.
+pub fn write_atomic_mode(path: &Path, bytes: &[u8], mode: FileMode) -> io::Result<()> {
+    let temp = write_temp(path, bytes, mode)?;
+    match fs::rename(&temp, path) {
+        Ok(()) => Ok(()),
+        Err(error) => {
+            let _ = fs::remove_file(&temp);
+            Err(error)
+        }
+    }
+}
+
+/// Write `bytes` to `path` only if it does not exist yet, atomically:
+/// the temp file is hard-linked into place, so an existing destination is
+/// never overwritten and readers never see a partial file. Returns
+/// `Ok(true)` when this call created the file, `Ok(false)` when it
+/// already existed.
+pub fn write_atomic_no_clobber(path: &Path, bytes: &[u8]) -> io::Result<bool> {
+    let temp = write_temp(path, bytes, FileMode::Shared)?;
+    match fs::hard_link(&temp, path) {
+        Ok(()) => {
+            let _ = fs::remove_file(&temp);
+            Ok(true)
+        }
+        Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
+            let _ = fs::remove_file(&temp);
+            Ok(false)
+        }
+        Err(error) => {
+            let _ = fs::remove_file(&temp);
+            Err(error)
+        }
+    }
+}
+
+/// Load a typed JSON config. A missing file is an `Io` error here;
+/// use [`load_json_or_default`] for the forgiving variant.
+pub fn load_json<T: DeserializeOwned>(path: &Path) -> Result<T, ConfigError> {
+    let text = fs::read_to_string(path)?;
+    serde_json::from_str(&text).map_err(|error| ConfigError::Parse(error.to_string()))
+}
+
+/// Load a typed JSON config, falling back to `T::default()` when the file
+/// does not exist. Malformed content is still an error, never silently
+/// replaced by defaults.
+pub fn load_json_or_default<T: DeserializeOwned + Default>(path: &Path) -> Result<T, ConfigError> {
+    match fs::read_to_string(path) {
+        Ok(text) => {
+            serde_json::from_str(&text).map_err(|error| ConfigError::Parse(error.to_string()))
+        }
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(T::default()),
+        Err(error) => Err(ConfigError::Io(error)),
+    }
+}
+
+/// Serialize `value` as JSON and save it atomically (shared permissions).
+pub fn save_json_atomic<T: serde::Serialize>(path: &Path, value: &T) -> io::Result<()> {
+    let text = serde_json::to_string(value).map_err(io::Error::other)?;
+    write_atomic(path, text.as_bytes())
+}
+
+/// Serialize `value` as pretty JSON and save it atomically with
+/// [`FileMode::OwnerOnly`] permissions.
+pub fn save_json_pretty_atomic<T: serde::Serialize>(path: &Path, value: &T) -> io::Result<()> {
+    let text = serde_json::to_string_pretty(value).map_err(io::Error::other)?;
+    write_atomic_mode(path, text.as_bytes(), FileMode::OwnerOnly)
+}
+code end

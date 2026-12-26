@@ -1,0 +1,11 @@
+title start
+kind: default
+name: console_config_file (directory map)
+title end
+paragraph start
+Directory map for the console-config-file toolbox module. Every `.rs` module file lives beside its `.run` page here (the page is the source of truth; the PM tangles on demand). Nothing auto-tangles.
+paragraph end
+list start
+- lib.run - module declaration and re-exports (file: lib.rs)
+- config_file.run - atomic write (temp+fsync+rename), owner-only mode, no-clobber variant, typed JSON load/save with defaults (file: config_file.rs)
+list end

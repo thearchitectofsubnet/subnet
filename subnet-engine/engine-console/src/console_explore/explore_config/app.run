@@ -347,8 +347,10 @@ impl App {
             .clone()
             .unwrap_or_else(|| String::from("output.json"));
         let json_string = serde_json::to_string_pretty(&self.json_data)?;
-        let mut file = File::create(&filename)?;
-        file.write_all(json_string.as_bytes())?;
+        crate::console_config_file::write_atomic(
+            std::path::Path::new(&filename),
+            json_string.as_bytes(),
+        )?;
         self.modified = false;
         self.status_message = format!("✓ Saved to {}", filename);
         Ok(())

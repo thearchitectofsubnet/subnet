@@ -1,0 +1,18 @@
+title start
+kind: default
+name: lib (subnet-engine/engine-console/src/console_config_file/lib.rs)
+title end
+paragraph start
+The config-file toolbox library: typed JSON load with defaults, and atomic saves (write to a sibling temp file, fsync, rename over the destination) with an owner-only mode. One home for the "read a config, fall back to defaults, write it back safely" pattern that used to be open-coded per screen. Implementation in `config_file.rs`; this file only declares the module and re-exports the surface.
+paragraph end
+code start
+file: lib.rs
+//! Typed config load/save with atomic writes. See `config_file.rs`.
+
+pub mod config_file;
+
+pub use config_file::{
+    ConfigError, FileMode, load_json, load_json_or_default, save_json_atomic,
+    save_json_pretty_atomic, write_atomic, write_atomic_mode, write_atomic_no_clobber,
+};
+code end
