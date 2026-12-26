@@ -151,6 +151,7 @@ steps start
 5. Picker family, then the rest; run-editor last.
 6. Final sweeps: no duplicated helpers, no private event loops, no watchers; pass the host/runtime replacement, migration, rollback, resize and responsiveness acceptance tests.
 7. All-files-to-.run conversion, then the final sweep.
+8. AI mode very last (owner order): ai/ is filled (the AI client moved in from console_ai_client, plus the AI-mode integration), and AI mode is wired into every hosted screen through the host, so it lands on the finished screens instead of being redone as they change. The vendored ai-agent tree stays outside engine-console, untouched.
 steps end
 chapter end
 
@@ -169,6 +170,7 @@ list start
 - `console reload` never compiles; `console rebuild <package>` builds through the package manager.
 - Replacement, unsaved-input, running-job, invalid-artifact, protocol, restore/init failure, rollback, resize/restoration and long-operation responsiveness tests pass.
 - The gigantic build was started and finished by the owner only.
+- AI mode lives in ai/ (AI client plus integration) and is available in every hosted screen through the host; no screen carries private AI plumbing. It was built last, on the finished host and screens.
 list end
 chapter end
 
