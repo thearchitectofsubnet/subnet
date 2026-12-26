@@ -1,0 +1,13 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 98-105
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Service Delivery & Operations
+** Automated Client Onboarding
+** Branded Client Reports
+** Auto Reporting & Analytics
+** Client Communication Workflows
+** Multilingual Client Communication
+** Automated Offboarding & Upsell
+** Liability Clauses & Deliverable Terms

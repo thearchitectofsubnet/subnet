@@ -1,0 +1,51 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 565-610
+#+manifold-stage: research/youtube/algorithm
+#+manifold-date: 2026-09-19
+
+* 6 Things You Should do AFTER Uploading A YouTube Video
+
+** Core Concept
+   - When a YouTube video underperforms, creators do not need to remake the entire video [00:00:26].
+   - Reframing the "package" (title and thumbnail) can revive underperforming videos days, weeks, or months after upload, driving major view spikes without altering the underlying content [00:00:13, 00:08:20].
+
+** Key Reframing Strategies
+
+*** 1. Shift from Explanation to Consequences
+    - *Case Study:* Africa tectonic shift video [00:00:50].
+    - *Original Title:* "A new ocean is forming in Africa" (Informative, distant, polite) [00:01:02].
+    - *New Title:* "Africa is splitting into two continents" (Confrontational, urgent) [00:01:11].
+    - *Thumbnail Change:* Shifted from abstract globe/arrows to visceral ground-level cracks and dust [00:01:26].
+    - *Takeaway:* Package the implications of a fact rather than just explaining the science [00:01:47, 00:01:54].
+
+*** 2. Frame Around User Problems & Choices
+    - *Case Study:* Filmora 14.3 feature update video [00:02:12].
+    - *Original Title:* "What's new in Filmora 14.3" (Update log for existing users) [00:02:19].
+    - *New Title:* Added "best cap cut alternative" (Solution for frustrated users) [00:02:34].
+    - *Thumbnail Change:* Added the CapCut icon to trigger a clear comparison and decision [00:02:48].
+    - *Takeaway:* Speak to the problems viewers want to solve rather than listing features [00:03:01].
+
+*** 3. Lead with Immediate Concepts Over Clever Phrases
+    - *Case Study:* Longest cars ever built [00:03:10].
+    - *Original Title:* "Land Yachts" (Clever, but requires analytical thinking) [00:03:25].
+    - *New Title:* Moved "Land Yachts" to the end and led with "The longest cars ever built" [00:03:31].
+    - *Thumbnail Complement:* Freed the thumbnail from repeating words to show scale (e.g., "21 ft long") [00:03:38, 00:03:52].
+    - *Takeaway:* Ensure titles and thumbnails work together in harmony without redundant text [00:03:58].
+
+*** 4. Remove Friction & Position Authority
+    - *Case Study:* AI money-making guide [00:04:05].
+    - *Original Title:* "Six ways to make $100,000 with AI" (Logical, but requires evaluation) [00:04:18].
+    - *New Title:* "The fastest way to $100,000 with AI from any starting point" (Removes friction, widens appeal) [00:04:32, 00:04:45].
+    - *Takeaway:* Position authority and eliminate viewer doubt instead of forcing them to browse options [00:05:13].
+
+*** 5. Frame Stories around Conflict & Paradox
+    - *Case Study:* Counter-Strike esports biography [00:05:49].
+    - *Original Title:* "The story of Counterstrike's greatest player" (Safe documentary style) [00:06:02].
+    - *New Title:* "How a banned player became the greatest" (Introduces paradox and conflict) [00:06:19].
+    - *Takeaway:* Package the turning point or redemption arc rather than presenting a linear resume [00:06:38].
+
+*** 6. Shift from Instruction to Demonstration
+    - *Case Study:* Brand design tutorial [00:07:08].
+    - *Original Title:* "How to design a $10,000 brand campaign" (Sounds like homework) [00:07:22].
+    - *New Title:* "I created a $10,000 brand design" (Demonstrates proof/results) [00:07:29].
+    - *Takeaway:* Viewers prefer inspecting real results over sitting through step-by-step lessons [00:07:44, 00:08:03].

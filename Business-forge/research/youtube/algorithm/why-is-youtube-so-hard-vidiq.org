@@ -1,0 +1,29 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 978-1001
+#+manifold-stage: research/youtube/algorithm
+#+manifold-date: 2026-09-19
+
+* Why Is YouTube So Hard? (vidIQ)
+
+** The Multi-Hat Requirement
+   - Success requires mastering multiple distinct skill sets: scripting, camera presence, video editing, thumbnail design, and marketing.
+   - Most beginners start with few to none of these skills, making early failure normal rather than an exception.
+   - *Strategy:* Allocate 30–60 minutes daily purely to skill development rather than rushing out unrefined uploads ("create less, learn more").
+
+** Evolving Competition & Platform Standards
+   - YouTube has evolved from informal home videos into a highly competitive media ecosystem.
+   - Creators compete not only with other individuals but also with major traditional media entities entering digital video space.
+   - Production quality matters, but emotional connection, authenticity, and clear audience value remain primary differentiators for small channels.
+
+** Sustainable Consistency vs. Burnout
+   - Rigid weekly upload schedules often lead to creator burnout and declining quality.
+   - A sustainable pace (e.g., 1–2 high-quality videos per month) is far more effective long-term than forcing unsustainable weekly releases.
+
+** Isolation & Perception
+   - Content creation is frequently misunderstood by family and peers who do not view it as a legitimate career path.
+   - Recognizing that all established creators experienced early doubts helps combat the sense of isolation.
+
+** Reframing Analytics & Low View Counts
+   - Low view counts on early uploads do not represent permanent failure; they offer data points for iteration.
+   - Growth relies on compounding gains: incremental improvements in thumbnails, titles, and audience retention aggregate over time.
+   - *Actionable Metric:* Focus on improving just one specific element (e.g., hook, lighting, or title structure) with every new video.

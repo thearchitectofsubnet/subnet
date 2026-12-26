@@ -1,0 +1,35 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 313-342
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* 8 Bad Habits that KILL Small Channels
+
+** Core Summary
+   - Small YouTube channels frequently plateau due to counterproductive habits in video structure, creator workflow, mental framing, and expectations—rather than poor content quality alone.
+
+** Key Bad Habits & Countermeasures
+   - 1. Summarizing Video Intros instead of Hooking
+     - *Issue:* Stating "In this video, I'm going to show you..." spoils curiosity and triggers viewer drop-off (up to 50–60% leave within 3 seconds).
+     - *Fix:* Replace "intros" with emotional hooks that provoke immediate interest and preserve curiosity [00:00:27].
+   - 2. Creative Over-Optimization & Burnout
+     - *Issue:* Content generation dominating all spare time reduces creative spark and leads to channel abandonment (1 in 4 high-frequency channels suffer complete collapse) [00:01:35].
+     - *Fix:* Establish non-creative hobbies and unplugged downtime to protect the creative process [00:01:25].
+   - 3. The "Curse of Knowledge" (Ignoring New Viewers)
+     - *Issue:* Overlooking that first-time viewers lack context, leading to overly dense or confusing content [00:02:51].
+     - *Fix:* Adopt the "ghost over the shoulder" mindset to critique clarity and pacing from a neutral viewer's perspective [00:02:42].
+   - 4. Obsessing Over YouTube Studio Analytics
+     - *Issue:* Constantly checking early video metrics causes unnecessary panic and reactive min-maxing [00:03:07].
+     - *Fix:* Allow videos time to discover an audience; data shows ~40% of 100k+ view videos take 30+ days to pop, and nearly 20% of breakout videos take 6+ months [00:04:35].
+   - 5. Searching for "Magic Bullet" Rules
+     - *Issue:* Relying on universal length rules or simple growth hacks rather than channel-specific solutions [00:05:08].
+     - *Fix:* Focus on organic quality improvements over fixed formulas [00:05:50].
+   - 6. Disconnecting from Casual YouTube Consumption
+     - *Issue:* Viewing other channels strictly as competition or pure "research" stifles organic inspiration [00:06:06].
+     - *Fix:* Re-engage as an organic viewer to discover new trends, techniques, and ideas naturally [00:06:46].
+   - 7. Rigid Upload Schedules
+     - *Issue:* Arbitrary banner deadlines force low-quality output or lead to burnout [00:07:42].
+     - *Fix:* Prioritize consistent quality over quantity; 74% of channels reaching 10k subscribers had 2+ week upload gaps [00:08:22].
+   - 8. Expecting Linear Growth ("The Dr. Seuss Effect")
+     - *Issue:* Expecting performance to follow a straight line causes discouragement when individual videos underperform [00:09:23].
+     - *Fix:* Accept that channel growth naturally involves fluctuations, dips, and non-linear spikes [00:09:54].

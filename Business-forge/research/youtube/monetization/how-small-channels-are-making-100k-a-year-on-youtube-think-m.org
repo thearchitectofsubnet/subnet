@@ -1,0 +1,45 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1159-1198
+#+manifold-stage: research/youtube/monetization
+#+manifold-date: 2026-09-19
+
+* How Small Channels Are Making $100K a Year on YouTube (Think Media)
+
+** Overview & Core Thesis
+   - Guest Rory Vaden argues that focusing on depth of impact rather than width of reach is the faster, more sustainable path to monetization.
+   - Vanity metrics (views, subscriber counts) encourage creating lowest-common-denominator content that rarely converts into sales.
+
+** Depth vs. Width Strategy
+   - *Depth Over Width:* Serving a hyper-specific target audience builds deep trust, leading to direct sales rather than relying solely on ad revenue or broad brand deals.
+   - *Example:* An author with 800 highly engaged followers outsold an A-list celebrity with over 5 million followers by focusing on direct, high-trust relationship building.
+   - *Market Misconception:* You do not need millions of followers to earn a high income; a handful of loyal high-ticket clients (e.g., 12 to 24) can generate a multi-six-figure income.
+
+** Breaking Through "Shehan's Wall"
+   - *The Challenge:* New creators bounce off obscurity when attempting to speak to multiple audiences across many topics simultaneously.
+   - *The Solution:* Maintain extreme focus on *one message*, *one problem*, *one target audience*, and *one primary revenue stream*.
+   - *Sequencing:* Famous creators/brands (e.g., Gary Vaynerchuk with wine, Amazon with books) built dominance in a single niche before expanding into broader categories.
+
+** Monetization Frameworks
+
+*** Fractal Math (The 10x Rule)
+    - *Concept:* 10% of existing customers will invest at a level 10 times higher if offered a more intimate, higher-value experience.
+    - *Example Multiplier:*
+      - Level 1: 1,000 customers x $30 product = $30,000
+      - Level 2: 100 customers x $300 product = $30,000
+      - Level 3: 10 customers x $3,000 product = $30,000
+      - Level 4: 1 customer x $30,000 product = $30,000
+    - *Takeaway:* Quadruple revenue without acquiring new leads by offering deeper value to existing clients.
+
+*** The S.E.X.I. Offer Framework
+    - *S - Speed:* Accelerate the time required for customers to achieve results.
+    - *E - Execution:* Provide tools, templates, or done-for-you services to handle implementation.
+    - *X - Exposure:* Offer opportunities for clients to leverage your audience/platform.
+    - *I - Intimacy:* Provide direct access, coaching, or personalized support.
+
+** Metrics & Content Execution
+   - *Key Metrics:* Measure client consumption and retention (*"Utilization equals retention"*) rather than superficial reach or new follower counts.
+   - *Starting from Zero:*
+     1. Identify the exact target persona ("Who").
+     2. Create one definitive, transformational video answering their primary problem ("Save the best for first").
+     3. Provide a single, direct call to action (e.g., booking a call or requesting a resource).
+     4. Distribute and syndicate that single high-value video across multiple channels and personal outreach rather than endlessly chasing new video ideas.

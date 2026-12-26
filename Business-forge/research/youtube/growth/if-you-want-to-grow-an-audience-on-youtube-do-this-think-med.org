@@ -1,0 +1,53 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1319-1366
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* If You Want to Grow An Audience on YouTube, Do This! (Think Media / Pat Flynn)
+
+This session features guest speaker *Pat Flynn* (author of /Superfans/) at Think Media's /Grow With Video Live/ event. Pat outlines strategies to move beyond mere views and traffic, focusing on building an engaged community and turning casual viewers into brand-loyal super fans.
+
+** Key Concepts & Frameworks
+
+*** The Pyramid of Fandom
+
+Rather than relying solely on traditional sales funnels, content creators should move audience members through four tiers:
+
+1. *Casual Audience:* People who find your content through search or social media.
+2. *Active Audience:* Subscribers and followers who regularly watch and engage.
+3. *Connected Community:* Viewers who interact not just with you, but with each other.
+4. *Super Fans:* Loyal supporters who advocate for your brand, defend your channel, and drive word-of-mouth growth.
+
+*** Converting Casual to Active Viewers
+
+- *Inject Personal Quirks:* Share small details about your life to make your brand relatable (e.g., Pat's obsession with /Back to the Future/).
+- *Speak the Right Language:* Define your audience's problems using the exact words they use so they feel understood.
+- *Deliver Quick Wins:* Provide immediate, actionable advice to gain early trust before asking for major commitments.
+
+*** Converting Active Viewers to Connected Community
+
+- *Ask for the Answer:* Instead of vague questions, present an opportunity for viewers to showcase their knowledge or solve a problem.
+- *Co-Creation & Involvement:* Involve your audience in decision-making (e.g., voting on logo designs, book covers, or content topics).
+- *Factory Tours:* Open up behind-the-scenes aspects of your channel or process.
+- *Put the Spotlight on Viewers:* Feature student or fan success stories on your main platform.
+
+*** Creating Super Fans
+
+- *Surprise & Delight:* Deliver personalized, unexpected interactions (e.g., sending short personal video messages to active commenters).
+- *Make Viewers Feel Seen:* Focus on human-to-human connection over non-scalable metrics.
+
+** Core Principles
+
+- Attract viewers by solving searchable problems.
+- Build trust through personality and quick wins.
+- Encourage viewers to participate, not just consume.
+- Foster interactions between community members.
+- Reward loyalty with genuine, personal engagement.
+- Optimize for long-term relationships rather than short-term views.
+
+** Progression
+
+1. Casual Viewer
+2. Active Viewer
+3. Connected Community Member
+4. Super Fan

@@ -1,0 +1,34 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 536-564
+#+manifold-stage: research/youtube/shorts
+#+manifold-date: 2026-09-19
+
+* We found the perfect VIRAL Shorts Formula!
+
+** Core Concept
+   - Viewers decide whether to swipe away from a Short within the first 1.5 seconds (the retention "cliff") [00:00:04, 00:01:17, 00:01:44].
+   - To build a viral Short that converts viewers to long-form subscribers, creators must follow a 3-rule blueprint rather than relying on generic advice [00:00:40, 00:09:09].
+
+** The 3-Rule Blueprint
+
+*** Rule 1: The 1.5-Second Hook & Pattern Interrupts
+    - *The Challenge:* Verbal introductions like "Hey guys, welcome back..." trigger an immediate drop-off [00:01:21].
+    - *Pattern Interrupts:* Triggers every 2 seconds (movement, text, zoom, jump cuts) prevent scrolling [00:02:52, 00:03:02].
+    - *Hook Strategies:*
+      - Visual Shock / Curiosity Gap: Creating confusion or intrigue in the first frame (e.g., Zach D. Films) [00:02:06, 00:02:39].
+      - Story Framing: Using titles, character situations, and voiceover to frame raw clips into engaging narratives (e.g., Dylan Anderson) [00:03:18, 00:03:52].
+      - Foreshadowing: Showing a compelling outcome before explaining the process (e.g., Tina Young) [00:04:16, 00:04:28].
+
+*** Rule 2: Standalone Value with Unanswered Questions
+    - *The Mechanic:* The Short must be complete and satisfying on its own while planting curiosity for broader content [00:05:11, 00:08:30].
+    - *Avoid Weak Cliffhangers:* Forcing viewers to a channel by withholding the payoff causes frustration and swiping [00:08:22].
+    - *Shorts-to-Long-Form Conversion:*
+      - Visual Crafts / Process: Satisfying execution creates an irresistible urge to see the full transformation (e.g., Marco) [00:05:49, 00:06:26].
+      - Format Validation: mini-experiments generate implicit questions that drive natural migration to full-length tests (e.g., Addi Bowie) [00:07:06, 00:07:47].
+
+*** Rule 3: Human Retention Engines (Emotion or Utility)
+    - *Retention as Human Engagement:* Retention relies on emotional resonance or answering pressing questions, not just technical editing hacks [00:09:24, 00:09:44].
+    - *Three Main Angles:*
+      1. Answer an Existing Question: Practical, everyday solutions (e.g., Dad, How Do I?) [00:10:03].
+      2. Answer an Unasked Question: Trigger curiosity through unexpected experiments (e.g., NileRed) [00:10:17, 00:10:43].
+      3. Trigger Strong Feelings: Purely visual or sensory satisfaction (e.g., Clean Girl gravestone cleaning) [00:11:03, 00:11:32, 00:11:58].

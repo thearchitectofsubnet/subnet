@@ -1,0 +1,26 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 957-977
+#+manifold-stage: research/youtube/monetization
+#+manifold-date: 2026-09-19
+
+* Don't Rely on Adsense! Do This Instead (vidIQ)
+
+** The Myth of "Too Small for Sponsorships"
+   - You do not need a massive subscriber count to secure brand deals; niche influence can be far more valuable than broad view counts.
+   - Micro-creators serving specialized audiences (e.g., medical, finance, niche hobbies) offer highly targeted access to valuable demographics.
+
+** Leveraging Audience Insights (Psychographic Surveys)
+   - Do not pitch brands based solely on personal preference or equipment used.
+   - Conduct audience research via YouTube Community polls to uncover key subscriber demographics, pain points, and product preferences.
+   - Use direct survey data to pitch brands with a clear proposition: solving a demonstrated need within your specific audience.
+
+** The R.O.P.E. Pitching Framework
+   - *Relevant:* Align your proposal with an active or past brand campaign.
+   - *Organic:* Prove that your audience already has an affinity for the brand using existing content engagement.
+   - *Proof:* Showcase past results, testimonials, or performance metrics.
+   - *Easy to Execute:* Offer a clear, low-friction plan for the brand to say yes.
+
+** The Sponsorship Continuum (Monetizing Small Channels)
+   - *Content Production & Consulting:* If your channel's viewership is low, pitch video production, content creation for the brand's own channels, or UGC (User-Generated Content) for paid ads.
+   - *Portfolio Strategy:* Treat your small channel as a visual portfolio demonstrating your production quality and expertise, decoupling compensation from your channel's view counts.
+   - *Platform Integration:* As your audience grows, shift the pitch focus toward direct dedicated integrations and sponsored placements on your own channel.

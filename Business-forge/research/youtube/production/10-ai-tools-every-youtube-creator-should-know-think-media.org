@@ -1,0 +1,218 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1490-1702
+#+manifold-stage: research/youtube/production
+#+manifold-date: 2026-09-19
+
+* 10 AI Tools Every YouTube Creator Should Know (Think Media)
+
+Artificial intelligence can dramatically reduce the time required to research, edit, repurpose, organize, and publish content. These tools help creators produce more videos, maintain consistency, and spend less time on repetitive work.
+
+** GetMunch
+
+Repurposes long-form videos into short-form content.
+
+Features:
+
+- Automatically finds the best clips.
+- Uses keyword analysis.
+- Generates subtitles.
+- Creates social media captions.
+- Produces multiple Shorts from one long video.
+
+Best for:
+
+- YouTube Shorts.
+- Instagram Reels.
+- TikTok.
+
+** ChatGPT
+
+An AI writing and research assistant.
+
+Use it for:
+
+- Video research.
+- Video outlines.
+- Script drafting.
+- YouTube descriptions.
+- Social media captions.
+- Brainstorming ideas.
+- Title generation.
+
+Best practice:
+
+- Use AI as a starting point.
+- Rewrite everything in your own voice.
+- Write better prompts to get better results.
+
+** Vidyo AI
+
+Automatically converts long videos into multiple short clips.
+
+Features:
+
+- AI clip selection.
+- Multiple visual templates.
+- Social media branding.
+- Subtitle generation.
+- Vertical video formatting.
+
+Compared to GetMunch:
+
+- More customization.
+- Better templates.
+- More branding options.
+
+** CapCut
+
+An all-in-one video editor.
+
+Features:
+
+- Automatic captions.
+- Dynamic subtitle styles.
+- Vertical video editing.
+- Transitions.
+- Text animations.
+- Splitting and trimming.
+- Social-media-ready exports.
+
+Popular for:
+
+- Animated word-by-word captions.
+
+** Captions App
+
+An AI-powered recording and caption tool.
+
+Features:
+
+- Automatic captions.
+- AI script generation.
+- Built-in teleprompter.
+- Eye-contact correction.
+- Voice recording assistance.
+
+Useful for:
+
+- Recording scripted videos naturally.
+- Maintaining eye contact with viewers.
+
+** YouTube Summary with ChatGPT
+
+A Chrome extension for summarizing YouTube videos.
+
+Features:
+
+- Summarizes videos of any length.
+- Sends summaries directly to ChatGPT.
+- Generates quotes.
+- Creates content ideas.
+- Produces community post ideas.
+- Speeds up research.
+
+Ideal for:
+
+- Learning from long podcasts.
+- Competitor research.
+- Educational content.
+
+** Midjourney
+
+AI image generation.
+
+Features:
+
+- Creates original artwork from text prompts.
+- Highly detailed illustrations.
+- Multiple variations.
+- High-resolution upscaling.
+
+Best practices:
+
+- Write descriptive prompts.
+- Include style, lighting, camera, colors, and composition.
+- Paid plans include commercial usage rights according to Midjourney's licensing terms.
+
+** Megaphone
+
+Podcast hosting and distribution platform.
+
+Features:
+
+- Publishes to Spotify.
+- Publishes to Apple Podcasts.
+- Podcast management.
+- Private podcast support.
+- Premium subscriber content.
+
+Useful for:
+
+- Audio podcast distribution.
+- Membership content.
+- Paid podcast experiences.
+
+** Notion
+
+A productivity and organization system.
+
+Use it as:
+
+- Content calendar.
+- Script database.
+- Research hub.
+- Project manager.
+- Second brain.
+- Performance tracker.
+- Knowledge base.
+
+Benefits:
+
+- Cross-device synchronization.
+- Visual organization.
+- Flexible databases.
+
+** Mem AI
+
+An AI-powered note-taking application.
+
+Features:
+
+- Automatically organizes notes.
+- Connects related ideas.
+- Requires minimal manual organization.
+- Learns from your workflow.
+
+Ideal for creators who:
+
+- Capture lots of ideas.
+- Prefer spontaneous note-taking.
+- Want AI-assisted organization.
+
+** ElevenLabs
+
+AI voice generation and voice cloning.
+
+Features:
+
+- Clone your own voice.
+- Generate realistic narration.
+- Produce podcast ads.
+- Create audiobook narration.
+- Generate voiceovers without recording.
+
+Useful for:
+
+- Videos.
+- Podcasts.
+- Courses.
+- Audiobooks.
+- Narration.
+
+** Core Principles
+
+- Use AI to automate repetitive work.
+- Repurpose long-form content into multiple assets.
+- Let AI accelerate research, editing, and organization.
+- Always add your own personality and expertise.
+- Build systems that save time rather than replacing creativity.

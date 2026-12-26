@@ -1,0 +1,26 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 918-938
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* How to Make a YouTube Apology Video (Satire / vidIQ)
+
+** Framing & Narrative Control
+   - Present your perspective by selectively focusing on details that avoid self-incrimination while maintaining control over the narrative.
+   - Shift the focus away from direct accountability toward sounding relatable or misunderstood.
+
+** Visuals & Environment Setup
+   - *Framing:* Position the camera close to your face to project raw intensity and forced intimacy.
+   - *Setting:* Film in plain settings (such as a hotel room with natural light) to falsely signal a state of distress, travel, or urgency.
+   - *Wardrobe:* Wear plain, muted clothing (such as plain t-shirts or sweatpants) to signal remorse and humility.
+
+** Tropes & Rhetorical Tactics
+   - *Therapy Reference:* Mention seeing a therapist or quote generalized self-help wisdom to signal personal growth.
+   - *Meta-Humor:* Acknowledge the apology format explicitly or incorporate quirky instruments to lighten the tension.
+   - *Shifting Blame:* Frame the situation around discovering "who your real friends are" rather than accepting direct fault.
+   - *Controlled Emotion:* Limit emotional displays; over-exaggerated or excessive crying often reads as insincere to audiences.
+   - *Unedited Editing:* Retain awkward pauses, deep sighs, and setting up the camera to simulate raw, unscripted emotion.
+
+** Core Takeaway
+   - Apology videos typically attempt to say as much as possible without admitting actual wrongdoing or taking concrete responsibility.
+   - The ultimate preventive measure remains avoiding unethical behavior and controversy altogether.

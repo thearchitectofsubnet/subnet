@@ -1,0 +1,42 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 661-697
+#+manifold-stage: research/youtube/production
+#+manifold-date: 2026-09-19
+
+* Video Summary: The NEW YouTube Strategy Dominating in 2026 (vidIQ)
+
+** Core Concept: Nichebending
+   - Nichebending is the practice of combining a *proven viral format* from one market with a *completely different topic or audience* where it hasn't been used yet [00:00:20, 00:01:53].
+   - Coined by creator Tim Danilov, this strategy was used to take multiple faceless channels from zero to tens of thousands of dollars per month and over 150M views [00:00:20, 00:00:35].
+
+** The Niche Formula
+   - Traditional Thinking: Niche = Topic (e.g., "Gardening" or "Finance") [00:00:54].
+   - Strategic Definition: ~Niche = Market x Format~ [00:01:13].
+     + *Market:* Massive categories that rarely change (Gaming, DIY, Fitness, Zoology, Finance) [00:01:27].
+     + *Format:* The delivery container or structure (Tier lists, 100-day challenges, video essays, POV videos) [00:01:41].
+
+** Practical Examples of Nichebending
+
+*** 1. Title Structure Cross-Over
+    - *Original (NFL Market):* "This video will change the way you see Patrick Mahomes forever" [00:02:07].
+    - *Bent (Minecraft Market):* "This video will change how you play Minecraft forever" [00:02:34].
+    - *Bent (Spirituality Market):* Applied the same premise to yield a 100x outlier video for the channel [00:02:50].
+
+*** 2. Structural & Language Adaptation (Tierzoo)
+    - *Market:* Animal biology / Zoology (traditionally David Attenborough style) [00:03:46, 00:03:55].
+    - *Format:* Competitive gaming (Tier lists, patch notes, S-tier rankings) [00:04:17].
+    - *Execution:* Translates evolutionary concepts into gaming jargon (e.g., human evolution as "cooperative loot sharing," extinction as "patch updates," environments as "servers") [00:04:26, 00:05:09].
+
+*** 3. Content Concepts Across Domains
+    - *POV NPC Format:* Originated in GTA meme content → Bent into Minecraft ("Life of a Minecraft Wolf") → Bent into Superhero games (Spider-Man from an NPC's perspective) [00:07:11, 00:07:41, 00:07:48].
+    - *Extinction / Business Demise Format:* "5 Vegas Casinos That Will Close Next" → Bent into retail stores, fast-food chains, crypto, or sports franchises [00:09:30, 00:09:46].
+
+** Finding Nichebending Opportunities: The Mapping Method
+   - Create a grid mapping proven viral formats across major categories [00:06:27].
+   - Identify *empty squares* on the map (markets where a specific popular format hasn't been applied) [00:06:52].
+   - Empty squares represent low-competition "blue ocean" opportunities [00:06:57].
+
+** The Core Rule of Nichebending
+   - ~Do not bend a format if you cannot deliver actual expertise in the subject matter.~ [00:10:15]
+   - *Good Example:* A dentist using a gaming tier list format to rank toothpaste brands [00:10:22].
+   - *Bad Example:* A creator attempting to use a finance breakdown format without understanding money [00:10:29].

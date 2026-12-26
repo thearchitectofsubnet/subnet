@@ -1,0 +1,21 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 140-155
+#+manifold-stage: research/youtube/algorithm
+#+manifold-date: 2026-09-19
+
+* The New Way Small Channels Get Views in 2026
+
+** Core Concept
+   - Small channels possess creative agility: without established brand expectations, they can pivot quickly to capitalize on proven video ideas faster than larger channels.
+   - The "root" of channel growth is the core idea itself; faster editing, optimized titles, and higher upload frequency only compound success if the underlying idea is solid.
+   - An "outlier" occurs when a video targets a high-demand, low-supply topic—delivering content a large audience wants that few creators are currently providing.
+
+** The Outlier Metric
+   - Definition :: An Outlier Score measures how significantly a specific video outperforms a channel's typical view average (e.g., a 10,000-view video on a channel averaging 100 views is a 100x outlier).
+   - Repeatability :: When multiple small channels create videos around the same high-performing concept and each achieve massive view spikes, it proves the idea itself drives performance rather than subscriber counts.
+   - Strategy over Luck :: Tracking outlier scores converts unpredictable performance into a deliberate, repeatable strategy for identifying high-demand topics.
+
+** Actionable Research Workflows
+   - Spotting Outliers On-Site :: Use real-time score overlays directly on YouTube to identify videos punching heavily above their channel's weight class.
+   - Niche Filtering :: Search topic keywords filtered by recent release dates (e.g., past month) and channel size constraints to uncover what is actively working for peer-level channels.
+   - AI-Assisted Deconstruction :: Leverage AI analysis to pull performance data across peer channels, isolate the core concept behind an outlier, and adapt the strategy with unique competitive angles.

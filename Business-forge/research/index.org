@@ -1,0 +1,7 @@
+#+title: Research index
+
+- [[file:youtube/algorithm/index.org][algorithm]]
+- [[file:youtube/monetization/index.org][monetization]]
+- [[file:youtube/growth/index.org][growth]]
+- [[file:youtube/shorts/index.org][shorts]]
+- [[file:youtube/production/index.org][production]]

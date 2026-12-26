@@ -1,0 +1,14 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 70-78
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Content Production System
+** Auto-Generated Content Calendars Per Region
+** Text-First Content Batch Production
+** Text-Based Video Batch Production
+** Cross-Niche Repurposing Workflows
+** Multi-Language Repurposing
+** Multi-Client Asset Library
+** Brand Consistency Checks
+** Content Ownership Clauses

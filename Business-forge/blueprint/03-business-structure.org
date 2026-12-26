@@ -1,0 +1,12 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 28-34
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Business Structure
+** Holding Entity — [Name] International
+** Sub-Brand Business Entities
+** International Registration Strategy
+** International Tax Considerations
+** Business Bank Account
+** Multi-Currency Setup

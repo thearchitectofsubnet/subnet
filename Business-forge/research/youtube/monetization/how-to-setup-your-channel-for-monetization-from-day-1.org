@@ -1,0 +1,55 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 611-660
+#+manifold-stage: research/youtube/monetization
+#+manifold-date: 2026-09-19
+
+* How to Setup Your Channel for Monetization from Day 1
+
+** Core Concept
+   - YouTube monetization is an infrastructure problem. Hitting watch-hour thresholds is useless if backend account settings or content policies fail channel reviews [00:00:17, 00:04:17].
+
+** Technical Channel Setup
+
+*** 1. Account Security
+    - *Two-Step Verification:* Must be active in YouTube Studio (**Earn** tab). Account review applications are blocked if security is disabled [00:01:05].
+
+*** 2. Feature Eligibility
+    - *Advanced Features Verification:* Requires video verification or channel history (**Settings → Channel → Feature Eligibility**) [00:01:24, 00:01:56].
+    - *Utility:* Unlocks clickable external links in video descriptions for affiliate links, stores, and external traffic [00:01:39].
+
+*** 3. AdSense Account Alignment
+    - *Single Account Rule:* Google permits strictly one AdSense account per individual [00:02:24].
+    - *Duplicate Account Error:* Attempting to create a second AdSense account triggers approval locks that halt payouts for months [00:02:32]. Search past emails for existing AdSense profiles before applying [00:02:36].
+
+** YouTube Partner Program (YPP) Thresholds
+
+*** Early Access Tier
+    - *Requirements:* 500 subscribers, 3 public uploads in 90 days, plus 3,000 long-form watch hours or 3M Shorts views [00:03:35, 00:03:40].
+    - *Features Unlocked:* Fan funding (Super Chats, Memberships, YouTube Shopping) [00:03:46].
+
+*** Full Monetization Tier
+    - *Requirements:* 1,000 subscribers, plus 4,000 long-form watch hours or 10M Shorts views [00:00:06].
+    - *Features Unlocked:* Full AdSense ad revenue share [00:04:05].
+
+** Policy Compliance & Reused Content
+
+*** Transformative Value Requirements
+    - Channel approval requires content to be safe for advertisers at scale [00:07:20].
+    - Simply re-uploading external clips with background music is flagged as reused content [00:05:49, 00:06:24].
+    - Content must include clear narrative editing, original commentary, or educational value [00:06:03].
+
+*** The Audio Test
+    - *Evaluation:* Strip the video track and play only the audio track against a black screen [00:06:13]. If the audio lacks standalone narrative value without the stolen visual clips, the channel remains high-risk for demonetization [00:06:20].
+
+** Format Strategy Matrix
+
+*** 1. YouTube Shorts
+    - *Pros:* High conversion rate for subscriber counts [00:08:07].
+    - *Cons:* Shorts watch time **does not** count toward the 4,000 long-form watch hours threshold [00:08:12]. Shorts viewers rarely cross over to long-form VODs [00:08:44].
+
+*** 2. Live Streams
+    - *Pros:* VOD watch time accumulated post-stream counts toward long-form watch hours [00:09:14].
+    - *Cons:* Fails to attract new audience members; effective primarily for existing community retention [00:09:36].
+
+*** 3. Standard Long-Form
+    - *Primary Path:* The most reliable driver for long-term subscriber retention and steady watch-hour accumulation [00:09:53].

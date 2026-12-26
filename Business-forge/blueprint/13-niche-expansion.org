@@ -1,0 +1,17 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 116-127
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Niche & Sub-Brand Expansion
+** Niche Validation Pipeline
+** Cross-Niche Asset Reuse
+** Per-Niche Brand Adaptation
+** Per-Region Content Adaptation
+** Per-Niche Launch Workflow
+** Activate [Name] Studio
+** Activate [Name] Tech
+** Activate [Name] Ink
+** Activate [Name] Academy
+** Portfolio Growth Per Niche
+** Niche-Specific Legal Requirements Per Country

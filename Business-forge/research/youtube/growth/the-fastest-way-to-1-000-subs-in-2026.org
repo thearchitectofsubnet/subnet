@@ -1,0 +1,25 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 343-362
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* The Fastest Way to 1,000 Subs in 2026
+
+** Executive Summary
+   - Based on a dataset of 200,000 YouTube channels created in 2025 that reached 1,000 subscribers, growth speed depends heavily on content format (Long-Form vs. Shorts vs. Hybrid) and viewer psychology.
+
+** Key Findings & Benchmarks
+   - Median Uploads to Reach 1,000 Subscribers:
+     - Pure Long-Form Channels (≥95% long-form): ~46 uploads [00:01:11]
+     - Pure Shorts Channels (≥95% shorts): ~90 uploads [00:01:16]
+     - Hybrid/Mixed Channels (neither format >80%): ~108 uploads [00:04:11]
+
+** Viewer Intent & Conversion Dynamics
+   - Viewer Mindset: Shorts viewers scroll rapidly and rarely form personal connections with creators within a short 30-second window [00:01:40]. Long-form content allows depth and emotional resonance, driving subscription intent [00:02:13].
+   - Subscriber Conversion Efficiency: Internal channel data shows long-form content converts ~4.7x more subscribers per view than Shorts (Long-form: ~106 subs/view vs. Shorts: ~505 views/sub) [00:03:00].
+   - Rule of Thumb: Shorts generate broad view volume; long-form content converts views into loyal subscribers [00:03:20].
+
+** The Hybrid Channel Pitfall & Content Bridge
+   - Why Hybrid Channels Suffer: Unfocused channels posting arbitrary mix of Shorts and Long-form create channel-identity confusion for viewers and algorithmic uncertainty for recommendations [00:04:26].
+   - The Solution (The Content Bridge): Successful hybrid channels construct a explicit link between formats where Shorts act as teasers, trailers, or high-curiosity entry points that directly lead to dedicated long-form topics [00:05:54].
+   - Execution: Shorts should open curiosity loops or cover identical niche sub-topics that naturally lead viewers to longer companion videos [00:07:41].

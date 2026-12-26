@@ -1,0 +1,35 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 390-419
+#+manifold-stage: research/youtube/monetization
+#+manifold-date: 2026-09-19
+
+* How Small YouTubers Make More Money Than Big Channels
+
+** Core Concept
+   - Subscriber count and potential income on YouTube have almost nothing to do with each other [00:00:34]. Sustainable revenue is built by layering multiple income streams and leveraging creator expertise, rather than relying solely on YouTube AdSense [00:00:10].
+
+** Primary Revenue Levers & Examples
+
+*** 1. Layered Business Models & Coaching
+    - *Purpose:* Diversifying income beyond ad revenue to create financial stability and freedom from algorithm volatility [00:01:19].
+    - *Examples:* Creator Dave added a coaching program to his newsletter, boosting his channel's earnings from $50/month to $400/month [00:00:52], eventually scaling to $64,000/year across four combined income streams [00:00:22].
+
+*** 2. High-Margin Digital Courses & Urgency Pricing
+    - *Purpose:* Monetizing expertise directly with low overhead costs by introducing limited-time access to build momentum [00:01:41].
+    - *Examples:* Creator Chris streamed a $49 typography course live for free for 24 hours before making it paid, driving a $100,000 launch [00:02:11] and eventually over $1,000,000 in revenue [00:02:41].
+
+*** 3. High-CPM Niche Targeting
+    - *Purpose:* Choosing specific, targeted topics that command higher advertiser payouts per thousand views [00:03:14].
+    - *Examples:* Max Foch's general content video earned $37,000 across 17 million views at a low CPM [00:03:33]; the same view count in a high-CPM niche could net around $170,000 [00:03:38].
+
+*** 4. Long-Term Brand Partnerships
+    - *Purpose:* Securing recurring, sticky sponsorships based on audience alignment and loyalty rather than sheer view counts [00:04:15].
+    - *Examples:* Retro tech channel Macho Nacho partnered with PCBWay continuously for over 3 years due to direct alignment with viewers who repair hardware [00:05:00].
+
+*** 5. Passive Digital Products
+    - *Purpose:* Creating scalable assets that generate independent, perpetual revenue without inventory limits [00:05:40].
+    - *Examples:* Creator Andrew developed a color-grading preset ("The One-Click Grade") that scaled to $40,000 in a single month [00:05:55].
+
+*** 6. B2B Consulting & Services
+    - *Purpose:* Converting niche authority into high-ticket offline or external service contracts [00:06:54].
+    - *Examples:* Max Foch uses his audience-building expertise to run a consulting brand, which accounts for 7.5% of his overall income—half of his total AdSense revenue [00:07:05]. AdSense itself makes up only 15% of his total earnings [00:07:11].

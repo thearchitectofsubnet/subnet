@@ -1,0 +1,25 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 898-917
+#+manifold-stage: research/youtube/algorithm
+#+manifold-date: 2026-09-19
+
+* NEVER Delete a YouTube Video with Low Views! (vidIQ)
+
+** The Delayed Surge Phenomena
+   - Videos that perform poorly at launch can experience massive viral spikes months later.
+   - Algorithms continuously look for new target audiences, regardless of how long a video has been inactive.
+
+** Case Study: The "Outdoor Boys" Video
+   - *Initial Performance:* Garnered only 6,000 views in the first 24 hours and remained completely flat for over 200 days.
+   - *Core Cause of Initial Flop:* Existing subscribers lacked interest in the topic, leading to low initial click-through rates despite high viewer retention.
+   - *The Rebound:* At day 229, the video spiked dramatically, accumulating over 440,000 views in less than three weeks via Browse Features.
+
+** How the Algorithm Connects Content Clusters
+   - *Topic Surges:* Increased search and watch activity around a specific subject or creator creates new demand across the platform.
+   - *Outlier Ripple Effect:* Small channels publishing high-outlier videos on a topic trigger YouTube to source related videos from its catalog.
+   - *Deep Discovery:* YouTube expands beyond official channel uploads to recommend biographical, background, and analytical videos matching the emerging audience interest.
+
+** Key Takeaways for Creators
+   - *Do Not Delete "Dead" Videos:* Removing underperforming uploads destroys the potential for long-term algorithmic rediscovery.
+   - *High Retention Matters:* Strong audience retention indicates content quality; even if immediate CTR is low, YouTube retains that data to serve future audiences.
+   - *Collaborative Ecosystem:* Competing videos on identical topics often boost each other by collectively expanding the total audience pool.

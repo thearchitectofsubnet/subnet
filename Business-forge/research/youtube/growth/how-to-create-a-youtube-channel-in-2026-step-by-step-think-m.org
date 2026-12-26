@@ -1,0 +1,39 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1199-1232
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* How to Create a YouTube Channel in 2026 (Step-By-Step) (Think Media)
+
+** Account & Channel Creation (Steps 1–3)
+   - *Google Account Creation:* Navigate to youtube.com and click *Sign In*. Select *Create Account* -> *For work or my business* to keep personal email separate from channel communications.
+   - *Channel Setup:* Click the profile icon in the top right corner and select *Create a Channel*.
+   - *Naming & Handles:*
+     - *Channel Name:* Set your main public branding name (e.g., *Craig's Tutorials*).
+     - *Handle:* Set your unique `@handle` (used in comments and URLs). Ensure a green checkmark appears indicating availability.
+   - *Profile Picture:* Upload a photo or graphic, framing/zooming in on the subject as needed.
+
+** Essential Settings & Feature Eligibility
+   - *Accessing YouTube Studio:* Navigate to the top right avatar -> *YouTube Studio* to open management settings.
+   - *Feature Levels (*Settings* -> *Channel* -> *Feature Eligibility*):*
+     - *Standard Features:* Enabled by default upon channel creation.
+     - *Intermediate Features:* Unlocks custom thumbnails, live streaming, and videos longer than 15 minutes. Requires SMS phone number verification.
+     - *Advanced Features:* Unlocks higher daily upload limits, embedded live streams, and monetization eligibility. Requires a 30-second video selfie, valid photo ID submission, or 2 months of standard channel history.
+
+** Default Upload & Compliance Configurations
+   - *Upload Defaults (*Settings* -> *Upload Defaults*):*
+     - *Visibility:* Set default visibility to *Unlisted* or *Private* to prevent unfinished uploads from publishing automatically.
+     - *Templates:* Pre-fill standard description links (affiliates, website) and recurring tags.
+     - *Category & Moderation:* Choose a relevant category (e.g., *How-to & Style*, *Education*) and configure comment moderation settings (e.g., *Basic Moderation*).
+   - *COPPA Compliance (*Settings* -> *Channel* -> *Advanced Settings*):*
+     - Declare whether content is *Made for Kids* or *Not Made for Kids* to comply with COPPA regulations and avoid channel penalties or demonetization.
+   - *Permissions (*Settings* -> *Permissions*):*
+     - Invite external editors, managers, or moderators with restricted account access levels without sharing primary login credentials.
+
+** Channel Customization & Monetization
+   - *Branding & Info (*Studio* -> *Customization*):*
+     - *Description:* Write a channel summary under *Basic Info*. Ensure the first two sentences are compelling, as they appear in search previews.
+     - *Banner Image:* Upload channel banner artwork under *Branding* and preview dimensions across desktop, mobile, and TV displays.
+     - *Contact Info:* Add a public business contact email address. *Tip:* Use a separate email address from the primary Google account login for security purposes.
+   - *YouTube Partner Program Requirements:*
+     - 1,000 subscribers **AND** either 4,000 public watch hours (long-form, past 365 days) **OR** 10 million Shorts views (past 90 days). Advanced Feature eligibility must be verified.

@@ -1,0 +1,21 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1034-1049
+#+manifold-stage: research/youtube/monetization
+#+manifold-date: 2026-09-19
+
+* How To Get Your Viewers to Become Members - Easy Extra Money! (vidIQ)
+
+** Overcoming Mindset Barriers & Imposter Syndrome
+   - *Imposter Syndrome:* Creators often hesitate to launch YouTube Memberships because they question whether their perks justify asking viewers for money.
+   - *Audience Valuation:* Let the viewers decide the worth of supporting your channel. Fans join memberships primarily to support you and build a closer connection, rather than just calculating transactional feature value.
+
+** Low-Friction & Effective Perks
+   - *Early Access:* Provide members early access to standard public uploads using YouTube's built-in scheduling feature.
+   - *Live Stream Replays:* Keep live streams restricted or saved as member-only archives, allowing supporters to catch up on their own time.
+   - *Member-Exclusive Communication:* Host member-only streams or dedicate community tab posts specifically for supporters.
+   - *Custom Emojis & Inside Jokes:* Create custom badges and emojis tied to channel culture or inside jokes to foster a sense of belonging and community identity.
+
+** Promotion & Recognition Tactics
+   - *Video Credit Shoutouts:* Include member names in rolling credits or dedicated end-screens across your regular uploads.
+   - *Member Q&A:* Feature questions submitted exclusively by members and answer them directly inside your main public videos.
+   - *Casual In-Video Callouts:* Announce memberships naturally with simple, non-pushy mentions during relevant parts of your content.

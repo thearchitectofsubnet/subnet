@@ -1,0 +1,26 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 877-897
+#+manifold-stage: research/youtube/production
+#+manifold-date: 2026-09-19
+
+* Improve Your YouTube Videos - 5 Tips with Hank Green
+
+** Frame the Topic Effectively
+   - Choose a clear and intriguing angle rather than presenting flat facts or one-sided opinions.
+   - Use framing (such as evaluating the good, the bad, and the nuanced aspects) to spark audience curiosity and avoid giving away immediate conclusions.
+
+** Act Quickly on Relevant Topics
+   - Capitalize on trending news and current discussions while public interest is high.
+   - Leverage the speed advantage of smaller or independent channels that lack long production lead times.
+
+** Escalate the Stakes
+   - Reassure viewers immediately that the video delivers on the title and thumbnail promise.
+   - Raise expectations early by revealing broader implications or unexpected angles to keep the audience invested without relying on clickbait.
+
+** Project a Distinct Personal Perspective
+   - Allow your unique personality, humor, and viewpoint to emerge naturally in the content.
+   - Build a long-term connection with the audience so viewers return for the creator rather than just the specific topic.
+
+** Consume Content Broadly
+   - Look beyond your immediate niche by watching creators across different styles, formats, and platforms.
+   - Import fresh ideas, editing styles, and narrative techniques from outside genres to innovate within your own field.

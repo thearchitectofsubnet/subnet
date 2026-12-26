@@ -1,0 +1,13 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 61-68
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Content Tooling
+** Graphic Design — Text-Heavy Templates (FOSS)
+** Video Editing — Text-Driven (FOSS)
+** Subtitle & Caption Generation
+** Auto-Translation Tooling
+** Local LLMs for Multi-Language Content Generation
+** Brand Asset Templates Per Sub-Brand
+** Content Licensing & Usage Rights

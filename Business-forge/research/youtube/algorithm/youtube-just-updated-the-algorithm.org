@@ -1,0 +1,21 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 156-171
+#+manifold-stage: research/youtube/algorithm
+#+manifold-date: 2026-09-19
+
+* YouTube Just Updated The Algorithm
+
+** Core Concept
+   - YouTube is rolling out custom prompt-driven recommendation feeds in the US, allowing users to generate custom algorithms on the fly.
+   - For creators, this custom feed acts as an instant audience research tool, replacing the tedious process of setting up separate "burner" YouTube accounts to observe niche recommendations.
+   - Unlike standard Search, the custom feed mimics the Homepage layout with multi-column video grids and exclusively features long-form content (no Shorts shelves).
+
+** Key Features & Mechanics
+   - Prompt-Based Curation :: Users enter plain-text descriptions of target audiences or topics to instantly generate a grid of around 100 relevant videos.
+   - Privacy & Isolation :: Custom feeds are private to the account and do not influence standard homepage recommendations unless a video from the custom feed is watched.
+   - Dynamic Refreshing :: Hitting refresh continuously updates the feed with a fresh set of videos on the topic, unlike static search results pages.
+   - Standard Monetization :: Watch time, revenue, and performance metrics for videos discovered through custom feeds operate identically to standard homepage views.
+
+** Creator Applications
+   - Audience Research :: Describe the exact target demographic (who they are and why they care) to immediately reveal what content YouTube currently recommends to that audience.
+   - Competitor & Trend Analysis :: Combine custom feeds with external filtering tools to isolate low-subscriber channels (e.g., under 10k subs) pulling high view counts to uncover viral outlier ideas.

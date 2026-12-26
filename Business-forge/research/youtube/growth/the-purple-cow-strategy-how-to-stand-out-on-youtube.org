@@ -1,0 +1,22 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 279-295
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* The 'Purple Cow' Strategy: How to Stand Out on YouTube
+
+** Core Concept
+   - Adapted from Seth Godin's marketing principle, a "Purple Cow" represents a remarkable, highly shareable premise that differentiates a YouTube channel in saturated niches.
+   - Being *different* outperforms trying to be *better*; viewers rarely switch from established creators to smaller ones making slightly improved versions of identical content.
+   - A true Purple Cow produces a self-contained, one-sentence elevator pitch that immediately sparks curiosity and word-of-mouth sharing.
+
+** The Four Purple Cow Archetypes
+   - Format Collision :: Fusing two completely unrelated domains or genres together to create an intriguing, unexpected mashup (e.g., One Punch Man workout in real life, ASMR gun sounds).
+   - Alternative Context :: Delivering conventional topic matter through a fully realized fictional, historical, or thematic frame (e.g., TierZoo presenting biology as a video game MMO, 1930s Great Depression cooking).
+   - Commitment Premise :: Undertaking an audacious, long-term finite project where the sheer effort creates a defensive moat around the channel (e.g., beating every single N64 game, covering World War II week-by-week in real time over 6 years).
+   - Improbable Source :: Leveraging a unique credential, profession, or background to analyze topics outside typical domains (e.g., a Medieval Literature professor analyzing the One Piece manga, an Italian Poetry professor reviewing Kendrick Lamar lyrics).
+
+** Vulnerabilities & Maintenance
+   - Copycat Saturation :: General or broad Purple Cows degrade into oversaturated micro-niches as competitors duplicate the format; specificity and commitment-based premises remain the most defensible.
+   - Novelty Decay :: Shock value or novelty wears off over time if the core format fails to evolve along with its audience's changing interests.
+   - Strategic Self-Audit :: Creators can identify their own Purple Cow by auditing intersections of their unique skills, applying thematic lenses, or establishing multi-year commitment challenges.

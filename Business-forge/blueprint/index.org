@@ -1,0 +1,16 @@
+#+title: Blueprint — 14 stages
+
+- [[file:01-identity-branding.org][Identity & Branding System]] lines 1-16
+- [[file:02-market-research.org][Market Research]] lines 18-26
+- [[file:03-business-structure.org][Business Structure]] lines 28-34
+- [[file:04-technical-foundation.org][Technical Foundation]] lines 36-42
+- [[file:05-automation-core.org][Automation Core]] lines 44-50
+- [[file:06-content-strategy.org][Content Strategy]] lines 52-59
+- [[file:07-content-tooling.org][Content Tooling]] lines 61-68
+- [[file:08-content-production.org][Content Production System]] lines 70-78
+- [[file:09-client-acquisition.org][Client Acquisition System]] lines 80-87
+- [[file:10-launch.org][Launch]] lines 89-96
+- [[file:11-service-delivery.org][Service Delivery & Operations]] lines 98-105
+- [[file:12-team-delegation.org][Team & Delegation]] lines 107-114
+- [[file:13-niche-expansion.org][Niche & Sub-Brand Expansion]] lines 116-127
+- [[file:14-full-group.org][[Name] International — Full Group]] lines 129-137

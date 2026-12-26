@@ -1,0 +1,61 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1263-1318
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* What I Wish I Knew Before Becoming a YouTuber (Think Media Lessons)
+
+Starting a YouTube channel is one of the most rewarding content creation journeys, but it comes with a steep learning curve. Drawing from key principles and insights shared by Think Media (Sean Cannell & team), here are the essential lessons every aspiring creator should know before hitting record.
+
+** Quantity Begets Quality (Just Start)
+
+- *The Trap:* Waiting for the perfect camera, lighting, or topic leads to analysis paralysis.
+- *The Reality:* Your first 30 to 50 videos will likely not be very good—and that is completely okay.
+- *Key Takeaway:* Focus on getting fast at hitting publish. *B-minus work that gets uploaded beats A-plus work that sits on your hard drive.*
+
+** Clarify Your "One Person" (Niche Down)
+
+- *The Mistake:* Trying to speak to everyone (vlogging about your daily life, gaming, cooking, and finance all on one channel).
+- *The Fix:* Define your target audience precisely.
+- *Core Question:* /Who specifically am I helping, and what problem am I solving for them?/
+
+** YouTube Is a Search Engine & Value Platform
+
+- *Algorithmic Truth:* The algorithm doesn't care about your feelings; it follows the audience.
+- *Search vs. Suggested:* Early growth relies heavily on solving specific problems people are actively searching for (How-To, Reviews, Tutorials).
+
+*** Focus Metrics
+
+- *CTR (Click-Through Rate):* Driven by Packaging (Title + Thumbnail).
+- *AVD (Average View Duration):* Driven by Hook, Structure, and Pacing.
+
+** AdSense Is Only a Small Part of Income
+
+- *The Misconception:* You need 100,000 subscribers and millions of views to make a living on YouTube.
+- *The Strategy:* Build a business *around* your channel early on through:
+
+*** Revenue Streams
+
+- Affiliate Marketing (Amazon Associates, software referral links)
+- Brand Sponsorships & Partnerships
+- Digital Products & Courses
+- Coaching / Consulting Services
+
+** YouTube Is a Marathon, Not a Sprint
+
+- *Burnout Prevention:* Content creation requires sustainable systems.
+
+*** Sustainable Workflow
+
+- *Batching:* Film multiple videos in one session.
+- *Repurposing:* Turn core content into Shorts, social posts, or emails.
+
+- *Mindset Shift:* Expect slow progress during the first 6–12 months. Focus on continuous 1% incremental improvements on every video.
+
+** Summary Checklist for New Creators
+
+- [ ] Define your niche and ideal viewer profile
+- [ ] Set up a simple, friction-free recording space
+- [ ] Plan your first 10 video ideas based on search questions
+- [ ] Design thumbnails *before* filming the video
+- [ ] Commit to a realistic, consistent upload schedule

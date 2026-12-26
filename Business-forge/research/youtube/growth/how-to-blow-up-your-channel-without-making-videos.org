@@ -1,0 +1,23 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 246-263
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* How to BLOW UP Your Channel WITHOUT Making Videos
+
+** Core Concept
+   - Channel growth does not rely strictly on creating new videos; significant gains can be achieved by optimizing published assets, leveraging alternative formats, and refining subscriber conversion mechanics.
+
+** In-Studio Fixes for Existing Videos
+   - Trimming Retention Cliffs :: Use the YouTube Studio editor to cut out slow intros or high-drop-off sections from live videos without losing existing view counts or metrics.
+   - Repackaging High-AVD Videos :: Identify videos with high average view duration (AVD) but low click-through rates (CTR) and update their titles and thumbnails to fix the entry point.
+   - Auto-Dubbing :: Enable YouTube's automatic multi-language dubbing feature to instantly expose existing library content to international markets without localized re-shoots.
+
+** Feed Expansion & Discovery Mechanics
+   - Community Posts in Shorts Feed :: YouTube surfaces text-and-image community posts directly into the Shorts feed, generating low-effort impressions and attracting new viewers.
+   - Image Strategy for Feed Posts :: Treat community post images like quick-read memes or clear visual hooks that can be processed in 3–5 seconds by swiping viewers.
+
+** Conversion & Analytics Optimization
+   - Auto-Subscribe URL Prompt :: Append subscription auto-prompt parameters to channel links placed in external promotions to remove friction for incoming visitors.
+   - Subscriber-to-View Ratio Audits :: Sort analytics by subscribers gained rather than total views to identify quiet "subscriber magnet" topics, then cross-promote or replicate those formats.
+   - Intent vs. Serendipity Traffic :: Analyze traffic sources (Search vs. Browse/Shorts) to tailor video titles and descriptions toward specific viewer intents that drive high conversion.

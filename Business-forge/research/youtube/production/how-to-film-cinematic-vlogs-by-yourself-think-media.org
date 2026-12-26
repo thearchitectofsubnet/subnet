@@ -1,0 +1,34 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1088-1116
+#+manifold-stage: research/youtube/production
+#+manifold-date: 2026-09-19
+
+* How to Film Cinematic Vlogs By Yourself! (Think Media)
+
+** Step 1: Think in Scenes and Story Sequences
+   - Avoid compiling unrelated, random shots; focus on intentional sequences that convey a narrative.
+   - Plan mini-stories for daily activities (e.g., making coffee, walking a dog) before pressing record.
+
+** Step 2: Capture Adequate Shot Coverage
+   - *Wide Shot:* Establishes location and provides essential environment context.
+   - *Medium (Mid) Shot:* Focuses on detail and action (e.g., standard 35mm–60mm focal length). Avoid relying exclusively on mid-shots.
+   - *Tight Shot:* Highlights close-up details using physical proximity or optical/digital zoom.
+   - *Creative / Dynamic Angles:* Incorporate motion like push-ins, pull-outs, or AI subject-tracking features to add visual energy.
+
+** Step 3: Streamline Essential Rigging & Gear
+   - *Suction Cup Mounts:* Secure compact cameras to smooth surfaces (windows, tables) for unique angles.
+   - *Compact Tripod:* Provides a stable foundation for static wide shots and desk setups.
+   - *Super Clamps & Articulating Arms:* Mount cameras securely to poles, railings, or unusual structures.
+   - *ND Filters:* Essential for blocking excess sunlight so you can maintain correct shutter speeds outdoors without overexposing.
+   - *Minimalism:* Limit gear footprint to avoid decision fatigue and maintain portability.
+
+** Step 4: Configure Manual Camera Settings
+   - *Resolution:* 4K offers the best balance between high image quality and manageable editing performance.
+   - *Frame Rate:* Set to 24 fps (or 25 fps) for standard cinematic motion.
+   - *Shutter Speed:* Follow the 180-degree rule by doubling your frame rate (e.g., 1/50s for 24 fps).
+   - *White Balance:* Lock manually (e.g., 5600K outdoors) to prevent mid-shot color shifting.
+   - *Log Profile:* Shoot in a flat profile (e.g., iLog) to preserve maximum dynamic range for post-production color grading.
+
+** Step 5: Practice and Experiment
+   - Practice filming routine daily habits with multiple shot compositions.
+   - Focus heavily on framing, lighting, and coverage rather than upgrading hardware.

@@ -1,0 +1,24 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 227-245
+#+manifold-stage: research/youtube/monetization
+#+manifold-date: 2026-09-19
+
+* Your Channel Doesn't Need Viral Views. It Needs This $300K/Month Rule
+
+** Core Concept
+   - Total view count is a vanity metric; revenue generation relies on capturing "qualified views"—high-intent viewers actively searching to solve a specific problem.
+   - Evergreen, search-based content targets users ready to act, yielding far higher monetization potential per view than broad, viral entertainment.
+   - A niche, high-intent video with a few hundred views can generate significantly more revenue than a viral video with millions of passive viewers.
+
+** The Revenue Engine: Affiliate vs. AdSense
+   - Asymmetrical Revenue :: Standard YouTube AdSense typically makes up a small fraction (~10%) of potential earnings; the majority (~80%) comes from high-intent affiliate deals, software recommendations, or direct service conversions.
+   - Uncapped Upside :: Unlike fixed sponsorship fees, uncapped affiliate commissions allow a single evergreen video to continuously generate revenue over months or years.
+
+** Scaling via Volume and Diversification
+   - Portfolio Approach :: Deploying multiple search-focused channels across varied niches (e.g., SAS, business formation, finance) hedges risk; failure in individual channels is treated as a built-in cost of finding winners.
+   - Operational Delegation :: As revenue scales, building dedicated teams (project managers, editors, thumbnail artists, external hosts) shifts the creator's role from solo executor to system operator.
+
+** Actionable Blueprint for Solo Creators
+   - Single Topic Focus :: Pick one specific domain and build 50–100 long-form search-optimized videos around it.
+   - High-Intent Call to Action :: Monetize early by embedding clear calls to action pointing to relevant affiliate products, digital goods, software, or services.
+   - Impatient Execution, Patient Expectation :: Maintain high volume and daily output while allowing evergreen search traffic time to compound.

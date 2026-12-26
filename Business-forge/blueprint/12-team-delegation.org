@@ -1,0 +1,13 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 107-114
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Team & Delegation
+** Roles & Responsibilities Per Sub-Brand
+** Hiring Workflow (International)
+** Team Automation & Access Control
+** Knowledge Base & SOPs
+** Brand Training for Team
+** Text Content Standards Training
+** Employment Contracts & NDAs Per Jurisdiction

@@ -1,0 +1,30 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 172-196
+#+manifold-stage: research/youtube/algorithm
+#+manifold-date: 2026-09-19
+
+* The New Rules of YouTube (2026)
+** Core Concept
+   - YouTube has evolved from a subscriber-driven platform into a recommendation engine powered by Browse and Suggested feeds.
+   - Channel history, past failures, and subscriber counts matter far less than whether a specific upload satisfies current viewers.
+   - The key driver of success is not algorithm bias, but whether the video delivers immediate value to the audience.
+
+** Key Paradigm Shifts
+   - Subscriber Game is Secondary :: Watch time comes primarily from recommendation feeds rather than subscriber notifications.
+   - Single Upload Impact :: Small channels can break out and gain massive reach with a single well-positioned video.
+   - Experience Over Perfection :: Repetitions and quick feedback loops outperform spending months polishing a single upload in isolation.
+
+** The 3 Main Reasons Creators Fail
+   - Giving Up Too Early :: Expecting immediate success without putting in the hundreds of repetitions needed to master the craft.
+   - Self-Indulgent Content :: Expecting attention simply for uploading, rather than centering the content entirely on viewer value.
+   - Demanding Asks Too Soon :: Requesting subscriptions, likes, and watch time before delivering un-prompted entertainment or value.
+
+** The "Barbell Strategy" in an AI Era
+   - High Tech :: Utilize AI tools, faster production workflows, and data automation to stay efficient.
+   - Radical Authenticity :: Double down on personal identity, human flaws, and recognizable formatting that AI cannot replicate.
+   - The Squeeze :: Low-effort, generic faceless channels occupying the middle ground will get crowded out by saturation.
+
+** Actionable Takeaways
+   - Make the coming year an upload year rather than a planning year to gather real audience data.
+   - When a video beats average channel metrics within 24–48 hours, double down on that concept, format, or topic.
+   - Focus on delivering value without immediate strings attached to build viewer trust over time.

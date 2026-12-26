@@ -1,0 +1,50 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 832-876
+#+manifold-stage: research/youtube/shorts
+#+manifold-date: 2026-09-19
+
+* How to Create a YouTube Shorts Channel for Beginners in 2026
+
+** Account Setup & Channel Creation
+*** Basic Setup
+    - Sign into the YouTube mobile app with a Google account.
+    - Upload a clear profile picture designed to fit inside mobile circular frames.
+*** Naming Rules
+    - *Channel Name:* Displayed on the homepage; can be updated at any time.
+    - *Channel Handle:* Unique identifier used in links and comments; restricted to two changes every 14 days.
+
+** Essential Channel Settings
+*** YouTube Studio App
+    - Download the YouTube Studio app to manage channel settings and view performance data.
+*** Mission-Critical Configurations
+    - *Audience Declaration:* Set the default "Made for Kids" status to avoid manual tagging on every upload or account termination risks.
+    - *Community Moderation:* Set comment filtering to strict mode to prevent spam and negative comments.
+
+** Shorts Video Requirements
+*** Formatting Specifications
+    - Videos must be vertical or square in aspect ratio.
+    - Maximum video duration is 3 minutes.
+*** Platform Mechanics
+    - Compliant videos enter the swipeable Shorts feed; non-compliant files default to standard long-form video behavior.
+
+** Creation & Production Workflow
+*** Mobile In-App Features
+    - Record directly using the built-in camera with filters, speed controls, AI generation, and copyright-safe background audio.
+*** Editing & Captions
+    - Add text overlays, voiceovers, text-to-speech, and built-in automatic captions before publishing.
+*** Uploading & Thumbnails
+    - Custom thumbnails must be selected from a specific frame and edited inside the mobile upload workflow.
+    - Set uploads to Unlisted or Private for at least two hours prior to public release to allow high-definition processing and copyright checks.
+
+** Key Metrics & Optimization
+*** Retention & Algorithm Signals
+    - YouTube prioritizes Engaged Views over passive scrolling swipes.
+    - Focus on keeping the "Viewed vs. Swiped Away" metric above 80%.
+    - Optimize the initial hook within the first 2-3 seconds to maximize viewer retention.
+
+** Monetization & Revenue Model
+*** Qualification Thresholds
+    - Requires reaching 10 million engaged Shorts views within a 90-day window alongside standard Partner Program criteria.
+*** Revenue Expectations
+    - Average Revenue Per Mille (RPM) ranges between $0.10 and $0.20 per 1,000 views.
+    - Short-form content monetization relies strictly on high view volume compared to traditional long-form content.

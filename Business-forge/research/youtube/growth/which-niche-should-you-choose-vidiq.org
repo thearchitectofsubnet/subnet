@@ -1,0 +1,20 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1019-1033
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* Which Niche SHOULD You Choose? (vidIQ)
+
+** The Multi-Passionate Creator's Dilemma
+   - Avoid launching multiple channels simultaneously when starting out; focus efforts on one main subject to establish a baseline.
+   - Broad topic variation causes unpredictable performance (some videos perform well while others fail completely due to scattered audience interests).
+
+** Evaluating Niche Viability
+   - *Longevity & Passion:* Select a topic capable of sustaining hundreds of videos over several years without burning out.
+   - *Total Addressable Market (TAM):* Research existing channels in the space. Small niches may cap potential growth at lower subscriber counts, whereas broader niches offer higher growth ceilings.
+   - *Authenticity & Skill:* Choose a domain where you possess genuine skill, experience, or authentic interest to maintain credibility.
+
+** Business Strategy & Monetization Potential
+   - *Beyond AdSense:* High-value niches (e.g., filmmaking, fitness, professional skills) allow faster transition to full-time status through direct digital products, coaching, or affiliate sales.
+   - *Audience Purchasing Power:* Channels serving audiences with disposable income (e.g., hobbyists, professionals) yield higher monetization potential per subscriber than general entertainment niches.
+   - *Sustainable Scale:* Niche channels can often generate full-time revenue with small subscriber counts (e.g., under 30,000 subscribers) when backed by proprietary products or high-margin services.

@@ -1,0 +1,14 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 129-137
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* [Name] International — Full Group
+** Multi-Niche Multi-Region KPIs Dashboard
+** Advanced n8n Multi-Client Pipelines
+** Partnerships & Referral System
+** White Label & Reselling
+** [Name] Fund — Investment Arm
+** Agency Brand Evolution
+** Full Business Automation
+** Legal Audit & Compliance Review Per Region

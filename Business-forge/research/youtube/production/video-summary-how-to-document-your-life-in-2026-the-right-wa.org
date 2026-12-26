@@ -1,0 +1,69 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 698-761
+#+manifold-stage: research/youtube/production
+#+manifold-date: 2026-09-19
+
+* Video Summary: How to Document Your Life in 2026 (the Right Way!) (vidIQ)
+
+** Core Strategy Shift: Modern Vlogging Framework
+   - ~Historical Vlogging (2016):~ "Come with me while I do things" (activity-focused) [00:01:41, 00:02:53].
+   - ~Modern Vlogging (2026):~ "This is how I experience this" (perspective/emotion-focused) [00:01:38, 00:03:07].
+   - Viewers do not watch vlogs purely because a creator's life is thrilling; they watch because the creator's emotional POV is easy to connect with [00:01:11].
+
+** Phase 1: Defining Your Channel Scope
+
+*** 1. Choose Your Vlog World (Niche Category)
+    - Define a clear niche focus so YouTube understands who you are and who to serve the content to [00:00:57, 00:01:03].
+    - Categories include: Cozy lifestyle, fitness & wellness, slow living, student life, entrepreneurship, fashion, cooking, travel, crafting/books [00:00:40].
+
+*** 2. Define Your Emotional POV
+    - The emotional driver behind your channel.
+    - Template: ~"This channel is about [Topic] through the lens of [Emotional POV]."~ [00:03:47]
+    - Examples: "Trying to feel like myself again," "Learning to live slower," "Navigating a new chapter in life" [00:03:24].
+
+** Phase 2: Market Research & Audience Language
+   - Analyze your top 3 target channels across four dimensions:
+     1. ~Primary Emotion Sold:~ What feeling do they evoke? [00:04:43]
+     2. ~Hook Structure:~ How do their vlogs begin? [00:04:46]
+     3. ~Comment Signals:~ Which specific moments generate the most viewer comments? [00:04:48]
+     4. ~Repeatable Patterns:~ What familiar rhythms do they maintain? [00:02:20]
+
+** Phase 3: Content Strategy & Discovery Engine
+
+*** 1. Two-Bucket System
+    - Establish 2 core video formats/styles and alternate between them to maintain channel consistency [00:05:43, 00:05:47].
+    - Generate 5 video concepts per bucket before filming to eliminate planning friction [00:06:43].
+
+*** 2. Leveraging YouTube Shorts for Funneling
+    - *Shorts:* High discoverability tool (e.g., mini routines, aesthetic clips with voiceovers, quick daily recaps) [00:06:21, 00:06:30].
+    - *Long-Form:* Retention tool for converting discovered viewers into core subscribers [00:06:38].
+
+*** 3. Intentional Packaging
+    - Lifestyle packaging (titles/thumbnails) relies on evoke-able aesthetic and emotional clarity rather than strict, high-contrast YouTube formulas [00:07:43, 00:07:55].
+    - Utilize A/B testing on titles to balance curiosity-driven hooks with search/listicle titles [00:08:14, 00:08:22].
+
+** Phase 4: Practical Production & Gear
+
+*** 1. On-Camera Techniques
+    - Start in isolated locations and practice talking while walking [00:09:20, 00:09:29].
+    - Alternative: Script thoughts as a voiceover to comfortably introduce your emotional POV over observational B-roll [00:09:42, 00:09:51].
+    - Ask public locations for permission to film in advance to reduce filming anxiety [00:10:28].
+
+*** 2. Gear Requirements
+    - A modern smartphone is sufficient [00:11:00].
+    - Optional additions: A plug-in microphone and a basic mounting system (tripod or magnetic mount) [00:11:13, 00:11:18].
+
+** Phase 5: The 4-Step First Vlog Framework
+   1. *Single Focus Idea:* Base the video on one outing, goal, or event [00:11:58].
+   2. *Break into 3-5 Mini Moments:* Focus on small key beats, not daily routines [00:12:08].
+   3. *Capture Two Shot Types:*
+      - *Context Shots:* Wide shots establishing the setting [00:12:16].
+      - *Detail Shots:* Close-up, textural shots (holding objects, textures, movement) [00:12:22].
+   4. *Include 2-4 Talking Clips:* One intro (setting goals), one middle (reaction/thought), one outro (wrap-up) [00:12:38].
+
+** Phase 6: Key Pitfalls to Avoid
+   - *Do not overcorrect:* Avoid completely changing your format after a single low-performing video [00:13:43].
+   - *Avoid over-performing:* Maintain natural delivery over forced high energy [00:14:08, 00:14:14].
+   - *Do not hold back content:* Publish your best ideas immediately [00:14:38].
+   - *Ignore early retention graphs:* Sample sizes on new channels are too small for analytics optimization [00:14:55].
+   - *Avoid comparison trap:* Measure progress against your past videos, not established 10-year channels [00:15:19, 00:15:35].

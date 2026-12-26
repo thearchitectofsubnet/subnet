@@ -1,0 +1,4 @@
+#+title: Business-forge manifold
+
+- [[file:blueprint/index.org][blueprint (14 stages)]]
+- [[file:research/index.org][research (44 notes)]]

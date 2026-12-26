@@ -1,0 +1,54 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 487-535
+#+manifold-stage: research/youtube/algorithm
+#+manifold-date: 2026-09-19
+
+* The YouTube Cheat Code Blowing up Small Channels
+
+** Core Concept
+   - YouTube has shifted toward prioritizing ultra-long videos (2+ hours), which can generate significantly higher watch time and up to 100x more revenue per video than standard 20-minute uploads [00:00:14].
+   - While shorter videos historically dominated the algorithm for viewer satisfaction, YouTube Shorts has largely absorbed the demand for quick hits, opening space for long-form content to capture long-session viewing [00:01:09].
+
+** Video Length Definitions
+
+*** 1. Long Videos (30–60 minutes)
+    - High potential for mid-roll ad placement and stronger viewer connection [00:02:08].
+
+*** 2. Ultra-Long Videos (2+ hours)
+    - Demands higher commitment from viewers, often serving as background content ("second monitor content") for studying, sleeping, or cleaning [00:02:50, 00:03:06].
+    - Formats include long gaming/D&D sessions, ambient noise, or multi-video compilations [00:02:56].
+
+** Key Performance Metrics (Little Dot Studios Study)
+   - *Video Share:* 61% of uploaded videos were under 30 minutes; 39% were over 30 minutes [00:05:01, 00:05:11].
+   - *Watch Time & Revenue Share:* Videos over 30 minutes generated 82% of total watch time and 70% of revenue [00:05:17].
+   - Ultra-long uploads represent a small percentage of total output but deliver a disproportionate share of watch time and higher RPMs [00:05:46].
+
+** Creator Case Studies
+
+*** 1. Wendigoon
+    - Shifted from 5–10 minute uploads to 4–9 hour internet mystery and iceberg videos, pulling in millions of views per upload [00:03:38, 00:03:45].
+
+*** 2. Lofi Girl
+    - Built a massive channel around continuous 8+ hour background audio streams [00:06:08].
+
+*** 3. Folding Ideas
+    - Transitioned from 10–30 minute videos to 1–2 hour deep dives (e.g., /Line Goes Up/), driving massive viewership spikes [00:06:22, 00:06:34].
+
+*** 4. Jenny Nicholson
+    - Pivot from short parodies to 1–4+ hour in-depth commentary essays (e.g., the 4-hour Star Wars Galactic Starcruiser review) [00:07:53, 00:09:42].
+
+*** 5. Quinton Reviews
+    - Shifted from short commentary to multi-hour (up to 42-hour) pop culture nostalgia deep dives [00:08:15, 00:08:28].
+
+*** 6. H-Bomberguy
+    - Releases rare, multi-hour investigative video essays (e.g., 4-hour video with over 40M views) [00:08:48, 00:08:54].
+
+** Algorithm Shifts & Current State
+   - *Peak Boom:* The ultra-long trend peaked between 2023 and 2024 [00:05:28].
+   - *Correction (Jan–May 2025):* The algorithm adjusted to balance the playing field; average promoted video lengths dropped from 35 minutes down to 28 minutes [00:06:58, 00:07:03].
+   - *Current Landscape:* Ultra-long form remains highly effective for niche topics requiring deep narrative dives, though simple viral spikes are less common [00:09:25].
+
+** Strategies for Creators
+   - *Compilation:* Merge a series of existing shorter videos into one continuous 8–10 hour video (easier for viewers to navigate than playlists) [00:11:13, 00:12:10].
+   - *Deep-Dive Essays:* Write exhaustively on a niche topic you care about without artificially trimming length [00:12:16].
+   - *Storytelling Structure:* Build long-form scripts with overarching arcs, subplots, and character elements to sustain attention [00:12:26].

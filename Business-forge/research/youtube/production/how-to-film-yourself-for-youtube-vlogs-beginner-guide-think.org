@@ -1,0 +1,33 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1131-1158
+#+manifold-stage: research/youtube/production
+#+manifold-date: 2026-09-19
+
+* How to Film Yourself for YouTube & Vlogs (Beginner Guide) (Think Media)
+
+** Overcoming Awkwardness & Building Confidence
+   - *Repetition:* Confidence comes with practice; consistency helps normalize filming in public environments.
+   - *Low-Pressure Locations:* Begin filming in quiet spaces (e.g., bedrooms, secluded parks) before attempting high-foot-traffic areas like airports or theme parks.
+   - *Lowering Intimidation:* Using smaller, non-threatening cameras draws less public attention compared to large DSLR or mirrorless setups.
+
+** Recommended Beginner Gear
+   - *Smartphones:* Offers high-quality 4K capture, accessible frame rate controls, and zero extra hardware friction.
+   - *Compact/POV Cameras:* Ultra-portable action cameras (e.g., Insta360 Go series) feature magnetic mounting and wide FOVs for point-of-view perspective.
+   - *AVLS Checklist:* Structure your technical preparation around Audio, Video, Lighting, and Stabilization.
+
+** 10 Creative Shot Types
+   - *Wide Shot:* Establishes location context.
+   - *Point-of-View (POV):* Shows perspective directly from your viewpoint (great for unboxings and tutorials).
+   - *Medium Shot:* Standard B-roll framing to connect narrative elements.
+   - *Walking Handheld:* Adds dynamic motion and energy during active movement.
+   - *Tracking/Dolly Shot:* Moves alongside or through objects to create depth.
+   - *Close-Up:* Emphasizes specific subject details.
+   - *Over-the-Shoulder:* Captures workstation activity or screens from a secondary perspective.
+   - *Reflection Shot:* Utilizes mirrors, glass, or water for unique framing.
+   - *Time-Lapse:* Summarizes setup processes or the passage of time.
+   - *Talking Head:* Locked-off, direct-to-camera delivery for core messages.
+
+** Pre-Production & Workflow Tips
+   - *Bullet-Point Outlines:* Prepare key bullet points to maintain focus and prevent pauses or memory lapses on camera.
+   - *Shot Lists:* Note planned B-roll angles in advance to ensure efficient filming.
+   - *Recording Tools:* Utilize platforms like Riverside for local multi-track 4K video recording, built-in editing, and multi-channel podcast distribution.

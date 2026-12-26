@@ -1,0 +1,19 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1117-1130
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* "How to Go Viral" Videos are Scams (Think Media)
+
+** The Hidden Costs of Viral Growth
+   - *Financial Misconception:* Massive view spikes do not automatically translate to sustainable income; production and channel overhead can outpace initial earnings.
+   - *Creator Paralysis:* Sudden virality often creates intense pressure, making it harder to post follow-up content out of fear of underperforming.
+   - *Audience Misalignment:* Viral spikes frequently attract casual, off-niche viewers rather than a core, dedicated community, diluting overall channel focus.
+
+** Reframing Success on YouTube
+   - *Purpose Over Notoriety:* Focus on serving a specific target audience rather than pursuing broad fame or quick algorithm hacks.
+   - *Core Intent:* Clarify the channel's core message or offering before scaling up promotion or production efforts.
+
+** Two Sustainable Performance Metrics
+   - *Viral For Me (VFM):* Evaluate success by comparing a video's metrics against your personal channel baseline rather than external competitors.
+   - *Outlier Over Time (OOT):* Measure long-term evergreen performance over 180+ days instead of judging success solely by the initial 24–48 hour view window.

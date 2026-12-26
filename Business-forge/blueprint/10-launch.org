@@ -1,0 +1,13 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 89-96
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Launch
+** Soft Launch — [Name] Agency (Social Media First)
+** Portfolio
+** Branded Text-First Portfolio Per Niche
+** Multilingual Portfolio
+** Proposal Delivery Pipeline
+** First Paying Client
+** Service Agreement Signed Before Work

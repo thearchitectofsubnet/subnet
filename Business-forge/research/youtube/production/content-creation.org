@@ -1,0 +1,35 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 197-226
+#+manifold-stage: research/youtube/production
+#+manifold-date: 2026-09-19
+
+* Content Creation
+** Retention & Editing Strategies
+  Source: [[https://www.youtube.com/watch?v=DiZnbihU4NM][vidIQ Video: "Give Me 10 Minutes and I'll Make your Videos Addicting to Watch"]]
+
+*** Core Concept
+   - Traditional advice suggests constant hyper-stimulation and frantic jump cuts.
+   - Modern retention editing focuses on inviting viewers in, building trust, and pacing values.
+   - Address three specific drop-off zones on the YouTube retention graph rather than applying random cuts.
+
+*** Zone 1: The First 30 Seconds (The Cold Open Cliff)
+   - Problem :: Viewers crash when overwhelmed by forced speed, volume, and extreme graphics.
+   - Solutions ::
+     - Open & Close Small Loops :: Raise an immediate question or visual hook and payoff part of it within seconds to build trust.
+     - Slow Push-In :: Apply a subtle 2-3% zoom keyframe to static shots to imply forward momentum.
+     - Leave a Beat :: Use a low drone/note and a moment of silence to make viewers subconsciously lean in.
+
+*** Zone 2: The Setup Sag (Frontloaded Context)
+   - Problem :: Creators dump background explanations and caveats before giving the main value.
+   - Solutions ::
+     - Start Mid-Action :: Drop the viewer straight into the main topic/activity, adding context along the way.
+     - Cut-In & Cut-Back :: Punch in closer during key phrases to add emphasis, then cut back to a wider angle.
+     - Lead with Action :: Keep B-roll or active demonstrations on screen instead of long stretches of a talking head.
+
+*** Zone 3: The Middle Drift (Mid-Roll Slump)
+   - Problem :: Visuals become static or editing feels exhausting and over-stimulated.
+   - Solutions ::
+     - Staggered Loops :: Open a new question loop every 60-90 seconds /before/ the previous loop closes.
+     - Animate Still Images :: Scale screenshots or photos by 15-20% across their duration to prevent dead frames.
+     - Guide Eyelines :: Blur, darken, or highlight areas around your focal subject.
+     - Dynamic Audio :: Pair visuals with subtle risers, hits, or drones, and drop background music right before major reveals.

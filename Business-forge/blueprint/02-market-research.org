@@ -1,0 +1,14 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 18-26
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Market Research
+** First Niche Selection
+** Target Audience Per Niche
+** International Market Research Per Niche
+** Competitor Research Per Niche
+** Unique Value Proposition Per Niche
+** Niche Expansion Roadmap
+** IP & Trademark Check Per Niche
+** Brand Positioning Per Niche Per Sub-Brand

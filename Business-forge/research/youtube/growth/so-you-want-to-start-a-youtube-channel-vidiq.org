@@ -1,0 +1,22 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1002-1018
+#+manifold-stage: research/youtube/growth
+#+manifold-date: 2026-09-19
+
+* So You Want to Start a YouTube Channel... (vidIQ)
+
+** The "Is It Too Late?" Paradox
+   - Delaying the start only increases hesitation as the barrier to entry seems larger over time.
+   - The platform continues to grow, meaning the best time to start is immediate action rather than waiting for ideal conditions.
+
+** Overcoming Resource Excuses
+   - *Hardware Limitations:* Most smartphones provide sufficient video, audio, and upload capabilities to begin immediately.
+   - *Budget Constraints:* High-end cameras, lighting, and editing rigs are unnecessary for starting out; initial focus should be on content and output.
+
+** Platform Discovery & Realistic Timelines
+   - Starting a channel is easier than ever, but gaining discovery requires consistent effort and patience due to high upload volumes.
+   - Channel growth is a multi-year effort built on thousands of incremental decisions, rather than a single viral video.
+
+** Action Over Perfection
+   - Avoid overanalyzing initial steps like niche selection, complex thumbnail strategies, or perfect scripting on day one.
+   - Focus first on building the habit of pressing record and publishing content to overcome the initial friction of starting.

@@ -1,0 +1,21 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 1-16
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Identity & Branding System
+** Parent Brand — [Name]
+** Brand Architecture & Sub-Brands
+** [Name] Media
+** [Name] Studio
+** [Name] Agency
+** [Name] Tech
+** [Name] Ink
+** [Name] Academy
+** Brand Voice Framework
+** Text-First Visual Identity
+** Logo & Visual System Per Sub-Brand
+** Color Palette System
+** Typography (Primary Brand Asset)
+** Brand Guidelines Document
+** Trademark Registration (International)

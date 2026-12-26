@@ -1,0 +1,12 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 44-50
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Automation Core
+** Self-Hosting n8n
+** Webhook & API Integrations
+** Reusable Workflow Templates Per Sub-Brand
+** Multi-Client Trigger Strategy
+** Multi-Language Content Pipelines
+** Automation Audit Logs (Legal Coverage)

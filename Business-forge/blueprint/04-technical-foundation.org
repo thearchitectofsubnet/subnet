@@ -1,0 +1,12 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 36-42
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Technical Foundation
+** OS & Environment
+** Self-Hosted Infrastructure
+** Password & Secrets Management
+** Multi-Client File & Asset Storage
+** Multi-Language Asset Organization
+** Data Privacy Compliance (GDPR & International)

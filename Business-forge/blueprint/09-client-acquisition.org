@@ -1,0 +1,13 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 80-87
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Client Acquisition System
+** Self-Hosted Multi-Client CRM
+** Auto Proposals & Invoicing
+** Auto-Generated Contracts Per Niche Per Country
+** Automated Outreach Campaigns
+** Multilingual Outreach
+** Branded Proposal Templates Per Sub-Brand
+** Anti-Spam Compliance Per Region

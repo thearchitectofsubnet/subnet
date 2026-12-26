@@ -1,0 +1,20 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 264-278
+#+manifold-stage: research/youtube/shorts
+#+manifold-date: 2026-09-19
+
+* Why Your Shorts Get Views But Your Long-Form Gets Ignored
+
+** Core Concept
+   - The primary gap between high Short views and stagnant long-form views is a lack of channel cohesion across formats.
+   - When Shorts and long-form videos look, sound, or function like two unrelated products under the same creator name, viewers fail to make the transition.
+
+** The Three Pillars of Format Cohesion
+   - Voice and Personality Cohesion :: Maintain consistent tone, energy, and delivery style across both formats to prevent "persona disconnect" when a Short viewer transitions to long-form.
+   - World and Universe Cohesion :: Standardize recurring visual elements, set environments, framing, color schemes, or thumbnail aesthetics so viewers instantaneously recognize the brand in either feed.
+   - Subject and Authority Cohesion :: Preserve a unified angle or perspective (e.g., "science as detective work") rather than changing core approaches across short and long formats.
+
+** Practical Optimization & Alignment
+   - Channel Litmus Test :: Compare recent Shorts side-by-side with recent long-form uploads to evaluate whether a new viewer would recognize them as originating from the same creator.
+   - Thumbnail & Intro Alignment :: Ensure long-form thumbnails visually mirror the energy of successful Shorts, and retain strong initial momentum in long-form intros before slowing down.
+   - Mindset Differentiation :: Treat Shorts as high-energy "snacks" for passive scrolling and long-form content as "meals" for intentional engagement, while using native tools (such as related-video links) to connect the two.

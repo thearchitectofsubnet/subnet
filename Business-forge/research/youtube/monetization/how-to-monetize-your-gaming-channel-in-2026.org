@@ -1,0 +1,40 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 452-486
+#+manifold-stage: research/youtube/monetization
+#+manifold-date: 2026-09-19
+
+* How to Monetize Your Gaming Channel in 2026
+
+** Core Concept
+   - Gaming channels face notoriously low ad CPMs ($1.40–$4.55 per 1,000 views) compared to niches like finance [00:00:00, 00:03:14]. Creators overcome this bottleneck by building a multi-stream monetization system rather than relying strictly on AdSense [00:00:55].
+
+** The Monetization Ecosystem
+
+*** 1. The Two-Tier YouTube Partner Program
+    - *Starter Pack (500 subs, 3k watch hours / 3M Shorts views):* Unlocks fan funding (Super Chats, Super Stickers, Super Thanks), channel memberships, and YouTube Shopping [00:01:29, 00:01:40].
+    - *Pro Pack (1,000 subs, 4k watch hours / 10M Shorts views):* Unlocks 55% AdSense revenue share and YouTube Premium payouts [00:02:38, 00:02:43].
+
+*** 2. External Affiliate Marketing (Day-One Revenue)
+    - *Setup:* Requires zero subscribers (only Advanced Features enabled) to insert affiliate links into descriptions [00:04:12].
+    - *Strategy:* Focus on gear, hardware, and games relevant to the viewer (e.g., keyboards, GPUs, game keys) rather than streamer equipment [00:04:28, 00:05:28].
+    - *Tactics:* Prioritize cookie duration over high commission percentages [00:08:03]. Place links at the top of descriptions and pinned comments [00:08:20].
+
+*** 3. YouTube Shopping (In-House Affiliates)
+    - *Benefits:* Higher median commission rates (~15%), native product tags directly below videos or on Shorts, and payouts processed straight through AdSense [00:08:52, 00:09:05].
+    - *Requirements:* Belongs to the YouTube Partner Program and operates in eligible regions [00:09:27].
+
+*** 4. Fan Funding & Recurring Memberships
+    - *Super Chats:* Live-stream interaction tool where viewers pay to pin messages during key moments [00:11:23, 00:11:45].
+    - *Memberships:* Recurring monthly support (e.g., $5/month) offering perks like Discord access, exclusive game servers, or badge icons [00:12:07, 00:12:12]. 100 members generate ~$350/month after YouTube's cut [00:12:43].
+
+*** 5. Micro-Influencer Sponsorships
+    - *Brand Shift:* 86% of brands prefer micro-influencers (<100k subs) due to higher engagement rates (8–12% vs. ~1% for mega channels) [00:15:23, 00:15:38].
+    - *Pricing Benchmarks:*
+      - 1,000–10,000 subs: $50–$300 per video [00:16:08].
+      - 10,000–50,000 subs: $500–$2,000 per video [00:16:15].
+      - 50,000–250,000 subs: $2,000–$5,000+ per video [00:16:21].
+    - *Key Tool:* Prepare a 1–2 page media kit outlining audience demographics, engagement, and top video metrics [00:16:54].
+
+*** 6. Content Repurposing ("Double Dipping")
+    - *Strategy:* Stream simultaneously across multiple platforms (YouTube, Twitch, Kick, TikTok) or edit long-form live streams into cut-down VODs [00:18:09, 00:18:37].
+    - *Caution:* Only implement once your primary YouTube workflow is fully established, as split focus can dilute growth on individual algorithms [00:18:53, 00:19:53].

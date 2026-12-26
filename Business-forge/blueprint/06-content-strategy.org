@@ -1,0 +1,13 @@
+#+manifold-source: ../0.starting-template.org
+#+manifold-lines: 52-59
+#+manifold-stage: blueprint
+#+manifold-date: 2026-09-19
+
+* Content Strategy
+** Platform Selection Per Niche Per Region
+** Text-First Content Pillars Per Niche
+** Text-Based Video Strategy
+** Text Overlay & Caption Standards
+** Auto-Scheduled Posting Per Account Per Timezone
+** Brand Voice Applied Per Platform Per Language
+** Platform Terms of Service Compliance
