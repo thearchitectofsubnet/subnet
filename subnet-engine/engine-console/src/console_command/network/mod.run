@@ -1,0 +1,29 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/console_command/network/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_command/network/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+#[cfg(feature = "_command__network")]
+mod http;
+#[cfg(feature = "_command__network")]
+mod port;
+#[cfg(feature = "_command__network")]
+pub mod tls;
+mod url;
+#[cfg(feature = "_command__network")]
+mod version_check;
+
+#[cfg(feature = "_command__network")]
+pub use self::http::*;
+pub use self::url::*;
+
+#[cfg(feature = "_command__network")]
+pub use port::Port;
+
+#[cfg(feature = "_command__network")]
+pub use version_check::VersionCheck;
+code end

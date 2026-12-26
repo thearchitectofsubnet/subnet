@@ -1,3 +1,6 @@
+#[path = "src/shell_jump/cmd/cmd.rs"]
+mod cmd;
+
 mod b_console_cmd_extra {
 #![allow(clippy::unwrap_used, reason = "unwrap is fine in build scripts")]
 
@@ -20,8 +23,31 @@ prepare_html_themes();
 }
 
 fn prepare_html_themes() {
-#[path = "src/console_cmd_extra/extra/formats/to/html/theme.rs"]
-mod theme;
+mod theme {
+#[derive(serde::Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct HtmlTheme {
+pub name: String,
+pub black: String,
+pub red: String,
+pub green: String,
+pub yellow: String,
+pub blue: String,
+pub purple: String,
+pub cyan: String,
+pub white: String,
+pub bright_black: String,
+pub bright_red: String,
+pub bright_green: String,
+pub bright_yellow: String,
+pub bright_blue: String,
+pub bright_purple: String,
+pub bright_cyan: String,
+pub bright_white: String,
+pub background: String,
+pub foreground: String,
+}
+}
 
 #[derive(Deserialize, Debug)]
 pub struct HtmlThemes {
@@ -210,8 +236,6 @@ build_man_page().expect("Failed to generate man page.");
 }
 
 mod b_directory_jump {
-#[path = "src/shell_jump/cmd/cmd.rs"]
-mod cmd;
 
 use std::{env, io};
 
@@ -219,7 +243,7 @@ use clap::CommandFactory as _;
 use clap_complete::shells::{Bash, Elvish, Fish, PowerShell, Zsh};
 use clap_complete_fig::Fig;
 use clap_complete_nushell::Nushell;
-use cmd::Cmd;
+use crate::cmd::Cmd;
 
 pub fn run() -> io::Result<()> {
 // Since we are generating completions in the package directory, we need to

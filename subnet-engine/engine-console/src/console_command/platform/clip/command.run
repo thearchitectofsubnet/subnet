@@ -1,0 +1,48 @@
+title start
+kind: default
+name: command (subnet-engine/engine-console/src/console_command/platform/clip/command.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_command/platform/clip/command.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: command.rs
+use crate::_command::_engine::{command_prelude::*, get_full_help};
+
+#[derive(Clone)]
+pub struct ClipCommand;
+
+impl Command for ClipCommand {
+    fn name(&self) -> &str {
+        "clip"
+    }
+
+    fn signature(&self) -> Signature {
+        Signature::build("clip")
+            .input_output_types(vec![(Type::Nothing, Type::Nothing)])
+            .category(Category::System)
+    }
+
+    fn description(&self) -> &str {
+        "Commands for managing the clipboard."
+    }
+
+    fn search_terms(&self) -> Vec<&str> {
+        vec!["copy", "paste", "clipboard"]
+    }
+
+    fn run(
+        &self,
+        engine_state: &EngineState,
+        stack: &mut Stack,
+        call: &Call,
+        _input: PipelineData,
+    ) -> Result<PipelineData, ShellError> {
+        Ok(Value::string(
+            get_full_help(self, engine_state, stack, call.head),
+            call.head,
+        )
+        .into_pipeline_data())
+    }
+}
+code end

@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/errors/shell_error
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bridge.run - converted from bridge.rs
+eval_block_with_input.run - converted from eval_block_with_input.rs
+generic.run - converted from generic.rs
+io.run - converted from io.rs
+job.run - converted from job.rs
+mod.run - converted from mod.rs
+network.run - converted from network.rs
+list end

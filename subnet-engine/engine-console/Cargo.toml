@@ -914,6 +914,7 @@ version = "1.0.47"
 
 [build-dependencies.serde]
 version = "1.0"
+features = ["derive"]
 
 [build-dependencies.serde_json]
 version = "1.0.149"

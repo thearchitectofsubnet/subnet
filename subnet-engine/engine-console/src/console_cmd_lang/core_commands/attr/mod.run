@@ -1,0 +1,27 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod attr_;
+mod category;
+mod complete;
+mod deprecated;
+mod example;
+mod interactive;
+mod search_terms;
+mod structured;
+
+pub use attr_::Attr;
+pub use category::AttrCategory;
+pub use complete::{AttrComplete, AttrCompleteExternal};
+pub use deprecated::AttrDeprecated;
+pub use example::AttrExample;
+pub use interactive::AttrInteractive;
+pub use search_terms::AttrSearchTerms;
+pub use structured::AttrStructured;
+code end

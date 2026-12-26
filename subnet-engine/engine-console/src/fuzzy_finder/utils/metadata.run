@@ -1,0 +1,25 @@
+title start
+kind: default
+name: metadata (subnet-engine/engine-console/src/fuzzy_finder/utils/metadata.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/fuzzy_finder/utils/metadata.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: metadata.rs
+#[derive(Debug, Clone, PartialEq, Hash, Eq)]
+/// Global application metadata like version and current directory.
+pub struct AppMetadata {
+    pub version: String,
+    pub current_directory: String,
+}
+
+impl AppMetadata {
+    pub fn new(version: String, current_directory: String) -> Self {
+        Self {
+            version,
+            current_directory,
+        }
+    }
+}
+code end

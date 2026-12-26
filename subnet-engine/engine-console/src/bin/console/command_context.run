@@ -1,0 +1,23 @@
+title start
+kind: default
+name: command context (subnet-engine/engine-console/src/bin/console/command_context.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/bin/console/command_context.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: command_context.rs
+use ::::_protocol::engine::EngineState;
+
+pub(crate) fn add_command_context(engine_state: EngineState) -> EngineState {
+    let engine_state = ::::_cmd_lang::add_default_context(engine_state);
+    #[cfg(feature = "plugin")]
+    let engine_state = ::::_cmd_plugin::add_plugin_command_context(engine_state);
+    let engine_state = ::::_command::add__command_context(engine_state);
+    let engine_state = ::::_cmd_extra::add_extra_command_context(engine_state);
+    let engine_state = ::::::add_cli_context(engine_state);
+    let engine_state = ::::_explore::add_explore_context(engine_state);
+    ::::_tui::add_tui_context(engine_state)
+}
+
+code end

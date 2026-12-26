@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_test_support/harness
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+args.run - converted from args.rs
+deps.run - converted from deps.rs
+group.run - converted from group.rs
+mod.run - converted from mod.rs
+test.run - converted from test.rs
+list end

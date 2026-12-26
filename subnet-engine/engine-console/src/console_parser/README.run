@@ -1,0 +1,35 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_parser
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+delimiter_diagnostics.run - converted from delimiter_diagnostics.rs
+deparse.run - converted from deparse.rs
+exportable.run - converted from exportable.rs
+flatten.run - converted from flatten.rs
+known_external.run - converted from known_external.rs
+lex.run - converted from lex.rs
+lex_once.run - converted from lex_once.rs
+lite_parser.run - converted from lite_parser.rs
+parse_alias.run - converted from parse_alias.rs
+parse_bindings.run - converted from parse_bindings.rs
+parse_calls.run - converted from parse_calls.rs
+parse_captures_compile.run - converted from parse_captures_compile.rs
+parse_def.run - converted from parse_def.rs
+parse_expressions.run - converted from parse_expressions.rs
+parse_helpers.run - converted from parse_helpers.rs
+parse_keywords.run - converted from parse_keywords.rs
+parse_literals.run - converted from parse_literals.rs
+parse_module.run - converted from parse_module.rs
+parse_patterns.run - converted from parse_patterns.rs
+parse_pipelines.run - converted from parse_pipelines.rs
+parse_shape_specs.run - converted from parse_shape_specs.rs
+parse_signatures.run - converted from parse_signatures.rs
+parse_source.run - converted from parse_source.rs
+parse_type_alias.run - converted from parse_type_alias.rs
+parser.run - converted from parser.rs
+type_check.run - converted from type_check.rs
+list end

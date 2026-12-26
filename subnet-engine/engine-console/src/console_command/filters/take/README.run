@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/filters/take
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - converted from mod.rs
+take_.run - converted from take_.rs
+take_until.run - converted from take_until.rs
+take_while.run - converted from take_while.rs
+take_while_include.run - converted from take_while_include.rs
+list end

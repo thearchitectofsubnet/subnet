@@ -1,0 +1,19 @@
+title start
+kind: default
+name: exportable (subnet-engine/engine-console/src/console_parser/exportable.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_parser/exportable.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: exportable.rs
+use crate::_parser::_protocol::{DeclId, ModuleId, TypeAliasId, VarId};
+
+/// Symbol that can be exported with its associated name and ID
+pub enum Exportable {
+    Decl { name: Vec<u8>, id: DeclId },
+    Module { name: Vec<u8>, id: ModuleId },
+    VarDecl { name: Vec<u8>, id: VarId },
+    TypeAlias { name: Vec<u8>, id: TypeAliasId },
+}
+code end

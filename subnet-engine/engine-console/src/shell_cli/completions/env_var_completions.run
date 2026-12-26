@@ -1,0 +1,40 @@
+title start
+kind: default
+name: env var completions (subnet-engine/engine-console/src/shell_cli/completions/env_var_completions.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/shell_cli/completions/env_var_completions.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: env_var_completions.rs
+use crate::::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
+use crate::::_protocol::SuggestionKind;
+use reedline::Suggestion;
+
+use super::completion_options::NuMatcher;
+
+pub struct EnvVarCompletion;
+
+impl Completer for EnvVarCompletion {
+    fn fetch(&mut self, ctx: &Context) -> Fetched {
+        let working_set = ctx.working_set;
+        let stack = ctx.stack;
+        let mut matcher = NuMatcher::new(ctx.prefix_str(), ctx.options, true);
+        let current_span = to_reedline_span(ctx.span, ctx.offset);
+
+        for name in stack.get_env_var_names(working_set.permanent_state) {
+            matcher.add_semantic_suggestion(SemanticSuggestion {
+                suggestion: Suggestion {
+                    value: name,
+                    span: current_span,
+                    description: None,
+                    ..Suggestion::default()
+                },
+                kind: Some(SuggestionKind::Value(crate::::_protocol::Type::String)),
+            });
+        }
+
+        Fetched::answering(matcher.suggestion_results())
+    }
+}
+code end

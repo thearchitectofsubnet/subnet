@@ -1,0 +1,29 @@
+title start
+kind: default
+name: cell path types (subnet-engine/engine-console/src/console_experimental/options/cell_path_types.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_experimental/options/cell_path_types.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: cell_path_types.rs
+use crate::_experimental::*;
+
+/// Enable type inferencing on "full cell path" expressions which are all typed as `any` if
+/// disabled. Inferred types are stored on internal AST, which are helpful for some downstream
+/// tasks such as -lsp inlay hints.
+/// As a side effect, some previously allowed operations may get rejected with type-mismatch parsing errors.
+pub static CELL_PATH_TYPES: ExperimentalOption = ExperimentalOption::new(&CellPathTypes);
+
+struct CellPathTypes;
+
+impl ExperimentalOptionMarker for CellPathTypes {
+    const IDENTIFIER: &'static str = "cell-path-types";
+    const DESCRIPTION: &'static str = "\
+        Enforce type inferencing of cell paths at parse time. \
+        It might result in degraded performance.";
+    const STATUS: Status = Status::OptIn;
+    const SINCE: Version = (0, 111, 1);
+    const ISSUE: u32 = 17683;
+}
+code end

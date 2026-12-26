@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/shell_common
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+command.run - converted from command.rs
+lscolor.run - converted from lscolor.rs
+mod.run - converted from mod.rs
+string.run - converted from string.rs
+table.run - converted from table.rs
+value.run - converted from value.rs
+list end

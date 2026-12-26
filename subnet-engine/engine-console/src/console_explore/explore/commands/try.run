@@ -1,0 +1,65 @@
+title start
+kind: default
+name: try (subnet-engine/engine-console/src/console_explore/explore/commands/try.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_explore/explore/commands/try.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: try.rs
+use super::super::views::{TryView, ViewConfig};
+use super::ViewCommand;
+use anyhow::Result;
+use crate::_explore::_protocol::{
+    Value,
+    engine::{EngineState, Stack},
+};
+
+#[derive(Debug, Default, Clone)]
+pub struct TryCmd {
+    command: String,
+}
+
+impl TryCmd {
+    pub fn new() -> Self {
+        Self {
+            command: String::new(),
+        }
+    }
+
+    pub const NAME: &'static str = "try";
+}
+
+impl ViewCommand for TryCmd {
+    type View = TryView;
+
+    fn name(&self) -> &'static str {
+        Self::NAME
+    }
+
+    fn description(&self) -> &'static str {
+        ""
+    }
+
+    fn parse(&mut self, args: &str) -> Result<()> {
+        args.trim().clone_into(&mut self.command);
+
+        Ok(())
+    }
+
+    fn spawn(
+        &mut self,
+        engine_state: &EngineState,
+        stack: &mut Stack,
+        value: Option<Value>,
+        config: &ViewConfig,
+    ) -> Result<Self::View> {
+        let value = value.unwrap_or_default();
+        let mut view = TryView::new(value, config.explore_config.clone());
+        view.init(self.command.clone());
+        view.try_run(engine_state, stack)?;
+
+        Ok(view)
+    }
+}
+code end

@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/filters
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+each_while.run - converted from each_while.rs
+mod.run - converted from mod.rs
+rotate.run - converted from rotate.rs
+update_cells.run - converted from update_cells.rs
+list end

@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_jump/import
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+atuin.run - converted from atuin.rs
+autojump.run - converted from autojump.rs
+fasd.run - converted from fasd.rs
+z.run - converted from z.rs
+z_lua.run - converted from z_lua.rs
+zsh_z.run - converted from zsh_z.rs
+list end

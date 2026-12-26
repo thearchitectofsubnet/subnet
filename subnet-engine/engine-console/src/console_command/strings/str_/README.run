@@ -1,0 +1,23 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/str_
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+contains.run - converted from contains.rs
+distance.run - converted from distance.rs
+ends_with.run - converted from ends_with.rs
+escape_regex.run - converted from escape_regex.rs
+expand.run - converted from expand.rs
+index_of.run - converted from index_of.rs
+join.run - converted from join.rs
+length.run - converted from length.rs
+mod.run - converted from mod.rs
+replace.run - converted from replace.rs
+reverse.run - converted from reverse.rs
+starts_with.run - converted from starts_with.rs
+stats.run - converted from stats.rs
+substring.run - converted from substring.rs
+list end

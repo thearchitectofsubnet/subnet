@@ -1,0 +1,65 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+command.run - converted from command.rs
+command_context.run - converted from command_context.rs
+config_files.run - converted from config_files.rs
+console_ai_client.run - converted from console_ai_client.rs
+console_cmd_base.run - converted from console_cmd_base.rs
+console_cmd_extra.run - converted from console_cmd_extra.rs
+console_cmd_lang.run - converted from console_cmd_lang.rs
+console_cmd_plugin.run - converted from console_cmd_plugin.rs
+console_color_config.run - converted from console_color_config.rs
+console_command.run - converted from console_command.rs
+console_config.run - converted from console_config.rs
+console_ctl.run - converted from console_ctl.rs
+console_dap.run - converted from console_dap.rs
+console_engine.run - converted from console_engine.rs
+console_experimental.run - converted from console_experimental.rs
+console_explore.run - converted from console_explore.rs
+console_heavy_utils.run - converted from console_heavy_utils.rs
+console_lsp.run - converted from console_lsp.rs
+console_mcp.run - converted from console_mcp.rs
+console_nuon.run - converted from console_nuon.rs
+console_orchestrator.run - converted from console_orchestrator.rs
+console_parser.run - converted from console_parser.rs
+console_plugin.run - converted from console_plugin.rs
+console_plugin_core.run - converted from console_plugin_core.rs
+console_plugin_engine.run - converted from console_plugin_engine.rs
+console_plugin_protocol.run - converted from console_plugin_protocol.rs
+console_plugin_test_support.run - converted from console_plugin_test_support.rs
+console_pretty_hex.run - converted from console_pretty_hex.rs
+console_protocol.run - converted from console_protocol.rs
+console_screen.run - converted from console_screen.rs
+console_std.run - converted from console_std.rs
+console_system.run - converted from console_system.rs
+console_table.run - converted from console_table.rs
+console_term_grid.run - converted from console_term_grid.rs
+console_test_support.run - converted from console_test_support.rs
+console_tui.run - converted from console_tui.rs
+console_utils.run - converted from console_utils.rs
+experimental_options.run - converted from experimental_options.rs
+fuzzy_finder.run - converted from fuzzy_finder.rs
+hjson.run - converted from hjson.rs
+ide.run - converted from ide.rs
+lib.run - converted from lib.rs
+logger.run - converted from logger.rs
+main.run - converted from main.rs
+package_manager.run - converted from package_manager.rs
+package_manager_tui.run - converted from package_manager_tui.rs
+roles.run - converted from roles.rs
+run.run - converted from run.rs
+shell_cli.run - converted from shell_cli.rs
+shell_history.run - converted from shell_history.rs
+shell_history_nucleo_matcher.run - converted from shell_history_nucleo_matcher.rs
+shell_jump.run - converted from shell_jump.rs
+signals.run - converted from signals.rs
+terminal.run - converted from terminal.rs
+testbins.run - converted from testbins.rs
+tui_core.run - converted from tui_core.rs
+list end

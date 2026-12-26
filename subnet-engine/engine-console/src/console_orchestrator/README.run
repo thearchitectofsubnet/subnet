@@ -1,0 +1,29 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_orchestrator
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+approval.run - converted from approval.rs
+audit.run - converted from audit.rs
+backend.run - converted from backend.rs
+bus.run - converted from bus.rs
+cli.run - converted from cli.rs
+contract.run - converted from contract.rs
+discover.run - converted from discover.rs
+error.run - converted from error.rs
+harness.run - converted from harness.rs
+kill.run - converted from kill.rs
+ledger.run - converted from ledger.rs
+loop.run - converted from loop.rs
+mcp.run - converted from mcp.rs
+policy.run - converted from policy.rs
+run.run - converted from run.rs
+session.run - converted from session.rs
+spend.run - converted from spend.rs
+state_root.run - converted from state_root.rs
+store.run - converted from store.rs
+supervisor.run - converted from supervisor.rs
+list end

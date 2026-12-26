@@ -1,0 +1,28 @@
+title start
+kind: default
+name: os info (subnet-engine/engine-console/src/console_system/os_info.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_system/os_info.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: os_info.rs
+pub fn get_os_name() -> &'static str {
+    std::env::consts::OS
+}
+
+pub fn get_os_arch() -> &'static str {
+    std::env::consts::ARCH
+}
+
+pub fn get_os_family() -> &'static str {
+    std::env::consts::FAMILY
+}
+
+pub fn get_kernel_version() -> String {
+    match sysinfo::System::kernel_version() {
+        Some(v) => v,
+        None => "unknown".to_string(),
+    }
+}
+code end

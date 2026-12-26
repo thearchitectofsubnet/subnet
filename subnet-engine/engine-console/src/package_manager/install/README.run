@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/install
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+activate.run - converted from activate.rs
+apply.run - converted from apply.rs
+closure-lock.run - converted from closure-lock.rs
+dev-link.run - converted from dev-link.rs
+generation.run - converted from generation.rs
+install-command.run - converted from install-command.rs
+local-perform.run - converted from local-perform.rs
+profile-flip.run - converted from profile-flip.rs
+profile-gc.run - converted from profile-gc.rs
+profile-holds.run - converted from profile-holds.rs
+list end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/ansi
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ansi_.run - converted from ansi_.rs
+link.run - converted from link.rs
+mod.run - converted from mod.rs
+opt.run - converted from opt.rs
+strip.run - converted from strip.rs
+list end

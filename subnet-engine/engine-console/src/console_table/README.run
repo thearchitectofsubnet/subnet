@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_table
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+common.run - converted from common.rs
+table.run - converted from table.rs
+table_theme.run - converted from table_theme.rs
+unstructured_table.run - converted from unstructured_table.rs
+util.run - converted from util.rs
+list end

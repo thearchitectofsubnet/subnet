@@ -1,0 +1,31 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/console_command/help/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_command/help/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod help_;
+mod help_aliases;
+mod help_commands;
+mod help_escapes;
+mod help_externs;
+mod help_modules;
+mod help_operators;
+mod help_pipe_and_redirect;
+
+pub use help_::Help;
+pub use help_aliases::HelpAliases;
+pub use help_commands::HelpCommands;
+pub use help_escapes::HelpEscapes;
+pub use help_externs::HelpExterns;
+pub use help_modules::HelpModules;
+pub use help_operators::HelpOperators;
+pub use help_pipe_and_redirect::HelpPipeAndRedirect;
+
+pub(crate) use help_aliases::help_aliases;
+pub(crate) use help_commands::help_commands;
+pub(crate) use help_modules::help_modules;
+code end

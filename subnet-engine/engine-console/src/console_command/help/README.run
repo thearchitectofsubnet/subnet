@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/help
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+help_.run - converted from help_.rs
+help_aliases.run - converted from help_aliases.rs
+help_commands.run - converted from help_commands.rs
+help_escapes.run - converted from help_escapes.rs
+help_externs.run - converted from help_externs.rs
+help_modules.run - converted from help_modules.rs
+help_operators.run - converted from help_operators.rs
+help_pipe_and_redirect.run - converted from help_pipe_and_redirect.rs
+mod.run - converted from mod.rs
+list end

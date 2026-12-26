@@ -1,0 +1,43 @@
+title start
+kind: default
+name: take while include (subnet-engine/engine-console/src/console_command/filters/take/take_while_include.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_command/filters/take/take_while_include.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: take_while_include.rs
+pub(super) fn take_while_include_n<T>(
+    iter: impl IntoIterator<Item = T>,
+    mut predicate: impl FnMut(&T) -> bool,
+    mut n: usize,
+) -> impl Iterator<Item = T> {
+    let mut done = false;
+    let mut peekable = iter.into_iter().peekable();
+
+    std::iter::from_fn(move || {
+        match (done, n) {
+            (true, 0) => None,
+            (true, _) => {
+                n -= 1;
+                peekable.next()
+            }
+            (false, _) => {
+                match peekable.next_if(&mut predicate) {
+                    Some(e) => Some(e),
+                    None => {
+                        done = true;
+                        // very unlikely to be false, just in case
+                        if n > 0 {
+                            n -= 1;
+                            peekable.next()
+                        } else {
+                            None
+                        }
+                    }
+                }
+            }
+        }
+    })
+}
+code end

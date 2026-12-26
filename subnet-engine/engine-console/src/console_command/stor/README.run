@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/stor
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+create.run - converted from create.rs
+delete.run - converted from delete.rs
+export.run - converted from export.rs
+import.run - converted from import.rs
+insert.run - converted from insert.rs
+mod.run - converted from mod.rs
+open.run - converted from open.rs
+reset.run - converted from reset.rs
+stor_.run - converted from stor_.rs
+update.run - converted from update.rs
+list end

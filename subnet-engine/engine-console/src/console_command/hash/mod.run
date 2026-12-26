@@ -1,0 +1,20 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/console_command/hash/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_command/hash/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod generic_digest;
+mod hash_;
+mod md5;
+mod sha256;
+mod sha512;
+
+pub use self::hash_::Hash;
+pub use self::md5::HashMd5;
+pub use self::sha256::HashSha256;
+pub use self::sha512::HashSha512;
+code end

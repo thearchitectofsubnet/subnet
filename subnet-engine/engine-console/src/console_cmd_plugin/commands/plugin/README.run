@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+add.run - converted from add.rs
+list.run - converted from list.rs
+mod.run - converted from mod.rs
+rm.run - converted from rm.rs
+stop.run - converted from stop.rs
+use_.run - converted from use_.rs
+list end

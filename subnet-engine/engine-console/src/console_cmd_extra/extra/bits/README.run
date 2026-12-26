@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/bits
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+and.run - converted from and.rs
+bits_.run - converted from bits_.rs
+mod.run - converted from mod.rs
+not.run - converted from not.rs
+or.run - converted from or.rs
+rotate_left.run - converted from rotate_left.rs
+rotate_right.run - converted from rotate_right.rs
+shift_left.run - converted from shift_left.rs
+shift_right.run - converted from shift_right.rs
+xor.run - converted from xor.rs
+list end

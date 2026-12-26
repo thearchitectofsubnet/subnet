@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/system/generate_completions
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+carapace.run - converted from carapace.rs
+completers.run - converted from completers.rs
+fish.run - converted from fish.rs
+help_text.run - converted from help_text.rs
+mod.run - converted from mod.rs
+spec.run - converted from spec.rs
+zsh.run - converted from zsh.rs
+list end

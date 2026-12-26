@@ -1,0 +1,25 @@
+title start
+kind: default
+name: command prelude (subnet-engine/engine-console/src/console_engine/command_prelude.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_engine/command_prelude.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: command_prelude.rs
+#[doc(no_inline)]
+pub use crate::_engine::CallExt;
+
+#[doc(no_inline)]
+pub use crate::_engine::_protocol::{
+    BuiltinCompletion, ByteStream, ByteStreamType, Category, Completion, ErrSpan, Example, Flag,
+    IntoInterruptiblePipelineData, IntoPipelineData, IntoSpanned, IntoValue, Parameter,
+    PipelineData, PositionalArg, Record, ShellError, ShellWarning, Signature, Span, Spanned,
+    SyntaxShape, Type, Value,
+    ast::CellPath,
+    engine::{Call, Command, EngineState, Stack, StateWorkingSet},
+    record,
+    shell_error::{io::*, job::*},
+    test_record,
+};
+code end

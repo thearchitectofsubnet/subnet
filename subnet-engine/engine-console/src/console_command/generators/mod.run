@@ -1,0 +1,21 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/console_command/generators/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_command/generators/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod cal;
+mod generate;
+mod seq;
+mod seq_char;
+mod seq_date;
+
+pub use cal::Cal;
+pub use generate::Generate;
+pub use seq::Seq;
+pub use seq_char::SeqChar;
+pub use seq_date::SeqDate;
+code end

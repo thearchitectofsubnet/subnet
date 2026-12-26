@@ -1,0 +1,29 @@
+title start
+kind: default
+name: console-orchestrator (subnet-engine/engine-console/src/bin/console/bin/console-orchestrator.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/bin/console/bin/console-orchestrator.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: console-orchestrator.rs
+//! The `-orchestrator` binary: the orchestrator's command line,
+//! delivered under the name tools and the MCP registration call. It is a thin
+//! wrapper over the same code ` orchestrator ...` reaches.
+
+use std::process::ExitCode;
+
+fn main() -> ExitCode {
+    let argv: Vec<String> = std::env::args().skip(1).collect();
+    match ::::cli::run(&argv) {
+        Ok(answer) => {
+            print!("{answer}");
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("-orchestrator: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+code end

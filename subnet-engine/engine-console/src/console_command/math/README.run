@@ -1,0 +1,29 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/math
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+abs.run - converted from abs.rs
+avg.run - converted from avg.rs
+cbrt.run - converted from cbrt.rs
+ceil.run - converted from ceil.rs
+floor.run - converted from floor.rs
+log.run - converted from log.rs
+math_.run - converted from math_.rs
+max.run - converted from max.rs
+median.run - converted from median.rs
+min.run - converted from min.rs
+mod.run - converted from mod.rs
+mode.run - converted from mode.rs
+product.run - converted from product.rs
+reducers.run - converted from reducers.rs
+round.run - converted from round.rs
+sqrt.run - converted from sqrt.rs
+stddev.run - converted from stddev.rs
+sum.run - converted from sum.rs
+utils.run - converted from utils.rs
+variance.run - converted from variance.rs
+list end

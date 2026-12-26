@@ -1,0 +1,26 @@
+title start
+kind: default
+name: server (subnet-engine/engine-console/src/bin/shell-history/command/client/server.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/bin/shell-history/command/client/server.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: server.rs
+use eyre::Result;
+
+pub async fn run() -> Result<()> {
+    let dir = _common::utils::data_dir();
+    std::fs::create_dir_all(&dir)?;
+    let db = dir.join("server.db");
+    if !db.exists() {
+        std::fs::File::create(&db)?;
+    }
+    let settings = _server::Settings::embedded(format!(
+        "sqlite://{}",
+        db.display()
+    ));
+    let addr: std::net::SocketAddr = "127.0.0.1:8888".parse()?;
+    _server::launch::<_server_sqlite::Sqlite>(settings, addr).await
+}
+code end

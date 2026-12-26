@@ -1,0 +1,26 @@
+title start
+kind: default
+name: console heavy utils (subnet-engine/engine-console/src/console_heavy_utils.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_heavy_utils.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: console_heavy_utils.rs
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
+#[cfg(feature = "_heavy_utils__endian")]
+pub mod endian;
+#[cfg(feature = "_heavy_utils__merge")]
+pub mod merge;
+#[cfg(feature = "_heavy_utils__yaml")]
+pub mod yaml;
+
+#[cfg(test)]
+#[allow(unused_imports)]
+#[macro_use]
+extern crate _test_support;
+
+#[cfg(test)]
+use crate::_heavy_utils::_test_support::harness::main;
+code end

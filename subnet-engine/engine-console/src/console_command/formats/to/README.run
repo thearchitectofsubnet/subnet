@@ -1,0 +1,25 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/formats/to
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+command.run - converted from command.rs
+csv.run - converted from csv.rs
+delimited.run - converted from delimited.rs
+dotenv.run - converted from dotenv.rs
+json.run - converted from json.rs
+kdl.run - converted from kdl.rs
+md.run - converted from md.rs
+mod.run - converted from mod.rs
+msgpack.run - converted from msgpack.rs
+msgpackz.run - converted from msgpackz.rs
+nuon.run - converted from nuon.rs
+text.run - converted from text.rs
+toml.run - converted from toml.rs
+tsv.run - converted from tsv.rs
+xml.run - converted from xml.rs
+yaml.run - converted from yaml.rs
+list end

@@ -1,0 +1,16 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/console_command/database/values/definitions/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_command/database/values/definitions/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+pub mod db_column;
+pub mod db_constraint;
+pub mod db_foreignkey;
+pub mod db_index;
+pub mod db_row;
+pub mod db_table;
+code end

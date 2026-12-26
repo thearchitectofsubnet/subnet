@@ -1,0 +1,15 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/bin
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+console-orchestrator.run - converted from console-orchestrator.rs
+console-runpm.run - converted from console-runpm.rs
+console.run - converted from console.rs
+directory-jump.run - converted from directory-jump.rs
+runpm.run - converted from runpm.rs
+shell-history.run - converted from shell-history.rs
+list end

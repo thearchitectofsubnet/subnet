@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/machine
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cancel.run - converted from cancel.rs
+cargo-config.run - converted from cargo-config.rs
+directories.run - converted from directories.rs
+events-dir.run - converted from events-dir.rs
+list end

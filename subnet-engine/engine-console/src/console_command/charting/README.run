@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/charting
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+hashable_value.run - converted from hashable_value.rs
+histogram.run - converted from histogram.rs
+mod.run - converted from mod.rs
+list end

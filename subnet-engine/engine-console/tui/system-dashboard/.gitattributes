@@ -1,5 +1,0 @@
-* text=auto eol=lf
-*.rs text diff=rust
-*.toml text
-*.png binary
-Cargo.lock -diff

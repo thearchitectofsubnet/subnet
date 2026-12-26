@@ -1,0 +1,18 @@
+title start
+kind: default
+name: console cmd plugin (subnet-engine/engine-console/src/console_cmd_plugin.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_cmd_plugin.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: console_cmd_plugin.rs
+//! Nushell commands for managing plugins.
+
+mod commands;
+mod default_context;
+mod util;
+
+pub use commands::*;
+pub use default_context::*;
+code end

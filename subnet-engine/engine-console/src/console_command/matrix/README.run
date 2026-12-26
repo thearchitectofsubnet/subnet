@@ -1,0 +1,30 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/matrix
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+add.run - converted from add.rs
+get_col.run - converted from get_col.rs
+get_row.run - converted from get_row.rs
+identity.run - converted from identity.rs
+into_nu.run - converted from into_nu.rs
+map.run - converted from map.rs
+matrix_.run - converted from matrix_.rs
+max.run - converted from max.rs
+mean.run - converted from mean.rs
+mod.run - converted from mod.rs
+multiply.run - converted from multiply.rs
+reduce.run - converted from reduce.rs
+reshape.run - converted from reshape.rs
+scale.run - converted from scale.rs
+set_col.run - converted from set_col.rs
+set_row.run - converted from set_row.rs
+subtract.run - converted from subtract.rs
+sum.run - converted from sum.rs
+transpose.run - converted from transpose.rs
+value.run - converted from value.rs
+zeros.run - converted from zeros.rs
+list end

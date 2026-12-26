@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/strings/str_/case
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+camel_case.run - converted from camel_case.rs
+kebab_case.run - converted from kebab_case.rs
+mod.run - converted from mod.rs
+pascal_case.run - converted from pascal_case.rs
+screaming_snake_case.run - converted from screaming_snake_case.rs
+snake_case.run - converted from snake_case.rs
+str_.run - converted from str_.rs
+title_case.run - converted from title_case.rs
+list end

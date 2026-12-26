@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/filters/merge
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+deep.run - converted from deep.rs
+merge_.run - converted from merge_.rs
+mod.run - converted from mod.rs
+list end

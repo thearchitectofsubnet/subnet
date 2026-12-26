@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/bin/runpm/process
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cancel-wait.run - converted from cancel-wait.rs
+drain.run - converted from drain.rs
+kill-tree.run - converted from kill-tree.rs
+progress.run - converted from progress.rs
+run.run - converted from run.rs
+spawn.run - converted from spawn.rs
+status-fifo.run - converted from status-fifo.rs
+list end

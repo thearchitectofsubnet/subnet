@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_jump/db
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+dir.run - converted from dir.rs
+mod.run - converted from mod.rs
+stream.run - converted from stream.rs
+list end

@@ -1,0 +1,18 @@
+title start
+kind: default
+name: mod (subnet-engine/engine-console/src/console_test_support/net/mod.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_test_support/net/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+// The `gatekeeper` crate right now only supports unix.
+// So we only expose this proxy for unix right now.
+
+#[cfg(unix)]
+pub mod proxy;
+
+#[cfg(unix)]
+pub use gatekeeper::Address;
+code end
