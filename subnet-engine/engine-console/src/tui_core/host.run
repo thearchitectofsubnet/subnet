@@ -95,10 +95,65 @@ pub trait Checkpointable {
 }
 
 /// Lifecycle hooks the host calls around mount/unmount/resume.
-/// Defaults do nothing: a screen opts in per hook.
+/// Defaults do nothing: a screen opts in per hook. `draw`,
+/// `handle_key` (return true to quit) and `tick` (per-frame refresh
+/// before draw) give the runner everything a hosted screen needs;
+/// defaults keep checkpoint-only screens (dotfiles manager)
+/// compiling unchanged.
 pub trait HostedScreen: Checkpointable {
     fn on_mount(&mut self) {}
     fn on_unmount(&mut self) {}
     fn on_resume(&mut self) {}
+    fn draw(&mut self, _frame: &mut ratatui::Frame) {}
+    fn handle_key(&mut self, _key: crossterm::event::KeyEvent) -> bool {
+        false
+    }
+    fn tick(&mut self) {}
+}
+
+/// Poll cadence of the hosted runner: keys wake it instantly, ticks
+/// refresh screens like the PM install progress view at this rate.
+pub const HOST_POLL_MS: u64 = 500;
+
+/// Sole-owner loop: the host owns the terminal, mount/unmount and
+/// input dispatch; the screen only draws, ticks and handles keys.
+pub fn run_hosted<S: HostedScreen>(screen: &mut S) -> std::io::Result<()> {
+    let mut term = ratatui::init();
+    screen.on_mount();
+    let result = loop {
+        screen.tick();
+        if let Err(error) = term.draw(|f| screen.draw(f)) {
+            break Err(error);
+        }
+        let mut quit = false;
+        match crossterm::event::poll(std::time::Duration::from_millis(HOST_POLL_MS)) {
+            Ok(true) => {
+                if let Ok(crossterm::event::Event::Key(key)) = crossterm::event::read() {
+                    if key.kind == crossterm::event::KeyEventKind::Press {
+                        quit = screen.handle_key(key);
+                    }
+                }
+            }
+            Ok(false) => {}
+            Err(error) => break Err(error),
+        }
+        if quit {
+            break Ok(());
+        }
+    };
+    screen.on_unmount();
+    ratatui::restore();
+    result
+}
+
+/// Checkpoint a screen into its portable blob.
+pub fn checkpoint_of<S: Checkpointable>(screen: &S) -> Checkpoint {
+    screen.checkpoint()
+}
+
+/// Run a screen after restoring a checkpoint blob (screen+version gated).
+pub fn run_hosted_from<S: HostedScreen>(screen: &mut S, checkpoint: &Checkpoint) -> Result<(), String> {
+    screen.restore_checked(checkpoint)?;
+    run_hosted(screen).map_err(|error| error.to_string())
 }
 code end

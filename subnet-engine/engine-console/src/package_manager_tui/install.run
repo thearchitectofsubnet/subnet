@@ -157,54 +157,113 @@ fn draw(
     f.render_widget(BoxFrame::lines(&title, log).view(text), b);
 }
 
-pub fn run(work: &str) {
-    let work = PathBuf::from(work);
-    let names = names();
-    let mut term = ratatui::init();
-    let mut sel = 0usize;
-    let mut follow = true;
-    loop {
+/// Hosted install-progress screen (Step 3 first hosted screen): the
+/// host checkpoints work dir + selection + follow mode; rows are
+/// rebuilt every tick from the work dir.
+pub struct ProgressScreen {
+    work: PathBuf,
+    names: Vec<String>,
+    rows: Vec<Row>,
+    all: (String, u64),
+    sel: usize,
+    follow: bool,
+}
+
+impl ProgressScreen {
+    pub fn new(work: &str) -> Self {
+        Self {
+            work: PathBuf::from(work),
+            names: names(),
+            rows: Vec::new(),
+            all: (String::new(), 0),
+            sel: 0,
+            follow: true,
+        }
+    }
+}
+
+impl crate::tui_core::host::Checkpointable for ProgressScreen {
+    const SCREEN: &'static str = "pm-progress";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({
+                "work": self.work.to_string_lossy(),
+                "sel": self.sel,
+                "follow": self.follow,
+            }),
+        )
+    }
+
+    fn restore(&mut self, state: &serde_json::Value) {
+        if let Some(work) = state.get("work").and_then(|v| v.as_str()) {
+            if !work.is_empty() {
+                let work = PathBuf::from(work);
+                if work != self.work {
+                    self.work = work;
+                    self.names = names();
+                }
+            }
+        }
+        self.sel = state.get("sel").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+        self.follow = state.get("follow").and_then(|v| v.as_bool()).unwrap_or(true);
+    }
+}
+
+impl crate::tui_core::host::HostedScreen for ProgressScreen {
+    fn tick(&mut self) {
         theme::reload();
-        let rows: Vec<Row> = names
+        self.rows = self
+            .names
             .iter()
             .map(|n| {
-                let (state, secs) = status(&work, n);
+                let (state, secs) = status(&self.work, n);
                 Row { name: n.clone(), state, secs }
             })
             .collect();
-        let all = status(&work, "_all");
-        if follow {
-            let mut at = rows.iter().position(|r| r.state == "building");
-            if at.is_none() && all.0 == "done" {
-                at = rows.iter().position(|r| r.state == "failed");
+        self.all = status(&self.work, "_all");
+        if self.follow {
+            let mut at = self.rows.iter().position(|r| r.state == "building");
+            if at.is_none() && self.all.0 == "done" {
+                at = self.rows.iter().position(|r| r.state == "failed");
             }
-            sel = at.unwrap_or(sel);
-        }
-        let _ = term.draw(|f| draw(f, &work, &rows, sel, &all));
-        if !event::poll(Duration::from_millis(500)).unwrap_or(false) {
-            continue;
-        }
-        if let Ok(Event::Key(k)) = event::read() {
-            if k.kind != KeyEventKind::Press {
-                continue;
-            }
-            let ctrl = k.modifiers.contains(KeyModifiers::CONTROL);
-            match k.code {
-                KeyCode::Char('q') => break,
-                KeyCode::Char('c') if ctrl => break,
-                KeyCode::Char('f') => follow = true,
-                KeyCode::Char('j') | KeyCode::Down => {
-                    follow = false;
-                    sel = (sel + 1).min(rows.len().saturating_sub(1));
-                }
-                KeyCode::Char('k') | KeyCode::Up => {
-                    follow = false;
-                    sel = sel.saturating_sub(1);
-                }
-                _ => {}
-            }
+            self.sel = at.unwrap_or(self.sel);
         }
     }
-    ratatui::restore();
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        draw(frame, &self.work, &self.rows, self.sel, &self.all);
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        let ctrl = key.modifiers.contains(KeyModifiers::CONTROL);
+        match key.code {
+            KeyCode::Char('q') => true,
+            KeyCode::Char('c') if ctrl => true,
+            KeyCode::Char('f') => {
+                self.follow = true;
+                false
+            }
+            KeyCode::Char('j') | KeyCode::Down => {
+                self.follow = false;
+                self.sel = (self.sel + 1).min(self.rows.len().saturating_sub(1));
+                false
+            }
+            KeyCode::Char('k') | KeyCode::Up => {
+                self.follow = false;
+                self.sel = self.sel.saturating_sub(1);
+                false
+            }
+            _ => false,
+        }
+    }
+}
+
+pub fn run(work: &str) {
+    let mut screen = ProgressScreen::new(work);
+    let _ = crate::tui_core::host::run_hosted(&mut screen);
 }
 code end
