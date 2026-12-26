@@ -43,6 +43,10 @@ path = "src/bin/console-orchestrator.rs"
 name = "dotfiles-manager"
 path = "src/bin/dotfiles-manager.rs"
 
+[[bin]]
+name = "git-tui"
+path = "src/bin/git-tui.rs"
+
 [features]
 shell_cli__plugin = []
 shell_cli__system-clipboard = ["reedline/system_clipboard"]
@@ -293,6 +297,10 @@ version = "0.3"
 [dependencies.fuzzy-matcher]
 version = "0.3.7"
 
+[dependencies.garde]
+version = "0.23.0"
+features = ["derive", "regex"]
+
 [dependencies.getrandom]
 version = "0.4.2"
 
@@ -317,6 +325,14 @@ version = "2.3.0"
 [dependencies.hyper-util]
 version = "0.1"
 features = ["tokio", "server-auto", "service"]
+
+[dependencies.icy_sixel]
+version = "0.5"
+
+[dependencies.image]
+version = "0.25.10"
+default-features = false
+features = ["gif", "jpeg", "png", "webp"]
 
 [dependencies.indexmap]
 version = "2.14.1"
@@ -349,6 +365,9 @@ features = ["v1"]
 
 [dependencies.kitest]
 version = "0.6.0"
+
+[dependencies.laurier]
+version = "0.3.0"
 
 [dependencies.lazy-regex]
 version = "3.4"
@@ -393,6 +412,9 @@ version = "0.5.0"
 version = "0.97.0"
 features = ["proposed"]
 
+[dependencies.md-5]
+version = "0.11"
+
 [dependencies.md5]
 version = "0.11.0"
 package = "md-5"
@@ -431,6 +453,10 @@ features = ["fzf-v2"]
 version = "0.7.0"
 default-features = false
 
+[dependencies.notify-debouncer-mini]
+version = "0.7.0"
+default-features = false
+
 [dependencies.nu-ansi-term]
 version = "0.50.3"
 
@@ -445,6 +471,9 @@ version = "0.2"
 
 [dependencies.oem_cp]
 version = "2.1.2"
+
+[dependencies.once_cell]
+version = "1.21.4"
 
 [dependencies.open]
 version = "5.4.2"
@@ -471,8 +500,15 @@ version = "0.2"
 [dependencies.percent-encoding]
 version = "2"
 
+[dependencies.portable-pty]
+version = "0.9"
+
 [dependencies.print-positions]
 version = "0.6"
+
+[dependencies.pulldown-cmark]
+version = "0.13"
+default-features = false
 
 [dependencies.pure-rust-locales]
 version = "0.8"
@@ -499,6 +535,18 @@ features = ["bashisms"]
 
 [dependencies.glab-tui-crate]
 path = "tui/glab-tui"
+
+[dependencies.reqwest]
+version = "0.12"
+default-features = false
+features = ["blocking", "rustls-tls", "http2"]
+
+[dependencies.resvg]
+version = "0.50"
+default-features = false
+
+[dependencies.smart-default]
+version = "0.7.1"
 
 [dependencies.style-engine]
 path = "core/style-engine"
@@ -619,6 +667,9 @@ version = "4"
 default-features = false
 features = ["kv-surrealkv"]
 
+[dependencies.syntect]
+version = "5"
+
 [dependencies.sys-locale]
 version = "0.3"
 
@@ -672,11 +723,22 @@ version = "0.2"
 version = "0.3.22"
 features = ["ansi", "env-filter", "fmt", "json", "registry"]
 
+[dependencies.tui-input]
+version = "0.15.3"
+
 [dependencies.tui-tree-widget]
 version = "0.24"
 
+[dependencies.two-face]
+version = "0.5.1"
+default-features = false
+features = ["syntect-fancy"]
+
 [dependencies.typetag]
 version = "0.2"
+
+[dependencies.umbra]
+version = "0.6.0"
 
 [dependencies.unicase]
 version = "2.9.0"
@@ -723,6 +785,9 @@ features = ["serde", "v1", "v3", "v4", "v5", "v7"]
 
 [dependencies.v_htmlescape]
 version = "0.17.0"
+
+[dependencies.vt100]
+version = "0.18"
 
 [dependencies.walkdir]
 version = "2.5"
@@ -952,4 +1017,14 @@ path = "cli/console/patches/fff-notify-debouncer-full"
 [patch.crates-io.shadow-rs]
 path = "cli/console/patches/shadow-rs"
 
+
+
+[dev-dependencies.dircpy]
+version = "0.3.20"
+
+[dev-dependencies.rstest]
+version = "0.28.0"
+
+[dev-dependencies.text-to-png]
+version = "0.3.0"
 

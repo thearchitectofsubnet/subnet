@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/git_tui/git
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+actions.run - converted from actions.rs
+blame.run - converted from blame.rs
+cache.run - converted from cache.rs
+conflict.run - converted from conflict.rs
+diff.run - converted from diff.rs
+mod.run - converted from mod.rs
+rebase.run - converted from rebase.rs
+status.run - converted from status.rs
+list end

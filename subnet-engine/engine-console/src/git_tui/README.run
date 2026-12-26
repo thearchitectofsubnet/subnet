@@ -1,0 +1,41 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/tui/git-tui/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+app.run - converted from app.rs
+avatar.run - converted from avatar.rs
+brand.run - converted from brand.rs
+check.run - converted from check.rs
+ci_monitor.run - converted from ci_monitor.rs
+color.run - converted from color.rs
+config.run - converted from config.rs
+dir_input.run - converted from dir_input.rs
+event.run - converted from event.rs
+external.run - converted from external.rs
+github_auth.run - converted from github_auth.rs
+graph.run - converted from graph.rs
+highlight.run - converted from highlight.rs
+keybind.run - converted from keybind.rs
+lib.run - converted from lib.rs
+log.run - converted from log.rs
+main.run - converted from main.rs
+panic_guard.run - converted from panic_guard.rs
+paths.run - converted from paths.rs
+popup.run - converted from popup.rs
+protocol.run - converted from protocol.rs
+recents.run - converted from recents.rs
+run_style.run - converted from run_style.rs
+selection.run - converted from selection.rs
+term_probe.run - converted from term_probe.rs
+text_edit.run - converted from text_edit.rs
+text_fit.run - converted from text_fit.rs
+themes.run - converted from themes.rs
+view.run - converted from view.rs
+watcher.run - converted from watcher.rs
+why.run - converted from why.rs
+widget.run - converted from widget.rs
+list end
