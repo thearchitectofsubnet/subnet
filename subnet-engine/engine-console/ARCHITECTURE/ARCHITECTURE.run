@@ -34,11 +34,15 @@ Never break: the layout
 title end
 paragraph start
 name: paragraph-four-dirs
-engine-console holds six dirs: core/ (shared libraries and engines), cli/ (commands and the console binary; the package manager's specs and tool live in cli/runpm), server/ (every server part), tui/ (every screen and the tui-core framework), web/ (the mind-map website, beside the other five), ai/ (AI mode: the AI client and the AI-mode integration every screen plugs into; the vendored ai-agent tree stays outside engine-console). The whole tree is ONE Cargo package (owner law): engine-console/Cargo.toml is the single [package] named console — no workspace, no standalone crates, nothing alone. Former crates are modules under src/. Only the two proc-macro crates and the not-yet-folded path dependencies (line-editor, style-engine, glab-tui, vendored trees) remain separate crates, until later phases fold them in too.
+engine-console holds six dirs: core/ (shared libraries and engines), cli/ (commands and the console binary; the package manager's specs and tool live in cli/runpm), server/ (every server part), tui/ (every screen and the tui-core framework), web/ (the mind-map website, beside the other five), ai/ (AI mode: the AI client and the AI-mode integration every screen plugs into; the vendored ai-agent tree stays outside engine-console). The whole tree is ONE Cargo package (owner law): engine-console/Cargo.toml is the single [package] named console — no workspace, no standalone crates, nothing alone. Former crates are modules under src/. Only the two proc-macro crates and the not-yet-folded path dependencies (line-editor, style-engine, vendored trees) remain separate crates, until later phases fold them in too.
 paragraph end
 paragraph start
 name: paragraph-boundaries
 subnet-engine/Android (the phone app) and subnet-engine/ai-agent (the vendored opencode tree, excluded from the restructure) sit outside engine-console and are not console packages. Vendored trees are adapted at their edges only; their internals are not reorganised.
+paragraph end
+paragraph start
+name: paragraph-git-one-home
+All git work lives in ONE module home, src/git/ (owner order): history/ (the git log/graph/diff/rebase TUI, ex git_tui), forge/ (the GitHub/GitLab browser TUI, ex glab_tui — no brand names anywhere), ops (shared bounded git commands every screen and tool calls). Module, bin and menu names say exactly what the thing does: bins git-history and forge. The vendored core/git tree (gitoxide) is upstream and stays as-is.
 paragraph end
 chapter end
 
