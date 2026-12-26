@@ -1,0 +1,35 @@
+title start
+kind: default
+name: exceptions (subnet-engine/engine-console/server/profiles/kanidm/pykanidm/kanidm/exceptions.py)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/pykanidm/kanidm/exceptions.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: exceptions.py
+""" kanidm client exceptions """
+
+
+class AuthBeginFailed(Exception):
+    """Auth Failed at the begin step"""
+
+
+class AuthCredFailed(Exception):
+    """Auth Failed at the init step"""
+
+
+class AuthInitFailed(Exception):
+    """Auth Failed at the init step"""
+
+
+class AuthMechUnknown(Exception):
+    """Not sure what mech was passed but it wasn't the one we wanted"""
+
+
+class ServerURLNotSet(Exception):
+    """You haven't set the URL for the server!"""
+
+
+class NoMatchingEntries(Exception):
+    """user not found"""
+code end

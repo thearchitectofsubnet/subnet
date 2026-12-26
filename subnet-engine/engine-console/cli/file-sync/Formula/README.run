@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/Formula
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+oc-rsync.run - converted from oc-rsync.rb
+oc-rsync@beta.run - converted from oc-rsync@beta.rb
+oc-rsync@nightly.run - converted from oc-rsync@nightly.rb
+list end

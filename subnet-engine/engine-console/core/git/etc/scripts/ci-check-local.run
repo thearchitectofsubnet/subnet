@@ -1,0 +1,23 @@
+title start
+kind: default
+name: ci check local (subnet-engine/engine-console/core/git/etc/scripts/ci-check-local.sh)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/etc/scripts/ci-check-local.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: ci-check-local.sh
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+case "${1:-}" in
+    --fast) mode=fast ;;
+    --thorough) mode=exhaustive ;;
+    *) printf 'usage: %s (--fast|--thorough) [qa run options...]\n' "${0##*/}" >&2; exit 2 ;;
+esac
+shift
+cd -- "$(git rev-parse --show-toplevel)"
+# Keep the historical entry point used by Tix QA profiles.
+exec cargo run --profile qa --locked -p internal-tools --no-default-features --bin qa -- run --mode "$mode" "$@"
+code end

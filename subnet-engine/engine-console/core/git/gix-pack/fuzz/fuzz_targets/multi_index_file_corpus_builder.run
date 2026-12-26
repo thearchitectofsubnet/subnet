@@ -1,0 +1,20 @@
+title start
+kind: default
+name: multi index file corpus builder (subnet-engine/engine-console/core/git/gix-pack/fuzz/fuzz_targets/multi_index_file_corpus_builder.sh)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-pack/fuzz/fuzz_targets/multi_index_file_corpus_builder.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: multi_index_file_corpus_builder.sh
+#!/usr/bin/env bash
+
+set -eux -o pipefail
+
+root="$(readlink -f -- "$1")"
+output_corpus="$2"
+
+source "$root/etc/fuzz-corpus-builder.sh"
+
+build_fuzz_corpus "$root" "$output_corpus" "gix-pack" "multi_index_file"
+code end

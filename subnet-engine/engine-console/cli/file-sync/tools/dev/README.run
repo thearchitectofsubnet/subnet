@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/tools/dev
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+gates.run - converted from gates.py
+mutate.run - converted from mutate.py
+list end

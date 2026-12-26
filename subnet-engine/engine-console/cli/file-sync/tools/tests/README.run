@@ -1,0 +1,62 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/tools/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+test_apt_build_deps.run - converted from test_apt_build_deps.py
+test_apt_update.run - converted from test_apt_update.py
+test_bench_oracle_tools.run - converted from test_bench_oracle_tools.py
+test_brew_formula.run - converted from test_brew_formula.py
+test_check_coverage.run - converted from test_check_coverage.py
+test_check_module_reachability.run - converted from test_check_module_reachability.py
+test_check_no_key_material.run - converted from test_check_no_key_material.py
+test_check_rustfmt_all.run - converted from test_check_rustfmt_all.py
+test_ci_batch_split.run - converted from test_ci_batch_split.py
+test_ci_debuginfo.run - converted from test_ci_debuginfo.py
+test_ci_diag.run - converted from test_ci_diag.py
+test_ci_docs_validate.run - converted from test_ci_docs_validate.py
+test_ci_shared_steps.run - converted from test_ci_shared_steps.py
+test_citation_drift_audit.run - converted from test_citation_drift_audit.py
+test_citation_retarget.run - converted from test_citation_retarget.py
+test_classify_changed_paths.run - converted from test_classify_changed_paths.py
+test_comment_audit.run - converted from test_comment_audit.py
+test_compute_sha256.run - converted from test_compute_sha256.py
+test_criterion_bench_matrix.run - converted from test_criterion_bench_matrix.py
+test_cross_images.run - converted from test_cross_images.py
+test_dead_code_census.run - converted from test_dead_code_census.py
+test_dev_tools.run - converted from test_dev_tools.py
+test_ensure_apt_packages.run - converted from test_ensure_apt_packages.py
+test_env_reference.run - converted from test_env_reference.py
+test_expect_manifest_header.run - converted from test_expect_manifest_header.py
+test_fetch_upstream_rsync.run - converted from test_fetch_upstream_rsync.py
+test_fuzz_target_matrix.run - converted from test_fuzz_target_matrix.py
+test_glibc_ceiling.run - converted from test_glibc_ceiling.py
+test_interop_oracle.run - converted from test_interop_oracle.py
+test_issue_forms.run - converted from test_issue_forms.py
+test_labeler.run - converted from test_labeler.py
+test_macos_test_job.run - converted from test_macos_test_job.py
+test_path_site_sweep.run - converted from test_path_site_sweep.py
+test_perf_gate.run - converted from test_perf_gate.py
+test_pin_upstream_test_seed.run - converted from test_pin_upstream_test_seed.py
+test_release_assets.run - converted from test_release_assets.py
+test_release_notes.run - converted from test_release_notes.py
+test_run_interop_failure_report.run - converted from test_run_interop_failure_report.py
+test_run_interop_ports.run - converted from test_run_interop_ports.py
+test_run_interop_protocol_sweep.run - converted from test_run_interop_protocol_sweep.py
+test_rust_toolchains.run - converted from test_rust_toolchains.py
+test_test_seam_gate.run - converted from test_test_seam_gate.py
+test_unsafe_owner_deps.run - converted from test_unsafe_owner_deps.py
+test_unsafe_owner_sites.run - converted from test_unsafe_owner_sites.py
+test_unsafe_safety_comment_ratchet.run - converted from test_unsafe_safety_comment_ratchet.py
+test_upstream_oracle_tests.run - converted from test_upstream_oracle_tests.py
+test_upstream_testsuite_oracle.run - converted from test_upstream_testsuite_oracle.py
+test_upstream_tree.run - converted from test_upstream_tree.py
+test_uts351_manifests.run - converted from test_uts351_manifests.py
+test_uts_badge_workflows.run - converted from test_uts_badge_workflows.py
+test_uts_concurrency.run - converted from test_uts_concurrency.py
+test_windows_gnu_cross_check.run - converted from test_windows_gnu_cross_check.py
+upstream_tree.run - converted from upstream_tree.py
+list end

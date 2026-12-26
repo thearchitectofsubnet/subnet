@@ -1,0 +1,84 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/tools/ci
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+apt_build_deps.run - converted from apt_build_deps.sh
+apt_update.run - converted from apt_update.sh
+brew_formula.run - converted from brew_formula.py
+build_old_rsync_oracle.run - converted from build_old_rsync_oracle.sh
+build_openssh.run - converted from build_openssh.sh
+check_bin_build_coverage.run - converted from check_bin_build_coverage.py
+check_cargo_lockfile_sync.run - converted from check_cargo_lockfile_sync.sh
+check_daemon_no_detach.run - converted from check_daemon_no_detach.sh
+check_envguard.run - converted from check_envguard.sh
+check_fuzz_workspaces.run - converted from check_fuzz_workspaces.sh
+check_known_failures.run - converted from check_known_failures.sh
+check_locked_flags.run - converted from check_locked_flags.sh
+check_module_reachability.run - converted from check_module_reachability.py
+check_no_key_material.run - converted from check_no_key_material.py
+check_pr_check_name_uniqueness.run - converted from check_pr_check_name_uniqueness.py
+check_rustfmt_all.run - converted from check_rustfmt_all.py
+check_shared_ring_removal.run - converted from check_shared_ring_removal.sh
+check_upstream_release.run - converted from check_upstream_release.sh
+ci_debuginfo.run - converted from ci_debuginfo.py
+citation_drift_audit.run - converted from citation_drift_audit.py
+citation_retarget.run - converted from citation_retarget.py
+classify_changed_paths.run - converted from classify_changed_paths.py
+criterion_bench_matrix.run - converted from criterion_bench_matrix.py
+cross_images.run - converted from cross_images.py
+dead_code_census.run - converted from dead_code_census.py
+ensure_apt_packages.run - converted from ensure_apt_packages.sh
+env_reference.run - converted from env_reference.py
+fetch_upstream_rsync.run - converted from fetch_upstream_rsync.sh
+fuzz_target_matrix.run - converted from fuzz_target_matrix.py
+glibc_ceiling.run - converted from glibc_ceiling.py
+install_musl_libacl.run - converted from install_musl_libacl.sh
+interop_oracle.run - converted from interop_oracle.py
+interop_oracle_cells.run - converted from interop_oracle_cells.py
+interop_oracle_expect.run - existing .run page
+interop_wire_probe.run - converted from interop_wire_probe.py
+lpdump_gen.run - converted from lpdump_gen.py
+nextest_flaky_summary.run - converted from nextest_flaky_summary.sh
+path_site_sweep.run - converted from path_site_sweep.py
+pin_upstream_test_seed.run - converted from pin_upstream_test_seed.py
+regenerate_interop_matrix.run - converted from regenerate_interop_matrix.py
+release_assets.run - existing .run page
+release_kind.run - converted from release_kind.py
+release_notes.run - converted from release_notes.py
+release_tag_runs.run - converted from release_tag_runs.py
+rsyncd_conf_corpus.run - converted from rsyncd_conf_corpus.py
+run_async_equivalence.run - converted from run_async_equivalence.sh
+run_daemon_concurrency_bench.run - converted from run_daemon_concurrency_bench.sh
+run_filter_differential_fuzz.run - converted from run_filter_differential_fuzz.sh
+run_filter_fuzz.run - converted from run_filter_fuzz.sh
+run_interop.run - converted from run_interop.sh
+run_interop_smoke.run - converted from run_interop_smoke.sh
+run_russh_concurrency_bench.run - converted from run_russh_concurrency_bench.sh
+run_tools_tests.run - converted from run_tools_tests.sh
+run_upstream_testsuite.run - converted from run_upstream_testsuite.sh
+run_wire_equivalence.run - converted from run_wire_equivalence.sh
+run_zsync_large_bench.run - converted from run_zsync_large_bench.sh
+rust_toolchains.run - converted from rust_toolchains.py
+summarize_upstream_testsuite.run - converted from summarize_upstream_testsuite.sh
+surface_diff.run - converted from surface_diff.sh
+test_check_upstream_release.run - converted from test_check_upstream_release.sh
+test_iouring_unprivileged.run - converted from test_iouring_unprivileged.sh
+test_seam_gate.run - converted from test_seam_gate.py
+triage_fuzz_artifact.run - converted from triage_fuzz_artifact.sh
+unsafe_owner_deps.run - converted from unsafe_owner_deps.py
+unsafe_owner_sites.run - converted from unsafe_owner_sites.py
+upstream-3.5.2-expect.macos.nonroot.run - existing .run page
+upstream-3.5.2-expect.macos.nonroot.tcp.run - existing .run page
+upstream-3.5.2-expect.macos.root.run - existing .run page
+upstream-3.5.2-expect.macos.root.tcp.run - existing .run page
+upstream-3.5.2-expect.nonroot.run - existing .run page
+upstream-3.5.2-expect.nonroot.tcp.run - existing .run page
+upstream-3.5.2-expect.root.run - existing .run page
+upstream-3.5.2-expect.root.tcp.run - existing .run page
+upstream_oracle_tests.run - converted from upstream_oracle_tests.py
+verify_release_assets.run - converted from verify_release_assets.py
+list end

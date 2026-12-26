@@ -1,0 +1,43 @@
+title start
+kind: default
+name: dependabot automerge check (subnet-engine/engine-console/server/profiles/kanidm/scripts/dependabot_automerge_check.sh)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/scripts/dependabot_automerge_check.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: dependabot_automerge_check.sh
+#!/bin/bash
+
+if [ -z "$1" ]; then
+    echo "Specify the PR URL"
+    exit 1
+fi
+
+PR_URL="$1"
+
+# sets the upstream metadata for `gh pr status`
+gh pr checkout "$PR_URL"
+
+
+# are we good?
+echo "Checking Conclusions"
+CONCLUSIONS="$(gh pr status --json statusCheckRollup | jq '.currentBranch | .[] | .[] | select(.conclusion != "SUCCESS") | select(.conclusion != "NEUTRAL")| {status: .status, workfFlowName: .workFlowName, conclusion: .conclusion}')"
+
+
+
+if [ "$(echo "${CONCLUSIONS}" | wc -l)" -eq 0 ]; then
+    gh pr review --approve "$PR_URL"
+else
+    echo "Already running or failed: ${CONCLUSIONS}";
+fi
+
+if [ "${APPROVED}" != "APPROVED" ]; then
+    echo "PR isn't approved!"
+    exit 0
+fi
+
+# check approval
+echo "Checking if already approved...."
+APPROVED="$(gh pr status --json reviewDecision -q .currentBranch.reviewDecision)"
+code end

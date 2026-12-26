@@ -1,10 +1,11 @@
 title start
 kind: default
-name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-mailmap/fuzz/fuzz_targets
+name: Directory map: subnet-engine/engine-console/core/git/gix-mailmap/fuzz/fuzz_targets
 title end
 paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-mailmap.run - converted from mailmap.rs
+mailmap.run - existing .run page
+mailmap_corpus_builder.run - converted from mailmap_corpus_builder.sh
 list end

@@ -1,0 +1,15 @@
+title start
+kind: default
+name: validate brew formula (subnet-engine/engine-console/cli/file-sync/tools/validate-brew-formula.sh)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/tools/validate-brew-formula.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: validate-brew-formula.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+exec "${SCRIPT_DIR}/verify-brew-formula.sh" "$@"
+code end

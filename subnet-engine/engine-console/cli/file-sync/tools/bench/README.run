@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/tools/bench
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ab_compare.run - converted from ab_compare.py
+wan_latency_coalescing.run - converted from wan_latency_coalescing.sh
+list end

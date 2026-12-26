@@ -1,0 +1,24 @@
+title start
+kind: default
+name: test oauth2 checks (subnet-engine/engine-console/server/profiles/kanidm/pykanidm/tests/test_oauth2_checks.py)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/pykanidm/tests/test_oauth2_checks.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: test_oauth2_checks.py
+"""test validation of urls"""
+
+import pytest
+
+from kanidm import KanidmClient
+
+
+def test_bad_origin() -> None:
+    """testing with a bad origin"""
+
+    client = KanidmClient(uri="http://localhost:8000")
+
+    with pytest.raises(ValueError):
+        client._validate_is_valid_origin_url("ftp://example.com")
+code end

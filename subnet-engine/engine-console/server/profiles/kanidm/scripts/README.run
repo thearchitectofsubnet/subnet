@@ -1,0 +1,23 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/server/profiles/kanidm/scripts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+build_all_the_docs.run - converted from build_all_the_docs.sh
+check_dependabot.run - converted from check_dependabot.sh
+dependabot_automerge_check.run - converted from dependabot_automerge_check.sh
+devcontainer_postcreate.run - converted from devcontainer_postcreate.sh
+devcontainer_poststart.run - converted from devcontainer_poststart.sh
+find_duplicated_names.run - converted from find_duplicated_names.sh
+install_macos_dependencies.run - converted from install_macos_dependencies.sh
+install_ubuntu_dependencies.run - converted from install_ubuntu_dependencies.sh
+pre_release_branch_tag.run - converted from pre_release_branch_tag.sh
+run_insecure_dev_server.run - converted from run_insecure_dev_server.sh
+setup_dev_environment.run - converted from setup_dev_environment.sh
+test_radius.run - converted from test_radius.sh
+test_run_release_server.run - converted from test_run_release_server.sh
+zypper_fixing.run - converted from zypper_fixing.sh
+list end

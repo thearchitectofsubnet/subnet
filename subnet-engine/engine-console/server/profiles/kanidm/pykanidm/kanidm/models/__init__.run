@@ -1,0 +1,11 @@
+title start
+kind: default
+name:   init   (subnet-engine/engine-console/server/profiles/kanidm/pykanidm/kanidm/models/__init__.py)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/pykanidm/kanidm/models/__init__.py lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: __init__.py
+
+code end

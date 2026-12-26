@@ -1,0 +1,11 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/core/git/etc
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+fuzz-corpus-builder.run - converted from fuzz-corpus-builder.sh
+gix-components.run - existing .run page
+list end

@@ -1,10 +1,11 @@
 title start
 kind: default
-name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-actor/fuzz/fuzz_targets
+name: Directory map: subnet-engine/engine-console/core/git/gix-actor/fuzz/fuzz_targets
 title end
 paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-actors.run - converted from actors.rs
+actors.run - existing .run page
+actors_corpus_builder.run - converted from actors_corpus_builder.sh
 list end

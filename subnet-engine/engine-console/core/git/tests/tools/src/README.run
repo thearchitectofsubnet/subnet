@@ -1,14 +1,15 @@
 title start
 kind: default
-name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/tests/tools/src
+name: Directory map: subnet-engine/engine-console/core/git/tests/tools/src
 title end
 paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-fixture_cache.run - converted from fixture_cache.rs
-lib.run - converted from lib.rs
-main.run - converted from main.rs
-signature.run - converted from signature.rs
-tests.run - converted from tests.rs
+fixture_cache.run - existing .run page
+lib.run - existing .run page
+main.run - existing .run page
+scripted_fixture_prelude.run - converted from scripted_fixture_prelude.sh
+signature.run - existing .run page
+tests.run - existing .run page
 list end

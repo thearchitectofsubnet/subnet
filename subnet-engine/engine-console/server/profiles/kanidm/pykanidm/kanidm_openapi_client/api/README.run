@@ -1,0 +1,36 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/server/profiles/kanidm/pykanidm/kanidm_openapi_client/api
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+__init__.run - converted from __init__.py
+account_api.run - converted from account_api.py
+auth_api.run - converted from auth_api.py
+credential_api.run - converted from credential_api.py
+debug_api.run - converted from debug_api.py
+domain_api.run - converted from domain_api.py
+group_api.run - converted from group_api.py
+group_attr_api.run - converted from group_attr_api.py
+group_unix_api.run - converted from group_unix_api.py
+jwk_api.run - converted from jwk_api.py
+oauth2_api.run - converted from oauth2_api.py
+person_api.run - converted from person_api.py
+person_attr_api.run - converted from person_attr_api.py
+person_certificate_api.run - converted from person_certificate_api.py
+person_credential_api.run - converted from person_credential_api.py
+person_radius_api.run - converted from person_radius_api.py
+person_ssh_pubkeys_api.run - converted from person_ssh_pubkeys_api.py
+person_unix_api.run - converted from person_unix_api.py
+raw_api.run - converted from raw_api.py
+recycle_bin_api.run - converted from recycle_bin_api.py
+schema_api.run - converted from schema_api.py
+scim_api.run - converted from scim_api.py
+self_api.run - converted from self_api.py
+service_account_api.run - converted from service_account_api.py
+sync_account_api.run - converted from sync_account_api.py
+system_api.run - converted from system_api.py
+ui_api.run - converted from ui_api.py
+list end

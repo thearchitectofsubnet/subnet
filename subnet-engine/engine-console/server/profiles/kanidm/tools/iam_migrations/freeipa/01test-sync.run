@@ -1,0 +1,16 @@
+title start
+kind: default
+name: 01test sync (subnet-engine/engine-console/server/profiles/kanidm/tools/iam_migrations/freeipa/01test-sync.sh)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/tools/iam_migrations/freeipa/01test-sync.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: 01test-sync.sh
+
+ ldapsearch -H ldap://localhost -D 'cn=Directory Manager' -w $(cat ipa.pw) -b 'cn=accounts,dc=dev,dc=blackhats,dc=net,dc=au' -x -E \!sync=ro
+
+
+
+
+code end

@@ -1,0 +1,17 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/.github/scripts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+benchmark.run - converted from benchmark.py
+benchmark_chart.run - converted from benchmark_chart.py
+benchmark_env.run - converted from benchmark_env.py
+benchmark_report.run - converted from benchmark_report.py
+benchmark_transport.run - converted from benchmark_transport.py
+install-zig.run - converted from install-zig.sh
+make-tarball.run - converted from make-tarball.sh
+package-linux.run - converted from package-linux.sh
+list end

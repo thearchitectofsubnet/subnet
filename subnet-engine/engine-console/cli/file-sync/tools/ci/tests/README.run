@@ -1,0 +1,16 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/tools/ci/tests
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+test_benchmark_chart.run - converted from test_benchmark_chart.py
+test_benchmark_harness.run - converted from test_benchmark_harness.py
+test_benchmark_report.run - converted from test_benchmark_report.py
+test_benchmark_transport.run - converted from test_benchmark_transport.py
+test_check_bin_build_coverage.run - converted from test_check_bin_build_coverage.sh
+test_check_cargo_lockfile_sync.run - converted from test_check_cargo_lockfile_sync.sh
+test_check_locked_flags.run - converted from test_check_locked_flags.sh
+list end

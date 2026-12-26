@@ -1,10 +1,11 @@
 title start
 kind: default
-name: Directory map: /root/subnet/subnet-engine/engine-console/core/git/gix-odb/fuzz/fuzz_targets
+name: Directory map: subnet-engine/engine-console/core/git/gix-odb/fuzz/fuzz_targets
 title end
 paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-dynamic_store.run - converted from dynamic_store.rs
+dynamic_store.run - existing .run page
+dynamic_store_corpus_builder.run - converted from dynamic_store_corpus_builder.sh
 list end

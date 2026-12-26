@@ -1,0 +1,21 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/server/profiles/kanidm/rlm_kanidm/module/include
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+automask.run - converted from automask.h
+clients.run - converted from clients.h
+conffile.run - converted from conffile.h
+connection.run - converted from connection.h
+dlist.run - converted from dlist.h
+freeradius_wrapper.run - converted from freeradius_wrapper.h
+listen.run - converted from listen.h
+log.run - converted from log.h
+process.run - converted from process.h
+tmpl.run - converted from tmpl.h
+token.run - converted from token.h
+xlat.run - converted from xlat.h
+list end

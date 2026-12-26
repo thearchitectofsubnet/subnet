@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/core/git/etc/scripts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cargo-check-all.run - converted from cargo-check-all.sh
+check-api.run - converted from check-api.sh
+check-gix-crate-hash-feature-combinations.run - converted from check-gix-crate-hash-feature-combinations.sh
+check-gix-crates-do-not-default-hash-features.run - converted from check-gix-crates-do-not-default-hash-features.sh
+check-gix-crates-require-hash-features.run - converted from check-gix-crates-require-hash-features.sh
+check-gix-crates-without-hash-features.run - converted from check-gix-crates-without-hash-features.sh
+check-package-size.run - converted from check-package-size.sh
+ci-check-local.run - converted from ci-check-local.sh
+remap-release-paths.run - converted from remap-release-paths.sh
+unique-v-tag.run - converted from unique-v-tag.sh
+list end

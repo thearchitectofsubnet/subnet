@@ -1,0 +1,27 @@
+title start
+kind: default
+name: unique v tag (subnet-engine/engine-console/core/git/etc/scripts/unique-v-tag.sh)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/etc/scripts/unique-v-tag.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: unique-v-tag.sh
+#!/usr/bin/env bash
+
+set -efu
+IFS=$'\n'
+
+# shellcheck disable=SC2207  # Intentionally splitting. No globbing due to set -f.
+tags=(
+    $(git tag --points-at HEAD -- 'v*')
+)
+
+count="${#tags[@]}"
+if ((count != 1)); then
+    printf '%s: error: Found %d matching v* tags, need exactly 1.\n' "$0" "$count" >&2
+    exit 1
+fi
+
+printf '%s\n' "${tags[0]}"
+code end

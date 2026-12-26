@@ -1,0 +1,22 @@
+title start
+kind: default
+name: multi curl (subnet-engine/engine-console/server/profiles/kanidm/scripts/otel/multi_curl.sh)
+title end
+paragraph start
+subnet-engine/engine-console/server/profiles/kanidm/scripts/otel/multi_curl.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: multi_curl.sh
+#!/bin/bash
+
+# This allows testing a bunch of endpoints in a really dumb way
+
+COMMAND="curl -ks"
+
+# 404
+$COMMAND https://localhost:8443/asdfasfasfsadf > /dev/null 2>&1
+# auth fail
+$COMMAND --json '{"hello" : "world" }' https://localhost:8443/v1/auth > /dev/null 2>&1
+# good
+$COMMAND  https://localhost:8443/status
+code end

@@ -1,0 +1,58 @@
+title start
+kind: default
+name: Directory map: subnet-engine/engine-console/cli/file-sync/scripts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+COVERAGE_QUICK_REFERENCE.run - existing .run page
+argwire-sweep.run - converted from argwire-sweep.sh
+bench-compare.run - converted from bench-compare.sh
+bench_all_versions.run - converted from bench_all_versions.sh
+bench_wan_latency.run - converted from bench_wan_latency.sh
+bench_wan_segments.run - converted from bench_wan_segments.sh
+benchmark.run - converted from benchmark.sh
+benchmark_100k.run - converted from benchmark_100k.sh
+benchmark_1gb.run - converted from benchmark_1gb.sh
+benchmark_checksum_mode.run - converted from benchmark_checksum_mode.sh
+benchmark_container.run - converted from benchmark_container.sh
+benchmark_daemon_cold_start.run - converted from benchmark_daemon_cold_start.sh
+benchmark_daemon_concurrency.run - converted from benchmark_daemon_concurrency.sh
+benchmark_flist_memory.run - converted from benchmark_flist_memory.sh
+benchmark_flist_memory_daemon.run - converted from benchmark_flist_memory_daemon.sh
+benchmark_hyperfine.run - converted from benchmark_hyperfine.sh
+benchmark_io_optimizations.run - converted from benchmark_io_optimizations.sh
+benchmark_remote.run - converted from benchmark_remote.sh
+benchmark_rss_flist.run - converted from benchmark_rss_flist.sh
+benchmark_russh_concurrency.run - converted from benchmark_russh_concurrency.sh
+benchmark_simple.run - converted from benchmark_simple.sh
+benchmark_startup.run - converted from benchmark_startup.sh
+coverage-README.run - existing .run page
+coverage.run - converted from coverage.sh
+flamegraph_profile.run - converted from flamegraph_profile.sh
+install-nextest.run - converted from install-nextest.sh
+landlock_overhead_macro.run - converted from landlock_overhead_macro.sh
+mdf_8_filter_diff_harness.run - converted from mdf_8_filter_diff_harness.sh
+perf_gate.run - converted from perf_gate.py
+profile_hotpaths.run - converted from profile_hotpaths.sh
+profile_local.run - converted from profile_local.sh
+profile_transfer.run - converted from profile_transfer.sh
+rp28_e_1_run.run - converted from rp28_e_1_run.sh
+rp28_e_1_setup.run - converted from rp28_e_1_setup.sh
+rp28_f_1_run.run - converted from rp28_f_1_run.sh
+rp28_f_1_setup.run - converted from rp28_f_1_setup.sh
+rss_gen_files.run - converted from rss_gen_files.c
+rss_measure.run - converted from rss_measure.sh
+rsync-interop-client.run - converted from rsync-interop-client.sh
+rsync-interop-orchestrator.run - converted from rsync-interop-orchestrator.sh
+rsync-interop-server.run - converted from rsync-interop-server.sh
+run_arch_benchmark.run - converted from run_arch_benchmark.py
+run_arch_benchmark_container.run - converted from run_arch_benchmark_container.sh
+run_benchmark_inside.run - converted from run_benchmark_inside.py
+run_full_benchmark.run - converted from run_full_benchmark.py
+run_full_benchmark_container.run - converted from run_full_benchmark_container.sh
+windows_throughput_bench.run - converted from windows_throughput_bench.sh
+wire-equivalence-tcpdump.run - converted from wire-equivalence-tcpdump.sh
+zsync_bench_large_dataset.run - converted from zsync_bench_large_dataset.sh
+list end

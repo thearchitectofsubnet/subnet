@@ -1,0 +1,21 @@
+title start
+kind: default
+name: install nextest (subnet-engine/engine-console/cli/file-sync/scripts/install-nextest.sh)
+title end
+paragraph start
+subnet-engine/engine-console/cli/file-sync/scripts/install-nextest.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: install-nextest.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+if command -v cargo-nextest >/dev/null 2>&1; then
+    echo "cargo-nextest already installed: $(cargo-nextest --version)"
+    exit 0
+fi
+
+echo "Installing cargo-nextest with locked dependencies..."
+cargo install cargo-nextest --locked
+
+code end
