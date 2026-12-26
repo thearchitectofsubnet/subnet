@@ -250,56 +250,48 @@ fn make_temporary_file(prefix: &str, directory: bool) -> PathBuf {
 
 fn system_exit_code(exe: &str, args: &[String]) -> i32 {
     if capturing() {
-        match Command::new(exe).args(args).output() {
-            Ok(o) => {
-                emit(&String::from_utf8_lossy(&o.stdout));
-                emit(&String::from_utf8_lossy(&o.stderr));
-                o.status.code().unwrap_or(1)
+        match crate::console_process::capture(Command::new(exe).args(args), None) {
+            Ok(c) => {
+                emit(&String::from_utf8_lossy(&c.stdout));
+                emit(&String::from_utf8_lossy(&c.stderr));
+                c.code_or(1)
             }
             Err(_) => 1,
         }
     } else {
-        match Command::new(exe).args(args).status() {
-            Ok(s) => s.code().unwrap_or(1),
-            Err(_) => 1,
-        }
+        crate::console_process::wait_code(Command::new(exe).args(args))
     }
 }
 
 fn run_quiet(seconds: u64, exe: &str, args: &[String]) -> i32 {
-    let child = Command::new(exe)
+    let mut child = match Command::new(exe)
         .args(args)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .spawn();
-    let mut child = match child {
+        .spawn()
+    {
         Ok(c) => c,
         Err(_) => return 1,
     };
-    let deadline = Instant::now() + Duration::from_secs(seconds);
-    loop {
-        match child.try_wait() {
-            Ok(Some(status)) => return status.code().unwrap_or(1),
-            Ok(None) => {
-                if Instant::now() >= deadline {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    return 124;
-                }
-                std::thread::sleep(Duration::from_millis(50));
-            }
-            Err(_) => return 1,
-        }
+    match crate::console_process::wait_timeout(
+        &mut child,
+        Some(Duration::from_secs(seconds)),
+        None,
+    ) {
+        Ok(crate::console_process::WaitOutcome::Exited(status)) => status.code().unwrap_or(1),
+        Ok(crate::console_process::WaitOutcome::TimedOut) => 124,
+        Ok(crate::console_process::WaitOutcome::Cancelled) => 1,
+        Err(_) => 1,
     }
 }
 
 fn run_capture_trim(exe: &Path, args: &[&str]) -> (i32, String) {
-    match Command::new(exe).args(args).output() {
-        Ok(o) => {
-            let mut text = String::from_utf8_lossy(&o.stdout).into_owned();
-            text.push_str(&String::from_utf8_lossy(&o.stderr));
-            (o.status.code().unwrap_or(1), text.trim().to_string())
+    match crate::console_process::capture(Command::new(exe).args(args), None) {
+        Ok(c) => {
+            let mut text = String::from_utf8_lossy(&c.stdout).into_owned();
+            text.push_str(&String::from_utf8_lossy(&c.stderr));
+            (c.code_or(1), text.trim().to_string())
         }
         Err(_) => (1, String::new()),
     }
@@ -812,10 +804,7 @@ fn do_apply_all(root: &Path) -> i32 {
 
 fn run_(verb: &str, args: &[String]) -> i32 {
     let bin = prefix_dir().join("/current/bin/");
-    match Command::new(&bin).arg(verb).args(args).status() {
-        Ok(s) => s.code().unwrap_or(1),
-        Err(_) => 1,
-    }
+    crate::console_process::wait_code(Command::new(&bin).arg(verb).args(args))
 }
 
 fn quick_show(file: Option<&str>) {
@@ -1287,8 +1276,8 @@ fn do_stop() -> i32 {
 }
 
 fn server_ask(bin: &Path, words: &[String]) -> String {
-    match Command::new(bin).args(words).output() {
-        Ok(o) => String::from_utf8_lossy(&o.stdout).trim().to_string(),
+    match crate::console_process::capture(Command::new(bin).args(words), None) {
+        Ok(c) => String::from_utf8_lossy(&c.stdout).trim().to_string(),
         Err(_) => String::new(),
     }
 }
@@ -2169,10 +2158,13 @@ fn gitq(d: &Path, args: &[&str]) -> (i32, String) {
     let git = find_executable_path("git")
         .map(|p| path_to_string(&p))
         .unwrap_or_else(|| "git".to_string());
-    match Command::new(git).arg("-C").arg(d).args(args).output() {
-        Ok(o) => (
-            o.status.code().unwrap_or(1),
-            String::from_utf8_lossy(&o.stdout).trim().to_string(),
+    match crate::console_process::capture(
+        Command::new(git).arg("-C").arg(d).args(args),
+        None,
+    ) {
+        Ok(c) => (
+            c.code_or(1),
+            String::from_utf8_lossy(&c.stdout).trim().to_string(),
         ),
         Err(_) => (1, String::new()),
     }

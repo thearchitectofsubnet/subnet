@@ -1,0 +1,11 @@
+title start
+kind: default
+name: README (subnet-engine/engine-console/src/console_process/README.run)
+title end
+paragraph start
+Directory map for the console_process module (Step 1d). Bounded synchronous process helpers shared by console screens: capture with per-stream caps/timeout/cancel, wait_code, probe, spawn_ignore, wait_timeout. Adopters rewire to it incrementally; complex spawns (server builders, interactive inherit, PM engine internals) stay where they are until the sweep steps.
+paragraph end
+list start
+lib.run - module root (re-exports process)
+process.run - implementation
+list end

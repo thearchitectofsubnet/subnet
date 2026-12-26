@@ -1,0 +1,197 @@
+title start
+kind: default
+name: process (subnet-engine/engine-console/src/console_process/process.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_process/process.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. Bounded synchronous process helpers (Step 1d): capture drains both pipes on threads with a per-stream cap so a chatty child cannot exhaust memory or deadlock on a full pipe; timeouts and cancellation kill and reap the child. Std-only, no watchers.
+paragraph end
+code start
+file: process.rs
+//! Bounded synchronous process helpers shared by console screens.
+
+use std::io::{self, Read};
+use std::process::{Child, Command, ExitStatus, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use std::thread;
+use std::time::{Duration, Instant};
+
+/// Per-stream capture cap in bytes. Output past the cap is drained and dropped.
+pub const MAX_CAPTURE_BYTES: usize = 8 * 1024 * 1024;
+
+/// Cloneable cancellation flag for running processes.
+#[derive(Clone, Debug, Default)]
+pub struct CancelToken(Arc<AtomicBool>);
+
+impl CancelToken {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn trigger(&self) {
+        self.0.store(true, Ordering::SeqCst);
+    }
+
+    pub fn is_fired(&self) -> bool {
+        self.0.load(Ordering::SeqCst)
+    }
+}
+
+/// Outcome of a bounded capture.
+#[derive(Clone, Debug, Default)]
+pub struct Captured {
+    pub code: Option<i32>,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
+    pub timed_out: bool,
+    pub truncated: bool,
+}
+
+impl Captured {
+    pub fn code_or(&self, fallback: i32) -> i32 {
+        self.code.unwrap_or(fallback)
+    }
+}
+
+/// Outcome of waiting on an already-spawned child with a deadline.
+pub enum WaitOutcome {
+    Exited(ExitStatus),
+    TimedOut,
+    Cancelled,
+}
+
+fn drain<R>(mut src: R) -> thread::JoinHandle<(Vec<u8>, bool)>
+where
+    R: Read + Send + 'static,
+{
+    thread::spawn(move || {
+        let mut buf: Vec<u8> = Vec::new();
+        let mut chunk = [0u8; 8192];
+        let mut truncated = false;
+        loop {
+            match src.read(&mut chunk) {
+                Ok(0) | Err(_) => break,
+                Ok(n) => {
+                    if buf.len() >= MAX_CAPTURE_BYTES {
+                        truncated = true;
+                    } else {
+                        let take = n.min(MAX_CAPTURE_BYTES - buf.len());
+                        buf.extend_from_slice(&chunk[..take]);
+                        truncated |= take < n;
+                    }
+                }
+            }
+        }
+        (buf, truncated)
+    })
+}
+
+fn join_drain(handle: Option<thread::JoinHandle<(Vec<u8>, bool)>>) -> (Vec<u8>, bool) {
+    match handle {
+        Some(h) => h.join().unwrap_or_default(),
+        None => (Vec::new(), false),
+    }
+}
+
+/// Run `cmd` to completion capturing stdout/stderr (stdin null, both piped),
+/// with an optional deadline and per-stream cap. On timeout/cancel the child
+/// is killed and reaped; `timed_out` records the timeout case.
+pub fn capture(cmd: Command, timeout: Option<Duration>) -> io::Result<Captured> {
+    capture_cancellable(cmd, timeout, &CancelToken::new())
+}
+
+pub fn capture_cancellable(
+    mut cmd: Command,
+    timeout: Option<Duration>,
+    cancel: &CancelToken,
+) -> io::Result<Captured> {
+    cmd.stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    let mut child = cmd.spawn()?;
+    let out_thread = child.stdout.take().map(drain);
+    let err_thread = child.stderr.take().map(drain);
+    let deadline = timeout.map(|d| Instant::now() + d);
+    let mut timed_out = false;
+    let status = loop {
+        match child.try_wait()? {
+            Some(status) => break status,
+            None => {
+                if cancel.is_fired() {
+                    let _ = child.kill();
+                    break child.wait()?;
+                }
+                if let Some(deadline) = deadline {
+                    if Instant::now() >= deadline {
+                        timed_out = true;
+                        let _ = child.kill();
+                        break child.wait()?;
+                    }
+                }
+                thread::sleep(Duration::from_millis(10));
+            }
+        }
+    };
+    let (stdout, out_truncated) = join_drain(out_thread);
+    let (stderr, err_truncated) = join_drain(err_thread);
+    Ok(Captured {
+        code: status.code(),
+        stdout,
+        stderr,
+        timed_out,
+        truncated: out_truncated || err_truncated,
+    })
+}
+
+/// Wait on a spawned child with an optional deadline/cancel token, polling
+/// `try_wait`. On timeout/cancel the child is killed and reaped.
+pub fn wait_timeout(
+    child: &mut Child,
+    timeout: Option<Duration>,
+    cancel: Option<&CancelToken>,
+) -> io::Result<WaitOutcome> {
+    let deadline = timeout.map(|d| Instant::now() + d);
+    loop {
+        if let Some(status) = child.try_wait()? {
+            return Ok(WaitOutcome::Exited(status));
+        }
+        if let Some(cancel) = cancel {
+            if cancel.is_fired() {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Ok(WaitOutcome::Cancelled);
+            }
+        }
+        if let Some(deadline) = deadline {
+            if Instant::now() >= deadline {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Ok(WaitOutcome::TimedOut);
+            }
+        }
+        thread::sleep(Duration::from_millis(10));
+    }
+}
+
+/// Run `cmd` with the caller's stdio choice; exit code, or 1 on signal/spawn error.
+pub fn wait_code(mut cmd: Command) -> i32 {
+    match cmd.status() {
+        Ok(status) => status.code().unwrap_or(1),
+        Err(_) => 1,
+    }
+}
+
+/// True when `cmd` spawns and runs (exit code ignored); stdio silenced.
+pub fn probe(mut cmd: Command) -> bool {
+    cmd.stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .is_ok()
+}
+
+/// Spawn `cmd` and drop the handle; spawn errors are ignored.
+pub fn spawn_ignore(mut cmd: Command) {
+    let _ = cmd.spawn();
+}
+code end

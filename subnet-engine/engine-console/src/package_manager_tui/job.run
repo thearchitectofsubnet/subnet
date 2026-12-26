@@ -39,17 +39,18 @@ fn notify(name: &str, ok: bool) {
     let up = name.to_uppercase();
     let word = if ok { "BUILT" } else { "FAILED" };
     let title = format!("{up} {word}");
-    if Command::new("termux-notification").arg("--version").output().is_ok() {
-        let _ = Command::new("termux-notification")
-            .args(["--title", title.as_str(), "--vibrate", "500,200,500"])
-            .spawn();
+    if crate::console_process::probe(Command::new("termux-notification").arg("--version")) {
+        crate::console_process::spawn_ignore(
+            Command::new("termux-notification")
+                .args(["--title", title.as_str(), "--vibrate", "500,200,500"]),
+        );
     }
 }
 
 impl Job {
     pub fn start(verb: &str, name: &str) -> Result<Job, String> {
-        if Command::new("termux-wake-lock").arg("--help").output().is_ok() {
-            let _ = Command::new("termux-wake-lock").status();
+        if crate::console_process::probe(Command::new("termux-wake-lock").arg("--help")) {
+            let _ = crate::console_process::wait_code(Command::new("termux-wake-lock"));
         }
         let argv = if verb == "dev" {
             let executable = std::env::current_exe()
@@ -74,12 +75,13 @@ impl Job {
         };
         let (child, rx) = build::spawn(&argv)
             .map_err(|e| format!("cannot start -entry: {e}"))?;
-        let _ = Command::new("taskset")
-            .args(["-a", "-p", "-c", &crate::_tui::res::cores()])
-            .arg(child.id().to_string())
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .status();
+        let _ = crate::console_process::wait_code(
+            Command::new("taskset")
+                .args(["-a", "-p", "-c", &crate::_tui::res::cores()])
+                .arg(child.id().to_string())
+                .stdout(std::process::Stdio::null())
+                .stderr(std::process::Stdio::null()),
+        );
         let log_path = std::env::temp_dir().join(format!("runpm-{name}.log"));
         Ok(Job {
             verb: verb.to_string(),

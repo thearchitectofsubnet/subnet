@@ -1,0 +1,11 @@
+title start
+kind: default
+name: console-process (core/console-process/README.run)
+title end
+paragraph start
+Organization index for the console-process toolbox library (core dir). Per the one-package law the implementation lives in the single console package at src/console_process/ (.run pages); this index is the core-dir map entry. Light std-only synchronous surface (Step 1d): capture/capture_cancellable with MAX_CAPTURE_BYTES cap, timeout, CancelToken; wait_timeout, wait_code, probe, spawn_ignore. The PM's own async process engine (package_manager/process) stays PM-private; twin dedupe is a sweep step. glab-tui adoption is deferred until glab folds into the package (Step 2), since the standalone path-dep crate cannot import the EC lib.
+paragraph end
+list start
+src/console_process/lib.run - module root (in the console package)
+src/console_process/process.run - implementation
+list end

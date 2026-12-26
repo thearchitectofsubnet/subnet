@@ -1,0 +1,18 @@
+title start
+kind: default
+name: lib (subnet-engine/engine-console/src/console_process/lib.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_process/lib.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: lib.rs
+//! Shared bounded process helpers: capture with caps/timeout/cancel, wait_code, probe, spawn_ignore, wait_timeout.
+
+pub mod process;
+
+pub use process::{
+    capture, capture_cancellable, probe, spawn_ignore, wait_code, wait_timeout, CancelToken,
+    Captured, WaitOutcome, MAX_CAPTURE_BYTES,
+};
+code end
