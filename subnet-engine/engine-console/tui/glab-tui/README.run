@@ -9,5 +9,4 @@ list start
 AGENTS.run - existing .run page
 CHANGELOG.run - existing .run page
 LICENSE.run - existing .run page
-install.run - converted from install.ps1
 list end

@@ -13,7 +13,4 @@ CONTRIBUTORS.run - existing .run page
 ROADMAP.run - existing .run page
 SECURITY.run - existing .run page
 SUPPORT.run - existing .run page
-install-prebuilt.run - converted from install-prebuilt.ps1
-install.run - converted from install.ps1
-uninstall.run - converted from uninstall.ps1
 list end

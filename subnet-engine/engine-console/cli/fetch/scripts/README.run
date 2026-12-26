@@ -7,7 +7,6 @@ Every file in this directory as .run (owner law). This map is the runfile direct
 paragraph end
 list start
 ci-windows.run - converted from ci-windows.sh
-ci.run - converted from ci.ps1
 generate_attributions.run - converted from generate_attributions.py
 test-cli-sandbox.run - converted from test-cli-sandbox.sh
 list end

@@ -1,27 +1,25 @@
 title start
 kind: default
-name: ci (subnet-engine/engine-console/cli/fetch-api/scripts/ci.ps1)
+name: ci (subnet-engine/engine-console/cli/fetch-api/scripts/ci.sh)
 title end
 paragraph start
-subnet-engine/engine-console/cli/fetch-api/scripts/ci.ps1 lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+subnet-engine/engine-console/cli/fetch-api/scripts/ci.sh lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
 paragraph end
 code start
-file: ci.ps1
-# Local CI: run before committing (Windows PowerShell).
-$ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
+file: ci.sh
+#!/usr/bin/env bash
+# Local CI: run before committing (Linux / macOS).
+set -euo pipefail
+cd "$(dirname "$0")"
 
-Write-Host "==> cargo fmt --check"
+echo "==> cargo fmt --check"
 cargo fmt --all --check
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "==> cargo clippy --locked --all-targets -- -D warnings"
+echo "==> cargo clippy --locked --all-targets -- -D warnings"
 cargo clippy --locked --all-targets -- -D warnings
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "==> cargo test"
+echo "==> cargo test"
 cargo test --locked
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "==> CI OK"
+echo "==> CI OK"
 code end

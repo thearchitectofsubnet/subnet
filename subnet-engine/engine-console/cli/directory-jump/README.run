@@ -7,7 +7,5 @@ Every file in this directory as .run (owner law). This map is the runfile direct
 paragraph end
 list start
 build.run - existing .run page
-init.run - converted from init.fish
 introduction.run - existing .run page
-shell-jump.plugin.run - converted from shell-jump.plugin.zsh
 list end
