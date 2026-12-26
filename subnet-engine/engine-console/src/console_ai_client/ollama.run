@@ -30,13 +30,7 @@ pub const OLLAMA_WAIT: Duration = Duration::from_secs(5);
 
 /// Where the `ollama serve` output goes.
 pub fn log_path() -> PathBuf {
-    let state = std::env::var_os("XDG_STATE_HOME")
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local").join("state"))
-        })
-        .unwrap_or_else(|| PathBuf::from("."));
-    state.join("").join("ollama.log")
+    crate::console_dirs::state_home().join("ollama.log")
 }
 
 /// Whether something accepts a connection at `addr`.

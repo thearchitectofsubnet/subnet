@@ -1,0 +1,152 @@
+title start
+kind: default
+name: dirs (subnet-engine/engine-console/src/console_dirs/dirs.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/console_dirs/dirs.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: dirs.rs
+//! Canonical home-directory resolution (Step 1b, shared toolbox).
+//!
+//! Semantics (the former PM `machine::directories` behavior, now the one
+//! implementation): an XDG variable that is set and non-blank (after
+//! trimming) wins verbatim — it is the directory itself, never joined.
+//! Otherwise `$HOME` joined with the fallback leaf. Otherwise std's home
+//! resolution (`HOME`, else the password database on Unix), or `/`.
+//!
+//! The console shell's `console_config::resolve` keeps its own
+//! EnvAccess-based resolver: CLI overrides, absolute-only XDG validation
+//! and migration warnings are shell-config concerns, not home resolution.
+
+use std::path::{Path, PathBuf};
+
+/// The user's home directory: std resolution, else `/`.
+pub fn home_dir() -> PathBuf {
+    #[allow(deprecated)]
+    let home = std::env::home_dir();
+    home.unwrap_or_else(|| PathBuf::from("/"))
+}
+
+/// `var`'s trimmed value when set and non-blank, else `None`.
+pub fn xdg_env(var: &str) -> Option<PathBuf> {
+    let raw = std::env::var_os(var)?.to_string_lossy();
+    let raw = raw.trim();
+    if raw.is_empty() {
+        None
+    } else {
+        Some(PathBuf::from(raw))
+    }
+}
+
+/// `var` verbatim when set and non-blank, else `HOME` joined with
+/// `fallback_dir`, else std home joined with `fallback_dir`.
+pub fn xdg_or_home(var: &str, fallback_dir: &str) -> PathBuf {
+    if let Some(base) = xdg_env(var) {
+        return base;
+    }
+    if let Some(home) = xdg_env("HOME") {
+        return home.join(fallback_dir);
+    }
+    home_dir().join(fallback_dir)
+}
+
+/// `$XDG_CONFIG_HOME` or `~/.config`.
+pub fn config_home() -> PathBuf {
+    xdg_or_home("XDG_CONFIG_HOME", ".config")
+}
+
+/// `$XDG_CACHE_HOME` or `~/.cache`.
+pub fn cache_home() -> PathBuf {
+    xdg_or_home("XDG_CACHE_HOME", ".cache")
+}
+
+/// `$XDG_DATA_HOME` or `~/.local/share`.
+pub fn data_home() -> PathBuf {
+    xdg_or_home("XDG_DATA_HOME", ".local/share")
+}
+
+/// `$XDG_STATE_HOME` or `~/.local/state`.
+pub fn state_home() -> PathBuf {
+    xdg_or_home("XDG_STATE_HOME", ".local/state")
+}
+
+/// The four homes, resolved once.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Homes {
+    pub config: PathBuf,
+    pub cache: PathBuf,
+    pub data: PathBuf,
+    pub state: PathBuf,
+}
+
+impl Homes {
+    pub fn resolve() -> Self {
+        Self {
+            config: config_home(),
+            cache: cache_home(),
+            data: data_home(),
+            state: state_home(),
+        }
+    }
+}
+
+/// `<config_home>/<app>`.
+pub fn app_config_dir(app: &str) -> PathBuf {
+    config_home().join(app)
+}
+
+/// `<cache_home>/<app>`.
+pub fn app_cache_dir(app: &str) -> PathBuf {
+    cache_home().join(app)
+}
+
+/// `<data_home>/<app>`.
+pub fn app_data_dir(app: &str) -> PathBuf {
+    data_home().join(app)
+}
+
+/// `<state_home>/<app>`.
+pub fn app_state_dir(app: &str) -> PathBuf {
+    state_home().join(app)
+}
+
+/// Create `path` (and parents) if missing; true when it exists afterwards.
+pub fn ensure_dir(path: &Path) -> bool {
+    if path.is_dir() {
+        return true;
+    }
+    std::fs::create_dir_all(path).is_ok() && path.is_dir()
+}
+
+// Pointers: named files under `<state_home>/console/` holding one trimmed
+// path each (root, runfile-root, web-interface-dir, ...), as the console
+// server and shell already keep them in `~/.local/state/console/`.
+
+/// The pointer file for `name`: `<state_home>/console/<name>`.
+pub fn pointer_file(name: &str) -> PathBuf {
+    state_home().join("console").join(name)
+}
+
+/// The trimmed contents of pointer `name`, when present and non-empty.
+pub fn read_pointer(name: &str) -> Option<String> {
+    let text = std::fs::read_to_string(pointer_file(name)).ok()?;
+    let text = text.trim();
+    if text.is_empty() {
+        None
+    } else {
+        Some(text.to_owned())
+    }
+}
+
+/// Write pointer `name` (creating the console state dir); true on success.
+pub fn write_pointer(name: &str, value: &str) -> bool {
+    let file = pointer_file(name);
+    if let Some(parent) = file.parent()
+        && !ensure_dir(parent)
+    {
+        return false;
+    }
+    std::fs::write(&file, value).is_ok()
+}
+code end

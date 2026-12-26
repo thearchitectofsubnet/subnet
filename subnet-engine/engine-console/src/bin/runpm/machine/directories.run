@@ -177,29 +177,14 @@ impl Roots {
 /// is the directory itself (XDG spec), never joined with anything; only the
 /// `HOME` fallback appends the leaf name. Every branch yields a path.
 pub fn xdg_or_home(var: &str, fallback_dir: &str) -> PathBuf {
-    if let Some(raw) = std::env::var_os(var) {
-        let raw = raw.to_string_lossy();
-        let raw = raw.trim();
-        if !raw.is_empty() {
-            return PathBuf::from(raw);
-        }
-    }
-    if let Some(home) = std::env::var_os("HOME") {
-        let home = home.to_string_lossy();
-        let home = home.trim();
-        if !home.is_empty() {
-            return PathBuf::from(home).join(fallback_dir);
-        }
-    }
-    home_dir().join(fallback_dir)
+    // Canonical implementation: crate::console_dirs (Step 1b dedupe).
+    crate::console_dirs::xdg_or_home(var, fallback_dir)
 }
 
 /// The user's home directory, as std resolves it (`HOME`, else the password
 /// database on Unix).
 fn home_dir() -> PathBuf {
-    #[allow(deprecated)]
-    let home = std::env::home_dir();
-    home.unwrap_or_else(|| PathBuf::from("/"))
+    crate::console_dirs::home_dir()
 }
 
 /// The scopes v1 names. User scope is the only one implemented (D-029).

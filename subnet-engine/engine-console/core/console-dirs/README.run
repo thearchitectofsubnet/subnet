@@ -1,0 +1,10 @@
+title start
+kind: default
+name: console-dirs (subnet-engine/engine-console/core/console-dirs)
+title end
+paragraph start
+Organization index for the shared console-dirs library (master plan Step 1b). One-package law: the implementation is a module of the single console package, not a separate crate; this directory is its map. Directory map for subnet-engine/engine-console/core/console-dirs. Every file here is a .run page; native files are tangle artifacts only (PM tangle verb), never kept beside the page.
+paragraph end
+list start
+implementation - subnet-engine/engine-console/src/console_dirs/ (lib.run, dirs.run, README.run): home_dir, xdg_or_home, config/cache/data/state homes, Homes, app dirs, ensure_dir, pointer files under <state>/console/
+list end

@@ -1,0 +1,11 @@
+title start
+kind: default
+name: console_dirs (subnet-engine/engine-console/src/console_dirs)
+title end
+paragraph start
+Directory map for subnet-engine/engine-console/src/console_dirs. Every file here is a .run page; native files are tangle artifacts only (PM tangle verb), never kept beside the page.
+paragraph end
+list start
+lib.run - module root (dirs re-exported at crate::console_dirs)
+dirs.run - canonical HOME/XDG resolution: home_dir, xdg_or_home, config/cache/data/state homes, Homes, app dirs, ensure_dir, console pointer files
+list end

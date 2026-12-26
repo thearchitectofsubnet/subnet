@@ -81,9 +81,7 @@ fn path_to_string(p: &Path) -> String {
 }
 
 fn home_dir() -> PathBuf {
-    std::env::var_os("HOME")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("/"))
+    crate::console_dirs::home_dir()
 }
 
 fn env_nonempty(name: &str) -> Option<String> {
