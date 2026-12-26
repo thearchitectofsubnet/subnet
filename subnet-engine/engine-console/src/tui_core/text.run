@@ -1,9 +1,9 @@
 title start
 kind: default
-name: text (subnet-engine/engine-console/src/tui_core/text.rs)
+name: Text (tui_core/text) (src/tui_core/text.run)
 title end
 paragraph start
-subnet-engine/engine-console/src/tui_core/text.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+src/tui_core/text.rs lives here as .run only (owner law: no .run-plus-native pairs). Span adapter over crate::console_text (Step 1c): pure functions are re-exported from there; this file keeps the ratatui Span/Line half (wrap_spans, wrap_line, LabelledRows) and the tests. Span width calls go through the re-exported width().
 paragraph end
 code start
 file: text.rs
@@ -23,365 +23,23 @@ use ratatui::{
     text::{Line, Span},
 };
 
-/// Display width of `s`.
-pub fn width(s: &str) -> usize {
-    crate::tui_core::::measure_text_width(s)
-}
-
-fn char_width(c: char) -> usize {
-    let mut buf = [0u8; 4];
-    crate::tui_core::::measure_text_width(c.encode_utf8(&mut buf))
-}
-
-/// The longest prefix of `s` that fits in `max` columns.
-fn take_width(s: &str, max: usize) -> &str {
-    let mut used = 0;
-    for (i, c) in s.char_indices() {
-        let w = char_width(c);
-        if used + w > max {
-            return &s[..i];
-        }
-        used += w;
-    }
-    s
-}
-
-/// Length in bytes of the longest prefix of `s` that fits in `max` columns
-/// (at least one character, so a loop that cuts rows always moves forward).
-pub fn prefix_bytes_for_width(s: &str, max: usize) -> usize {
-    let n = take_width(s, max).len();
-    if n == 0 {
-        s.chars().next().map_or(0, char::len_utf8)
-    } else {
-        n
-    }
-}
-
-/// The longest suffix of `s` that fits in `max` columns.
-fn take_width_end(s: &str, max: usize) -> &str {
-    let mut used = 0;
-    for (i, c) in s.char_indices().rev() {
-        let w = char_width(c);
-        if used + w > max {
-            return &s[i + c.len_utf8()..];
-        }
-        used += w;
-    }
-    s
-}
-
-/// `s` as is when it fits in `max` columns, else cut with a `…` at the end.
-pub fn ellipsize_end(s: &str, max: usize) -> String {
-    if width(s) <= max {
-        return s.to_string();
-    }
-    if max == 0 {
-        return String::new();
-    }
-    let mut out = take_width(s, max - 1).to_string();
-    out.push('…');
-    out
-}
-
-/// `s` as is when it fits, else its beginning and its end around a `…`:
-/// for names where both ends tell something (a branch, a long identifier).
-pub fn ellipsize_middle(s: &str, max: usize) -> String {
-    if width(s) <= max {
-        return s.to_string();
-    }
-    if max <= 1 {
-        return if max == 0 {
-            String::new()
-        } else {
-            "…".to_string()
-        };
-    }
-    let room = max - 1;
-    let head = room.div_ceil(2);
-    let tail = room - head;
-    format!(
-        "{}…{}",
-        take_width(s, head),
-        if tail == 0 {
-            ""
-        } else {
-            take_width_end(s, tail)
-        }
-    )
-}
-
-/// A path shortened so the file name and the directories next to it stay:
-/// `…/actions/render.rs`. The beginning is what goes, because two files with
-/// the same name differ by their parent. When even the name is too long it is
-/// shortened itself.
-pub fn ellipsize_path(path: &str, max: usize) -> String {
-    if width(path) <= max {
-        return path.to_string();
-    }
-    let (dir, name) = match path.rfind('/') {
-        Some(i) => (&path[..i], &path[i + 1..]),
-        None => ("", path),
-    };
-    // "…/" in front of the name.
-    if dir.is_empty() || width(name) + 2 > max {
-        return ellipsize_middle(name, max);
-    }
-    // As many of the last directories as fit.
-    let mut kept: Vec<&str> = Vec::new();
-    let mut used = width(name) + 2;
-    for comp in dir.rsplit('/') {
-        let w = width(comp) + 1;
-        if used + w > max {
-            break;
-        }
-        used += w;
-        kept.push(comp);
-    }
-    kept.reverse();
-    if kept.is_empty() {
-        format!("…/{name}")
-    } else {
-        format!("…/{}/{name}", kept.join("/"))
-    }
-}
-
-/// `rows` limited to `max_rows`: when some are dropped, the last one kept ends
-/// with `…` so the reader knows there was more (`width` is the room of a row).
-pub fn cap_rows(mut rows: Vec<String>, max_rows: usize, width: usize) -> Vec<String> {
-    let max_rows = max_rows.max(1);
-    if rows.len() > max_rows {
-        rows.truncate(max_rows);
-        if let Some(last) = rows.last_mut() {
-            *last = ellipsize_end(&format!("{last} …"), width.max(1));
-        }
-    }
-    rows
-}
-
-/// `s` padded with spaces on the right up to `w` columns (display width).
-pub fn pad_to_width(s: &str, w: usize) -> String {
-    let have = width(s);
-    format!("{s}{}", " ".repeat(w.saturating_sub(have)))
-}
-
-/// Splits `text` into rows of at most `max` columns, breaking at spaces and
-/// inside a word only when the word alone is wider than a row (a URL, a
-/// path). Blank lines are kept. A line that starts with spaces keeps them on
-/// the rows it continues onto, so an indented list or code stays aligned.
-pub fn wrap_plain(text: &str, max: usize) -> Vec<String> {
-    let max = max.max(1);
-    let mut rows = Vec::new();
-    // The newline that ends a text (a commit body from git has one) is not
-    // an empty row of its own.
-    let text = text.trim_end_matches('\n');
-    for line in text.split('\n') {
-        let line = line.trim_end_matches('\r');
-        if line.trim().is_empty() {
-            rows.push(String::new());
-            continue;
-        }
-        // A line that fits is kept exactly as written: aligned columns, code
-        // and tables keep their spaces.
-        if width(line) <= max {
-            rows.push(line.to_string());
-            continue;
-        }
-        let indent_len = line.len() - line.trim_start_matches(' ').len();
-        let indent_w = indent_len.min(max / 2);
-        let indent = " ".repeat(indent_w);
-        let body = line.trim_start_matches(' ');
-        let mut cur = indent.clone();
-        let mut cur_w = indent_w;
-        let mut first_word = true;
-        for word in body.split(' ') {
-            if word.is_empty() {
-                continue;
-            }
-            let ww = width(word);
-            let sep = if first_word { 0 } else { 1 };
-            if cur_w + sep + ww <= max {
-                if sep == 1 {
-                    cur.push(' ');
-                }
-                cur.push_str(word);
-                cur_w += sep + ww;
-                first_word = false;
-                continue;
-            }
-            // Does not fit on this row.
-            if !first_word {
-                rows.push(std::mem::take(&mut cur));
-                cur = indent.clone();
-                cur_w = indent_w;
-            }
-            if indent_w + ww <= max {
-                cur.push_str(word);
-                cur_w = indent_w + ww;
-                first_word = false;
-                continue;
-            }
-            // A word wider than a whole row: cut it.
-            let mut rest = word;
-            while !rest.is_empty() {
-                let room = max - cur_w;
-                let piece = take_width(rest, room.max(1));
-                let piece = if piece.is_empty() {
-                    // A character wider than the room: take it anyway.
-                    &rest[..rest.chars().next().map_or(0, |c| c.len_utf8())]
-                } else {
-                    piece
-                };
-                cur.push_str(piece);
-                rest = &rest[piece.len()..];
-                if !rest.is_empty() {
-                    rows.push(std::mem::take(&mut cur));
-                    cur = indent.clone();
-                    cur_w = indent_w;
-                } else {
-                    cur_w += width(piece);
-                }
-            }
-            first_word = false;
-        }
-        rows.push(cur);
-    }
-    rows
-}
-
-/// Greedy word wrap of `text` where the first row starts with `first` and the
-/// next ones with `rest` (a hanging indent under a list marker).
-fn wrap_hanging(text: &str, first: &str, rest: &str, max: usize) -> Vec<String> {
-    let max = max.max(1);
-    let mut rows: Vec<String> = Vec::new();
-    let mut cur = first.to_string();
-    let mut cur_w = width(first);
-    let mut empty = true;
-    for word in text.split(' ').filter(|w| !w.is_empty()) {
-        let ww = width(word);
-        let sep = usize::from(!empty);
-        if cur_w + sep + ww <= max || empty && cur_w + ww <= max {
-            if !empty {
-                cur.push(' ');
-            }
-            cur.push_str(word);
-            cur_w += sep + ww;
-            empty = false;
-            continue;
-        }
-        if !empty {
-            rows.push(std::mem::replace(&mut cur, rest.to_string()));
-            cur_w = width(rest);
-        }
-        // A word wider than a whole row is cut.
-        let mut left = word;
-        while !left.is_empty() {
-            let room = max.saturating_sub(cur_w).max(1);
-            let piece = take_width(left, room);
-            let piece = if piece.is_empty() {
-                &left[..left.chars().next().map_or(0, |c| c.len_utf8())]
-            } else {
-                piece
-            };
-            cur.push_str(piece);
-            left = &left[piece.len()..];
-            if left.is_empty() {
-                cur_w += width(piece);
-            } else {
-                rows.push(std::mem::replace(&mut cur, rest.to_string()));
-                cur_w = width(rest);
-            }
-        }
-        empty = false;
-    }
-    rows.push(cur);
-    rows
-}
-
-/// The marker of a list item (`- `, `* `, `+ `, `1. `, `2) `) at the start of
-/// `s`, with its length.
-fn list_marker(s: &str) -> Option<usize> {
-    let mut chars = s.char_indices();
-    let (_, c) = chars.next()?;
-    if matches!(c, '-' | '*' | '+') {
-        return s[1..].starts_with(' ').then_some(2);
-    }
-    if c.is_ascii_digit() {
-        let digits = s.chars().take_while(char::is_ascii_digit).count();
-        let after = &s[digits..];
-        if (after.starts_with(". ") || after.starts_with(") ")) && digits <= 3 {
-            return Some(digits + 2);
-        }
-    }
-    None
-}
-
-/// A message written by hand (a commit body, a tag annotation) in `max`
-/// columns. Its author already cut the lines at about 72 columns, so a line
-/// break inside a paragraph is joined back and the paragraph is wrapped once,
-/// to this width. What is not prose is left alone: blank lines, list items
-/// (their continuation lines are joined under them, with a hanging indent),
-/// quotes, code (4 spaces of indentation) and lines with aligned columns.
-pub fn wrap_body(text: &str, max: usize) -> Vec<String> {
-    struct Para {
-        first: String,
-        rest: String,
-        text: String,
-        is_item: bool,
-    }
-    fn flush(para: &mut Option<Para>, rows: &mut Vec<String>, max: usize) {
-        if let Some(p) = para.take() {
-            rows.extend(wrap_hanging(&p.text, &p.first, &p.rest, max));
-        }
-    }
-    let max = max.max(1);
-    let mut rows: Vec<String> = Vec::new();
-    let mut para: Option<Para> = None;
-    for raw in text.trim_end_matches('\n').split('\n') {
-        let line = raw.trim_end_matches('\r').replace('\t', "    ");
-        if line.trim().is_empty() {
-            flush(&mut para, &mut rows, max);
-            rows.push(String::new());
-            continue;
-        }
-        let indent = line.len() - line.trim_start_matches(' ').len();
-        let body = line.trim_start_matches(' ');
-        let in_item = para.as_ref().is_some_and(|p| p.is_item);
-        if let Some(mlen) = list_marker(body) {
-            flush(&mut para, &mut rows, max);
-            para = Some(Para {
-                first: format!("{}{}", " ".repeat(indent), &body[..mlen]),
-                rest: " ".repeat(indent + mlen),
-                text: body[mlen..].to_string(),
-                is_item: true,
-            });
-        } else if body.starts_with('>') || (indent >= 4 && !in_item) || body.contains("  ") {
-            // Quote, code or aligned columns: kept as written.
-            flush(&mut para, &mut rows, max);
-            rows.extend(wrap_plain(&line, max));
-        } else if para
-            .as_ref()
-            .is_some_and(|p| !p.is_item || indent >= p.rest.len())
-        {
-            // The next line of the same paragraph, or an indented line under
-            // a list item.
-            if let Some(p) = para.as_mut() {
-                p.text.push(' ');
-                p.text.push_str(body);
-            }
-        } else {
-            // A new paragraph (a line that is not indented after a list).
-            flush(&mut para, &mut rows, max);
-            para = Some(Para {
-                first: " ".repeat(indent),
-                rest: " ".repeat(indent),
-                text: body.to_string(),
-                is_item: false,
-            });
-        }
-    }
-    flush(&mut para, &mut rows, max);
-    rows
-}
+pub use crate::console_text::{
+    width,
+    prefix_bytes_for_width,
+    ellipsize_end,
+    ellipsize_middle,
+    ellipsize_path,
+    cap_rows,
+    pad_to_width,
+    wrap_plain,
+    wrap_body,
+    fit_hints,
+};
+use crate::console_text::{
+    char_width,
+    split_into_tokens,
+    take_width,
+};
 
 /// Same for a styled line: every piece keeps its style across the wrap.
 pub fn wrap_spans(spans: Vec<Span<'static>>, max: usize) -> Vec<Vec<Span<'static>>> {
@@ -397,7 +55,7 @@ fn wrap_styled_spans(
     }
     let total: usize = spans
         .iter()
-        .map(|s| crate::tui_core::::measure_text_width(s.content.as_ref()))
+        .map(|s| width(s.content.as_ref()))
         .sum();
     if total <= max_width {
         return vec![spans];
@@ -408,7 +66,7 @@ fn wrap_styled_spans(
         let style = span.style;
         let content_owned = span.content.to_string();
         for token in split_into_tokens(&content_owned) {
-            let tw = crate::tui_core::::measure_text_width(&token);
+            let tw = width(&token);
             let is_space = token.chars().all(char::is_whitespace);
             if cur_w + tw > max_width && cur_w > 0 {
                 lines.push(Vec::new());
@@ -422,7 +80,7 @@ fn wrap_styled_spans(
                 let mut piece = String::new();
                 let mut piece_w = 0usize;
                 for ch in token.chars() {
-                    let cw = crate::tui_core::::measure_text_width(&ch.to_string());
+                    let cw = width(&ch.to_string());
                     if cur_w + piece_w + cw > max_width && (cur_w + piece_w) > 0 {
                         if !piece.is_empty() {
                             lines
@@ -448,32 +106,6 @@ fn wrap_styled_spans(
         }
     }
     lines
-}
-
-fn split_into_tokens(s: &str) -> Vec<String> {
-    // Alternating runs of whitespace / non-whitespace.
-    let mut out = Vec::new();
-    let mut current = String::new();
-    let mut prev_space: Option<bool> = None;
-    for c in s.chars() {
-        let is_space = c.is_whitespace();
-        match prev_space {
-            None => {
-                current.push(c);
-                prev_space = Some(is_space);
-            }
-            Some(p) if p == is_space => current.push(c),
-            Some(_) => {
-                out.push(std::mem::take(&mut current));
-                current.push(c);
-                prev_space = Some(is_space);
-            }
-        }
-    }
-    if !current.is_empty() {
-        out.push(current);
-    }
-    out
 }
 
 /// A styled line on one row: kept as is when it fits `max` columns, else cut
@@ -548,25 +180,6 @@ pub fn scroll_spans_to_cursor(
     }
     let new_cursor = if lead { cursor + 1 - from } else { cursor };
     (out, new_cursor)
-}
-
-/// The shortcut hints of a footer (`⌘ a:one▕▏b:two▕▏c:three`) in `max`
-/// columns: the last hints are dropped until it fits, the first one is kept
-/// and shortened with a `…` if even it is too wide.
-pub fn fit_hints(hint: &str, max: usize) -> String {
-    const SEP: &str = "▕▏";
-    if width(hint) <= max {
-        return hint.to_string();
-    }
-    let (prefix, body) = match hint.strip_prefix("⌘ ") {
-        Some(rest) => ("⌘ ", rest),
-        None => ("", hint),
-    };
-    let mut parts: Vec<&str> = body.split(SEP).collect();
-    while parts.len() > 1 && width(&format!("{prefix}{}", parts.join(SEP))) > max {
-        parts.pop();
-    }
-    ellipsize_end(&format!("{prefix}{}", parts.join(SEP)), max)
 }
 
 /// One styled line cut into rows that fit `max`, each keeping its styles.

@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Lib (console_text/lib) (src/console_text/lib.run)
+title end
+paragraph start
+src/console_text/lib.rs lives here as .run only (owner law). Root of the console_text toolbox module: pure text measurement and fitting shared by every screen.
+paragraph end
+code start
+file: lib.rs
+pub mod text;
+
+pub use text::{width, prefix_bytes_for_width, ellipsize_end, ellipsize_middle, ellipsize_path, cap_rows, pad_to_width, wrap_plain, wrap_body, fit_hints};
+code end

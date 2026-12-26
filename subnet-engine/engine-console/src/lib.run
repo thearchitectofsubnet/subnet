@@ -21,6 +21,7 @@ pub mod console_config;
 pub mod console_command;
 pub mod console_dap;
 pub mod console_dirs;
+pub mod console_text;
 pub mod console_engine;
 pub mod console_ctl;
 pub mod console_experimental;

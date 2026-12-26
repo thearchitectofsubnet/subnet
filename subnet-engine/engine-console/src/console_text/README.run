@@ -1,0 +1,11 @@
+title start
+kind: default
+name: console_text (src/console_text/README.run)
+title end
+paragraph start
+Pure text toolbox (Step 1c): measuring, ellipsizing and wrapping plain strings, no ratatui types. The Span half stays in src/tui_core/text.run as an adapter re-exporting this module.
+paragraph end
+list start
+lib.run - module root, re-exports the public pure functions
+text.run - pure text fitting implementation (text.rs)
+list end

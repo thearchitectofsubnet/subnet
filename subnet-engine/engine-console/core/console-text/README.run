@@ -1,0 +1,12 @@
+title start
+kind: default
+name: console-text (core/console-text/README.run)
+title end
+paragraph start
+Organization index for the console-text toolbox library (core dir). Per the one-package law the implementation lives in the single console package at src/console_text/ (.run pages); this index is the core-dir map entry. Pure half of the former tui-core text module (Step 1c): width, prefix_bytes_for_width, ellipsize_end/middle/path, cap_rows, pad_to_width, wrap_plain, wrap_body, fit_hints. src/tui_core/text.run is the Span adapter re-exporting it. Width is unicode-width directly (the old external console crate measure_text_width cannot be used: this package is itself named console; the merge rewrite to a phantom crate::tui_core::::measure_text_width was removed). The standalone tui/tui-core crate copy keeps its own text until glab-tui folds into the package (Step 2), since a path-dep crate cannot import the EC lib.
+paragraph end
+list start
+src/console_text/lib.run - module root (in the console package)
+src/console_text/text.run - pure implementation
+src/tui_core/text.run - Span adapter + tests
+list end
