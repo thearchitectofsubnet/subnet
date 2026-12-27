@@ -289,3 +289,53 @@ list start
 - P5 TOE binding: knowledge-driven configuration from TOE domain and ontology declarations, context-aware profile suggestions, dynamic domain activation at the console edge.
 list end
 chapter end
+
+chapter start
+title start
+Personal Linguistic Intelligence: vision and placement
+title end
+paragraph start
+PLI (Personal Linguistic Intelligence) is a system-wide intelligence capability, not an application: a shared linguistic service every text-bearing surface can consult - the console shell and its input fields, hosted TUIs, the editor surfaces (Emacs, Org Mode, Denote and Denote Explorer stay external systems reached at their edges), the AI screen, TODO and notes, file creation, and every .run page. Its purpose is to teach: vocabulary, grammar, punctuation, terminology, semantic precision and expression improve in the user, with explanations, rather than text being silently rewritten on the user's behalf. Original content is always preserved; PLI advises, the user (or an authorised engine transaction) decides.
+paragraph end
+paragraph start
+Architectural placement follows the expansion already recorded: PLI is one component declared in the Live Configuration Engine registry (core/ organisation index, one-package module under EC/src, no new crate), so its feedback mode, dictionary and grammar backends, languages and learning behaviour are configuration - hot-swappable by change class, profileable per environment (WRITING profile enables richer modes; casual surfaces stay passive), and operable manually without AI (a local dictionary and grammar check need no model). No application grows a private linguistic feature beside the shared service; the AI screen, shell input and TUIs call the same service the Settings TUI configures.
+paragraph end
+list start
+- Modules: Dictionary Engine (definitions, synonyms, antonyms, etymology, pronunciation, contextual meanings); Grammar Engine (analysis, punctuation, spelling, sentence construction and restructuring); Semantic Engine (meaning extraction, ambiguity detection, imprecise-expression detection, conceptual relationships); Vocabulary Development (personal word database, known versus unfamiliar words, frequently misused words, spaced repetition and active recall); Expression Engine (vague to precise terminology, redundancy removal, structure suggestions that preserve intended meaning and explain alternatives); Translation and Multilingual Intelligence (language detection, multilingual dictionaries, Japanese vocabulary and grammar development); Personal Linguistic Profile (evolving observations: vocabulary diversity, repeated expressions, grammar patterns, semantic precision, preferred terminology).
+- Feedback modes, configured per application, surface and document type: PASSIVE (analyse silently), SUGGESTIVE (optional recommendations), ACTIVE (contextual corrections with explanations), EDUCATIONAL (explain the mistake and teach the better expression), ANALYTICAL (detailed linguistic reports). Casual conversation and technical documentation never receive the same treatment by default.
+- The learning loop records original expression, suggestion, explanation, context, and the user decision (accepted or rejected), plus recurring patterns; that record feeds the Personal Linguistic Profile and the vocabulary progression, and is itself configuration data under the engine (pointer-located store via console_dirs, typed atomic writes via console_config_file), never scattered per-app logs.
+list end
+chapter end
+
+chapter start
+title start
+PLI inside runfile: terminology and notation validation
+title end
+paragraph start
+Deep integration with runfile is PLI's sharpest edge, because Subnet's .run notation is already a terminology system: name: declarations introduce terms, <<name>> links express relationships, and titles, chapters and paragraphs carry the natural language that defines them. PLI extends that existing machinery rather than adding a parallel glossary. Two different validities are checked separately and never conflated: notation validity (the .run grammar, block contracts, link integrity - the runfile parser's domain) and language quality (whether the prose defining a concept is precise, consistent and unambiguous - PLI's domain).
+paragraph end
+paragraph start
+Concretely, the term registry is derived from the tree itself: every name: declaration is a defined term with its defining paragraphs as the definition; duplicate definitions of one concept, conflicting definitions, ambiguous terms, and near-duplicate names surface as validation reports; <<name>> links form the semantic relationship graph PLI and the mind-map index both traverse. Naming recommendations and documentation-quality analysis read the same declarations. Reports are themselves .run pages in the tree (findable, linkable, diffable), and PLI components register in the Configuration Registry like everything else, so a profile can dial validation strictness per directory.
+paragraph end
+list start
+- Hard boundary: AI or PLI suggestions never silently override established notation contracts or user-defined terminology. A suggested rename or redefinition is a proposal rendered beside the original, applied only through an engine transaction with preview, permission where required, backup and rollback. The user's words win by default; PLI explains, it does not overwrite.
+- Conceptual API (adapted to Subnet conventions, not literal signatures): analyze(text, context), correct(text, profile), explain(expression), define(term), synonyms(term), translate(expression, language), compare(a, b), detect_ambiguity(text), validate_terminology(text) against the name: registry, suggest_expression(concept), learn(expression), track_progress(). Backends are interchangeable: local dictionaries and grammar tools first, AI models (console_ai_client over vendored agents, plus any local model) as one pluggable backend among several - never a hard dependency on a single provider.
+- Local-first and private by principle: the Personal Linguistic Profile and learning records live on-device in pointer-located stores; text leaves the device only through the existing AI permission boundaries. Phone-class hardware is the design target: dictionary lookups and terminology validation are cheap local operations; model-backed semantics are opt-in per mode and profile.
+list end
+chapter end
+
+chapter start
+title start
+PLI phases and open questions
+title end
+list start
+- Q0 plan: this chapter plus condensed law in ARCHITECTURE.run; existing assets inventoried (runfile term declarations and mind-map index, console_text, the AI screen and ACP permission flow, dotfiles-manager profile shape, Live Configuration Engine registry from the expansion above) before any code.
+- Q1 shared service skeleton: PLI module in the one package with the feedback-mode contract (passive first), dictionary backend, Personal Linguistic Profile store, and registry/profile wiring; usable from the shell input and AI screen with zero interruption.
+- Q2 runfile validation: terminology registry from name: declarations, duplicate and conflicting definition detection, ambiguity reports as .run pages, notation-validity versus language-quality kept separate in output.
+- Q3 suggestions in situ: suggestive and educational modes in text fields, hosted screens (via host hooks beside ai_context) and the AI screen; every suggestion shows the explanation and the alternative, originals untouched.
+- Q4 learning loop: decision recording, vocabulary progression, spaced repetition exercises, per-user pattern reports; profile-driven recommendations.
+- Q5 multilingual and formal expansion: translation and Japanese development tracks, then programming languages, mathematical notation, formal logic, DSLs and diagrammatic representations under the same contracts - recorded as later phases, not scope creep into Q1.
+- Open questions, unresolved by design: dictionary and grammar-engine source selection (offline availability, licence, phone footprint) and NLP tooling choice; exact data model for the linguistic profile and what is stored versus derived; how editor surfaces (Emacs/Org/Denote) consume the service at their edges without Subnet owning them; model capacity and cost on-device versus opt-in remote backends; whether terminology validation belongs in the runfile parser itself or as a PLI pass over parsed pages (leaning: PLI pass, parser stays notation-only).
+list end
+chapter end
+

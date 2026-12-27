@@ -128,3 +128,21 @@ name: paragraph-ai-boundaries
 AI acts only through controlled interfaces: change preview, validation, dependency verification, permission and approval for sensitive operations, audit log, automatic backup and rollback. The manual Settings TUI path always works; the system is fully usable without AI, and no AI path bypasses the engine or the package manager.
 paragraph end
 chapter end
+
+chapter start
+title start
+Never break: linguistic intelligence is shared and advisory
+title end
+paragraph start
+name: paragraph-pli-shared
+Personal Linguistic Intelligence is ONE shared service (core/ organisation index, one-package module), registered as a component of the Live Configuration Engine like any other: backend selection, languages, feedback mode (passive, suggestive, active, educational, analytical) and the personal linguistic profile are configuration, settable per surface, application and document type, and changeable by the declared change classes. No shell, TUI, editor edge or AI screen grows a private linguistic feature beside it.
+paragraph end
+paragraph start
+name: paragraph-pli-runfile
+PLI validates language and runfile validates notation; the two checks stay separate and are reported separately. The terminology registry is the tree's own name: declarations and <<name>> links - duplicate, conflicting or ambiguous definitions are detected against it and reported as .run pages. Suggestions never silently override notation contracts or user-defined terminology: a rename or redefinition is a proposal beside the original, applied only through an engine transaction (preview, validation, permission, backup, rollback).
+paragraph end
+paragraph start
+name: paragraph-pli-teaches
+PLI teaches rather than rewrites: originals are preserved, suggestions carry explanations and alternatives, and the learning loop records the user's accept or reject decisions to improve future guidance. The profile and learning records are local, pointer-located data. Backends are interchangeable and local-first (dictionaries and grammar tools, then AI models through the existing permission boundaries); the system works fully with AI off, and no single provider is a hard dependency.
+paragraph end
+chapter end
