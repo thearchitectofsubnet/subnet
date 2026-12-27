@@ -61,6 +61,136 @@ fn restore_terminal() {
     );
 }
 
+/// Hosted rss-reader screen: the old run() loop split into host
+/// hooks. The host owns stdin (reader thread) and the terminal;
+/// tick generates the 250ms Tick, drains pending AppEvents through
+/// handle_event and spawns article image downloads. Mouse pixel
+/// reporting conversion is identical to the old input thread
+/// (convert mutates every mouse event, only Down/Up/Drag/Scroll
+/// are forwarded). The image-overlay double-draw is preserved by
+/// blanking the frame buffer and re-rendering in the same frame
+/// when overlays moved (the old swap_buffers trick).
+pub struct RssScreen {
+    app: App,
+    rx: mpsc::UnboundedReceiver<AppEvent>,
+    tx: mpsc::UnboundedSender<AppEvent>,
+    pixel_reports: bool,
+    pixels: pixel_mouse::PixelMouse,
+    overlays: Vec<ratatui::layout::Rect>,
+    last_tick: std::time::Instant,
+    dirty: bool,
+    done: bool,
+}
+
+impl crate::tui_core::host::Checkpointable for RssScreen {
+    const SCREEN: &'static str = "rss-reader";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({}),
+        )
+    }
+
+    fn restore(&mut self, _state: &serde_json::Value) {}
+}
+
+impl crate::tui_core::host::HostedScreenAsync for RssScreen {
+    const POLL_MS: u64 = 50;
+
+    async fn tick(&mut self) {
+        if self.done {
+            return;
+        }
+        if self.last_tick.elapsed() >= TICK {
+            self.last_tick = std::time::Instant::now();
+            let _ = self.tx.send(AppEvent::Tick);
+        }
+        let mut handled = 0;
+        while handled < MAX_EVENTS_PER_FRAME {
+            match self.rx.try_recv() {
+                Ok(event) => {
+                    self.dirty = true;
+                    if handle_event(&mut self.app, event, &self.tx).await {
+                        self.done = true;
+                        break;
+                    }
+                    handled += 1;
+                }
+                Err(tokio::sync::mpsc::error::TryRecvError::Disconnected) => {
+                    self.done = true;
+                    break;
+                }
+                Err(_) => break,
+            }
+        }
+        if !self.done {
+            events::spawn_article_image_downloads(&mut self.app, &self.tx);
+        }
+    }
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        ui::draw(frame, &mut self.app);
+        let images_shown = !self.app.hit.article_images.is_empty() || self.app.zoom.is_some();
+        if images_shown
+            && self
+                .overlays
+                .iter()
+                .any(|r| !self.app.hit.overlays.contains(r))
+        {
+            frame.buffer_mut().reset();
+            ui::draw(frame, &mut self.app);
+        }
+        self.overlays = std::mem::take(&mut self.app.hit.overlays);
+        handlers::mouse::finish_selection_copy(&mut self.app);
+        self.dirty = false;
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        let _ = self.tx.send(AppEvent::Input(key));
+        false
+    }
+
+    fn handle_mouse(&mut self, mut m: crossterm::event::MouseEvent) -> bool {
+        let fine_row = window_size()
+            .ok()
+            .filter(|_| self.pixel_reports)
+            .and_then(|s| {
+                self.pixels
+                    .convert(&mut m, (s.columns, s.rows), (s.width, s.height))
+            });
+        match m.kind {
+            MouseEventKind::Down(_)
+            | MouseEventKind::Up(_)
+            | MouseEventKind::Drag(_)
+            | MouseEventKind::ScrollUp
+            | MouseEventKind::ScrollDown => {
+                let _ = self.tx.send(AppEvent::Mouse(m, fine_row));
+            }
+            _ => {}
+        }
+        false
+    }
+
+    fn handle_resize(&mut self, _width: u16, _height: u16) {
+        let _ = self.tx.send(AppEvent::Tick);
+    }
+
+    fn wants_redraw(&self) -> bool {
+        self.dirty
+    }
+
+    fn should_quit(&self) -> bool {
+        self.done
+    }
+
+    fn ai_context(&self) -> String {
+        format!("rss-reader feeds={}", self.app.feeds.len())
+    }
+}
+
 /// Entry point. Sets up the terminal, runs the app, and always restores the terminal —
 /// including on panic, so a crash never leaves the shell in raw mode.
 pub async fn run_main() -> Result<()> {
@@ -79,11 +209,51 @@ pub async fn run_main() -> Result<()> {
     }
     let mut terminal = Terminal::new(CrosstermBackend::new(io::stdout()))?;
 
-    let result = run(&mut terminal, pixel_reports).await;
+    let mut app = App::new();
+    let (tx, mut rx) = mpsc::unbounded_channel::<AppEvent>();
+
+    // Start network work first so it overlaps with terminal probing below.
+    events::load_cached_articles(&mut app);
+    events::start_initial_fetch(&mut app, &tx);
+    {
+        let tx = tx.clone();
+        tokio::spawn(async move {
+            #[cfg(debug_assertions)]
+            if std::env::var_os("BROCHURE_DEMO_UPDATE").is_some() {
+                let _ = tx.send(AppEvent::UpdateAvailable(fetch::demo_update()));
+                return;
+            }
+            if let Some(info) = fetch::check_latest_version().await {
+                let _ = tx.send(AppEvent::UpdateAvailable(info));
+            }
+        });
+    }
+
+    // Detect the terminal image protocol before the input thread starts reading
+    // stdin, so the terminal's reply isn't swallowed as key presses.
+    app.image_store =
+        Some(limner::render_image::ImageStore::new(detect_image_picker()).with_spinner());
+    let mut screen = RssScreen {
+        app,
+        rx,
+        tx,
+        pixel_reports,
+        pixels: pixel_mouse::PixelMouse::default(),
+        overlays: Vec::new(),
+        last_tick: std::time::Instant::now(),
+        dirty: true,
+        done: false,
+    };
+    let result =
+        crate::tui_core::host::run_hosted_async_loop(&mut screen, &mut terminal).await;
+    let _ = storage::save_articles(
+        &screen.app.feeds,
+        screen.app.user_data.cache_full_articles,
+    );
 
     restore_terminal();
     terminal.show_cursor()?;
-    result
+    result.map_err(anyhow::Error::from)
 }
 
 /// Query the terminal's image protocol, falling back to half-blocks.
@@ -111,122 +281,6 @@ fn detect_image_picker() -> limner::render_image::Picker {
     picker
 }
 
-/// Forward terminal input to the event loop and emit a `Tick` every [`TICK`].
-///
-/// Plain pointer motion is dropped (it would trigger a redraw per move); presses,
-/// releases, drags (feed editor drag-and-drop), and wheel turns are forwarded. With
-/// `pixel_reports`, pointer positions arrive in pixels and are converted to cells here.
-fn spawn_input_thread(tx: mpsc::UnboundedSender<AppEvent>, pixel_reports: bool) {
-    std::thread::spawn(move || {
-        let mut last_tick = Instant::now();
-        let mut pixels = pixel_mouse::PixelMouse::default();
-        loop {
-            let timeout = TICK.saturating_sub(last_tick.elapsed());
-            if event::poll(timeout).unwrap_or(false) {
-                let forwarded = match event::read() {
-                    Ok(Event::Key(key)) => Some(AppEvent::Input(key)),
-                    Ok(Event::Mouse(mut m)) => {
-                        // Motion is still converted: it is what confirms pixel reports.
-                        let fine_row = window_size().ok().filter(|_| pixel_reports).and_then(|s| {
-                            pixels.convert(&mut m, (s.columns, s.rows), (s.width, s.height))
-                        });
-                        matches!(
-                            m.kind,
-                            MouseEventKind::Down(_)
-                                | MouseEventKind::Up(_)
-                                | MouseEventKind::Drag(_)
-                                | MouseEventKind::ScrollUp
-                                | MouseEventKind::ScrollDown
-                        )
-                        .then_some(AppEvent::Mouse(m, fine_row))
-                    }
-                    // Redraw promptly at the new size.
-                    Ok(Event::Resize(..)) => Some(AppEvent::Tick),
-                    _ => None,
-                };
-                if let Some(ev) = forwarded
-                    && tx.send(ev).is_err()
-                {
-                    return;
-                }
-            }
-            if last_tick.elapsed() >= TICK {
-                last_tick = Instant::now();
-                if tx.send(AppEvent::Tick).is_err() {
-                    return;
-                }
-            }
-        }
-    });
-}
-
-/// Main event loop. Loads cached articles, spawns background fetch tasks, and processes
-/// input, background results, and ticks until the user quits.
-async fn run(
-    terminal: &mut Terminal<CrosstermBackend<io::Stdout>>,
-    pixel_reports: bool,
-) -> Result<()> {
-    let mut app = App::new();
-    let (tx, mut rx) = mpsc::unbounded_channel::<AppEvent>();
-
-    // Start network work first so it overlaps with terminal probing below.
-    events::load_cached_articles(&mut app);
-    events::start_initial_fetch(&mut app, &tx);
-    {
-        let tx = tx.clone();
-        tokio::spawn(async move {
-            #[cfg(debug_assertions)]
-            if std::env::var_os("BROCHURE_DEMO_UPDATE").is_some() {
-                let _ = tx.send(AppEvent::UpdateAvailable(fetch::demo_update()));
-                return;
-            }
-            if let Some(info) = fetch::check_latest_version().await {
-                let _ = tx.send(AppEvent::UpdateAvailable(info));
-            }
-        });
-    }
-
-    // Detect the terminal image protocol before the input thread starts reading
-    // stdin, so the terminal's reply isn't swallowed as key presses.
-    app.image_store =
-        Some(limner::render_image::ImageStore::new(detect_image_picker()).with_spinner());
-    spawn_input_thread(tx.clone(), pixel_reports);
-
-    let mut overlays = Vec::new();
-    'main: loop {
-        terminal.draw(|f| ui::draw(f, &mut app))?;
-        // Terminal images aren't redrawn by the cell diff, so an overlay that moved off one
-        // would leave its marks behind. Blanking the last frame makes the next draw resend
-        // every cell over the screen as it is (no clear, so no flash).
-        let images_shown = !app.hit.article_images.is_empty() || app.zoom.is_some();
-        if images_shown && overlays.iter().any(|r| !app.hit.overlays.contains(r)) {
-            terminal.swap_buffers();
-            terminal.draw(|f| ui::draw(f, &mut app))?;
-        }
-        overlays = std::mem::take(&mut app.hit.overlays);
-        handlers::mouse::finish_selection_copy(&mut app);
-
-        let Some(event) = rx.recv().await else { break };
-        let mut next = Some(event);
-        let mut handled = 0;
-        while let Some(event) = next.take() {
-            if handle_event(&mut app, event, &tx).await {
-                break 'main;
-            }
-            handled += 1;
-            if handled < MAX_EVENTS_PER_FRAME {
-                next = rx.try_recv().ok();
-            }
-        }
-        events::spawn_article_image_downloads(&mut app, &tx);
-    }
-
-    // Persist anything fetched since the last batch finished.
-    let _ = storage::save_articles(&app.feeds, app.user_data.cache_full_articles);
-    Ok(())
-}
-
-/// Apply one event to the app. Returns `true` when the user asked to quit.
 async fn handle_event(
     app: &mut App,
     event: AppEvent,
