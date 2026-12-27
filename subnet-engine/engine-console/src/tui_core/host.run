@@ -3,7 +3,7 @@ kind: default
 name: Host checkpoint protocol (subnet-engine/engine-console/src/tui_core/host.run)
 title end
 paragraph start
-The checkpoint protocol between the host and hosted screens: a Checkpoint is serialized state only (screen name, version, JSON blob) — never Rust pointers or layouts — and Checkpointable screens restore through a screen+version gate so stale blobs are rejected instead of mis-restored. HostedScreen adds the mount/unmount/resume lifecycle hooks the host calls.
+The checkpoint protocol between the host and hosted screens: a Checkpoint is serialized state only (screen name, version, JSON blob) — never Rust pointers or layouts — and Checkpointable screens restore through a screen+version gate so stale blobs are rejected instead of mis-restored. HostedScreen adds the mount/unmount/resume lifecycle hooks the host calls. This host is the one TUI loop for every hosted screen, and it live-reloads on explicit trigger only (owner law, no watchers): F5 inside a screen, the `console tui reload [screen]` command, or a `tui-reload` pointer file all round-trip the screen through its own checkpoint (state survives, mount hooks and the settings hook re-run) and the theme is re-read on the next draw, so TUI settings and style edits show in real time without losing where the user was. Code changes still need a PM rebuild and relaunch — Rust cannot swap in place — but the rebuilt screen resumes from the saved checkpoint.
 paragraph end
 code start
 file: host.rs
@@ -110,6 +110,14 @@ pub trait HostedScreen: Checkpointable {
     }
     fn tick(&mut self) {}
 
+    /// Live-reload hook: called after a checkpoint round-trip when
+    /// settings, theme or style changed under the running screen
+    /// (F5, the `tui reload` command, or the reload pointer file).
+    /// Re-read files and settings here; theme colours re-read
+    /// themselves per draw via `theme::active_colors`. Default: the
+    /// checkpoint round-trip plus live theme is the whole reload.
+    fn on_settings_changed(&mut self) {}
+
     /// One-line plain-text summary of this screen's live state for AI
     /// mode (item 13): the AI screen and any agent acting on a hosted
     /// screen read it to know what is on screen without a checkpoint
@@ -130,22 +138,109 @@ pub trait HostedScreen: Checkpointable {
 /// refresh screens like the PM install progress view at this rate.
 pub const HOST_POLL_MS: u64 = 500;
 
+/// Pointer-file name (under the console state dir) for command
+/// driven live reload: `console tui reload [screen]` writes it and
+/// every hosted host polls it; there is no watcher anywhere.
+pub const RELOAD_POINTER: &str = "tui-reload";
+
+/// Full path of the reload pointer file.
+pub fn reload_pointer_path() -> std::path::PathBuf {
+    crate::console_dirs::pointer_file(RELOAD_POINTER)
+}
+
+/// Current reload stamp: (modified time, content). Compared by the
+/// host loop each iteration; any change is one explicit reload.
+fn reload_stamp() -> Option<(std::time::SystemTime, String)> {
+    let path = reload_pointer_path();
+    let modified = std::fs::metadata(&path).ok()?.modified().ok()?;
+    let content = crate::console_dirs::read_pointer(RELOAD_POINTER)?;
+    Some((modified, content))
+}
+
+/// True when a reload request targets this host: `all` or the exact
+/// screen name on the first line of the pointer content.
+fn reload_matches(content: &str, screen: &str) -> bool {
+    let target = content.lines().next().unwrap_or("").trim();
+    target == "all" || target == screen
+}
+
+/// Ask every hosted screen to live-reload now (explicit trigger).
+pub fn request_reload_all() -> std::io::Result<()> {
+    request_reload("all")
+}
+
+/// Ask one named screen to live-reload now (explicit trigger).
+pub fn request_reload_screen(name: &str) -> std::io::Result<()> {
+    request_reload(name)
+}
+
+fn request_reload(target: &str) -> std::io::Result<()> {
+    if let Some(parent) = reload_pointer_path().parent() {
+        let _ = crate::console_dirs::ensure_dir(parent);
+    }
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let content = format!("{target}\n{stamp}\n");
+    if crate::console_dirs::write_pointer(RELOAD_POINTER, &content) {
+        Ok(())
+    } else {
+        Err(std::io::Error::new(
+            std::io::ErrorKind::Other,
+            "could not write the tui-reload pointer",
+        ))
+    }
+}
+
+/// One live reload of a running screen: checkpoint it, unmount,
+/// restore the same blob into the same instance, mount again and
+/// fire the settings hook. State survives; hooks and theme re-read.
+pub fn apply_live_reload<S: HostedScreen>(screen: &mut S) {
+    let saved = screen.checkpoint();
+    screen.on_unmount();
+    screen.restore(&saved.state);
+    screen.on_mount();
+    screen.on_resume();
+    screen.on_settings_changed();
+}
+
 /// Sole-owner loop: the host owns the terminal, mount/unmount and
 /// input dispatch; the screen only draws, ticks and handles keys.
+/// Live reload triggers it honours without quitting: F5 (no
+/// modifiers), and changes to the reload pointer file written by
+/// `console tui reload` — matching requests round-trip the screen
+/// through its checkpoint (see [`apply_live_reload`]).
 pub fn run_hosted<S: HostedScreen>(screen: &mut S) -> std::io::Result<()> {
     let mut term = ratatui::init();
     screen.on_mount();
+    let mut seen_reload = reload_stamp();
     let result = loop {
         screen.tick();
         if let Err(error) = term.draw(|f| screen.draw(f)) {
             break Err(error);
+        }
+        let stamp = reload_stamp();
+        if stamp != seen_reload {
+            if let Some((_, content)) = &stamp {
+                if reload_matches(content, S::SCREEN) {
+                    apply_live_reload(screen);
+                }
+            }
+            seen_reload = stamp;
         }
         let mut quit = false;
         match crossterm::event::poll(std::time::Duration::from_millis(HOST_POLL_MS)) {
             Ok(true) => {
                 if let Ok(crossterm::event::Event::Key(key)) = crossterm::event::read() {
                     if key.kind == crossterm::event::KeyEventKind::Press {
-                        quit = screen.handle_key(key);
+                        let reload_key = key.code == crossterm::event::KeyCode::F(5)
+                            && key.modifiers == crossterm::event::KeyModifiers::NONE;
+                        if reload_key {
+                            apply_live_reload(screen);
+                        } else {
+                            quit = screen.handle_key(key);
+                        }
                     }
                 }
             }
@@ -170,5 +265,51 @@ pub fn checkpoint_of<S: Checkpointable>(screen: &S) -> Checkpoint {
 pub fn run_hosted_from<S: HostedScreen>(screen: &mut S, checkpoint: &Checkpoint) -> Result<(), String> {
     screen.restore_checked(checkpoint)?;
     run_hosted(screen).map_err(|error| error.to_string())
+}
+
+/// `console tui reload [screen]` entry (dispatched from the console
+/// binary): writes the reload pointer so running hosted screens
+/// live-reload their settings/theme now, state intact. With no
+/// screen name every hosted screen reloads. F5 inside a screen does
+/// the same for that screen alone; no watcher is involved.
+pub fn cli_main(args: Vec<std::ffi::OsString>) -> std::process::ExitCode {
+    let mut rest: Vec<String> = args
+        .iter()
+        .map(|a| a.to_string_lossy().into_owned())
+        .collect();
+    if rest.first().map(|s| s.as_str()) == Some("tui") {
+        rest.remove(0);
+    }
+    let parsed: Option<Option<String>> = match rest.first().map(|s| s.as_str()) {
+        Some("reload") => {
+            if rest.len() > 2 {
+                None
+            } else {
+                Some(rest.get(1).cloned())
+            }
+        }
+        _ => None,
+    };
+    let Some(target) = parsed else {
+        eprintln!("usage: console tui reload [screen]");
+        return std::process::ExitCode::FAILURE;
+    };
+    let written = match &target {
+        Some(name) => request_reload_screen(name),
+        None => request_reload_all(),
+    };
+    match written {
+        Ok(()) => {
+            match &target {
+                Some(name) => println!("tui reload requested for screen {name}"),
+                None => println!("tui reload requested for all hosted screens"),
+            }
+            std::process::ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("tui reload failed: {error}");
+            std::process::ExitCode::FAILURE
+        }
+    }
 }
 code end

@@ -833,6 +833,7 @@ fn main() -> std::process::ExitCode {
             "pick" => return crate::fuzzy_finder::cli_main(argv),
             "history-server" => return _server::cli_main(argv),
             "ctl" => return crate::console_ctl::cli_main(argv),
+            "tui" => return crate::tui_core::host::cli_main(argv),
             _ => {}
         }
     }
