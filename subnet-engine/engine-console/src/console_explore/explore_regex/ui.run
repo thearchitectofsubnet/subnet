@@ -186,10 +186,7 @@ fn handle_editor_input(
 ///
 /// Sets up custom keybindings to fix edtui bugs and improve UX, then enters the main
 /// draw/event loop. Returns when the user quits (Ctrl+Q) or an error occurs.
-pub fn run_app_loop(
-    terminal: &mut Terminal<CrosstermBackend<Stdout>>,
-    app: &mut App,
-) -> io::Result<()> {
+pub fn run_app_loop(app: &mut App) -> io::Result<()> {
     // Create event handler for edtui in Emacs mode (modeless editing)
     let mut event_handler = EditorEventHandler::emacs_mode();
 
@@ -200,22 +197,8 @@ pub fn run_app_loop(
         Paste,
     );
 
-    loop {
-        terminal.draw(|f| draw_ui(f, app))?;
-
-        let Event::Key(key) = event::read()? else {
-            continue;
-        };
-
-        if key.kind != KeyEventKind::Press {
-            continue;
-        }
-
-        let action = determine_action(app, &key);
-        if execute_action(app, action, &mut event_handler) {
-            return Ok(());
-        }
-    }
+    let mut hosted = HostedRegexExplorer { app, handler: event_handler };
+    crate::tui_core::host::run_hosted(&mut hosted)
 }
 
 // ─── UI Drawing ──────────────────────────────────────────────────────────────
@@ -688,5 +671,36 @@ fn draw_help_modal_overlay(f: &mut ratatui::Frame, _app: &App, area: Rect) {
         .scroll((0, 0));
 
     f.render_widget(paragraph, inner_area);
+}
+
+struct HostedRegexExplorer<'a> {
+    app: &'a mut App,
+    handler: EditorEventHandler,
+}
+
+impl crate::tui_core::host::Checkpointable for HostedRegexExplorer<'_> {
+    const SCREEN: &'static str = "explore-regex";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({ "input": self.app.get_regex_input() }),
+        )
+    }
+
+    fn restore(&mut self, _state: &serde_json::Value) {}
+}
+
+impl crate::tui_core::host::HostedScreen for HostedRegexExplorer<'_> {
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        draw_ui(frame, self.app);
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        let action = determine_action(self.app, &key);
+        execute_action(self.app, action, &mut self.handler)
+    }
 }
 code end
