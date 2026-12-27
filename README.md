@@ -28,6 +28,65 @@ This page is the map and the base for tutorials: for each tool it says what it
 is, how to start it, the commands that matter and a small example. Deeper
 reference lives in each tool's own `README`.
 
+## The two load-bearing layers: PLI and the one TUI
+
+Two things carry more weight in this system than any single tool below, so they
+get stated before the map: **PLI (Personal Linguistic Intelligence)** and
+**the one TUI** - one shared language service, and one shared terminal host
+that every screen lives on. The full designs are in
+`running master plan.run` (PLI chapters, Live Configuration Engine chapters)
+and the never-break rules in `subnet-engine/engine-console/ARCHITECTURE/ARCHITECTURE.run`.
+
+### PLI - Personal Linguistic Intelligence
+
+PLI is one shared linguistic service for the whole system - shell, TUI,
+editor edges, the AI screen, notes and `.run` documents all use the same
+service, registered as a component of the Live Configuration Engine instead
+of each app growing its own spellchecker. It teaches rather than rewrites:
+the original text is always preserved, and a suggestion arrives with its
+explanation and context, for the user to accept or refuse. Feedback strength
+is graded by surface and profile - passive, suggestive, active, educational,
+analytical - and a learning loop records original / suggestion / explanation /
+context / decision in local pointer stores, so vocabulary gaps become spaced
+repetition instead of repeated mistakes. Its modules cover dictionary,
+grammar, semantics, vocabulary, expression and translation (English and
+Japanese first).
+
+Inside runfile the split is strict: *notation validity* (the parser's job)
+and *language quality* (PLI's job) are separate validities. PLI derives a
+terminology registry from the tree's own `name:` declarations and `<<name>>`
+link graph, and reports duplicate, conflicting or ambiguous definitions as
+`.run` pages. A suggestion never silently overrides a notation contract or
+the user's own terminology - language changes apply only through an engine
+transaction (preview, permission, backup, rollback). PLI is local-first,
+works manually with AI off, and its backends are interchangeable - no
+single-provider dependency.
+
+Status: designed, not yet built. The plan runs Q0 (this design) through Q5
+(multilingual/formal expansion) in `running master plan.run`; the condensed
+law ("linguistic intelligence is shared and advisory") is in
+`ARCHITECTURE.run`.
+
+### The one TUI - one host, live reload by trigger
+
+The console is literally one Cargo package (`console`), and every terminal
+screen is built on one shared host library, `tui_core`: a single owner loop
+(`run_hosted`) owns the terminal - 500 ms poll, then tick, draw, key - so no
+screen runs a private event loop of its own. Screens implement a small
+hosted protocol: versioned serde checkpoints (`Checkpointable`) so a screen
+resumes where it left off after a reload, crash or restart; an
+`on_settings_changed` fan-out so theme and settings changes reach live
+screens; and AI hooks (`ai_context` / `ai_action`) so the AI mode can see and
+drive every hosted screen. AI answers, shell output and files share one
+`.run` block renderer in `tui_core`.
+
+Reload is explicit, never watched: pressing F5, running `console tui reload`,
+or dropping the reload pointer rebuilds the live screens in place, in three
+classes - data only, screen rebuild, or core/host rebuild. There are no
+watchers anywhere in the system. Already on the host: the package-manager
+progress screen, the dotfiles manager, explore-config, explore-regex and
+system-dashboard; the remaining screens migrate onto it screen by screen.
+
 ## The repository
 
 - `subnet-engine/` - the ecosystem: the console, runpm, runfile, the editor, zellij,
