@@ -8,7 +8,7 @@ paragraph end
 code start
 file: tests.rs
 //! Integration tests that start real shells (bash, zsh, fish when installed).
-//! Set `GIT_TUI_TEST_FISH` to a fish binary to cover fish.
+//! Set `` to a fish binary to cover fish.
 
 use super::*;
 use crate::git::history::shell::launch::{EnvVars, ShellKind};
@@ -26,28 +26,8 @@ PS1='PROMPT> '
 alias hi='echo hi-alias'
 ";
 
-// Debian and Ubuntu call `compinit` from /etc/zsh/zshrc, and it stops on a
-// "[y/n]" question when a directory of the machine is not secure enough (the
-// CI runners are). That is the machine's business, not what these tests are
-// about: this is the documented way to leave the global one out.
-const ZSHENV: &str = "skip_global_compinit=1\n";
 
-const ZSHRC: &str = "\
-echo BANNER
-HISTFILE=$HOME/.zsh_history_test; SAVEHIST=100; HISTSIZE=100
-setopt INC_APPEND_HISTORY
-PS1='PROMPT> '
-alias hi='echo hi-alias'
-exec {__p10k_fd}>&1 1>/dev/null
-__fake_p10k_restore() { exec 1>&$__p10k_fd; precmd_functions=(${precmd_functions:#__fake_p10k_restore}) }
-precmd_functions=(__fake_p10k_restore $precmd_functions)
-";
 
-const FISHRC: &str = "\
-echo BANNER
-function fish_prompt; echo -n 'PROMPT> '; end
-alias hi \"echo hi-alias\"
-";
 
 fn find_in_path(name: &str) -> Option<PathBuf> {
     let path = std::env::var_os("PATH")?;
@@ -58,19 +38,11 @@ fn find_in_path(name: &str) -> Option<PathBuf> {
 
 fn shells() -> Vec<(ShellKind, PathBuf)> {
     let mut out = Vec::new();
-    for (kind, name) in [(ShellKind::Bash, "bash"), (ShellKind::Zsh, "zsh")] {
+    for (kind, name) in [(ShellKind::Bash, "bash")] {
         match find_in_path(name) {
             Some(p) => out.push((kind, p)),
             None => eprintln!("skipping {name}: not installed"),
         }
-    }
-    let fish = std::env::var_os("GIT_TUI_TEST_FISH")
-        .map(PathBuf::from)
-        .filter(|p| p.is_file())
-        .or_else(|| find_in_path("fish"));
-    match fish {
-        Some(p) => out.push((ShellKind::Fish, p)),
-        None => eprintln!("skipping fish: not installed (set GIT_TUI_TEST_FISH)"),
     }
     out
 }
@@ -78,8 +50,6 @@ fn shells() -> Vec<(ShellKind, PathBuf)> {
 fn history_file(kind: ShellKind) -> &'static str {
     match kind {
         ShellKind::Bash => ".bash_history_test",
-        ShellKind::Zsh => ".zsh_history_test",
-        ShellKind::Fish => ".local/share/fish/fish_history",
         ShellKind::Posix => "",
     }
 }
@@ -96,14 +66,6 @@ fn test_home(kind: ShellKind) -> tempfile::TempDir {
                 "[[ -r ~/.bashrc ]] && source ~/.bashrc\n",
             )
             .unwrap();
-        }
-        ShellKind::Zsh => {
-            std::fs::write(p.join(".zshenv"), ZSHENV).unwrap();
-            std::fs::write(p.join(".zshrc"), ZSHRC).unwrap();
-        }
-        ShellKind::Fish => {
-            std::fs::create_dir_all(p.join(".config/fish")).unwrap();
-            std::fs::write(p.join(".config/fish/config.fish"), FISHRC).unwrap();
         }
         ShellKind::Posix => {}
     }
@@ -244,11 +206,7 @@ fn several_commands_share_one_session() {
     for (kind, shell) in shells() {
         let (home, repo) = (test_home(kind), tempfile::tempdir().unwrap());
         let s = start(&shell, home.path(), repo.path());
-        let export = if kind == ShellKind::Fish {
-            "set -gx FOO bar"
-        } else {
-            "export FOO=bar"
-        };
+        let export = "export FOO=bar";
         wait_for_text(&s.view(), "PROMPT>");
         s.send_input(format!("{export}\r").as_bytes());
         type_line(&s, "echo $FOO", "bar");
@@ -401,28 +359,6 @@ fn killing_a_reaped_shell_does_nothing() {
     }
 }
 
-#[test]
-fn zsh_history_file_never_points_into_the_integration_dir() {
-    let Some((_, zsh)) = shells().into_iter().find(|(k, _)| *k == ShellKind::Zsh) else {
-        return;
-    };
-    let (home, repo) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
-    // What a system /etc/zshrc may do while ZDOTDIR still points at our dir.
-    std::fs::write(
-        home.path().join(".zshenv"),
-        format!("{ZSHENV}HISTFILE=$__git_tui_inject_dir/.zsh_history\n"),
-    )
-    .unwrap();
-    std::fs::write(home.path().join(".zshrc"), "PS1='PROMPT> '\n").unwrap();
-    let s = start(&zsh, home.path(), repo.path());
-    wait_for_text(&s.view(), "PROMPT>");
-    let text = type_line(
-        &s,
-        "print -r -- HF=$HISTFILE",
-        &format!("HF={}/.zsh_history", home.path().display()),
-    );
-    assert!(!text.contains("git-tui-shell"), "{text}");
-}
 
 // `/bin/sh` only exists on Unix.
 #[cfg(unix)]

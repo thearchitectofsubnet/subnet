@@ -21,8 +21,6 @@ pub(crate) type EnvVars = Vec<(OsString, OsString)>;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum ShellKind {
     Bash,
-    Zsh,
-    Fish,
     /// Any other shell: each command runs alone through its own `-c`.
     Posix,
 }
@@ -30,8 +28,6 @@ pub(crate) enum ShellKind {
 pub(crate) fn shell_kind(shell: &Path) -> ShellKind {
     match shell.file_name().and_then(OsStr::to_str) {
         Some("bash") => ShellKind::Bash,
-        Some("zsh") => ShellKind::Zsh,
-        Some("fish") => ShellKind::Fish,
         _ => ShellKind::Posix,
     }
 }
@@ -73,7 +69,6 @@ const TERMINAL_VARS: &[&str] = &[
     "LC_TERMINAL_VERSION",
     "TERMINFO",
     "GIT_TUI_NONCE",
-    "GIT_TUI_USER_ZDOTDIR",
     "GIT_TUI_LOGIN",
 ];
 
@@ -141,11 +136,8 @@ pub(crate) struct LaunchSpec {
     pub cwd: PathBuf,
 }
 
-pub(crate) fn fish_single_quoted(s: &str) -> String {
-    format!("'{}'", s.replace('\\', "\\\\").replace('\'', "\\'"))
-}
 
-/// A shell we know nothing about (nushell, xonsh, tcsh...): started as is,
+/// A shell we know nothing about (the console shell, nu...): started as is,
 /// without integration, so nothing but its own startup files runs.
 pub(crate) fn plain_spec(shell: &Path, env: EnvVars, cwd: &Path) -> LaunchSpec {
     LaunchSpec {
@@ -164,26 +156,10 @@ pub(crate) fn session_spec(
     cwd: &Path,
     login: bool,
 ) -> LaunchSpec {
-    let user_zdotdir = env_value(&env, "ZDOTDIR")
-        .or_else(|| env_value(&env, "HOME"))
-        .map(OsStr::to_os_string)
-        .unwrap_or_default();
     let mut env = sanitized_env(env);
     set_var(&mut env, "GIT_TUI_NONCE", integration.nonce());
     let mut args: Vec<OsString> = Vec::new();
     match kind {
-        ShellKind::Zsh => {
-            set_var(
-                &mut env,
-                "ZDOTDIR",
-                integration.dir().join("zsh").into_os_string(),
-            );
-            set_var(&mut env, "GIT_TUI_USER_ZDOTDIR", user_zdotdir);
-            if login {
-                args.push("-l".into());
-            }
-            args.push("-i".into());
-        }
         ShellKind::Bash => {
             args.push("--rcfile".into());
             args.push(integration.dir().join("git-tui.bash").into_os_string());
@@ -191,15 +167,6 @@ pub(crate) fn session_spec(
             if login {
                 set_var(&mut env, "GIT_TUI_LOGIN", "1");
             }
-        }
-        ShellKind::Fish => {
-            if login {
-                args.push("-l".into());
-            }
-            args.push("-i".into());
-            args.push("--init-command".into());
-            let script = integration.dir().join("git-tui.fish");
-            args.push(format!("source {}", fish_single_quoted(&script.to_string_lossy())).into());
         }
         ShellKind::Posix => {}
     }
@@ -231,11 +198,6 @@ mod tests {
     #[test]
     fn shell_kind_from_path() {
         assert_eq!(shell_kind(Path::new("/bin/bash")), ShellKind::Bash);
-        assert_eq!(shell_kind(Path::new("/usr/local/bin/zsh")), ShellKind::Zsh);
-        assert_eq!(
-            shell_kind(Path::new("/opt/homebrew/bin/fish")),
-            ShellKind::Fish
-        );
         assert_eq!(shell_kind(Path::new("/bin/sh")), ShellKind::Posix);
         assert_eq!(shell_kind(Path::new("/usr/bin/nu")), ShellKind::Posix);
     }
@@ -277,13 +239,7 @@ mod tests {
         let integration = Integration::create().unwrap();
         let dir = integration.dir().to_path_buf();
         for f in [
-            "zsh/.zshenv",
-            "zsh/.zprofile",
-            "zsh/.zshrc",
-            "zsh/.zlogin",
-            "zsh/git-tui.zsh",
             "git-tui.bash",
-            "git-tui.fish",
         ] {
             assert!(dir.join(f).is_file(), "{f} missing");
         }
@@ -302,51 +258,6 @@ mod tests {
         assert!(!dir.exists());
     }
 
-    #[test]
-    fn zsh_spec_points_zdotdir_at_the_integration() {
-        let integration = Integration::create().unwrap();
-        let spec = session_spec(
-            Path::new("/bin/zsh"),
-            ShellKind::Zsh,
-            &integration,
-            env(&[("HOME", "/h")]),
-            Path::new("/r"),
-            false,
-        );
-        let zdotdir = integration.dir().join("zsh");
-        assert_eq!(get(&spec.env, "ZDOTDIR"), Some(zdotdir.as_os_str()));
-        assert_eq!(
-            get(&spec.env, "GIT_TUI_USER_ZDOTDIR"),
-            Some(std::ffi::OsStr::new("/h"))
-        );
-        assert_eq!(
-            get(&spec.env, "GIT_TUI_NONCE"),
-            Some(std::ffi::OsStr::new(integration.nonce()))
-        );
-        assert_eq!(spec.args, vec![OsString::from("-i")]);
-        assert_eq!(spec.cwd, Path::new("/r"));
-        let login = session_spec(
-            Path::new("/bin/zsh"),
-            ShellKind::Zsh,
-            &integration,
-            env(&[("HOME", "/h")]),
-            Path::new("/r"),
-            true,
-        );
-        assert_eq!(login.args, vec![OsString::from("-l"), OsString::from("-i")]);
-        let custom = session_spec(
-            Path::new("/bin/zsh"),
-            ShellKind::Zsh,
-            &integration,
-            env(&[("HOME", "/h"), ("ZDOTDIR", "/z")]),
-            Path::new("/r"),
-            false,
-        );
-        assert_eq!(
-            get(&custom.env, "GIT_TUI_USER_ZDOTDIR"),
-            Some(std::ffi::OsStr::new("/z"))
-        );
-    }
 
     #[test]
     fn bash_spec_uses_the_rcfile() {
@@ -383,24 +294,6 @@ mod tests {
         );
     }
 
-    #[test]
-    fn fish_spec_sources_the_script() {
-        let integration = Integration::create().unwrap();
-        let spec = session_spec(
-            Path::new("/usr/bin/fish"),
-            ShellKind::Fish,
-            &integration,
-            env(&[("HOME", "/h")]),
-            Path::new("/r"),
-            true,
-        );
-        let script = integration.dir().join("git-tui.fish");
-        let expected = format!("source {}", fish_single_quoted(&script.to_string_lossy()));
-        assert_eq!(spec.args[0], OsString::from("-l"));
-        assert_eq!(spec.args[1], OsString::from("-i"));
-        assert_eq!(spec.args[2], OsString::from("--init-command"));
-        assert_eq!(spec.args[3], OsString::from(expected));
-    }
 
     #[test]
     fn plain_spec_starts_the_shell_as_is() {
@@ -418,9 +311,5 @@ mod tests {
         assert!(get(&spec.env, "ZDOTDIR").is_none());
     }
 
-    #[test]
-    fn fish_quoting() {
-        assert_eq!(fish_single_quoted("/a'b\\c"), "'/a\\'b\\\\c'");
-    }
 }
 code end
