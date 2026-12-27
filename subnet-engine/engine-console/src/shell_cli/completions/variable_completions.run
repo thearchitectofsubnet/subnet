@@ -9,8 +9,8 @@ code start
 file: variable_completions.rs
 use std::collections::HashMap;
 
-use crate::::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
-use crate::::_protocol::{
+use crate::shell_cli::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
+use crate::console_protocol::{
     ENV_VARIABLE_ID, IN_VARIABLE_ID, LAST_RESULT_VAR_NAME, LAST_VARIABLE_ID, NU_VARIABLE_ID,
     SuggestionKind,
 };

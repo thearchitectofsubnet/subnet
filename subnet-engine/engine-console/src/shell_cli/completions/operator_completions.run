@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/shell_cli/completions/operator_completions.rs l
 paragraph end
 code start
 file: operator_completions.rs
-use crate::::completions::{
+use crate::shell_cli::completions::{
     Completer, Context, Fetched, SemanticSuggestion, completion_options::NuMatcher,
     to_reedline_span,
 };
-use crate::::_protocol::{
+use crate::console_protocol::{
     ENV_VARIABLE_ID, SuggestionKind, Type, Value,
     ast::{self, Comparison, Expr, Expression},
     engine::StateWorkingSet,

@@ -8,8 +8,8 @@ paragraph end
 code start
 file: list.rs
 use fancy_regex::Regex;
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::{FromValue, Signals};
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::{FromValue, Signals};
 
 #[derive(Clone)]
 pub struct SubCommand;

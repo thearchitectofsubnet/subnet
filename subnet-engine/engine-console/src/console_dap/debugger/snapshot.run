@@ -11,12 +11,12 @@ file: snapshot.rs
 //! tree (Locals / Pipeline / Registers / Process / Globals).
 
 use super::DapDebugger;
-use crate::_dap::dap::types::{Source, StackFrame};
-use crate::_dap::state::{PauseSnapshot, ShadowVar};
-use crate::_dap::variables::add_value;
-use crate::_dap::_protocol::engine::EngineState;
-use crate::_dap::_protocol::ir::Instruction;
-use crate::_dap::_protocol::{PipelineData, Span};
+use crate::console_dap::dap::types::{Source, StackFrame};
+use crate::console_dap::state::{PauseSnapshot, ShadowVar};
+use crate::console_dap::variables::add_value;
+use crate::console_protocol::engine::EngineState;
+use crate::console_protocol::ir::Instruction;
+use crate::console_protocol::{PipelineData, Span};
 
 impl DapDebugger {
     /// Stack frames, innermost first (DAP order), resolved to file/line.
@@ -56,7 +56,7 @@ impl DapDebugger {
     pub(super) fn build_snapshot(
         &self,
         engine_state: &EngineState,
-        session: &mut crate::_dap::state::SessionState,
+        session: &mut crate::console_dap::state::SessionState,
         site: &super::Site<'_>,
     ) {
         let mut snap = PauseSnapshot::new();
@@ -70,7 +70,7 @@ impl DapDebugger {
         // time-travel without touching engine_state.
         if session.shell_constant.is_none() {
             session.shell_constant = engine_state
-                .get_constant(crate::_dap::_protocol::NU_VARIABLE_ID)
+                .get_constant(crate::console_protocol::NU_VARIABLE_ID)
                 .cloned();
             session.baseline_env = Some(
                 engine_state
@@ -105,14 +105,14 @@ impl DapDebugger {
         {
             let name = format!("in → {}", engine_state.get_decl(*decl_id).name());
             match &reg.body {
-                PipelineData::Value(v, _) if !matches!(v, crate::_dap::_protocol::Value::Nothing { .. }) => {
+                PipelineData::Value(v, _) if !matches!(v, crate::console_protocol::Value::Nothing { .. }) => {
                     pipeline_children.push(add_value(&mut snap, name, v, 0));
                 }
                 other @ (PipelineData::ListStream(..) | PipelineData::ByteStream(..)) => {
                     // Streams can't be inspected without draining, but
                     // kind/origin/size are known without reading.
-                    let v = crate::_dap::_protocol::Value::string(
-                        crate::_dap::variables::describe_stream(other, engine_state),
+                    let v = crate::console_protocol::Value::string(
+                        crate::console_dap::variables::describe_stream(other, engine_state),
                         Span::unknown(),
                     );
                     pipeline_children.push(add_value(&mut snap, name, &v, 0));
@@ -128,7 +128,7 @@ impl DapDebugger {
         let mut register_children = Vec::new();
         for (i, reg) in site.registers.iter().enumerate() {
             if let PipelineData::Value(v, _) = &reg.body
-                && !matches!(v, crate::_dap::_protocol::Value::Nothing { .. })
+                && !matches!(v, crate::console_protocol::Value::Nothing { .. })
             {
                 register_children.push(add_value(&mut snap, format!("%{i}"), v, 0));
             }
@@ -140,9 +140,9 @@ impl DapDebugger {
         // process stdout/stderr.
         let mut process_children = Vec::new();
         for (label, category) in [("last output", "stdout"), ("last error output", "stderr")] {
-            let tail = crate::_dap::stdio::recent_output(category);
+            let tail = crate::console_dap::stdio::recent_output(category);
             if !tail.is_empty() {
-                let v = crate::_dap::_protocol::Value::string(tail, Span::unknown());
+                let v = crate::console_protocol::Value::string(tail, Span::unknown());
                 process_children.push(add_value(&mut snap, label.to_string(), &v, 0));
             }
         }
@@ -152,18 +152,18 @@ impl DapDebugger {
         // Globals: `$nu` and `$env`, the latter snapshotted from the Stack as
         // `env_shadow`.
         let mut globals_children = Vec::new();
-        if let Some(nu) = engine_state.get_constant(crate::_dap::_protocol::NU_VARIABLE_ID) {
+        if let Some(nu) = engine_state.get_constant(crate::console_protocol::NU_VARIABLE_ID) {
             let v = nu.clone();
             globals_children.push(add_value(&mut snap, "$nu".to_string(), &v, 0));
         }
         {
-            let env_map: std::collections::BTreeMap<&String, &crate::_dap::_protocol::Value> =
+            let env_map: std::collections::BTreeMap<&String, &crate::console_protocol::Value> =
                 session.env_shadow.iter().collect();
-            let mut rec = crate::_dap::_protocol::Record::new();
+            let mut rec = crate::console_protocol::Record::new();
             for (k, v) in env_map {
                 rec.push(k.clone(), v.clone());
             }
-            let env_val = crate::_dap::_protocol::Value::record(rec, Span::unknown());
+            let env_val = crate::console_protocol::Value::record(rec, Span::unknown());
             globals_children.push(add_value(&mut snap, "$env".to_string(), &env_val, 0));
         }
         snap.var_refs

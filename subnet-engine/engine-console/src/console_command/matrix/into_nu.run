@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/matrix/into_nu.rs lives here as
 paragraph end
 code start
 file: into_nu.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixIntoNu;
@@ -126,7 +126,7 @@ fn matrix_to_records(array: &ndarray::ArrayD<f64>, span: Span) -> Result<Pipelin
     let rows: Vec<Value> = array
         .axis_iter(ndarray::Axis(0))
         .map(|row| {
-            let mut record = crate::_command::_protocol::Record::new();
+            let mut record = crate::console_protocol::Record::new();
             for (j, name) in col_names.iter().enumerate() {
                 let val = if j < row.len() {
                     if let Some(&v) = row.get(j) {

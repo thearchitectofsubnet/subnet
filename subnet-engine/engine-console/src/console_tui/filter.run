@@ -10,8 +10,8 @@ file: filter.rs
 //! Row filtering for search boxes and `--capture-keys`. Substring by
 //! default, or fuzzy with the same nucleo matcher `input list --fuzzy` uses.
 
-use crate::_tui::keys::normalize_binding;
-use crate::_tui::_protocol::{Record, Value};
+use crate::package_manager::keys::normalize_binding;
+use crate::console_protocol::{Record, Value};
 use nucleo_matcher::{
     Config as NucleoConfig, Matcher, Utf32Str,
     pattern::{Atom, AtomKind, CaseMatching, Normalization},
@@ -147,7 +147,7 @@ pub fn value_text(value: &Value) -> String {
     match value {
         Value::String { val, .. } => val.clone(),
         Value::Nothing { .. } => String::new(),
-        other => other.to_expanded_string(", ", &crate::_tui::_protocol::Config::default()),
+        other => other.to_expanded_string(", ", &crate::console_protocol::Config::default()),
     }
 }
 

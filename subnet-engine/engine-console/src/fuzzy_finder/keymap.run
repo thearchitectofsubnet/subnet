@@ -9,7 +9,7 @@ code start
 file: keymap.rs
 use std::hash::Hash;
 
-use crate::::{
+use crate::fuzzy_finder::{
     action::{Action, Actions},
     config::{Keybindings, merge_keybindings},
     event::Key,

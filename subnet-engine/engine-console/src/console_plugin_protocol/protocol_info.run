@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_plugin_protocol/protocol_info.rs lives 
 paragraph end
 code start
 file: protocol_info.rs
-use crate::_plugin_protocol::_protocol::ShellError;
+use crate::console_protocol::ShellError;
 use semver::Prerelease;
 use serde::{Deserialize, Serialize};
 

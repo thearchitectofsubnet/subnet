@@ -12,7 +12,7 @@ file: rpc.rs
 //! ACP is JSON-RPC 2.0, one JSON object per line in each direction. This
 //! module is the one place that knows the envelope shape: requests and
 //! notifications go out, responses, requests and notifications come in.
-//! Payloads stay [`serde_json::Value`] here; [`crate::_ai_client::acp`] gives them meaning.
+//! Payloads stay [`serde_json::Value`] here; [`crate::console_ai_client::acp`] gives them meaning.
 
 use serde_json::{Value, json};
 

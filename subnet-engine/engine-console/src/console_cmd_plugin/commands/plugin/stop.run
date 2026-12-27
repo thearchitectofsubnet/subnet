@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/stop.rs live
 paragraph end
 code start
 file: stop.rs
-use crate::_cmd_plugin::_engine::command_prelude::*;
-use crate::_cmd_plugin::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
-use crate::_cmd_plugin::util::canonicalize_possible_filename_arg;
+use crate::console_cmd_plugin::util::canonicalize_possible_filename_arg;
 
 #[derive(Clone)]
 pub struct PluginStop;
@@ -35,7 +35,7 @@ impl Command for PluginStop {
         "Stop an installed plugin if it was running."
     }
 
-    fn examples(&self) -> Vec<crate::_cmd_plugin::_protocol::Example<'_>> {
+    fn examples(&self) -> Vec<crate::console_protocol::Example<'_>> {
         vec![
             Example {
                 example: "plugin stop inc",

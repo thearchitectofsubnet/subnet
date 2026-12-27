@@ -27,21 +27,21 @@ use crate::{
 };
 use log::{Level, trace};
 use miette::Result;
-use ::::::gather_parent_env_vars;
-use ::::_config::{CliOverrides, ConfigError, ConfigWarning, SystemEnv, resolve_paths};
-use ::::_engine::{
+use crate::shell_cli::util::gather_parent_env_vars;
+use crate::console_config::{CliOverrides, ConfigError, ConfigWarning, SystemEnv, resolve_paths};
+use crate::console_engine::{
     convert_env_values,
     exit::{kill_all_jobs, kill_jobs_and_exit},
 };
 #[cfg(feature = "plugin")]
 use _path::absolute_with;
-use ::::_protocol::{
+use crate::console_protocol::{
     ByteStream, Config, IntoValue, PipelineData, ShellError, Span, Spanned, Type, Value,
     engine::{EngineState, Stack},
     record, report_shell_error,
 };
-use ::::_std::load_standard_library;
-use ::::_utils::perf;
+use crate::console_std::load_standard_library;
+use crate::console_utils::perf;
 use run::{run_commands, run_file, run_repl};
 use signals::ctrlc_protection;
 use std::{borrow::Cow, io::Write, path::PathBuf, str::FromStr, sync::Arc};
@@ -112,7 +112,7 @@ fn nu_main() -> Result<()> {
     // `--lsp`, `--mcp` and `--dap` servers. It starts inside the shell, as bash's and zsh's timers
     // do, rather than at process creation: the process keeps its creation time and CPU time across
     // `exec`, so after `exec nu` those would also count the program that ran before.
-    let entire_start_time = ::::_utils::time::Instant::now();
+    let entire_start_time = crate::console_utils::time::Instant::now();
     let mut start_time = entire_start_time;
     // Replicated from `miette::set_panic_hook`, but writes via `writeln!(io::stderr(), …)`
     // instead of `eprintln!`. `eprintln!`/`println!` panic on a broken stderr/stdout
@@ -123,7 +123,7 @@ fn nu_main() -> Result<()> {
     std::panic::set_hook(Box::new(|info| {
         // Completion sources are isolated and convert their panics into ShellErrors. The hook
         // runs before catch_unwind, so do not print a second, misleading prompt-level panic.
-        if ::::::completion_source_is_active() {
+        if crate::shell_cli::completions::custom_completions::completion_source_is_active() {
             return;
         }
         use miette::Context;
@@ -174,10 +174,10 @@ fn nu_main() -> Result<()> {
     let version = env!("CARGO_PKG_VERSION")
         .parse()
         .expect("cargo sets valid version");
-    ::::_cmd_lang::VERSION.set(version).expect("VERSION is unset");
+    crate::console_cmd_lang::VERSION.set(version).expect("VERSION is unset");
 
     let cargo_features = env!("NU_FEATURES").split(",").map(Cow::Borrowed).collect();
-    ::::_cmd_lang::VERSION_NU_FEATURES
+    crate::console_cmd_lang::VERSION_NU_FEATURES
         .set(cargo_features)
         .expect("VERSION_NU_FEATURES is unset");
 
@@ -189,7 +189,7 @@ fn nu_main() -> Result<()> {
     }
 
     #[cfg(all(feature = "rustls-tls", feature = "network"))]
-    ::::_command::tls::CRYPTO_PROVIDER.default();
+    crate::console_command::tls::CRYPTO_PROVIDER.default();
 
     // ── Resolve all config paths ──────────────────────────────────────────
     // Path ownership (read this before changing startup):
@@ -229,7 +229,7 @@ fn nu_main() -> Result<()> {
                 },
             );
             // Minimal fallback so the engine can still start
-            (::::_config::NushellConfigDirs::empty(), vec![])
+            (crate::console_config::NushellConfigDirs::empty(), vec![])
         }
     };
 
@@ -273,7 +273,7 @@ fn nu_main() -> Result<()> {
     let mut default_nu_plugin_dirs_path = engine_state.config_dirs.config_home.clone();
     default_nu_plugin_dirs_path.push("plugins");
     engine_state.add_env_var("NU_PLUGIN_DIRS".to_string(), Value::test_list(vec![]));
-    let mut working_set = ::::_protocol::engine::StateWorkingSet::new(&engine_state);
+    let mut working_set = crate::console_protocol::engine::StateWorkingSet::new(&engine_state);
     // No source span — this is a built-in variable defined at startup
     let var_id = working_set.add_variable(
         b"$NU_PLUGIN_DIRS".into(),
@@ -301,7 +301,7 @@ fn nu_main() -> Result<()> {
     // connection is the lifetime anchor for `mode=memory&cache=shared` and is the
     // only connection used by `stor` / memdb `query db` (serialized via a mutex).
     #[cfg(feature = "sqlite")]
-    ::::_command::init_shared_memory_db()?;
+    crate::console_command::init_shared_memory_db()?;
 
     engine_state.is_lsp = parsed_nu_cli_args.is_lsp();
     // Here, not in the `--dap` and `--mcp` branches at the end: `generate_nu_constant()`
@@ -320,7 +320,7 @@ fn nu_main() -> Result<()> {
         .get(&engine_state);
 
     // Set up logger
-    start_time = ::::_utils::time::Instant::now();
+    start_time = crate::console_utils::time::Instant::now();
     let level_opt = parsed_nu_cli_args
         .log_level
         .as_ref()
@@ -391,12 +391,12 @@ fn nu_main() -> Result<()> {
 
     #[cfg(unix)]
     {
-        start_time = ::::_utils::time::Instant::now();
+        start_time = crate::console_utils::time::Instant::now();
         terminal::acquire(engine_state.is_interactive);
         perf!("acquire_terminal", start_time, use_color);
     }
 
-    start_time = ::::_utils::time::Instant::now();
+    start_time = crate::console_utils::time::Instant::now();
     // No source span — default config is synthesized at startup
     engine_state.add_env_var(
         "config".into(),
@@ -409,13 +409,13 @@ fn nu_main() -> Result<()> {
         Value::record(record! {}, Span::unknown()),
     );
 
-    start_time = ::::_utils::time::Instant::now();
+    start_time = crate::console_utils::time::Instant::now();
     // First, set up env vars as strings only
     gather_parent_env_vars(&mut engine_state, init_cwd.as_ref());
     perf!("gather env vars", start_time, use_color);
 
     let mut stack = Stack::new();
-    start_time = ::::_utils::time::Instant::now();
+    start_time = crate::console_utils::time::Instant::now();
     let config = engine_state.get_config();
     let use_color = config.use_ansi_coloring.get(&engine_state);
     // Translate environment variables from Strings to Values
@@ -425,7 +425,7 @@ fn nu_main() -> Result<()> {
     perf!("Convert path to list", start_time, use_color);
 
     // Set up NU_LIB_DIRS: constant = defaults + env + -I, env = env + -I
-    start_time = ::::_utils::time::Instant::now();
+    start_time = crate::console_utils::time::Instant::now();
     {
         /// Parse a string into a list of paths, splitting on the given separators.
         fn parse_path_list(value: &str, separators: &[char]) -> Vec<String> {
@@ -485,7 +485,7 @@ fn nu_main() -> Result<()> {
         );
 
         // Set $NU_LIB_DIRS as a constant with the same full list
-        let mut working_set = ::::_protocol::engine::StateWorkingSet::new(&engine_state);
+        let mut working_set = crate::console_protocol::engine::StateWorkingSet::new(&engine_state);
         // No source span — built-in constant defined at startup
         let var_id = working_set.add_variable(
             b"$NU_LIB_DIRS".into(),
@@ -506,12 +506,12 @@ fn nu_main() -> Result<()> {
     );
 
     if parsed_nu_cli_args.no_std_lib.is_none() {
-        start_time = ::::_utils::time::Instant::now();
+        start_time = crate::console_utils::time::Instant::now();
         load_standard_library(&mut engine_state)?;
         perf!("load standard library", start_time, use_color);
     }
 
-    start_time = ::::_utils::time::Instant::now();
+    start_time = crate::console_utils::time::Instant::now();
     // Set up the $nu constant before the IDE commands and the config files, which both read it
     engine_state.generate_nu_constant();
     perf!("create_nu_constant", start_time, use_color);
@@ -542,7 +542,7 @@ fn nu_main() -> Result<()> {
         return Ok(());
     }
 
-    start_time = ::::_utils::time::Instant::now();
+    start_time = crate::console_utils::time::Instant::now();
     let input = if let Some(redirect_stdin) = &parsed_nu_cli_args.redirect_stdin {
         trace!("redirecting stdin");
         PipelineData::byte_stream(ByteStream::stdin(redirect_stdin.span)?, None)
@@ -554,18 +554,18 @@ fn nu_main() -> Result<()> {
 
     #[cfg(feature = "plugin")]
     if let Some(plugins) = &parsed_nu_cli_args.plugins {
-        use ::::_plugin_engine::{GetPlugin, PluginDeclaration};
-        use ::::_protocol::{ErrSpan, PluginIdentity, RegisteredPlugin, engine::StateWorkingSet};
+        use crate::console_plugin_engine::{GetPlugin, PluginDeclaration};
+        use crate::console_protocol::{ErrSpan, PluginIdentity, RegisteredPlugin, engine::StateWorkingSet};
 
         // Load any plugins specified with --plugins
-        start_time = ::::_utils::time::Instant::now();
+        start_time = crate::console_utils::time::Instant::now();
 
         let mut working_set = StateWorkingSet::new(&engine_state);
         for plugin_filename in plugins {
             // Make sure the plugin filenames are absolute
             let filename = absolute_with(&plugin_filename.item, &init_cwd)
                 .map_err(|err| {
-                    ::::_protocol::shell_error::io::IoError::new_internal_with_path(
+                    crate::console_protocol::shell_error::io::IoError::new_internal_with_path(
                         err,
                         "Could not resolve plugin path",
                         PathBuf::from(&plugin_filename.item),
@@ -578,7 +578,7 @@ fn nu_main() -> Result<()> {
                 .map_err(ShellError::from)?;
 
             // Create the plugin and add it to the working set
-            let plugin = ::::_plugin_engine::add_plugin_to_working_set(&mut working_set, &identity)?;
+            let plugin = crate::console_plugin_engine::add_plugin_to_working_set(&mut working_set, &identity)?;
 
             // Spawn the plugin to get the metadata and signatures
             let interface = plugin.clone().get_plugin(None)?;
@@ -600,7 +600,7 @@ fn nu_main() -> Result<()> {
     match run_mode {
         #[cfg(feature = "mcp")]
         RunMode::Mcp => {
-            start_time = ::::_utils::time::Instant::now();
+            start_time = crate::console_utils::time::Instant::now();
             let mcp_transport_kind = parsed_nu_cli_args
                 .mcp_transport
                 .as_ref()
@@ -612,9 +612,9 @@ fn nu_main() -> Result<()> {
                     // Keep MCP stdio transport clean by capturing startup stdout in stack output.
                     // This is cross-platform and avoid spilling stdout into mcp messages.
                     // The `print` command also checks for MCP/LCP before printing to stdout.
-                    ::::_protocol::engine::Stack::new().collect_value()
+                    crate::console_protocol::engine::Stack::new().collect_value()
                 } else {
-                    ::::_protocol::engine::Stack::new()
+                    crate::console_protocol::engine::Stack::new()
                 };
                 config_files::setup_config(
                     &mut engine_state,
@@ -623,7 +623,7 @@ fn nu_main() -> Result<()> {
                 );
             }
             let transport = match mcp_transport_kind {
-                Some("http") => ::::_mcp::McpTransport::http(
+                Some("http") => crate::console_mcp::McpTransport::http(
                     parsed_nu_cli_args.mcp_host.clone(),
                     parsed_nu_cli_args.mcp_port,
                 )
@@ -637,17 +637,17 @@ fn nu_main() -> Result<()> {
                         .mcp_allowed_origins
                         .map(|origins| origins.into_iter().map(|s| s.item).collect()),
                 ),
-                _ => ::::_mcp::McpTransport::Stdio,
+                _ => crate::console_mcp::McpTransport::Stdio,
             };
             engine_state.finish_startup();
             perf!("mcp started", start_time, use_color);
-            ::::_mcp::initialize_mcp_server(engine_state, transport)?;
+            crate::console_mcp::initialize_mcp_server(engine_state, transport)?;
             Ok(())
         }
 
         #[cfg(feature = "lsp")]
         RunMode::Lsp => {
-            start_time = ::::_utils::time::Instant::now();
+            start_time = crate::console_utils::time::Instant::now();
             run_lsp(engine_state, parsed_nu_cli_args, use_color, start_time)
         }
 
@@ -657,7 +657,7 @@ fn nu_main() -> Result<()> {
         // applies — return as soon as the DAP client disconnects.
         #[cfg(feature = "dap")]
         RunMode::Dap => {
-            start_time = ::::_utils::time::Instant::now();
+            start_time = crate::console_utils::time::Instant::now();
 
             // Debugged scripts should see the same shell the user has: aliases and
             // custom commands from config.nu, `$env` from env.nu, and `$env.config`
@@ -680,7 +680,7 @@ fn nu_main() -> Result<()> {
             perf!("dap setup_config", start_time, use_color);
 
             engine_state.finish_startup();
-            ::::_dap::run_stdio(engine_state);
+            crate::console_dap::run_stdio(engine_state);
             Ok(())
         }
 
@@ -770,7 +770,7 @@ fn main() -> std::process::ExitCode {
         match sub {
             "jump" => return ::::::run(argv),
             "pane" => {
-                ::::_screen::cli_main::run(argv);
+                crate::console_screen::cli_main::run(argv);
                 return ExitCode::SUCCESS;
             }
             "screen" => {
@@ -807,7 +807,7 @@ fn main() -> std::process::ExitCode {
                     .skip(1)
                     .map(|arg| arg.to_string_lossy().into_owned())
                     .collect();
-                return match ::::::cli::run(&argv) {
+                return match ::crate::console_orchestrator::cli::run(&argv) {
                     Ok(answer) => {
                         print!("{answer}");
                         ExitCode::SUCCESS
@@ -824,15 +824,15 @@ fn main() -> std::process::ExitCode {
                     .skip(1)
                     .map(|arg| arg.to_string_lossy().into_owned())
                     .collect();
-                ::::_tui::run(args);
+                crate::package_manager::run(args);
                 return ExitCode::SUCCESS;
             }
             // Every tool is a subcommand of this one binary: these crates no
             // longer ship a bin of their own, they expose cli_main instead.
-            "glab" => return glab_tui_crate::entry::cli_main(argv),
-            "pick" => return ::::::cli_main(argv),
+            "glab" => return crate::git::forge::entry::cli_main(argv),
+            "pick" => return crate::fuzzy_finder::cli_main(argv),
             "history-server" => return _server::cli_main(argv),
-            "ctl" => return ::::_ctl::cli_main(argv),
+            "ctl" => return crate::console_ctl::cli_main(argv),
             _ => {}
         }
     }

@@ -9,8 +9,8 @@ code start
 file: process.rs
 use std::sync::{Arc, Mutex, MutexGuard, atomic::AtomicU32};
 
-use crate::_plugin_engine::_protocol::{ShellError, Span, shell_error::generic::GenericError};
-use crate::_plugin_engine::_system::ForegroundGuard;
+use crate::console_protocol::{ShellError, Span, shell_error::generic::GenericError};
+use crate::console_system::ForegroundGuard;
 
 /// Provides a utility interface for a plugin interface to manage the process the plugin is running
 /// in.

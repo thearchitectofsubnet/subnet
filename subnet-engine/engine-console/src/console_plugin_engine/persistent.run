@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/console_plugin_engine/persistent.rs lives here 
 paragraph end
 code start
 file: persistent.rs
-use crate::_plugin_engine::{
+use crate::console_plugin_engine::{
     PluginGc,
     init::{create_command, make_plugin_interface},
 };
 
 use super::{PluginInterface, PluginSource};
-use crate::_plugin_engine::_plugin_core::CommunicationMode;
-use crate::_plugin_engine::_protocol::{
+use crate::console_plugin_core::CommunicationMode;
+use crate::console_protocol::{
     HandlerGuard, Handlers, PluginGcConfig, PluginIdentity, PluginMetadata, RegisteredPlugin,
     ShellError,
     engine::{EngineState, Stack},
@@ -216,7 +216,7 @@ impl PersistentPlugin {
         if mutable.preferred_mode.is_none()
             && interface
                 .protocol_info()?
-                .supports_feature(&crate::_plugin_engine::_plugin_protocol::Feature::LocalSocket)
+                .supports_feature(&crate::console_plugin_protocol::Feature::LocalSocket)
         {
             log::trace!(
                 "{}: Attempting to upgrade to local socket mode",
@@ -368,7 +368,7 @@ impl GetPlugin for PersistentPlugin {
                     // we'll likely have a problem when a plugin is implemented in a virtual Python
                     // environment.
                     let stack = &mut stack.start_collect_value();
-                    crate::_plugin_engine::_engine::env::env_to_strings(engine_state, stack)
+                    crate::console_engine::env::env_to_strings(engine_state, stack)
                 })
                 .transpose()?;
 

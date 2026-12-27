@@ -9,7 +9,7 @@ code start
 file: cache.rs
 use rustc_hash::FxHashMap;
 
-use crate::::utils::cache::RingSet;
+use crate::fuzzy_finder::utils::cache::RingSet;
 use ratatui::text::Text;
 use tracing::debug;
 

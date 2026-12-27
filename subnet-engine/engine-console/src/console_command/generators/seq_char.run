@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/generators/seq_char.rs lives he
 paragraph end
 code start
 file: seq_char.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct SeqChar;

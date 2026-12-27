@@ -9,8 +9,8 @@ code start
 file: utils.rs
 use core::slice;
 use indexmap::IndexMap;
-use crate::_command::_engine::CallExt;
-use crate::_command::_protocol::{
+use crate::console_engine::CallExt;
+use crate::console_protocol::{
     IntoPipelineData, PipelineData, Range, Record, ShellError, Signals, Span, Value,
     ast::CellPath,
     engine::{Call, EngineState, Stack, StateWorkingSet},

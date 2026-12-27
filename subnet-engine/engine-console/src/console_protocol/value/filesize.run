@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/value/filesize.rs lives here a
 paragraph end
 code start
 file: filesize.rs
-use crate::_protocol::{FromValue, IntoValue, ShellError, Span, Type, Value};
+use crate::console_protocol::{FromValue, IntoValue, ShellError, Span, Type, Value};
 use num_format::{Locale, WriteFormatted};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -89,7 +89,7 @@ impl Filesize {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Filesize, FilesizeUnit};
+    /// # use crate::console_protocol::{Filesize, FilesizeUnit};
     ///
     /// let filesize = Filesize::from(FilesizeUnit::KB);
     /// assert_eq!(filesize.largest_metric_unit(), FilesizeUnit::KB);
@@ -123,7 +123,7 @@ impl Filesize {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Filesize, FilesizeUnit};
+    /// # use crate::console_protocol::{Filesize, FilesizeUnit};
     ///
     /// let filesize = Filesize::from(FilesizeUnit::KiB);
     /// assert_eq!(filesize.largest_binary_unit(), FilesizeUnit::KiB);
@@ -423,7 +423,7 @@ impl FilesizeUnit {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::FilesizeUnit;
+    /// # use crate::console_protocol::FilesizeUnit;
     /// assert_eq!(FilesizeUnit::B.as_str(), "B");
     /// assert_eq!(FilesizeUnit::KB.as_str(), "kB");
     /// assert_eq!(FilesizeUnit::KiB.as_str(), "KiB");
@@ -541,7 +541,7 @@ impl FilesizeUnitFormat {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{FilesizeUnit, FilesizeUnitFormat};
+    /// # use crate::console_protocol::{FilesizeUnit, FilesizeUnitFormat};
     /// assert_eq!(FilesizeUnitFormat::Metric.as_str(), "metric");
     /// assert_eq!(FilesizeUnitFormat::Binary.as_str(), "binary");
     /// assert_eq!(FilesizeUnitFormat::Unit(FilesizeUnit::KB).as_str(), "kB");
@@ -631,7 +631,7 @@ impl FromStr for FilesizeUnitFormat {
 ///
 /// # Examples
 /// ```
-/// # use crate::_protocol::_protocol::{Filesize, FilesizeFormatter, FilesizeUnit};
+/// # use crate::console_protocol::{Filesize, FilesizeFormatter, FilesizeUnit};
 /// # use num_format::Locale;
 /// let filesize = Filesize::from_unit(4, FilesizeUnit::KiB).unwrap();
 /// let formatter = FilesizeFormatter::new();
@@ -683,7 +683,7 @@ impl FilesizeFormatter {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Filesize, FilesizeFormatter, FilesizeUnit, FilesizeUnitFormat};
+    /// # use crate::console_protocol::{Filesize, FilesizeFormatter, FilesizeUnit, FilesizeUnitFormat};
     /// let formatter = FilesizeFormatter::new().precision(1);
     ///
     /// let filesize = Filesize::from_unit(4, FilesizeUnit::KiB).unwrap();
@@ -712,7 +712,7 @@ impl FilesizeFormatter {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Filesize, FilesizeFormatter, FilesizeUnit};
+    /// # use crate::console_protocol::{Filesize, FilesizeFormatter, FilesizeUnit};
     /// let filesize = Filesize::from_unit(4, FilesizeUnit::KiB).unwrap();
     /// let formatter = FilesizeFormatter::new().show_unit(false);
     ///
@@ -739,7 +739,7 @@ impl FilesizeFormatter {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Filesize, FilesizeFormatter, FilesizeUnit, FilesizeUnitFormat};
+    /// # use crate::console_protocol::{Filesize, FilesizeFormatter, FilesizeUnit, FilesizeUnitFormat};
     /// let filesize = Filesize::from_unit(4, FilesizeUnit::KiB).unwrap();
     /// let formatter = FilesizeFormatter::new();
     ///
@@ -776,7 +776,7 @@ impl FilesizeFormatter {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Filesize, FilesizeFormatter, FilesizeUnit, FilesizeUnitFormat};
+    /// # use crate::console_protocol::{Filesize, FilesizeFormatter, FilesizeUnit, FilesizeUnitFormat};
     /// # use num_format::Locale;
     /// let filesize = Filesize::from_unit(-4, FilesizeUnit::MiB).unwrap();
     /// let formatter = FilesizeFormatter::new().unit(FilesizeUnit::KB).precision(1);
@@ -796,7 +796,7 @@ impl FilesizeFormatter {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Filesize, FilesizeFormatter, FilesizeUnit};
+    /// # use crate::console_protocol::{Filesize, FilesizeFormatter, FilesizeUnit};
     /// let filesize = Filesize::from_unit(4, FilesizeUnit::KB).unwrap();
     /// let formatter = FilesizeFormatter::new();
     ///

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/ast/expression.rs lives here a
 paragraph end
 code start
 file: expression.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, GetSpan, IN_VARIABLE_ID, Signature, Span, SpanId, Type, VarId,
     ast::{Argument, Block, Expr, ExternalArgument, ImportPattern, MatchPattern, RecordItem},
     engine::StateWorkingSet,

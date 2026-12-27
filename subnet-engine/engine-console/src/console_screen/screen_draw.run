@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_screen/screen_draw.rs lives here as .ru
 paragraph end
 code start
 file: screen_draw.rs
-use crate::_screen::box_frame::BoxFrame;
-use crate::_screen::history_view::format_age;
-use crate::_screen::input_state::{InputState, Mode};
+use crate::console_screen::box_frame::BoxFrame;
+use crate::console_screen::history_view::format_age;
+use crate::console_screen::input_state::{InputState, Mode};
 use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style};
@@ -54,11 +54,11 @@ fn wrap_box_rows(rows: &[String], limit: usize) -> Vec<String> {
 pub fn draw_screen(frame: &mut Frame, state: &InputState) {
     let full = frame.area();
     let bar = standalone_bar(state, full);
-    let plan = crate::_screen::bar_model::BarPlan {
+    let plan = crate::console_screen::bar_model::BarPlan {
         bottom: bar.clone(),
         ..Default::default()
     };
-    frame.render_widget(crate::_screen::bar_model::BarWidget { plan: &plan }, full);
+    frame.render_widget(crate::console_screen::bar_model::BarWidget { plan: &plan }, full);
     let _ = draw_content(
         frame,
         state,
@@ -75,11 +75,11 @@ fn standalone_bar(state: &InputState, full: Rect) -> Vec<String> {
     }
     let in_flow = !state.pairs.is_empty();
     if !in_flow && state.mode != Mode::Search {
-        crate::_screen::status_bar::status_lines(full.width as usize, full.height as usize / 3)
+        crate::console_screen::status_bar::status_lines(full.width as usize, full.height as usize / 3)
     } else if in_flow {
         Vec::new()
     } else {
-        crate::_screen::bar_view::bar_lines(
+        crate::console_screen::bar_view::bar_lines(
             state,
             full.width as usize,
             full.height,
@@ -96,7 +96,7 @@ pub fn draw_content(
     frame: &mut Frame,
     state: &InputState,
     reserve: Reserve,
-) -> (Vec<crate::_screen::box_actions::BoxHit>, Rect) {
+) -> (Vec<crate::console_screen::box_actions::BoxHit>, Rect) {
     let full = frame.area();
     let inner = Rect {
         x: full.x + reserve.left,
@@ -108,7 +108,7 @@ pub fn draw_content(
         return (Vec::new(), Rect::default());
     }
     if state.mode == Mode::Ai {
-        let input = crate::_screen::ai::draw(frame, state, inner);
+        let input = crate::console_screen::ai::draw(frame, state, inner);
         return (Vec::new(), input);
     }
     let input_height = INPUT_HEIGHT.min(inner.height);
@@ -127,12 +127,12 @@ pub fn draw_content(
         ..below
     };
     let (used, hits) = draw_boxes(frame, state, output);
-    let input = crate::_screen::input_layout::input_rect(below, used, input_height);
+    let input = crate::console_screen::input_layout::input_rect(below, used, input_height);
     draw_search(frame, state, search);
     draw_input(frame, state, input);
     draw_completions(frame, state, input);
-    crate::_screen::bar_view::draw_full_input(frame, state, full);
-    crate::_screen::bar_view::draw_splash(frame, state, full);
+    crate::console_screen::bar_view::draw_full_input(frame, state, full);
+    crate::console_screen::bar_view::draw_splash(frame, state, full);
     if state.job.is_some() {
         let errored = state
             .pairs
@@ -145,10 +145,10 @@ pub fn draw_content(
                 continue;
             }
             let fg = cell.fg;
-            if fg == crate::_screen::theme::error()
-                || fg == crate::_screen::theme::text()
+            if fg == crate::console_screen::theme::error()
+                || fg == crate::console_screen::theme::text()
                 || fg == Color::Reset
-                || fg == crate::_screen::theme::dim()
+                || fg == crate::console_screen::theme::dim()
             {
                 cell.set_fg(tone);
             }
@@ -161,14 +161,14 @@ fn draw_boxes(
     frame: &mut Frame,
     state: &InputState,
     rect: Rect,
-) -> (u16, Vec<crate::_screen::box_actions::BoxHit>) {
+) -> (u16, Vec<crate::console_screen::box_actions::BoxHit>) {
     if rect.height == 0 || rect.width < 4 {
         return (0, Vec::new());
     }
     let width = rect.width as usize;
-    let mut hits: Vec<crate::_screen::box_actions::BoxHit> = Vec::new();
+    let mut hits: Vec<crate::console_screen::box_actions::BoxHit> = Vec::new();
     if state.pairs.is_empty() {
-        let head = crate::_screen::bar_view::start_rows(width);
+        let head = crate::console_screen::bar_view::start_rows(width);
         let shown = head.len().min(rect.height as usize);
         if shown == 0 {
             return (0, hits);
@@ -179,12 +179,12 @@ fn draw_boxes(
         };
         frame.render_widget(
             Paragraph::new(head[..shown].join("\n"))
-                .style(Style::default().fg(crate::_screen::theme::text())),
+                .style(Style::default().fg(crate::console_screen::theme::text())),
             head_rect,
         );
         return (shown as u16, hits);
     }
-    let flow_bar = crate::_screen::bar_view::flow_rows(state, width);
+    let flow_bar = crate::console_screen::bar_view::flow_rows(state, width);
     let mut items: Vec<(Item, usize)> = Vec::new();
     let mut height: usize = 0;
     let mut focus_start: usize = 0;
@@ -206,13 +206,13 @@ fn draw_boxes(
             };
             let end_track = if visual { focused } else { last };
             let color = if state.pair_running(pair_index) {
-                crate::_screen::theme::dim()
+                crate::console_screen::theme::dim()
             } else if output_failed(&pair.output.rows) {
-                crate::_screen::theme::error()
+                crate::console_screen::theme::error()
             } else if visual && !focused && !marked {
-                crate::_screen::theme::dim()
+                crate::console_screen::theme::dim()
             } else {
-                crate::_screen::theme::text()
+                crate::console_screen::theme::text()
             };
             let mut style = Style::default().fg(color);
             if focused {
@@ -249,11 +249,11 @@ fn draw_boxes(
                 .infos
                 .get(pair_index)
                 .and_then(|info| info.as_ref())
-                .map(crate::_screen::box_stats::stamp)
+                .map(crate::console_screen::box_stats::stamp)
                 .unwrap_or_default();
             let mut parts = Vec::new();
             if focused {
-                parts.push(crate::_screen::box_actions::label());
+                parts.push(crate::console_screen::box_actions::label());
             }
             if !stamp.is_empty() {
                 parts.push(stamp);
@@ -269,7 +269,7 @@ fn draw_boxes(
             items.push((Item::Card(card, style, focused, label, flat), tall));
             if flat % 2 == 1 && state.info_open.contains(&pair_index) {
                 let card = match state.infos.get(pair_index).and_then(|info| info.as_ref()) {
-                    Some(info) => crate::_screen::box_stats::info_box(
+                    Some(info) => crate::console_screen::box_stats::info_box(
                         pair_index,
                         info,
                         state.pairs[pair_index].output.rows.len(),
@@ -306,7 +306,7 @@ fn draw_boxes(
     }
     let window = rect.height as usize;
     let mut skip = height.saturating_sub(window);
-    skip = crate::_screen::bar_view::box_skip(state, focus_start, focus_end, 0, window, skip);
+    skip = crate::console_screen::bar_view::box_skip(state, focus_start, focus_end, 0, window, skip);
     let at_end = state.mode != Mode::Visual || state.focus + 1 == state.pairs.len() * 2;
     if at_end {
         skip = height.saturating_sub(window);
@@ -330,14 +330,14 @@ fn draw_boxes(
                     }
                     frame.render_widget(view, item_rect);
                     let whole = top + tall <= skip + window;
-                    hits.push(crate::_screen::box_actions::record(
+                    hits.push(crate::console_screen::box_actions::record(
                         *flat,
                         item_rect,
                         *focused && whole,
                     ));
                 }
                 Item::Text(text) => {
-                    let white = Style::default().fg(crate::_screen::theme::text());
+                    let white = Style::default().fg(crate::console_screen::theme::text());
                     frame.render_widget(Paragraph::new(text.as_str()).style(white), item_rect)
                 }
             }
@@ -379,20 +379,20 @@ fn draw_input(frame: &mut Frame, state: &InputState, rect: Rect) {
     }
     let capacity = (rect.width as usize).saturating_sub(4).max(1);
     let (row, column) = if state.flashing() {
-        crate::_screen::input_layout::text_row(&state.notice, capacity, None)
+        crate::console_screen::input_layout::text_row(&state.notice, capacity, None)
     } else {
-        crate::_screen::input_layout::text_row(&state.text, capacity, state.cursor)
+        crate::console_screen::input_layout::text_row(&state.text, capacity, state.cursor)
     };
     let input_box = BoxFrame {
-        title: input_title(state, &crate::_screen::input_layout::title(state)),
+        title: input_title(state, &crate::console_screen::input_layout::title(state)),
         rows: vec![row],
     };
     let focused = state.mode != Mode::Visual;
     frame.render_widget(
         input_box
-            .view(Style::default().fg(crate::_screen::theme::text()))
+            .view(Style::default().fg(crate::console_screen::theme::text()))
             .focused(focused)
-            .label_bottom(&crate::_screen::input_layout::bottom(state)),
+            .label_bottom(&crate::console_screen::input_layout::bottom(state)),
         rect,
     );
     let x = (rect.x + 2 + column).min(rect.x + rect.width - 2);
@@ -440,7 +440,7 @@ fn draw_completions(frame: &mut Frame, state: &InputState, input: Rect) {
         rows,
     };
     frame.render_widget(
-        comp.view(Style::default().fg(crate::_screen::theme::text()))
+        comp.view(Style::default().fg(crate::console_screen::theme::text()))
             .focused(true)
             .label_bottom("tab next · up/down move · enter accept · esc close"),
         Rect {
@@ -473,19 +473,19 @@ fn search_row(state: &InputState, position: usize, inner: usize) -> Line<'_> {
     let selected = position == state.search_index;
     let base = if selected {
         Style::default()
-            .fg(crate::_screen::theme::text())
+            .fg(crate::console_screen::theme::text())
             .add_modifier(Modifier::BOLD)
     } else {
-        Style::default().fg(crate::_screen::theme::text())
+        Style::default().fg(crate::console_screen::theme::text())
     };
     let light = Style::default()
-        .fg(crate::_screen::theme::text())
+        .fg(crate::console_screen::theme::text())
         .add_modifier(Modifier::BOLD)
         .add_modifier(Modifier::UNDERLINED);
     let (mark, mark_color) = match row.exit {
-        Some(0) => ("✓", crate::_screen::theme::text()),
-        Some(_) => ("✗", crate::_screen::theme::error()),
-        None => (" ", crate::_screen::theme::text()),
+        Some(0) => ("✓", crate::console_screen::theme::text()),
+        Some(_) => ("✗", crate::console_screen::theme::error()),
+        None => (" ", crate::console_screen::theme::text()),
     };
     let age = match row.when_ms {
         Some(then) => format_age(now_milliseconds(), then),
@@ -518,7 +518,7 @@ fn search_row(state: &InputState, position: usize, inner: usize) -> Line<'_> {
         spans.push(Span::styled(mark, Style::default().fg(mark_color)));
         spans.push(Span::styled(
             tail,
-            Style::default().fg(crate::_screen::theme::text()),
+            Style::default().fg(crate::console_screen::theme::text()),
         ));
     }
     Line::from(spans)
@@ -546,7 +546,7 @@ fn draw_search(frame: &mut Frame, state: &InputState, rect: Rect) {
         "history  {} of {}  up older  down newer  enter use  esc close",
         shown, total
     );
-    let border = Style::default().fg(crate::_screen::theme::text());
+    let border = Style::default().fg(crate::console_screen::theme::text());
     let edges = BoxFrame {
         title,
         rows: vec![String::new(); visible],
@@ -576,9 +576,9 @@ fn pulse_level(tick: usize) -> u8 {
 
 fn pulse_color(tick: usize) -> Color {
     let stops = [
-        crate::_screen::theme::rgb("dim"),
-        crate::_screen::theme::rgb("text"),
-        crate::_screen::theme::rgb("error"),
+        crate::console_screen::theme::rgb("dim"),
+        crate::console_screen::theme::rgb("text"),
+        crate::console_screen::theme::rgb("error"),
     ];
     let phase = tick % 60;
     let seg = phase / 20;
@@ -596,8 +596,8 @@ fn pulse_color_for(tick: usize, red: bool) -> Color {
     let phase = tick % 40;
     let up = if phase < 20 { phase } else { 40 - phase };
     let t = up as f32 / 20.0;
-    let a = crate::_screen::theme::rgb("dim");
-    let b = crate::_screen::theme::rgb("text");
+    let a = crate::console_screen::theme::rgb("dim");
+    let b = crate::console_screen::theme::rgb("text");
     let m = |x: f32, y: f32| (x + (y - x) * t) as u8;
     Color::Rgb(m(a.0, b.0), m(a.1, b.1), m(a.2, b.2))
 }

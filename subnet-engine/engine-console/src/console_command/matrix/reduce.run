@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/matrix/reduce.rs lives here as 
 paragraph end
 code start
 file: reduce.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::ClosureEval;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::engine::Closure;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::ClosureEval;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone)]
 pub struct MatrixReduce;
@@ -65,7 +65,7 @@ impl Command for MatrixReduce {
                 Some(&first) => Value::float(first, head),
                 None => {
                     return Err(ShellError::Generic(
-                        crate::_command::_protocol::shell_error::generic::GenericError::new(
+                        crate::console_protocol::shell_error::generic::GenericError::new(
                             "Empty matrix",
                             "cannot reduce an empty matrix without --fold",
                             head,

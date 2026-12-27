@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/config/keybindings.rs lives here a
 paragraph end
 code start
 file: keybindings.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::{Action, Actions},
     event::{Key, convert_raw_event_to_key},
 };
@@ -71,9 +71,9 @@ impl Keybindings {
 /// # Examples
 ///
 /// ```rust
-/// use crate::::::config::keybindings::{Keybindings, merge_keybindings};
-/// use crate::::::event::Key;
-/// use crate::::::action::Action;
+/// use crate::fuzzy_finder::config::keybindings::{Keybindings, merge_keybindings};
+/// use crate::fuzzy_finder::event::Key;
+/// use crate::fuzzy_finder::action::Action;
 ///
 /// let base = Keybindings::from(vec![
 ///     (Key::Enter, Action::ConfirmSelection),
@@ -131,7 +131,7 @@ pub fn merge_keybindings(
 /// # Examples
 ///
 /// ```rust
-/// use crate::::::config::keybindings::parse_key_event;
+/// use crate::fuzzy_finder::config::keybindings::parse_key_event;
 /// use crossterm::event::{KeyCode, KeyModifiers};
 ///
 /// let event = parse_key_event("ctrl-a").unwrap();
@@ -307,7 +307,7 @@ fn parse_key_code_with_modifiers(
 /// # Examples
 ///
 /// ```rust
-/// use crate::::::config::keybindings::key_event_to_string;
+/// use crate::fuzzy_finder::config::keybindings::key_event_to_string;
 /// use crossterm::event::{KeyEvent, KeyCode, KeyModifiers};
 ///
 /// let event = KeyEvent::new(KeyCode::Char('a'), KeyModifiers::CONTROL);

@@ -9,7 +9,7 @@ code start
 file: completions.rs
 use super::{config_update_string_enum, prelude::*};
 use crate as _protocol;
-use crate::_protocol::engine::Closure;
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone, Copy, Debug, Default, IntoValue, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CompletionAlgorithm {

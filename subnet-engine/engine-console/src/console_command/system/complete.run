@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/system/complete.rs lives here a
 paragraph end
 code start
 file: complete.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::OutDest;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::OutDest;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct Complete;

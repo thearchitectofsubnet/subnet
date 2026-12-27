@@ -9,8 +9,8 @@ code start
 file: score.rs
 use std::cmp::max;
 
-use crate::_nucleo_matcher::chars::{Char, CharClass};
-use crate::_nucleo_matcher::{Config, Matcher};
+use crate::shell_history_nucleo_matcher::chars::{Char, CharClass};
+use crate::shell_history_nucleo_matcher::{Config, Matcher};
 
 pub(crate) const SCORE_MATCH: u16 = 16;
 pub(crate) const PENALTY_GAP_START: u16 = 3;

@@ -24,8 +24,8 @@ pub(crate) use nodes::{node_rows_to_kdl_document, nodes_document_to_value};
 pub(crate) use types::NonRoundtrip;
 
 use kdl::{KdlDocument, KdlError};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     DEFAULT_ERROR_CONTEXT, PipelineMetadata, shell_error::generic::GenericError,
     truncated_source_window,
 };

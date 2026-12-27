@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/experimental/is_admin.rs lives 
 paragraph end
 code start
 file: is_admin.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct IsAdmin;
@@ -21,7 +21,7 @@ impl Command for IsAdmin {
         "Check if shell is running with administrator or root privileges."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("is-admin")
             .category(Category::Core)
             .input_output_types(vec![(Type::Nothing, Type::Bool)])

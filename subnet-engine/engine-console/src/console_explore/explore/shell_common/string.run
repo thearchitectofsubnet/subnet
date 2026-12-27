@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_explore/explore/shell_common/string.rs 
 paragraph end
 code start
 file: string.rs
-use crate::_explore::_table::string_truncate;
+use crate::console_table::string_truncate;
 
-pub use crate::_explore::_table::string_width;
+pub use crate::console_table::string_width;
 
 pub fn truncate_str(text: &mut String, width: usize) {
     if width == 0 {

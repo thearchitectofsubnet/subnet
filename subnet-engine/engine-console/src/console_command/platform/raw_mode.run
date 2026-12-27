@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/platform/raw_mode.rs lives here
 paragraph end
 code start
 file: raw_mode.rs
-use crate::_command::_protocol::{ShellError, Span, engine::Stack, shell_error::io::IoError};
+use crate::console_protocol::{ShellError, Span, engine::Stack, shell_error::io::IoError};
 
 /// RAII guard for crossterm raw mode: [`acquire`](Self::acquire) checks
 /// [`Stack::require_stdin`] and enables raw mode; [`Drop`] restores the previous

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/matrix/mean.rs lives here as .r
 paragraph end
 code start
 file: mean.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixMean;
@@ -45,7 +45,7 @@ impl Command for MatrixMean {
         let count = matrix.array.len() as f64;
         if count == 0.0 {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Empty matrix",
                     "cannot compute mean of an empty matrix",
                     head,

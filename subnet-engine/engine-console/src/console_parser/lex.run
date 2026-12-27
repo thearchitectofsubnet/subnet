@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/lex.rs lives here as .run only (
 paragraph end
 code start
 file: lex.rs
-use crate::_parser::_protocol::{ParseError, Span, engine::BracketTable};
+use crate::console_protocol::{ParseError, Span, engine::BracketTable};
 use std::cell::Cell;
 
 #[path = "delimiter_diagnostics.rs"]
@@ -156,7 +156,7 @@ pub(crate) fn interp_subexpr_step<T>(stack: &mut Vec<(u8, T)>, byte: u8, open: T
     false
 }
 
-/// What the lexer knows, or learns, about where groups close (see [`crate::_parser::lex_once`]).
+/// What the lexer knows, or learns, about where groups close (see [`crate::console_parser::lex_once`]).
 ///
 /// A file's first lex scans every group in it, so it records where each one closes
 /// ([`RecordBrackets`]). Later lexes of parts of the file are given the resulting [`BracketTable`]

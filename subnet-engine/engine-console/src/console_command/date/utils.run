@@ -9,7 +9,7 @@ code start
 file: utils.rs
 use super::formats::{FormatRow, format_rows, parse_date_text};
 use chrono::{DateTime, FixedOffset, Local, Timelike};
-use crate::_command::_protocol::{ShellError, Span, Value, record};
+use crate::console_protocol::{ShellError, Span, Value, record};
 
 pub(crate) fn parse_date_from_string(
     input: &str,

@@ -154,7 +154,7 @@ pub fn default_keymap() -> Keymap {
         ("escape", "visual-mode"),
         ("q", "quit"),
     ]);
-    visual.extend(crate::_screen::command_runner::tui_packages().into_iter().map(
+    visual.extend(crate::console_screen::command_runner::tui_packages().into_iter().map(
         |(package, _, sequence)| {
             Binding::new(sequence, &format!("open-tui-{package}"))
         },

@@ -7,25 +7,25 @@ subnet-engine/engine-console/src/shell_cli/config_files.rs lives here as .run on
 paragraph end
 code start
 file: config_files.rs
-use crate::::startup_context::StartupFileKind;
-use crate::::util::eval_source;
-use crate::::_engine::exit::kill_jobs_and_exit;
+use crate::shell_cli::startup_context::StartupFileKind;
+use crate::shell_cli::util::eval_source;
+use crate::console_engine::exit::kill_jobs_and_exit;
 #[cfg(feature = "__plugin")]
 use _path::absolute_with;
-use crate::::_protocol::report_shell_error;
+use crate::console_protocol::report_shell_error;
 #[cfg(feature = "__plugin")]
-use crate::::_protocol::shell_error::generic::GenericError;
-use crate::::_protocol::shell_error::io::IoError;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::shell_error::io::IoError;
 #[cfg(feature = "__plugin")]
-use crate::::_protocol::{ParseError, PluginRegistryFile, Span, engine::StateWorkingSet};
-use crate::::_protocol::{
+use crate::console_protocol::{ParseError, PluginRegistryFile, Span, engine::StateWorkingSet};
+use crate::console_protocol::{
     PipelineData, ShellError,
     engine::{EngineState, Stack},
 };
 #[cfg(feature = "__plugin")]
-use crate::::_utils::perf;
+use crate::console_utils::perf;
 #[cfg(feature = "__plugin")]
-use crate::::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use std::path::PathBuf;
 
 /// Load the plugin registry file from the already-resolved path in
@@ -146,7 +146,7 @@ pub fn read_plugin_file(engine_state: &mut EngineState, override_span: Option<Sp
         let mut working_set = StateWorkingSet::new(engine_state);
 
         let plugin_load_errors =
-            crate::::_plugin_engine::load_plugin_file(&mut working_set, &contents, span);
+            crate::console_plugin_engine::load_plugin_file(&mut working_set, &contents, span);
 
         if plugin_load_errors > 0 {
             let error = format!(
@@ -191,7 +191,7 @@ pub fn read_plugin_file(engine_state: &mut EngineState, override_span: Option<Sp
 pub fn add_plugin_file(engine_state: &mut EngineState, override_span: Option<Span>) {
     use std::path::Path;
 
-    use crate::::_protocol::report_parse_error;
+    use crate::console_protocol::report_parse_error;
 
     let plugin_path = engine_state.config_dirs.plugin_file.to_path_buf();
     if plugin_path.as_os_str().is_empty() {

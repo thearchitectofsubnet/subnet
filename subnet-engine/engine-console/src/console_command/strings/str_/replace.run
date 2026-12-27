@@ -8,8 +8,8 @@ paragraph end
 code start
 file: replace.rs
 use fancy_regex::{Captures, NoExpand, Regex};
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::{ClosureEval, command_prelude::*};
 use std::sync::Arc;
 
 enum ReplacementValue {

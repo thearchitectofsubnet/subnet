@@ -25,8 +25,8 @@ use super::{
 };
 use anyhow::Result;
 use crossterm::event::{KeyCode, KeyEvent};
-use crate::_explore::_color_config::{StyleComputer, TextStyle};
-use crate::_explore::_protocol::{
+use crate::console_color_config::{StyleComputer, TextStyle};
+use crate::console_protocol::{
     Config, Record, Value,
     engine::{EngineState, Stack},
 };

@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_table/table.rs lives here as .run only 
 paragraph end
 code start
 file: table.rs
-use crate::_table::{convert_style, is_color_empty, string_width, table_theme::TableTheme};
+use crate::console_table::{convert_style, is_color_empty, string_width, table_theme::TableTheme};
 use nu_ansi_term::Style;
-use crate::_table::_color_config::TextStyle;
-use crate::_table::_protocol::{TableIndent, TrimStrategy};
+use crate::console_color_config::TextStyle;
+use crate::console_protocol::{TableIndent, TrimStrategy};
 use std::cmp::{Reverse, max, min};
 use std::sync::{Arc, LazyLock};
 use tabled::{
@@ -1425,11 +1425,11 @@ fn truncate_rows(data: &mut Vec<Vec<NuRecordsValue>>, count: usize) {
     }
 }
 
-fn convert_alignment(alignment: crate::_table::_color_config::Alignment) -> AlignmentHorizontal {
+fn convert_alignment(alignment: crate::console_color_config::Alignment) -> AlignmentHorizontal {
     match alignment {
-        crate::_table::_color_config::Alignment::Center => AlignmentHorizontal::Center,
-        crate::_table::_color_config::Alignment::Left => AlignmentHorizontal::Left,
-        crate::_table::_color_config::Alignment::Right => AlignmentHorizontal::Right,
+        crate::console_color_config::Alignment::Center => AlignmentHorizontal::Center,
+        crate::console_color_config::Alignment::Left => AlignmentHorizontal::Left,
+        crate::console_color_config::Alignment::Right => AlignmentHorizontal::Right,
     }
 }
 

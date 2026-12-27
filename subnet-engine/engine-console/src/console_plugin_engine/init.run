@@ -19,17 +19,17 @@ use std::os::unix::process::CommandExt;
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
 
-use crate::_plugin_engine::_plugin_core::{
+use crate::console_plugin_core::{
     CommunicationMode, EncodingType, InterfaceManager, PreparedServerCommunication,
     ServerCommunicationIo,
 };
-use crate::_plugin_engine::_protocol::{
+use crate::console_protocol::{
     PluginIdentity, PluginRegistryFile, PluginRegistryItem, PluginRegistryItemData,
     RegisteredPlugin, ShellError, Span, engine::StateWorkingSet, report_shell_error,
     shell_error::generic::GenericError,
 };
 
-use crate::_plugin_engine::{
+use crate::console_plugin_engine::{
     PersistentPlugin, PluginDeclaration, PluginGc, PluginInterface, PluginInterfaceManager,
     PluginSource,
 };

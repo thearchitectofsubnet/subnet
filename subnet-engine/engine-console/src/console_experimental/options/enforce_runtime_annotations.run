@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_experimental/options/enforce_runtime_an
 paragraph end
 code start
 file: enforce_runtime_annotations.rs
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 /// Enable runtime type annotation feature to ensure that type annotations
 /// are checked against the type that binds to them, returning conversion errors

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/filters/enumerate.rs lives here
 paragraph end
 code start
 file: enumerate.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct Enumerate;
@@ -25,7 +25,7 @@ impl Command for Enumerate {
         vec!["itemize"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("enumerate")
             .input_output_types(vec![(Type::Any, Type::table())])
             .category(Category::Filters)

@@ -8,8 +8,8 @@ paragraph end
 code start
 file: logger.rs
 use log::{Level, LevelFilter, SetLoggerError};
-use ::::_protocol::ShellError;
-use ::::_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::ShellError;
+use crate::console_protocol::shell_error::generic::GenericError;
 use simplelog::{
     ColorChoice, Config, ConfigBuilder, LevelPadding, TermLogger, TerminalMode, WriteLogger,
     format_description,

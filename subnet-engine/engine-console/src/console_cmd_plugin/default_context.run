@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_plugin/default_context.rs lives her
 paragraph end
 code start
 file: default_context.rs
-use crate::_cmd_plugin::*;
-use crate::_cmd_plugin::_protocol::engine::{EngineState, StateWorkingSet};
+use crate::console_cmd_plugin::*;
+use crate::console_protocol::engine::{EngineState, StateWorkingSet};
 
 pub fn add_plugin_command_context(mut engine_state: EngineState) -> EngineState {
     let delta = {

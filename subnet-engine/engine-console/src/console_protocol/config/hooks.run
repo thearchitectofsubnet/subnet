@@ -8,7 +8,7 @@ paragraph end
 code start
 file: hooks.rs
 use super::prelude::*;
-use crate::_protocol::engine::EnvName;
+use crate::console_protocol::engine::EnvName;
 use std::collections::HashMap;
 
 /// Definition of a parsed hook from the config object
@@ -48,7 +48,7 @@ impl IntoValue for Hooks {
             .env_change
             .into_iter()
             .map(|(key, value)| (key.into_string(), value.into_value(span)))
-            .collect::<crate::_protocol::Record>();
+            .collect::<crate::console_protocol::Record>();
 
         record! {
             "pre_prompt" => self.pre_prompt.into_value(span),

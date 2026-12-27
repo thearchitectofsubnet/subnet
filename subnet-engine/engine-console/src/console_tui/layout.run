@@ -12,11 +12,11 @@ file: layout.rs
 //! their children with a one-cell handle between each pair; other
 //! containers stack their children vertically.
 
-use crate::_tui::app::TuiApp;
-use crate::_tui::session::Session;
-use crate::_tui::widget::{Widget, WidgetKind, WidgetState};
-use crate::_tui::widgets::label::Slot;
-use crate::_tui::widgets::split::SplitDir;
+use crate::package_manager::app::TuiApp;
+use crate::package_manager::session::Session;
+use crate::package_manager::widget::{Widget, WidgetKind, WidgetState};
+use crate::package_manager::widgets::label::Slot;
+use crate::package_manager::widgets::split::SplitDir;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use ratatui::widgets::{Block, Borders};
 use std::collections::HashMap;
@@ -278,7 +278,7 @@ fn layout_split(
     ctx: &mut LayoutCtx,
     w: &Widget,
     direction: SplitDir,
-    sizes: &[crate::_tui::widget::Size],
+    sizes: &[crate::package_manager::widget::Size],
     area: Rect,
 ) {
     // A split of fixed-height leaves (a button row, a form line) is not

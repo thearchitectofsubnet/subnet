@@ -19,7 +19,7 @@ use std::{
     sync::{LazyLock, OnceLock, atomic::Ordering},
 };
 
-use crate::_test_support::{
+use crate::console_test_support::{
     self as _test_support,
     harness::{
         args::{Args, Format},
@@ -55,7 +55,7 @@ pub mod macros {
     pub use kitest::{dbg, eprint, eprintln, print, println};
     pub use linkme::distributed_slice as collect_test;
     pub use _test_support_macros::test;
-    pub use crate::_test_support::_utils::module_path_without_crate;
+    pub use crate::console_utils::module_path_without_crate;
 }
 
 /// Environment variable that skips building required test dependency binaries when set.
@@ -78,7 +78,7 @@ pub static DEFAULT_THREAD_COUNT: LazyLock<NonZeroUsize> = LazyLock::new(|| {
 
 /// All collected tests.
 #[linkme::distributed_slice]
-#[linkme(crate = crate::_test_support::_test_support::harness::linkme)]
+#[linkme(crate = crate::console_test_support::harness::linkme)]
 pub static TESTS: [kitest::test::Test<Extra>];
 
 pub fn main() -> ExitCode {
@@ -98,16 +98,16 @@ pub fn main() -> ExitCode {
     }
 
     #[cfg(all(feature = "_test_support__rustls-tls", feature = "_test_support__network"))]
-    crate::_test_support::_command::tls::CRYPTO_PROVIDER.default();
+    crate::console_command::tls::CRYPTO_PROVIDER.default();
 
     // suppress direct output if `--no-capture` is *not* used
     #[cfg(feature = "_test_support__plugin")]
-    crate::_test_support::_plugin_core::SUPPRESS_STDERR.store(!args.no_capture, Ordering::Relaxed);
-    crate::_test_support::_protocol::report_error::SUPPRESS_REPORTING.store(!args.no_capture, Ordering::Relaxed);
+    crate::console_plugin_core::SUPPRESS_STDERR.store(!args.no_capture, Ordering::Relaxed);
+    crate::console_protocol::report_error::SUPPRESS_REPORTING.store(!args.no_capture, Ordering::Relaxed);
     kitest::capture::CAPTURE_OUTPUT_MACROS.store(!args.no_capture, Ordering::Relaxed);
 
     // do not allow updating the cwd via `EngineState::merge_env`
-    crate::_test_support::_protocol::engine::UPDATE_CWD.store(false, Ordering::Relaxed);
+    crate::console_protocol::engine::UPDATE_CWD.store(false, Ordering::Relaxed);
 
     let filter = DefaultFilter::default()
         .with_exact(args.exact)
@@ -200,7 +200,7 @@ impl TestPreparations {
 
         println!(
             "{} target dir is `{}`",
-            crate::_test_support::roles::text().bold().paint("    Finished"),
+            crate::console_test_support::roles::text().bold().paint("    Finished"),
             target_dir.display()
         );
         TARGET_DIR
@@ -217,7 +217,7 @@ impl TestPreparations {
             if env::var_os(SKIP_DEPS_BUILD_ENV).is_some() {
                 println!(
                     "{}: found `{}` being set, skipping build",
-                    crate::_test_support::roles::err().bold().paint("warning"),
+                    crate::console_test_support::roles::err().bold().paint("warning"),
                     SKIP_DEPS_BUILD_ENV,
                 );
             } else {
@@ -225,7 +225,7 @@ impl TestPreparations {
                     Some(path) if path == dependency.path() => {
                         println!(
                             "{} by cargo already",
-                            crate::_test_support::roles::text().bold().paint("    Prebuilt"),
+                            crate::console_test_support::roles::text().bold().paint("    Prebuilt"),
                         );
                     }
                     Some(path) => {
@@ -280,7 +280,7 @@ impl TestPreparations {
 
                 println!(
                     "{} `{name}@{version}` with {sig_count} signatures",
-                    crate::_test_support::roles::text().bold().paint("   Preloaded"),
+                    crate::console_test_support::roles::text().bold().paint("   Preloaded"),
                     name = dependency.bin_name,
                     version = preloaded_plugin
                         .metadata
@@ -325,7 +325,7 @@ struct RedError;
 
 impl Display for RedError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        crate::_test_support::roles::err().bold().paint("error").fmt(f)
+        crate::console_test_support::roles::err().bold().paint("error").fmt(f)
     }
 }
 code end

@@ -9,7 +9,7 @@ code start
 file: reedline.rs
 use super::{config_update_string_enum, prelude::*};
 use crate as _protocol;
-use crate::_protocol::{FromValue, engine::Closure};
+use crate::console_protocol::{FromValue, engine::Closure};
 
 /// Definition of a parsed keybinding from the config object
 #[derive(Clone, Debug, FromValue, IntoValue, Serialize, Deserialize)]

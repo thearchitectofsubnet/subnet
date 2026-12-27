@@ -792,9 +792,9 @@ pub fn spec_install_dests(spec: &Spec) -> Vec<String> {
     dests
 }
 
-impl From<StateError> for crate::::errors::error_type::ExnFailState {
+impl From<StateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: StateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let kind = StateKind::from(error.kind.as_str());
         let fields = error.fields.clone();
         let message = error.to_string();
@@ -802,8 +802,8 @@ impl From<StateError> for crate::::errors::error_type::ExnFailState {
     }
 }
 
-fn datum_from_read(datum: &crate::::spec::spec_read::Datum) -> Datum {
-    use crate::::spec::spec_read::Datum as Read;
+fn datum_from_read(datum: &crate::package_manager::spec::spec_read::Datum) -> Datum {
+    use crate::package_manager::spec::spec_read::Datum as Read;
     match datum {
         Read::Symbol(name) | Read::Keyword(name) => Datum::Symbol(name.clone()),
         Read::Str(text) => Datum::String(text.clone()),
@@ -813,8 +813,8 @@ fn datum_from_read(datum: &crate::::spec::spec_read::Datum) -> Datum {
     }
 }
 
-fn build_arg_from_read(datum: &crate::::spec::spec_read::Datum) -> BuildArg {
-    use crate::::spec::spec_read::Datum as Read;
+fn build_arg_from_read(datum: &crate::package_manager::spec::spec_read::Datum) -> BuildArg {
+    use crate::package_manager::spec::spec_read::Datum as Read;
     match datum {
         Read::Str(text) => BuildArg::Str(text.clone()),
         Read::List(items) => BuildArg::List(items.iter().map(build_arg_from_read).collect()),
@@ -822,18 +822,18 @@ fn build_arg_from_read(datum: &crate::::spec::spec_read::Datum) -> BuildArg {
     }
 }
 
-impl TryFrom<crate::::spec::spec_read::Spec> for Spec {
+impl TryFrom<crate::package_manager::spec::spec_read::Spec> for Spec {
     type Error = StateError;
 
-    fn try_from(read: crate::::spec::spec_read::Spec) -> Result<Self, Self::Error> {
-        use crate::::spec::spec_read::SourceSpec;
+    fn try_from(read: crate::package_manager::spec::spec_read::Spec) -> Result<Self, Self::Error> {
+        use crate::package_manager::spec::spec_read::SourceSpec;
         let version = Version::new(read.version.raw)?;
         let source = match read.source {
             SourceSpec::Git(git) => SpecSource::Git(Source::new(git.url, git.commit)?),
             SourceSpec::Url(url) => SpecSource::Url(url),
             SourceSpec::Local(path) => SpecSource::Local(LocalSource::new(path)?),
         };
-        let dep = |dependency: crate::::spec::spec_read::Dependency| {
+        let dep = |dependency: crate::package_manager::spec::spec_read::Dependency| {
             let constraint = dependency.constraint.unwrap_or_else(|| "default".to_string());
             Dep::new(dependency.name, Version::new(constraint)?)
         };

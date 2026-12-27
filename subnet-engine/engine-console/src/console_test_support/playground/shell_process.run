@@ -8,7 +8,7 @@ paragraph end
 code start
 file: shell_process.rs
 use super::EnvironmentVariable;
-use crate::_test_support::harness::deps::NU;
+use crate::console_test_support::harness::deps::NU;
 use std::{
     ffi::{OsStr, OsString},
     fmt,
@@ -93,7 +93,7 @@ impl NuProcess {
             Err(_) => panic!("Couldn't join paths for PATH var."),
         };
 
-        command.env(crate::_test_support::_utils::consts::NATIVE_PATH_ENV_VAR, paths_joined);
+        command.env(crate::console_utils::consts::NATIVE_PATH_ENV_VAR, paths_joined);
 
         for env_var in &self.environment_vars {
             command.env(&env_var.name, &env_var.value);

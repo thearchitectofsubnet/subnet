@@ -34,10 +34,10 @@ file: command.rs
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-use crate::_explore::explore_regex::app::App;
-use crate::_explore::explore_regex::ui::run_app_loop;
-use crate::_explore::_engine::command_prelude::*;
-use crate::_explore::_protocol::shell_error::generic::GenericError;
+use crate::console_explore::explore_regex::app::App;
+use crate::console_explore::explore_regex::ui::run_app_loop;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 use ratatui::{
     Terminal,
     backend::CrosstermBackend,
@@ -63,7 +63,7 @@ impl Command for ExploreRegex {
         "Launch a TUI to create and explore regular expressions interactively."
     }
 
-    fn signature(&self) -> crate::_explore::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("explore regex")
             .input_output_types(vec![
                 (Type::Nothing, Type::String),
@@ -89,7 +89,7 @@ Supports AltGr key combinations for international keyboard layouts."
         let regex = execute_regex_app(call.head, string_input)?;
 
         Ok(PipelineData::Value(
-            crate::_explore::_protocol::Value::string(regex, call.head),
+            crate::console_protocol::Value::string(regex, call.head),
             None,
         ))
     }

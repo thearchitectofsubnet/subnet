@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/structured.
 paragraph end
 code start
 file: structured.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct AttrStructured;

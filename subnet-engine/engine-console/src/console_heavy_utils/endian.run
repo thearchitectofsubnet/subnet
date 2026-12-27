@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_heavy_utils/endian.rs lives here as .ru
 paragraph end
 code start
 file: endian.rs
-use crate::_heavy_utils::_protocol::{Completion, Flag, FromValue, ShellError, SyntaxShape, Value};
+use crate::console_protocol::{Completion, Flag, FromValue, ShellError, SyntaxShape, Value};
 
 #[derive(Clone, Copy, Debug)]
 pub enum Endian {

@@ -8,9 +8,9 @@ paragraph end
 code start
 file: box.rs
 //! `tui box`: a titled, bordered group around its children.
-use crate::_tui::session::Session;
-use crate::_tui::widget::{Caps, TuiWidget, WidgetState};
-use crate::_tui::_protocol::{Record, Span, Value};
+use crate::package_manager::session::Session;
+use crate::package_manager::widget::{Caps, TuiWidget, WidgetState};
+use crate::console_protocol::{Record, Span, Value};
 use ratatui::Frame;
 use ratatui::layout::{Constraint, Rect};
 use serde::{Deserialize, Serialize};

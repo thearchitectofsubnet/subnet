@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/strings/str_/escape_regex.rs li
 paragraph end
 code start
 file: escape_regex.rs
-use crate::_command::_engine::CallExt;
-use crate::_command::_protocol::{
+use crate::console_engine::CallExt;
+use crate::console_protocol::{
     Category, Example, PipelineData, ShellError, Signature, Span, SyntaxShape, Type, Value,
     ast::CellPath,
     engine::{Call, Command, EngineState},
@@ -53,9 +53,9 @@ impl Command for StrEscapeRegex {
 
     fn run(
         &self,
-        engine_state: &crate::_command::_protocol::engine::EngineState,
-        stack: &mut crate::_command::_protocol::engine::Stack,
-        call: &crate::_command::_protocol::engine::Call,
+        engine_state: &crate::console_protocol::engine::EngineState,
+        stack: &mut crate::console_protocol::engine::Stack,
+        call: &crate::console_protocol::engine::Call,
         input: PipelineData,
     ) -> Result<PipelineData, ShellError> {
         let column_paths: Vec<CellPath> = call.rest(engine_state, stack, 0)?;
@@ -64,9 +64,9 @@ impl Command for StrEscapeRegex {
 
     fn run_const(
         &self,
-        working_set: &crate::_command::_protocol::engine::StateWorkingSet,
-        stack: &mut crate::_command::_protocol::engine::Stack,
-        call: &crate::_command::_protocol::engine::Call,
+        working_set: &crate::console_protocol::engine::StateWorkingSet,
+        stack: &mut crate::console_protocol::engine::Stack,
+        call: &crate::console_protocol::engine::Call,
         input: PipelineData,
     ) -> Result<PipelineData, ShellError> {
         let column_paths: Vec<CellPath> = call.rest_const(working_set, stack, 0)?;

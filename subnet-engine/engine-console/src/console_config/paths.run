@@ -10,7 +10,7 @@ file: paths.rs
 //! Resolved config directory layout and path types.
 //!
 //! [`NushellConfigDirs`] is the single source of truth after
-//! [`crate::_config::resolve_paths`] runs. File paths that may be CLI-overridden use
+//! [`crate::console_config::resolve_paths`] runs. File paths that may be CLI-overridden use
 //! [`ConfigPath`] so origin (default vs override) stays in the type system.
 
 use std::path::{Path, PathBuf};
@@ -24,7 +24,7 @@ use std::path::{Path, PathBuf};
 /// # Examples
 ///
 /// ```
-/// use crate::_config::_config::ConfigPath;
+/// use crate::console_config::ConfigPath;
 /// use std::path::PathBuf;
 ///
 /// let default = ConfigPath::Default(PathBuf::from("/home/me/.config/shell/config.nu"));

@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/math/mode.rs lives here as .run
 paragraph end
 code start
 file: mode.rs
-use crate::_command::math::utils::{
+use crate::console_command::math::utils::{
     NUMERIC_INPUT_TYPES, run_with_function_with_cell_paths, run_with_function_with_cell_paths_const,
 };
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use std::{cmp::Ordering, collections::HashMap};
 
 #[derive(Clone)]

@@ -31,10 +31,10 @@ use std::fs::{self, File};
 use std::io::{self, BufRead, Read, Write};
 use std::path::{Path, PathBuf};
 
-use crate::::entry::cli::{command_json, parse_args};
-use crate::::machine::events_dir::events_dir;
-use crate::::narration::narration::wait_for;
-use crate::::security::security::{
+use crate::package_manager::entry::cli::{command_json, parse_args};
+use crate::package_manager::machine::events_dir::events_dir;
+use crate::package_manager::narration::narration::wait_for;
+use crate::package_manager::security::security::{
     confirmation_refusal, rule_state_changing, security_rule_id, state_changing,
 };
 
@@ -1045,7 +1045,7 @@ fn handle_call(params: &Json, session: &mut McpSession) -> Json {
             &message,
             Some("the token initialize handed out"),
             &[],
-            || Ok::<(), crate::::narration::narration::OpError>(()),
+            || Ok::<(), crate::package_manager::narration::narration::OpError>(()),
         );
         rpc_error(id.clone(), -32001, &refusal_text(&name, &refusal))
     } else {

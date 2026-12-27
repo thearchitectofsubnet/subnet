@@ -11,7 +11,7 @@ use core::fmt;
 use std::fmt::Display;
 use std::sync::{Arc, Mutex};
 
-use crate::_protocol::{ShellError, SignalAction, engine::Sequence};
+use crate::console_protocol::{ShellError, SignalAction, engine::Sequence};
 
 /// Handler is a closure that can be sent across threads and shared.
 pub type Handler = Box<dyn Fn(SignalAction) + Send + Sync>;

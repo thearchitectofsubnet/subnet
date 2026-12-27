@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/drop/nth.rs lives here 
 paragraph end
 code start
 file: nth.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{PipelineIterator, Range};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{PipelineIterator, Range};
 use std::collections::VecDeque;
 use std::ops::Bound;
 

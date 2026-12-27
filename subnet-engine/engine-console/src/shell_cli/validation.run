@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/shell_cli/validation.rs lives here as .run only
 paragraph end
 code start
 file: validation.rs
-use crate::::_parser::parse;
-use crate::::_protocol::{
+use crate::console_parser::parse;
+use crate::console_protocol::{
     ParseError,
     engine::{EngineState, StateWorkingSet},
 };

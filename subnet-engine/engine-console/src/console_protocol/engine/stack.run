@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/stack.rs lives here as 
 paragraph end
 code start
 file: stack.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     Config, ENV_VARIABLE_ID, IntoValue, LAST_VARIABLE_ID, NU_VARIABLE_ID, OutDest, PipelineData,
     PipelineMetadata, ShellError, Span, Value, VarId,
     ast::PathMember,
@@ -144,7 +144,7 @@ impl Stack {
     /// then its output will be forwarded to the terminal/stdio streams.
     ///
     /// Use [`Stack::collect_value`] afterwards if you need to evaluate an expression to a [`Value`]
-    /// (as opposed to a [`PipelineData`](crate::_protocol::PipelineData)).
+    /// (as opposed to a [`PipelineData`](crate::console_protocol::PipelineData)).
     pub fn new() -> Self {
         Self {
             vars: Vec::new(),
@@ -504,15 +504,15 @@ impl Stack {
         report_shell_warning(
             Some(self),
             engine_state,
-            &crate::_protocol::ShellWarning::LastResultTruncated {
+            &crate::console_protocol::ShellWarning::LastResultTruncated {
                 span,
                 limit_bytes,
                 help: Some(format!(
                     "Increase $env.config.max_last_result_size or use a smaller command result. Variable name is `${}`.",
-                    crate::_protocol::LAST_RESULT_VAR_NAME
+                    crate::console_protocol::LAST_RESULT_VAR_NAME
                 )),
                 // EveryUse: once-per-access is handled by warn_pending/warn_deferred flags.
-                report_mode: crate::_protocol::ReportMode::EveryUse,
+                report_mode: crate::console_protocol::ReportMode::EveryUse,
             },
         );
     }
@@ -1382,7 +1382,7 @@ impl Stack {
     ///
     /// ```
     /// # use std::{fs::File, io::{self, Read}, thread, error};
-    /// # use crate::_protocol::_protocol::engine::Stack;
+    /// # use crate::console_protocol::engine::Stack;
     /// #
     /// let (mut reader, writer) = os_pipe::pipe().unwrap();
     /// // Use a thread to avoid blocking the execution of the called command.

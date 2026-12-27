@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/strings/str_/distance.rs lives 
 paragraph end
 code start
 file: distance.rs
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{engine::StateWorkingSet, levenshtein_distance};
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{engine::StateWorkingSet, levenshtein_distance};
 
 #[derive(Clone)]
 pub struct StrDistance;

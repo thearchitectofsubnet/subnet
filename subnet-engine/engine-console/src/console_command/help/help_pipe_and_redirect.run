@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/help/help_pipe_and_redirect.rs 
 paragraph end
 code start
 file: help_pipe_and_redirect.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct HelpPipeAndRedirect;

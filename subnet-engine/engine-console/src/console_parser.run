@@ -40,7 +40,7 @@ pub use flatten::{
 pub use known_external::{KnownExternal, StructuredOutput};
 pub use lex::{LexState, Token, TokenContents, lex, lex_n_tokens, lex_signature};
 pub use lite_parser::{LiteBlock, LiteCommand, lite_parse};
-pub use crate::_parser::_protocol::parser_path::*;
+pub use crate::console_protocol::parser_path::*;
 pub use parse_keywords::*;
 
 pub use parser::{

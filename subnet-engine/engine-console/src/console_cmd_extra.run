@@ -15,5 +15,5 @@ pub use extra::*;
 extern crate _test_support;
 
 #[cfg(test)]
-use crate::_cmd_extra::_test_support::harness::main;
+use crate::console_test_support::harness::main;
 code end

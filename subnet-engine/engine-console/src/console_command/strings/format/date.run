@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/strings/format/date.rs lives he
 paragraph end
 code start
 file: date.rs
-use crate::_command::{generate_strftime_list, parse_date_from_string};
+use crate::console_command::{generate_strftime_list, parse_date_from_string};
 use chrono::{DateTime, Datelike, Locale, TimeZone};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 use pure_rust_locales::locale_match;
 
 use std::fmt::{Display, Write};
@@ -163,7 +163,7 @@ fn get_locale<'a, F>(env_getter: F) -> Locale
 where
     F: Fn(&str) -> Option<&'a str> + 'a,
 {
-    crate::_command::_utils::get_locale_from_env_vars(Some("LC_TIME"), env_getter)
+    crate::console_utils::get_locale_from_env_vars(Some("LC_TIME"), env_getter)
         .and_then(|s| Locale::try_from(s.as_ref()).ok())
         .unwrap_or(Locale::en_US)
 }

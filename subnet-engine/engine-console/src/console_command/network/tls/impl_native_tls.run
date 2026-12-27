@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/network/tls/impl_native_tls.rs 
 paragraph end
 code start
 file: impl_native_tls.rs
-use crate::_command::_protocol::ShellError;
+use crate::console_protocol::ShellError;
 use ureq::tls::{TlsConfig, TlsProvider};
 
 pub fn tls_config(allow_insecure: bool) -> Result<TlsConfig, ShellError> {

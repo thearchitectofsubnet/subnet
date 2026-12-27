@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/formats/from/yaml.rs lives here
 paragraph end
 code start
 file: yaml.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_heavy_utils::yaml::ParseOptions;
-use crate::_command::_protocol::{ast::PathMember, casing::Casing};
+use crate::console_engine::command_prelude::*;
+use crate::console_heavy_utils::yaml::ParseOptions;
+use crate::console_protocol::{ast::PathMember, casing::Casing};
 
 #[derive(Clone)]
 pub struct FromYamlLike(&'static str);
@@ -114,7 +114,7 @@ impl Command for FromYamlLike {
             .with_multiple(multiple.unwrap_or_default())
             .with_ignore_tags(ignore_tags)
             .with_key_resolution(plain_scalar_key_mode.unwrap_or_default());
-        crate::_command::_heavy_utils::yaml::parse(yaml, call.head, options)
+        crate::console_heavy_utils::yaml::parse(yaml, call.head, options)
             .map(|val| PipelineData::value(val, metadata))
     }
 }

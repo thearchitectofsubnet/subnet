@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_explore/default_context.rs lives here a
 paragraph end
 code start
 file: default_context.rs
-use crate::_explore::explore::Explore;
-use crate::_explore::explore_config::ExploreConfigCommand;
-use crate::_explore::explore_regex::ExploreRegex;
-use crate::_explore::_protocol::engine::{EngineState, StateWorkingSet};
+use crate::console_explore::explore::Explore;
+use crate::console_explore::explore_config::ExploreConfigCommand;
+use crate::console_explore::explore_regex::ExploreRegex;
+use crate::console_protocol::engine::{EngineState, StateWorkingSet};
 
 pub fn add_explore_context(mut engine_state: EngineState) -> EngineState {
     let delta = {

@@ -8,10 +8,10 @@ paragraph end
 code start
 file: with_env.rs
 use super::load_env::EnvLoad;
-use crate::_command::_engine::env::{is_automatic_env_var, var};
-use crate::_command::_engine::{command_prelude::*, eval_block};
-use crate::_command::_protocol::debugger::WithoutDebug;
-use crate::_command::_protocol::engine::{Closure, env_var_eq};
+use crate::console_engine::env::{is_automatic_env_var, var};
+use crate::console_engine::{command_prelude::*, eval_block};
+use crate::console_protocol::debugger::WithoutDebug;
+use crate::console_protocol::engine::{Closure, env_var_eq};
 
 #[derive(Clone)]
 pub struct WithEnv;

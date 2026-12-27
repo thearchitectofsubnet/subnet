@@ -27,7 +27,7 @@ impl PluginMetadata {
     /// Set the version of the plugin on the metadata. A suggested way to construct this is:
     ///
     /// ```no_run
-    /// # use crate::_protocol::_protocol::PluginMetadata;
+    /// # use crate::console_protocol::PluginMetadata;
     /// # fn example() -> PluginMetadata {
     /// PluginMetadata::new().with_version(env!("CARGO_PKG_VERSION"))
     /// # }

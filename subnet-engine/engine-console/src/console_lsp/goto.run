@@ -9,11 +9,11 @@ code start
 file: goto.rs
 use std::path::Path;
 
-use crate::_lsp::{Id, LanguageServer, path_to_uri, span_to_range};
+use crate::console_lsp::{Id, LanguageServer, path_to_uri, span_to_range};
 use lsp_textdocument::FullTextDocument;
 use lsp_types::{GotoDefinitionParams, GotoDefinitionResponse, Location};
-use crate::_lsp::_protocol::Span;
-use crate::_lsp::_protocol::engine::{CachedFile, StateWorkingSet};
+use crate::console_protocol::Span;
+use crate::console_protocol::engine::{CachedFile, StateWorkingSet};
 
 impl LanguageServer {
     fn get_location_by_span<'a>(

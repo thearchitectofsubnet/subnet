@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/error_handler.rs lives 
 paragraph end
 code start
 file: error_handler.rs
-use crate::_protocol::RegId;
+use crate::console_protocol::RegId;
 
 /// Describes where a `catch` or `finally` handler lives during IR evaluation.
 #[derive(Debug, Clone, Copy)]

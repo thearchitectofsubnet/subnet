@@ -8,9 +8,9 @@ paragraph end
 code start
 file: table.rs
 use super::NuConfig;
-use crate::_explore::_color_config::StyleComputer;
-use crate::_explore::_protocol::{Record, Signals, Value};
-use crate::_explore::_table::{
+use crate::console_color_config::StyleComputer;
+use crate::console_protocol::{Record, Signals, Value};
+use crate::console_table::{
     ExpandedTable, TableOpts,
     common::{shell_value_to_string, shell_value_to_string_clean},
 };

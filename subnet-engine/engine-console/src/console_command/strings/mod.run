@@ -35,8 +35,8 @@ pub use parse::*;
 pub use split::*;
 pub use str_::*;
 
-use crate::_command::_engine::CallExt;
-use crate::_command::_protocol::{
+use crate::console_engine::CallExt;
+use crate::console_protocol::{
     ShellError,
     engine::{Call, EngineState, Stack, StateWorkingSet},
 };

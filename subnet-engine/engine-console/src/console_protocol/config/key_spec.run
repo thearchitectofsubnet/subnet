@@ -20,7 +20,7 @@ file: key_spec.rs
 //! reedline's own types, so it is still read when the prompt is built.
 
 use super::{ParsedKeybinding, ParsedMenu, helper::extract_value, prelude::*};
-use crate::_protocol::Config;
+use crate::console_protocol::Config;
 use strum_macros::EnumString;
 
 /// A modifier key of a keybinding, spelled in any case.

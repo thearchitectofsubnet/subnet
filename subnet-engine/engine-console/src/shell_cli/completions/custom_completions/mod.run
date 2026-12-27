@@ -13,14 +13,14 @@ mod output;
 pub(crate) use output::report;
 pub(crate) use output::{Returned, SpanClamp, map_value_completions};
 
-use crate::::completions::{
+use crate::shell_cli::completions::{
     Completer, Context, Fetched,
     completer::{closure_is_interactive, decl_is_interactive},
 };
 pub use input::DeclaredInputs;
 pub(crate) use input::{command_tokens, completer_input, legacy_context, legacy_pos};
-use crate::::_engine::compile;
-use crate::::_protocol::{
+use crate::console_engine::compile;
+use crate::console_protocol::{
     BlockId, DeclId, PipelineData, ReportMode, ShellError, ShellWarning, Signature, Span, Value,
     VarId,
     ast::Block,
@@ -415,7 +415,7 @@ impl UserCompletion {
 
         let span = ctx.span;
         match catch_completion_panic(|| {
-            crate::::_engine::eval_block_with_early_return::<WithoutDebug>(
+            crate::console_engine::eval_block_with_early_return::<WithoutDebug>(
                 engine_state.as_ref(),
                 &mut callee_stack,
                 &block,
@@ -439,7 +439,7 @@ pub(crate) fn panic_to_shell_error(payload: &(dyn std::any::Any + Send), span: S
         "Box<dyn Any>".into()
     };
     ShellError::Generic(
-        crate::::_protocol::shell_error::generic::GenericError::new("Completer panicked", message, span)
+        crate::console_protocol::shell_error::generic::GenericError::new("Completer panicked", message, span)
             .with_help(
                 "A custom completer panicked; the panic was caught so the prompt can recover.",
             ),

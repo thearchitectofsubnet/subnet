@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/help/help_.rs lives here as .ru
 paragraph end
 code start
 file: help_.rs
-use crate::_command::help::{help_aliases, help_commands, help_modules};
-use crate::_command::_engine::{HELP_DECL_ID_PARSER_INFO, command_prelude::*, find_builtin_decl, get_full_help};
-use crate::_command::_protocol::{DeclId, ast::Expr};
+use crate::console_command::help::{help_aliases, help_commands, help_modules};
+use crate::console_engine::{HELP_DECL_ID_PARSER_INFO, command_prelude::*, find_builtin_decl, get_full_help};
+use crate::console_protocol::{DeclId, ast::Expr};
 
 #[derive(Clone)]
 pub struct Help;

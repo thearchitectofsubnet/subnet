@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/config/ui.rs lives here as .run on
 paragraph end
 code start
 file: ui.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::prototypes::Template,
     screen::layout::{InputPosition, Orientation},
 };
@@ -184,13 +184,13 @@ impl BorderType {
     }
 }
 
-impl From<crate::::cli::args::BorderType> for BorderType {
-    fn from(border_type: crate::::cli::args::BorderType) -> Self {
+impl From<crate::fuzzy_finder::cli::args::BorderType> for BorderType {
+    fn from(border_type: crate::fuzzy_finder::cli::args::BorderType) -> Self {
         match border_type {
-            crate::::cli::args::BorderType::None => BorderType::None,
-            crate::::cli::args::BorderType::Plain => BorderType::Plain,
-            crate::::cli::args::BorderType::Rounded => BorderType::Rounded,
-            crate::::cli::args::BorderType::Thick => BorderType::Thick,
+            crate::fuzzy_finder::cli::args::BorderType::None => BorderType::None,
+            crate::fuzzy_finder::cli::args::BorderType::Plain => BorderType::Plain,
+            crate::fuzzy_finder::cli::args::BorderType::Rounded => BorderType::Rounded,
+            crate::fuzzy_finder::cli::args::BorderType::Thick => BorderType::Thick,
         }
     }
 }

@@ -9,7 +9,7 @@ code start
 file: display_errors.rs
 use super::prelude::*;
 use crate as _protocol;
-use crate::_protocol::ShellError;
+use crate::console_protocol::ShellError;
 
 #[derive(Clone, Copy, Debug, IntoValue, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DisplayErrors {

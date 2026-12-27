@@ -12,8 +12,8 @@ use std::{
     sync::{Arc, OnceLock},
 };
 
-use crate::_plugin_test_support::_plugin_engine::{GetPlugin, PluginInterface};
-use crate::_plugin_test_support::_protocol::{
+use crate::console_plugin_engine::{GetPlugin, PluginInterface};
+use crate::console_protocol::{
     PluginGcConfig, PluginIdentity, PluginMetadata, RegisteredPlugin, ShellError,
     engine::{EngineState, Stack},
 };

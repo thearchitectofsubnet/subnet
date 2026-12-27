@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/debug/view_blocks.rs lives here
 paragraph end
 code start
 file: view_blocks.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct ViewBlocks;
@@ -25,7 +25,7 @@ impl Command for ViewBlocks {
         "These are blocks parsed and loaded at runtime as well as any blocks that accumulate in the repl."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("view blocks")
             .input_output_types(vec![(
                 Type::Nothing,
@@ -52,7 +52,7 @@ impl Command for ViewBlocks {
         let mut records = vec![];
 
         for block_id in 0..engine_state.num_blocks() {
-            let block = engine_state.get_block(crate::_command::_protocol::BlockId::new(block_id));
+            let block = engine_state.get_block(crate::console_protocol::BlockId::new(block_id));
 
             if let Some(span) = block.span {
                 let contents_bytes = engine_state.get_span_contents(span);

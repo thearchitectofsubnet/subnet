@@ -8,10 +8,10 @@ paragraph end
 code start
 file: label.rs
 use super::{WidgetKind, builder_io_types, data_flags, push_widget, with_app};
-use crate::_tui::widgets::label::{LabelWidget, Slot};
-use crate::_tui::_engine::command_prelude::*;
-use crate::_tui::_protocol::engine::Closure;
-use crate::_tui::_protocol::{DeprecationEntry, DeprecationType, ReportMode};
+use crate::package_manager::widgets::label::{LabelWidget, Slot};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::Closure;
+use crate::console_protocol::{DeprecationEntry, DeprecationType, ReportMode};
 
 #[derive(Clone)]
 pub struct TuiLabel;

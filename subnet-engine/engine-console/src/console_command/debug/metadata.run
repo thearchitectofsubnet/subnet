@@ -8,7 +8,7 @@ paragraph end
 code start
 file: metadata.rs
 use super::util::build_metadata_record;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct Metadata;
@@ -26,7 +26,7 @@ impl Command for Metadata {
         "With an expression, the result describes only that expression (its span) and pipeline input is ignored. Without one, the result is the input's pipeline metadata."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("metadata")
             .input_output_types(vec![(Type::Any, Type::record())])
             .allow_variants_without_examples(true)

@@ -9,15 +9,15 @@ code start
 file: app.rs
 //! Application state and drawing logic for the explore config TUI.
 
-use crate::_explore::explore_config::syntax_highlight::highlight_nushell_content;
-use crate::_explore::explore_config::tree::{
+use crate::console_explore::explore_config::syntax_highlight::highlight_nushell_content;
+use crate::console_explore::explore_config::tree::{
     build_tree_items, filter_tree_items, get_value_at_path, set_value_at_path,
 };
-use crate::_explore::explore_config::types::{
+use crate::console_explore::explore_config::types::{
     App, EditorMode, Focus, NodeInfo, NuValueType, ValueType, calculate_cursor_position,
 };
 use ansi_str::get_blocks;
-use crate::_explore::_protocol::engine::{EngineState, Stack};
+use crate::console_protocol::engine::{EngineState, Stack};
 use ratatui::Frame;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use ratatui::style::{Color, Modifier, Style};
@@ -390,7 +390,7 @@ impl App {
         let title = format!(" Nushell Config Explorer{}", modified_indicator);
 
         let title_bar =
-            Paragraph::new(title).style(Style::default().bg(crate::_explore::roles::text()).fg(crate::_explore::roles::bg()).bold());
+            Paragraph::new(title).style(Style::default().bg(crate::console_explore::roles::text()).fg(crate::console_explore::roles::bg()).bold());
 
         frame.render_widget(title_bar, area);
     }
@@ -399,11 +399,11 @@ impl App {
         let is_focused = self.focus == Focus::Tree || self.focus == Focus::Search;
         let is_searching = self.focus == Focus::Search;
         let border_color = if is_searching {
-            crate::_explore::roles::text()
+            crate::console_explore::roles::text()
         } else if is_focused {
-            crate::_explore::roles::text()
+            crate::console_explore::roles::text()
         } else {
-            crate::_explore::roles::dim()
+            crate::console_explore::roles::dim()
         };
 
         // Build title based on search state
@@ -420,7 +420,7 @@ impl App {
         let tree_block = Block::default()
             .title(title)
             .title_style(Style::default().bold().fg(if is_searching {
-                crate::_explore::roles::text()
+                crate::console_explore::roles::text()
             } else {
                 Color::Reset
             }))
@@ -438,7 +438,7 @@ impl App {
             ))
             .highlight_style(
                 Style::default()
-                    .fg(crate::_explore::roles::bg())
+                    .fg(crate::console_explore::roles::bg())
                     .bg(Color::LightGreen)
                     .add_modifier(Modifier::BOLD),
             )
@@ -453,9 +453,9 @@ impl App {
     fn draw_editor_panel(&self, frame: &mut Frame, area: Rect) {
         let is_focused = self.focus == Focus::Editor;
         let border_color = if is_focused {
-            crate::_explore::roles::text()
+            crate::console_explore::roles::text()
         } else {
-            crate::_explore::roles::dim()
+            crate::console_explore::roles::dim()
         };
 
         let panel_block = Block::default()
@@ -502,9 +502,9 @@ impl App {
     fn draw_path_widget(&self, frame: &mut Frame, area: Rect) {
         let path_block = Block::default()
             .title(" Path ")
-            .title_style(Style::default().fg(crate::_explore::roles::text()))
+            .title_style(Style::default().fg(crate::console_explore::roles::text()))
             .borders(Borders::ALL)
-            .border_style(Style::default().fg(crate::_explore::roles::dim()));
+            .border_style(Style::default().fg(crate::console_explore::roles::dim()));
 
         let path_display = if let Some(node_info) = self.get_current_node_info() {
             if node_info.path.is_empty() {
@@ -533,7 +533,7 @@ impl App {
         };
 
         let path_text = Paragraph::new(path_display)
-            .style(Style::default().fg(crate::_explore::roles::text()))
+            .style(Style::default().fg(crate::console_explore::roles::text()))
             .block(path_block);
 
         frame.render_widget(path_text, area);
@@ -542,9 +542,9 @@ impl App {
     fn draw_type_widget(&self, frame: &mut Frame, area: Rect) {
         let type_block = Block::default()
             .title(" Type ")
-            .title_style(Style::default().fg(crate::_explore::roles::text()))
+            .title_style(Style::default().fg(crate::console_explore::roles::text()))
             .borders(Borders::ALL)
-            .border_style(Style::default().fg(crate::_explore::roles::dim()));
+            .border_style(Style::default().fg(crate::console_explore::roles::dim()));
 
         let (type_label, type_color, extra_info) =
             if let Some(node_info) = self.get_current_node_info() {
@@ -598,15 +598,15 @@ impl App {
                     )
                 }
             } else {
-                ("unknown".to_string(), crate::_explore::roles::dim(), String::new())
+                ("unknown".to_string(), crate::console_explore::roles::dim(), String::new())
             };
 
         let type_line = Line::from(vec![
             Span::styled(
                 format!(" {} ", type_label),
-                Style::default().fg(crate::_explore::roles::bg()).bg(type_color).bold(),
+                Style::default().fg(crate::console_explore::roles::bg()).bg(type_color).bold(),
             ),
-            Span::styled(extra_info, Style::default().fg(crate::_explore::roles::dim())),
+            Span::styled(extra_info, Style::default().fg(crate::console_explore::roles::dim())),
         ]);
 
         let type_text = Paragraph::new(type_line).block(type_block);
@@ -624,15 +624,15 @@ impl App {
                 " Value "
             })
             .title_style(Style::default().fg(if is_editing {
-                crate::_explore::roles::text()
+                crate::console_explore::roles::text()
             } else {
-                crate::_explore::roles::text()
+                crate::console_explore::roles::text()
             }))
             .borders(Borders::ALL)
             .border_style(Style::default().fg(if is_editing {
-                crate::_explore::roles::text()
+                crate::console_explore::roles::text()
             } else {
-                crate::_explore::roles::dim()
+                crate::console_explore::roles::dim()
             }));
 
         let inner_area = editor_block.inner(area);
@@ -679,7 +679,7 @@ impl App {
                         .spans
                         .into_iter()
                         .map(|span| {
-                            Span::styled(span.content, span.style.bg(crate::_explore::roles::bg()))
+                            Span::styled(span.content, span.style.bg(crate::console_explore::roles::bg()))
                         })
                         .collect();
                     Line::from(spans)
@@ -693,7 +693,7 @@ impl App {
             if self.editor_content.is_empty() {
                 Text::from(Line::from(Span::styled(
                     "(empty)",
-                    Style::default().fg(crate::_explore::roles::dim()).italic(),
+                    Style::default().fg(crate::console_explore::roles::dim()).italic(),
                 )))
             } else {
                 Text::from(content_lines)
@@ -727,7 +727,7 @@ impl App {
                 total_lines
             );
             let scroll_len = scroll_info.len();
-            let scroll_span = Span::styled(scroll_info, Style::default().fg(crate::_explore::roles::dim()));
+            let scroll_span = Span::styled(scroll_info, Style::default().fg(crate::console_explore::roles::dim()));
             let scroll_paragraph = Paragraph::new(scroll_span);
             let scroll_area = Rect {
                 x: area.x + area.width.saturating_sub(scroll_len as u16 + 1),
@@ -788,13 +788,13 @@ impl App {
         let (title_style, border_style) = if self.config_mode && !has_doc {
             // Highlight missing documentation with yellow/warning color
             (
-                Style::default().fg(crate::_explore::roles::text()).bold(),
-                Style::default().fg(crate::_explore::roles::text()),
+                Style::default().fg(crate::console_explore::roles::text()).bold(),
+                Style::default().fg(crate::console_explore::roles::text()),
             )
         } else {
             (
-                Style::default().fg(crate::_explore::roles::text()),
-                Style::default().fg(crate::_explore::roles::dim()),
+                Style::default().fg(crate::console_explore::roles::text()),
+                Style::default().fg(crate::console_explore::roles::dim()),
             )
         };
 
@@ -817,9 +817,9 @@ impl App {
 
         let desc_text = Paragraph::new(display_text)
             .style(Style::default().fg(if has_doc {
-                crate::_explore::roles::text()
+                crate::console_explore::roles::text()
             } else {
-                crate::_explore::roles::dim()
+                crate::console_explore::roles::dim()
             }))
             .block(desc_block)
             .wrap(Wrap { trim: true });
@@ -830,48 +830,48 @@ impl App {
     fn draw_editor_help(&self, frame: &mut Frame, area: Rect) {
         let help_block = Block::default()
             .title(" Help ")
-            .title_style(Style::default().fg(crate::_explore::roles::text()))
+            .title_style(Style::default().fg(crate::console_explore::roles::text()))
             .borders(Borders::ALL)
-            .border_style(Style::default().fg(crate::_explore::roles::dim()));
+            .border_style(Style::default().fg(crate::console_explore::roles::dim()));
 
         let help_text = if self.focus == Focus::Editor {
             if self.editor_mode == EditorMode::Editing {
                 Line::from(vec![
-                    Span::styled("Ctrl+S", Style::default().fg(crate::_explore::roles::text()).bold()),
+                    Span::styled("Ctrl+S", Style::default().fg(crate::console_explore::roles::text()).bold()),
                     Span::raw("/"),
-                    Span::styled("Alt+Enter", Style::default().fg(crate::_explore::roles::text()).bold()),
+                    Span::styled("Alt+Enter", Style::default().fg(crate::console_explore::roles::text()).bold()),
                     Span::raw(" Apply  "),
-                    Span::styled("Esc", Style::default().fg(crate::_explore::roles::err()).bold()),
+                    Span::styled("Esc", Style::default().fg(crate::console_explore::roles::err()).bold()),
                     Span::raw(" Cancel  "),
-                    Span::styled("Ctrl+↑↓", Style::default().fg(crate::_explore::roles::text()).bold()),
+                    Span::styled("Ctrl+↑↓", Style::default().fg(crate::console_explore::roles::text()).bold()),
                     Span::raw(" Scroll"),
                 ])
             } else {
                 Line::from(vec![
-                    Span::styled("Enter/e", Style::default().fg(crate::_explore::roles::text()).bold()),
+                    Span::styled("Enter/e", Style::default().fg(crate::console_explore::roles::text()).bold()),
                     Span::raw(" Edit  "),
-                    Span::styled("Tab", Style::default().fg(crate::_explore::roles::text()).bold()),
+                    Span::styled("Tab", Style::default().fg(crate::console_explore::roles::text()).bold()),
                     Span::raw(" Switch pane  "),
-                    Span::styled("↑↓/jk", Style::default().fg(crate::_explore::roles::text()).bold()),
+                    Span::styled("↑↓/jk", Style::default().fg(crate::console_explore::roles::text()).bold()),
                     Span::raw(" Scroll"),
                 ])
             }
         } else {
             Line::from(vec![
-                Span::styled("Tab", Style::default().fg(crate::_explore::roles::text()).bold()),
+                Span::styled("Tab", Style::default().fg(crate::console_explore::roles::text()).bold()),
                 Span::raw(" Switch to editor"),
             ])
         };
 
         let help = Paragraph::new(help_text)
-            .style(Style::default().fg(crate::_explore::roles::dim()))
+            .style(Style::default().fg(crate::console_explore::roles::dim()))
             .block(help_block);
 
         frame.render_widget(help, area);
     }
 
     fn draw_status_bar(&self, frame: &mut Frame, area: Rect) {
-        let status_style = Style::default().bg(crate::_explore::roles::bg()).fg(crate::_explore::roles::text());
+        let status_style = Style::default().bg(crate::console_explore::roles::bg()).fg(crate::console_explore::roles::text());
 
         let status = Paragraph::new(format!(" {}", self.status_message)).style(status_style);
 

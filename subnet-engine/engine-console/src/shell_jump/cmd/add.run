@@ -11,9 +11,9 @@ use std::path::Path;
 
 use anyhow::{Result, bail};
 
-use crate::::cmd::{Add, Run};
-use crate::::db::Database;
-use crate::::{config, util};
+use crate::shell_jump::cmd::{Add, Run};
+use crate::shell_jump::db::Database;
+use crate::shell_jump::{config, util};
 
 impl Run for Add {
     fn run(&self) -> Result<()> {

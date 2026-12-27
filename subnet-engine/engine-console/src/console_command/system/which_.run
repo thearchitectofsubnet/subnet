@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/system/which_.rs lives here as 
 paragraph end
 code start
 file: which_.rs
-use crate::_command::_engine::{command_prelude::*, env};
-use crate::_command::_protocol::PipelineMetadata;
-use crate::_command::_protocol::engine::CommandType;
+use crate::console_engine::{command_prelude::*, env};
+use crate::console_protocol::PipelineMetadata;
+use crate::console_protocol::engine::CommandType;
 use std::collections::HashSet;
 use std::ffi::{OsStr, OsString};
 use std::fs;
@@ -97,7 +97,7 @@ fn file_for_span(engine_state: &EngineState, span: Span) -> Option<String> {
 /// - Known externals (`extern` declarations): resolved via `decl_span()`
 fn file_for_decl(
     engine_state: &EngineState,
-    decl: &dyn crate::_command::_protocol::engine::Command,
+    decl: &dyn crate::console_protocol::engine::Command,
 ) -> Option<String> {
     if let Some(block_id) = decl.block_id() {
         return engine_state

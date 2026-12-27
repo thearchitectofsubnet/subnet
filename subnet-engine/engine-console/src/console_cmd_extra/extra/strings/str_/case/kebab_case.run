@@ -9,7 +9,7 @@ code start
 file: kebab_case.rs
 use super::operate;
 use heck::ToKebabCase;
-use crate::_cmd_extra::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct StrKebabCase;

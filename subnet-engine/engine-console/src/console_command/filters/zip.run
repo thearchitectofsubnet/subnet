@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/filters/zip.rs lives here as .r
 paragraph end
 code start
 file: zip.rs
-use crate::_command::_engine::{ClosureEvalOnce, command_prelude::*};
+use crate::console_engine::{ClosureEvalOnce, command_prelude::*};
 
 #[derive(Clone)]
 pub struct Zip;
@@ -21,7 +21,7 @@ impl Command for Zip {
         "Combine a stream with the input."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("zip")
             .input_output_types(vec![
                 (

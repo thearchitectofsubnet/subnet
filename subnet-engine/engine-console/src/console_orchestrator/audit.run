@@ -18,8 +18,8 @@ file: audit.rs
 
 use runfile::data::json::{json_object, JsonValue};
 
-use crate::::error::Result;
-use crate::::store::Store;
+use crate::console_orchestrator::error::Result;
+use crate::console_orchestrator::store::Store;
 
 /// The record kind of one audit entry.
 pub const AUDIT: &str = "audit";
@@ -87,10 +87,10 @@ fn string(value: &str) -> JsonValue {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::::store::FileStore;
+    use crate::console_orchestrator::store::FileStore;
 
     fn temp_store() -> FileStore {
-        FileStore::open(crate::::store::temp_root("audit")).unwrap()
+        FileStore::open(crate::console_orchestrator::store::temp_root("audit")).unwrap()
     }
 
     #[test]

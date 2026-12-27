@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/describe.rs live
 paragraph end
 code start
 file: describe.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     ByteStreamSource, Category, PipelineMetadata, Signature, engine::StateWorkingSet,
 };
 use std::any::type_name;
@@ -121,13 +121,13 @@ impl Command for Describe {
                                     "value" => Value::test_int(10),
                                 )),
                             )),
-                            "rust_type" => Value::test_string("&crate::_cmd_lang::_utils::shared_cow::SharedCow<crate::_cmd_lang::_protocol::value::record::Record>"),
+                            "rust_type" => Value::test_string("&crate::console_utils::shared_cow::SharedCow<crate::console_protocol::value::record::Record>"),
                         )),
                         "fib" => Value::test_record(record!(
                             "type" => Value::test_string("list"),
                             "detailed_type" => Value::test_string("list<int>"),
                             "length" => Value::test_int(6),
-                            "rust_type" => Value::test_string("&mut alloc::vec::Vec<crate::_cmd_lang::_protocol::value::Value>"),
+                            "rust_type" => Value::test_string("&mut alloc::vec::Vec<crate::console_protocol::value::Value>"),
                             "value" => Value::test_list(vec![
                                 Value::test_record(record!(
                                     "type" => Value::test_string("int"),
@@ -180,7 +180,7 @@ impl Command for Describe {
                             "value" => Value::test_duration(260_000_000_000),
                         ))
                     )),
-                    "rust_type" => Value::test_string("&crate::_cmd_lang::_utils::shared_cow::SharedCow<crate::_cmd_lang::_protocol::value::record::Record>"),
+                    "rust_type" => Value::test_string("&crate::console_utils::shared_cow::SharedCow<crate::console_protocol::value::record::Record>"),
                 ))),
             },
             Example {

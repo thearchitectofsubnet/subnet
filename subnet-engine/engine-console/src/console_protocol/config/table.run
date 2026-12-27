@@ -10,7 +10,7 @@ file: table.rs
 use std::{num::NonZeroU16, time::Duration};
 
 use super::{config_update_string_enum, prelude::*};
-use crate::_protocol::{self as _protocol, ConfigError, FromValue};
+use crate::console_protocol::{self as _protocol, ConfigError, FromValue};
 
 #[derive(Clone, Copy, Debug, Default, IntoValue, PartialEq, Eq, Serialize, Deserialize)]
 pub enum TableMode {

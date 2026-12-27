@@ -9,10 +9,10 @@ code start
 file: parse_signatures.rs
 #![allow(clippy::byte_char_slices)]
 
-use crate::_parser::parse_captures_compile::compile_block;
-use crate::_parser::parse_expressions::{parse_closure_expression, parse_math_expression, parse_value};
-use crate::_parser::parse_literals::parse_full_cell_path;
-use crate::_parser::{
+use crate::console_parser::parse_captures_compile::compile_block;
+use crate::console_parser::parse_expressions::{parse_closure_expression, parse_math_expression, parse_value};
+use crate::console_parser::parse_literals::parse_full_cell_path;
+use crate::console_parser::{
     Token, TokenContents,
     lex::lex_signature,
     parse_helpers::{SPREAD_OPERATOR, earlier_use, garbage, is_variable},
@@ -20,7 +20,7 @@ use crate::_parser::{
     type_check::type_compatible,
 };
 use log::trace;
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     Flag, ParseError, PositionalArg, Signature, Span, SyntaxShape, Type, TypeSet, Value, VarId,
     ast::*, engine::StateWorkingSet, eval_const::eval_constant,
 };
@@ -287,7 +287,7 @@ const RESERVED_VARIABLE_NAMES: &[&[u8]] = &[
     b"in",
     b"nu",
     b"env",
-    crate::_parser::_protocol::LAST_RESULT_VAR_NAME.as_bytes(),
+    crate::console_protocol::LAST_RESULT_VAR_NAME.as_bytes(),
 ];
 
 pub(crate) fn ensure_not_reserved_variable_name(

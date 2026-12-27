@@ -31,7 +31,7 @@ impl NuGlob {
     }
 
     pub fn strip_ansi_string_unlikely(self) -> Self {
-        self.map(crate::_protocol::_utils::strip_ansi_string_unlikely)
+        self.map(crate::console_utils::strip_ansi_string_unlikely)
     }
 
     pub fn is_expand(&self) -> bool {

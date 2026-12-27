@@ -9,7 +9,7 @@ code start
 file: events.rs
 use std::{io::Result, time::Duration};
 
-use crate::_explore::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 
 use crossterm::event::{Event, KeyEvent, KeyEventKind, poll, read};
 

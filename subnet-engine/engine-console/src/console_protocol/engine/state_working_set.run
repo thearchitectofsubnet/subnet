@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/state_working_set.rs li
 paragraph end
 code start
 file: state_working_set.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, Category, CompileError, Config, DeclId, FileId, GetSpan, Module, ModuleId, OverlayId,
     ParseError, ParseWarning, ResolvedImportPattern, ResolvedSpan, Signature, Span, SpanId, Type,
     TypeAlias, TypeAliasId, TypeSet, Value, VarId, VirtualPathId,
@@ -26,7 +26,7 @@ use std::{
 };
 
 #[cfg(feature = "_protocol__plugin")]
-use crate::_protocol::{PluginIdentity, PluginRegistryItem, RegisteredPlugin};
+use crate::console_protocol::{PluginIdentity, PluginRegistryItem, RegisteredPlugin};
 
 /// A temporary extension to the global state. This handles bridging between the global state and the
 /// additional declarations and scope changes that are not yet part of the global scope.
@@ -579,7 +579,7 @@ impl<'a> StateWorkingSet<'a> {
         self.delta.exit_scope();
     }
 
-    /// Find the [`DeclId`](crate::_protocol::DeclId) corresponding to a predeclaration with `name`.
+    /// Find the [`DeclId`](crate::console_protocol::DeclId) corresponding to a predeclaration with `name`.
     pub fn find_predecl(&self, name: &[u8]) -> Option<DeclId> {
         let mut removed_overlays = vec![];
 
@@ -598,7 +598,7 @@ impl<'a> StateWorkingSet<'a> {
         None
     }
 
-    /// Find the [`DeclId`](crate::_protocol::DeclId) corresponding to a declaration with `name`.
+    /// Find the [`DeclId`](crate::console_protocol::DeclId) corresponding to a declaration with `name`.
     ///
     /// Extends [`EngineState::find_decl`] to also search for predeclarations
     /// (if [`StateWorkingSet::search_predecls`] is set), and declarations from scopes existing
@@ -684,7 +684,7 @@ impl<'a> StateWorkingSet<'a> {
             .find_decl_name(decl_id, &removed_overlays)
     }
 
-    /// Find the [`ModuleId`](crate::_protocol::ModuleId) corresponding to `name`.
+    /// Find the [`ModuleId`](crate::console_protocol::ModuleId) corresponding to `name`.
     ///
     /// Extends [`EngineState::find_module`] to also search for ,
     /// and declarations from scopes existing only in [`StateDelta`].

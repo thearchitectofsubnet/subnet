@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/new.rs l
 paragraph end
 code start
 file: new.rs
-use crate::_cmd_lang::_engine::{command_prelude::*, redirect_env};
-use crate::_cmd_lang::_protocol::engine::CommandType;
+use crate::console_engine::{command_prelude::*, redirect_env};
+use crate::console_protocol::engine::CommandType;
 
 #[derive(Clone)]
 pub struct OverlayNew;
@@ -22,7 +22,7 @@ impl Command for OverlayNew {
         "Create an empty overlay."
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("overlay new")
             .input_output_types(vec![(Type::Nothing, Type::Nothing)])
             .allow_variants_without_examples(true)

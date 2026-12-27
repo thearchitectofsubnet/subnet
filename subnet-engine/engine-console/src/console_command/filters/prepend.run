@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/filters/prepend.rs lives here a
 paragraph end
 code start
 file: prepend.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct Prepend;
@@ -17,7 +17,7 @@ impl Command for Prepend {
         "prepend"
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("prepend")
             .input_output_types(vec![(Type::Any, Type::List(Box::new(Type::Any)))])
             .required(

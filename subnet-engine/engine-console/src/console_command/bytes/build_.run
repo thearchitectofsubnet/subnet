@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/bytes/build_.rs lives here as .
 paragraph end
 code start
 file: build_.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct BytesBuild;
@@ -25,7 +25,7 @@ impl Command for BytesBuild {
         vec!["concatenate", "join"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("bytes build")
             .input_output_types(vec![(Type::Nothing, Type::Binary)])
             .rest("rest", SyntaxShape::Any, "List of bytes.")

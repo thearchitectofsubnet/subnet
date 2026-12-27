@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/conversions/into/binary.rs live
 paragraph end
 code start
 file: binary.rs
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_heavy_utils::endian::Endian;
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_heavy_utils::endian::Endian;
 
 struct Arguments {
     cell_paths: Option<Vec<CellPath>>,

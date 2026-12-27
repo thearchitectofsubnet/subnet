@@ -124,7 +124,7 @@ pub type VirtualPathId = Id<marker::VirtualPath>;
 pub type SpanId = Id<marker::Span>;
 pub type JobId = Id<marker::Job>;
 
-/// An ID for an [IR](crate::_protocol::ir) register.
+/// An ID for an [IR](crate::console_protocol::ir) register.
 ///
 /// `%n` is a common shorthand for `RegId(n)`.
 ///

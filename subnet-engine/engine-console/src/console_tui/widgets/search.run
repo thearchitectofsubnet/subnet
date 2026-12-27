@@ -9,11 +9,11 @@ code start
 file: search.rs
 //! `tui search`: a filter box for the tables, logs, trees, and selects it
 //! scopes.
-use crate::_tui::filter::Filter;
-use crate::_tui::keys::{KeyPress, apply_edit};
-use crate::_tui::session::Session;
-use crate::_tui::widget::{Caps, Effect, TextState, TuiWidget, WidgetState};
-use crate::_tui::_protocol::{Record, Span, Value};
+use crate::package_manager::filter::Filter;
+use crate::package_manager::keys::{KeyPress, apply_edit};
+use crate::package_manager::session::Session;
+use crate::package_manager::widget::{Caps, Effect, TextState, TuiWidget, WidgetState};
+use crate::console_protocol::{Record, Span, Value};
 use ratatui::Frame;
 use ratatui::layout::{Constraint, Rect};
 use ratatui::widgets::Paragraph;
@@ -77,7 +77,7 @@ impl TuiWidget for SearchWidget {
         rec.insert("fuzzy", Value::bool(self.fuzzy, span));
         rec.insert("case_sensitive", Value::bool(self.case_sensitive, span));
         if !self.columns.is_empty() {
-            rec.insert("columns", crate::_tui::app::string_list(&self.columns, span));
+            rec.insert("columns", crate::package_manager::app::string_list(&self.columns, span));
         }
     }
 

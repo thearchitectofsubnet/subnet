@@ -9,7 +9,7 @@ code start
 file: render.rs
 use std::io::Write;
 
-use crate::::{
+use crate::fuzzy_finder::{
     action::Action,
     draw::{Ctx, draw},
     screen::layout::Layout,

@@ -28,7 +28,7 @@ file: normalize.rs
 ///
 /// # Example
 /// ```
-/// # use crate::_nucleo_matcher::_nucleo_matcher::chars::normalize;
+/// # use crate::shell_history_nucleo_matcher::chars::normalize;
 /// assert_eq!(normalize('ä'), 'a');
 /// assert_eq!(normalize('Æ'), 'Æ');
 /// assert_eq!(normalize('ữ'), 'u');

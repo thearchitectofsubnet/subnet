@@ -120,17 +120,17 @@ impl LocalPinnable for Spec {
     }
 }
 
-impl LocalPinnable for crate::::spec::spec::Spec {
+impl LocalPinnable for crate::package_manager::spec::spec::Spec {
     fn local_path(&self) -> Option<&str> {
         match self.source() {
-            crate::::spec::spec::SpecSource::Local(found) => Some(found.path()),
+            crate::package_manager::spec::spec::SpecSource::Local(found) => Some(found.path()),
             _ => None,
         }
     }
 
     fn set_pinned_source(&mut self, url: String, commit: String) {
-        if let Ok(source) = crate::::spec::spec::Source::new(url, commit) {
-            let replacement = self.clone().with_source(crate::::spec::spec::SpecSource::Git(source));
+        if let Ok(source) = crate::package_manager::spec::spec::Source::new(url, commit) {
+            let replacement = self.clone().with_source(crate::package_manager::spec::spec::SpecSource::Git(source));
             *self = replacement;
         }
     }

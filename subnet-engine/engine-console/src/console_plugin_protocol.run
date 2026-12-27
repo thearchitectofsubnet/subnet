@@ -28,7 +28,7 @@ mod protocol_info;
 #[doc(hidden)]
 pub mod test_util;
 
-use crate::_plugin_protocol::_protocol::{
+use crate::console_protocol::{
     BlockId, ByteStreamType, Config, DeclId, DynamicCompletionCallRef, DynamicSuggestion,
     LabeledError, PipelineData, PipelineMetadata, PluginMetadata, PluginSignature, ShellError,
     SignalAction, Span, Spanned, Value,
@@ -37,7 +37,7 @@ use crate::_plugin_protocol::_protocol::{
     engine::{ArgType, Closure},
     ir::IrBlock,
 };
-use crate::_plugin_protocol::_utils::SharedCow;
+use crate::console_utils::SharedCow;
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, path::PathBuf};
 
@@ -56,7 +56,7 @@ pub type PluginCallId = usize;
 pub type EngineCallId = usize;
 
 /// Information about a plugin command invocation. This includes an [`EvaluatedCall`] as a
-/// serializable representation of [`crate::_plugin_protocol::_protocol::ast::Call`]. The type parameter determines
+/// serializable representation of [`crate::console_protocol::ast::Call`]. The type parameter determines
 /// the input type.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct CallInfo<D> {
@@ -64,7 +64,7 @@ pub struct CallInfo<D> {
     pub name: String,
     /// Information about the invocation, including arguments
     pub call: EvaluatedCall,
-    /// Pipeline input. This is usually [`crate::_plugin_protocol::_protocol::PipelineData`] or [`PipelineDataHeader`]
+    /// Pipeline input. This is usually [`crate::console_protocol::PipelineData`] or [`PipelineDataHeader`]
     pub input: D,
 }
 
@@ -132,7 +132,7 @@ impl<D> CallInfo<D> {
     }
 }
 
-/// The initial (and perhaps only) part of any [`crate::_plugin_protocol::_protocol::PipelineData`] sent over the wire.
+/// The initial (and perhaps only) part of any [`crate::console_protocol::PipelineData`] sent over the wire.
 ///
 /// This may contain a single value, or may initiate a stream with a [`StreamId`].
 #[derive(Serialize, Deserialize, Debug, PartialEq, Clone)]
@@ -141,11 +141,11 @@ pub enum PipelineDataHeader {
     Empty,
     /// A single value
     Value(Value, Option<PipelineMetadata>),
-    /// Initiate [`crate::_plugin_protocol::_protocol::PipelineData::ListStream`].
+    /// Initiate [`crate::console_protocol::PipelineData::ListStream`].
     ///
     /// Items are sent via [`StreamData`]
     ListStream(ListStreamInfo),
-    /// Initiate [`crate::_plugin_protocol::_protocol::PipelineData::byte_stream`].
+    /// Initiate [`crate::console_protocol::PipelineData::byte_stream`].
     ///
     /// Items are sent via [`StreamData`]
     ByteStream(ByteStreamInfo),
@@ -259,30 +259,30 @@ impl<D> PluginCall<D> {
 /// Operations supported for custom values.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub enum CustomValueOp {
-    /// [`to_base_value()`](crate::_plugin_protocol::_protocol::CustomValue::to_base_value)
+    /// [`to_base_value()`](crate::console_protocol::CustomValue::to_base_value)
     ToBaseValue,
-    /// [`follow_path_int()`](crate::_plugin_protocol::_protocol::CustomValue::follow_path_int)
+    /// [`follow_path_int()`](crate::console_protocol::CustomValue::follow_path_int)
     FollowPathInt {
         index: Spanned<usize>,
         optional: bool,
     },
-    /// [`follow_path_string()`](crate::_plugin_protocol::_protocol::CustomValue::follow_path_string)
+    /// [`follow_path_string()`](crate::console_protocol::CustomValue::follow_path_string)
     FollowPathString {
         column_name: Spanned<String>,
         optional: bool,
         casing: Casing,
     },
-    /// [`partial_cmp()`](crate::_plugin_protocol::_protocol::CustomValue::partial_cmp)
+    /// [`partial_cmp()`](crate::console_protocol::CustomValue::partial_cmp)
     PartialCmp(Value),
-    /// [`operation()`](crate::_plugin_protocol::_protocol::CustomValue::operation)
+    /// [`operation()`](crate::console_protocol::CustomValue::operation)
     Operation(Spanned<Operator>, Value),
-    /// [`save()`](crate::_plugin_protocol::_protocol::CustomValue::save)
+    /// [`save()`](crate::console_protocol::CustomValue::save)
     Save {
         path: Spanned<PathBuf>,
         save_call_span: Span,
     },
     /// Notify that the custom value has been dropped, if
-    /// [`notify_plugin_on_drop()`](crate::_plugin_protocol::_protocol::CustomValue::notify_plugin_on_drop) is true
+    /// [`notify_plugin_on_drop()`](crate::console_protocol::CustomValue::notify_plugin_on_drop) is true
     Dropped,
 }
 

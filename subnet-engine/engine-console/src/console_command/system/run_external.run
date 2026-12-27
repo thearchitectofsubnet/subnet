@@ -8,18 +8,18 @@ paragraph end
 code start
 file: run_external.rs
 use itertools::Itertools;
-use crate::_command::_cmd_base::hook::eval_hook;
-use crate::_command::_engine::{command_prelude::*, env_to_strings, eval_ir_call};
+use crate::console_command::_cmd_base::hook::eval_hook;
+use crate::console_engine::{command_prelude::*, env_to_strings, eval_ir_call};
 use _path::{AbsolutePath, dots::expand_ndots_safe, expand_tilde};
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     ByteStream, DeclId, NuGlob, OutDest, Signals, UseAnsiColoring, did_you_mean, ir,
     process::{ChildProcess, PostWaitCallback},
     shell_error::io::IoError,
 };
-use crate::_command::_system::ForegroundChild;
+use crate::console_system::ForegroundChild;
 #[cfg(unix)]
-use crate::_command::_system::prepare_background_command;
-use crate::_command::_utils::IgnoreCaseExt;
+use crate::console_system::prepare_background_command;
+use crate::console_utils::IgnoreCaseExt;
 use pathdiff::diff_paths;
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
@@ -50,7 +50,7 @@ impl Command for External {
 If you create a custom command with this name, that will be used instead."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build(self.name())
             .input_output_types(vec![(Type::Any, Type::Any)])
             .rest(
@@ -104,7 +104,7 @@ If you create a custom command with this name, that will be used instead."
             _ => Path::new(&*name_str).to_owned(),
         };
 
-        let paths = crate::_command::_engine::env::path_str(engine_state, stack, call.head).unwrap_or_default();
+        let paths = crate::console_engine::env::path_str(engine_state, stack, call.head).unwrap_or_default();
 
         // On Windows, the user could have run the cmd.exe built-in commands "assoc"
         // and "ftype" to create a file association for an arbitrary file extension.
@@ -481,10 +481,10 @@ fn expand_glob(
         return Ok(vec![path.into()]);
     }
 
-    // We must use `crate::_command::_engine::glob_from` here, in order to ensure we get paths from the correct
+    // We must use `crate::console_engine::glob_from` here, in order to ensure we get paths from the correct
     // dir
     let glob = NuGlob::Expand(arg.to_owned()).into_spanned(span);
-    if let Ok((prefix, matches)) = crate::_command::_engine::glob_from(&glob, cwd, span, None, signals.clone()) {
+    if let Ok((prefix, matches)) = crate::console_engine::glob_from(&glob, cwd, span, None, signals.clone()) {
         let mut result: Vec<OsString> = vec![];
 
         for m in matches {

@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/shell_cli/reedline_config.rs lives here as .run
 paragraph end
 code start
 file: reedline_config.rs
-use crate::::{
+use crate::shell_cli::{
     NuHelpCompleter,
     menus::{MenuLine, NuMenuCompleter, SourceMode, SourcedMenu},
 };
 use crossterm::event::{KeyCode, KeyModifiers};
 use nu_ansi_term::Style;
-use crate::::_color_config::{color_record_to_nustyle, lookup_ansi_color_style};
-use crate::::_protocol::{
+use crate::console_color_config::{color_record_to_nustyle, lookup_ansi_color_style};
+use crate::console_protocol::{
     Config, EditBindings, EditModeName, KeyCodeSpec, KeyModifier, MenuInputMode, MenuLayout,
     MenuOutputMode, ParsedKeybinding, ParsedMenu, Record, ShellError, Span, Type,
     VALID_KEYBINDING_MODES, Value,

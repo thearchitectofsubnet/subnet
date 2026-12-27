@@ -10,13 +10,13 @@ file: plugin_test.rs
 use std::{cmp::Ordering, convert::Infallible, sync::Arc};
 
 use nu_ansi_term::Style;
-use crate::_plugin_test_support::_cmd_lang::create_default_context;
-use crate::_plugin_test_support::_engine::eval_block;
-use crate::_plugin_test_support::_parser::parse;
-use crate::_plugin_test_support::_plugin::{Plugin, PluginCommand};
-use crate::_plugin_test_support::_plugin_engine::{PluginCustomValueWithSource, PluginSource, WithSource};
-use crate::_plugin_test_support::_plugin_protocol::PluginCustomValue;
-use crate::_plugin_test_support::_protocol::{
+use crate::console_cmd_lang::create_default_context;
+use crate::console_engine::eval_block;
+use crate::console_parser::parse;
+use crate::console_plugin::{Plugin, PluginCommand};
+use crate::console_plugin_engine::{PluginCustomValueWithSource, PluginSource, WithSource};
+use crate::console_plugin_protocol::PluginCustomValue;
+use crate::console_protocol::{
     CustomValue, Example, IntoSpanned as _, LabeledError, PipelineData, ShellError, Signals, Span,
     Value,
     debugger::WithoutDebug,
@@ -25,7 +25,7 @@ use crate::_plugin_test_support::_protocol::{
     shell_error::generic::GenericError,
 };
 
-use crate::_plugin_test_support::{diff::diff_by_line, fake_register::fake_register};
+use crate::console_plugin_test_support::{diff::diff_by_line, fake_register::fake_register};
 
 /// An object through which plugins can be tested.
 pub struct PluginTest {
@@ -40,9 +40,9 @@ impl PluginTest {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin_test_support::_plugin_test_support::PluginTest;
-    /// # use crate::_plugin_test_support::_protocol::ShellError;
-    /// # use crate::_plugin_test_support::_plugin::*;
+    /// # use crate::console_plugin_test_support::PluginTest;
+    /// # use crate::console_protocol::ShellError;
+    /// # use crate::console_plugin::*;
     /// # fn test(MyPlugin: impl Plugin + Send + 'static) -> Result<PluginTest, ShellError> {
     /// PluginTest::new("my_plugin", MyPlugin.into())
     /// # }
@@ -81,7 +81,7 @@ impl PluginTest {
     /// This can be used to pull in commands from `-cmd-lang` for example, as required.
     pub fn add_decl(
         &mut self,
-        decl: Box<dyn crate::_plugin_test_support::_protocol::engine::Command>,
+        decl: Box<dyn crate::console_protocol::engine::Command>,
     ) -> Result<&mut Self, ShellError> {
         let mut working_set = StateWorkingSet::new(&self.engine_state);
         working_set.add_decl(decl);
@@ -95,9 +95,9 @@ impl PluginTest {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin_test_support::_plugin_test_support::PluginTest;
-    /// # use crate::_plugin_test_support::_protocol::{IntoInterruptiblePipelineData, ShellError, Signals, Span, Value};
-    /// # use crate::_plugin_test_support::_plugin::*;
+    /// # use crate::console_plugin_test_support::PluginTest;
+    /// # use crate::console_protocol::{IntoInterruptiblePipelineData, ShellError, Signals, Span, Value};
+    /// # use crate::console_plugin::*;
     /// # fn test(MyPlugin: impl Plugin + Send + 'static) -> Result<(), ShellError> {
     /// let result = PluginTest::new("my_plugin", MyPlugin.into())?
     ///     .eval_with(
@@ -191,9 +191,9 @@ impl PluginTest {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin_test_support::_plugin_test_support::PluginTest;
-    /// # use crate::_plugin_test_support::_protocol::{ShellError, Span, Value, IntoInterruptiblePipelineData};
-    /// # use crate::_plugin_test_support::_plugin::*;
+    /// # use crate::console_plugin_test_support::PluginTest;
+    /// # use crate::console_protocol::{ShellError, Span, Value, IntoInterruptiblePipelineData};
+    /// # use crate::console_plugin::*;
     /// # fn test(MyPlugin: impl Plugin + Send + 'static) -> Result<(), ShellError> {
     /// let result = PluginTest::new("my_plugin", MyPlugin.into())?
     ///     .eval("42 | my-command")?
@@ -213,9 +213,9 @@ impl PluginTest {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin_test_support::_plugin_test_support::PluginTest;
-    /// # use crate::_plugin_test_support::_protocol::{ShellError, Example, Value};
-    /// # use crate::_plugin_test_support::_plugin::*;
+    /// # use crate::console_plugin_test_support::PluginTest;
+    /// # use crate::console_protocol::{ShellError, Example, Value};
+    /// # use crate::console_plugin::*;
     /// # fn test(MyPlugin: impl Plugin + Send + 'static) -> Result<(), ShellError> {
     /// PluginTest::new("my_plugin", MyPlugin.into())?
     ///     .test_examples(&[
@@ -321,9 +321,9 @@ impl PluginTest {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin_test_support::_plugin_test_support::PluginTest;
-    /// # use crate::_plugin_test_support::_protocol::ShellError;
-    /// # use crate::_plugin_test_support::_plugin::*;
+    /// # use crate::console_plugin_test_support::PluginTest;
+    /// # use crate::console_protocol::ShellError;
+    /// # use crate::console_plugin::*;
     /// # fn test(MyPlugin: impl Plugin + Send + 'static, MyCommand: impl PluginCommand) -> Result<(), ShellError> {
     /// PluginTest::new("my_plugin", MyPlugin.into())?
     ///     .test_command_examples(&MyCommand)

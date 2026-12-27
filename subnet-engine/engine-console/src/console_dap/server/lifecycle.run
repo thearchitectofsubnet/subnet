@@ -11,13 +11,13 @@ file: lifecycle.rs
 //! restart, and terminate/disconnect.
 
 use super::Session;
-use crate::_dap::dap::protocol::Request;
-use crate::_dap::dap::types::{
+use crate::console_dap::dap::protocol::Request;
+use crate::console_dap::dap::types::{
     Capabilities, DapEvent, ExceptionBreakpointFilter, InitializeArgs, LaunchArgs,
 };
-use crate::_dap::engine::spawn_eval_thread;
-use crate::_dap::state::ClientCoords;
-use crate::_dap::state::DebugState;
+use crate::console_dap::engine::spawn_eval_thread;
+use crate::console_dap::state::ClientCoords;
+use crate::console_dap::state::DebugState;
 use std::sync::Arc;
 
 impl Session {

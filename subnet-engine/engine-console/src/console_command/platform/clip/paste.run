@@ -8,11 +8,11 @@ paragraph end
 code start
 file: paste.rs
 use super::clipboard::provider::{Clipboard, create_clipboard};
-use crate::_command::{
+use crate::console_command::{
     platform::clip::get_config::get_clip_config_with_plugin_fallback, try_json_str_to_value,
 };
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Config, Signals, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Config, Signals, shell_error::generic::GenericError};
 
 #[derive(Clone)]
 pub struct ClipPaste;

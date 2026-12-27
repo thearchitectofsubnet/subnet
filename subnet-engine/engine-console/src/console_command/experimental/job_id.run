@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/experimental/job_id.rs lives he
 paragraph end
 code start
 file: job_id.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct JobId;
@@ -27,7 +27,7 @@ The special id 0 indicates that this command was not called from a background jo
 was instead spawned by main shell execution thread."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("job id")
             .category(Category::Experimental)
             .input_output_types(vec![(Type::Nothing, Type::Int)])

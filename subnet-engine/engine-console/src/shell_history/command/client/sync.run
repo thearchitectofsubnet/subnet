@@ -20,7 +20,7 @@ use _client::{
 
 mod status;
 
-use crate::::command::client::account;
+use crate::shell_history::command::client::account;
 
 #[derive(Subcommand, Debug)]
 #[command(infer_subcommands = true)]
@@ -99,9 +99,9 @@ async fn run(
 
         let (uploaded, downloaded) = sync::sync(settings, &store, &encryption_key)
             .await
-            .map_err(crate::::print_error::format_sync_error)?;
+            .map_err(crate::shell_history::print_error::format_sync_error)?;
 
-        crate::::sync::build(settings, &store, db, Some(&downloaded)).await?;
+        crate::shell_history::sync::build(settings, &store, db, Some(&downloaded)).await?;
 
         println!("{uploaded}/{} up/down to record store", downloaded.len());
 
@@ -124,9 +124,9 @@ async fn run(
             // we'll want to run sync once more, as there will now be stuff to upload
             let (uploaded, downloaded) = sync::sync(settings, &store, &encryption_key)
                 .await
-                .map_err(crate::::print_error::format_sync_error)?;
+                .map_err(crate::shell_history::print_error::format_sync_error)?;
 
-            crate::::sync::build(settings, &store, db, Some(&downloaded)).await?;
+            crate::shell_history::sync::build(settings, &store, db, Some(&downloaded)).await?;
 
             println!("{uploaded}/{} up/down to record store", downloaded.len());
         }

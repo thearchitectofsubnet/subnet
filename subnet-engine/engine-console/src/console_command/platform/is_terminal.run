@@ -14,7 +14,7 @@ file: is_terminal.rs
 //! (`OutDest`), so it works inside `if (is-terminal)` and for scripts such as
 //! `./script.nu | cat`.
 
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use std::io::IsTerminal as _;
 
 #[derive(Clone)]

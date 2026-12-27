@@ -16,11 +16,11 @@ file: theme.rs
 //! columns, through the converters shared with `explore`.
 
 use lscolors::LsColors;
-use crate::_tui::_color_config::{StyleComputer, get_color_map};
-use crate::_tui::_explore::style::{
+use crate::console_color_config::{StyleComputer, get_color_map};
+use crate::console_explore::style::{
     get_path_style, shell_ansi_color_to_tui_color, shell_style_to_tui, text_style_to_tui_style,
 };
-use crate::_tui::_protocol::{
+use crate::console_protocol::{
     ShellError, TableMode, Value,
     engine::{EngineState, Stack},
     shell_error::generic::GenericError,
@@ -151,26 +151,26 @@ impl Default for Theme {
             backdrop: Color::Reset,
             colored: true,
             title: Style::default()
-                .fg(crate::_tui::roles::text())
-                .bg(crate::_tui::roles::dim())
+                .fg(crate::package_manager::roles::text())
+                .bg(crate::package_manager::roles::dim())
                 .add_modifier(Modifier::BOLD),
-            status: Style::default().fg(crate::_tui::roles::text()).bg(crate::_tui::roles::dim()),
-            border: Style::default().fg(crate::_tui::roles::dim()),
-            border_focused: Style::default().fg(crate::_tui::roles::text()),
+            status: Style::default().fg(crate::package_manager::roles::text()).bg(crate::package_manager::roles::dim()),
+            border: Style::default().fg(crate::package_manager::roles::dim()),
+            border_focused: Style::default().fg(crate::package_manager::roles::text()),
             selected: Style::default().add_modifier(Modifier::REVERSED),
             header: Style::default()
-                .fg(crate::_tui::roles::text())
+                .fg(crate::package_manager::roles::text())
                 .add_modifier(Modifier::BOLD),
-            muted: Style::default().fg(crate::_tui::roles::dim()),
+            muted: Style::default().fg(crate::package_manager::roles::dim()),
             highlight: Style::default()
-                .fg(crate::_tui::roles::text())
+                .fg(crate::package_manager::roles::text())
                 .add_modifier(Modifier::BOLD),
             tab_active: Style::default()
-                .fg(crate::_tui::roles::text())
+                .fg(crate::package_manager::roles::text())
                 .add_modifier(Modifier::BOLD | Modifier::UNDERLINED),
-            tab_inactive: Style::default().fg(crate::_tui::roles::dim()),
-            progress: Style::default().fg(crate::_tui::roles::text()),
-            button: Style::default().fg(crate::_tui::roles::text()).bg(crate::_tui::roles::dim()),
+            tab_inactive: Style::default().fg(crate::package_manager::roles::dim()),
+            progress: Style::default().fg(crate::package_manager::roles::text()),
+            button: Style::default().fg(crate::package_manager::roles::text()).bg(crate::package_manager::roles::dim()),
             border_type: DEFAULT_BORDER,
         }
     }

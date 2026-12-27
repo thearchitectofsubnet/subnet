@@ -9,7 +9,7 @@ code start
 file: tree.rs
 //! Tree building, path operations, and CLI tree printing utilities.
 
-use crate::_explore::explore_config::types::{NodeInfo, NuValueType, ValueType};
+use crate::console_explore::explore_config::types::{NodeInfo, NuValueType, ValueType};
 use serde_json::Value;
 use std::collections::HashMap;
 use tui_tree_widget::TreeItem;

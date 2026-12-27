@@ -8,8 +8,8 @@ paragraph end
 code start
 file: group_by.rs
 use indexmap::IndexMap;
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::{
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::{
     Config, FromValue, ast::PathMember, engine::Closure, shell_error::generic::GenericError,
 };
 use std::{

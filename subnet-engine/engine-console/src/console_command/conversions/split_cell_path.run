@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/conversions/split_cell_path.rs 
 paragraph end
 code start
 file: split_cell_path.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{IntoValue, ast::PathMember, casing::Casing};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{IntoValue, ast::PathMember, casing::Casing};
 
 #[derive(Clone)]
 pub struct SplitCellPath;

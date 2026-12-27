@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/plugin/signature.rs lives here
 paragraph end
 code start
 file: signature.rs
-use crate::_protocol::{PluginExample, Signature};
+use crate::console_protocol::{PluginExample, Signature};
 use serde::{Deserialize, Serialize};
 
 /// A simple wrapper for Signature that includes examples.

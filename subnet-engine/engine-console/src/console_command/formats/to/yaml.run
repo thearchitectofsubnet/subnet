@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/formats/to/yaml.rs lives here a
 paragraph end
 code start
 file: yaml.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_heavy_utils::yaml::{NonRoundtrip, SerializeOptions};
+use crate::console_engine::command_prelude::*;
+use crate::console_heavy_utils::yaml::{NonRoundtrip, SerializeOptions};
 
 #[derive(Clone)]
 pub struct ToYamlLike(&'static str);
@@ -165,7 +165,7 @@ impl Command for ToYamlLike {
             .with_list_indent_style(list_indent_style.unwrap_or(defaults.list_indent_style))
             .with_quote_style(quote_style.unwrap_or(defaults.quote_style));
 
-        crate::_command::_heavy_utils::yaml::serialize(&value, call.head, options)
+        crate::console_heavy_utils::yaml::serialize(&value, call.head, options)
             .map(|s| PipelineData::value(Value::string(s, call.head), metadata))
     }
 }

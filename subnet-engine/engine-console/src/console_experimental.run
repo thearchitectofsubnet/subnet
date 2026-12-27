@@ -23,7 +23,7 @@ file: console_experimental.rs
 //! Using an option is simple:
 //!
 //! ```rust
-//! if crate::_experimental::_experimental::EXAMPLE.get() {
+//! if crate::console_experimental::EXAMPLE.get() {
 //!     // new behavior
 //! } else {
 //!     // old behavior
@@ -82,7 +82,7 @@ file: console_experimental.rs
 //!
 //! You can also call [`ExperimentalOption::set`] manually, but be careful with that.
 
-use crate::_experimental::util::AtomicMaybe;
+use crate::console_experimental::util::AtomicMaybe;
 use std::{any::TypeId, fmt::Debug, hash::Hash, sync::atomic::Ordering};
 
 mod options;

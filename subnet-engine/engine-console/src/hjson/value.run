@@ -23,7 +23,7 @@ use num_traits::NumCast;
 use serde::de;
 use serde::ser;
 
-use crate::::error::{Error, ErrorCode};
+use crate::hjson::error::{Error, ErrorCode};
 
 type Result<T, E = Error> = std::result::Result<T, E>;
 

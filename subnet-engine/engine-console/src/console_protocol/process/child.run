@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_protocol/process/child.rs lives here as
 paragraph end
 code start
 file: child.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     ShellError, Span,
     byte_stream::convert_file,
     engine::{EngineState, FrozenJob, Job},
     shell_error::{generic::GenericError, io::IoError},
 };
-use crate::_protocol::_system::{ExitStatus, ForegroundChild, ForegroundWaitStatus};
+use crate::console_system::{ExitStatus, ForegroundChild, ForegroundWaitStatus};
 
 use os_pipe::PipeReader;
 use std::{

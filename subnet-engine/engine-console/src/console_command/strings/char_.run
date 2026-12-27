@@ -8,9 +8,9 @@ paragraph end
 code start
 file: char_.rs
 use indexmap::IndexMap;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Parameter, Signals};
-use crate::_command::_utils::consts::{ENV_PATH_SEPARATOR_CHAR, LINE_SEPARATOR_STR};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Parameter, Signals};
+use crate::console_utils::consts::{ENV_PATH_SEPARATOR_CHAR, LINE_SEPARATOR_STR};
 use std::path::MAIN_SEPARATOR;
 use std::sync::LazyLock;
 

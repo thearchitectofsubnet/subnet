@@ -48,7 +48,7 @@ pub use env_var_completions::EnvVarCompletion;
 pub use exportable_completions::ExportableCompletion;
 pub use file_completions::FileCompletion;
 pub use flag_completions::FlagCompletion;
-pub use crate::::_protocol::SuggestionKind;
+pub use crate::console_protocol::SuggestionKind;
 pub use operator_completions::OperatorCompletion;
 pub use static_completions::StaticCompletion;
 pub use variable_completions::VariableCompletion;

@@ -15,7 +15,7 @@ file: console_pretty_hex.rs
 //!
 //! ## Example of `simple_hex()`
 //! ```
-//! use crate::_pretty_hex::_pretty_hex::*;
+//! use crate::console_pretty_hex::*;
 //!
 //! let v = vec![222, 173, 190, 239, 202, 254, 32, 24];
 //! # #[cfg(feature = "alloc")]
@@ -30,7 +30,7 @@ file: console_pretty_hex.rs
 //! ```
 //! ## Example of `pretty_hex()`
 //! ```
-//! use crate::_pretty_hex::_pretty_hex::*;
+//! use crate::console_pretty_hex::*;
 //!
 //! let v = &include_bytes!("../tests/data");
 //! # #[cfg(feature = "alloc")]
@@ -47,7 +47,7 @@ file: console_pretty_hex.rs
 //! ```
 //! ## Example of `config_hex()`
 //! ```
-//! use crate::_pretty_hex::_pretty_hex::*;
+//! use crate::console_pretty_hex::*;
 //!
 //! let cfg = HexConfig {title: false, width: 8, group: 0, ..HexConfig::default() };
 //!

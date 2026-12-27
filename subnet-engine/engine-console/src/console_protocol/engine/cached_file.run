@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/cached_file.rs lives he
 paragraph end
 code start
 file: cached_file.rs
-use crate::_protocol::Span;
+use crate::console_protocol::Span;
 use std::sync::Arc;
 
 /// Unit of cached source code

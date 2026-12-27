@@ -8,8 +8,8 @@ paragraph end
 code start
 file: utils.rs
 use itertools::Itertools;
-use crate::_command::_engine::{CallExt, ClosureEval};
-use crate::_command::_protocol::{
+use crate::console_engine::{CallExt, ClosureEval};
+use crate::console_protocol::{
     IntoPipelineData, PipelineData, ShellError, Span, Value,
     engine::{Call, Closure, EngineState, Stack},
     shell_error::eval_block_with_input::EvalBlockWithInputError,
@@ -68,10 +68,10 @@ pub fn value_to_key(
     head: Span,
 ) -> Result<String, ShellError> {
     let value = sort_attributes(value.clone());
-    crate::_command::_nuon::to_nuon(
+    crate::console_nuon::to_nuon(
         engine_state,
         &value,
-        crate::_command::_nuon::ToNuonConfig::default().span(Some(head)),
+        crate::console_nuon::ToNuonConfig::default().span(Some(head)),
     )
 }
 

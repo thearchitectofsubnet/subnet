@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/help/help_commands.rs lives her
 paragraph end
 code start
 file: help_commands.rs
-use crate::_command::filters::find_internal;
-use crate::_command::_engine::{command_prelude::*, get_full_help};
-use crate::_command::_protocol::DeclId;
+use crate::console_command::filters::find_internal;
+use crate::console_engine::{command_prelude::*, get_full_help};
+use crate::console_protocol::DeclId;
 
 #[derive(Clone)]
 pub struct HelpCommands;
@@ -134,8 +134,8 @@ fn find_decl_with_alias_resolution(engine_state: &EngineState, name: &[u8]) -> O
 
         // If it's an alias, try to resolve with remaining parts
         if let Some(alias) = first_decl.as_alias()
-            && let crate::_command::_protocol::ast::Expression {
-                expr: crate::_command::_protocol::ast::Expr::Call(call),
+            && let crate::console_protocol::ast::Expression {
+                expr: crate::console_protocol::ast::Expr::Call(call),
                 ..
             } = &alias.wrapped_call
         {

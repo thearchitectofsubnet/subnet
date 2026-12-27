@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/alias.rs lives here as .run on
 paragraph end
 code start
 file: alias.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     PipelineData, ShellError, Signature,
     ast::Expression,
     engine::{Call, Command, CommandType, EngineState, Stack},
@@ -71,7 +71,7 @@ impl Command for Alias {
         Some(self)
     }
 
-    fn decl_span(&self) -> Option<crate::_protocol::Span> {
+    fn decl_span(&self) -> Option<crate::console_protocol::Span> {
         Some(self.wrapped_call.span)
     }
 }

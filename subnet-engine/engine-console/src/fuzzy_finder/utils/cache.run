@@ -20,7 +20,7 @@ use tracing::{debug, trace};
 ///
 /// # Example
 /// ```rust
-/// use crate::::::utils::cache::RingSet;
+/// use crate::fuzzy_finder::utils::cache::RingSet;
 ///
 /// let mut ring_set = RingSet::with_capacity(3);
 /// // push 3 values into the ringset

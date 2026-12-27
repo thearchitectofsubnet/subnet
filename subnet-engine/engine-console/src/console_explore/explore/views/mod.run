@@ -22,8 +22,8 @@ use super::{
 };
 use crossterm::event::KeyEvent;
 use lscolors::LsColors;
-use crate::_explore::_color_config::StyleComputer;
-use crate::_explore::_protocol::{
+use crate::console_color_config::StyleComputer;
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };

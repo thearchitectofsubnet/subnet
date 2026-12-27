@@ -12,7 +12,7 @@ file: tree.rs
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-use crate::_tui::_protocol::{Record, Span, Value};
+use crate::console_protocol::{Record, Span, Value};
 
 #[derive(Debug, Clone)]
 pub struct TreeRow {
@@ -187,7 +187,7 @@ fn primitive_text(value: &Value) -> String {
     match value {
         Value::String { val, .. } => val.clone(),
         Value::Nothing { .. } => String::new(),
-        other => other.to_expanded_string(", ", &crate::_tui::_protocol::Config::default()),
+        other => other.to_expanded_string(", ", &crate::console_protocol::Config::default()),
     }
 }
 

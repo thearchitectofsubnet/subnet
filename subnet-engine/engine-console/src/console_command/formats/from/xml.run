@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/formats/from/xml.rs lives here 
 paragraph end
 code start
 file: xml.rs
-use crate::_command::formats::shell_xml_format::{COLUMN_ATTRS_NAME, COLUMN_CONTENT_NAME, COLUMN_TAG_NAME};
+use crate::console_command::formats::shell_xml_format::{COLUMN_ATTRS_NAME, COLUMN_CONTENT_NAME, COLUMN_TAG_NAME};
 use indexmap::IndexMap;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     DEFAULT_ERROR_CONTEXT, Signals, shell_error::generic::GenericError, truncated_source_window,
 };
 

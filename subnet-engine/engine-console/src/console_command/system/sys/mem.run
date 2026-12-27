@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/system/sys/mem.rs lives here as
 paragraph end
 code start
 file: mem.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use sysinfo::System;
 
 #[derive(Clone)]

@@ -9,8 +9,8 @@ code start
 file: json.rs
 use std::io::{BufRead, Cursor};
 
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     DEFAULT_ERROR_CONTEXT, ListStream, Signals,
     shell_error::{generic::GenericError, io::IoError},
     truncated_source_window,
@@ -28,7 +28,7 @@ impl Command for FromJson {
         "Convert JSON text into structured data."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("from json")
             .input_output_types(vec![(Type::String, Type::Any)])
             .switch("objects", "Treat each line as a separate value.", Some('o'))
@@ -188,8 +188,8 @@ pub fn try_str_to_value(
             |s| serde_json::from_str(s),
             |err| err.is_syntax().then_some((err.line(), err.column())),
         ),
-        false => try_str_to_value_impl(input, span, signals, crate::_command::::from_str, |err| match err {
-            crate::_command::::Error::Syntax(_, row, col) => Some((*row, *col)),
+        false => try_str_to_value_impl(input, span, signals, crate::console_command::from_str, |err| match err {
+            crate::console_command::Error::Syntax(_, row, col) => Some((*row, *col)),
             _ => None,
         }),
     }
@@ -200,7 +200,7 @@ fn try_str_to_value_impl<E: std::error::Error>(
     input: &str,
     span: Span,
     signals: &Signals,
-    parser: impl Fn(&str) -> Result<crate::_command::::Value, E>,
+    parser: impl Fn(&str) -> Result<crate::console_command::Value, E>,
     on_syntax_err: impl Fn(&E) -> Option<(usize, usize)>,
 ) -> Result<Value, ShellError> {
     match parser(input) {

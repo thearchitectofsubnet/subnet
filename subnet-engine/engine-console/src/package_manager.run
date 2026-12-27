@@ -14,8 +14,8 @@ file: package_manager.rs
 //! original hyphenated file name. Rust module names cannot hold a hyphen, so
 //! each file is declared here under its underscored name with a `#[path]`
 //! attribute pointing back at the file. The nested inline modules mirror the
-//! directory layout, which keeps paths such as `crate::::spec::spec` and
-//! `crate::::store::lockfile` valid.
+//! directory layout, which keeps paths such as `crate::package_manager::spec::spec` and
+//! `crate::package_manager::store::lockfile` valid.
 
 pub mod ai {
     #[path = "ai-apply.rs"]

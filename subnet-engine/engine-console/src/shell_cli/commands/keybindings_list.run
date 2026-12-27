@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/shell_cli/commands/keybindings_list.rs lives he
 paragraph end
 code start
 file: keybindings_list.rs
-use crate::::reedline_config::{display_edit_command, display_edit_mode, display_reedline_event};
-use crate::::_engine::command_prelude::*;
+use crate::shell_cli::reedline_config::{display_edit_command, display_edit_mode, display_reedline_event};
+use crate::console_engine::command_prelude::*;
 use reedline::{
     EditCommandDiscriminants, PromptEditModeDiscriminants, ReedlineEventDiscriminants,
     get_reedline_keybinding_modifiers, get_reedline_keycodes,

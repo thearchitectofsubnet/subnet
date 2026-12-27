@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_type_alias.rs lives here a
 paragraph end
 code start
 file: parse_type_alias.rs
-use crate::_parser::{
+use crate::console_parser::{
     lex::lex_signature,
     lite_parser::LiteCommand,
     parse_helpers::garbage_pipeline,
@@ -16,7 +16,7 @@ use crate::_parser::{
     parse_shape_specs::{BUILTIN_TYPE_NAMES, parse_shape_name},
     parser::{ArgumentParsingLevel, CallKind, ParsedInternalCall, parse_internal_call},
 };
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     ParseError, Span, SyntaxShape, Type, TypeAlias, TypeAliasId,
     ast::{Call, Expr, Expression, Keyword, Pipeline},
     engine::StateWorkingSet,

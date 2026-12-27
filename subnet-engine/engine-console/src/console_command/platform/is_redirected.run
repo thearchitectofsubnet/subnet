@@ -19,7 +19,7 @@ file: is_redirected.rs
 //! Note: help completion matches substrings of description / extra_description, so
 //! avoid accidental tokens like "who" inside common words ("whether", "whole").
 
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct IsRedirected;

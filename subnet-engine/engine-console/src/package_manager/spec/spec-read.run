@@ -62,9 +62,9 @@ impl StateError {
     }
 }
 
-impl From<StateError> for crate::::errors::error_type::ExnFailState {
+impl From<StateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: StateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let kind = match error.kind {
             ErrorKind::Spec => StateKind::Spec,
             ErrorKind::Io => StateKind::Config,
@@ -586,7 +586,7 @@ fn declaration_rule_fields(file: &str) -> Vec<(String, String)> {
 /// Read exactly one datum, safely, with source locations.
 fn read_one(path: &Path) -> Result<Syntax, StateError> {
     let file = path_string(path);
-    let (first, second) = crate::::spec::run_file::call_with_spec(path, |input| {
+    let (first, second) = crate::package_manager::spec::run_file::call_with_spec(path, |input| {
         let mut text = String::new();
         let _ = std::io::Read::read_to_string(input, &mut text);
         let mut reader = Reader::new(&file, &text, MAX_SPEC_BYTES);

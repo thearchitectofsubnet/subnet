@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/experimental/job_send.rs lives 
 paragraph end
 code start
 file: job_send.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{JobId, engine::FilterTag};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{JobId, engine::FilterTag};
 
 #[derive(Clone)]
 pub struct JobSend;
@@ -35,7 +35,7 @@ This command never blocks.
 "
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("job send")
             .category(Category::Experimental)
             .required(
@@ -84,12 +84,12 @@ This command never blocks.
 
             if let Some(job) = jobs.lookup(id) {
                 match job {
-                    crate::_command::_protocol::engine::Job::Thread(thread_job) => {
+                    crate::console_protocol::engine::Job::Thread(thread_job) => {
                         // it is ok to send this value while holding the lock, because
                         // mail channels are always unbounded, so this send never blocks
                         let _ = thread_job.sender.send((tag, input));
                     }
-                    crate::_command::_protocol::engine::Job::Frozen(_) => {
+                    crate::console_protocol::engine::Job::Frozen(_) => {
                         return Err(JobError::AlreadyFrozen {
                             span: id_arg.span,
                             id,

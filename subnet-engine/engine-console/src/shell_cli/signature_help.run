@@ -10,8 +10,8 @@ file: signature_help.rs
 //! Signature help shared by the REPL status line and `nu --lsp`: which call
 //! a position sits in, and how that call's signature reads.
 
-use crate::::completions::pending_flag_value;
-use crate::::_protocol::{
+use crate::shell_cli::completions::pending_flag_value;
+use crate::console_protocol::{
     PositionalArg, Signature, SyntaxShape,
     ast::{Argument, Block, Call, Expr, Expression, Traverse},
     engine::StateWorkingSet,

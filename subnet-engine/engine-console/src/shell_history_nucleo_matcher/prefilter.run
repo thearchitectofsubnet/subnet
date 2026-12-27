@@ -9,9 +9,9 @@ code start
 file: prefilter.rs
 use ::memchr::{memchr, memchr2, memrchr, memrchr2};
 
-use crate::_nucleo_matcher::chars::Char;
-use crate::_nucleo_matcher::utf32_str::Utf32Str;
-use crate::_nucleo_matcher::Matcher;
+use crate::shell_history_nucleo_matcher::chars::Char;
+use crate::shell_history_nucleo_matcher::utf32_str::Utf32Str;
+use crate::shell_history_nucleo_matcher::Matcher;
 
 #[inline(always)]
 fn find_ascii_ignore_case(c: u8, haystack: &[u8]) -> Option<usize> {

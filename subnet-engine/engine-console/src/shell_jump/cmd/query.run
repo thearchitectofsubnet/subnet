@@ -11,15 +11,15 @@ use std::io::{self, Write};
 
 use anyhow::{Context, Result};
 
-use crate::::cmd::{Query, Run};
-use crate::::config;
-use crate::::db::{Database, Epoch, Stream, StreamOptions};
-use crate::::error::BrokenPipeHandler;
-use crate::::util::{self, Fzf, FzfChild};
+use crate::shell_jump::cmd::{Query, Run};
+use crate::shell_jump::config;
+use crate::shell_jump::db::{Database, Epoch, Stream, StreamOptions};
+use crate::shell_jump::error::BrokenPipeHandler;
+use crate::shell_jump::util::{self, Fzf, FzfChild};
 
 impl Run for Query {
     fn run(&self) -> Result<()> {
-        let mut db = crate::::db::Database::open()?;
+        let mut db = crate::shell_jump::db::Database::open()?;
         self.query(&mut db).and(db.save())
     }
 }
@@ -49,7 +49,7 @@ impl Query {
             .context("could not launch fzf-tui")?;
         let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
         if !out.status.success() || path.is_empty() {
-            anyhow::bail!(crate::::error::SilentExit { code: 130 });
+            anyhow::bail!(crate::shell_jump::error::SilentExit { code: 130 });
         }
         print!("{path}");
         Ok(())

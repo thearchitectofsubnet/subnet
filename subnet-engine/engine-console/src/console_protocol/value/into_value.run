@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/value/into_value.rs lives here
 paragraph end
 code start
 file: into_value.rs
-use crate::_protocol::{Range, Record, ShellError, Span, Value, ast::CellPath, engine::Closure};
+use crate::console_protocol::{Range, Record, ShellError, Span, Value, ast::CellPath, engine::Closure};
 use chrono::{DateTime, FixedOffset};
 use _path::form::PathForm;
 use std::{
@@ -48,7 +48,7 @@ use std::{
 ///
 /// # Enum Example
 /// ```
-/// # use crate::_protocol::_protocol::{IntoValue, Value, Span, record};
+/// # use crate::console_protocol::{IntoValue, Value, Span, record};
 /// #
 /// # let span = Span::unknown();
 /// #
@@ -74,7 +74,7 @@ use std::{
 ///
 /// # Struct Example
 /// ```
-/// # use crate::_protocol::_protocol::{IntoValue, Value, Span, record};
+/// # use crate::console_protocol::{IntoValue, Value, Span, record};
 /// #
 /// # let span = Span::unknown();
 /// #

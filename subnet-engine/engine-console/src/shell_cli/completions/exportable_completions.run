@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/shell_cli/completions/exportable_completions.rs
 paragraph end
 code start
 file: exportable_completions.rs
-use crate::::completions::{
+use crate::shell_cli::completions::{
     Completer, Context, Fetched, SemanticSuggestion, completion_common::surround_remove,
     completion_options::NuMatcher, to_reedline_span,
 };
-use crate::::_protocol::{ModuleId, SuggestionKind, engine::StateWorkingSet};
+use crate::console_protocol::{ModuleId, SuggestionKind, engine::StateWorkingSet};
 use reedline::Suggestion;
 
 pub struct ExportableCompletion<'a> {
@@ -21,8 +21,8 @@ pub struct ExportableCompletion<'a> {
 
 /// If name contains space, wrap it in quotes
 fn wrapped_name(name: String) -> String {
-    if crate::::_utils::needs_quoting(&name) {
-        crate::::_utils::escape_quote_string(&name)
+    if crate::console_utils::needs_quoting(&name) {
+        crate::console_utils::escape_quote_string(&name)
     } else {
         name
     }

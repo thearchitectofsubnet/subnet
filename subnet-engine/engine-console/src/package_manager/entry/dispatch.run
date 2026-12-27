@@ -22,30 +22,30 @@ use std::collections::HashMap;
 use std::fmt;
 use std::path::{Path, PathBuf};
 
-use crate::::entry::documents::{
+use crate::package_manager::entry::documents::{
     activate_document, apply_document, apply_preview, apply_rows_json, check_ok_lines, default_vault_dir, dir_text,
     display_ai_help, display_help, fetch_document, generation_document, held_document, json_text, lock_document,
     outdated_document, owner_document, owner_to_text, plan_document, query_owner,
     require_dir, rollback_generation, sorted_rktd_files, status_document,
     verify_document, verify_to_text, why_document, why_to_text, Json,
 };
-use crate::::errors::error_type::{raise_state_error, state_error_exit_code, ErrorKind, StateError};
-use crate::::install::activate::{profile_activate, profile_hold, profile_remove};
-use crate::::install::apply::{scan_specs, state_apply};
-use crate::::machine::cancel::{make_cancel_source, CancelEvent};
-use crate::::machine::events_dir::events_dir;
-use crate::::narration::narration::{begin_run, end_run, skip, step, wait_for, with_op};
-use crate::::narration::print_::{
+use crate::package_manager::errors::error_type::{raise_state_error, state_error_exit_code, ErrorKind, StateError};
+use crate::package_manager::install::activate::{profile_activate, profile_hold, profile_remove};
+use crate::package_manager::install::apply::{scan_specs, state_apply};
+use crate::package_manager::machine::cancel::{make_cancel_source, CancelEvent};
+use crate::package_manager::machine::events_dir::events_dir;
+use crate::package_manager::narration::narration::{begin_run, end_run, skip, step, wait_for, with_op};
+use crate::package_manager::narration::print_::{
     display_internal_error, display_state_error, display_result,
 };
-use crate::::spec::plan::{derive_plans, package_plan_name, package_plan_store_dir};
-use crate::::spec::spec::{spec_install_dests, spec_name, spec_version, Spec};
-use crate::::spec::spec_read::read_spec_file;
-use crate::::store::lockfile::{
+use crate::package_manager::spec::plan::{derive_plans, package_plan_name, package_plan_store_dir};
+use crate::package_manager::spec::spec::{spec_install_dests, spec_name, spec_version, Spec};
+use crate::package_manager::spec::spec_read::read_spec_file;
+use crate::package_manager::store::lockfile::{
     lock_entry_commit, lock_entry_name, lock_entry_slot, lock_entry_version, lockfile_entries,
     read_lockfile,
 };
-use crate::::store::update::{state_fetch, update_report};
+use crate::package_manager::store::update::{state_fetch, update_report};
 
 // ---------------------------------------------------------------------------
 // Commands (data, like everything crossing a boundary here)
@@ -1071,7 +1071,7 @@ pub fn run_check(dir: &str) -> Result<i32, StateError> {
         "every .rktd in the directory was validated",
         Some("read each spec; a bad one is reported and counted"),
         &[],
-        || -> Result<i32, crate::::narration::narration::OpError> {
+        || -> Result<i32, crate::package_manager::narration::narration::OpError> {
             let mut failures = 0usize;
             for file in sorted_rktd_files(Path::new(dir))? {
                 match read_spec_file(&file) {
@@ -1134,10 +1134,10 @@ pub struct ProfileEntry {
 }
 
 /// Profile entries in the shape activate's generation builder wants.
-fn to_activate_entries(entries: &[ProfileEntry]) -> Vec<crate::::install::activate::Entry> {
+fn to_activate_entries(entries: &[ProfileEntry]) -> Vec<crate::package_manager::install::activate::Entry> {
     entries
         .iter()
-        .map(|entry| crate::::install::activate::Entry {
+        .map(|entry| crate::package_manager::install::activate::Entry {
             name: entry.name.clone(),
             target: std::path::PathBuf::from(&entry.source),
             extra: entry.rels.clone(),
@@ -1336,9 +1336,9 @@ pub fn command_json(cmd: &Command) -> Result<String, StateError> {
         }
         Command::Activate { .. } => {
             let entries = profile_entries(cmd.specs(), cmd.state())?;
-            let activate_entries: Vec<crate::::install::activate::Entry> = entries
+            let activate_entries: Vec<crate::package_manager::install::activate::Entry> = entries
                 .iter()
-                .map(|entry| crate::::install::activate::Entry {
+                .map(|entry| crate::package_manager::install::activate::Entry {
                     name: entry.name.clone(),
                     target: std::path::PathBuf::from(&entry.source),
                     extra: entry.rels.clone(),
@@ -1348,7 +1348,7 @@ pub fn command_json(cmd: &Command) -> Result<String, StateError> {
             let generation = profile_activate(
                 &activate_entries,
                 Path::new(cmd.profile()),
-                crate::::install::activate::ActivateOptions {
+                crate::package_manager::install::activate::ActivateOptions {
                     interface: cmd.profile(),
                     specs: &specs,
                     lock: cmd.lock(),
@@ -1412,20 +1412,20 @@ impl From<std::io::Error> for CliFailure {
     }
 }
 
-impl From<crate::::entry::documents::StateError> for CliFailure {
-    fn from(error: crate::::entry::documents::StateError) -> Self {
+impl From<crate::package_manager::entry::documents::StateError> for CliFailure {
+    fn from(error: crate::package_manager::entry::documents::StateError) -> Self {
         CliFailure::State(error.into())
     }
 }
 
-impl From<crate::::install::activate::ActivateError> for CliFailure {
-    fn from(error: crate::::install::activate::ActivateError) -> Self {
+impl From<crate::package_manager::install::activate::ActivateError> for CliFailure {
+    fn from(error: crate::package_manager::install::activate::ActivateError) -> Self {
         CliFailure::State(error.into())
     }
 }
 
-impl From<crate::::store::lockfile::StateError> for CliFailure {
-    fn from(error: crate::::store::lockfile::StateError) -> Self {
+impl From<crate::package_manager::store::lockfile::StateError> for CliFailure {
+    fn from(error: crate::package_manager::store::lockfile::StateError) -> Self {
         CliFailure::Fail(Box::new(error))
     }
 }
@@ -1436,7 +1436,7 @@ impl From<crate::::store::lockfile::StateError> for CliFailure {
 /// files they declare. Targets are relative to the outdir (default: the
 /// document's own directory); absolute or `..` targets are refused.
 fn run_tangle(file: &Path, outdir: Option<&str>) -> Result<Vec<String>, CliFailure> {
-    let (_kind, lines) = crate::::spec::run_file::load_document(file)
+    let (_kind, lines) = crate::package_manager::spec::run_file::load_document(file)
         .map_err(|error| CliFailure::Fail(Box::new(error)))?;
     let base = match outdir {
         Some(dir) => PathBuf::from(dir),
@@ -1446,7 +1446,7 @@ fn run_tangle(file: &Path, outdir: Option<&str>) -> Result<Vec<String>, CliFailu
             .unwrap_or_else(|| PathBuf::from(".")),
     };
     let mut written = Vec::new();
-    for tangled in crate::::spec::run_file::tangle_document(&lines)
+    for tangled in crate::package_manager::spec::run_file::tangle_document(&lines)
         .map_err(|error| CliFailure::Fail(Box::new(error)))?
     {
         let target = Path::new(&tangled.target);
@@ -1521,7 +1521,7 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
         "a command was requested",
         Some(raw_args.join(" ").as_str()),
         raw_args,
-        || Ok::<i32, crate::::narration::narration::OpError>(0),
+        || Ok::<i32, crate::package_manager::narration::narration::OpError>(0),
     );
 
     match &cmd {
@@ -1539,16 +1539,16 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
                 return Ok(0);
             }
             let report = if arg.as_str() == "diagnose" {
-                crate::::ai::ai_command::run_diagnose()
+                crate::package_manager::ai::ai_command::run_diagnose()
             } else if arg.as_str() == "session" || arg.starts_with("session ") {
                 let rest = arg["session".len()..].trim();
-                crate::::ai::ai_command::run_session(if rest.is_empty() {
+                crate::package_manager::ai::ai_command::run_session(if rest.is_empty() {
                     None
                 } else {
                     Some(rest)
                 })
             } else {
-                crate::::ai::ai_command::run_install(arg)
+                crate::package_manager::ai::ai_command::run_install(arg)
             };
             if *format == Format::Json {
                 display_result(&[ai_report_json(&cmd, &report)]);
@@ -1561,9 +1561,9 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
         }
         Command::Errors { resume, format } => {
             let report = if *resume {
-                crate::::ai::ai_command::run_errors_resume()
+                crate::package_manager::ai::ai_command::run_errors_resume()
             } else {
-                crate::::ai::ai_command::run_errors_last()
+                crate::package_manager::ai::ai_command::run_errors_last()
             };
             if *format == Format::Json {
                 display_result(&[ai_report_json(&cmd, &report)]);
@@ -1586,7 +1586,7 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
             let stdout = std::io::stdout();
             let mut input = stdin.lock();
             let mut output = stdout.lock();
-            crate::::entry::mcp_read_only::serve_loop(&mut input, &mut output)
+            crate::package_manager::entry::mcp_read_only::serve_loop(&mut input, &mut output)
                 .map_err(CliFailure::Fail)?;
             Ok(0)
         }
@@ -1730,10 +1730,10 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
         }
         Command::Apply { .. } => {
             if cmd.confirm() {
-                let cancel = crate::::install::apply::Cancel::from_event(cancel_evt);
+                let cancel = crate::package_manager::install::apply::Cancel::from_event(cancel_evt);
                 let rows = state_apply(
                     Path::new(cmd.specs()),
-                    crate::::install::apply::StateApplyOptions {
+                    crate::package_manager::install::apply::StateApplyOptions {
                         state: None,
                         manifest: None,
                         prefix: None,
@@ -1791,9 +1791,9 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
         }
         Command::Activate { .. } => {
             let entries = profile_entries(cmd.specs(), cmd.state())?;
-            let activate_entries: Vec<crate::::install::activate::Entry> = entries
+            let activate_entries: Vec<crate::package_manager::install::activate::Entry> = entries
                 .iter()
-                .map(|entry| crate::::install::activate::Entry {
+                .map(|entry| crate::package_manager::install::activate::Entry {
                     name: entry.name.clone(),
                     target: std::path::PathBuf::from(&entry.source),
                     extra: entry.rels.clone(),
@@ -1803,7 +1803,7 @@ fn run_cli_inner(raw_args: &[String], cancel_evt: &CancelEvent) -> Result<i32, C
             let generation = profile_activate(
                 &activate_entries,
                 Path::new(cmd.profile()),
-                crate::::install::activate::ActivateOptions {
+                crate::package_manager::install::activate::ActivateOptions {
                     interface: cmd.profile(),
                     specs: &specs,
                     lock: cmd.lock(),
@@ -1846,7 +1846,7 @@ fn config_error(message: impl Into<String>) -> StateError {
 
 /// One ai job's report as the exact `--format json` document, built from
 /// the report the job already produced (never by running it again).
-fn ai_report_json(cmd: &Command, report: &crate::::ai::ai_command::AiReport) -> String {
+fn ai_report_json(cmd: &Command, report: &crate::package_manager::ai::ai_command::AiReport) -> String {
     let strings = |items: &[String]| {
         Json::array(items.iter().cloned().map(Json::String).collect())
     };

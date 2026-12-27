@@ -8,12 +8,12 @@ paragraph end
 code start
 file: schema.rs
 use super::super::SQLiteDatabase;
-use crate::_command::database::{
+use crate::console_command::database::{
     OpenedConnection,
     values::definitions::{db_row::DbRow, db_table::DbTable},
 };
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 use rusqlite::Connection;
 
 #[derive(Clone)]

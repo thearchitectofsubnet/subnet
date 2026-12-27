@@ -12,7 +12,7 @@ file: protocol.rs
 //!
 //! Spec: <https://microsoft.github.io/debug-adapter-protocol/specification>
 
-use crate::_dap::dap::types::{DapEvent, ResponseBody};
+use crate::console_dap::dap::types::{DapEvent, ResponseBody};
 use parking_lot::Mutex;
 use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;

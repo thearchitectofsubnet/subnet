@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_command/network/http/pool.rs lives here
 paragraph end
 code start
 file: pool.rs
-use crate::_command::network::http::client::{
+use crate::console_command::network::http::client::{
     RedirectMode, add_unix_socket_flag, expand_unix_socket_path, http_parse_redirect_mode,
     reset_http_client_pool,
 };
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct HttpPool;

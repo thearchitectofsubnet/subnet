@@ -13,7 +13,7 @@ use std::{
     fmt::{Display, Formatter},
 };
 
-use crate::_protocol::DurationMaxUnit;
+use crate::console_protocol::DurationMaxUnit;
 
 #[derive(Clone, Copy)]
 pub enum TimePeriod {

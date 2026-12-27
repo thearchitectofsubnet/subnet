@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/externs.rs
 paragraph end
 code start
 file: externs.rs
-use crate::_cmd_lang::_engine::{command_prelude::*, scope::ScopeData};
+use crate::console_engine::{command_prelude::*, scope::ScopeData};
 
 #[derive(Clone)]
 pub struct ScopeExterns;

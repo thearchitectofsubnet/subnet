@@ -8,7 +8,7 @@ paragraph end
 code start
 file: arboard_provider.rs
 use super::error_mapper::map_arboard_err_to_shell;
-use crate::_command::_protocol::ShellError;
+use crate::console_protocol::ShellError;
 
 pub(crate) fn with_clipboard_instance<
     U,

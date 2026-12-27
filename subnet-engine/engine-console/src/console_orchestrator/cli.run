@@ -14,15 +14,15 @@ file: cli.rs
 //! the words are the interface and this file is their only reader.
 //! Called by: main.rs.
 
-use crate::::approval;
-use crate::::audit;
-use crate::::bus;
-use crate::::error::{Error, Result};
-use crate::::ledger;
-use crate::::mcp;
-use crate::::policy;
-use crate::::state_root::state_root;
-use crate::::store::{self, Store};
+use crate::console_orchestrator::approval;
+use crate::console_orchestrator::audit;
+use crate::console_orchestrator::bus;
+use crate::console_orchestrator::error::{Error, Result};
+use crate::console_orchestrator::ledger;
+use crate::console_orchestrator::mcp;
+use crate::console_orchestrator::policy;
+use crate::console_orchestrator::state_root::state_root;
+use crate::console_orchestrator::store::{self, Store};
 
 /// Runs one command line and gives back the text to print.
 pub fn run(argv: &[String]) -> Result<String> {
@@ -68,12 +68,12 @@ pub fn run(argv: &[String]) -> Result<String> {
         ["task", rest @ ..] => list_or_show(&mut *store::open(&state_root())?, "task", rest),
         ["session", "open", name, folder] => {
             let mut store = store::open(&state_root())?;
-            crate::::session::open(&mut *store, name, folder)?;
+            crate::console_orchestrator::session::open(&mut *store, name, folder)?;
             Ok(format!("opened {name} in {folder}\n"))
         }
         ["session", "list"] => {
             let store = store::open(&state_root())?;
-            Ok(crate::::session::names(&*store)
+            Ok(crate::console_orchestrator::session::names(&*store)
                 .iter()
                 .map(|name| format!("{name}\n"))
                 .collect())
@@ -130,7 +130,7 @@ fn agent_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
                 Some(backend) => backend.to_string(),
                 None => {
                     let role = flag(tail, "--route").unwrap_or("default");
-                    crate::::spend::resolve(store, role)
+                    crate::console_orchestrator::spend::resolve(store, role)
                         .ok_or_else(|| {
                             Error::new(
                                 "orchestrator.not-found",
@@ -141,7 +141,7 @@ fn agent_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
                 }
             };
             let prompt = flag(tail, "--prompt").unwrap_or("");
-            let pid = crate::::supervisor::spawn(
+            let pid = crate::console_orchestrator::supervisor::spawn(
                 store,
                 &state_root(),
                 handle,
@@ -152,13 +152,13 @@ fn agent_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
             Ok(format!("spawned {handle} as {pid}\n"))
         }
         ["stop", handle] => {
-            crate::::supervisor::stop(store, handle)?;
+            crate::console_orchestrator::supervisor::stop(store, handle)?;
             Ok(format!("stopped {handle}\n"))
         }
         ["status"] | ["status", "reap"] => {
-            let reaped = crate::::supervisor::reap(store)?;
+            let reaped = crate::console_orchestrator::supervisor::reap(store)?;
             let mut out = String::new();
-            for (process, alive) in crate::::supervisor::statuses(store) {
+            for (process, alive) in crate::console_orchestrator::supervisor::statuses(store) {
                 out.push_str(&format!(
                     "{} {} {} {}\n",
                     process.handle,
@@ -173,8 +173,8 @@ fn agent_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
             Ok(out)
         }
         ["logs", handle] => {
-            let process = crate::::supervisor::find(store, handle)?;
-            let (out, err) = crate::::supervisor::log_paths(&state_root(), &process.handle);
+            let process = crate::console_orchestrator::supervisor::find(store, handle)?;
+            let (out, err) = crate::console_orchestrator::supervisor::log_paths(&state_root(), &process.handle);
             Ok(format!("{}\n{}\n", out.display(), err.display()))
         }
         [] | ["list"] => Ok(format!(
@@ -271,21 +271,21 @@ fn approval_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
 fn backend_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
     match rest {
         ["define", name, command, prompt] => {
-            crate::::backend::define(store, name, command, prompt)?;
+            crate::console_orchestrator::backend::define(store, name, command, prompt)?;
             Ok(format!("defined {name}\n"))
         }
-        [] | ["list"] => Ok(crate::::backend::names(store)
+        [] | ["list"] => Ok(crate::console_orchestrator::backend::names(store)
             .iter()
             .map(|name| format!("{name}\n"))
             .collect()),
-        ["show", name] => match crate::::backend::command(store, name) {
+        ["show", name] => match crate::console_orchestrator::backend::command(store, name) {
             Some(command) => Ok(format!("{command}\n")),
             None => Err(Error::new(
                 "orchestrator.not-found",
                 format!("no backend {name}"),
             )),
         },
-        ["argv", name, prompt @ ..] => match crate::::backend::argv(store, name, &prompt.join(" ")) {
+        ["argv", name, prompt @ ..] => match crate::console_orchestrator::backend::argv(store, name, &prompt.join(" ")) {
             Some(words) => Ok(format!("{}\n", words.join(" "))),
             None => Err(Error::new(
                 "orchestrator.not-found",
@@ -304,7 +304,7 @@ fn harness_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
     match rest {
         ["run", name, prompt @ ..] => {
             let (key, turn) =
-                crate::::harness::run(store, &state_root(), name, &prompt.join(" "))?;
+                crate::console_orchestrator::harness::run(store, &state_root(), name, &prompt.join(" "))?;
             let mut out = turn.out;
             if !turn.err.is_empty() {
                 out.push_str(&turn.err);
@@ -312,11 +312,11 @@ fn harness_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
             out.push_str(&format!("turn {key} exit {}\n", turn.exit));
             Ok(out)
         }
-        [] | ["turns"] => Ok(crate::::harness::turns(store)
+        [] | ["turns"] => Ok(crate::console_orchestrator::harness::turns(store)
             .iter()
             .map(|key| format!("{key}\n"))
             .collect()),
-        ["show", key] => match crate::::harness::turn(store, key) {
+        ["show", key] => match crate::console_orchestrator::harness::turn(store, key) {
             Some(value) => Ok(format!("{}\n", runfile::data::json::json_to_text(value))),
             None => Err(Error::new(
                 "orchestrator.not-found",
@@ -335,15 +335,15 @@ fn budget_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
     match rest {
         ["open", name, cap] => {
             let cap = units(cap)?;
-            crate::::spend::open(store, name, cap)?;
+            crate::console_orchestrator::spend::open(store, name, cap)?;
             Ok(format!("opened {name} with {cap}\n"))
         }
         ["charge", name, amount] => {
             let amount = units(amount)?;
-            let left = crate::::spend::charge(store, name, amount)?;
+            let left = crate::console_orchestrator::spend::charge(store, name, amount)?;
             Ok(format!("{left}\n"))
         }
-        ["left", name] => match crate::::spend::remaining(store, name) {
+        ["left", name] => match crate::console_orchestrator::spend::remaining(store, name) {
             Some(left) => Ok(format!("{left}\n")),
             None => Err(Error::new(
                 "orchestrator.not-found",
@@ -352,14 +352,14 @@ fn budget_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
         },
         ["over", name] => Ok(format!(
             "{}\n",
-            if crate::::spend::over(store, name) {
+            if crate::console_orchestrator::spend::over(store, name) {
                 "yes"
             } else {
                 "no"
             }
         )),
         [] | ["list"] => Ok(store
-            .all(crate::::spend::BUDGET)
+            .all(crate::console_orchestrator::spend::BUDGET)
             .iter()
             .map(|(name, record)| {
                 let cap = record
@@ -386,17 +386,17 @@ fn budget_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
 fn route_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
     match rest {
         ["set", role, backend] => {
-            crate::::spend::route(store, role, backend)?;
+            crate::console_orchestrator::spend::route(store, role, backend)?;
             Ok(format!("{role} -> {backend}\n"))
         }
-        ["show", role] | ["resolve", role] => Ok(match crate::::spend::resolve(store, role) {
+        ["show", role] | ["resolve", role] => Ok(match crate::console_orchestrator::spend::resolve(store, role) {
             Some(backend) => format!("{backend}\n"),
             None => Err(Error::new(
                 "orchestrator.not-found",
                 format!("no route for {role}"),
             ))?,
         }),
-        [] | ["list"] => Ok(crate::::spend::routes(store)
+        [] | ["list"] => Ok(crate::console_orchestrator::spend::routes(store)
             .iter()
             .map(|(role, backend)| format!("{role} -> {backend}\n"))
             .collect()),
@@ -439,10 +439,10 @@ fn loop_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
                     format!("{cap} is not a round count"),
                 )
             })?;
-            crate::::r#loop::start(store, name, rounds)?;
+            crate::console_orchestrator::r#loop::start(store, name, rounds)?;
             Ok(format!("started {name} with {rounds} rounds\n"))
         }
-        ["next", name] => Ok(match crate::::r#loop::next(store, name)? {
+        ["next", name] => Ok(match crate::console_orchestrator::r#loop::next(store, name)? {
             true => String::from("run\n"),
             false => String::from("stop\n"),
         }),
@@ -453,10 +453,10 @@ fn loop_command(store: &mut dyn Store, rest: &[&str]) -> Result<String> {
             } else {
                 joined.as_str()
             };
-            crate::::r#loop::finish(store, name, reason)?;
+            crate::console_orchestrator::r#loop::finish(store, name, reason)?;
             Ok(format!("stopped {name}: {reason}\n"))
         }
-        ["reason", name] => Ok(match crate::::r#loop::reason(store, name) {
+        ["reason", name] => Ok(match crate::console_orchestrator::r#loop::reason(store, name) {
             Some(reason) => format!("{reason}\n"),
             None => String::from("running\n"),
         }),
@@ -501,7 +501,7 @@ fn tools_command(rest: &[&str]) -> Result<String> {
     match rest {
         ["find", need @ ..] => {
             let need = need.join(" ");
-            let found = crate::::discover::find(&need);
+            let found = crate::console_orchestrator::discover::find(&need);
             if found.is_empty() {
                 return Ok(format!("nothing matches {need}\n"));
             }
@@ -521,7 +521,7 @@ fn tools_command(rest: &[&str]) -> Result<String> {
 fn kill_command(rest: &[&str]) -> Result<String> {
     let root = state_root();
     match rest {
-        [] | ["status"] => Ok(match crate::::kill::is_set(&root) {
+        [] | ["status"] => Ok(match crate::console_orchestrator::kill::is_set(&root) {
             Some(reason) => format!("stopped: {reason}\n"),
             None => String::from("running\n"),
         }),
@@ -531,12 +531,12 @@ fn kill_command(rest: &[&str]) -> Result<String> {
             } else {
                 reason.join(" ")
             };
-            crate::::kill::set(&root, &reason)
+            crate::console_orchestrator::kill::set(&root, &reason)
                 .map_err(|e| Error::new("orchestrator.kill", format!("cannot set the kill switch: {e}")))?;
             Ok(format!("stopped: {reason}\n"))
         }
         ["clear"] => {
-            crate::::kill::clear(&root)
+            crate::console_orchestrator::kill::clear(&root)
                 .map_err(|e| Error::new("orchestrator.kill", format!("cannot clear the kill switch: {e}")))?;
             Ok(String::from("running\n"))
         }

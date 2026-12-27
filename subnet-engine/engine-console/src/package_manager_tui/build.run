@@ -88,5 +88,5 @@ pub fn stop(child: &Child) {
     let _ = Command::new("sh").args(["-c", cmd.as_str()]).status();
 }
 
-pub use crate::_tui::::entry::pkg_read_model::plain;
+pub use crate::package_manager::entry::pkg_read_model::plain;
 code end

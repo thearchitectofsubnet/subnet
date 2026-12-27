@@ -8,10 +8,10 @@ paragraph end
 code start
 file: table.rs
 //! `tui table`: navigable rows from the data list.
-use crate::_tui::keys::KeyPress;
-use crate::_tui::session::Session;
-use crate::_tui::widget::{Caps, Effect, ListState, TuiWidget, WidgetState};
-use crate::_tui::_protocol::{Record, Span, Value};
+use crate::package_manager::keys::KeyPress;
+use crate::package_manager::session::Session;
+use crate::package_manager::widget::{Caps, Effect, ListState, TuiWidget, WidgetState};
+use crate::console_protocol::{Record, Span, Value};
 use ratatui::Frame;
 use ratatui::layout::{Constraint, Rect};
 use ratatui::widgets::{Cell, Row, Table, TableState};
@@ -193,7 +193,7 @@ impl TuiWidget for TableWidget {
     }
 
     fn describe(&self, rec: &mut Record, span: Span) {
-        rec.insert("columns", crate::_tui::app::string_list(&self.columns, span));
+        rec.insert("columns", crate::package_manager::app::string_list(&self.columns, span));
         rec.insert("capture_keys", Value::bool(self.capture_keys, span));
         rec.insert("multi", Value::bool(self.multi, span));
         rec.insert("index", Value::bool(self.index, span));
@@ -346,7 +346,7 @@ impl TuiWidget for TableWidget {
         let span = Span::unknown();
         rec.insert(
             "resolved_columns",
-            crate::_tui::app::string_list(&session.columns_for(id), span),
+            crate::package_manager::app::string_list(&session.columns_for(id), span),
         );
         rec.insert("rows", Value::int(session.rows(id).len() as i64, span));
     }

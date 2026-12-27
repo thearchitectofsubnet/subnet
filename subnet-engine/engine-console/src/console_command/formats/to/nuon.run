@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/formats/to/nuon.rs lives here a
 paragraph end
 code start
 file: nuon.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct ToNuon;
@@ -97,15 +97,15 @@ impl Command for ToNuon {
             });
         }
         let style = if raw {
-            crate::_command::_nuon::ToStyle::Raw
+            crate::console_nuon::ToStyle::Raw
         } else if let Some(t) = call.get_flag(engine_state, stack, "tabs")? {
-            crate::_command::_nuon::ToStyle::Tabs(t)
+            crate::console_nuon::ToStyle::Tabs(t)
         } else if let Some(i) = call.get_flag(engine_state, stack, "indent")? {
-            crate::_command::_nuon::ToStyle::Spaces(i)
+            crate::console_nuon::ToStyle::Spaces(i)
         } else if pretty {
-            crate::_command::_nuon::ToStyle::Spaces(2)
+            crate::console_nuon::ToStyle::Spaces(2)
         } else {
-            crate::_command::_nuon::ToStyle::Default
+            crate::console_nuon::ToStyle::Default
         };
 
         let span = call.head;
@@ -116,7 +116,7 @@ impl Command for ToNuon {
 
         let value = input.into_value(span)?;
 
-        let config = crate::_command::_nuon::ToNuonConfig::default()
+        let config = crate::console_nuon::ToNuonConfig::default()
             .style(style)
             .span(Some(span))
             .serialize_types(serialize_types)
@@ -124,7 +124,7 @@ impl Command for ToNuon {
             .list_of_records(list_of_records)
             .use_commas(!no_commas);
 
-        match crate::_command::_nuon::to_nuon(engine_state, &value, config) {
+        match crate::console_nuon::to_nuon(engine_state, &value, config) {
             Ok(serde_nuon_string) => Ok(Value::string(serde_nuon_string, span)
                 .into_pipeline_data_with_metadata(Some(metadata))),
             Err(error) => {

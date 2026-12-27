@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/platform/clip/clipboard/error_m
 paragraph end
 code start
 file: error_mapper.rs
-use crate::_command::_protocol::{ShellError, shell_error::generic::GenericError};
+use crate::console_protocol::{ShellError, shell_error::generic::GenericError};
 
 pub(crate) fn map_arboard_err_to_shell(err: arboard::Error) -> ShellError {
     ShellError::Generic(GenericError::new_internal(

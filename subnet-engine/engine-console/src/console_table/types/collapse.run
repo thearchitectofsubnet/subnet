@@ -8,11 +8,11 @@ paragraph end
 code start
 file: collapse.rs
 use nu_ansi_term::Style;
-use crate::_table::_color_config::StyleComputer;
-use crate::_table::_protocol::{Config, Value};
-use crate::_table::_utils::SharedCow;
+use crate::console_color_config::StyleComputer;
+use crate::console_protocol::{Config, Value};
+use crate::console_utils::SharedCow;
 
-use crate::_table::{
+use crate::console_table::{
     StringResult, TableOpts, UnstructuredTable,
     common::{get_index_style, load_theme, shell_value_to_string_clean},
 };

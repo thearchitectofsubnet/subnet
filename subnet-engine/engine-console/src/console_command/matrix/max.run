@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/matrix/max.rs lives here as .ru
 paragraph end
 code start
 file: max.rs
-use crate::_command::matrix::MatrixValue;
+use crate::console_command::matrix::MatrixValue;
 use ndarray::Axis;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixMax;
@@ -58,7 +58,7 @@ impl Command for MatrixMax {
                 let axis = axis as usize;
                 if axis >= matrix.array.ndim() {
                     return Err(ShellError::Generic(
-                        crate::_command::_protocol::shell_error::generic::GenericError::new(
+                        crate::console_protocol::shell_error::generic::GenericError::new(
                             "Invalid axis",
                             format!(
                                 "axis {} is out of bounds for a {}-dimensional array",

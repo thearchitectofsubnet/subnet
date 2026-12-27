@@ -19,7 +19,7 @@ file: menu_float.rs
 //!
 //! Without zellij nothing is launched and the shell keeps its in-shell overlay.
 
-use crate::_screen::menu::MenuEntry;
+use crate::console_screen::menu::MenuEntry;
 use std::path::{Path, PathBuf};
 
 /// The picker binary: fzf-tui, built and installed on its own.

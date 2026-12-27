@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/slice.rs lives here as 
 paragraph end
 code start
 file: slice.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::IntRange;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::IntRange;
 use std::ops::Bound;
 
 #[derive(Clone)]

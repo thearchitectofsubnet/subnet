@@ -8,7 +8,7 @@ paragraph end
 code start
 file: hashable_value.rs
 use chrono::{DateTime, FixedOffset};
-use crate::_command::_protocol::{Filesize, ShellError, Span, Value};
+use crate::console_protocol::{Filesize, ShellError, Span, Value};
 use std::hash::{Hash, Hasher};
 
 /// A subset of [`Value`], which is hashable.

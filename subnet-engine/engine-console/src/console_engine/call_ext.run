@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_engine/call_ext.rs lives here as .run o
 paragraph end
 code start
 file: call_ext.rs
-use crate::_engine::eval_expression;
-use crate::_engine::named_flags::flag_type_accepts_nothing;
-use crate::_engine::_protocol::{
+use crate::console_engine::eval_expression;
+use crate::console_engine::named_flags::flag_type_accepts_nothing;
+use crate::console_protocol::{
     FromValue, ShellError, Span, Value, ast,
     debugger::WithoutDebug,
     engine::{self, EngineState, Stack, StateWorkingSet},

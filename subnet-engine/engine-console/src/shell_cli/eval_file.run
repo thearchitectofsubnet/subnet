@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/shell_cli/eval_file.rs lives here as .run only 
 paragraph end
 code start
 file: eval_file.rs
-use crate::::util::{eval_parsed_block_source, eval_source, print_pipeline, report_parse_warnings};
+use crate::shell_cli::util::{eval_parsed_block_source, eval_source, print_pipeline, report_parse_warnings};
 use log::{info, trace};
-use crate::::_engine::{eval_block, exit::kill_jobs_and_exit};
-use crate::::_parser::{is_parser_keyword, parse};
+use crate::console_engine::{eval_block, exit::kill_jobs_and_exit};
+use crate::console_parser::{is_parser_keyword, parse};
 use _path::absolute_with;
-use crate::::_protocol::{
+use crate::console_protocol::{
     PipelineData, ShellError, Span, Value,
     ast::Expr,
     debugger::WithoutDebug,

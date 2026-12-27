@@ -8,8 +8,8 @@ paragraph end
 code start
 file: span.rs
 //! [`Span`] to point to sections of source code and the [`Spanned`] wrapper type
-use crate::_protocol::shell_error::generic::GenericError;
-use crate::_protocol::{FromValue, IntoValue, ShellError, Signals, SpanId, Type, Value, record};
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{FromValue, IntoValue, ShellError, Signals, SpanId, Type, Value, record};
 use miette::SourceSpan;
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
@@ -129,7 +129,7 @@ pub trait IntoSpanned: Sized {
     /// # Example
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::{Span, IntoSpanned};
+    /// # use crate::console_protocol::{Span, IntoSpanned};
     /// # let span = Span::test_data();
     /// let spanned = "Hello, world!".into_spanned(span);
     /// assert_eq!("Hello, world!", spanned.item);
@@ -468,7 +468,7 @@ impl From<Span> for SourceSpan {
 ///
 /// This trait might be removed later, since the old [`Spanned<std::io::Error>`] to
 /// [`ShellError`] conversion was replaced by
-/// [`IoError`](crate::_protocol::shell_error::io::IoError).
+/// [`IoError`](crate::console_protocol::shell_error::io::IoError).
 pub trait ErrSpan {
     type Result;
 

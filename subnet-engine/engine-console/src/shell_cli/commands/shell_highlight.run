@@ -9,9 +9,9 @@ code start
 file: shell_highlight.rs
 use std::sync::Arc;
 
-use crate::::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
-use crate::::syntax_highlight::highlight_syntax;
+use crate::shell_cli::syntax_highlight::highlight_syntax;
 
 #[derive(Clone)]
 pub struct NuHighlight;

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_def.rs lives here as .run 
 paragraph end
 code start
 file: parse_def.rs
-use crate::_parser::{
+use crate::console_parser::{
     known_external::{KnownExternal, StructuredOutput},
     lite_parser::LiteCommand,
     parse_captures_compile::discover_closure_captures,
@@ -22,7 +22,7 @@ use crate::_parser::{
 };
 
 use itertools::Itertools;
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     CommandWideCompleter, CustomExample, DeclId, FromValue, ParseError, PositionalArg, Signature,
     Span, Spanned, SyntaxShape, Type, Value,
     ast::{AttributeBlock, Call, Expr, Expression, Pipeline},
@@ -943,7 +943,7 @@ fn handle_special_attributes(
             "example" => match CustomExample::from_value(value) {
                 Ok(example) => examples.push(example),
                 Err(_) => {
-                    let e = crate::_parser::_protocol::ShellError::Generic(
+                    let e = crate::console_protocol::ShellError::Generic(
                         GenericError::new(
                             "nu::shell::invalid_example",
                             "Value couldn't be converted to an example",
@@ -959,7 +959,7 @@ fn handle_special_attributes(
                     search_terms.append(&mut terms);
                 }
                 Err(_) => {
-                    let e = crate::_parser::_protocol::ShellError::Generic(
+                    let e = crate::console_protocol::ShellError::Generic(
                         GenericError::new(
                             "nu::shell::invalid_search_terms",
                             "Value couldn't be converted to search-terms",
@@ -975,7 +975,7 @@ fn handle_special_attributes(
                     category.push_str(&term);
                 }
                 Err(_) => {
-                    let e = crate::_parser::_protocol::ShellError::Generic(
+                    let e = crate::console_protocol::ShellError::Generic(
                         GenericError::new(
                             "nu::shell::invalid_category",
                             "Value couldn't be converted to category",
@@ -995,7 +995,7 @@ fn handle_special_attributes(
                     }
                 }
                 Err(_) => {
-                    let e = crate::_parser::_protocol::ShellError::Generic(
+                    let e = crate::console_protocol::ShellError::Generic(
                         GenericError::new(
                             "nu::shell::invalid_completer",
                             "Value couldn't be converted to a completer",
@@ -1013,11 +1013,11 @@ fn handle_special_attributes(
                 val_span,
             )),
             "complete external" => match value {
-                crate::_parser::_protocol::Value::Nothing { .. } => {
+                crate::console_protocol::Value::Nothing { .. } => {
                     signature.complete = Some(CommandWideCompleter::External);
                 }
                 _ => {
-                    let e = crate::_parser::_protocol::ShellError::Generic(
+                    let e = crate::console_protocol::ShellError::Generic(
                         GenericError::new(
                             "nu::shell::invalid_completer",
                             "This attribute shouldn't return anything",

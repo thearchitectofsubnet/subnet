@@ -28,7 +28,7 @@ use super::ai_apply::{apply_manifest, prove};
 use super::ai_backend::{AiBackend, default_backend};
 use super::ai_draft::{draft, extract_manifest, manifest_deliveries, manifest_name, package_name};
 use super::ai_github::GithubTarget;
-use crate::::install::apply::default_state_dir;
+use crate::package_manager::install::apply::default_state_dir;
 
 /// How many apply attempts one `runpm ai <url>` makes.
 pub const MAX_ATTEMPTS: usize = 3;

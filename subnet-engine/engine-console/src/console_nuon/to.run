@@ -8,9 +8,9 @@ paragraph end
 code start
 file: to.rs
 use core::fmt::Write;
-use crate::_nuon::_engine::get_columns;
-use crate::_nuon::_protocol::{Range, ShellError, Span, Value, engine::EngineState};
-use crate::_nuon::_utils::{ObviousFloat, as_raw_string, escape_quote_string, needs_quoting};
+use crate::console_engine::get_columns;
+use crate::console_protocol::{Range, ShellError, Span, Value, engine::EngineState};
+use crate::console_utils::{ObviousFloat, as_raw_string, escape_quote_string, needs_quoting};
 use unicode_width::UnicodeWidthStr;
 
 /// Configuration for converting Nushell [`Value`] to NUON data.
@@ -139,7 +139,7 @@ pub enum ToStyle {
 ///
 /// # Example
 /// ```ignore
-/// use crate::_nuon::_nuon::{to_nuon, ToNuonConfig, ToStyle};
+/// use crate::console_nuon::{to_nuon, ToNuonConfig, ToStyle};
 ///
 /// let config = ToNuonConfig::default()
 ///     .style(ToStyle::Spaces(2))

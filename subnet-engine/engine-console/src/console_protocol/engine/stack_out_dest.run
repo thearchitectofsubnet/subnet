@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/stack_out_dest.rs lives
 paragraph end
 code start
 file: stack_out_dest.rs
-use crate::_protocol::{OutDest, engine::Stack};
+use crate::console_protocol::{OutDest, engine::Stack};
 use std::{
     fs::File,
     mem,
@@ -314,7 +314,7 @@ impl Drop for StackCallArgGuard<'_> {
 ///
 /// Unlike [`StackIoGuard`] / [`StackCollectValueGuard`] (which borrow a stack), this type
 /// **owns** the [`Stack`]. That matches how custom-command evaluation works: the callee
-/// stack is built with [`Stack::gather_captures`](crate::_protocol::engine::Stack::gather_captures) as an
+/// stack is built with [`Stack::gather_captures`](crate::console_protocol::engine::Stack::gather_captures) as an
 /// owned value, then wrapped here for the duration of `eval_block`.
 ///
 /// Derefs to [`Stack`] so existing evaluation code can treat it as a mutable stack.

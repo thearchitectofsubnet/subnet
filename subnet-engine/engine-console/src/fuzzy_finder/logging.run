@@ -10,7 +10,7 @@ file: logging.rs
 use anyhow::Result;
 use tracing_subscriber::{EnvFilter, fmt, prelude::*};
 
-use crate::::config::get_data_dir;
+use crate::fuzzy_finder::config::get_data_dir;
 
 pub fn init() -> Result<()> {
     let directory = get_data_dir();

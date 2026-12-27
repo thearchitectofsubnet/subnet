@@ -14,8 +14,8 @@ use std::{fs, path};
 
 use glob::Pattern;
 
-use crate::::db::{Database, Dir, Epoch};
-use crate::::util::{self, MONTH};
+use crate::shell_jump::db::{Database, Dir, Epoch};
+use crate::shell_jump::util::{self, MONTH};
 
 pub struct Stream<'a> {
     db: &'a mut Database,

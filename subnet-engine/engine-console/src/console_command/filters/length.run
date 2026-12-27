@@ -8,8 +8,8 @@ paragraph end
 code start
 file: length.rs
 #[cfg(feature = "_command__sqlite")]
-use crate::_command::database::QueryPlan;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::database::QueryPlan;
+use crate::console_engine::command_prelude::*;
 use std::io::Read;
 
 #[derive(Clone)]
@@ -24,7 +24,7 @@ impl Command for Length {
         "Count the number of items in an input list, rows in a table, or bytes in binary data."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("length")
             .input_output_types(vec![
                 (Type::List(Box::new(Type::Any)), Type::Int),

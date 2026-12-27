@@ -22,5 +22,5 @@ pub mod yaml;
 extern crate _test_support;
 
 #[cfg(test)]
-use crate::_heavy_utils::_test_support::harness::main;
+use crate::console_test_support::harness::main;
 code end

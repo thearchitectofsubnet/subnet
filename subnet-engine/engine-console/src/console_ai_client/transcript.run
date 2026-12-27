@@ -20,11 +20,11 @@ file: transcript.rs
 //! [`Transcript::record_permission`]. Until then the request is kept with no
 //! decision.
 
-use crate::_ai_client::acp::{
+use crate::console_ai_client::acp::{
     PermissionOption, PermissionRequest, PlanEntry, SessionUpdate, TokenUsage, ToolCall,
     ToolCallUpdate,
 };
-use crate::_ai_client::client::Event;
+use crate::console_ai_client::client::Event;
 
 /// One tool call, followed from its start to its last update.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -457,7 +457,7 @@ fn one_line(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::_ai_client::acp::ContentChunk;
+    use crate::console_ai_client::acp::ContentChunk;
     use serde_json::json;
     fn chunk(text: &str) -> ContentChunk {
         ContentChunk {
@@ -543,7 +543,7 @@ mod tests {
         let mut transcript = Transcript::new();
         transcript.begin_prompt("say hi");
         transcript.apply(&update(SessionUpdate::MessageChunk(chunk("hi"))));
-        transcript.apply(&Event::PromptFinished(crate::_ai_client::acp::PromptResult {
+        transcript.apply(&Event::PromptFinished(crate::console_ai_client::acp::PromptResult {
             stop_reason: "end_turn".to_string(),
             usage: None,
         }));

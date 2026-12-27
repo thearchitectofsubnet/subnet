@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/console_command/conversions/into/datetime.rs li
 paragraph end
 code start
 file: datetime.rs
-use crate::_command::{generate_date_formats_list, generate_strftime_list, parse_date_from_string};
+use crate::console_command::{generate_date_formats_list, generate_strftime_list, parse_date_from_string};
 use chrono::{
     DateTime, Datelike, FixedOffset, Local, NaiveDate, NaiveDateTime, NaiveTime, Offset, TimeZone,
     Timelike, Utc,
 };
 use chrono_tz::TZ_VARIANTS;
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
 use std::{ops::Deref, sync::LazyLock};
 
 const HOUR: i32 = 60 * 60;
@@ -478,7 +478,7 @@ fn action(input: &Value, args: &Arguments, head: Span) -> Value {
                     }
                     None => Value::error(
                         ShellError::DatetimeParseError {
-                            msg: input.to_abbreviated_string(&crate::_command::_protocol::Config::default()),
+                            msg: input.to_abbreviated_string(&crate::console_protocol::Config::default()),
                             span: *span,
                         },
                         *span,
@@ -491,7 +491,7 @@ fn action(input: &Value, args: &Arguments, head: Span) -> Value {
                     }
                     None => Value::error(
                         ShellError::DatetimeParseError {
-                            msg: input.to_abbreviated_string(&crate::_command::_protocol::Config::default()),
+                            msg: input.to_abbreviated_string(&crate::console_protocol::Config::default()),
                             span: *span,
                         },
                         *span,
@@ -535,7 +535,7 @@ fn action(input: &Value, args: &Arguments, head: Span) -> Value {
                                 None => Value::error(
                                     ShellError::DatetimeParseError {
                                         msg: input
-                                            .to_abbreviated_string(&crate::_command::_protocol::Config::default()),
+                                            .to_abbreviated_string(&crate::console_protocol::Config::default()),
                                         span: *span,
                                     },
                                     *span,
@@ -548,7 +548,7 @@ fn action(input: &Value, args: &Arguments, head: Span) -> Value {
                                 None => Value::error(
                                     ShellError::DatetimeParseError {
                                         msg: input
-                                            .to_abbreviated_string(&crate::_command::_protocol::Config::default()),
+                                            .to_abbreviated_string(&crate::console_protocol::Config::default()),
                                         span: *span,
                                     },
                                     *span,

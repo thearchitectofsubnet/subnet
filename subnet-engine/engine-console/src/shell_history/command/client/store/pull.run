@@ -64,7 +64,7 @@ impl Pull {
             let key: [u8; 32] = load_key(settings)?.into();
             sync::check_encryption_key(&client, &remote_index, &key)
                 .await
-                .map_err(crate::::print_error::format_sync_error)?;
+                .map_err(crate::shell_history::print_error::format_sync_error)?;
         }
 
         let operations = sync::operations(diff, &store).await?;
@@ -96,7 +96,7 @@ impl Pull {
 
         println!("Downloaded {} records", downloaded.len());
 
-        crate::::sync::build(settings, &store, db, Some(&downloaded)).await?;
+        crate::shell_history::sync::build(settings, &store, db, Some(&downloaded)).await?;
 
         Ok(())
     }

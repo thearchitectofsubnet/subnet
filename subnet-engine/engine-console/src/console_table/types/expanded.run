@@ -9,11 +9,11 @@ code start
 file: expanded.rs
 use std::{cmp::max, sync::Arc};
 
-use crate::_table::_color_config::{Alignment, StyleComputer, TextStyle};
-use crate::_table::_engine::column::get_columns;
-use crate::_table::_protocol::{Config, Record, ShellError, Span, Value};
+use crate::console_color_config::{Alignment, StyleComputer, TextStyle};
+use crate::console_engine::column::get_columns;
+use crate::console_protocol::{Config, Record, ShellError, Span, Value};
 
-use crate::_table::{
+use crate::console_table::{
     NuTable, StringResult, TableOpts, TableOutput, TableTheme,
     common::{
         INDEX_COLUMN_NAME, NuText, check_value, configure_table_with_theme, error_sign,

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_alias.rs lives here as .ru
 paragraph end
 code start
 file: parse_alias.rs
-use crate::_parser::{
+use crate::console_parser::{
     is_math_expression_like,
     lex::{TokenContents, lex},
     lite_parser::LiteCommand,
@@ -20,13 +20,13 @@ use crate::_parser::{
     },
 };
 
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     Alias, ParseError, Span,
     ast::{Argument, Expr, Expression, Pipeline},
     engine::StateWorkingSet,
 };
 
-use crate::_parser::ALIASABLE_PARSER_KEYWORDS;
+use crate::console_parser::ALIASABLE_PARSER_KEYWORDS;
 
 /// Find the first `|` or redirection (`o>`, `e>|`, ...) at the top level of an alias's expansion.
 ///

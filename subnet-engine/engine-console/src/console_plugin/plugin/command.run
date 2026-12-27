@@ -7,17 +7,17 @@ subnet-engine/engine-console/src/console_plugin/plugin/command.rs lives here as 
 paragraph end
 code start
 file: command.rs
-use crate::_plugin::_protocol::{
+use crate::console_protocol::{
     DynamicSuggestion, Example, IntoSpanned, LabeledError, PipelineData, PluginExample,
     PluginSignature, ShellError, Signature, Value, engine::ArgType,
 };
 
-use crate::_plugin::{DynamicCompletionCall, EngineInterface, EvaluatedCall, Plugin};
+use crate::console_plugin::{DynamicCompletionCall, EngineInterface, EvaluatedCall, Plugin};
 
 /// The API for a Nushell plugin command
 ///
 /// This is the trait that Nushell plugin commands must implement. The methods defined on
-/// `PluginCommand` are invoked by [`serve_plugin`](crate::_plugin::serve_plugin) during plugin registration
+/// `PluginCommand` are invoked by [`serve_plugin`](crate::console_plugin::serve_plugin) during plugin registration
 /// and execution.
 ///
 /// The plugin command must be able to be safely shared between threads, so that multiple
@@ -30,8 +30,8 @@ use crate::_plugin::{DynamicCompletionCall, EngineInterface, EvaluatedCall, Plug
 /// # Examples
 /// Basic usage:
 /// ```
-/// # use crate::_plugin::_plugin::*;
-/// # use crate::_plugin::_protocol::{LabeledError, PipelineData, Signals, Signature, Type, Value};
+/// # use crate::console_plugin::plugin::*;
+/// # use crate::console_protocol::{LabeledError, PipelineData, Signals, Signature, Type, Value};
 /// struct LowercasePlugin;
 /// struct Lowercase;
 ///
@@ -140,7 +140,7 @@ pub trait PluginCommand: Sync {
     /// Perform the actual behavior of the plugin command.
     ///
     /// The behavior of the plugin is defined by the implementation of this method. When Nushell
-    /// invoked the plugin [`serve_plugin`](crate::_plugin::serve_plugin) will call this method and print the
+    /// invoked the plugin [`serve_plugin`](crate::console_plugin::serve_plugin) will call this method and print the
     /// serialized returned value or error to stdout, which Nushell will interpret.
     ///
     /// `engine` provides an interface back to the Nushell engine. See [`EngineInterface`] docs for
@@ -191,7 +191,7 @@ pub trait PluginCommand: Sync {
         engine: &EngineInterface,
         call: DynamicCompletionCall,
         arg_type: ArgType,
-        _experimental: crate::_plugin::_protocol::engine::ExperimentalMarker,
+        _experimental: crate::console_protocol::engine::ExperimentalMarker,
     ) -> Option<Vec<DynamicSuggestion>> {
         None
     }
@@ -209,8 +209,8 @@ pub trait PluginCommand: Sync {
 /// # Examples
 /// Basic usage:
 /// ```
-/// # use crate::_plugin::_plugin::*;
-/// # use crate::_plugin::_protocol::{LabeledError, Signature, Type, Value};
+/// # use crate::console_plugin::plugin::*;
+/// # use crate::console_protocol::{LabeledError, Signature, Type, Value};
 /// struct HelloPlugin;
 /// struct Hello;
 ///
@@ -313,7 +313,7 @@ pub trait SimplePluginCommand: Sync {
     /// Perform the actual behavior of the plugin command.
     ///
     /// The behavior of the plugin is defined by the implementation of this method. When Nushell
-    /// invoked the plugin [`serve_plugin`](crate::_plugin::serve_plugin) will call this method and print the
+    /// invoked the plugin [`serve_plugin`](crate::console_plugin::serve_plugin) will call this method and print the
     /// serialized returned value or error to stdout, which Nushell will interpret.
     ///
     /// `engine` provides an interface back to the Nushell engine. See [`EngineInterface`] docs for
@@ -349,7 +349,7 @@ pub trait SimplePluginCommand: Sync {
         engine: &EngineInterface,
         call: DynamicCompletionCall,
         arg_type: ArgType,
-        _experimental: crate::_plugin::_protocol::engine::ExperimentalMarker,
+        _experimental: crate::console_protocol::engine::ExperimentalMarker,
     ) -> Option<Vec<DynamicSuggestion>> {
         None
     }
@@ -411,7 +411,7 @@ where
         engine: &EngineInterface,
         call: DynamicCompletionCall,
         arg_type: ArgType,
-        experimental: crate::_plugin::_protocol::engine::ExperimentalMarker,
+        experimental: crate::console_protocol::engine::ExperimentalMarker,
     ) -> Option<Vec<DynamicSuggestion>> {
         <Self as SimplePluginCommand>::get_dynamic_completion(
             self,

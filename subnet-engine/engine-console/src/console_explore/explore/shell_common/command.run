@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_explore/explore/shell_common/command.rs
 paragraph end
 code start
 file: command.rs
-use crate::_explore::_engine::eval_block;
-use crate::_explore::_parser::parse;
-use crate::_explore::_protocol::{
+use crate::console_engine::eval_block;
+use crate::console_parser::parse;
+use crate::console_protocol::{
     OutDest, PipelineData, ShellError, Value,
     debugger::WithoutDebug,
     engine::{EngineState, Redirection, Stack, StateWorkingSet},

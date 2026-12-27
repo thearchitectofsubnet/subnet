@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/conversions/fill.rs lives here 
 paragraph end
 code start
 file: fill.rs
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
 
-use crate::_command::_protocol::FromValue;
+use crate::console_protocol::FromValue;
 use print_positions::print_positions;
 
 #[derive(Clone)]
@@ -65,7 +65,7 @@ impl Command for Fill {
         "Fill and align text in columns."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("fill")
             .input_output_types(vec![
                 (Type::Int, Type::String),
@@ -171,7 +171,7 @@ impl Command for Fill {
         stack: &mut Stack,
         call: &Call,
         input: PipelineData,
-    ) -> Result<crate::_command::_protocol::PipelineData, crate::_command::_protocol::ShellError> {
+    ) -> Result<crate::console_protocol::PipelineData, crate::console_protocol::ShellError> {
         fill(engine_state, stack, call, input)
     }
 }
@@ -181,7 +181,7 @@ fn fill(
     stack: &mut Stack,
     call: &Call,
     input: PipelineData,
-) -> Result<crate::_command::_protocol::PipelineData, crate::_command::_protocol::ShellError> {
+) -> Result<crate::console_protocol::PipelineData, crate::console_protocol::ShellError> {
     let width_arg: Option<usize> = call.get_flag(engine_state, stack, "width")?;
     let alignment = call
         .get_flag::<FillAlignment>(engine_state, stack, "alignment")?

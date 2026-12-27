@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/closure.rs lives here a
 paragraph end
 code start
 file: closure.rs
-use crate::_protocol::{BlockId, HASH_ITEM_LIMIT, ShellError, Span, Value, VarId, engine::EngineState};
+use crate::console_protocol::{BlockId, HASH_ITEM_LIMIT, ShellError, Span, Value, VarId, engine::EngineState};
 use serde::{Deserialize, Serialize};
 use std::{
     borrow::Cow,

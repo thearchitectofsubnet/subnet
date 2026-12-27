@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/parser_path.rs lives here as .
 paragraph end
 code start
 file: parser_path.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     FileId,
     engine::{StateWorkingSet, VirtualPath},
 };

@@ -8,7 +8,7 @@ paragraph end
 code start
 file: gradient.rs
 use nu_ansi_term::{Color, Rgb, Style};
-use crate::_cmd_extra::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use std::fmt::Write;
 
 const GRADIENT_ATLAST: [Rgb; 3] = [
@@ -365,7 +365,7 @@ fn named_gradients_list_text(head: Span) -> Value {
                 build_gradient_text("Nushell Gradient", Some(GradientSpec::Named(palette)), None);
 
             Value::record(
-                crate::_cmd_extra::_protocol::record! {
+                crate::console_protocol::record! {
                     "name" => Value::string(name.to_string(), head),
                     "text" => Value::string(sample, head),
                 },

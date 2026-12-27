@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_plugin_core/interface/test_util.rs live
 paragraph end
 code start
 file: test_util.rs
-use crate::_plugin_core::_protocol::ShellError;
+use crate::console_protocol::ShellError;
 use std::{
     collections::VecDeque,
     sync::{Arc, Mutex},
 };
 
-use crate::_plugin_core::{PluginRead, PluginWrite};
+use crate::console_plugin_core::{PluginRead, PluginWrite};
 
 const FAILED: &str = "failed to lock TestCase";
 

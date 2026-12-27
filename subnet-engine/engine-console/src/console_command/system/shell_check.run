@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/system/shell_check.rs lives her
 paragraph end
 code start
 file: shell_check.rs
-use crate::_command::_engine::{command_prelude::*, find_in_dirs_env, get_dirs_var_from_call};
-use crate::_command::_parser::{parse, parse_module_block, parse_module_file_or_dir, unescape_unquote_string};
-use crate::_command::_protocol::{
+use crate::console_engine::{command_prelude::*, find_in_dirs_env, get_dirs_var_from_call};
+use crate::console_parser::{parse, parse_module_block, parse_module_file_or_dir, unescape_unquote_string};
+use crate::console_protocol::{
     engine::{FileStack, StateWorkingSet},
     report_parse_error,
     shell_error::generic::GenericError,

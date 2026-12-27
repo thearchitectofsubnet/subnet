@@ -21,7 +21,7 @@ file: zsh.rs
 use super::completers::Dynamic;
 use super::completers::{self, Shared};
 use super::spec::{CommandSpec, Completions, FlagSpec, is_command_word, spec_at};
-use crate::_command::_protocol::SyntaxShape;
+use crate::console_protocol::SyntaxShape;
 
 /// Reads the specs of `tool` from its zsh completion function, starting at the subcommand
 /// `path` (empty for the tool itself).

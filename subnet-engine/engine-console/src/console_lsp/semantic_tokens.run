@@ -11,13 +11,13 @@ use std::sync::Arc;
 
 use lsp_textdocument::FullTextDocument;
 use lsp_types::{SemanticToken, SemanticTokens, SemanticTokensParams};
-use crate::_lsp::_protocol::{
+use crate::console_protocol::{
     Span,
     ast::{Block, Expr, Expression, Traverse},
     engine::StateWorkingSet,
 };
 
-use crate::_lsp::{LanguageServer, span_to_range};
+use crate::console_lsp::{LanguageServer, span_to_range};
 
 /// Important to keep spans in increasing order,
 /// since `SemanticToken`s are created by relative positions

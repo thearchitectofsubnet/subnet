@@ -9,7 +9,7 @@ code start
 file: prompt_state.rs
 use std::sync::{Arc, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard};
 
-use crate::_protocol::JobId;
+use crate::console_protocol::JobId;
 
 /// Wakes the active interactive line editor and asks it to repaint the prompt in
 /// place, without disturbing the line currently being edited.

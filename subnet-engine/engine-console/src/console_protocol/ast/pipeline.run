@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/ast/pipeline.rs lives here as 
 paragraph end
 code start
 file: pipeline.rs
-use crate::_protocol::{OutDest, Span, VarId, ast::Expression, engine::StateWorkingSet};
+use crate::console_protocol::{OutDest, Span, VarId, ast::Expression, engine::StateWorkingSet};
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;
 

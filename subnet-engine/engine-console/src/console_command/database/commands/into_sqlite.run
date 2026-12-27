@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_command/database/commands/into_sqlite.r
 paragraph end
 code start
 file: into_sqlite.rs
-use crate::_command::{
+use crate::console_command::{
     MEMORY_DB,
     database::values::sqlite::{OpenedConnection, open_sqlite_db, values_to_sql},
 };
 use itertools::Itertools;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Signals, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Signals, shell_error::generic::GenericError};
 use std::{borrow::Cow, path::Path};
 
 pub const DEFAULT_TABLE_NAME: &str = "main";
@@ -114,7 +114,7 @@ impl Table {
         table_name: Option<Spanned<String>>,
         engine_state: &EngineState,
         stack: &Stack,
-    ) -> Result<Self, crate::_command::_protocol::ShellError> {
+    ) -> Result<Self, crate::console_protocol::ShellError> {
         let table_name = table_name
             .map(|table_name| table_name.item)
             .unwrap_or_else(|| DEFAULT_TABLE_NAME.to_string());
@@ -146,7 +146,7 @@ impl Table {
     fn try_init(
         &mut self,
         record: &Record,
-    ) -> Result<rusqlite::Transaction<'_>, crate::_command::_protocol::ShellError> {
+    ) -> Result<rusqlite::Transaction<'_>, crate::console_protocol::ShellError> {
         let first_row_null = record.values().any(Value::is_nothing);
         let columns = get_columns_with_sqlite_types(record, self.span)?;
 

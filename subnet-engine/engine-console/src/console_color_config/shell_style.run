@@ -8,7 +8,7 @@ paragraph end
 code start
 file: shell_style.rs
 use nu_ansi_term::{Color, Style};
-use crate::_color_config::_protocol::{IntoValue, Record, ShellError, Span, Value, shell_error::generic::GenericError};
+use crate::console_protocol::{IntoValue, Record, ShellError, Span, Value, shell_error::generic::GenericError};
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize, Serialize, PartialEq, Eq, Debug)]
@@ -19,7 +19,7 @@ pub struct NuStyle {
 }
 
 impl IntoValue for NuStyle {
-    fn into_value(self, span: Span) -> crate::_color_config::_protocol::Value {
+    fn into_value(self, span: Span) -> crate::console_protocol::Value {
         if self.bg.is_none() && self.attr.is_none() {
             // Simplify common case of foreground-only or default styles
             return self

@@ -14,8 +14,8 @@ use std::path::PathBuf;
 
 use anyhow::{Context, Result};
 
-use crate::::db::Dir;
-use crate::::import::{ImportError, Importer, z};
+use crate::shell_jump::db::Dir;
+use crate::shell_jump::import::{ImportError, Importer, z};
 
 #[derive(clap::Args, Clone, Debug)]
 pub(crate) struct Fasd {}

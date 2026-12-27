@@ -9,8 +9,8 @@ code start
 file: search.rs
 use super::state::{GrepSearchContext, stream_grep};
 use fff_search::GrepMode;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::Range;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::Range;
 use std::ops::Bound;
 
 #[derive(Clone)]

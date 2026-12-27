@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_color_config/shape_color.rs lives here 
 paragraph end
 code start
 file: shape_color.rs
-use crate::_color_config::{color_config::lookup_ansi_color_style, color_record_to_nustyle};
+use crate::console_color_config::{color_config::lookup_ansi_color_style, color_record_to_nustyle};
 use nu_ansi_term::Style;
-use crate::_color_config::_protocol::{Config, Value, default_color_config};
+use crate::console_protocol::{Config, Value, default_color_config};
 use std::{collections::HashMap, sync::LazyLock};
 
 /// Default `color_config` map — same source as `Config::default().color_config`
-/// (`crate::_color_config::_protocol::default_color_config`).
+/// (`crate::console_protocol::default_color_config`).
 fn default_color_map() -> &'static HashMap<String, Value> {
     static MAP: LazyLock<HashMap<String, Value>> = LazyLock::new(default_color_config);
     &MAP

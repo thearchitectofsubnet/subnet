@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/math/math_.rs lives here as .ru
 paragraph end
 code start
 file: math_.rs
-use crate::_command::_engine::{command_prelude::*, get_full_help};
+use crate::console_engine::{command_prelude::*, get_full_help};
 
 #[derive(Clone)]
 pub struct MathCommand;

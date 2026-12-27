@@ -11,7 +11,7 @@ file: spec.rs
 //! `extern` definitions.
 
 use super::completers::{self, Completers, Dynamic};
-use crate::_command::_protocol::SyntaxShape;
+use crate::console_protocol::SyntaxShape;
 use std::{collections::HashMap, fmt::Write};
 
 /// One command or subcommand of the tool, such as `git` or `git remote add`.

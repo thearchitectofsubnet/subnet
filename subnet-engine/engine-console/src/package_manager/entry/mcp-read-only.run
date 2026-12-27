@@ -25,8 +25,8 @@ file: mcp-read-only.rs
 use std::error::Error;
 use std::io::{self, BufRead, Write};
 
-use crate::::entry::cli::{command_json, parse_args};
-use crate::::entry::mcp_tools::{Json, parse_json, write_json};
+use crate::package_manager::entry::cli::{command_json, parse_args};
+use crate::package_manager::entry::mcp_tools::{Json, parse_json, write_json};
 
 // ---------------------------------------------------------------------------
 // The tool table. Data, not code: the list a client sees is the list here.

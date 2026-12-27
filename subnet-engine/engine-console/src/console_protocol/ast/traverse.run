@@ -9,7 +9,7 @@ code start
 file: traverse.rs
 use std::ops::ControlFlow;
 
-use crate::_protocol::engine::StateWorkingSet;
+use crate::console_protocol::engine::StateWorkingSet;
 
 use super::{
     Block, Expr, Expression, ListItem, MatchPattern, Pattern, PipelineRedirection, RecordItem,

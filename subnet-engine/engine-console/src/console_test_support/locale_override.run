@@ -11,14 +11,14 @@ file: locale_override.rs
 
 use std::sync::Mutex;
 
-use crate::_test_support::_utils::locale::LOCALE_OVERRIDE_ENV_VAR;
+use crate::console_utils::locale::LOCALE_OVERRIDE_ENV_VAR;
 
 static LOCALE_OVERRIDE_MUTEX: Mutex<()> = Mutex::new(());
 
 /// Run a closure in a fake locale environment.
 ///
 /// Before the closure is executed, an environment variable whose name is
-/// defined in `crate::_test_support::_utils::locale::LOCALE_OVERRIDE_ENV_VAR` is set to the value
+/// defined in `crate::console_utils::locale::LOCALE_OVERRIDE_ENV_VAR` is set to the value
 /// provided by `locale_string`. When the closure is done, the previous value is
 /// restored.
 ///

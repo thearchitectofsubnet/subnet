@@ -12,7 +12,7 @@ file: timetravel.rs
 //! thread — they move the cursor and re-serve rebuilt history.
 
 use super::{Session, THREAD_ID};
-use crate::_dap::dap::types::{ContinueResponse, DapEvent};
+use crate::console_dap::dap::types::{ContinueResponse, DapEvent};
 
 impl Session {
     pub(super) fn on_step_back(&mut self, seq: i64, cmd: &str) {
@@ -75,7 +75,7 @@ impl Session {
                 let cache = state.cache.lock().clone();
 
                 if let Some(entry) = entry {
-                    session.history_snapshot = crate::_dap::variables::build_history_snapshot(
+                    session.history_snapshot = crate::console_dap::variables::build_history_snapshot(
                         &entry,
                         baseline.as_ref(),
                         nu.as_ref(),

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_def.rs li
 paragraph end
 code start
 file: export_def.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_protocol::engine::CommandType;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::CommandType;
 
 #[derive(Clone)]
 pub struct ExportDef;
@@ -22,7 +22,7 @@ impl Command for ExportDef {
         "Define a custom command and export it from a module."
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("export def")
             .input_output_types(vec![(Type::Nothing, Type::Nothing)])
             .required("def_name", SyntaxShape::String, "Command name to define.")

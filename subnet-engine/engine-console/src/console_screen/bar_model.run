@@ -14,8 +14,8 @@ file: bar_model.rs
 //! save, date), a place (bottom, top, left, right, sides, hidden), a style
 //! (docked or floating), an optional tab strip and an optional name prompt.
 
-use crate::_screen::keymap::{self, Keymap};
-use crate::_screen::menu;
+use crate::console_screen::keymap::{self, Keymap};
+use crate::console_screen::menu;
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
@@ -417,7 +417,7 @@ impl BarModel {
     /// The keys menu as plain text rows, built from the keymap.
     fn menu_rows(&self, keymap: &Keymap, width: usize) -> Vec<String> {
         let inner = width.saturating_sub(4).max(1);
-        let data = crate::_screen::menu_shell::shell_menu(keymap, &self.layer, &self.pending, inner);
+        let data = crate::console_screen::menu_shell::shell_menu(keymap, &self.layer, &self.pending, inner);
         let mut out: Vec<String> = Vec::new();
         for section in &data.sections {
             match section {
@@ -829,7 +829,7 @@ fn put_line(buf: &mut Buffer, area: Rect, x: u16, y: u16, line: &str, style: Sty
                 y,
                 right,
                 Style::default()
-                    .fg(crate::_screen::theme::error())
+                    .fg(crate::console_screen::theme::error())
                     .add_modifier(Modifier::BOLD),
             );
         }
@@ -850,8 +850,8 @@ fn put_lines(buf: &mut Buffer, area: Rect, x: u16, y: u16, lines: &[String], sty
 impl Widget for BarWidget<'_> {
     fn render(self, area: Rect, buf: &mut Buffer) {
         let plan = self.plan;
-        let text = Style::default().fg(crate::_screen::theme::text());
-        let quiet = Style::default().fg(crate::_screen::theme::dim());
+        let text = Style::default().fg(crate::console_screen::theme::text());
+        let quiet = Style::default().fg(crate::console_screen::theme::dim());
         let top_height = (plan.top.len() as u16).min(area.height);
         put_lines(buf, area, area.x, area.y, &plan.top, text);
         let bottom_height = (plan.bottom.len() as u16).min(area.height);

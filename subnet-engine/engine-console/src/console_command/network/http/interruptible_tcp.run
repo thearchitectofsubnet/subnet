@@ -41,7 +41,7 @@ use std::time::Duration;
 #[cfg(windows)]
 use std::os::windows::io::AsRawSocket;
 
-use crate::_command::_protocol::HandlerGuard;
+use crate::console_protocol::HandlerGuard;
 use ureq::Error;
 use ureq::unversioned::transport::{
     Buffers, ConnectionDetails, Connector, Either, LazyBuffers, NextTimeout, Transport,
@@ -287,7 +287,7 @@ fn maybe_update_timeout(
 /// The `AtomicBool` ensures exactly one close across handler and transport drop.
 #[cfg(windows)]
 pub(crate) fn register_close_handler(
-    handlers: &crate::_command::_protocol::Handlers,
+    handlers: &crate::console_protocol::Handlers,
     raw_socket: std::os::windows::io::RawSocket,
     closed: &Arc<AtomicBool>,
 ) -> Option<HandlerGuard> {
@@ -295,7 +295,7 @@ pub(crate) fn register_close_handler(
     let raw = raw_socket as usize;
     handlers
         .register(Box::new(move |action| {
-            if matches!(action, crate::_command::_protocol::SignalAction::Interrupt)
+            if matches!(action, crate::console_protocol::SignalAction::Interrupt)
                 && !closed.swap(true, Ordering::AcqRel)
             {
                 // SAFETY: We close the socket exactly once (swap ensures this).
@@ -314,7 +314,7 @@ pub(crate) fn register_close_handler(
 ///
 /// On Unix, the handler calls `shutdown()` via a cloned handle.
 /// On Windows, the handler calls `closesocket()` on the original socket handle.
-pub fn make_on_connect(handlers: &crate::_command::_protocol::Handlers) -> OnConnect {
+pub fn make_on_connect(handlers: &crate::console_protocol::Handlers) -> OnConnect {
     let handlers = handlers.clone();
     Arc::new(move |stream: &TcpStream| {
         let closed = Arc::new(AtomicBool::new(false));
@@ -324,7 +324,7 @@ pub fn make_on_connect(handlers: &crate::_command::_protocol::Handlers) -> OnCon
             let clone = stream.try_clone().ok()?;
             handlers
                 .register(Box::new(move |action| {
-                    if matches!(action, crate::_command::_protocol::SignalAction::Interrupt) {
+                    if matches!(action, crate::console_protocol::SignalAction::Interrupt) {
                         let _ = clone.shutdown(Shutdown::Both);
                     }
                 }))

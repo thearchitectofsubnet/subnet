@@ -11,10 +11,10 @@ file: pattern.rs
 
 use std::cmp::Reverse;
 
-use crate::_nucleo_matcher::{chars, Matcher, Utf32Str};
+use crate::shell_history_nucleo_matcher::{chars, Matcher, Utf32Str};
 
 
-use crate::_nucleo_matcher::Utf32String;
+use crate::shell_history_nucleo_matcher::Utf32String;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 #[non_exhaustive]
@@ -56,31 +56,31 @@ pub enum AtomKind {
     /// special syntax is used. There is no negated fuzzy matching (too
     /// many false positives).
     ///
-    /// See also [`Matcher::fuzzy_match`](crate::_nucleo_matcher::Matcher::fuzzy_match).
+    /// See also [`Matcher::fuzzy_match`](crate::shell_history_nucleo_matcher::Matcher::fuzzy_match).
     Fuzzy,
     /// The needle must match a contiguous sequence of haystack characters
     /// without gaps.  This atom kind is parsed from the following syntax:
     /// `'foo` and `!foo` (negated).
     ///
-    /// See also [`Matcher::substring_match`](crate::_nucleo_matcher::Matcher::substring_match).
+    /// See also [`Matcher::substring_match`](crate::shell_history_nucleo_matcher::Matcher::substring_match).
     Substring,
     /// The needle must match all leading haystack characters without gaps or
     /// prefix. This atom kind is parsed from the following syntax: `^foo` and
     /// `!^foo` (negated).
     ///
-    /// See also [`Matcher::prefix_match`](crate::_nucleo_matcher::Matcher::prefix_match).
+    /// See also [`Matcher::prefix_match`](crate::shell_history_nucleo_matcher::Matcher::prefix_match).
     Prefix,
     /// The needle must match all trailing haystack characters without gaps or
     /// postfix. This atom kind is parsed from the following syntax: `foo$` and
     /// `!foo$` (negated).
     ///
-    /// See also [`Matcher::postfix_match`](crate::_nucleo_matcher::Matcher::postfix_match).
+    /// See also [`Matcher::postfix_match`](crate::shell_history_nucleo_matcher::Matcher::postfix_match).
     Postfix,
     /// The needle must match all haystack characters without gaps or prefix.
     /// This atom kind is parsed from the following syntax: `^foo$` and `!^foo$`
     /// (negated).
     ///
-    /// See also [`Matcher::exact_match`](crate::_nucleo_matcher::Matcher::exact_match).
+    /// See also [`Matcher::exact_match`](crate::shell_history_nucleo_matcher::Matcher::exact_match).
     Exact,
 }
 
@@ -419,7 +419,7 @@ fn pattern_atoms(pattern: &str) -> impl Iterator<Item = &str> + '_ {
 }
 
 #[derive(Debug, Default)]
-/// A text pattern made up of (potentially multiple) [atoms](crate::_nucleo_matcher::pattern::Atom).
+/// A text pattern made up of (potentially multiple) [atoms](crate::shell_history_nucleo_matcher::pattern::Atom).
 #[non_exhaustive]
 pub struct Pattern {
     /// The individual pattern (words) in this pattern

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/results.rs lives here as .r
 paragraph end
 code start
 file: results.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::entry::Entry,
     config::ui::{BorderType, Padding},
     event::Key,

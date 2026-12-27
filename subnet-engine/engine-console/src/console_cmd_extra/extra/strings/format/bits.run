@@ -10,11 +10,11 @@ file: bits.rs
 use std::fmt::Write;
 use std::io::{self, Read, Write as IoWrite};
 
-use crate::_cmd_extra::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_cmd_extra::_engine::command_prelude::*;
+use crate::console_cmd_extra::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
 
-use crate::_cmd_extra::_heavy_utils::endian::Endian;
-use crate::_cmd_extra::_protocol::{Signals, shell_error::io::IoError};
+use crate::console_heavy_utils::endian::Endian;
+use crate::console_protocol::{Signals, shell_error::io::IoError};
 use num_traits::ToPrimitive;
 
 struct Arguments {

@@ -26,10 +26,10 @@ file: eval_scratch.rs
 //! stream-valued variables show their placeholder, and the prompt commands are
 //! stubbed out (see [`stub_prompts`]).
 
-use crate::_dap::_protocol::ast::Block;
-use crate::_dap::_protocol::debugger::WithoutDebug;
-use crate::_dap::_protocol::engine::{EngineState, Stack, StateWorkingSet};
-use crate::_dap::_protocol::{PipelineData, Signals, Span, Type, Value, VarId};
+use crate::console_protocol::ast::Block;
+use crate::console_protocol::debugger::WithoutDebug;
+use crate::console_protocol::engine::{EngineState, Stack, StateWorkingSet};
+use crate::console_protocol::{PipelineData, Signals, Span, Type, Value, VarId};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
@@ -93,7 +93,7 @@ fn stub_prompts(mut engine: EngineState) -> Result<EngineState, String> {
 
     let mut working_set = StateWorkingSet::new(&engine);
     for name in ["input", "input list", "input listen"] {
-        working_set.add_decl(Box::new(crate::_dap::print_cmd::DapInputUnsupported {
+        working_set.add_decl(Box::new(crate::console_dap::print_cmd::DapInputUnsupported {
             name,
             reason: REASON,
             help: HELP,
@@ -116,7 +116,7 @@ impl Scratch {
         let block = self.block_for(expr)?;
         let mut stack = self.bind(vars);
 
-        let exec = crate::_dap::_engine::eval_block::<WithoutDebug>(
+        let exec = crate::console_engine::eval_block::<WithoutDebug>(
             &self.engine,
             &mut stack,
             &block,
@@ -171,7 +171,7 @@ impl Scratch {
         }
 
         let mut working_set = StateWorkingSet::new(&self.engine);
-        let block = crate::_dap::_parser::parse(&mut working_set, None, expr.as_bytes(), false);
+        let block = crate::console_parser::parse(&mut working_set, None, expr.as_bytes(), false);
 
         // Bail before merging, so a broken condition re-evaluated on every
         // hit leaves nothing behind.

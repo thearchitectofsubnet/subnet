@@ -9,13 +9,13 @@ code start
 file: fuzzy_optimal.rs
 use std::cmp::max;
 
-use crate::_nucleo_matcher::chars::{Char, CharClass};
-use crate::_nucleo_matcher::matrix::{MatcherDataView, MatrixCell, ScoreCell};
-use crate::_nucleo_matcher::score::{
+use crate::shell_history_nucleo_matcher::chars::{Char, CharClass};
+use crate::shell_history_nucleo_matcher::matrix::{MatcherDataView, MatrixCell, ScoreCell};
+use crate::shell_history_nucleo_matcher::score::{
     BONUS_BOUNDARY, BONUS_CONSECUTIVE, BONUS_FIRST_CHAR_MULTIPLIER, MAX_PREFIX_BONUS,
     PENALTY_GAP_EXTENSION, PENALTY_GAP_START, PREFIX_BONUS_SCALE, SCORE_MATCH,
 };
-use crate::_nucleo_matcher::{Config, Matcher};
+use crate::shell_history_nucleo_matcher::{Config, Matcher};
 
 impl Matcher {
     pub(crate) fn fuzzy_match_optimal<const INDICES: bool, H: Char + PartialEq<N>, N: Char>(

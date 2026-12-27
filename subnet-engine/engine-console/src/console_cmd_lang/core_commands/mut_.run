@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/mut_.rs lives he
 paragraph end
 code start
 file: mut_.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_protocol::engine::CommandType;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::CommandType;
 
 #[derive(Clone)]
 pub struct Mut;
@@ -22,7 +22,7 @@ impl Command for Mut {
         "Create a mutable variable and give it a value."
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("mut")
             .input_output_types(vec![(Type::Any, Type::Nothing)])
             .allow_variants_without_examples(true)

@@ -28,11 +28,11 @@ For almost all usecases the [`pattern`] API should be used instead of calling
 the matcher methods directly. [`Pattern::parse`](pattern::Pattern::parse) will
 construct a single Atom (a single match operation) for each word. The pattern
 can contain special characters to control what kind of match is performed (see
-[`AtomKind`](crate::_nucleo_matcher::pattern::AtomKind)).
+[`AtomKind`](crate::shell_history_nucleo_matcher::pattern::AtomKind)).
 
 ```
-# use crate::_nucleo_matcher::_nucleo_matcher::{Matcher, Config};
-# use crate::_nucleo_matcher::_nucleo_matcher::pattern::{Pattern, Normalization, CaseMatching};
+# use crate::shell_history_nucleo_matcher::{Matcher, Config};
+# use crate::shell_history_nucleo_matcher::pattern::{Pattern, Normalization, CaseMatching};
 let paths = ["foo/bar", "bar/foo", "foobar"];
 let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
 let matches = Pattern::parse("foo bar", CaseMatching::Ignore, Normalization::Smart).match_list(paths, &mut matcher);
@@ -45,8 +45,8 @@ If the pattern should be matched literally (without this special parsing)
 [`Pattern::new`](pattern::Pattern::new) can be used instead.
 
 ```
-# use crate::_nucleo_matcher::_nucleo_matcher::{Matcher, Config};
-# use crate::_nucleo_matcher::_nucleo_matcher::pattern::{Pattern, CaseMatching, AtomKind, Normalization};
+# use crate::shell_history_nucleo_matcher::{Matcher, Config};
+# use crate::shell_history_nucleo_matcher::pattern::{Pattern, CaseMatching, AtomKind, Normalization};
 let paths = ["foo/bar", "bar/foo", "foobar"];
 let mut matcher = Matcher::new(Config::DEFAULT.match_paths());
 let matches = Pattern::new("foo bar", CaseMatching::Ignore, Normalization::Smart, AtomKind::Fuzzy).match_list(paths, &mut matcher);
@@ -60,7 +60,7 @@ Word segmentation is performed automatically on any unescaped character for whic
 This is relevant, for instance, with non-english keyboard input.
 
 ```
-# use crate::_nucleo_matcher::_nucleo_matcher::pattern::{Atom, Pattern, Normalization, CaseMatching};
+# use crate::shell_history_nucleo_matcher::pattern::{Atom, Pattern, Normalization, CaseMatching};
 assert_eq!(
     // double-width 'Ideographic Space', i.e. `'\u{3000}'`
     Pattern::parse("ほげ　ふが", CaseMatching::Smart, Normalization::Smart).atoms,
@@ -74,8 +74,8 @@ assert_eq!(
 If word segmentation is also not desired, a single `Atom` can be constructed directly.
 
 ```
-# use crate::_nucleo_matcher::_nucleo_matcher::{Matcher, Config};
-# use crate::_nucleo_matcher::_nucleo_matcher::pattern::{Pattern, Atom, CaseMatching, Normalization, AtomKind};
+# use crate::shell_history_nucleo_matcher::{Matcher, Config};
+# use crate::shell_history_nucleo_matcher::pattern::{Pattern, Atom, CaseMatching, Normalization, AtomKind};
 let paths = ["foobar", "foo bar"];
 let mut matcher = Matcher::new(Config::DEFAULT);
 let matches = Atom::new("foo bar", CaseMatching::Ignore, Normalization::Smart, AtomKind::Fuzzy, false).match_list(paths, &mut matcher);
@@ -105,11 +105,11 @@ mod score;
 mod utf32_str;
 
 
-pub use crate::_nucleo_matcher::config::Config;
-pub use crate::_nucleo_matcher::utf32_str::{Utf32Str, Utf32String};
+pub use crate::shell_history_nucleo_matcher::config::Config;
+pub use crate::shell_history_nucleo_matcher::utf32_str::{Utf32Str, Utf32String};
 
-use crate::_nucleo_matcher::chars::{AsciiChar, Char};
-use crate::_nucleo_matcher::matrix::MatrixSlab;
+use crate::shell_history_nucleo_matcher::chars::{AsciiChar, Char};
+use crate::shell_history_nucleo_matcher::matrix::MatrixSlab;
 
 /// A matcher engine that can execute (fuzzy) matches.
 ///
@@ -204,10 +204,10 @@ impl Matcher {
     ///
     /// This functions has `O(mn)` time complexity for short inputs.
     /// To avoid slowdowns it automatically falls back to
-    /// [greedy matching](crate::_nucleo_matcher::Matcher::fuzzy_match_greedy) for large
+    /// [greedy matching](crate::shell_history_nucleo_matcher::Matcher::fuzzy_match_greedy) for large
     /// needles and haystacks.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn fuzzy_match(&mut self, haystack: Utf32Str<'_>, needle: Utf32Str<'_>) -> Option<u16> {
         assert!(haystack.len() <= u32::MAX as usize);
         self.fuzzy_matcher_impl::<false>(haystack, needle, &mut Vec::new())
@@ -218,10 +218,10 @@ impl Matcher {
     ///
     /// This functions has `O(mn)` time complexity for short inputs. To
     /// avoid slowdowns it automatically falls back to
-    /// [greedy matching](crate::_nucleo_matcher::Matcher::fuzzy_match_greedy) for large needles
+    /// [greedy matching](crate::shell_history_nucleo_matcher::Matcher::fuzzy_match_greedy) for large needles
     /// and haystacks
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn fuzzy_indices(
         &mut self,
         haystack: Utf32Str<'_>,
@@ -338,10 +338,10 @@ impl Matcher {
     /// Greedly find a fuzzy match in the `haystack`.
     ///
     /// This functions has `O(n)` time complexity but may provide unintutive (non-optimal)
-    /// indices and scores. Usually [fuzzy_match](crate::_nucleo_matcher::Matcher::fuzzy_match) should
+    /// indices and scores. Usually [fuzzy_match](crate::shell_history_nucleo_matcher::Matcher::fuzzy_match) should
     /// be preferred.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn fuzzy_match_greedy(
         &mut self,
         haystack: Utf32Str<'_>,
@@ -354,10 +354,10 @@ impl Matcher {
     /// Greedly find a fuzzy match in the `haystack` and compute its indices.
     ///
     /// This functions has `O(n)` time complexity but may provide unintuitive (non-optimal)
-    /// indices and scores. Usually [fuzzy_indices](crate::_nucleo_matcher::Matcher::fuzzy_indices) should
+    /// indices and scores. Usually [fuzzy_indices](crate::shell_history_nucleo_matcher::Matcher::fuzzy_indices) should
     /// be preferred.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn fuzzy_indices_greedy(
         &mut self,
         haystack: Utf32Str<'_>,
@@ -441,7 +441,7 @@ impl Matcher {
     /// be significantly accelerated using prefilters so it's usually very fast
     /// in practice.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn substring_match(
         &mut self,
         haystack: Utf32Str<'_>,
@@ -457,7 +457,7 @@ impl Matcher {
     /// be significantly accelerated using prefilters so it's usually fast
     /// in practice.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn substring_indices(
         &mut self,
         haystack: Utf32Str<'_>,
@@ -534,7 +534,7 @@ impl Matcher {
     ///
     /// This functions has `O(n)` time complexity.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn exact_match(&mut self, haystack: Utf32Str<'_>, needle: Utf32Str<'_>) -> Option<u16> {
         if needle.is_empty() {
             return Some(0);
@@ -564,7 +564,7 @@ impl Matcher {
     ///
     /// This functions has `O(n)` time complexity.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn exact_indices(
         &mut self,
         haystack: Utf32Str<'_>,
@@ -599,7 +599,7 @@ impl Matcher {
     ///
     /// This functions has `O(n)` time complexity.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn prefix_match(&mut self, haystack: Utf32Str<'_>, needle: Utf32Str<'_>) -> Option<u16> {
         if needle.is_empty() {
             return Some(0);
@@ -625,7 +625,7 @@ impl Matcher {
     ///
     /// This functions has `O(n)` time complexity.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn prefix_indices(
         &mut self,
         haystack: Utf32Str<'_>,
@@ -656,7 +656,7 @@ impl Matcher {
     ///
     /// This functions has `O(n)` time complexity.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn postfix_match(&mut self, haystack: Utf32Str<'_>, needle: Utf32Str<'_>) -> Option<u16> {
         if needle.is_empty() {
             return Some(0);
@@ -682,7 +682,7 @@ impl Matcher {
     ///
     /// This functions has `O(n)` time complexity.
     ///
-    /// See the [matcher documentation](crate::_nucleo_matcher::Matcher) for more details.
+    /// See the [matcher documentation](crate::shell_history_nucleo_matcher::Matcher) for more details.
     pub fn postfix_indices(
         &mut self,
         haystack: Utf32Str<'_>,

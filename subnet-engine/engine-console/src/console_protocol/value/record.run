@@ -8,7 +8,7 @@ paragraph end
 code start
 file: record.rs
 //! Our insertion ordered map-type [`Record`]
-use crate::_protocol::{
+use crate::console_protocol::{
     CollectionColumns, CompareTypes, ShellError, Span, Type, TypeRelation, Value,
     casing::{CaseInsensitive, CaseSensitive, CaseSensitivity, Casing, WrapCased},
     value::HASH_ITEM_LIMIT,
@@ -42,7 +42,7 @@ impl Debug for Record {
 ///
 /// ```compile_fail,E0277
 /// fn requires_eq<T: Eq>() {}
-/// requires_eq::<crate::_protocol::_protocol::Record>();
+/// requires_eq::<crate::console_protocol::Record>();
 /// ```
 impl Hash for Record {
     /// Hashes the length, then the `HASH_ITEM_LIMIT` smallest keys with their values.
@@ -241,7 +241,7 @@ impl<'a> DynCasedRecord<&'a mut Record> {
     /// consuming the `DynCasedRecord` instance.
     ///
     /// ```
-    /// use crate::_protocol::_protocol::{record, record::{Record, DynCasedRecord}, Value, casing::Casing};
+    /// use crate::console_protocol::{record, record::{Record, DynCasedRecord}, Value, casing::Casing};
     ///
     /// let mut rec = record!{
     ///     "A" => Value::test_nothing(),
@@ -255,7 +255,7 @@ impl<'a> DynCasedRecord<&'a mut Record> {
     /// The following will fail to compile:
     ///
     /// ```compile_fail
-    /// # use crate::_protocol::_protocol::{record, record::{Record, DynCasedRecord}, Value, casing::Casing};
+    /// # use crate::console_protocol::{record, record::{Record, DynCasedRecord}, Value, casing::Casing};
     /// # let mut rec = record!{};
     /// # let mut cased_rec: DynCasedRecord<&mut Record> = rec.cased_mut(Casing::Insensitive);
     /// let a = cased_rec.get_mut("a");
@@ -277,7 +277,7 @@ impl<'a> DynCasedRecord<&'a mut Record> {
     /// to be called explicitly:
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::{record, record::{Record, DynCasedRecord}, Value, casing::Casing};
+    /// # use crate::console_protocol::{record, record::{Record, DynCasedRecord}, Value, casing::Casing};
     /// # let mut rec = record!{};
     /// # let mut cased_rec: DynCasedRecord<&mut Record> = rec.cased_mut(Casing::Insensitive);
     /// let a = cased_rec.reborrow_mut().get_mut("a");
@@ -421,7 +421,7 @@ impl Record {
     /// Remove elements in-place that do not satisfy `keep`
     ///
     /// ```rust
-    /// use crate::_protocol::_protocol::{record, Value};
+    /// use crate::console_protocol::{record, Value};
     ///
     /// let mut rec = record!(
     ///     "a" => Value::test_nothing(),
@@ -447,7 +447,7 @@ impl Record {
     /// This can for example be used to recursively prune nested records.
     ///
     /// ```rust
-    /// use crate::_protocol::_protocol::{record, Record, Value};
+    /// use crate::console_protocol::{record, Record, Value};
     ///
     /// fn remove_foo_recursively(val: &mut Value) {
     ///     if let Value::Record {val, ..} = val {
@@ -491,7 +491,7 @@ impl Record {
     /// `len > self.len()` will be ignored
     ///
     /// ```rust
-    /// use crate::_protocol::_protocol::{record, Value};
+    /// use crate::console_protocol::{record, Value};
     ///
     /// let mut rec = record!(
     ///     "a" => Value::test_nothing(),
@@ -547,7 +547,7 @@ impl Record {
     /// Elements not consumed from the iterator will be dropped
     ///
     /// ```rust
-    /// use crate::_protocol::_protocol::{record, Value};
+    /// use crate::console_protocol::{record, Value};
     ///
     /// let mut rec = record!(
     ///     "a" => Value::test_nothing(),
@@ -575,7 +575,7 @@ impl Record {
     /// Sort the record by its columns.
     ///
     /// ```rust
-    /// use crate::_protocol::_protocol::{record, Value};
+    /// use crate::console_protocol::{record, Value};
     ///
     /// let mut rec = record!(
     ///     "c" => Value::test_string("foo"),
@@ -682,7 +682,7 @@ impl<'de> Deserialize<'de> for Record {
     ///
     /// ```rust
     /// use serde_json::{from_str, Result};
-    /// use crate::_protocol::_protocol::{Record, Value, record};
+    /// use crate::console_protocol::{Record, Value, record};
     ///
     /// // A `Record` in json is a Record with a packed `Value`
     /// // The `Value` record has a single key indicating its type and the inner record describing

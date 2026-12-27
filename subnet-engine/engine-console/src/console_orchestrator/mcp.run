@@ -22,9 +22,9 @@ use std::io::{BufRead, Write};
 
 use runfile::data::json::{json_object, json_to_text, parse_json, JsonObject, JsonValue};
 
-use crate::::error::{Error, Result};
-use crate::::state_root;
-use crate::::store::Store;
+use crate::console_orchestrator::error::{Error, Result};
+use crate::console_orchestrator::state_root;
+use crate::console_orchestrator::store::Store;
 
 /// One tool this server offers: its name, what it does, and the JSON schema
 /// of its arguments.
@@ -124,7 +124,7 @@ pub fn serve() -> Result<()> {
                 id,
                 json_object(vec![(String::from("tools"), tools_json())]),
             )),
-            "tools/call" => Some(match crate::::store::open(&state_root::state_root()) {
+            "tools/call" => Some(match crate::console_orchestrator::store::open(&state_root::state_root()) {
                 Ok(mut store) => call(id, &mut *store, request.as_object()),
                 Err(error) => failure(id, -32603, &error.to_string()),
             }),
@@ -150,13 +150,13 @@ fn call(id: JsonValue, store: &mut dyn Store, params: Option<&JsonObject>) -> Js
         .and_then(|a| a.as_object())
         .unwrap_or(&empty_args);
     let outcome: Result<String> = match name {
-        "orchestrator_send" => crate::::bus::send(
+        "orchestrator_send" => crate::console_orchestrator::bus::send(
             store,
             arg(args, "from"),
             arg(args, "to"),
             arg(args, "text"),
         ),
-        "orchestrator_inbox" => Ok(crate::::bus::inbox(store, arg(args, "handle"))
+        "orchestrator_inbox" => Ok(crate::console_orchestrator::bus::inbox(store, arg(args, "handle"))
             .iter()
             .map(|(key, message)| format!("{key} {}\n", field(message, "text")))
             .collect()),
@@ -203,7 +203,7 @@ fn call(id: JsonValue, store: &mut dyn Store, params: Option<&JsonObject>) -> Js
 /// The approval tool: request, allow, deny, state or list.
 fn approval(args: &JsonObject, store: &mut dyn Store) -> Result<String> {
     match arg(args, "action") {
-        "request" => crate::::approval::request(
+        "request" => crate::console_orchestrator::approval::request(
             store,
             arg(args, "agent"),
             arg(args, "wanted"),
@@ -211,26 +211,26 @@ fn approval(args: &JsonObject, store: &mut dyn Store) -> Result<String> {
         ),
         "allow" | "deny" => {
             let key = arg(args, "key");
-            crate::::approval::decide(store, key, arg(args, "action") == "allow", arg(args, "by"))?;
+            crate::console_orchestrator::approval::decide(store, key, arg(args, "action") == "allow", arg(args, "by"))?;
             Ok(format!("{}{key}", arg(args, "action")))
         }
-        "state" => Ok(crate::::approval::state(store, arg(args, "key"))
+        "state" => Ok(crate::console_orchestrator::approval::state(store, arg(args, "key"))
             .unwrap_or("unknown")
             .to_string()),
-        _ => Ok(crate::::approval::pending(store).join(" ")),
+        _ => Ok(crate::console_orchestrator::approval::pending(store).join(" ")),
     }
 }
 
 /// The audit tool: add one entry, or check the chain.
 fn audit(args: &JsonObject, store: &mut dyn Store) -> Result<String> {
     match arg(args, "action") {
-        "add" => crate::::audit::append(
+        "add" => crate::console_orchestrator::audit::append(
             store,
             arg(args, "kind"),
             arg(args, "agent"),
             arg(args, "detail"),
         ),
-        _ => Ok(match crate::::audit::intact(store) {
+        _ => Ok(match crate::console_orchestrator::audit::intact(store) {
             true => String::from("intact"),
             false => String::from("broken"),
         }),

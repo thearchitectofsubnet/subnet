@@ -11,8 +11,8 @@ use std::{fs::File, sync::Arc};
 
 use _path::{dots::expand_ndots_safe, expand_path, expand_path_with, expand_tilde};
 #[cfg(feature = "_engine__os")]
-use crate::_engine::_protocol::{ByteStreamSource, process::check_exit_status_future};
-use crate::_engine::_protocol::{
+use crate::console_protocol::{ByteStreamSource, process::check_exit_status_future};
+use crate::console_protocol::{
     CompareTypes, DeclId, ENV_VARIABLE_ID, Flag, IntoPipelineData, IntoSpanned, LabeledError,
     ListStream, OutDest, PipelineData, PipelineExecutionData, PositionalArg, Range, Record, RegId,
     ShellError, Signals, Signature, Span, Spanned, Type, Value, VarId,
@@ -29,8 +29,8 @@ use crate::_engine::_protocol::{
     },
 };
 
-use crate::_engine::env::{is_automatic_env_var, var};
-use crate::_engine::{
+use crate::console_engine::env::{is_automatic_env_var, var};
+use crate::console_engine::{
     convert_env_vars, eval_block_with_early_return, named_flags::normalize_engine_arguments,
 };
 
@@ -698,7 +698,7 @@ fn eval_instruction<D: DebugContext>(
         } => {
             // Restore pipeline metadata for `$ans` (e.g. ls path_columns / colors on `.last`).
             // Truncation warning is deferred until after print so data is visible first.
-            let data = if *var_id == crate::_engine::_protocol::LAST_VARIABLE_ID {
+            let data = if *var_id == crate::console_protocol::LAST_VARIABLE_ID {
                 ctx.stack.defer_last_result_truncation_warning();
                 ctx.stack.last_result_pipeline_data(*span)
             } else if *preserve_origin {
@@ -724,7 +724,7 @@ fn eval_instruction<D: DebugContext>(
         Instruction::StoreVariable { var_id, src } => {
             let value = ctx.collect_reg(*src, *span)?;
             // Perform runtime type checking and conversion for variable assignment
-            if crate::_engine::_experimental::ENFORCE_RUNTIME_ANNOTATIONS.get() {
+            if crate::console_experimental::ENFORCE_RUNTIME_ANNOTATIONS.get() {
                 let variable = ctx.engine_state.get_var(*var_id);
                 let converted_value = check_assignment_type(value, &variable.ty, *span)?;
                 ctx.stack.add_var(*var_id, converted_value);
@@ -872,7 +872,7 @@ fn eval_instruction<D: DebugContext>(
         Instruction::CheckErrRedirected { src } => match ctx.borrow_reg(*src) {
             #[cfg(feature = "_engine__os")]
             PipelineData::ByteStream(stream, _)
-                if matches!(stream.source(), crate::_engine::_protocol::ByteStreamSource::Child(_)) =>
+                if matches!(stream.source(), crate::console_protocol::ByteStreamSource::Child(_)) =>
             {
                 Ok(Continue)
             }
@@ -1137,14 +1137,14 @@ fn eval_instruction<D: DebugContext>(
                 // record field named `last`.
                 let from_ans = data.body.metadata_ref().is_some_and(|m| {
                     m.custom
-                        .get(crate::_engine::_protocol::engine::Stack::ANS_LAST_RESULT_METADATA_KEY)
+                        .get(crate::console_protocol::engine::Stack::ANS_LAST_RESULT_METADATA_KEY)
                         .is_some()
                 });
                 let is_ans_last = from_ans
                     && path.members.len() == 1
                     && matches!(
                         &path.members[0],
-                        crate::_engine::_protocol::ast::PathMember::String { val, .. } if val == "last"
+                        crate::console_protocol::ast::PathMember::String { val, .. } if val == "last"
                     );
                 let src_meta = data.body.metadata_ref().cloned();
                 let value = data.body.follow_cell_path(&path.members, *span)?;
@@ -1152,7 +1152,7 @@ fn eval_instruction<D: DebugContext>(
                     // Drop the ans marker; keep path_columns / content_type for display.
                     src_meta.map(|mut m| {
                         m.custom
-                            .remove(crate::_engine::_protocol::engine::Stack::ANS_LAST_RESULT_METADATA_KEY);
+                            .remove(crate::console_protocol::engine::Stack::ANS_LAST_RESULT_METADATA_KEY);
                         m
                     })
                 } else {
@@ -1226,7 +1226,7 @@ fn eval_instruction<D: DebugContext>(
             let new_val = ctx.collect_reg(*new_value, *span)?;
             let path = ctx.take_reg(*cell_path);
             if let PipelineData::Value(Value::CellPath { val: path, .. }, _) = path.body {
-                let new_val = if crate::_engine::_experimental::ENFORCE_RUNTIME_ANNOTATIONS.get() {
+                let new_val = if crate::console_experimental::ENFORCE_RUNTIME_ANNOTATIONS.get() {
                     let variable = ctx.engine_state.get_var(*var_id);
                     let expected_ty = variable.ty.follow_cell_path(&path.members);
                     if let Some(expected_ty) = expected_ty {
@@ -1622,11 +1622,11 @@ fn eval_call<D: DebugContext>(
 }
 
 /// Evaluate a call to a command the way compiled code calls it. The call's arguments must be the
-/// last ones on `stack`, which is where [`CallBuilder`](crate::_engine::_protocol::ir::CallBuilder) puts them.
+/// last ones on `stack`, which is where [`CallBuilder`](crate::console_protocol::ir::CallBuilder) puts them.
 ///
 /// The input is type checked and record spreads become flags. A custom command binds its
 /// parameters and runs its block; any other command goes through
-/// [`Command::run`](crate::_engine::_protocol::engine::Command::run). Use this rather than calling `run` on a
+/// [`Command::run`](crate::console_protocol::engine::Command::run). Use this rather than calling `run` on a
 /// command found by name, like a `from <ext>` converter, because it may be a custom command.
 ///
 /// Call [`Call::leave`] afterwards to reset the argument stack, whether or not the command
@@ -1916,7 +1916,7 @@ fn gather_arguments(
                     // Dual-purpose `...$x`: a list before unfilled required positionals would
                     // leave them unbound (list items go only to rest).
                     if remaining_required > 0 && !always_spread {
-                        return Err(crate::_engine::named_flags::list_spread_before_required_error(
+                        return Err(crate::console_engine::named_flags::list_spread_before_required_error(
                             spread_span,
                         ));
                     }
@@ -1928,7 +1928,7 @@ fn gather_arguments(
                     // Same rule as list spreads: null rest-mode before required positionals
                     // would leave them unbound.
                     if remaining_required > 0 && !always_spread {
-                        return Err(crate::_engine::named_flags::list_spread_before_required_error(
+                        return Err(crate::console_engine::named_flags::list_spread_before_required_error(
                             spread_span,
                         ));
                     }
@@ -2143,7 +2143,7 @@ fn get_var(ctx: &mut EvalContext<'_>, var_id: VarId, span: Span) -> Result<Value
 
             Ok(Value::record(pairs.into_iter().collect(), span))
         }
-        id if id == crate::_engine::_protocol::LAST_VARIABLE_ID => {
+        id if id == crate::console_protocol::LAST_VARIABLE_ID => {
             // Truncation warning is deferred until after print (see evaluate_source).
             ctx.stack.defer_last_result_truncation_warning();
             ctx.stack.get_var(var_id, span)
@@ -2206,7 +2206,7 @@ fn collect(
     let span = data.span().unwrap_or(fallback_span);
     let metadata = data.take_metadata().and_then(|m| m.for_collect());
     #[cfg(feature = "_engine__os")]
-    if crate::_engine::_experimental::PIPE_FAIL.get() && !ignore_error {
+    if crate::console_experimental::PIPE_FAIL.get() && !ignore_error {
         check_exit_status_future(pipe.exit)?;
     }
     // A child stream without captured stdout carries no data: the external already wrote
@@ -2245,7 +2245,7 @@ fn show_failed_stderr(data: PipelineData, stderr: &OutDest) {
         let mut bytes = Vec::new();
         // The error is what reaches `catch`, so a failure to show stderr isn't reported.
         if std::io::Read::read_to_end(&mut pipe, &mut bytes).is_ok() {
-            let _ = crate::_engine::_protocol::write_to_out_dest(&bytes, stderr, child.span(), false, &signals);
+            let _ = crate::console_protocol::write_to_out_dest(&bytes, stderr, child.span(), false, &signals);
         }
     }
 }
@@ -2264,13 +2264,13 @@ fn try_collect(
     stderr: &OutDest,
 ) -> Result<PipelineData, ShellError> {
     if let PipelineData::ByteStream(stream, ..) = &mut pipe.body
-        && let crate::_engine::_protocol::ByteStreamSource::Child(child) = stream.source_mut()
+        && let crate::console_protocol::ByteStreamSource::Child(child) = stream.source_mut()
         && child.stderr.is_some()
     {
         // Read the pipes before waiting on the pipeline's exit statuses: a child that fills a
         // pipe nobody reads never exits.
         let mut checked = child.buffer_output();
-        if checked.is_ok() && crate::_engine::_experimental::PIPE_FAIL.get() {
+        if checked.is_ok() && crate::console_experimental::PIPE_FAIL.get() {
             checked = check_exit_status_future(pipe.exit);
         }
         if let Err(err) = checked {
@@ -2283,7 +2283,7 @@ fn try_collect(
     // the place of the collected output.
     let exit = std::mem::take(&mut pipe.exit);
     let collected = collect(pipe, fallback_span, true)?;
-    if crate::_engine::_experimental::PIPE_FAIL.get() {
+    if crate::console_experimental::PIPE_FAIL.get() {
         check_exit_status_future(exit)?;
     }
     Ok(collected)
@@ -2330,7 +2330,7 @@ fn drain(
         PipelineData::Value(..) | PipelineData::Empty => {}
     }
 
-    let pipefail = crate::_engine::_experimental::PIPE_FAIL.get();
+    let pipefail = crate::console_experimental::PIPE_FAIL.get();
     if !pipefail {
         return Ok(Continue);
     }
@@ -2352,7 +2352,7 @@ fn drain_if_end(
         .push_redirection(ctx.redirect_out.clone(), ctx.redirect_err.clone());
     let result = data.body.drain_to_out_dests(ctx.engine_state, stack)?;
 
-    let pipefail = crate::_engine::_experimental::PIPE_FAIL.get();
+    let pipefail = crate::console_experimental::PIPE_FAIL.get();
     if !pipefail {
         return Ok(result);
     }

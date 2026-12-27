@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/echo.rs lives he
 paragraph end
 code start
 file: echo.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct Echo;

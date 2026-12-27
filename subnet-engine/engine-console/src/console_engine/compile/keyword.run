@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_engine/compile/keyword.rs lives here as
 paragraph end
 code start
 file: keyword.rs
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     IntoSpanned, RegId, Span, Type, VarId,
     ast::{Block, Call, Expr, Expression},
     engine::StateWorkingSet,

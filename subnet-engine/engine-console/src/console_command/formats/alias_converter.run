@@ -11,7 +11,7 @@ file: alias_converter.rs
 //! alias can't be run on its own. When the converter found is an alias, they report it with
 //! [`alias_converter_error`] instead of failing with an internal error (#18725).
 
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     Alias, ShellError, Span, ast::Expr, engine::EngineState, shell_error::generic::GenericError,
 };
 

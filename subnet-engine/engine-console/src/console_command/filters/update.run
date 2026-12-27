@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/update.rs lives here as
 paragraph end
 code start
 file: update.rs
-use crate::_command::_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
-use crate::_command::_protocol::ast::PathMember;
+use crate::console_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::ast::PathMember;
 
 #[derive(Clone)]
 pub struct Update;

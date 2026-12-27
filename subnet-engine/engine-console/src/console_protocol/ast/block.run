@@ -8,7 +8,7 @@ paragraph end
 code start
 file: block.rs
 use super::Pipeline;
-use crate::_protocol::{
+use crate::console_protocol::{
     OutDest, Signature, Span, Type, VarId,
     engine::{BoundNames, ScopeBindings, StateWorkingSet},
     ir::IrBlock,

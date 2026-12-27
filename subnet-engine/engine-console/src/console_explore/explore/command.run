@@ -9,14 +9,14 @@ code start
 file: command.rs
 //! The explore command implementation.
 
-use crate::_explore::explore::config::ExploreConfig;
-use crate::_explore::explore::shell_common::create_lscolors;
-use crate::_explore::explore::pager::PagerConfig;
-use crate::_explore::explore::run_pager;
+use crate::console_explore::explore::config::ExploreConfig;
+use crate::console_explore::explore::shell_common::create_lscolors;
+use crate::console_explore::explore::pager::PagerConfig;
+use crate::console_explore::explore::run_pager;
 use nu_ansi_term::Style;
-use crate::_explore::_color_config::StyleComputer;
-use crate::_explore::_engine::command_prelude::*;
-use crate::_explore::_protocol::shell_error::generic::GenericError;
+use crate::console_color_config::StyleComputer;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 /// A `less` like program to render a [`Value`] as a table.
 #[derive(Clone)]
@@ -31,7 +31,7 @@ impl Command for Explore {
         "Explore acts as a table pager, just like `less` does for text."
     }
 
-    fn signature(&self) -> crate::_explore::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         // todo: Fix error message when it's empty
         // if we set h i short flags it panics????
 

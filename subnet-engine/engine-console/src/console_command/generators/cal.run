@@ -8,9 +8,9 @@ paragraph end
 code start
 file: cal.rs
 use chrono::{Datelike, Local, NaiveDate};
-use crate::_command::_color_config::StyleComputer;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::ast::{self, Expr, Expression};
+use crate::console_color_config::StyleComputer;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::ast::{self, Expr, Expression};
 
 use std::collections::VecDeque;
 
@@ -169,7 +169,7 @@ pub fn cal(
     let cal_table_output =
         Value::list(calendar_vec_deque.into_iter().collect(), tag).into_pipeline_data();
     if !arguments.as_table {
-        crate::_command::Table.run(
+        crate::console_command::Table.run(
             engine_state,
             stack,
             &(&table_no_index).into(),

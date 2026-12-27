@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_command/filesystem/save.rs lives here a
 paragraph end
 code start
 file: save.rs
-use crate::_command::formats::{is_dotenv_file, preserve_toml_document, read_toml_source_from_metadata};
-use crate::_command::progress_bar;
-use crate::_command::_engine::{command_prelude::*, eval_ir_call};
+use crate::console_command::formats::{is_dotenv_file, preserve_toml_document, read_toml_source_from_metadata};
+use crate::console_command::progress_bar;
+use crate::console_engine::{command_prelude::*, eval_ir_call};
 use _path::{expand_path_with, is_windows_device_path};
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     ByteStreamSource, DataSource, DeclId, OutDest, PipelineMetadata, Signals,
     byte_stream::copy_with_signals, ir, process::ChildPipe, shell_error::generic::GenericError,
     shell_error::io::IoError,
@@ -24,7 +24,7 @@ use std::{
     time::Duration,
 };
 
-use crate::_command::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 
 #[derive(Clone)]
 pub struct Save;
@@ -51,7 +51,7 @@ impl Command for Save {
         ]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("save")
             .input_output_types(vec![(Type::Any, Type::Nothing)])
             .required("filename", SyntaxShape::Filepath, "The filename to use.")
@@ -351,7 +351,7 @@ fn convert_to_extension(
     let decl = engine_state.get_decl(decl_id);
     if let Some(alias) = decl.as_alias() {
         let file = String::from_utf8_lossy(engine_state.get_span_contents(path_span));
-        Err(crate::_command::formats::alias_converter_error(
+        Err(crate::console_command::formats::alias_converter_error(
             engine_state,
             alias,
             "save",

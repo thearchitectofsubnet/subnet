@@ -8,10 +8,10 @@ paragraph end
 code start
 file: mod.rs
 use fancy_regex::Regex;
-use crate::_cmd_extra::_cmd_base::formats::to::delimited::merge_descriptors;
-use crate::_cmd_extra::_engine::command_prelude::*;
-use crate::_cmd_extra::_protocol::{Config, DataSource, PipelineMetadata};
-use crate::_cmd_extra::_utils::IgnoreCaseExt;
+use crate::console_cmd_extra::_cmd_base::formats::to::delimited::merge_descriptors;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Config, DataSource, PipelineMetadata};
+use crate::console_utils::IgnoreCaseExt;
 use std::{collections::HashMap, fmt::Write};
 use theme::HtmlTheme;
 
@@ -297,7 +297,7 @@ fn to_html(
     }
 
     let metadata = PipelineMetadata {
-        data_source: crate::_cmd_extra::_protocol::DataSource::None,
+        data_source: crate::console_protocol::DataSource::None,
         content_type: Some(mime::TEXT_HTML_UTF_8.to_string()),
         ..Default::default()
     };
@@ -364,7 +364,7 @@ fn html_value(value: Value, raw: bool, config: &Config) -> String {
     let mut output_string = String::new();
     match value {
         Value::Binary { val, .. } => {
-            let output = crate::_cmd_extra::_pretty_hex::pretty_hex(&val);
+            let output = crate::console_pretty_hex::pretty_hex(&val);
             output_string.push_str("<pre>");
             output_string.push_str(&output);
             output_string.push_str("</pre>");

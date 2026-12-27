@@ -11,10 +11,10 @@ use std::io::{self, Write};
 
 use anyhow::Result;
 
-use crate::::cmd::{Edit, EditCommand, Run};
-use crate::::db::Database;
-use crate::::error::BrokenPipeHandler;
-use crate::::util::{self, Fzf, FzfChild};
+use crate::shell_jump::cmd::{Edit, EditCommand, Run};
+use crate::shell_jump::db::Database;
+use crate::shell_jump::error::BrokenPipeHandler;
+use crate::shell_jump::util::{self, Fzf, FzfChild};
 
 impl Run for Edit {
     fn run(&self) -> Result<()> {

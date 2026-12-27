@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_command/experimental/job_unfreeze.rs li
 paragraph end
 code start
 file: job_unfreeze.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     JobId,
     engine::{FrozenJob, Job, ThreadJob},
     process::check_ok,
 };
-use crate::_command::_system::{ForegroundWaitStatus, kill_by_pid};
+use crate::console_system::{ForegroundWaitStatus, kill_by_pid};
 
 #[derive(Clone)]
 pub struct JobUnfreeze;
@@ -27,7 +27,7 @@ impl Command for JobUnfreeze {
         "Unfreeze a frozen process job in foreground."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("job unfreeze")
             .category(Category::Experimental)
             .optional("id", SyntaxShape::Int, "The process id to unfreeze.")

@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/console_plugin_core/serializers/json.rs lives h
 paragraph end
 code start
 file: json.rs
-use crate::_plugin_core::_plugin_protocol::{PluginInput, PluginOutput};
-use crate::_plugin_core::_protocol::{
+use crate::console_plugin_protocol::{PluginInput, PluginOutput};
+use crate::console_protocol::{
     ShellError,
     shell_error::{self, io::IoError},
 };
 use serde::Deserialize;
 
-use crate::_plugin_core::{Encoder, PluginEncoder};
+use crate::console_plugin_core::{Encoder, PluginEncoder};
 
 /// A `PluginEncoder` that enables the plugin to communicate with Nushell with JSON
 /// serialized data.
@@ -36,7 +36,7 @@ impl Encoder<PluginInput> for JsonSerializer {
         &self,
         plugin_input: &PluginInput,
         writer: &mut impl std::io::Write,
-    ) -> Result<(), crate::_plugin_core::_protocol::ShellError> {
+    ) -> Result<(), crate::console_protocol::ShellError> {
         serde_json::to_writer(&mut *writer, plugin_input).map_err(json_encode_err)?;
         writer.write_all(b"\n").map_err(|err| {
             ShellError::Io(IoError::new_internal(
@@ -49,7 +49,7 @@ impl Encoder<PluginInput> for JsonSerializer {
     fn decode(
         &self,
         reader: &mut impl std::io::BufRead,
-    ) -> Result<Option<PluginInput>, crate::_plugin_core::_protocol::ShellError> {
+    ) -> Result<Option<PluginInput>, crate::console_protocol::ShellError> {
         let mut de = serde_json::Deserializer::from_reader(reader);
         PluginInput::deserialize(&mut de)
             .map(Some)

@@ -11,8 +11,8 @@ file: custom.rs
 //! nuDapVisualize (full value as JSON) and nuDapUiReply (answer to a prompt).
 
 use super::Session;
-use crate::_dap::dap::protocol::Request;
-use crate::_dap::dap::types::{VisualizeArgs, VisualizeResponse};
+use crate::console_dap::dap::protocol::Request;
+use crate::console_dap::dap::types::{VisualizeArgs, VisualizeResponse};
 
 impl Session {
     // "Visualize" action: the full value as JSON, unlike the bounded
@@ -48,13 +48,13 @@ impl Session {
                 // as the Variables row it was opened from.
                 let config = snap.config.clone();
                 let cache = snap.cache.clone();
-                let ctx = crate::_dap::variables::RenderCtx {
+                let ctx = crate::console_dap::variables::RenderCtx {
                     config: &config,
                     cache: &cache,
                 };
                 node.map(|n| {
                     let mut truncated = false;
-                    let json = crate::_dap::variables::to_preview_json(&n.value, 0, &mut truncated, ctx);
+                    let json = crate::console_dap::variables::to_preview_json(&n.value, 0, &mut truncated, ctx);
                     (json, n.value.get_type().to_string(), truncated)
                 })
             })
@@ -83,7 +83,7 @@ impl Session {
     pub(super) fn on_ui_reply(&mut self, seq: i64, cmd: &str, req: Request) {
         let id = req.arguments.get("id").and_then(|v| v.as_u64());
         if let (Some(id), Some(state)) = (id, &self.state) {
-            let reply = crate::_dap::state::UiReply {
+            let reply = crate::console_dap::state::UiReply {
                 cancelled: req
                     .arguments
                     .get("cancelled")

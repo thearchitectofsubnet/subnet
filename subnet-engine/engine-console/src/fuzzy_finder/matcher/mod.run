@@ -116,7 +116,7 @@ where
     ///
     /// # Example
     /// ```ignore
-    /// use crate::::::matcher::{config::{Config, SortStrategy}, Matcher};
+    /// use crate::fuzzy_finder::matcher::{config::{Config, SortStrategy}, Matcher};
     ///
     /// let config = Config::default();
     /// let matcher = Matcher::new(&config, SortStrategy::Score);
@@ -166,7 +166,7 @@ where
     ///
     /// # Example
     /// ```ignore
-    /// use crate::::::matcher::{config::{Config, SortStrategy}, Matcher};
+    /// use crate::fuzzy_finder::matcher::{config::{Config, SortStrategy}, Matcher};
     ///
     /// let config = Config::default();
     /// let mut matcher: Matcher<String> = Matcher::new(&config, SortStrategy::Score);
@@ -242,7 +242,7 @@ where
     ///
     /// # Example
     /// ```ignore
-    /// use crate::::::matcher::{config::{Config, SortStrategy}, Matcher};
+    /// use crate::fuzzy_finder::matcher::{config::{Config, SortStrategy}, Matcher};
     ///
     /// let config = Config::default();
     /// let mut matcher: Matcher<String> = Matcher::new(&config, SortStrategy::Score);

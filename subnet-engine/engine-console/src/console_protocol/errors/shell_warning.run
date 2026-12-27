@@ -8,12 +8,12 @@ paragraph end
 code start
 file: shell_warning.rs
 #![allow(unused_assignments)]
-use crate::_protocol::Span;
+use crate::console_protocol::Span;
 use miette::Diagnostic;
 use std::hash::Hash;
 use thiserror::Error;
 
-use crate::_protocol::{ConfigWarning, ReportMode, Reportable};
+use crate::console_protocol::{ConfigWarning, ReportMode, Reportable};
 
 #[derive(Clone, Debug, Error, Diagnostic)]
 #[diagnostic(severity(Warning))]
@@ -29,7 +29,7 @@ pub enum ShellWarning {
     BackgroundJobsRunning { job_count: usize },
     /// A parse-time deprecation. Indicates that something will be removed in a future release.
     ///
-    /// Use [`ParseWarning::Deprecated`](crate::_protocol::ParseWarning::Deprecated) if this is a deprecation
+    /// Use [`ParseWarning::Deprecated`](crate::console_protocol::ParseWarning::Deprecated) if this is a deprecation
     /// which is detectable at parse-time.
     #[error("{dep_type} deprecated.")]
     #[diagnostic(code(nu::shell::deprecated))]

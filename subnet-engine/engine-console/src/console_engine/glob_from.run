@@ -9,7 +9,7 @@ code start
 file: glob_from.rs
 use _glob::MatchOptions;
 use _path::{absolute_with, expand_path_with};
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     NuGlob, ShellError, Signals, Span, Spanned, shell_error::generic::GenericError,
     shell_error::io::IoError,
 };
@@ -125,7 +125,7 @@ pub fn glob_from(
 
     let pattern = pattern.to_string_lossy().to_string();
 
-    if crate::_engine::_experimental::DC_GLOB.get() {
+    if crate::console_experimental::DC_GLOB.get() {
         // The dc-glob traversal handles literal paths itself: a pattern that
         // names an existing path matches that path, and a pattern that still
         // contains glob metacharacters keeps going through the walker even

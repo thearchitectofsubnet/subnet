@@ -8,7 +8,7 @@ paragraph end
 code start
 file: ansi_coloring.rs
 use super::{ConfigErrors, ConfigPath, IntoValue, ShellError, UpdateFromValue, Value};
-use crate::_protocol::{self as _protocol, FromValue, engine::EngineState};
+use crate::console_protocol::{self as _protocol, FromValue, engine::EngineState};
 use serde::{Deserialize, Serialize};
 use std::io::IsTerminal;
 

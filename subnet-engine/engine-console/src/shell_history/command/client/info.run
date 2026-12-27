@@ -9,7 +9,7 @@ code start
 file: info.rs
 use _client::settings::Settings;
 
-use crate::::{SHA, VERSION};
+use crate::shell_history::{SHA, VERSION};
 
 pub fn run(settings: &Settings) {
     let config = _common::utils::config_dir();

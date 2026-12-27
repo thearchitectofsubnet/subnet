@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/cli/mod.rs lives here as .run only
 paragraph end
 code start
 file: mod.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::{Action, Actions},
     cable::Cable,
     channels::prototypes::{ChannelPrototype, Template},
@@ -550,9 +550,9 @@ pub fn parse_source_entry_delimiter(delimiter: &str) -> Result<char> {
 ///
 /// ## Example:
 /// ```ignore
-/// use crate::::::channels::CliFzfTuiChannel;
-/// use crate::::::cli::ParsedCliChannel;
-/// use crate::::::cli::guess_channel_from_prompt;
+/// use crate::fuzzy_finder::channels::CliFzfTuiChannel;
+/// use crate::fuzzy_finder::cli::ParsedCliChannel;
+/// use crate::fuzzy_finder::cli::guess_channel_from_prompt;
 ///
 /// let prompt = "ls -l";
 /// let command_mapping = hashmap! {

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/engine_state.rs lives h
 paragraph end
 code start
 file: engine_state.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, Config, DeclId, FileId, GetSpan, Handlers, HistoryConfig, JobId, Module, ModuleId,
     OverlayId, ShellError, SignalAction, Signals, Signature, Span, SpanId, Type, TypeAlias,
     TypeAliasId, Value, VarId, VirtualPathId,
@@ -25,9 +25,9 @@ use crate::_protocol::{
 };
 use fancy_regex::Regex;
 use lru::LruCache;
-use crate::_protocol::_config::NushellConfigDirs;
+use crate::console_config::NushellConfigDirs;
 use _path::AbsolutePathBuf;
-use crate::_protocol::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use std::{
     borrow::Cow,
     collections::{HashMap, HashSet},
@@ -45,7 +45,7 @@ use std::{
 type PoisonDebuggerError<'a> = PoisonError<MutexGuard<'a, Box<dyn Debugger>>>;
 
 #[cfg(feature = "_protocol__plugin")]
-use crate::_protocol::{PluginRegistryFile, PluginRegistryItem, RegisteredPlugin};
+use crate::console_protocol::{PluginRegistryFile, PluginRegistryItem, RegisteredPlugin};
 
 use super::{Closure, CurrentJob, Jobs, Mail, Mailbox, ThreadJob};
 
@@ -195,7 +195,7 @@ pub struct EngineState {
     plugins: Vec<Arc<dyn RegisteredPlugin>>,
     /// Resolved configuration directories and file paths.
     ///
-    /// Populated once at startup by `crate::_protocol::_config::resolve_paths()` in `main.rs`.
+    /// Populated once at startup by `crate::console_config::resolve_paths()` in `main.rs`.
     /// All downstream code (config-file loading, `$nu` constant generation,
     /// history backend, etc.) reads from this struct.
     pub config_dirs: NushellConfigDirs,
@@ -802,7 +802,7 @@ impl EngineState {
 
     /// Update plugins with new garbage collection config
     #[cfg(feature = "_protocol__plugin")]
-    fn update_plugin_gc_configs(&self, plugin_gc: &crate::_protocol::PluginGcConfigs) {
+    fn update_plugin_gc_configs(&self, plugin_gc: &crate::console_protocol::PluginGcConfigs) {
         for plugin in &self.plugins {
             plugin.set_gc_config(plugin_gc.get(plugin.identity().name()));
         }
@@ -860,7 +860,7 @@ impl EngineState {
         }
     }
 
-    /// Find the [`DeclId`](crate::_protocol::DeclId) corresponding to a declaration with `name`.
+    /// Find the [`DeclId`](crate::console_protocol::DeclId) corresponding to a declaration with `name`.
     ///
     /// Searches within active overlays, and filtering out overlays in `removed_overlays`.
     pub fn find_decl(&self, name: &[u8], removed_overlays: &[Vec<u8>]) -> Option<DeclId> {
@@ -900,21 +900,21 @@ impl EngineState {
         None
     }
 
-    /// Find the [`OverlayId`](crate::_protocol::OverlayId) corresponding to `name`.
+    /// Find the [`OverlayId`](crate::console_protocol::OverlayId) corresponding to `name`.
     ///
     /// Searches all overlays, not just active overlays. To search only in active overlays, use [`find_active_overlay`](EngineState::find_active_overlay)
     pub fn find_overlay(&self, name: &[u8]) -> Option<OverlayId> {
         self.scope.find_overlay(name)
     }
 
-    /// Find the [`OverlayId`](crate::_protocol::OverlayId) of the active overlay corresponding to `name`.
+    /// Find the [`OverlayId`](crate::console_protocol::OverlayId) of the active overlay corresponding to `name`.
     ///
     /// Searches only active overlays. To search in all overlays, use [`find_overlay`](EngineState::find_active_overlay)
     pub fn find_active_overlay(&self, name: &[u8]) -> Option<OverlayId> {
         self.scope.find_active_overlay(name)
     }
 
-    /// Find the [`ModuleId`](crate::_protocol::ModuleId) corresponding to `name`.
+    /// Find the [`ModuleId`](crate::console_protocol::ModuleId) corresponding to `name`.
     ///
     /// Searches within active overlays, and filtering out overlays in `removed_overlays`.
     pub fn find_module(&self, name: &[u8], removed_overlays: &[Vec<u8>]) -> Option<ModuleId> {
@@ -1517,7 +1517,7 @@ impl EngineState {
 /// Collect all `VarId`s referenced by `Expr::Var` nodes in `expr`.
 /// This is used by [`EngineState::cleanup_stack_variables`] to avoid removing
 /// variables that are still referenced by alias definitions.
-fn collect_alias_var_ids(expr: &crate::_protocol::ast::Expression, var_ids: &mut HashSet<VarId>) {
+fn collect_alias_var_ids(expr: &crate::console_protocol::ast::Expression, var_ids: &mut HashSet<VarId>) {
     let mut queue = vec![expr];
 
     while let Some(e) = queue.pop() {

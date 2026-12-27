@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filesystem/glob.rs lives here a
 paragraph end
 code start
 file: glob.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{ListStream, Signals, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{ListStream, Signals, shell_error::generic::GenericError};
 use wax::{
     Glob as WaxGlob, any, walk::DepthBehavior, walk::DepthMax, walk::Entry, walk::FileIterator,
     walk::GlobEntry, walk::LinkBehavior, walk::WalkBehavior,
@@ -64,7 +64,7 @@ impl Command for Glob {
             )
             .category(Category::FileSystem);
 
-        if !crate::_command::_experimental::DC_GLOB.get() {
+        if !crate::console_experimental::DC_GLOB.get() {
             return signature;
         }
 
@@ -133,7 +133,7 @@ impl Command for Glob {
             },
             Example {
                 description: "A case-insensitive search for files and folders that begin with c.",
-                example: if crate::_command::_experimental::DC_GLOB.get() {
+                example: if crate::console_experimental::DC_GLOB.get() {
                     "glob c* --ignore-case"
                 } else {
                     r#"glob "(?i)c*""#
@@ -147,14 +147,14 @@ impl Command for Glob {
             },
             Example {
                 description: "Search for files or folders with 3 a's in a row in the name.",
-                example: if crate::_command::_experimental::DC_GLOB.get() {
+                example: if crate::console_experimental::DC_GLOB.get() {
                     "glob *aaa*"
                 } else {
                     "glob <a*:3>"
                 },
                 result: None,
             },
-            if crate::_command::_experimental::DC_GLOB.get() {
+            if crate::console_experimental::DC_GLOB.get() {
                 Example {
                     description: "Search for .rs files anywhere below the src and tests folders.",
                     example: r#"glob "{src,tests}/**/*.rs""#,
@@ -191,7 +191,7 @@ impl Command for Glob {
     }
 
     fn extra_description(&self) -> &str {
-        if crate::_command::_experimental::DC_GLOB.get() {
+        if crate::console_experimental::DC_GLOB.get() {
             "Patterns use the same syntax as `ls` and the other file commands: `*`, `?`, `[...]`, \
             `[!...]`, `**` and `{a,b}`. A trailing `**` lists the directories below its prefix; use \
             `**/*` to list everything below it."
@@ -210,7 +210,7 @@ impl Command for Glob {
         let span = call.head;
         let glob_pattern_input: Value = call.req(engine_state, stack, 0)?;
 
-        if crate::_command::_experimental::DC_GLOB.get() {
+        if crate::console_experimental::DC_GLOB.get() {
             let has_dbg_flags = call.get_flag_span(stack, "dbg-parse").is_some()
                 || call.get_flag_span(stack, "dbg-compile").is_some()
                 || call.get_flag_span(stack, "dbg-matches").is_some()
@@ -311,7 +311,7 @@ impl Command for Glob {
             ));
         }
 
-        match crate::_command::_experimental::DC_GLOB.get() {
+        match crate::console_experimental::DC_GLOB.get() {
             true => {
                 let ignore_case = call.has_flag(engine_state, stack, "ignore-case")?;
                 run_dc_glob(

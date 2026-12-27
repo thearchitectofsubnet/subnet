@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/misc/source.rs lives here as .r
 paragraph end
 code start
 file: source.rs
-use crate::_command::_engine::{command_prelude::*, get_eval_block_with_early_return};
+use crate::console_engine::{command_prelude::*, get_eval_block_with_early_return};
 use _path::{absolute_with, is_windows_device_path};
-use crate::_command::_protocol::{BlockId, engine::CommandType, shell_error::io::IoError};
+use crate::console_protocol::{BlockId, engine::CommandType, shell_error::io::IoError};
 
 /// Source a file for environment variables.
 #[derive(Clone)]

@@ -8,8 +8,8 @@ paragraph end
 code start
 file: pipeline_data.rs
 #[cfg(feature = "_protocol__os")]
-use crate::_protocol::process::ExitStatusGuard;
-use crate::_protocol::{
+use crate::console_protocol::process::ExitStatusGuard;
+use crate::console_protocol::{
     ByteStream, ByteStreamSource, ByteStreamType, CompareTypes, Config, ListStream, OutDest,
     PipelineMetadata, Range, ShellError, Signals, Span, Type, TypeRelation, Value,
     ast::PathMember,
@@ -161,7 +161,7 @@ impl PipelineData {
     ///
     /// Specifically, a `ListStream` results in `list<any>` rather than
     /// the fully complete [`list`](Type::List) type (which would require knowing the contents),
-    /// and a `ByteStream` with [unknown](crate::_protocol::ByteStreamType::Unknown) type results in
+    /// and a `ByteStream` with [unknown](crate::console_protocol::ByteStreamType::Unknown) type results in
     /// [`any`](Type::Any) rather than [`string`](Type::String) or [`binary`](Type::Binary).
     pub fn get_type(&self) -> Type {
         match self {
@@ -729,7 +729,7 @@ impl PipelineData {
     /// Consume and print self data immediately, formatted using table command.
     ///
     /// This does not respect the display_output hook. If a value is being printed out by a command,
-    /// this function should be used. Otherwise, `crate::_protocol::::util::print_pipeline` should be preferred.
+    /// this function should be used. Otherwise, `crate::console_protocol::util::print_pipeline` should be preferred.
     ///
     /// `no_newline` controls if we need to attach newline character to output.
     /// `to_stderr` controls if data is output to stderr, when the value is false, the data is output to stdout.
@@ -1006,8 +1006,8 @@ pub fn write_to_out_dest(
 enum PipelineIteratorInner {
     Empty,
     Value(Value),
-    ListStream(crate::_protocol::list_stream::IntoIter),
-    ByteStream(crate::_protocol::byte_stream::Chunks),
+    ListStream(crate::console_protocol::list_stream::IntoIter),
+    ByteStream(crate::console_protocol::byte_stream::Chunks),
 }
 
 pub struct PipelineIterator(PipelineIteratorInner);

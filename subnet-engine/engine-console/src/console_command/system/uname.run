@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/system/uname.rs lives here as .
 paragraph end
 code start
 file: uname.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_protocol::{Value, record};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{Value, record};
 use uucore::{localized_help_template, translate};
 
 #[derive(Clone)]

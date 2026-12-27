@@ -8,9 +8,9 @@ paragraph end
 code start
 file: type.rs
 use super::PathSubcommandArguments;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use _path::AbsolutePathBuf;
-use crate::_command::_protocol::{engine::StateWorkingSet, shell_error::io::IoError};
+use crate::console_protocol::{engine::StateWorkingSet, shell_error::io::IoError};
 use std::{io, path::Path};
 
 struct Arguments {

@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/env/load_env.rs lives here as .
 paragraph end
 code start
 file: load_env.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_engine::env::{convert_env_var, convert_env_vars, ensure_path, is_automatic_env_var, var};
-use crate::_command::_protocol::engine::env_var_eq;
+use crate::console_engine::command_prelude::*;
+use crate::console_engine::env::{convert_env_var, convert_env_vars, ensure_path, is_automatic_env_var, var};
+use crate::console_protocol::engine::env_var_eq;
 
 #[derive(Clone)]
 pub struct LoadEnv;
@@ -27,7 +27,7 @@ impl Command for LoadEnv {
         "A config record updates the current configuration. Each string value with a `from_string` conversion in $env.ENV_CONVERSIONS is converted, as shell converts the environment it starts with, and a string PATH becomes a list; `with-env` converts the same way. When a conversion fails, nothing is loaded. A record holding ENV_CONVERSIONS is loaded first and then converts every variable, as assigning it does, so a failed conversion leaves it loaded. With --no-convert, the values are loaded as given."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("load-env")
             .input_output_types(vec![
                 (Type::record(), Type::Nothing),

@@ -8,19 +8,19 @@ paragraph end
 code start
 file: parse_warning.rs
 #![allow(unused_assignments)]
-use crate::_protocol::Span;
+use crate::console_protocol::Span;
 use miette::Diagnostic;
 use std::hash::Hash;
 use thiserror::Error;
 
-use crate::_protocol::{ReportMode, Reportable};
+use crate::console_protocol::{ReportMode, Reportable};
 
 #[derive(Clone, Debug, Error, Diagnostic)]
 #[diagnostic(severity(Warning))]
 pub enum ParseWarning {
     /// A parse-time deprecation. Indicates that something will be removed in a future release.
     ///
-    /// Use [`ShellWarning::Deprecated`](crate::_protocol::ShellWarning::Deprecated) if this is a deprecation
+    /// Use [`ShellWarning::Deprecated`](crate::console_protocol::ShellWarning::Deprecated) if this is a deprecation
     /// which is only detectable at run-time.
     #[error("{dep_type} deprecated.")]
     #[diagnostic(code(nu::parser::deprecated))]

@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/add.rs lives
 paragraph end
 code start
 file: add.rs
-use crate::_cmd_plugin::util::{get_plugin_dirs, modify_plugin_file};
-use crate::_cmd_plugin::_engine::command_prelude::*;
-use crate::_cmd_plugin::_plugin_engine::{GetPlugin, PersistentPlugin};
-use crate::_cmd_plugin::_protocol::{
+use crate::console_cmd_plugin::util::{get_plugin_dirs, modify_plugin_file};
+use crate::console_engine::command_prelude::*;
+use crate::console_plugin_engine::{GetPlugin, PersistentPlugin};
+use crate::console_protocol::{
     PluginGcConfig, PluginIdentity, PluginRegistryItem, RegisteredPlugin,
     shell_error::generic::GenericError, shell_error::io::IoError,
 };

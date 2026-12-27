@@ -13,7 +13,7 @@ use std::io;
 
 use std::process::{Child, Command};
 
-use crate::_system::ExitStatus;
+use crate::console_system::ExitStatus;
 
 #[cfg(unix)]
 use std::{io::IsTerminal, sync::atomic::Ordering};

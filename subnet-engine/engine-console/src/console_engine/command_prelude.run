@@ -8,10 +8,10 @@ paragraph end
 code start
 file: command_prelude.rs
 #[doc(no_inline)]
-pub use crate::_engine::CallExt;
+pub use crate::console_engine::CallExt;
 
 #[doc(no_inline)]
-pub use crate::_engine::_protocol::{
+pub use crate::console_protocol::{
     BuiltinCompletion, ByteStream, ByteStreamType, Category, Completion, ErrSpan, Example, Flag,
     IntoInterruptiblePipelineData, IntoPipelineData, IntoSpanned, IntoValue, Parameter,
     PipelineData, PositionalArg, Record, ShellError, ShellWarning, Signature, Span, Spanned,

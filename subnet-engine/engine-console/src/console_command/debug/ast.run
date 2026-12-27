@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/debug/ast.rs lives here as .run
 paragraph end
 code start
 file: ast.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_parser::{flatten_block, parse};
-use crate::_command::_protocol::{engine::StateWorkingSet, record};
+use crate::console_engine::command_prelude::*;
+use crate::console_parser::{flatten_block, parse};
+use crate::console_protocol::{engine::StateWorkingSet, record};
 use serde_json::{Value as JsonValue, json};
 
 // Constants for JSON field names to avoid magic strings

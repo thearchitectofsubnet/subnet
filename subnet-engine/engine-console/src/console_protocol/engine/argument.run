@@ -9,7 +9,7 @@ code start
 file: argument.rs
 use std::sync::Arc;
 
-use crate::_protocol::{Span, Value, ast::Expression, ir::DataSlice};
+use crate::console_protocol::{Span, Value, ast::Expression, ir::DataSlice};
 
 /// Represents a fully evaluated argument to a call.
 #[derive(Debug, Clone)]

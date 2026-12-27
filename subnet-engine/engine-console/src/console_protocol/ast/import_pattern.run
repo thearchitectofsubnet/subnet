@@ -9,7 +9,7 @@ code start
 file: import_pattern.rs
 use serde::{Deserialize, Serialize};
 
-use crate::_protocol::{ModuleId, Span, VarId};
+use crate::console_protocol::{ModuleId, Span, VarId};
 use std::collections::HashSet;
 
 /// possible patterns after the first module level in an [`ImportPattern`].

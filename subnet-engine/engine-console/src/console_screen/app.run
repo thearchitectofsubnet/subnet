@@ -13,12 +13,12 @@ file: app.rs
 //! state. It takes crossterm key, mouse, resize and paste events and redraws
 //! the layers from that state each frame.
 
-use crate::_screen::bar_model::{BarModel, BarPlace, clock_date, clock_time};
-use crate::_screen::box_actions::BoxAction;
-use crate::_screen::input_state::{InputState, Modal, Mode};
-use crate::_screen::keymap::{self, Keymap};
-use crate::_screen::layers::{FloatOverlay, ModalDialog};
-use crate::_screen::mouse::{MouseAction, MouseState};
+use crate::console_screen::bar_model::{BarModel, BarPlace, clock_date, clock_time};
+use crate::console_screen::box_actions::BoxAction;
+use crate::console_screen::input_state::{InputState, Modal, Mode};
+use crate::console_screen::keymap::{self, Keymap};
+use crate::console_screen::layers::{FloatOverlay, ModalDialog};
+use crate::console_screen::mouse::{MouseAction, MouseState};
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, MouseButton, MouseEvent, MouseEventKind};
 use ratatui::Frame;
 use ratatui::layout::Rect;
@@ -38,7 +38,7 @@ pub struct App {
     pub notifications: bool,
     pub quit: bool,
     pub size: (u16, u16),
-    pub hits: Vec<crate::_screen::box_actions::BoxHit>,
+    pub hits: Vec<crate::console_screen::box_actions::BoxHit>,
     pub mouse: MouseState,
 }
 
@@ -53,7 +53,7 @@ impl App {
         let state = InputState::new_running();
         let mut bar = BarModel::new();
         bar.layer = String::from(state.layer_name());
-        bar.tab = Some(crate::_screen::bar_model::TabStrip::new(
+        bar.tab = Some(crate::console_screen::bar_model::TabStrip::new(
             vec![String::from("shell")],
             0,
         ));
@@ -99,7 +99,7 @@ impl App {
     pub fn draw(&mut self, frame: &mut Frame) {
         let area = frame.area();
         self.size = (area.width, area.height);
-        let background = crate::_screen::theme::bg();
+        let background = crate::console_screen::theme::bg();
         if background != ratatui::style::Color::Reset {
             frame.render_widget(
                 ratatui::widgets::Block::default()
@@ -108,14 +108,14 @@ impl App {
             );
         }
         self.sync_bar();
-        let (hits, input) = crate::_screen::screen_draw::draw_content(
+        let (hits, input) = crate::console_screen::screen_draw::draw_content(
             frame,
             &self.state,
-            crate::_screen::screen_draw::Reserve::default(),
+            crate::console_screen::screen_draw::Reserve::default(),
         );
         self.hits = hits;
-        crate::_screen::bar_view::draw_menu(frame, &self.state, area, input);
-        crate::_screen::bar_view::draw_prompt(frame, &self.bar, area, input);
+        crate::console_screen::bar_view::draw_menu(frame, &self.state, area, input);
+        crate::console_screen::bar_view::draw_prompt(frame, &self.bar, area, input);
         if self.float_open {
             let rect = float_rect(area, self.float_preset);
             let rows = self.float_rows(rect);
@@ -127,7 +127,7 @@ impl App {
             frame.render_widget(&dialog, area);
         }
         if self.notifications {
-            crate::_screen::notify::draw_notify(frame, area);
+            crate::console_screen::notify::draw_notify(frame, area);
         }
     }
 
@@ -229,7 +229,7 @@ impl App {
                         .and_then(|tab| tab.names.get(tab.index))
                         .cloned()
                         .unwrap_or_default();
-                    self.bar.prompt = Some(crate::_screen::bar_model::BarPrompt::new(
+                    self.bar.prompt = Some(crate::console_screen::bar_model::BarPrompt::new(
                         "tab",
                         &name,
                         "return renames",
@@ -237,8 +237,8 @@ impl App {
                     return;
                 }
                 KeyCode::Char('N') => {
-                    crate::_screen::notify::toggle_shown();
-                    self.notifications = crate::_screen::notify::shown();
+                    crate::console_screen::notify::toggle_shown();
+                    self.notifications = crate::console_screen::notify::shown();
                     return;
                 }
                 KeyCode::Char('B') => {
@@ -311,24 +311,24 @@ impl App {
             if self.state.ai.pending.is_empty() {
                 return false;
             }
-            crate::_screen::ai::leader_entries(&self.state.ai)
+            crate::console_screen::ai::leader_entries(&self.state.ai)
         } else {
             if !self.state.menu_shown() {
                 return false;
             }
-            crate::_screen::menu_shell::shell_entries(
+            crate::console_screen::menu_shell::shell_entries(
                 self.keymap,
                 self.state.layer_name(),
                 &self.state.key.pending,
             )
         };
-        match crate::_screen::menu_float::pick(&entries) {
-            crate::_screen::menu_float::Pick::Unavailable => false,
-            crate::_screen::menu_float::Pick::Cancelled => {
+        match crate::console_screen::menu_float::pick(&entries) {
+            crate::console_screen::menu_float::Pick::Unavailable => false,
+            crate::console_screen::menu_float::Pick::Cancelled => {
                 self.clear_menu_state();
                 true
             }
-            crate::_screen::menu_float::Pick::Chosen(command) => {
+            crate::console_screen::menu_float::Pick::Chosen(command) => {
                 self.clear_menu_state();
                 self.run_menu_command(&command);
                 true
@@ -441,37 +441,37 @@ impl App {
             "float-shrink" => {
                 self.float_preset = self.float_preset.saturating_sub(1);
             }
-            "open-settings" => crate::_screen::command_runner::toggle_tui_settings(),
-            "open-tui-settings" => crate::_screen::command_runner::toggle_tui_settings(),
-            "open-git" => crate::_screen::command_runner::request_fullscreen(&format!(
+            "open-settings" => crate::console_screen::command_runner::toggle_tui_settings(),
+            "open-tui-settings" => crate::console_screen::command_runner::toggle_tui_settings(),
+            "open-git" => crate::console_screen::command_runner::request_fullscreen(&format!(
                 "{} git-history",
-                crate::_screen::command_runner::self_bin().display()
+                crate::console_screen::command_runner::self_bin().display()
             )),
-            "open-ssh" => crate::_screen::command_runner::request_fullscreen(&format!(
+            "open-ssh" => crate::console_screen::command_runner::request_fullscreen(&format!(
                 "{} ssh-manager",
-                crate::_screen::command_runner::self_bin().display()
+                crate::console_screen::command_runner::self_bin().display()
             )),
             // A child process cannot switch this shell, so profiles is not
             // opened as a TUI package: the picker chooses, and the plan it
             // returns is applied here, in the shell itself.
             "open-tui-profiles" => {
-                self.state.notice = crate::_screen::profiles::pick_and_switch();
+                self.state.notice = crate::console_screen::profiles::pick_and_switch();
             }
             command if command.starts_with("open-tui-") => {
                 let package = &command["open-tui-".len()..];
-                if let Some((_, executable, _)) = crate::_screen::command_runner::tui_packages()
+                if let Some((_, executable, _)) = crate::console_screen::command_runner::tui_packages()
                     .into_iter()
                     .find(|(name, _, _)| *name == package)
                 {
-                    crate::_screen::command_runner::request_fullscreen(executable);
+                    crate::console_screen::command_runner::request_fullscreen(executable);
                 }
             }
-            "open-jump" => crate::_screen::command_runner::request_jump(),
+            "open-jump" => crate::console_screen::command_runner::request_jump(),
             "open-website" => {
-                self.state.notice = crate::_screen::command_runner::open_website();
+                self.state.notice = crate::console_screen::command_runner::open_website();
             }
-            "open-opencode" => crate::_screen::command_runner::request_fullscreen("opencode"),
-            "quit" => crate::_screen::command_runner::quit_key(&mut self.quit),
+            "open-opencode" => crate::console_screen::command_runner::request_fullscreen("opencode"),
+            "quit" => crate::console_screen::command_runner::quit_key(&mut self.quit),
             _ => {}
         }
     }
@@ -491,7 +491,7 @@ impl App {
                     self.state.menu_scroll =
                         (self.state.menu_scroll as isize + delta as isize).max(0) as usize;
                 } else {
-                    crate::_screen::bar_view::scroll_any(delta as isize);
+                    crate::console_screen::bar_view::scroll_any(delta as isize);
                 }
             }
             MouseAction::Focus(flat) => {
@@ -541,9 +541,9 @@ impl App {
         } else {
             &pair.output
         };
-        match crate::_screen::box_actions::edit_file(flat, &current.title, &current.rows) {
+        match crate::console_screen::box_actions::edit_file(flat, &current.title, &current.rows) {
             Ok(path) => {
-                crate::_screen::command_runner::request_fullscreen(&format!("runtd {}", path.display()));
+                crate::console_screen::command_runner::request_fullscreen(&format!("runtd {}", path.display()));
                 self.state.notice = format!("editing {}", path.display());
             }
             Err(error) => self.state.notice = format!("edit failed: {}", error),
@@ -664,10 +664,10 @@ fn float_lines(index: usize) -> Vec<String> {
         _ => vec![
             String::from("settings"),
             format!("bar place   {}", BarPlace::Bottom.name()),
-            format!("bar items   {}", crate::_screen::bar_model::BAR_ORDER.len()),
+            format!("bar items   {}", crate::console_screen::bar_model::BAR_ORDER.len()),
             format!(
                 "style dir   {}",
-                crate::_screen::theme::dir()
+                crate::console_screen::theme::dir()
                     .map(|path| path.display().to_string())
                     .unwrap_or_else(|| String::from("not found"))
             ),

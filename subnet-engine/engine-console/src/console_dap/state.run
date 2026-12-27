@@ -14,8 +14,8 @@ file: state.rs
 //! must NEVER touch `EngineState.debugger`. All communication goes through
 //! this struct, which has its own `Arc` and its own locks.
 
-use crate::_dap::dap::types::{StackFrame, Variable};
-use crate::_dap::file_table::{FileId, FileTable};
+use crate::console_dap::dap::types::{StackFrame, Variable};
+use crate::console_dap::file_table::{FileId, FileTable};
 use parking_lot::{Condvar, Mutex};
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 use std::sync::Arc;
@@ -57,7 +57,7 @@ pub(crate) struct VarNode {
     pub children: Vec<usize>,
     /// Kept so `nuDapVisualize` can serve complete data even for leaves
     /// (strings, binaries) with no variablesReference of their own.
-    pub value: crate::_dap::_protocol::Value,
+    pub value: crate::console_protocol::Value,
 }
 
 /// Everything the client may ask about while paused. Built by the eval thread
@@ -74,7 +74,7 @@ pub(crate) struct PauseSnapshot {
     /// Config as of this pause, so rendering uses shell's own value
     /// formatting. Cloned from `engine_state` by the eval thread; the server
     /// thread only reads the `Arc`.
-    pub config: Arc<crate::_dap::_protocol::Config>,
+    pub config: Arc<crate::console_protocol::Config>,
     /// Engine-derived rendering facts, for the same reason as `config`.
     pub cache: Arc<RenderCache>,
 }
@@ -251,7 +251,7 @@ pub(crate) struct SessionState {
     /// copying it: `$env` is large and changes rarely, so with time travel on
     /// (the default) every recorded line would otherwise carry its own clone
     /// of the whole environment.
-    pub env_shadow: Arc<HashMap<String, crate::_dap::_protocol::Value>>,
+    pub env_shadow: Arc<HashMap<String, crate::console_protocol::Value>>,
 
     // --- Time-travel ("recorded tape") ---
     /// Recorded history, a bounded ring buffer whose last entry is the
@@ -268,11 +268,11 @@ pub(crate) struct SessionState {
     tt_max: usize,
     /// Cached once by the eval thread so the server can rebuild historical
     /// Globals without `engine_state`.
-    pub shell_constant: Option<crate::_dap::_protocol::Value>,
-    pub baseline_env: Option<HashMap<String, crate::_dap::_protocol::Value>>,
+    pub shell_constant: Option<crate::console_protocol::Value>,
+    pub baseline_env: Option<HashMap<String, crate::console_protocol::Value>>,
     /// Cached alongside them, for the same reason: rebuilding a historical
     /// snapshot needs a `Config` to render values with.
-    pub config: Arc<crate::_dap::_protocol::Config>,
+    pub config: Arc<crate::console_protocol::Config>,
 }
 
 impl SessionState {
@@ -395,7 +395,7 @@ impl SessionState {
 #[derive(Debug, Clone)]
 pub(crate) struct ShadowVar {
     pub name: String,
-    pub value: crate::_dap::_protocol::Value,
+    pub value: crate::console_protocol::Value,
 }
 
 /// One recorded moment on the time-travel tape: enough to rebuild the Locals
@@ -408,11 +408,11 @@ pub(crate) struct TimelineEntry {
     pub shadow_vars: HashMap<usize, ShadowVar>,
     /// Shared with the live snapshot and with every other entry recorded while
     /// the environment did not change — see [`SessionState::env_shadow`].
-    pub env_shadow: Arc<HashMap<String, crate::_dap::_protocol::Value>>,
-    pub last_result: Option<crate::_dap::_protocol::Value>,
+    pub env_shadow: Arc<HashMap<String, crate::console_protocol::Value>>,
+    pub last_result: Option<crate::console_protocol::Value>,
     /// At a pipe-stage boundary: (command name, value flowing in), shown as
     /// `in → cmd` in the past view's Pipeline scope.
-    pub pipe_input: Option<(String, crate::_dap::_protocol::Value)>,
+    pub pipe_input: Option<(String, crate::console_protocol::Value)>,
     pub depth: usize,
     /// Whether execution actually paused here, for reverse-continue.
     pub is_breakpoint: bool,
@@ -440,7 +440,7 @@ pub(crate) struct UiBridge {
 /// How the client numbers lines and columns, from the `initialize` request.
 ///
 /// Everything inside the adapter is 1-based, matching shell's own source
-/// positions ([`crate::_dap::source_map::SourcePos`]), so this converts only at the
+/// positions ([`crate::console_dap::source_map::SourcePos`]), so this converts only at the
 /// wire boundary — and every crossing of that boundary goes through one of the
 /// four methods below, so a missed conversion is a missing call rather than a
 /// silent off-by-one.
@@ -518,7 +518,7 @@ pub(crate) struct DebugState {
     /// conditions and logpoint interpolation. Cloned off the run engine right
     /// after the parse, so `None` only before the first run starts. Lock
     /// discipline: never taken while holding `session_state`.
-    pub scratch: Mutex<Option<crate::_dap::eval_scratch::Scratch>>,
+    pub scratch: Mutex<Option<crate::console_dap::eval_scratch::Scratch>>,
     /// Interrupt flag for the eval thread's own scratch evaluations
     /// (conditions, logpoints); raised by terminate and restart.
     pub scratch_interrupt: Arc<std::sync::atomic::AtomicBool>,
@@ -581,7 +581,7 @@ impl DebugState {
 
     /// Fold the `launch` arguments in. An update rather than a fresh state,
     /// because breakpoints may already have been set on this one.
-    pub(crate) fn apply_launch_args(&self, args: &crate::_dap::dap::types::LaunchArgs) {
+    pub(crate) fn apply_launch_args(&self, args: &crate::console_dap::dap::types::LaunchArgs) {
         let mut session = self.session_state.lock();
         session.run_mode = if args.stop_on_entry {
             RunMode::PauseOnEntry
@@ -638,7 +638,7 @@ impl DebugState {
     pub(crate) fn with_scratch<T>(
         &self,
         interrupt: &Arc<std::sync::atomic::AtomicBool>,
-        f: impl FnOnce(&mut crate::_dap::eval_scratch::Scratch) -> T,
+        f: impl FnOnce(&mut crate::console_dap::eval_scratch::Scratch) -> T,
     ) -> Option<T> {
         let mut guard = self.scratch.lock();
         let scratch = guard.as_mut()?;
@@ -649,9 +649,9 @@ impl DebugState {
     pub(crate) fn scratch_eval(
         &self,
         expr: &str,
-        vars: &[(String, crate::_dap::_protocol::Value)],
+        vars: &[(String, crate::console_protocol::Value)],
         interrupt: &Arc<std::sync::atomic::AtomicBool>,
-    ) -> Result<crate::_dap::_protocol::Value, String> {
+    ) -> Result<crate::console_protocol::Value, String> {
         self.with_scratch(interrupt, |scratch| scratch.eval(expr, vars))
             .unwrap_or_else(|| Err("no scratch engine: the run has not started".into()))
     }

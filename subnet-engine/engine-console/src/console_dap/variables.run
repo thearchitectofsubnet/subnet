@@ -11,10 +11,10 @@ file: variables.rs
 //! `PauseSnapshot` arena. Records/lists/tables become expandable nodes;
 //! everything else renders as a leaf string.
 
-use crate::_dap::dap::types::Variable;
-use crate::_dap::state::{PauseSnapshot, RenderCache, VarNode};
-use crate::_dap::_protocol::engine::EngineState;
-use crate::_dap::_protocol::{ByteStreamSource, Config, PipelineData, Type, Value};
+use crate::console_dap::dap::types::Variable;
+use crate::console_dap::state::{PauseSnapshot, RenderCache, VarNode};
+use crate::console_protocol::engine::EngineState;
+use crate::console_protocol::{ByteStreamSource, Config, PipelineData, Type, Value};
 use serde_json::{Value as J, json};
 use std::fmt::Write;
 
@@ -50,7 +50,7 @@ pub(crate) struct RenderCtx<'a> {
 pub(crate) fn collect_render_cache(engine_state: &EngineState) -> RenderCache {
     let mut cache = RenderCache::default();
     for id in 0..engine_state.num_blocks() {
-        let block = engine_state.get_block(crate::_dap::_protocol::BlockId::new(id));
+        let block = engine_state.get_block(crate::console_protocol::BlockId::new(id));
 
         // From the block's captures, not every variable in the program, so
         // the map stays small.
@@ -58,7 +58,7 @@ pub(crate) fn collect_render_cache(engine_state: &EngineState) -> RenderCache {
             cache
                 .var_names
                 .entry(var_id.get())
-                .or_insert_with(|| crate::_dap::debugger::stepping::var_name(engine_state, *var_id));
+                .or_insert_with(|| crate::console_dap::debugger::stepping::var_name(engine_state, *var_id));
         }
 
         let Some(span) = block.span else { continue };
@@ -177,7 +177,7 @@ pub(crate) fn short_render(value: &Value, ctx: RenderCtx<'_>) -> String {
 ///
 /// The literal comes from the render cache; a block id missing from it (a
 /// stale snapshot) degrades to a bare `<closure>`.
-fn closure_label(val: &crate::_dap::_protocol::engine::Closure, cache: &RenderCache) -> String {
+fn closure_label(val: &crate::console_protocol::engine::Closure, cache: &RenderCache) -> String {
     let body = cache
         .closure_src
         .get(&val.block_id.get())
@@ -248,7 +248,7 @@ pub(crate) fn describe_stream(data: &PipelineData, engine_state: &EngineState) -
 
     if let Some(meta) = meta {
         // Set by `open`: the file the bytes are coming from.
-        if let crate::_dap::_protocol::DataSource::FilePath(path) = &meta.data_source {
+        if let crate::console_protocol::DataSource::FilePath(path) = &meta.data_source {
             parts.push(
                 path.file_name()
                     .map(|n| n.to_string_lossy().to_string())
@@ -274,7 +274,7 @@ pub(crate) fn describe_stream(data: &PipelineData, engine_state: &EngineState) -
 /// leaves it pointing at the *literal* `"a-b"`, and `from `"a-b"`` is worse
 /// than silence. So only an identifier, optionally `^`-prefixed for an
 /// external, is accepted.
-fn command_word(engine_state: &EngineState, span: crate::_dap::_protocol::Span) -> Option<String> {
+fn command_word(engine_state: &EngineState, span: crate::console_protocol::Span) -> Option<String> {
     let raw = String::from_utf8_lossy(engine_state.get_span_contents(span));
     let word = raw.split_whitespace().next()?;
     let name = word.strip_prefix('^').unwrap_or(word);
@@ -302,7 +302,7 @@ fn scalar_preview(value: &Value) -> String {
         }
         Value::Int { val, .. } => val.to_string(),
         // `ObviousFloat`, as the shell does it: `1.0`, not `f64`'s bare `1`.
-        Value::Float { val, .. } => crate::_dap::_utils::ObviousFloat(*val).to_string(),
+        Value::Float { val, .. } => crate::console_utils::ObviousFloat(*val).to_string(),
         Value::Bool { val, .. } => val.to_string(),
         Value::Nothing { .. } => "null".into(),
         Value::List { vals, .. } => format!("[{}]", vals.len()),
@@ -423,7 +423,7 @@ pub(crate) fn materialize_children(snapshot: &mut PauseSnapshot, var_ref: i64) {
 /// `engine_state` (the server thread must never touch it). Pipeline,
 /// Registers and Process are live-only.
 pub(crate) fn build_history_snapshot(
-    entry: &crate::_dap::state::TimelineEntry,
+    entry: &crate::console_dap::state::TimelineEntry,
     baseline_env: Option<&std::collections::HashMap<String, Value>>,
     shell_constant: Option<&Value>,
     config: std::sync::Arc<Config>,
@@ -441,7 +441,7 @@ pub(crate) fn build_history_snapshot(
     if let Some(v) = &entry.last_result {
         locals.push(add_value(&mut snap, "return".to_string(), v, 0));
     }
-    let mut vars: Vec<&crate::_dap::state::ShadowVar> = entry.shadow_vars.values().collect();
+    let mut vars: Vec<&crate::console_dap::state::ShadowVar> = entry.shadow_vars.values().collect();
     vars.sort_by(|a, b| a.name.cmp(&b.name));
     for sv in vars {
         locals.push(add_value(&mut snap, sv.name.clone(), &sv.value, 0));
@@ -462,11 +462,11 @@ pub(crate) fn build_history_snapshot(
         for (k, v) in entry.env_shadow.iter() {
             env_map.insert(k.clone(), v.clone());
         }
-        let mut rec = crate::_dap::_protocol::Record::new();
+        let mut rec = crate::console_protocol::Record::new();
         for (k, v) in env_map {
             rec.push(k, v);
         }
-        let env_val = Value::record(rec, crate::_dap::_protocol::Span::unknown());
+        let env_val = Value::record(rec, crate::console_protocol::Span::unknown());
         globals.push(add_value(&mut snap, "$env".to_string(), &env_val, 0));
     }
     snap.var_refs.insert(PauseSnapshot::GLOBALS_REF, globals);

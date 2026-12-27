@@ -9,8 +9,8 @@ code start
 file: mod.rs
 //! Module containing the internal representation of user configuration
 
-use crate::_protocol::FromValue;
-use crate::_protocol::{self as _protocol, Filesize};
+use crate::console_protocol::FromValue;
+use crate::console_protocol::{self as _protocol, Filesize};
 use helper::*;
 use prelude::*;
 use std::collections::HashMap;

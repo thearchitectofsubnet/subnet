@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/action.rs lives here as .run only 
 paragraph end
 code start
 file: action.rs
-use crate::::event::Key;
+use crate::fuzzy_finder::event::Key;
 use serde::Deserialize;
 use serde_with::{OneOrMany, serde_as};
 
@@ -161,7 +161,7 @@ pub const CUSTOM_ACTION_PREFIX: &str = "actions:";
 /// # Usage
 ///
 /// ```rust
-/// use crate::::::action::{Action, Actions};
+/// use crate::fuzzy_finder::action::{Action, Actions};
 ///
 /// // Single action
 /// let single = Actions::single(Action::Quit);
@@ -208,7 +208,7 @@ impl Actions {
     /// # Examples
     ///
     /// ```rust
-    /// use crate::::::action::{Action, Actions};
+    /// use crate::fuzzy_finder::action::{Action, Actions};
     ///
     /// let single = Actions::single(Action::Quit);
     /// assert_eq!(single.into_vec(), vec![Action::Quit]);
@@ -232,7 +232,7 @@ impl Actions {
     /// # Examples
     ///
     /// ```rust
-    /// use crate::::::action::{Action, Actions};
+    /// use crate::fuzzy_finder::action::{Action, Actions};
     ///
     /// let single = Actions::single(Action::Quit);
     /// assert_eq!(single.as_slice(), &[Action::Quit]);
@@ -262,7 +262,7 @@ impl From<Action> for Actions {
     /// # Examples
     ///
     /// ```rust
-    /// use crate::::::action::{Action, Actions};
+    /// use crate::fuzzy_finder::action::{Action, Actions};
     ///
     /// let actions: Actions = Action::Quit.into();
     /// assert_eq!(actions, Actions::single(Action::Quit));
@@ -282,7 +282,7 @@ impl From<Vec<Action>> for Actions {
     /// # Examples
     ///
     /// ```rust
-    /// use crate::::::action::{Action, Actions};
+    /// use crate::fuzzy_finder::action::{Action, Actions};
     ///
     /// let single_vec = vec![Action::Quit];
     /// let actions: Actions = single_vec.into();
@@ -341,7 +341,7 @@ impl Action {
     /// # Examples
     ///
     /// ```rust
-    /// use crate::::::action::Action;
+    /// use crate::fuzzy_finder::action::Action;
     ///
     /// assert_eq!(Action::Quit.description(), "Quit");
     /// assert_eq!(Action::SelectNextEntry.description(), "Navigate down");

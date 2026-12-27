@@ -17,16 +17,16 @@ use std::path::Path;
 use std::process::Child;
 use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 
-use crate::::errors::error_type::raise_state_error;
-use crate::::narration::narration::wait_for;
-use crate::::process::status_fifo::{status_line_exit_code, status_line_killed};
+use crate::package_manager::errors::error_type::raise_state_error;
+use crate::package_manager::narration::narration::wait_for;
+use crate::package_manager::process::status_fifo::{status_line_exit_code, status_line_killed};
 
 // ---------------------------------------------------------------------------
 // Cancellation
 
 /// Raise a cancellation: `operation` stopped with `completed` finished and
 /// `remaining` still pending. Never returns.
-pub fn raise_cancelled(operation: &str, completed: &[String], remaining: &[String]) -> crate::::errors::error_type::StateError {
+pub fn raise_cancelled(operation: &str, completed: &[String], remaining: &[String]) -> crate::package_manager::errors::error_type::StateError {
     raise_state_error!(
         "cancelled",
         "spawn-and-wait",

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_tui/widgets/mod.rs lives here as .run o
 paragraph end
 code start
 file: mod.rs
-//! One module per widget kind. Each implements [`TuiWidget`](crate::_tui::widget::TuiWidget)
+//! One module per widget kind. Each implements [`TuiWidget`](crate::package_manager::widget::TuiWidget)
 //! for its definition struct and keeps its own key, mouse, render, and result
 //! logic, so the session only orchestrates.
 
@@ -26,10 +26,10 @@ pub mod table;
 pub mod textbox;
 pub mod tree;
 
-use crate::_tui::session::Session;
-use crate::_tui::theme::Theme;
+use crate::package_manager::session::Session;
+use crate::package_manager::theme::Theme;
 use ansi_str::get_blocks;
-use crate::_tui::_explore::style::ansi_style_to_tui;
+use crate::console_explore::style::ansi_style_to_tui;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span, Text};
 use ratatui::widgets::{Block, Borders};

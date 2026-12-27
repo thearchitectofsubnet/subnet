@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/debug/view_files.rs lives here 
 paragraph end
 code start
 file: view_files.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct ViewFiles;
@@ -25,7 +25,7 @@ impl Command for ViewFiles {
         "These are files parsed and loaded at runtime."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("view files")
             .input_output_types(vec![(
                 Type::Nothing,

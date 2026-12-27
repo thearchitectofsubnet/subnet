@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/random/bool.rs lives here as .r
 paragraph end
 code start
 file: bool.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use rand::random_bool;
 
 #[derive(Clone)]

@@ -7,17 +7,17 @@ subnet-engine/engine-console/src/console_command/filesystem/open.rs lives here a
 paragraph end
 code start
 file: open.rs
-use crate::_command::_engine::{command_prelude::*, eval_ir_call};
+use crate::console_engine::{command_prelude::*, eval_ir_call};
 use _path::is_windows_device_path;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     DataSource, NuGlob, PipelineMetadata, ir,
     shell_error::{self, generic::GenericError, io::IoError},
 };
 use std::path::{Path, PathBuf};
 
 #[cfg(feature = "_command__sqlite")]
-use crate::_command::database::SQLiteDatabase;
-use crate::_command::formats::is_dotenv_file;
+use crate::console_command::database::SQLiteDatabase;
+use crate::console_command::formats::is_dotenv_file;
 
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
@@ -49,7 +49,7 @@ impl Command for Open {
         ]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("open")
             .input_output_types(vec![
                 (Type::Nothing, Type::Any),
@@ -113,7 +113,7 @@ impl Command for Open {
                 if is_windows_device_path(Path::new(&path.item.to_string())) {
                     Box::new(vec![Ok(PathBuf::from(path.item.to_string()))].into_iter())
                 } else {
-                    crate::_command::_engine::glob_from(
+                    crate::console_engine::glob_from(
                         &path,
                         &cwd,
                         call_span,
@@ -248,7 +248,7 @@ impl Command for Open {
                                 let file = String::from_utf8_lossy(
                                     engine_state.get_span_contents(arg_span),
                                 );
-                                return Err(crate::_command::formats::alias_converter_error(
+                                return Err(crate::console_command::formats::alias_converter_error(
                                     engine_state,
                                     alias,
                                     "open",
@@ -313,7 +313,7 @@ impl Command for Open {
         }
     }
 
-    fn examples(&self) -> Vec<crate::_command::_protocol::Example<'_>> {
+    fn examples(&self) -> Vec<crate::console_protocol::Example<'_>> {
         vec![
             Example {
                 description: "Open a file, with structure (based on file extension or SQLite database header).",

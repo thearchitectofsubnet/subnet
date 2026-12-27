@@ -9,7 +9,7 @@ code start
 file: call.rs
 use std::sync::Arc;
 
-use crate::_protocol::{
+use crate::console_protocol::{
     DeclId, ShellError, Span, Spanned, Value,
     ast::Expression,
     engine::{self, Argument, Stack},
@@ -27,7 +27,7 @@ pub struct Call {
     /// The span encompassing the command name and all arguments.
     pub span: Span,
     /// The base index of the arguments for this call within the
-    /// [argument stack](crate::_protocol::engine::ArgumentStack).
+    /// [argument stack](crate::console_protocol::engine::ArgumentStack).
     pub args_base: usize,
     /// The number of [`Argument`]s for the call. Note that this just counts the number of
     /// `Argument` entries on the stack, and has nothing to do with the actual number of positional

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/value/from_value.rs lives here
 paragraph end
 code start
 file: from_value.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     NuGlob, Range, Record, ShellError, Span, Spanned, Type, Value,
     ast::{CellPath, PathMember},
     casing::Casing,
@@ -71,7 +71,7 @@ use std::{
 ///
 /// # Enum Example
 /// ```
-/// # use crate::_protocol::_protocol::{FromValue, Value, ShellError, record, Span};
+/// # use crate::console_protocol::{FromValue, Value, ShellError, record, Span};
 /// #
 /// # let span = Span::unknown();
 /// #
@@ -102,7 +102,7 @@ use std::{
 ///
 /// # Struct Example
 /// ```
-/// # use crate::_protocol::_protocol::{FromValue, Value, ShellError, record, Span};
+/// # use crate::console_protocol::{FromValue, Value, ShellError, record, Span};
 /// #
 /// # let span = Span::unknown();
 /// #

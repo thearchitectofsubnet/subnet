@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/fzf_tui.rs lives here as .run only
 paragraph end
 code start
 file: fzf_tui.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::Action,
     cable::Cable,
     channels::{

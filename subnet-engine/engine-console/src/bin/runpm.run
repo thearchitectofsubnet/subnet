@@ -8,9 +8,9 @@ paragraph end
 code start
 file: runpm.rs
 //! The `runpm` executable: a thin door onto the CLI in
-//! [`::::::entry::cli`].
+//! [`crate::package_manager::entry::cli`].
 
 fn main() {
-    ::::::entry::cli::main();
+    crate::package_manager::entry::cli::main();
 }
 code end

@@ -11,7 +11,7 @@ file: colors.rs
 
 use ratatui::style::{Color, Modifier, Style};
 
-use crate::_explore::roles;
+use crate::console_explore::roles;
 
 pub fn accent() -> Color {
     roles::text()

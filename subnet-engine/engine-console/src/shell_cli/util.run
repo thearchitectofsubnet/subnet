@@ -9,10 +9,10 @@ code start
 file: util.rs
 #![allow(clippy::byte_char_slices)]
 
-use crate::::_cmd_base::hook::eval_hook;
-use crate::::_engine::{eval_block, eval_block_with_early_return, exit::kill_jobs_and_exit};
-use crate::::_parser::{Token, TokenContents, lex, parse, unescape_unquote_string};
-use crate::::_protocol::{
+use crate::shell_cli::_cmd_base::hook::eval_hook;
+use crate::console_engine::{eval_block, eval_block_with_early_return, exit::kill_jobs_and_exit};
+use crate::console_parser::{Token, TokenContents, lex, parse, unescape_unquote_string};
+use crate::console_protocol::{
     ByteStream, ByteStreamSource, ListStream, PipelineData, PipelineMetadata, ShellError, Signals,
     Span, Value,
     ast::Block,
@@ -26,9 +26,9 @@ use crate::::_protocol::{
     truncate_value_to_budget, value_from_bytes, value_is_error_only,
 };
 #[cfg(windows)]
-use crate::::_utils::enable_vt_processing;
-use crate::::_utils::time::Instant;
-use crate::::_utils::{escape_quote_string, perf};
+use crate::console_utils::enable_vt_processing;
+use crate::console_utils::time::Instant;
+use crate::console_utils::{escape_quote_string, perf};
 use std::path::Path;
 
 // This will collect environment variables from std::env and adds them to a stack.
@@ -419,7 +419,7 @@ pub(crate) fn evaluate_parsed_block(
     // is not scrolled off the screen by the warning.
     stack.flush_last_result_truncation_warning(engine_state, Span::unknown());
 
-    let pipefail = crate::::_experimental::PIPE_FAIL.get();
+    let pipefail = crate::console_experimental::PIPE_FAIL.get();
     if !pipefail {
         return Ok(false);
     }

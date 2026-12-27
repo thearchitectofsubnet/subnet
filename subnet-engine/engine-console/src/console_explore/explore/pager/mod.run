@@ -36,8 +36,8 @@ use crossterm::{
 };
 use events::UIEvents;
 use lscolors::LsColors;
-use crate::_explore::_color_config::StyleComputer;
-use crate::_explore::_protocol::{
+use crate::console_color_config::StyleComputer;
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };
@@ -562,8 +562,8 @@ fn render_cmd_bar_search(f: &mut Frame, area: Rect, pager: &Pager<'_>, config: &
     if pager.search_buf.search_results.is_empty() && !pager.search_buf.is_search_input {
         let message = format!("Pattern not found: {}", pager.search_buf.buf_cmd_input);
         let style = NuStyle {
-            background: Some(crate::_explore::roles::nu_err()),
-            foreground: Some(crate::_explore::roles::nu_text()),
+            background: Some(crate::console_explore::roles::nu_err()),
+            foreground: Some(crate::console_explore::roles::nu_text()),
             ..Default::default()
         };
 

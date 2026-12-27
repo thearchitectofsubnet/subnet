@@ -8,7 +8,7 @@ paragraph end
 code start
 file: compile_error.rs
 #![allow(unused_assignments)]
-use crate::_protocol::{RegId, Span};
+use crate::console_protocol::{RegId, Span};
 use miette::Diagnostic;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;

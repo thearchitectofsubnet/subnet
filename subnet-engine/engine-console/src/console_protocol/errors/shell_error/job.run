@@ -10,7 +10,7 @@ file: job.rs
 use miette::Diagnostic;
 use thiserror::Error;
 
-use crate::_protocol::{JobId, Span};
+use crate::console_protocol::{JobId, Span};
 
 /// Errors when working working with jobs.
 #[derive(Debug, Clone, Copy, PartialEq, Error, Diagnostic)]

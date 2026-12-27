@@ -7,15 +7,15 @@ subnet-engine/engine-console/src/console_command/system/run_internal.rs lives he
 paragraph end
 code start
 file: run_internal.rs
-use crate::_command::misc::deferred_arguments::{
+use crate::console_command::misc::deferred_arguments::{
     ArgumentTarget, DeferredArgument, bind_deferred_arguments, call_arguments, deferred_arguments,
     split_off_callee_arguments,
 };
-use crate::_command::_engine::{
+use crate::console_engine::{
     DEFERRED_ARGUMENTS_PARSER_INFO, command_prelude::*, eval_ir_call, find_builtin_decl,
     get_full_help,
 };
-use crate::_command::_protocol::{Flag, FromValue, ParseError, engine, ir};
+use crate::console_protocol::{Flag, FromValue, ParseError, engine, ir};
 
 /// Internal command used by the `%($cmd)`/`%$cmd` dynamic builtin dispatch syntax.
 ///

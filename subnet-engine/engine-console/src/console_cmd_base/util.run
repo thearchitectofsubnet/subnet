@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_base/util.rs lives here as .run onl
 paragraph end
 code start
 file: util.rs
-use crate::_cmd_base::_protocol::{
+use crate::console_protocol::{
     Range, ShellError, Span, Value,
     engine::{EngineState, Stack},
     shell_error::generic::GenericError,

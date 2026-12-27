@@ -9,9 +9,9 @@ code start
 file: float.rs
 use std::borrow::Cow;
 
-use crate::_command::_cmd_base::input_handler::{CellPathOnlyArgs, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_command::_cmd_base::input_handler::{CellPathOnlyArgs, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct IntoFloat;

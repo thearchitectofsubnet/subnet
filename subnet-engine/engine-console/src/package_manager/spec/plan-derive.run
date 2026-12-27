@@ -669,7 +669,7 @@ pub fn derive_plans(
     Ok(plans)
 }
 
-impl crate::::spec::plan_actions::PackagePlanView for PackagePlan {
+impl crate::package_manager::spec::plan_actions::PackagePlanView for PackagePlan {
     fn package_plan_name(&self) -> &str {
         &self.name
     }
@@ -686,16 +686,16 @@ impl crate::::spec::plan_actions::PackagePlanView for PackagePlan {
 // ---------------------------------------------------------------------------
 // The full spec from spec::spec, in this module's value shapes
 
-fn form_from_build_arg(arg: &crate::::spec::spec::BuildArg) -> Form {
-    use crate::::spec::spec::BuildArg;
+fn form_from_build_arg(arg: &crate::package_manager::spec::spec::BuildArg) -> Form {
+    use crate::package_manager::spec::spec::BuildArg;
     match arg {
         BuildArg::Str(text) => Form::String(text.clone()),
         BuildArg::List(items) => Form::List(items.iter().map(form_from_build_arg).collect()),
     }
 }
 
-fn form_from_install_form(form: &crate::::spec::spec::InstallForm) -> Form {
-    use crate::::spec::spec::InstallArg;
+fn form_from_install_form(form: &crate::package_manager::spec::spec::InstallForm) -> Form {
+    use crate::package_manager::spec::spec::InstallArg;
     let mut items = vec![Form::Symbol(form.kind.clone())];
     for arg in &form.args {
         items.push(match arg {
@@ -707,7 +707,7 @@ fn form_from_install_form(form: &crate::::spec::spec::InstallForm) -> Form {
 }
 
 /// Turn the full spec into the shape this module derives from.
-pub fn spec_from_full(specification: &crate::::spec::spec::Spec) -> Spec {
+pub fn spec_from_full(specification: &crate::package_manager::spec::spec::Spec) -> Spec {
     let source = plan_source(specification.source());
     let flags = specification
         .flags()
@@ -758,17 +758,17 @@ pub fn spec_from_full(specification: &crate::::spec::spec::Spec) -> Spec {
     }
 }
 
-fn plan_source(source: &crate::::spec::spec::SpecSource) -> Source {
+fn plan_source(source: &crate::package_manager::spec::spec::SpecSource) -> Source {
     Source {
-        url: crate::::spec::spec::source_url(source),
-        commit: crate::::spec::spec::source_commit(source).map(str::to_string),
+        url: crate::package_manager::spec::spec::source_url(source),
+        commit: crate::package_manager::spec::spec::source_commit(source).map(str::to_string),
     }
 }
 
 /// Derive plans for the full spec type, the adapter the rest of the tree
 /// calls through `spec::plan`.
 pub fn derive_plans_for_specs(
-    specifications: &[crate::::spec::spec::Spec],
+    specifications: &[crate::package_manager::spec::spec::Spec],
     global_config: &Config,
     per_package_config: &Config,
 ) -> Result<Vec<PackagePlan>, StateError> {
@@ -776,9 +776,9 @@ pub fn derive_plans_for_specs(
     derive_plans(&converted, global_config, per_package_config)
 }
 
-impl From<StateError> for crate::::errors::error_type::ExnFailState {
+impl From<StateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: StateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let kind = match error.kind {
             ErrorKind::Config => StateKind::Config,
             ErrorKind::Resolve => StateKind::Resolve,

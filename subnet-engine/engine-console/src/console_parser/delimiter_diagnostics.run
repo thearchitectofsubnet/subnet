@@ -14,7 +14,7 @@ file: delimiter_diagnostics.rs
 //! exist. It does not invent errors and does not run source lookback heuristics.
 
 use super::{BlockKind, OpenFrame};
-use crate::_parser::_protocol::{ParseError, Span};
+use crate::console_protocol::{ParseError, Span};
 use std::borrow::Cow;
 
 pub(super) fn closing_delimiter_str(block: BlockKind) -> &'static str {

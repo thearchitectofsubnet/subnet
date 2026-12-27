@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/shell_history_nucleo_matcher/config.rs lives he
 paragraph end
 code start
 file: config.rs
-use crate::_nucleo_matcher::chars::CharClass;
-use crate::_nucleo_matcher::score::BONUS_BOUNDARY;
+use crate::shell_history_nucleo_matcher::chars::CharClass;
+use crate::shell_history_nucleo_matcher::score::BONUS_BOUNDARY;
 
 /// Configuration data that controls how a matcher behaves
 #[non_exhaustive]

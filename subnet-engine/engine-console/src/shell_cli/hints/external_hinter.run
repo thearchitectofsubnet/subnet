@@ -9,8 +9,8 @@ code start
 file: external_hinter.rs
 use log::error;
 use nu_ansi_term::Style;
-use crate::::_engine::ClosureEvalOnce;
-use crate::::_protocol::{
+use crate::console_engine::ClosureEvalOnce;
+use crate::console_protocol::{
     PipelineData, Record, Span, Value,
     engine::{Closure, EngineState, Stack},
 };

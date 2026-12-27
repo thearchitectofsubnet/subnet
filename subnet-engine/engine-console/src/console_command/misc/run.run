@@ -11,10 +11,10 @@ use super::deferred_arguments::{
     ArgumentTarget, DeferredArgument, bind_deferred_arguments, call_arguments, deferred_arguments,
     split_off_callee_arguments,
 };
-use crate::_command::_engine::{CallEval, command_prelude::*, get_eval_block_with_early_return, get_full_help};
-use crate::_command::_parser::{find_main_block_id_in_script, parse};
+use crate::console_engine::{CallEval, command_prelude::*, get_eval_block_with_early_return, get_full_help};
+use crate::console_parser::{find_main_block_id_in_script, parse};
 use _path::{absolute_with, is_windows_device_path};
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     BlockId, CompareTypes, DeclId, Flag, Value,
     ast::Block,
     engine::{self, CommandType, StateWorkingSet, named_flags::list_spread_before_required_error},

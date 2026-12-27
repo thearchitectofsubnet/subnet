@@ -789,7 +789,7 @@ pub fn get_ls_colors(lscolors_env_string: Option<String>) -> LsColors {
 macro_rules! perf {
     // `perf!(msg, start_instant, use_color)`: logs the time elapsed since `start_instant`.
     ($msg:expr, $dur:expr, $use_color:expr) => {{
-        $crate::_utils::perf!($msg, elapsed: $dur.elapsed(), $use_color)
+        $crate::console_utils::perf!($msg, elapsed: $dur.elapsed(), $use_color)
     }};
     // `perf!(msg, elapsed: duration, use_color)`: logs an already measured duration, for phases
     // that ran before the logger existed.

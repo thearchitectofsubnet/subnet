@@ -11,7 +11,7 @@ file: status_line.rs
 //! first error, or else the signature of the command under the cursor, the
 //! type the pipeline outputs and, for a line of const commands, its value.
 
-use crate::::{
+use crate::shell_cli::{
     completions::catch_completion_panic,
     signature_help::{SignatureLabel, find_active_call},
     syntax_highlight::{LineParseCache, ParsedHighlight},
@@ -19,15 +19,15 @@ use crate::::{
 };
 use miette::Diagnostic;
 use nu_ansi_term::Style;
-use crate::::_color_config::StyleComputer;
-use crate::::_parser::{TokenContents, lex};
-use crate::::_protocol::{
+use crate::console_color_config::StyleComputer;
+use crate::console_parser::{TokenContents, lex};
+use crate::console_protocol::{
     Config, ParseError, PipelineData, Signals, Span, StatusLineConfig, Type, Value,
     ast::{Block, Expr, Expression, Traverse},
     engine::{EngineState, StateDelta, StateWorkingSet},
     eval_const::eval_const_subexpression,
 };
-use crate::::_utils::strip_ansi_unlikely;
+use crate::console_utils::strip_ansi_unlikely;
 use std::{
     ops::ControlFlow,
     sync::{

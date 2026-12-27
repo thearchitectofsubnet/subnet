@@ -9,8 +9,8 @@ code start
 file: mod.rs
 //! Implements the stream multiplexing interface for both the plugin side and the engine side.
 
-use crate::_plugin_core::_plugin_protocol::{ByteStreamInfo, ListStreamInfo, PipelineDataHeader, StreamMessage};
-use crate::_plugin_core::_protocol::{
+use crate::console_plugin_protocol::{ByteStreamInfo, ListStreamInfo, PipelineDataHeader, StreamMessage};
+use crate::console_protocol::{
     ByteStream, ListStream, PipelineData, Reader, ShellError, Signals,
     engine::Sequence,
     shell_error::{bridge::ShellErrorBridge, io::IoError},
@@ -23,7 +23,7 @@ use std::{
 
 pub mod stream;
 
-use crate::_plugin_core::Encoder;
+use crate::console_plugin_core::Encoder;
 
 use self::stream::{
     StreamManager, StreamManagerHandle, StreamReaderHold, StreamReaderSignal, StreamWriter,
@@ -244,7 +244,7 @@ pub trait Interface: Clone + Send {
     /// Flush the output buffer, so messages are visible to the other side.
     fn flush(&self) -> Result<(), ShellError>;
 
-    /// Get the sequence for generating new [`StreamId`](crate::_plugin_core::_plugin_protocol::StreamId)s.
+    /// Get the sequence for generating new [`StreamId`](crate::console_plugin_protocol::StreamId)s.
     fn stream_id_sequence(&self) -> &Sequence;
 
     /// Get the [`StreamManagerHandle`] for doing stream operations.

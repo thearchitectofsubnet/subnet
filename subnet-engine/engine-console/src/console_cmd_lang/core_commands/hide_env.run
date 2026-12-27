@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/hide_env.rs live
 paragraph end
 code start
 file: hide_env.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_engine::env::is_automatic_env_var;
-use crate::_cmd_lang::_engine::env::var;
-use crate::_cmd_lang::_protocol::did_you_mean;
-use crate::_cmd_lang::_protocol::engine::env_var_eq;
+use crate::console_engine::command_prelude::*;
+use crate::console_engine::env::is_automatic_env_var;
+use crate::console_engine::env::var;
+use crate::console_protocol::did_you_mean;
+use crate::console_protocol::engine::env_var_eq;
 
 #[derive(Clone)]
 pub struct HideEnv;
@@ -21,7 +21,7 @@ impl Command for HideEnv {
         "hide-env"
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("hide-env")
             .input_output_types(vec![(Type::Nothing, Type::Nothing)])
             .param(Parameter::Rest(

@@ -8,7 +8,7 @@ paragraph end
 code start
 file: dummy.rs
 use super::provider::Clipboard;
-use crate::_command::_protocol::{ShellError, shell_error::generic::GenericError};
+use crate::console_protocol::{ShellError, shell_error::generic::GenericError};
 
 pub(crate) struct DummyClipboard;
 

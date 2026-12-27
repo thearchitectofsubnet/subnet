@@ -15,8 +15,8 @@ use notify_debouncer_full::{
         event::{DataChange, ModifyKind, RenameMode},
     },
 };
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::{
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::{
     Signals,
     engine::Closure,
     report_shell_error, report_shell_warning,
@@ -67,7 +67,7 @@ impl Command for Watch {
         vec!["watcher", "reload", "filesystem"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("watch")
             .input_output_types(vec![
                 (Type::Nothing, Type::Nothing),
@@ -174,7 +174,7 @@ impl Command for Watch {
                     eprintln!("Absolute glob path: {absolute_path:?}");
                 }
                 let path_str = absolute_path.to_string_lossy();
-                if crate::_command::_experimental::DC_GLOB.get() {
+                if crate::console_experimental::DC_GLOB.get() {
                     _glob::dc_glob::DcPattern::new(path_str.as_ref())
                         .map(WatchGlob::DcGlob)
                         .map_err(|_| ShellError::TypeMismatch {
@@ -240,7 +240,7 @@ impl Command for Watch {
                             or as the source of a `for` loop."
                         .to_string()
                         .into(),
-                    report_mode: crate::_command::_protocol::ReportMode::FirstUse,
+                    report_mode: crate::console_protocol::ReportMode::FirstUse,
                 },
             );
 

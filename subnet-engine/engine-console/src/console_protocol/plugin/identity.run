@@ -9,7 +9,7 @@ code start
 file: identity.rs
 use std::path::{Path, PathBuf};
 
-use crate::_protocol::{ParseError, ShellError, Spanned, shell_error::generic::GenericError};
+use crate::console_protocol::{ParseError, ShellError, Spanned, shell_error::generic::GenericError};
 
 /// Error when an invalid plugin filename was encountered.
 #[derive(Debug, Clone)]

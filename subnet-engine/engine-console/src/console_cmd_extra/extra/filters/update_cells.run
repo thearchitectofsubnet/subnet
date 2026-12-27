@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_extra/extra/filters/update_cells.rs
 paragraph end
 code start
 file: update_cells.rs
-use crate::_cmd_extra::_engine::{ClosureEval, command_prelude::*};
-use crate::_cmd_extra::_protocol::{
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::{
     DeprecationEntry, DeprecationType, PipelineIterator, ReportMode, engine::Closure,
     shell_error::eval_block_with_input::EvalBlockWithInputError,
 };

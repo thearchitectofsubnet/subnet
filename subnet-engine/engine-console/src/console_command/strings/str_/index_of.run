@@ -9,10 +9,10 @@ code start
 file: index_of.rs
 use std::ops::Bound;
 
-use crate::_command::{grapheme_flags, grapheme_flags_const};
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{IntRange, engine::StateWorkingSet};
+use crate::console_command::{grapheme_flags, grapheme_flags_const};
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{IntRange, engine::StateWorkingSet};
 use unicode_segmentation::UnicodeSegmentation;
 
 struct Arguments {

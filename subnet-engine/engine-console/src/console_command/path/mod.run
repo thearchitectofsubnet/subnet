@@ -31,7 +31,7 @@ pub use self_::PathSelf;
 pub use split::PathSplit;
 pub use r#type::PathType;
 
-use crate::_command::_protocol::{ShellError, Span, Value};
+use crate::console_protocol::{ShellError, Span, Value};
 use std::path::Path as StdPath;
 
 #[cfg(windows)]

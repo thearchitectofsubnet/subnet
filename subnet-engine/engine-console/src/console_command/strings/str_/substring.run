@@ -9,10 +9,10 @@ code start
 file: substring.rs
 use std::ops::Bound;
 
-use crate::_command::{grapheme_flags, grapheme_flags_const};
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{IntRange, engine::StateWorkingSet};
+use crate::console_command::{grapheme_flags, grapheme_flags_const};
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{IntRange, engine::StateWorkingSet};
 use unicode_segmentation::UnicodeSegmentation;
 
 #[derive(Clone)]
@@ -237,20 +237,20 @@ fn action(input: &Value, args: &Arguments, head: Span) -> Value {
 #[cfg(test)]
 #[allow(clippy::reversed_empty_ranges)]
 mod tests {
-    use crate::_command::_protocol::IntRange;
+    use crate::console_protocol::IntRange;
 
     use super::{Arguments, Span, StrSubstring, Value, action};
 
     #[test]
-    fn test_examples() -> crate::_command::_test_support::Result {
-        crate::_command::_test_support::test().examples(StrSubstring)
+    fn test_examples() -> crate::console_test_support::Result {
+        crate::console_test_support::test().examples(StrSubstring)
     }
 
     #[derive(Clone, Copy, Debug)]
     struct RangeHelper {
         start: i64,
         end: i64,
-        inclusion: crate::_command::_protocol::ast::RangeInclusion,
+        inclusion: crate::console_protocol::ast::RangeInclusion,
     }
 
     #[derive(Debug)]
@@ -264,7 +264,7 @@ mod tests {
             RangeHelper {
                 start: *value.start(),
                 end: *value.end(),
-                inclusion: crate::_command::_protocol::ast::RangeInclusion::Inclusive,
+                inclusion: crate::console_protocol::ast::RangeInclusion::Inclusive,
             }
         }
     }
@@ -274,7 +274,7 @@ mod tests {
             RangeHelper {
                 start: value.start,
                 end: value.end,
-                inclusion: crate::_command::_protocol::ast::RangeInclusion::RightExclusive,
+                inclusion: crate::console_protocol::ast::RangeInclusion::RightExclusive,
             }
         }
     }

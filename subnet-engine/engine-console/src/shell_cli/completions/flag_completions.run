@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/shell_cli/completions/flag_completions.rs lives
 paragraph end
 code start
 file: flag_completions.rs
-use crate::::completions::{
+use crate::shell_cli::completions::{
     Completer, Context, Fetched, SemanticSuggestion, completion_options::NuMatcher,
     to_reedline_span,
 };
-use crate::::_protocol::{DeclId, SuggestionKind};
+use crate::console_protocol::{DeclId, SuggestionKind};
 use reedline::Suggestion;
 
 #[derive(Clone)]

@@ -11,7 +11,7 @@ file: mod.rs
 
 use data_encoding::Encoding;
 
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 mod base32;
 mod base32hex;

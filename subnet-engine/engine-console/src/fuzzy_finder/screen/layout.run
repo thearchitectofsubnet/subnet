@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/layout.rs lives here as .ru
 paragraph end
 code start
 file: layout.rs
-use crate::::{
+use crate::fuzzy_finder::{
     config::{
         layers::MergedConfig,
         ui::{BorderType, Padding},
@@ -62,11 +62,11 @@ impl Display for InputPosition {
     }
 }
 
-impl From<crate::::cli::args::InputPosition> for InputPosition {
-    fn from(value: crate::::cli::args::InputPosition) -> Self {
+impl From<crate::fuzzy_finder::cli::args::InputPosition> for InputPosition {
+    fn from(value: crate::fuzzy_finder::cli::args::InputPosition) -> Self {
         match value {
-            crate::::cli::args::InputPosition::Top => InputPosition::Top,
-            crate::::cli::args::InputPosition::Bottom => InputPosition::Bottom,
+            crate::fuzzy_finder::cli::args::InputPosition::Top => InputPosition::Top,
+            crate::fuzzy_finder::cli::args::InputPosition::Bottom => InputPosition::Bottom,
         }
     }
 }
@@ -91,13 +91,13 @@ pub enum Orientation {
     Portrait,
 }
 
-impl From<crate::::cli::args::LayoutOrientation> for Orientation {
-    fn from(value: crate::::cli::args::LayoutOrientation) -> Self {
+impl From<crate::fuzzy_finder::cli::args::LayoutOrientation> for Orientation {
+    fn from(value: crate::fuzzy_finder::cli::args::LayoutOrientation) -> Self {
         match value {
-            crate::::cli::args::LayoutOrientation::Landscape => {
+            crate::fuzzy_finder::cli::args::LayoutOrientation::Landscape => {
                 Orientation::Landscape
             }
-            crate::::cli::args::LayoutOrientation::Portrait => {
+            crate::fuzzy_finder::cli::args::LayoutOrientation::Portrait => {
                 Orientation::Portrait
             }
         }

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/example.rs 
 paragraph end
 code start
 file: example.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_protocol::engine::Closure;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone)]
 pub struct AttrExample;

@@ -69,7 +69,7 @@ fn edge_text(buf: &mut Buffer, area: Rect, text: &str, right: bool, y: u16, styl
     }
     let x = if right { area.x + area.width - 2 - n } else { area.x + 2 };
     let style = if text.contains("update needed") {
-        Style::default().fg(crate::_tui::theme::error())
+        Style::default().fg(crate::package_manager::theme::error())
     } else {
         style
     };

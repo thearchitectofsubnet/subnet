@@ -43,34 +43,34 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
-use crate::::errors::error_type::{raise_state_error, ErrorKind, StateError};
-use crate::::git::vault::{vault_init, vault_namespace};
-use crate::::install::closure_lock::call_with_closure_lock;
-use crate::::install::local_perform::perform_action;
-use crate::::machine::directories::{roots_data, scope_roots, Scope};
-use crate::::narration::narration::{skip, step, wait_for, with_op};
-use crate::::queue::journal::{
+use crate::package_manager::errors::error_type::{raise_state_error, ErrorKind, StateError};
+use crate::package_manager::git::vault::{vault_init, vault_namespace};
+use crate::package_manager::install::closure_lock::call_with_closure_lock;
+use crate::package_manager::install::local_perform::perform_action;
+use crate::package_manager::machine::directories::{roots_data, scope_roots, Scope};
+use crate::package_manager::narration::narration::{skip, step, wait_for, with_op};
+use crate::package_manager::queue::journal::{
     journal_file, journal_record_end, journal_record_start, journal_step_done,
 };
-use crate::::spec::plan::{
+use crate::package_manager::spec::plan::{
     list_to_plan, lower_package_plan, package_plan_input_hash, package_plan_name,
     package_plan_slot, package_plan_store_dir, plan_actions, plan_to_text, Action, PackagePlan,
     Plan,
 };
-use crate::::spec::run_file::spec_file_name;
-use crate::::spec::spec::{source_commit, source_url, spec_name, spec_source, spec_version, Spec};
-use crate::::spec::spec_read::read_spec_file;
-use crate::::spec::version::version_to_string;
-use crate::::store::local_source_pin::pin_local_sources;
-use crate::::store::lockfile::{
+use crate::package_manager::spec::run_file::spec_file_name;
+use crate::package_manager::spec::spec::{source_commit, source_url, spec_name, spec_source, spec_version, Spec};
+use crate::package_manager::spec::spec_read::read_spec_file;
+use crate::package_manager::spec::version::version_to_string;
+use crate::package_manager::store::local_source_pin::pin_local_sources;
+use crate::package_manager::store::lockfile::{
     lock_entry_commit, lock_entry_name, lock_entry_version, lockfile_entries, read_lockfile,
     LockEntry,
 };
-use crate::::store::manifest::{
+use crate::package_manager::store::manifest::{
     manifest_read, manifest_upsert, manifest_write, Manifest, ManifestEntry,
 };
-use crate::::spec::plan::{check_spec_conflicts, derive_plans};
-use crate::::store::query::verify_source;
+use crate::package_manager::spec::plan::{check_spec_conflicts, derive_plans};
+use crate::package_manager::store::query::verify_source;
 
 /// A cancellation event. The Racket side accepts any synchronizable
 /// event; the nearest std-only equivalent is a shared flag polled
@@ -81,7 +81,7 @@ pub struct Cancel(CancelInner);
 #[derive(Clone)]
 enum CancelInner {
     Flag(Arc<AtomicBool>),
-    Event(crate::::machine::cancel::CancelEvent),
+    Event(crate::package_manager::machine::cancel::CancelEvent),
 }
 
 impl Default for Cancel {
@@ -102,7 +102,7 @@ impl Cancel {
     }
 
     /// Follow a machine cancel source instead of a private flag.
-    pub fn from_event(event: &crate::::machine::cancel::CancelEvent) -> Self {
+    pub fn from_event(event: &crate::package_manager::machine::cancel::CancelEvent) -> Self {
         Self(CancelInner::Event(event.clone()))
     }
 
@@ -386,7 +386,7 @@ pub fn apply_plan(
             ).as_str()),
             &[],
             || call_with_closure_lock(state, id, note, run, None)
-                .map_err(crate::::errors::error_type::ExnFailState::from)?,
+                .map_err(crate::package_manager::errors::error_type::ExnFailState::from)?,
         )
         .map_err(Into::into)
     } else {
@@ -404,7 +404,7 @@ pub fn apply_plan(
         "the resources each spawned child left behind are reclaimed here",
         Some("collect-garbage after the pass"),
         &[],
-        || Ok::<(), crate::::narration::narration::OpError>(()),
+        || Ok::<(), crate::package_manager::narration::narration::OpError>(()),
     );
 
     Ok(())
@@ -519,7 +519,7 @@ pub fn scan_specs(
                 "no two packages may claim one destination",
                 None,
              &[]);
-            let conflict_specs: Vec<crate::::spec::plan_conflicts::Spec> =
+            let conflict_specs: Vec<crate::package_manager::spec::plan_conflicts::Spec> =
                 specs.iter().map(Into::into).collect();
             check_spec_conflicts(&conflict_specs)?;
 
@@ -721,7 +721,7 @@ pub fn state_apply(
                             },
                             None,
                         )
-                        .map_err(crate::::errors::error_type::ExnFailState::from)?
+                        .map_err(crate::package_manager::errors::error_type::ExnFailState::from)?
                     },
                 )
                 .map_err(Into::into)
@@ -818,8 +818,8 @@ fn live_apply(
                         e,
                     )
                 })?;
-                vault_init(Path::new(vault), &crate::::git::vault::RunOptions::default())
-                    .map_err(crate::::errors::error_type::ExnFailState::from)
+                vault_init(Path::new(vault), &crate::package_manager::git::vault::RunOptions::default())
+                    .map_err(crate::package_manager::errors::error_type::ExnFailState::from)
             },
         )?;
     }
@@ -862,7 +862,7 @@ fn live_apply(
         "the resources each spawned child left behind are reclaimed here",
         Some("collect-garbage after the run"),
         &[],
-        || Ok::<(), crate::::narration::narration::OpError>(()),
+        || Ok::<(), crate::package_manager::narration::narration::OpError>(()),
     );
 
     let by_name: HashMap<&str, &Spec> =
@@ -896,7 +896,7 @@ fn live_apply(
 }
 
 /// spec, vault -> string, where an export reads its source from
-fn export_origin(source: &crate::::spec::spec::SpecSource, vault: &str) -> String {
+fn export_origin(source: &crate::package_manager::spec::spec::SpecSource, vault: &str) -> String {
     let url = source_url(source);
     if url.starts_with("local:") {
         url
@@ -1039,7 +1039,7 @@ fn apply_one(
                 Some(format!("{id} into {versioned}").as_str()),
                 &[],
                 || {
-                    let local = crate::::install::local_perform::Action::from(a);
+                    let local = crate::package_manager::install::local_perform::Action::from(a);
                     perform_action(
                         &local,
                         Some(Path::new(&versioned)),

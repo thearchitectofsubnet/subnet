@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/casing.rs lives here as .run o
 paragraph end
 code start
 file: casing.rs
-use crate::_protocol::_utils::IgnoreCaseExt;
+use crate::console_utils::IgnoreCaseExt;
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
 

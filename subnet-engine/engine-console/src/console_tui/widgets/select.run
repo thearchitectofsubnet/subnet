@@ -9,13 +9,13 @@ code start
 file: select.rs
 //! `tui select`: a radio (or checkbox, with `--multi`) list of items.
 use super::table::{list_click, list_key, list_scroll, list_selection, list_value};
-use crate::_tui::filter::value_text;
-use crate::_tui::hooks::call_closure;
-use crate::_tui::keys::KeyPress;
-use crate::_tui::session::{Rows, Session};
-use crate::_tui::widget::{Caps, Effect, ListState, TuiWidget, WidgetState};
-use crate::_tui::_protocol::engine::Closure;
-use crate::_tui::_protocol::{Record, Span, Value};
+use crate::package_manager::filter::value_text;
+use crate::package_manager::hooks::call_closure;
+use crate::package_manager::keys::KeyPress;
+use crate::package_manager::session::{Rows, Session};
+use crate::package_manager::widget::{Caps, Effect, ListState, TuiWidget, WidgetState};
+use crate::console_protocol::engine::Closure;
+use crate::console_protocol::{Record, Span, Value};
 use ratatui::Frame;
 use ratatui::layout::{Constraint, Rect};
 use ratatui::text::{Line, Span as TSpan, Text};
@@ -43,7 +43,7 @@ impl SelectWidget {
     /// widget's data rows. The session filters them like a table's.
     pub fn items_or_data<'a>(&'a self, id: &str, session: &'a Session) -> &'a [Value] {
         if self.items.is_empty() {
-            crate::_tui::session::as_list(session.data_for(id))
+            crate::package_manager::session::as_list(session.data_for(id))
         } else {
             &self.items
         }

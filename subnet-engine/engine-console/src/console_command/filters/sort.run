@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/filters/sort.rs lives here as .
 paragraph end
 code start
 file: sort.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{ast::PathMember, casing::Casing};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{ast::PathMember, casing::Casing};
 
-use crate::_command::Comparator;
+use crate::console_command::Comparator;
 
 #[derive(Clone)]
 pub struct Sort;
@@ -24,7 +24,7 @@ impl Command for Sort {
         vec!["order"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("sort")
             .input_output_types(vec![
                 (
@@ -160,7 +160,7 @@ impl Command for Sort {
         let sorted: Value = match value {
             Value::Record { val, .. } => {
                 // Records have two sorting methods, toggled by presence or absence of -v
-                let record = crate::_command::sort_record(
+                let record = crate::console_command::sort_record(
                     val.into_owned(),
                     sort_by_value,
                     reverse,
@@ -189,9 +189,9 @@ impl Command for Sort {
                         .map(|members| CellPath { members })
                         .map(Comparator::CellPath)
                         .collect();
-                    crate::_command::sort_by(&mut vec, columns, span, insensitive, natural)?;
+                    crate::console_command::sort_by(&mut vec, columns, span, insensitive, natural)?;
                 } else {
-                    crate::_command::sort(&mut vec, insensitive, natural)?;
+                    crate::console_command::sort(&mut vec, insensitive, natural)?;
                 }
 
                 if reverse {

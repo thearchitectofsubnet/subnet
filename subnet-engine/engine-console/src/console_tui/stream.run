@@ -15,9 +15,9 @@ file: stream.rs
 //! stream is fast, slow, finite or endless makes no difference. A stream
 //! piped into a builder inside a child list (`[(ls | tui table)]`) rides in
 //! that child's widgets, so it survives the list collecting the `tui` value.
-use crate::_tui::app::TuiApp;
-use crate::_tui::_protocol::engine::EngineState;
-use crate::_tui::_protocol::{ByteStreamSource, ListStream, PipelineData, Signals, Span, Value};
+use crate::package_manager::app::TuiApp;
+use crate::console_protocol::engine::EngineState;
+use crate::console_protocol::{ByteStreamSource, ListStream, PipelineData, Signals, Span, Value};
 use std::fmt;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, SyncSender};
@@ -349,11 +349,11 @@ fn kill(pid: i64) {
     #[cfg(unix)]
     {
         const SIGPIPE: u32 = 13;
-        let _ = crate::_tui::_system::build_kill_command(false, std::iter::once(pid), Some(SIGPIPE)).output();
+        let _ = crate::console_system::build_kill_command(false, std::iter::once(pid), Some(SIGPIPE)).output();
     }
     #[cfg(not(unix))]
     {
-        let _ = crate::_tui::_system::kill_by_pid(pid);
+        let _ = crate::console_system::kill_by_pid(pid);
     }
 }
 code end

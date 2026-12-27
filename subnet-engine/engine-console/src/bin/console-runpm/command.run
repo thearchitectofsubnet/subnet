@@ -9,11 +9,11 @@ code start
 file: command.rs
 use lexopt::prelude::*;
 use _experimental as experimental_options;
-use ::::_parser::escape_for_script_arg;
-use ::::_protocol::{
+use crate::console_parser::escape_for_script_arg;
+use crate::console_protocol::{
     LabeledError, ShellError, Span, Spanned, Value, config::TableMode, did_you_mean,
 };
-use ::::_utils::{stdout_write_all_and_flush, strip_ansi_string_likely};
+use crate::console_utils::{stdout_write_all_and_flush, strip_ansi_string_likely};
 #[cfg(feature = "plugin")]
 use std::path::Path;
 use std::{

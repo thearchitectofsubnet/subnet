@@ -27,12 +27,12 @@ mod table;
 mod textbox;
 mod tree;
 
-use crate::_tui::app::{TuiApp, tui_type};
-use crate::_tui::widget::{Source, Widget, WidgetKind};
-use crate::_tui::_engine::{command_prelude::*, get_full_help};
-use crate::_tui::_protocol::engine::Closure;
-use crate::_tui::_protocol::{PipelineData, TableMode, Type, shell_error::generic::GenericError};
-use crate::_tui::_utils::NuCow;
+use crate::package_manager::app::{TuiApp, tui_type};
+use crate::package_manager::widget::{Source, Widget, WidgetKind};
+use crate::console_engine::{command_prelude::*, get_full_help};
+use crate::console_protocol::engine::Closure;
+use crate::console_protocol::{PipelineData, TableMode, Type, shell_error::generic::GenericError};
+use crate::console_utils::NuCow;
 
 pub use bind::TuiBind;
 pub use r#box::TuiBox;
@@ -351,7 +351,7 @@ pub(super) fn push_widget(
         title,
         border: call
             .get_flag::<Value>(engine_state, stack, "border")?
-            .map(|value| crate::_tui::theme::parse_border(&value))
+            .map(|value| crate::package_manager::theme::parse_border(&value))
             .transpose()?,
     });
     Ok(())

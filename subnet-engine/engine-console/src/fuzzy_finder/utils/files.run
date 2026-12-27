@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/utils/files.rs lives here as .run 
 paragraph end
 code start
 file: files.rs
-use crate::::utils::{
+use crate::fuzzy_finder::utils::{
     strings::{
         PRINTABLE_ASCII_THRESHOLD, proportion_of_printable_ascii_characters,
     },

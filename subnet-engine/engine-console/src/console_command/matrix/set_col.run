@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/matrix/set_col.rs lives here as
 paragraph end
 code start
 file: set_col.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::matrix::value::values_to_f64s;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_command::matrix::value::values_to_f64s;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixSetCol;
@@ -60,7 +60,7 @@ impl Command for MatrixSetCol {
 
         if matrix.array.ndim() != 2 {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Invalid dimensions",
                     format!(
                         "set-col requires a 2D matrix, got {} dimensions",
@@ -75,7 +75,7 @@ impl Command for MatrixSetCol {
             Value::List { vals, .. } => vals,
             _ => {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Invalid replacement",
                         "expected a list of numbers",
                         head,
@@ -89,7 +89,7 @@ impl Command for MatrixSetCol {
 
         if replacement_vals.len() != nrows {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Size mismatch",
                     format!(
                         "replacement has {} elements, but column has {} rows",
@@ -103,7 +103,7 @@ impl Command for MatrixSetCol {
 
         if index >= ncols {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Index out of bounds",
                     format!(
                         "column index {} is out of bounds, matrix has {} columns",

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/type_check.rs lives here as .run
 paragraph end
 code start
 file: type_check.rs
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     CompareTypes, ParseError, Span, Type, TypeSet,
     ast::{Assignment, Block, Comparison, Expr, Expression, Math, Operator, Pipeline, Range},
     combined_type_string,

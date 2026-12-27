@@ -9,11 +9,11 @@ code start
 file: fake_register.rs
 use std::{ops::Deref, sync::Arc};
 
-use crate::_plugin_test_support::_plugin::{Plugin, create_plugin_signature};
-use crate::_plugin_test_support::_plugin_engine::PluginDeclaration;
-use crate::_plugin_test_support::_protocol::{RegisteredPlugin, ShellError, engine::StateWorkingSet};
+use crate::console_plugin::{Plugin, create_plugin_signature};
+use crate::console_plugin_engine::PluginDeclaration;
+use crate::console_protocol::{RegisteredPlugin, ShellError, engine::StateWorkingSet};
 
-use crate::_plugin_test_support::{fake_persistent_plugin::FakePersistentPlugin, spawn_fake_plugin::spawn_fake_plugin};
+use crate::console_plugin_test_support::{fake_persistent_plugin::FakePersistentPlugin, spawn_fake_plugin::spawn_fake_plugin};
 
 /// Register all of the commands from the plugin into the [`StateWorkingSet`]
 pub fn fake_register(

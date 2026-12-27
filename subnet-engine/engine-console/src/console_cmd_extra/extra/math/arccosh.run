@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_extra/extra/math/arccosh.rs lives h
 paragraph end
 code start
 file: arccosh.rs
-use crate::_cmd_extra::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MathArcCosH;

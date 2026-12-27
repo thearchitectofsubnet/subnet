@@ -18,10 +18,10 @@ use fff_search::{
     SharedFrecency,
     watch::{WatchEvent, WatchId, WatchOptions},
 };
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_protocol::{ListStream, PipelineMetadata, Signals};
-use crate::_command::_utils::time::Instant;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{ListStream, PipelineMetadata, Signals};
+use crate::console_utils::time::Instant;
 use pathdiff::diff_paths;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};

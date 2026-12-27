@@ -9,8 +9,8 @@ code start
 file: command_completions.rs
 use std::collections::HashSet;
 
-use crate::::completions::{Completer, Context, Fetched, to_reedline_span};
-use crate::::_protocol::{
+use crate::shell_cli::completions::{Completer, Context, Fetched, to_reedline_span};
+use crate::console_protocol::{
     Category, DeclId, SuggestionKind,
     engine::{CommandType, StateWorkingSet},
 };
@@ -176,8 +176,8 @@ impl CommandCompletion {
             }
 
             let raw_name = String::from_utf8_lossy(name_bytes);
-            let name = match self.quote_internals && crate::::_utils::needs_quoting(&raw_name) {
-                true => crate::::_utils::escape_quote_string(&raw_name),
+            let name = match self.quote_internals && crate::console_utils::needs_quoting(&raw_name) {
+                true => crate::console_utils::escape_quote_string(&raw_name),
                 false => raw_name.into_owned(),
             };
 

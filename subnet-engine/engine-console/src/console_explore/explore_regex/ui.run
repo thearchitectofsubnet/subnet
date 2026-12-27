@@ -9,9 +9,9 @@ code start
 file: ui.rs
 //! UI drawing functions and application loop for the regex explorer.
 
-use crate::_explore::explore_regex::app::{App, InputFocus};
-use crate::_explore::explore_regex::colors::{bg_dark, fg_primary, styles};
-use crate::_explore::explore_regex::quick_ref::QuickRefEntry;
+use crate::console_explore::explore_regex::app::{App, InputFocus};
+use crate::console_explore::explore_regex::colors::{bg_dark, fg_primary, styles};
+use crate::console_explore::explore_regex::quick_ref::QuickRefEntry;
 use edtui::{
     EditorEventHandler, EditorMode, EditorTheme, EditorView,
     actions::Paste,

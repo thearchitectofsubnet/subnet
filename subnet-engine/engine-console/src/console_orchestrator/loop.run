@@ -17,8 +17,8 @@ file: loop.rs
 
 use runfile::data::json::{json_object, JsonValue};
 
-use crate::::error::{Error, Result};
-use crate::::store::Store;
+use crate::console_orchestrator::error::{Error, Result};
+use crate::console_orchestrator::store::Store;
 
 /// The record kind of one loop.
 pub const LOOP: &str = "loop";
@@ -140,10 +140,10 @@ fn number_value(value: usize) -> JsonValue {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::::store::FileStore;
+    use crate::console_orchestrator::store::FileStore;
 
     fn temp_store() -> FileStore {
-        FileStore::open(crate::::store::temp_root("loop")).unwrap()
+        FileStore::open(crate::console_orchestrator::store::temp_root("loop")).unwrap()
     }
 
     #[test]

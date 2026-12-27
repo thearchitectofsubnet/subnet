@@ -14,19 +14,19 @@ file: scope.rs
 //! Permanent (global) bindings live on [`EngineState`] overlays. Nested parse scopes throw
 //! away their name maps on `exit_scope`, so two additional mechanisms recover locals:
 //!
-//! 1. **Variables** — each [`Variable`](crate::_engine::_protocol::engine::Variable) may store its `name`.
+//! 1. **Variables** — each [`Variable`](crate::console_protocol::engine::Variable) may store its `name`.
 //!    [`ScopeData::collect_vars`] builds a name→id map from permanent overlays, then overwrites
 //!    with stack-resident VarIds (outer→inner so the live binding wins). Non-const entries
 //!    without a stack value are skipped (supports `unlet`). Permanent names without
 //!    `Variable.name` still appear via overlays.
 //!
 //! 2. **Commands / aliases / externs / modules** — parse snapshots
-//!    [`ScopeBindings`](crate::_engine::_protocol::engine::ScopeBindings) onto [`Block`](crate::_engine::_protocol::ast::Block).
+//!    [`ScopeBindings`](crate::console_protocol::engine::ScopeBindings) onto [`Block`](crate::console_protocol::ast::Block).
 //!    At runtime:
 //!    - Whole blocks (closures, custom commands) push bindings on
 //!      [`Stack::active_scope_bindings`] in `eval_ir_block`.
 //!    - Keyword bodies inlined into parent IR record
-//!      [`ScopeRegion`](crate::_engine::_protocol::ir::ScopeRegion)s; `scope` includes regions that contain
+//!      [`ScopeRegion`](crate::console_protocol::ir::ScopeRegion)s; `scope` includes regions that contain
 //!      the current instruction index.
 //!
 //!    [`ScopeData::populate_decls`] / [`ScopeData::populate_modules`] merge permanent overlays,
@@ -34,7 +34,7 @@ file: scope.rs
 //!
 //! [`scope engine-stats`](crate) intentionally reports only engine-wide counts and ignores locals.
 
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     CommandWideCompleter, DeclId, ModuleId, Signature, Span, Type, Value, VarId,
     ast::Expr,
     engine::{Command, CommandType, EngineState, ScopeBindings, Stack, Visibility},
@@ -673,12 +673,12 @@ impl<'e, 's> ScopeData<'e, 's> {
         let last_result = Value::record(
             record! {
                 "name" => Value::string(
-                    format!("${}", crate::_engine::_protocol::LAST_RESULT_VAR_NAME),
+                    format!("${}", crate::console_protocol::LAST_RESULT_VAR_NAME),
                     span,
                 ),
                 "size_limit" => Value::filesize(config.max_last_result_size, span),
                 "memory_size" => Value::filesize(
-                    crate::_engine::_protocol::Filesize::new(self.stack.last_result_memory_size() as i64),
+                    crate::console_protocol::Filesize::new(self.stack.last_result_memory_size() as i64),
                     span,
                 ),
                 "truncated" => Value::bool(self.stack.last_result_was_truncated(), span),

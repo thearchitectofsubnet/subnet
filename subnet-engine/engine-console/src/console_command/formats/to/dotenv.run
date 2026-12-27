@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/formats/to/dotenv.rs lives here
 paragraph end
 code start
 file: dotenv.rs
-use crate::_command::formats::is_dotenv_key;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_engine::env::env_to_string;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_command::formats::is_dotenv_key;
+use crate::console_engine::command_prelude::*;
+use crate::console_engine::env::env_to_string;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct ToDotenv;

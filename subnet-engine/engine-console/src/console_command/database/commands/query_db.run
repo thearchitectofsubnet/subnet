@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/database/commands/query_db.rs l
 paragraph end
 code start
 file: query_db.rs
-use crate::_command::database::{SQLiteDatabase, values::sqlite::shell_value_to_params};
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::database::{SQLiteDatabase, values::sqlite::shell_value_to_params};
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct QueryDb;

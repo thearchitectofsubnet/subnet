@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/engine_sta
 paragraph end
 code start
 file: engine_stats.rs
-use crate::_cmd_lang::_engine::{command_prelude::*, scope::ScopeData};
+use crate::console_engine::{command_prelude::*, scope::ScopeData};
 
 #[derive(Clone)]
 pub struct ScopeEngineStats;

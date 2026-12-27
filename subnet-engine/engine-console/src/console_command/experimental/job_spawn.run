@@ -16,8 +16,8 @@ use std::{
     thread,
 };
 
-use crate::_command::_engine::{ClosureEvalOnce, command_prelude::*};
-use crate::_command::_protocol::{
+use crate::console_engine::{ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::{
     OutDest, Signals,
     engine::{Closure, CurrentJob, Job, Mailbox, Redirection, ThreadJob},
     report_shell_error,
@@ -35,7 +35,7 @@ impl Command for JobSpawn {
         "Spawn a background job and retrieve its ID."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("job spawn")
             .category(Category::Experimental)
             .input_output_types(vec![(Type::Nothing, Type::Int)])

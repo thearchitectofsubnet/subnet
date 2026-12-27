@@ -21,13 +21,13 @@ use std::io;
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use crate::::errors::error_type::{raise_state_error, ErrorKind, StateError};
-use crate::::git::vault::{vault_add, vault_export_commit, VaultAddOptions};
-use crate::::install::activate::{current_generation, profile_held, read_holds};
-use crate::::narration::narration::{decide, skip, step, with_op, OpKind};
-use crate::::spec::version::version_to_string;
-use crate::::store::lockfile::LockEntry;
-use crate::::store::manifest::ManifestEntry;
+use crate::package_manager::errors::error_type::{raise_state_error, ErrorKind, StateError};
+use crate::package_manager::git::vault::{vault_add, vault_export_commit, VaultAddOptions};
+use crate::package_manager::install::activate::{current_generation, profile_held, read_holds};
+use crate::package_manager::narration::narration::{decide, skip, step, with_op, OpKind};
+use crate::package_manager::spec::version::version_to_string;
+use crate::package_manager::store::lockfile::LockEntry;
+use crate::package_manager::store::manifest::ManifestEntry;
 
 /// lockentries manifest-entries string -> why-datum, spec/slot/pin
 /// (name, version, slot, flags, commit, url)
@@ -330,7 +330,7 @@ fn verify_diffs(
         name,
         pin,
         tree,
-        &crate::::git::vault::RunOptions::default(),
+        &crate::package_manager::git::vault::RunOptions::default(),
     )?;
     let want: HashMap<String, (InventoryKind, Vec<u8>)> = tree_inventory(tree)
         .map_err(|e| io_error("query-verify", "cannot read the exported tree", &e))?

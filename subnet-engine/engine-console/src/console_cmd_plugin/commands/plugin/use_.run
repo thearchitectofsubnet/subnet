@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/use_.rs live
 paragraph end
 code start
 file: use_.rs
-use crate::_cmd_plugin::_engine::command_prelude::*;
-use crate::_cmd_plugin::_protocol::engine::CommandType;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::CommandType;
 
 #[derive(Clone)]
 pub struct PluginUse;
@@ -22,7 +22,7 @@ impl Command for PluginUse {
         "Load a plugin from the plugin registry file into scope."
     }
 
-    fn signature(&self) -> crate::_cmd_plugin::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build(self.name())
             .input_output_types(vec![(Type::Nothing, Type::Nothing)])
             .named(

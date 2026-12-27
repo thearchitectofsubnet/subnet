@@ -9,7 +9,7 @@ code start
 file: shell_integration.rs
 use std::hash::Hash;
 
-use crate::::{event::Key, utils::hashmaps};
+use crate::fuzzy_finder::{event::Key, utils::hashmaps};
 use rustc_hash::FxHashMap;
 use serde::{Deserialize, Serialize};
 

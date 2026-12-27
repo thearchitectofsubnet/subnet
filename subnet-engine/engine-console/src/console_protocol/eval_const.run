@@ -11,7 +11,7 @@ file: eval_const.rs
 //!
 //! This enables you to assign `const`-constants and execute parse-time code dependent on this.
 //! e.g. `source $my_const`
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, Config, HistoryPath, IntoValue, PipelineData, Record, ShellError, Span, Value, VarId,
     ast::{self, Assignment, Block, Call, Expr, Expression, ExternalArgument},
     debugger::{DebugContext, WithoutDebug},
@@ -23,7 +23,7 @@ use crate::_protocol::{
     ir, record,
     shell_error::generic::GenericError,
 };
-use crate::_protocol::_system::os_info::{get_kernel_version, get_os_arch, get_os_family, get_os_name};
+use crate::console_system::os_info::{get_kernel_version, get_os_arch, get_os_family, get_os_name};
 use std::{
     path::{Path, PathBuf},
     sync::Arc,
@@ -305,7 +305,7 @@ fn collect_const(
 
 /// Evaluate a single const-call argument expression to a [`Value`].
 ///
-/// A positional declared as [`SyntaxShape::Block`](crate::_protocol::SyntaxShape::Block) parses to
+/// A positional declared as [`SyntaxShape::Block`](crate::console_protocol::SyntaxShape::Block) parses to
 /// [`Expr::Block`] and is materialized as a capture-free [`Closure`] so const commands can
 /// read its source text (e.g. `attr example`). Captures are not known during const
 /// evaluation (`block.captures` is filled at the end of parsing), so the closure must not be
@@ -331,7 +331,7 @@ fn eval_const_call_arg(
 fn build_const_ir_call(
     working_set: &StateWorkingSet,
     call: &Call,
-    signature: &crate::_protocol::Signature,
+    signature: &crate::console_protocol::Signature,
     stack: &mut Stack,
 ) -> Result<ir::Call, ShellError> {
     let mut builder = ir::Call::build(call.decl_id, call.head);

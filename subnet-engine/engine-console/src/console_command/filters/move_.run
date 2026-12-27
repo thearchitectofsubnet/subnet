@@ -9,8 +9,8 @@ code start
 file: move_.rs
 use std::ops::Not;
 
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone, Debug)]
 enum Location {
@@ -32,7 +32,7 @@ impl Command for Move {
         "Moves columns relative to other columns or make them the first/last columns. Flags are mutually exclusive."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("move")
             .input_output_types(vec![
                 (Type::record(), Type::record()),

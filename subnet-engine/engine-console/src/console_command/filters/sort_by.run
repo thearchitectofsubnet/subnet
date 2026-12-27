@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/filters/sort_by.rs lives here a
 paragraph end
 code start
 file: sort_by.rs
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
+use crate::console_engine::{ClosureEval, command_prelude::*};
 
-use crate::_command::Comparator;
+use crate::console_command::Comparator;
 
 #[derive(Clone)]
 pub struct SortBy;
@@ -19,7 +19,7 @@ impl Command for SortBy {
         "sort-by"
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("sort-by")
             .input_output_types(vec![
                 (
@@ -173,7 +173,7 @@ impl Command for SortBy {
             })
             .collect::<Result<_, _>>()?;
 
-        crate::_command::sort_by(&mut vec, comparators, head, insensitive, natural)?;
+        crate::console_command::sort_by(&mut vec, comparators, head, insensitive, natural)?;
 
         if reverse {
             vec.reverse()

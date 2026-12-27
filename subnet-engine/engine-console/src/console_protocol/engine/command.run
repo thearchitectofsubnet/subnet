@@ -10,7 +10,7 @@ file: command.rs
 use serde::{Deserialize, Serialize};
 
 use super::{EngineState, Stack, StateWorkingSet};
-use crate::_protocol::{
+use crate::console_protocol::{
     Alias, BlockId, DeprecationEntry, DynamicCompletionCallRef, DynamicSuggestion, Example,
     OutDest, PipelineData, ShellError, Signature, Span, Value, engine::Call,
 };
@@ -136,7 +136,7 @@ pub trait Command: Send + Sync + CommandClone + Any {
 
     /// The identity of the plugin, if this is a plugin command
     #[cfg(feature = "_protocol__plugin")]
-    fn plugin_identity(&self) -> Option<&crate::_protocol::PluginIdentity> {
+    fn plugin_identity(&self) -> Option<&crate::console_protocol::PluginIdentity> {
         None
     }
 

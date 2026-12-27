@@ -16,15 +16,15 @@ use std::{
 };
 
 #[cfg(not(target_family = "wasm"))]
-use crate::_protocol::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 #[cfg(not(target_family = "wasm"))]
 use std::time::Duration;
 
-use crate::_protocol::_system::{ForegroundChild, UnfreezeHandle, kill_by_pid};
+use crate::console_system::{ForegroundChild, UnfreezeHandle, kill_by_pid};
 
-use crate::_protocol::{PipelineData, Signals, shell_error};
+use crate::console_protocol::{PipelineData, Signals, shell_error};
 
-use crate::_protocol::JobId;
+use crate::console_protocol::JobId;
 
 #[derive(Debug)]
 pub struct Jobs {

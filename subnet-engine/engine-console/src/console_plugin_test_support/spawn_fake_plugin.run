@@ -9,16 +9,16 @@ code start
 file: spawn_fake_plugin.rs
 use std::sync::{Arc, mpsc};
 
-use crate::_plugin_test_support::_plugin::Plugin;
-use crate::_plugin_test_support::_plugin_core::{InterfaceManager, PluginRead, PluginWrite};
-use crate::_plugin_test_support::_plugin_engine::{PluginInterfaceManager, PluginSource};
-use crate::_plugin_test_support::_plugin_protocol::{PluginInput, PluginOutput};
-use crate::_plugin_test_support::_protocol::{
+use crate::console_plugin::Plugin;
+use crate::console_plugin_core::{InterfaceManager, PluginRead, PluginWrite};
+use crate::console_plugin_engine::{PluginInterfaceManager, PluginSource};
+use crate::console_plugin_protocol::{PluginInput, PluginOutput};
+use crate::console_protocol::{
     PluginIdentity, ShellError,
     shell_error::{generic::GenericError, io::IoError},
 };
 
-use crate::_plugin_test_support::fake_persistent_plugin::FakePersistentPlugin;
+use crate::console_plugin_test_support::fake_persistent_plugin::FakePersistentPlugin;
 
 
 struct FakePluginRead<T>(mpsc::Receiver<T>);
@@ -86,7 +86,7 @@ pub(crate) fn spawn_fake_plugin(
     std::thread::Builder::new()
         .name(format!("fake plugin runner ({name})"))
         .spawn(move || {
-            crate::_plugin_test_support::_plugin::serve_plugin_io(
+            crate::console_plugin::serve_plugin_io(
                 &*plugin,
                 &name_string,
                 move || input_read,

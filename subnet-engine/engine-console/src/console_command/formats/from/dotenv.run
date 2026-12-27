@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/formats/from/dotenv.rs lives he
 paragraph end
 code start
 file: dotenv.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_engine::env::env_to_string;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_engine::env::env_to_string;
+use crate::console_protocol::{
     engine::{EnvName, env_var_eq},
     shell_error::generic::GenericError,
 };

@@ -8,9 +8,9 @@ paragraph end
 code start
 file: ps.rs
 use chrono::{DateTime, Local};
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
-use crate::_command::_protocol::PipelineMetadata;
+use crate::console_protocol::PipelineMetadata;
 use std::time::Duration;
 
 #[derive(Clone)]
@@ -115,7 +115,7 @@ fn run_ps(
         })
     };
 
-    let output: Vec<Value> = crate::_command::_system::collect_proc(Duration::from_millis(100), long)
+    let output: Vec<Value> = crate::console_system::collect_proc(Duration::from_millis(100), long)
         .into_iter()
         .map(|proc| {
             let mut record = Record::new();

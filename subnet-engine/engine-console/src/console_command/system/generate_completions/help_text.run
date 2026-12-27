@@ -12,7 +12,7 @@ file: help_text.rs
 //! line has none, and the subcommands listed under a heading such as `Commands:`.
 
 use super::spec::{CommandSpec, Completions, FlagSpec, is_command_word};
-use crate::_command::_protocol::SyntaxShape;
+use crate::console_protocol::SyntaxShape;
 
 /// Reads the flags of the command at `path` from its help text or man page, followed, with
 /// `read_subcommands`, by a spec without flags for each subcommand the text lists.
@@ -23,7 +23,7 @@ pub(super) fn parse(text: &str, path: Vec<String>, read_subcommands: bool) -> Ve
         .map(|line| expand_tabs(&strip_overstrike(line)))
         .collect::<Vec<_>>()
         .join("\n");
-    let text = crate::_command::_utils::strip_ansi_unlikely(&text);
+    let text = crate::console_utils::strip_ansi_unlikely(&text);
     let lines = text
         .lines()
         .map(|line| (line.len() - line.trim_start().len(), line.trim()))

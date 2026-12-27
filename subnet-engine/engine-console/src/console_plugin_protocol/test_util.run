@@ -7,15 +7,15 @@ subnet-engine/engine-console/src/console_plugin_protocol/test_util.rs lives here
 paragraph end
 code start
 file: test_util.rs
-use crate::_plugin_protocol::PluginCustomValue;
-use crate::_plugin_protocol::_protocol::{CustomValue, ShellError, Span, Value};
+use crate::console_plugin_protocol::PluginCustomValue;
+use crate::console_protocol::{CustomValue, ShellError, Span, Value};
 use serde::{Deserialize, Serialize};
 
 /// A custom value that can be used for testing.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TestCustomValue(pub i32);
 
-#[typetag::serde(name = "crate::_plugin_protocol::_plugin_protocol::test_util::TestCustomValue")]
+#[typetag::serde(name = "crate::console_plugin_protocol::test_util::TestCustomValue")]
 impl CustomValue for TestCustomValue {
     fn clone_value(&self, span: Span) -> Value {
         Value::custom(Box::new(self.clone()), span)

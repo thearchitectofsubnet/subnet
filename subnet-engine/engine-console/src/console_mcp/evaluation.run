@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_mcp/evaluation.rs lives here as .run on
 paragraph end
 code start
 file: evaluation.rs
-use crate::_mcp::history::History;
+use crate::console_mcp::history::History;
 use miette::{Diagnostic, SourceCode, SourceSpan};
-use crate::_mcp::_protocol::{
+use crate::console_protocol::{
     FromValue, PipelineData, PipelineExecutionData, Signals, Span, Value,
     debugger::WithoutDebug,
     engine::{EngineState, Job, Jobs, Mail, Stack, StateWorkingSet, ThreadJob},
@@ -49,7 +49,7 @@ fn format_mcp_error(
     default_code: Option<&'static str>,
     span: Span,
 ) -> (String, Option<JsonValue>) {
-    let mut record = crate::_mcp::_protocol::record! {};
+    let mut record = crate::console_protocol::record! {};
 
     // Error code (e.g., "nu::parser::parse_mismatch")
     let code = error
@@ -87,7 +87,7 @@ fn format_mcp_error(
     if let Some(labels) = error.labels() {
         let labels_list: Vec<Value> = labels
             .map(|label| {
-                let mut label_record = crate::_mcp::_protocol::record! {};
+                let mut label_record = crate::console_protocol::record! {};
 
                 // Label text/message (what it's pointing at, e.g., "expected duration")
                 if let Some(text) = label.label() {
@@ -116,14 +116,14 @@ fn format_mcp_error(
     }
 
     let value = Value::record(record, span);
-    let structured_content = crate::_mcp::::Value::from_value(value.clone())
+    let structured_content = crate::console_mcp::Value::from_value(value.clone())
         .ok()
         .and_then(|value| serde_json::to_value(value).ok());
-    let message = crate::_mcp::_nuon::to_nuon(
+    let message = crate::console_nuon::to_nuon(
         working_set.permanent(),
         &value,
-        crate::_mcp::_nuon::ToNuonConfig::default()
-            .style(crate::_mcp::_nuon::ToStyle::Raw)
+        crate::console_nuon::ToNuonConfig::default()
+            .style(crate::console_nuon::ToStyle::Raw)
             .span(Some(span)),
     )
     .unwrap_or_else(|_| error.to_string());
@@ -174,7 +174,7 @@ fn user_input_error(
 /// Uses error code -32603 (Internal error) since these are server-side execution errors.
 /// Error text is formatted as NUON and mirrored as JSON error data.
 pub(crate) fn shell_error_to_mcp_error(
-    error: crate::_mcp::_protocol::ShellError,
+    error: crate::console_protocol::ShellError,
     engine_state: &EngineState,
     span: Span,
 ) -> rmcp::ErrorData {
@@ -290,8 +290,8 @@ impl EvalState {
 impl Evaluator {
     pub fn new(mut engine_state: EngineState) -> Self {
         // Disable ANSI coloring for MCP - it's a computer-to-computer protocol
-        let mut config = crate::_mcp::_protocol::Config::clone(engine_state.get_config());
-        config.use_ansi_coloring = crate::_mcp::_protocol::UseAnsiColoring::False;
+        let mut config = crate::console_protocol::Config::clone(engine_state.get_config());
+        config.use_ansi_coloring = crate::console_protocol::UseAnsiColoring::False;
         engine_state.set_config(config);
 
         let history = History::new(&mut engine_state);
@@ -424,7 +424,7 @@ impl Evaluator {
     }
 }
 
-fn format_command_help(signature: &crate::_mcp::_protocol::Signature) -> String {
+fn format_command_help(signature: &crate::console_protocol::Signature) -> String {
     let mut output = String::new();
     let usage = signature.call_signature();
 
@@ -620,7 +620,7 @@ fn eval_on_state(
 ) -> Result<EvalOutput, rmcp::ErrorData> {
     let (block, delta) = {
         let mut working_set = StateWorkingSet::new(engine_state);
-        let block = crate::_mcp::_parser::parse(&mut working_set, None, shell_source.as_bytes(), false);
+        let block = crate::console_parser::parse(&mut working_set, None, shell_source.as_bytes(), false);
 
         if let Some(err) = working_set.parse_errors.first() {
             let span = block.span.unwrap_or(Span::unknown());
@@ -647,7 +647,7 @@ fn eval_on_state(
     }
 
     let output =
-        crate::_mcp::_engine::eval_block::<WithoutDebug>(engine_state, stack, &block, PipelineData::empty())
+        crate::console_engine::eval_block::<WithoutDebug>(engine_state, stack, &block, PipelineData::empty())
             .map_err(|e| shell_error_to_mcp_error(e, engine_state, block_span))?;
 
     let cwd = engine_state
@@ -670,7 +670,7 @@ fn eval_on_state(
     let truncated =
         output_limit(engine_state, stack).is_some_and(|limit| output_nuon.len() > limit);
 
-    let mut response_record = crate::_mcp::_protocol::record! {
+    let mut response_record = crate::console_protocol::record! {
         "cwd" => Value::string(cwd, block_span),
         "history_index" => Value::int(history_index as i64, block_span),
         "timestamp" => Value::date(timestamp_value, block_span),
@@ -684,12 +684,12 @@ fn eval_on_state(
     }
 
     let response_value = Value::record(response_record, block_span);
-    let nuon_config = crate::_mcp::_nuon::ToNuonConfig::default()
-        .style(crate::_mcp::_nuon::ToStyle::Raw)
+    let nuon_config = crate::console_nuon::ToNuonConfig::default()
+        .style(crate::console_nuon::ToStyle::Raw)
         .raw_strings(true)
         .span(Some(block_span));
 
-    let response = crate::_mcp::_nuon::to_nuon(engine_state, &response_value, nuon_config)
+    let response = crate::console_nuon::to_nuon(engine_state, &response_value, nuon_config)
         .map_err(|e| shell_error_to_mcp_error(e, engine_state, block_span))?;
     let structured_content = structured_json_from_value(response_value, engine_state, block_span)?;
 
@@ -705,7 +705,7 @@ fn structured_json_from_value(
     engine_state: &EngineState,
     span: Span,
 ) -> Result<JsonValue, rmcp::ErrorData> {
-    let value = crate::_mcp::::Value::from_value_serialized(value, engine_state)
+    let value = crate::console_mcp::Value::from_value_serialized(value, engine_state)
         .map_err(|e| shell_error_to_mcp_error(e, engine_state, span))?;
 
     serde_json::to_value(value).map_err(|err| {
@@ -811,11 +811,11 @@ fn process_pipeline(
         _ => Value::list(values, span),
     };
 
-    let nuon_string = crate::_mcp::_nuon::to_nuon(
+    let nuon_string = crate::console_nuon::to_nuon(
         engine_state,
         &value_to_store,
-        crate::_mcp::_nuon::ToNuonConfig::default()
-            .style(crate::_mcp::_nuon::ToStyle::Raw)
+        crate::console_nuon::ToNuonConfig::default()
+            .style(crate::console_nuon::ToStyle::Raw)
             .span(Some(call_span)),
     )
     .map_err(|e| shell_error_to_mcp_error(e, engine_state, call_span))?;

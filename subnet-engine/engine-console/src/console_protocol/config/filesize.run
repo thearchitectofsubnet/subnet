@@ -8,8 +8,8 @@ paragraph end
 code start
 file: filesize.rs
 use super::prelude::*;
-use crate::_protocol::{Filesize, FilesizeFormatter, FilesizeUnitFormat, FormattedFilesize};
-use crate::_protocol::_utils::get_system_locale;
+use crate::console_protocol::{Filesize, FilesizeFormatter, FilesizeUnitFormat, FormattedFilesize};
+use crate::console_utils::get_system_locale;
 
 impl IntoValue for FilesizeUnitFormat {
     fn into_value(self, span: Span) -> Value {

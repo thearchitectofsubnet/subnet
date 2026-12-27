@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_engine/closure_eval.rs lives here as .r
 paragraph end
 code start
 file: closure_eval.rs
-use crate::_engine::{eval::CallEval, get_eval_block_with_early_return};
-use crate::_engine::_protocol::{
+use crate::console_engine::{eval::CallEval, get_eval_block_with_early_return};
+use crate::console_protocol::{
     IntoPipelineData, PipelineData, PipelineMetadata, ShellError, Span, Value,
     ast::Block,
     engine::{Closure, EngineState, EnvName, EnvVars, Stack},
@@ -27,8 +27,8 @@ use std::{
 /// and then can be run using [`ClosureEval::run_with_input`].
 ///
 /// ```no_run
-/// # use crate::_engine::_protocol::{PipelineData, Value};
-/// # use crate::_engine::_engine::ClosureEval;
+/// # use crate::console_protocol::{PipelineData, Value};
+/// # use crate::console_engine::ClosureEval;
 /// # let engine_state = unimplemented!();
 /// # let stack = unimplemented!();
 /// # let closure = unimplemented!();
@@ -43,8 +43,8 @@ use std::{
 /// In this case, use [`ClosureEval::run_with_value`]:
 ///
 /// ```no_run
-/// # use crate::_engine::_protocol::{PipelineData, Value};
-/// # use crate::_engine::_engine::ClosureEval;
+/// # use crate::console_protocol::{PipelineData, Value};
+/// # use crate::console_engine::ClosureEval;
 /// # let engine_state = unimplemented!();
 /// # let stack = unimplemented!();
 /// # let closure = unimplemented!();
@@ -61,7 +61,7 @@ use std::{
 /// In contrast to [`ClosureEvalOnce`], [`ClosureEval`] holds an owned copy of the
 /// [`EngineState`] supplied. This makes it possible to return it from a function that
 /// only has a borrowed [`EngineState`] reference, such as the `run` function of a
-/// [`crate::_engine::_engine::command_prelude::Command`] implementation.
+/// [`crate::console_engine::command_prelude::Command`] implementation.
 #[derive(Clone)]
 pub struct ClosureEval {
     engine_state: EngineState,
@@ -197,8 +197,8 @@ impl ClosureEval {
 /// and then can be run using [`ClosureEvalOnce::run_with_input`].
 ///
 /// ```no_run
-/// # use crate::_engine::_protocol::{ListStream, PipelineData, PipelineIterator};
-/// # use crate::_engine::_engine::ClosureEvalOnce;
+/// # use crate::console_protocol::{ListStream, PipelineData, PipelineIterator};
+/// # use crate::console_engine::ClosureEvalOnce;
 /// # let engine_state = unimplemented!();
 /// # let stack = unimplemented!();
 /// # let closure = unimplemented!();
@@ -215,8 +215,8 @@ impl ClosureEval {
 /// In this case, use [`ClosureEvalOnce::run_with_value`]:
 ///
 /// ```no_run
-/// # use crate::_engine::_protocol::{PipelineData, PipelineIterator};
-/// # use crate::_engine::_engine::ClosureEvalOnce;
+/// # use crate::console_protocol::{PipelineData, PipelineIterator};
+/// # use crate::console_engine::ClosureEvalOnce;
 /// # let engine_state = unimplemented!();
 /// # let stack = unimplemented!();
 /// # let closure = unimplemented!();

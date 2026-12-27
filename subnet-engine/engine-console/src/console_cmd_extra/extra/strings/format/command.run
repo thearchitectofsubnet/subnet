@@ -8,8 +8,8 @@ paragraph end
 code start
 file: command.rs
 use itertools::Itertools;
-use crate::_cmd_extra::_engine::command_prelude::*;
-use crate::_cmd_extra::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     Config, ListStream, ast::PathMember, casing::Casing, shell_error::generic::GenericError,
 };
 

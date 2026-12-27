@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/network/url/split_query.rs live
 paragraph end
 code start
 file: split_query.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 use super::query::query_string_to_table;
 

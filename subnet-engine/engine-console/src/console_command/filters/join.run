@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/join.rs lives here as .
 paragraph end
 code start
 file: join.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Config, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Config, shell_error::generic::GenericError};
 use std::{
     cmp::max,
     collections::{HashMap, HashSet},
@@ -110,7 +110,7 @@ impl Command for Join {
         stack: &mut Stack,
         call: &Call,
         input: PipelineData,
-    ) -> Result<crate::_command::_protocol::PipelineData, crate::_command::_protocol::ShellError> {
+    ) -> Result<crate::console_protocol::PipelineData, crate::console_protocol::ShellError> {
         let mut input = input.into_stream_or_original(engine_state);
 
         let metadata = input.take_metadata();
@@ -224,7 +224,7 @@ fn join_type(
     engine_state: &EngineState,
     stack: &mut Stack,
     call: &Call,
-) -> Result<JoinType, crate::_command::_protocol::ShellError> {
+) -> Result<JoinType, crate::console_protocol::ShellError> {
     match (
         call.has_flag(engine_state, stack, "inner")?,
         call.has_flag(engine_state, stack, "left")?,

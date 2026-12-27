@@ -39,7 +39,7 @@ file: console_test_support.rs
 //! You can simply import the provided entry point:
 //! ```
 //! #[cfg(test)]
-//! use crate::_test_support::_test_support::harness::main;
+//! use crate::console_test_support::harness::main;
 //! ```
 //!
 //! ## Setup for Integration Tests
@@ -85,10 +85,10 @@ file: console_test_support.rs
 //!   inherits the existing environment, but this allows overriding or adding
 //!   variables for individual tests.
 //!
-//! - `#[exp(crate::_test_support::_experimental::EXAMPLE)]`
+//! - `#[exp(crate::console_experimental::EXAMPLE)]`
 //!   Enables a specific [experimental option](_experimental) for a test.
 //!   It can also be explicitly disabled with
-//!   `#[exp(crate::_test_support::_experimental::EXAMPLE = false)]`.
+//!   `#[exp(crate::console_experimental::EXAMPLE = false)]`.
 //!
 //! - `#[deps(NU)]`
 //!   Declares required binary dependencies for a test.
@@ -120,8 +120,8 @@ file: console_test_support.rs
 //!
 //! When writing integration tests, it is recommended to always import the [`prelude`] to avoid
 //! repeatedly importing common utilities.
-//! Input and output handling relies heavily on the [`IntoValue`](crate::_test_support::_protocol::IntoValue)
-//! and [`FromValue`](crate::_test_support::_protocol::FromValue) traits, making it easy to pass data into
+//! Input and output handling relies heavily on the [`IntoValue`](crate::console_protocol::IntoValue)
+//! and [`FromValue`](crate::console_protocol::FromValue) traits, making it easy to pass data into
 //! Nushell and extract values for assertions in a natural way.
 //!
 //! ## Simple Test Execution and Equality Assertion
@@ -130,7 +130,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn short_example() -> Result {
@@ -149,7 +149,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn longer_example() -> Result {
@@ -171,15 +171,15 @@ file: console_test_support.rs
 //!
 //! The [`run`](tester::NuTester::run) method of [`NuTester`](tester::NuTester) is commonly used
 //! together with [`expect_value_eq`](tester::TestResultExt::expect_value_eq) to compare the
-//! result of a script with a value that implements [`IntoValue`](crate::_test_support::_protocol::IntoValue).
+//! result of a script with a value that implements [`IntoValue`](crate::console_protocol::IntoValue).
 //!
 //! In cases where direct comparison is not convenient, `run` can also return values by converting
-//! them into a type that implements [`FromValue`](crate::_test_support::_protocol::FromValue).
+//! them into a type that implements [`FromValue`](crate::console_protocol::FromValue).
 //! This makes it easy to extract data from Nushell and work with it in Rust.
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn pull_value_out() -> Result {
@@ -197,14 +197,14 @@ file: console_test_support.rs
 //!
 //! Some tests require executing multiple snippets instead of a single pipeline.
 //! Running them sequentially can also improve readability, especially for commands that return
-//! [`Nothing`](crate::_test_support::_protocol::Value::Nothing).
+//! [`Nothing`](crate::console_protocol::Value::Nothing).
 //!
 //! A single tester instance can be reused to execute multiple snippets in order, allowing state to
 //! be built up step by step:
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn multiple_statements() -> Result {
@@ -226,7 +226,7 @@ file: console_test_support.rs
 //! In some cases, it is more convenient to pass data into a pipeline directly
 //! instead of constructing it in Nushell code. The
 //! [`run_with_data`](tester::NuTester::run_with_data) method supports this by
-//! accepting a value that implements [`IntoValue`](crate::_test_support::_protocol::IntoValue).
+//! accepting a value that implements [`IntoValue`](crate::console_protocol::IntoValue).
 //!
 //! This is also useful to avoid using [`format!`], which can make tests harder
 //! to read or reason about.
@@ -234,7 +234,7 @@ file: console_test_support.rs
 //! ```
 //! # #[macro_use] extern crate _test_support;
 //! use bytes::Bytes;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn decode_bytes() -> Result {
@@ -248,13 +248,13 @@ file: console_test_support.rs
 //! }
 //! ```
 //!
-//! Since both [`IntoValue`](crate::_test_support::_protocol::IntoValue) and [`FromValue`](crate::_test_support::_protocol::FromValue) can
+//! Since both [`IntoValue`](crate::console_protocol::IntoValue) and [`FromValue`](crate::console_protocol::FromValue) can
 //! be derived, custom Rust types can be passed into Nushell and asserted directly.
 //! This keeps tests type safe and expressive.
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[derive(Debug, PartialEq, Eq, Clone, IntoValue, FromValue)]
 //! struct Sample {
@@ -283,15 +283,15 @@ file: console_test_support.rs
 //!
 //! Some tests need access to metadata or streaming data.
 //! In these cases, [`run`](tester::NuTester::run) is not sufficient, since it returns a
-//! [`Value`](crate::_test_support::_protocol::Value).
+//! [`Value`](crate::console_protocol::Value).
 //!
-//! To work with lower level details, the raw [`PipelineData`](crate::_test_support::_protocol::PipelineData)
+//! To work with lower level details, the raw [`PipelineData`](crate::console_protocol::PipelineData)
 //! can be obtained using [`run_raw`](tester::NuTester::run_raw) or
 //! [`run_raw_with_data`](tester::NuTester::run_raw_with_data).
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn check_metadata() -> Result {
@@ -321,7 +321,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn cwd() -> Result {
@@ -344,7 +344,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn locale() -> Result {
@@ -368,7 +368,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[cfg(windows)]
 //! #[test]
@@ -404,7 +404,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn check_cargo_version() -> Result {
@@ -428,8 +428,8 @@ file: console_test_support.rs
 //!
 //! ```no_run
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
-//! use crate::_test_support::_test_support::value_types::CompleteResult;
+//! use crate::console_test_support::prelude::*;
+//! use crate::console_test_support::value_types::CompleteResult;
 //!
 //! #[test]
 //! #[deps(NU)]
@@ -452,7 +452,7 @@ file: console_test_support.rs
 //!
 //! ```no_run
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! #[deps(NU_PLUGIN_EXAMPLE)]
@@ -479,7 +479,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! fn hey() -> Result {
@@ -505,7 +505,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::{fs::Stub::EmptyFile, prelude::*};
+//! use crate::console_test_support::{fs::Stub::EmptyFile, prelude::*};
 //!
 //! #[test]
 //! fn rm_in_playground() -> Result {
@@ -531,8 +531,8 @@ file: console_test_support.rs
 //! ```no_run
 //! # // this is a no_run as we cannot set experimental options safely during a doctest run
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_experimental::EXAMPLE;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_experimental::EXAMPLE;
+//! use crate::console_test_support::prelude::*;
 //!
 //! #[test]
 //! #[exp(EXAMPLE)]
@@ -557,7 +557,7 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //! use rstest::rstest;
 //!
 //! #[rstest]
@@ -582,13 +582,13 @@ file: console_test_support.rs
 //!
 //! ```
 //! # #[macro_use] extern crate _test_support;
-//! use crate::_test_support::_test_support::prelude::*;
+//! use crate::console_test_support::prelude::*;
 //! use rstest::rstest;
 //!
 //! #[rstest]
 //! #[case(1)]
 //! #[case(-1)]
-//! #[crate::_test_support::_test_support::test]
+//! #[crate::console_test_support::test]
 //! #[env(QUICK_MATHS = "true")]
 //! fn math_abs(#[case] input: i32) -> Result {
 //! #     unimplemented!()
@@ -629,7 +629,7 @@ pub mod prelude {
     };
 
     #[doc(no_inline)]
-    pub use crate::_test_support::_protocol::{
+    pub use crate::console_protocol::{
         CompileError, FromValue, IntoValue, ParseError, ShellError, Value, test_list, test_record,
         test_table, test_value,
     };
@@ -645,7 +645,7 @@ pub use _path;
 #[doc(no_inline)]
 pub use serde_json::json;
 
-/// Build a [`CellPath`](crate::_test_support::_protocol::ast::CellPath) in Rust using the familiar cell path syntax.
+/// Build a [`CellPath`](crate::console_protocol::ast::CellPath) in Rust using the familiar cell path syntax.
 ///
 /// This macro lets you write cell paths the same way you do in Nushell.
 /// It also supports inline variables or expressions by wrapping them in a group (parentheses).
@@ -653,7 +653,7 @@ pub use serde_json::json;
 /// # Examples
 ///
 /// ```rust
-/// use crate::_test_support::_test_support::test_cell_path;
+/// use crate::console_test_support::test_cell_path;
 ///
 /// let simple = test_cell_path!(foo.bar);
 /// assert_eq!(simple.to_string(), "$.foo.bar");

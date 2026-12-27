@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_experimental/options/cell_path_types.rs
 paragraph end
 code start
 file: cell_path_types.rs
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 /// Enable type inferencing on "full cell path" expressions which are all typed as `any` if
 /// disabled. Inferred types are stored on internal AST, which are helpful for some downstream

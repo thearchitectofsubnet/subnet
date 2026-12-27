@@ -10,7 +10,7 @@ file: windows.rs
 // Attribution: a lot of this came from procs https://github.com/dalance/procs
 // and sysinfo https://github.com/GuillaumeGomez/sysinfo
 
-use crate::_system::process::{ProcessInfo, command_line};
+use crate::console_system::process::{ProcessInfo, command_line};
 use libc::c_void;
 
 use ntapi::ntexapi::{
@@ -21,7 +21,7 @@ use ntapi::ntkeapi;
 use ntapi::ntrtl::RTL_USER_PROCESS_PARAMETERS;
 use ntapi::ntwow64::{PEB32, RTL_USER_PROCESS_PARAMETERS32};
 
-use crate::_system::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use std::collections::HashMap;
 use std::ffi::OsString;
 use std::mem::{MaybeUninit, size_of, zeroed};

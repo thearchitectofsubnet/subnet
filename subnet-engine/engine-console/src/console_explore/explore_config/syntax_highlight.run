@@ -13,9 +13,9 @@ file: syntax_highlight.rs
 //! into ANSI-styled text that can be rendered in the TUI.
 
 use nu_ansi_term::Style;
-use crate::_explore::_color_config::get_shape_color;
-use crate::_explore::_parser::{flatten_block, parse};
-use crate::_explore::_protocol::engine::{EngineState, Stack, StateWorkingSet};
+use crate::console_color_config::get_shape_color;
+use crate::console_parser::{flatten_block, parse};
+use crate::console_protocol::engine::{EngineState, Stack, StateWorkingSet};
 use std::sync::Arc;
 
 /// Result of syntax highlighting multi-line shell code
@@ -54,7 +54,7 @@ pub fn highlight_nushell_content(
 
     for (raw_span, flat_shape) in &shapes {
         // Handle alias spans for external commands
-        let span = if let crate::_explore::_parser::FlatShape::External(alias_span) = flat_shape {
+        let span = if let crate::console_parser::FlatShape::External(alias_span) = flat_shape {
             alias_span
         } else {
             raw_span

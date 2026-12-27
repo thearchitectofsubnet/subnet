@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/platform/input/list.rs lives he
 paragraph end
 code start
 file: list.rs
-use crate::_command::platform::RawModeGuard;
+use crate::console_command::platform::RawModeGuard;
 use crossterm::{
     cursor::{Hide, MoveDown, MoveToColumn, MoveUp, Show},
     event::{self, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
@@ -16,11 +16,11 @@ use crossterm::{
     terminal::{BeginSynchronizedUpdate, Clear, ClearType, EndSynchronizedUpdate},
 };
 use nu_ansi_term::{Style, ansi::RESET};
-use crate::_command::_color_config::{Alignment, StyleComputer, TextStyle};
-use crate::_command::_engine::{ClosureEval, command_prelude::*, get_columns};
-use crate::_command::_protocol::engine::Closure;
-use crate::_command::_protocol::{Config, ListStream, Signals, TableMode, shell_error::io::IoError};
-use crate::_command::_table::common::shell_value_to_string;
+use crate::console_color_config::{Alignment, StyleComputer, TextStyle};
+use crate::console_engine::{ClosureEval, command_prelude::*, get_columns};
+use crate::console_protocol::engine::Closure;
+use crate::console_protocol::{Config, ListStream, Signals, TableMode, shell_error::io::IoError};
+use crate::console_table::common::shell_value_to_string;
 use nucleo_matcher::{
     Config as NucleoConfig, Matcher as NucleoMatcher, Utf32Str,
     pattern::{Atom, AtomKind, CaseMatching, Normalization},
@@ -343,13 +343,13 @@ fn table_mode_to_header_separator(mode: TableMode) -> (char, char) {
 impl Default for InputListConfig {
     fn default() -> Self {
         Self {
-            match_text: Style::new().fg(crate::_command::roles::text()),
-            footer: Style::new().fg(crate::_command::roles::dim()),
-            separator: Style::new().fg(crate::_command::roles::dim()),
-            prompt_marker: Style::new().fg(crate::_command::roles::text()),
-            selected_marker: Style::new().fg(crate::_command::roles::text()),
+            match_text: Style::new().fg(crate::console_command::roles::text()),
+            footer: Style::new().fg(crate::console_command::roles::dim()),
+            separator: Style::new().fg(crate::console_command::roles::dim()),
+            prompt_marker: Style::new().fg(crate::console_command::roles::text()),
+            selected_marker: Style::new().fg(crate::console_command::roles::text()),
             table_header: Style::new().bold(),
-            table_separator: Style::new().fg(crate::_command::roles::dim()),
+            table_separator: Style::new().fg(crate::console_command::roles::dim()),
             show_footer: true,
             separator_char: "─".to_string(),
             show_separator: true,
@@ -365,7 +365,7 @@ impl Default for InputListConfig {
 
 impl InputListConfig {
     fn from_nu_config(
-        config: &crate::_command::_protocol::Config,
+        config: &crate::console_protocol::Config,
         style_computer: &StyleComputer,
         span: Span,
     ) -> Self {
@@ -412,7 +412,7 @@ struct SelectItem {
 #[derive(Clone)]
 enum DisplayMode {
     Default,
-    CellPath(Vec<crate::_command::_protocol::ast::PathMember>),
+    CellPath(Vec<crate::console_protocol::ast::PathMember>),
     Closure(Closure),
 }
 
@@ -1028,7 +1028,7 @@ impl StreamReader {
     }
 
     fn drain_available_for(&mut self, max_duration: Duration) -> Vec<Value> {
-        let start = crate::_command::_utils::time::Instant::now();
+        let start = crate::console_utils::time::Instant::now();
         let mut values = Vec::new();
 
         while !self.finished {
@@ -1050,7 +1050,7 @@ impl StreamReader {
     }
 
     fn drain_available_until(&mut self, count: usize, max_duration: Duration) -> Vec<Value> {
-        let start = crate::_command::_utils::time::Instant::now();
+        let start = crate::console_utils::time::Instant::now();
         let mut values = Vec::new();
 
         while values.len() < count && !self.finished {
@@ -1132,7 +1132,7 @@ struct SelectWidget<'a> {
     /// Last item count shown in the streaming footer
     stream_footer_item_count: usize,
     /// Last time the streaming footer spinner/count was advanced
-    last_stream_footer_update: crate::_command::_utils::time::Instant,
+    last_stream_footer_update: crate::console_utils::time::Instant,
     /// Base indices for refined mode (the subset to filter from in FuzzyMulti)
     refined_base_indices: Vec<usize>,
     /// Whether to match filter text against each column independently (table mode only)
@@ -1209,7 +1209,7 @@ impl<'a> SelectWidget<'a> {
             follow_stream_to_end: false,
             stream_spinner_frame: 0,
             stream_footer_item_count: initial_item_count,
-            last_stream_footer_update: crate::_command::_utils::time::Instant::now(),
+            last_stream_footer_update: crate::console_utils::time::Instant::now(),
             refined_base_indices: Vec::new(),
             per_column,
             settings_changed: false,
@@ -1444,7 +1444,7 @@ impl<'a> SelectWidget<'a> {
             self.stream_spinner_frame =
                 (self.stream_spinner_frame + 1) % STREAM_SPINNER_FRAMES.len();
             self.stream_footer_item_count = self.items.len();
-            self.last_stream_footer_update = crate::_command::_utils::time::Instant::now();
+            self.last_stream_footer_update = crate::console_utils::time::Instant::now();
             self.settings_changed = true;
         }
     }
@@ -1749,7 +1749,7 @@ impl<'a> SelectWidget<'a> {
 
         // Get initial terminal size and cache it
         let (term_width, term_height) =
-            crate::_command::_utils::terminal_size().map_err(io_context("read terminal size"))?;
+            crate::console_utils::terminal_size().map_err(io_context("read terminal size"))?;
         self.update_term_size(term_width, term_height);
 
         self.render(&mut stderr)
@@ -2892,7 +2892,7 @@ impl<'a> SelectWidget<'a> {
         }
     }
 
-    fn should_yield_filter(start: crate::_command::_utils::time::Instant, checked: usize) -> bool {
+    fn should_yield_filter(start: crate::console_utils::time::Instant, checked: usize) -> bool {
         checked > 0
             && checked.is_multiple_of(FUZZY_FILTER_INTERRUPT_CHECK_INTERVAL)
             && start.elapsed() >= FUZZY_FILTER_MIN_INTERRUPT_TIME
@@ -2903,7 +2903,7 @@ impl<'a> SelectWidget<'a> {
         &mut self,
         candidates: I,
         atom: &Atom,
-        start: crate::_command::_utils::time::Instant,
+        start: crate::console_utils::time::Instant,
     ) -> Option<Vec<(usize, u16)>>
     where
         I: Iterator<Item = usize>,
@@ -2931,7 +2931,7 @@ impl<'a> SelectWidget<'a> {
 
     fn update_filter(&mut self) {
         let old_indices = std::mem::take(&mut self.filtered_indices);
-        let start = crate::_command::_utils::time::Instant::now();
+        let start = crate::console_utils::time::Instant::now();
 
         // Determine whether to filter from refined subset or all items
         let use_refined = self.refined && !self.refined_base_indices.is_empty();

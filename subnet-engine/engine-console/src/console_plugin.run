@@ -25,9 +25,9 @@ file: console_plugin.rs
 //! invoked by Nushell.
 //!
 //! ```rust,no_run
-//! use crate::_plugin::_plugin::{EvaluatedCall, MsgPackSerializer, serve_plugin};
-//! use crate::_plugin::_plugin::{EngineInterface, Plugin, PluginCommand, SimplePluginCommand};
-//! use crate::_plugin::_protocol::{LabeledError, Signature, Value};
+//! use crate::console_plugin::plugin::{EvaluatedCall, MsgPackSerializer, serve_plugin};
+//! use crate::console_plugin::plugin::{EngineInterface, Plugin, PluginCommand, SimplePluginCommand};
+//! use crate::console_protocol::{LabeledError, Signature, Value};
 //!
 //! struct MyPlugin;
 //! struct MyCommand;
@@ -82,8 +82,8 @@ mod plugin;
 pub use plugin::{EngineInterface, Plugin, PluginCommand, SimplePluginCommand, serve_plugin};
 
 // Re-exports. Consider semver implications carefully.
-pub use crate::_plugin::_plugin_core::{JsonSerializer, MsgPackSerializer, PluginEncoder};
-pub use crate::_plugin::_plugin_protocol::{DynamicCompletionCall, EvaluatedCall};
+pub use crate::console_plugin_core::{JsonSerializer, MsgPackSerializer, PluginEncoder};
+pub use crate::console_plugin_protocol::{DynamicCompletionCall, EvaluatedCall};
 
 // Required by other internal crates.
 #[doc(hidden)]

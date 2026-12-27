@@ -8,7 +8,7 @@ paragraph end
 code start
 file: sha256.rs
 use super::generic_digest::{GenericDigest, HashDigest};
-use crate::_command::_protocol::{Example, Span, Value};
+use crate::console_protocol::{Example, Span, Value};
 use sha2::Sha256;
 
 pub type HashSha256 = GenericDigest<Sha256>;

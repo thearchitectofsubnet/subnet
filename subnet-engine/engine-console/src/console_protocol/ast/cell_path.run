@@ -8,8 +8,8 @@ paragraph end
 code start
 file: cell_path.rs
 use super::Expression;
-use crate::_protocol::{Span, casing::Casing};
-use crate::_protocol::_utils::{escape_quote_string, needs_quoting};
+use crate::console_protocol::{Span, casing::Casing};
+use crate::console_utils::{escape_quote_string, needs_quoting};
 use serde::{Deserialize, Serialize};
 use std::{
     cmp::Ordering,
@@ -22,7 +22,7 @@ use winnow::Parser;
 /// One level of access of a [`CellPath`]
 #[derive(Debug, Clone)]
 pub enum PathMember {
-    /// Accessing a member by string (i.e. columns of a table or [`Record`](crate::_protocol::Record))
+    /// Accessing a member by string (i.e. columns of a table or [`Record`](crate::console_protocol::Record))
     String {
         val: String,
         span: Span,
@@ -244,7 +244,7 @@ impl<'de> Deserialize<'de> for PathMember {
 /// [`PathMember`] for testing purposes.
 ///
 /// This path member may be converted via [`into_path_member`](Self::into_path_member) into a
-/// [`PathMember`] that is using a [`Span::test_data()`](crate::_protocol::Span::test_data) span.
+/// [`PathMember`] that is using a [`Span::test_data()`](crate::console_protocol::Span::test_data) span.
 #[doc(hidden)]
 pub struct TestPathMember<T>(T);
 
@@ -375,7 +375,7 @@ impl CellPath {
     /// # Example
     /// ```
     /// # use std::str::FromStr;
-    /// # use crate::_protocol::_protocol::{ast::CellPath, Span};
+    /// # use crate::console_protocol::{ast::CellPath, Span};
     /// #
     /// # let span = Span::test_data();
     /// #

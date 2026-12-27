@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/console_protocol/errors/shell_error/generic.rs 
 paragraph end
 code start
 file: generic.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     ShellError, Span,
     shell_error::{ErrorSite, ErrorSource},
 };
 use miette::Diagnostic;
-use crate::_protocol::_utils::location::Location;
+use crate::console_utils::location::Location;
 use std::{
     borrow::Cow,
     error::Error as StdError,
@@ -29,7 +29,7 @@ pub const DEFAULT_CODE: &str = "nu::shell::error";
 /// and creating new variants is too niche.
 /// Usually this should be created using [`new`](Self::new) or [`new_internal`](Self::new_internal)
 /// if absolutely no span is available, try however to provide at least some span like `call.head`
-/// inside a [`Command::run`](crate::_protocol::engine::Command::run) context.
+/// inside a [`Command::run`](crate::console_protocol::engine::Command::run) context.
 ///
 /// Using [`with_code`](Self::with_code), [`with_help`](Self::with_help),
 /// [`with_inner`](Self::with_inner) can improve the error type making it more useful.

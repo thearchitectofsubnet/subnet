@@ -8,10 +8,10 @@ paragraph end
 code start
 file: list.rs
 use itertools::{EitherOrBoth, Itertools};
-use crate::_cmd_plugin::_engine::command_prelude::*;
-use crate::_cmd_plugin::_protocol::{IntoValue, PluginRegistryItemData};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{IntoValue, PluginRegistryItemData};
 
-use crate::_cmd_plugin::util::read_plugin_file;
+use crate::console_cmd_plugin::util::read_plugin_file;
 
 #[derive(Clone)]
 pub struct PluginList;
@@ -101,7 +101,7 @@ See also: `plugin use`
         vec!["scope"]
     }
 
-    fn examples(&self) -> Vec<crate::_cmd_plugin::_protocol::Example<'_>> {
+    fn examples(&self) -> Vec<crate::console_protocol::Example<'_>> {
         vec![
             Example {
                 example: "plugin list",

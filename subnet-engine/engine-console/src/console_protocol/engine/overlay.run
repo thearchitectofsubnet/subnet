@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/overlay.rs lives here a
 paragraph end
 code start
 file: overlay.rs
-use crate::_protocol::{DeclId, ModuleId, OverlayId, Span, TypeAliasId, VarId};
+use crate::console_protocol::{DeclId, ModuleId, OverlayId, Span, TypeAliasId, VarId};
 use rustc_hash::FxBuildHasher;
 use std::{
     collections::HashMap,
@@ -143,10 +143,10 @@ pub struct Visibility {
 ///
 /// An unscoped parse (`source`, a script, a REPL entry) declares a file's names in the caller's
 /// scope frame. The parser's block cache keeps this record on the parsed
-/// [`Block`](crate::_protocol::ast::Block). Reusing the block for a later parse of the same file declares
+/// [`Block`](crate::console_protocol::ast::Block). Reusing the block for a later parse of the same file declares
 /// nothing by itself, so the cache binds these names again wherever they are missing, such as
 /// after the scope of the first parse has ended (see
-/// [`StateWorkingSet::bind_names`](crate::_protocol::engine::StateWorkingSet::bind_names)).
+/// [`StateWorkingSet::bind_names`](crate::console_protocol::engine::StateWorkingSet::bind_names)).
 #[derive(Debug, Clone, Default)]
 pub struct BoundNames {
     pub decls: Vec<(Vec<u8>, DeclId)>,
@@ -158,7 +158,7 @@ pub struct BoundNames {
 /// Name bindings introduced while parsing a single block/closure scope.
 ///
 /// Nested scopes discard their name maps on `exit_scope`; this snapshot is stored on the
-/// [`Block`](crate::_protocol::ast::Block) so `scope` commands can report locals at runtime.
+/// [`Block`](crate::console_protocol::ast::Block) so `scope` commands can report locals at runtime.
 ///
 /// # Lifecycle
 ///
@@ -167,7 +167,7 @@ pub struct BoundNames {
 ///    the matching `exit_scope`.
 /// 2. **Eval**: whole blocks push bindings on [`Stack::active_scope_bindings`] in
 ///    `eval_ir_block`. Keyword bodies that are IR-inlined record
-///    [`ScopeRegion`](crate::_protocol::ir::ScopeRegion)s on the parent [`IrBlock`](crate::_protocol::ir::IrBlock);
+///    [`ScopeRegion`](crate::console_protocol::ir::ScopeRegion)s on the parent [`IrBlock`](crate::console_protocol::ir::IrBlock);
 ///    `scope` matches the current instruction index against those regions.
 #[derive(Debug, Clone, Default)]
 pub struct ScopeBindings {
@@ -346,7 +346,7 @@ pub struct ScopeFrame {
     pub type_predecls: HashMap<Vec<u8>, Vec<Span>>,
 
     /// Variables that `unlet` hid while this frame was parsed (see
-    /// [`StateWorkingSet::hide_variable`](crate::_protocol::engine::StateWorkingSet::hide_variable)). Only
+    /// [`StateWorkingSet::hide_variable`](crate::console_protocol::engine::StateWorkingSet::hide_variable)). Only
     /// the parser's frames use it: merging a delta removes the variables its top frame hid
     /// from the overlays instead.
     pub hidden_vars: Vec<VarId>,

@@ -13,9 +13,9 @@ use super::super::super::{
 };
 use super::super::util::{shell_style_to_tui, text_style_to_tui_style};
 use super::Layout;
-use crate::_explore::_color_config::{Alignment, StyleComputer, TextStyle};
-use crate::_explore::_protocol::Value;
-use crate::_explore::_table::string_width;
+use crate::console_color_config::{Alignment, StyleComputer, TextStyle};
+use crate::console_protocol::Value;
+use crate::console_table::string_width;
 use ratatui::{
     buffer::Buffer,
     layout::Rect,
@@ -515,7 +515,7 @@ impl Widget for IndexColumn<'_> {
             let text = i.to_string();
             let style = shell_style_to_tui(self.style_computer.compute(
                 "row_index",
-                &Value::string(text.as_str(), crate::_explore::_protocol::Span::unknown()),
+                &Value::string(text.as_str(), crate::console_protocol::Span::unknown()),
             ));
 
             let p = Paragraph::new(text)
@@ -760,7 +760,7 @@ where
 
 fn head_style(head: &str, style_computer: &StyleComputer) -> TextStyle {
     let style =
-        style_computer.compute("header", &Value::string(head, crate::_explore::_protocol::Span::unknown()));
+        style_computer.compute("header", &Value::string(head, crate::console_protocol::Span::unknown()));
     TextStyle::with_style(Alignment::Center, style)
 }
 code end

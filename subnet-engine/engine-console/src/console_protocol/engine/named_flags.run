@@ -15,7 +15,7 @@ file: named_flags.rs
 
 use std::sync::Arc;
 
-use crate::_protocol::{
+use crate::console_protocol::{
     CompareTypes, Flag, Record, ShellError, Signature, Span, Value, engine::Argument,
     ir::DataSlice, shell_error::generic::GenericError,
 };

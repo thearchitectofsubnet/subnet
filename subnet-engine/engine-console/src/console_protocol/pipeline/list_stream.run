@@ -11,7 +11,7 @@ file: list_stream.rs
 //! elements
 //!
 //! For more general infos regarding our pipelining model refer to [`PipelineData`]
-use crate::_protocol::{Config, PipelineData, ShellError, Signals, Span, Value};
+use crate::console_protocol::{Config, PipelineData, ShellError, Signals, Span, Value};
 
 pub type ValueIterator = Box<dyn Iterator<Item = Value> + Send + 'static>;
 
@@ -118,7 +118,7 @@ impl ListStream {
     /// E.g., `take`, `filter`, `step_by`, and more.
     ///
     /// ```
-    /// use crate::_protocol::_protocol::{ListStream, Signals, Span, Value};
+    /// use crate::console_protocol::{ListStream, Signals, Span, Value};
     ///
     /// let span = Span::unknown();
     /// let stream = ListStream::new(std::iter::repeat(Value::int(0, span)), span, Signals::empty());

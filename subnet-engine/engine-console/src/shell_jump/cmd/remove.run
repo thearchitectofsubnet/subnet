@@ -9,9 +9,9 @@ code start
 file: remove.rs
 use anyhow::{Result, bail};
 
-use crate::::cmd::{Remove, Run};
-use crate::::db::Database;
-use crate::::util;
+use crate::shell_jump::cmd::{Remove, Run};
+use crate::shell_jump::db::Database;
+use crate::shell_jump::util;
 
 impl Run for Remove {
     fn run(&self) -> Result<()> {

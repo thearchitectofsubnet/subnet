@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/console_command/filters/tee.rs lives here as .r
 paragraph end
 code start
 file: tee.rs
-use crate::_command::_engine::{command_prelude::*, get_eval_block_with_early_return};
+use crate::console_engine::{command_prelude::*, get_eval_block_with_early_return};
 #[cfg(feature = "_command__os")]
-use crate::_command::_protocol::process::ChildPipe;
+use crate::console_protocol::process::ChildPipe;
 #[cfg(test)]
-use crate::_command::_protocol::shell_error;
-use crate::_command::_protocol::{
+use crate::console_protocol::shell_error;
+use crate::console_protocol::{
     ByteStream, ByteStreamSource, OutDest, PipelineMetadata, Signals,
     byte_stream::copy_with_signals, engine::Closure, report_shell_error, shell_error::io::IoError,
 };
@@ -684,7 +684,7 @@ fn tee_other_thread_ignore_values_but_output_all_others() {
 }
 
 #[test]
-fn test_examples() -> crate::_command::_test_support::Result {
-    crate::_command::_test_support::test().examples(Tee)
+fn test_examples() -> crate::console_test_support::Result {
+    crate::console_test_support::test().examples(Tee)
 }
 code end

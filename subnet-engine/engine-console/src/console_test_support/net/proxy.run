@@ -29,7 +29,7 @@ pub struct Socks5Proxy {
 
 impl Socks5Proxy {
     pub fn builder() -> io::Result<Socks5ProxyBuilder> {
-        let addr = crate::_test_support::_utils::net::reserve_local_addr()?;
+        let addr = crate::console_utils::net::reserve_local_addr()?;
         let config = ServerConfig {
             server_ip: addr.ip(),
             server_port: addr.port(),

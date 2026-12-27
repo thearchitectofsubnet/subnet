@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_system/macos.rs lives here as .run only
 paragraph end
 code start
 file: macos.rs
-use crate::_system::process::{ProcessInfo, command_line};
-use crate::_system::unix::{UserNames, c_string};
+use crate::console_system::process::{ProcessInfo, command_line};
+use crate::console_system::unix::{UserNames, c_string};
 use libc::{c_int, c_void, size_t};
 use libproc::libproc::pid_rusage::{RUsageInfoV2, pidrusage};
 use libproc::libproc::proc_pid::{ListThreads, listpidinfo, pidinfo, pidpath};
@@ -17,7 +17,7 @@ use libproc::libproc::thread_info::ThreadInfo;
 use libproc::processes::{ProcFilter, pids_by_type};
 use mach2::mach_time;
 use nix::unistd::{Pid, getsid};
-use crate::_system::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use std::collections::HashMap;
 use std::ffi::OsString;
 use std::io;

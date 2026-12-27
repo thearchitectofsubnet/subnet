@@ -9,7 +9,7 @@ code start
 file: server.rs
 //! The opencode server's HTTP side: the conversations it already holds.
 //!
-//! The ACP agent in [`crate::_ai_client::client`] runs a live turn, but the session list
+//! The ACP agent in [`crate::console_ai_client::client`] runs a live turn, but the session list
 //! and the history belong to the opencode server. This module finds that
 //! server the same way the shell does -- through the  server's
 //! `/api/opencode` and `/api/opencode/pair` doors -- and reads its JSON API

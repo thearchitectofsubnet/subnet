@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/platform/input/legacy_input.rs 
 paragraph end
 code start
 file: legacy_input.rs
-use crate::_command::platform::RawModeGuard;
+use crate::console_command::platform::RawModeGuard;
 use crossterm::{
     cursor,
     event::{Event, KeyCode, KeyEventKind, KeyModifiers},
@@ -16,8 +16,8 @@ use crossterm::{
     terminal::{self, ClearType},
 };
 use itertools::Itertools;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::{self, io::IoError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::{self, io::IoError};
 
 use std::{io::Write, time::Duration};
 

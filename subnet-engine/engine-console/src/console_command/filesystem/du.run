@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/filesystem/du.rs lives here as 
 paragraph end
 code start
 file: du.rs
-use crate::_command::{DirBuilder, DirInfo, ExcludeGlob, FileInfo, SeenSet};
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::{DirBuilder, DirInfo, ExcludeGlob, FileInfo, SeenSet};
+use crate::console_engine::command_prelude::*;
 use _glob::MatchOptions;
-use crate::_command::_protocol::{NuGlob, PipelineMetadata, Signals};
+use crate::console_protocol::{NuGlob, PipelineMetadata, Signals};
 use serde::Deserialize;
 use std::path::Path;
 use std::sync::{Arc, Mutex};
@@ -225,10 +225,10 @@ fn du_for_one_pattern(
         Some(glob_options)
     };
     let paths = match args.path {
-        Some(p) => crate::_command::_engine::glob_from(&p, current_dir, span, glob_options, signals.clone()),
+        Some(p) => crate::console_engine::glob_from(&p, current_dir, span, glob_options, signals.clone()),
 
         // The * pattern should never fail.
-        None => crate::_command::_engine::glob_from(
+        None => crate::console_engine::glob_from(
             &Spanned {
                 item: NuGlob::Expand("*".into()),
                 span,
@@ -277,7 +277,7 @@ fn du_for_one_pattern(
 }
 
 fn build_exclude_glob(pattern: &str, span: Span) -> Result<ExcludeGlob, ShellError> {
-    match crate::_command::_experimental::DC_GLOB.get() {
+    match crate::console_experimental::DC_GLOB.get() {
         true => _glob::dc_glob::DcPattern::new(pattern)
             .map(ExcludeGlob::DcGlob)
             .map_err(|e| ShellError::InvalidGlobPattern {

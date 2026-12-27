@@ -8,7 +8,7 @@ paragraph end
 code start
 file: delimited.rs
 use csv::{ReaderBuilder, Trim};
-use crate::_command::_protocol::{ByteStream, ListStream, PipelineData, ShellError, Signals, Span, Value};
+use crate::console_protocol::{ByteStream, ListStream, PipelineData, ShellError, Signals, Span, Value};
 
 fn from_csv_error(err: csv::Error, span: Span) -> ShellError {
     ShellError::DelimiterError {

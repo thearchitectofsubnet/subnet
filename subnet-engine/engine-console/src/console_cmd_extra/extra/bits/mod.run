@@ -27,8 +27,8 @@ pub use shift_left::BitsShl;
 pub use shift_right::BitsShr;
 pub use xor::BitsXor;
 
-use crate::_cmd_extra::_heavy_utils::endian::Endian;
-use crate::_cmd_extra::_protocol::{ShellError, Span, Spanned, Value};
+use crate::console_heavy_utils::endian::Endian;
+use crate::console_protocol::{ShellError, Span, Spanned, Value};
 use std::iter;
 
 #[derive(Clone, Copy)]

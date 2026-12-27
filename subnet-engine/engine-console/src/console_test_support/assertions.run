@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_test_support/assertions.rs lives here a
 paragraph end
 code start
 file: assertions.rs
-use crate::_test_support::_utils::container::Container;
+use crate::console_utils::container::Container;
 use std::{borrow::Borrow, fmt::Debug};
 
 /// Assert that a haystack contains the given needle.

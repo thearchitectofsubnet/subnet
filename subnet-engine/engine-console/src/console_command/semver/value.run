@@ -8,7 +8,7 @@ paragraph end
 code start
 file: value.rs
 use super::parse;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     CustomValue, ShellError, Span, Value,
     ast::{Comparison, Operator},
     casing::Casing,
@@ -56,7 +56,7 @@ impl Ord for SemverValue {
 }
 
 #[typetag::serde]
-impl crate::_command::_protocol::CustomValue for SemverValue {
+impl crate::console_protocol::CustomValue for SemverValue {
     fn clone_value(&self, span: Span) -> Value {
         Value::custom(Box::new(self.clone()), span)
     }
@@ -161,7 +161,7 @@ impl crate::_command::_protocol::CustomValue for SemverValue {
                 }
                 Err(ShellError::OperatorIncompatibleTypes {
                     op: operator,
-                    lhs: crate::_command::_protocol::Type::Custom("semver".into()),
+                    lhs: crate::console_protocol::Type::Custom("semver".into()),
                     rhs: right.get_type(),
                     op_span: op,
                     lhs_span,
@@ -195,7 +195,7 @@ impl crate::_command::_protocol::CustomValue for SemverValue {
                 }
                 None => Err(ShellError::OperatorIncompatibleTypes {
                     op: operator,
-                    lhs: crate::_command::_protocol::Type::Custom("semver".into()),
+                    lhs: crate::console_protocol::Type::Custom("semver".into()),
                     rhs: right.get_type(),
                     op_span: op,
                     lhs_span,
@@ -205,7 +205,7 @@ impl crate::_command::_protocol::CustomValue for SemverValue {
             },
             _ => Err(ShellError::OperatorUnsupportedType {
                 op: operator,
-                unsupported: crate::_command::_protocol::Type::Custom(self.type_name().into()),
+                unsupported: crate::console_protocol::Type::Custom(self.type_name().into()),
                 op_span: op,
                 unsupported_span: lhs_span,
                 help: None,
@@ -304,7 +304,7 @@ impl SemverValue {
         };
 
         let pre = semver::Prerelease::new(&new_pre).map_err(|e| {
-            ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+            ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                 "Invalid prerelease",
                 e.to_string(),
                 Span::unknown(),
@@ -338,7 +338,7 @@ impl SemverValue {
 
     pub fn set_build_metadata(&self, metadata: &str) -> Result<Self, ShellError> {
         let build = semver::BuildMetadata::new(metadata).map_err(|e| {
-            ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+            ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                 "Invalid build metadata",
                 e.to_string(),
                 Span::unknown(),

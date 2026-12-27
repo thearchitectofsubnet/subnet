@@ -283,7 +283,7 @@ pub fn open_website() -> String {
     }
     format!("open in browser: {}", url)
 }
-pub fn pick_style() { let _ = Command::new(self_bin()).arg("fzf-tui").arg("run-styles").stdin(std::process::Stdio::inherit()).stderr(std::process::Stdio::inherit()).stdout(std::process::Stdio::piped()).output(); crate::_screen::theme::reload(); }
+pub fn pick_style() { let _ = Command::new(self_bin()).arg("fzf-tui").arg("run-styles").stdin(std::process::Stdio::inherit()).stderr(std::process::Stdio::inherit()).stdout(std::process::Stdio::piped()).output(); crate::console_screen::theme::reload(); }
 pub fn take_fullscreen() -> Option<String> {
     FULLSCREEN_LINE.lock().ok().and_then(|mut slot| slot.take())
 }
@@ -638,7 +638,7 @@ pub fn try_theme(line: &str) -> Option<String> {
     if it.next()? != "run-style" {
         return None;
     }
-    let dir = match crate::_screen::theme::dir() {
+    let dir = match crate::console_screen::theme::dir() {
         Some(d) => d,
         None => return Some("run-style: no theme folder".to_string()),
     };
@@ -663,7 +663,7 @@ pub fn try_theme(line: &str) -> Option<String> {
     if std::fs::write(dir.join("active"), format!("{}\n", name)).is_err() {
         return Some("run-style: cannot write active".to_string());
     }
-    crate::_screen::theme::reload();
+    crate::console_screen::theme::reload();
     Some(format!("theme {}", name))
 }
 

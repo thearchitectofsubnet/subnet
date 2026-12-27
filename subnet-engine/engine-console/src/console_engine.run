@@ -27,7 +27,7 @@ pub mod scope;
 extern crate _test_support;
 
 #[cfg(test)]
-use crate::_engine::_test_support::harness::main;
+use crate::console_test_support::harness::main;
 
 pub use call_ext::CallExt;
 pub use closure_eval::*;

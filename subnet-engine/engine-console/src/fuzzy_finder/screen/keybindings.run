@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/keybindings.rs lives here a
 paragraph end
 code start
 file: keybindings.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::{Action, Actions},
     config::Keybindings,
 };

@@ -8,7 +8,7 @@ paragraph end
 code start
 file: dirs.rs
 use super::state::stream_dirs;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 #[derive(Clone)]
 pub struct IdxDirs;
 

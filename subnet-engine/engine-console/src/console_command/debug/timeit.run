@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/debug/timeit.rs lives here as .
 paragraph end
 code start
 file: timeit.rs
-use crate::_command::_engine::{ClosureEvalOnce, command_prelude::*};
-use crate::_command::_protocol::engine::Closure;
-use crate::_command::_utils::time::Instant;
+use crate::console_engine::{ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::engine::Closure;
+use crate::console_utils::time::Instant;
 
 #[derive(Clone)]
 pub struct TimeIt;
@@ -29,7 +29,7 @@ impl Command for TimeIt {
 This command will bubble up any errors encountered when running the closure. The return pipeline of the closure is collected into a value and then discarded if `--output` is not set."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("timeit")
             .required("command", SyntaxShape::Closure(None), "The closure to run.")
             .switch("output", "Include the closure output.", Some('o'))

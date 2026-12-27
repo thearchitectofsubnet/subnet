@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/strings/format/format_.rs lives
 paragraph end
 code start
 file: format_.rs
-use crate::_command::_engine::{command_prelude::*, get_full_help};
+use crate::console_engine::{command_prelude::*, get_full_help};
 
 #[derive(Clone)]
 pub struct Format;

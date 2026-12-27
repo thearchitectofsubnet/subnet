@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/deparse.rs lives here as .run on
 paragraph end
 code start
 file: deparse.rs
-use crate::_parser::_utils::escape_quote_string;
+use crate::console_utils::escape_quote_string;
 
 fn string_should_be_quoted(input: &str) -> bool {
     input.is_empty()

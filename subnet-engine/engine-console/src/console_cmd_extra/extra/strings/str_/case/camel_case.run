@@ -9,7 +9,7 @@ code start
 file: camel_case.rs
 use super::operate;
 use heck::ToLowerCamelCase;
-use crate::_cmd_extra::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct StrCamelCase;

@@ -9,25 +9,25 @@ code start
 file: mod.rs
 //! Interface used by the plugin to communicate with the engine.
 
-use crate::_plugin::_plugin_core::{
+use crate::console_plugin_core::{
     Interface, InterfaceManager, PipelineDataWriter, PluginRead, PluginWrite, StreamManager,
     StreamManagerHandle, StreamReaderSignal,
     util::{Waitable, WaitableMut},
 };
-use crate::_plugin::_plugin_protocol::{
+use crate::console_plugin_protocol::{
     CallInfo, CustomValueOp, EngineCall, EngineCallId, EngineCallResponse, EvaluatedCall,
     GetCompletionInfo, Ordering, PluginCall, PluginCallId, PluginCallResponse, PluginCustomValue,
     PluginInput, PluginOption, PluginOutput, ProtocolInfo,
 };
 #[cfg(unix)]
-use crate::_plugin::_protocol::shell_error::generic::GenericError;
-use crate::_plugin::_protocol::{
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{
     BlockId, Config, DeclId, DynamicSuggestion, Handler, HandlerGuard, Handlers, PipelineData,
     PluginMetadata, PluginSignature, ShellError, SignalAction, Signals, Span, Spanned, Value,
     engine::{Closure, Sequence},
     ir::IrBlock,
 };
-use crate::_plugin::_utils::SharedCow;
+use crate::console_utils::SharedCow;
 use std::{
     collections::{BTreeMap, HashMap, btree_map},
     sync::{
@@ -411,7 +411,7 @@ impl InterfaceManager for EngineInterfaceManager {
 }
 
 /// Deserialize custom values in call arguments
-fn deserialize_call_args(call: &mut crate::_plugin::EvaluatedCall) -> Result<(), ShellError> {
+fn deserialize_call_args(call: &mut crate::console_plugin::EvaluatedCall) -> Result<(), ShellError> {
     call.positional
         .iter_mut()
         .try_for_each(PluginCustomValue::deserialize_custom_values_in)?;
@@ -619,8 +619,8 @@ impl EngineInterface {
     /// Format a value in the user's preferred way:
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # fn example(engine: &EngineInterface, value: &Value) -> Result<(), ShellError> {
     /// let config = engine.get_config()?;
     /// eprintln!("{}", value.to_expanded_string(", ", &config));
@@ -663,8 +663,8 @@ impl EngineInterface {
     /// Print this plugin's config:
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # fn example(engine: &EngineInterface, value: &Value) -> Result<(), ShellError> {
     /// let config = engine.get_plugin_config()?;
     /// eprintln!("{:?}", config);
@@ -684,8 +684,8 @@ impl EngineInterface {
     /// Get `$env.PATH`:
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # fn example(engine: &EngineInterface) -> Result<Option<Value>, ShellError> {
     /// engine.get_env_var("PATH") // => Ok(Some(Value::List([...])))
     /// # }
@@ -698,8 +698,8 @@ impl EngineInterface {
     ///
     /// # Example
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # fn example(engine: &EngineInterface) -> Result<String, ShellError> {
     /// engine.get_current_dir() // => "/home/user"
     /// # }
@@ -725,8 +725,8 @@ impl EngineInterface {
     ///
     /// # Example
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # use std::collections::HashMap;
     /// # fn example(engine: &EngineInterface) -> Result<HashMap<String, Value>, ShellError> {
     /// engine.get_env_vars() // => Ok({"PATH": Value::List([...]), ...})
@@ -750,8 +750,8 @@ impl EngineInterface {
     ///
     /// # Example
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # fn example(engine: &EngineInterface) -> Result<(), ShellError> {
     /// engine.add_env_var("FOO", Value::test_string("bar"))
     /// # }
@@ -773,8 +773,8 @@ impl EngineInterface {
     ///
     /// # Example
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # fn example(engine: &EngineInterface) -> Result<(), ShellError> {
     /// eprintln!("{}", engine.get_help()?);
     /// # Ok(())
@@ -862,8 +862,8 @@ impl EngineInterface {
     /// ```
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError, PipelineData};
-    /// # use crate::_plugin::_plugin::{EngineInterface, EvaluatedCall};
+    /// # use crate::console_protocol::{Value, ShellError, PipelineData};
+    /// # use crate::console_plugin::plugin::{EngineInterface, EvaluatedCall};
     /// # fn example(engine: &EngineInterface, call: &EvaluatedCall) -> Result<(), ShellError> {
     /// let closure = call.req(0)?;
     /// let input = PipelineData::value(Value::int(4, call.head), None);
@@ -939,8 +939,8 @@ impl EngineInterface {
     /// ```
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError};
-    /// # use crate::_plugin::_plugin::{EngineInterface, EvaluatedCall};
+    /// # use crate::console_protocol::{Value, ShellError};
+    /// # use crate::console_plugin::plugin::{EngineInterface, EvaluatedCall};
     /// # fn example(engine: &EngineInterface, call: &EvaluatedCall) -> Result<(), ShellError> {
     /// let closure = call.req(0)?;
     /// for n in 0..4 {
@@ -996,9 +996,9 @@ impl EngineInterface {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{ShellError, Spanned};
-    /// # use crate::_plugin::_protocol::engine::Closure;
-    /// # use crate::_plugin::_plugin::EngineInterface;
+    /// # use crate::console_protocol::{ShellError, Spanned};
+    /// # use crate::console_protocol::engine::Closure;
+    /// # use crate::console_plugin::plugin::EngineInterface;
     /// # fn example(engine: &EngineInterface, closure: &Spanned<Closure>) -> Result<(), ShellError> {
     /// let ir_block = engine.get_block_ir(closure.item.block_id)?;
     /// for instruction in &ir_block.instructions {
@@ -1025,8 +1025,8 @@ impl EngineInterface {
     /// # Example
     ///
     /// ```rust,no_run
-    /// # use crate::_plugin::_protocol::{Value, ShellError, PipelineData};
-    /// # use crate::_plugin::_plugin::{EngineInterface, EvaluatedCall};
+    /// # use crate::console_protocol::{Value, ShellError, PipelineData};
+    /// # use crate::console_plugin::plugin::{EngineInterface, EvaluatedCall};
     /// # fn example(engine: &EngineInterface, call: &EvaluatedCall) -> Result<Value, ShellError> {
     /// if let Some(decl_id) = engine.find_decl("scope commands")? {
     ///     let commands = engine.call_decl(
@@ -1177,7 +1177,7 @@ impl ForegroundGuard {
                 use nix::unistd::{Pid, setpgid};
                 // This should always succeed, frankly, but handle the error just in case
                 setpgid(Pid::from_raw(0), Pid::from_raw(0)).map_err(|err| {
-                    crate::_plugin::_protocol::shell_error::io::IoError::new_internal(
+                    crate::console_protocol::shell_error::io::IoError::new_internal(
                         std::io::Error::from(err),
                         "Could not set pgid",
                     )

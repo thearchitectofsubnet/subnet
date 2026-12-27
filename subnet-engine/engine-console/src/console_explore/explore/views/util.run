@@ -8,9 +8,9 @@ paragraph end
 code start
 file: util.rs
 use super::super::shell_common::{NuColor, NuStyle, NuText, truncate_str};
-use crate::_explore::_color_config::{Alignment, StyleComputer};
-use crate::_explore::_protocol::{ShellError, Value, shell_error::generic::GenericError};
-use crate::_explore::_table::{TextStyle, string_width};
+use crate::console_color_config::{Alignment, StyleComputer};
+use crate::console_protocol::{ShellError, Value, shell_error::generic::GenericError};
+use crate::console_table::{TextStyle, string_width};
 use ratatui::{
     buffer::Buffer,
     style::{Color, Modifier, Style},
@@ -147,7 +147,7 @@ pub fn make_styled_string(
                 text,
                 TextStyle::with_style(
                     Alignment::Center,
-                    style_computer.compute("empty", &Value::nothing(crate::_explore::_protocol::Span::unknown())),
+                    style_computer.compute("empty", &Value::nothing(crate::console_protocol::Span::unknown())),
                 ),
             )
         }

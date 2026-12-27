@@ -11,9 +11,9 @@ file: plan-actions.rs
 //! with the guards that keep their promises. It must not lower, render,
 //! hash or derive anything.
 
-use crate::::errors::error_type::{raise_state_error, ErrorKind, StateError};
-use crate::::git::git_commit::git_id;
-use crate::::spec::spec::{
+use crate::package_manager::errors::error_type::{raise_state_error, ErrorKind, StateError};
+use crate::package_manager::git::git_commit::git_id;
+use crate::package_manager::spec::spec::{
     package_name, slot_name, BuildArg, BuildStep, InstallArg, InstallForm, InstallSpec,
     InstallTarget,
 };
@@ -531,7 +531,7 @@ impl PackagePlan {
             ));
         }
         // The parameter shadows the `version` predicate, hence the full path.
-        if !crate::::spec::version::version(&version) {
+        if !crate::package_manager::spec::version::version(&version) {
             return Err(raise_state_error!(
                 ErrorKind::Spec,
                 "package-plan",
@@ -589,8 +589,8 @@ impl PackagePlan {
 // ---------------------------------------------------------------------------
 // Bridging the plan-derive port's value types into these action structs
 
-fn form_to_build_arg(form: &crate::::spec::plan_derive::Form) -> BuildArg {
-    use crate::::spec::plan_derive::Form;
+fn form_to_build_arg(form: &crate::package_manager::spec::plan_derive::Form) -> BuildArg {
+    use crate::package_manager::spec::plan_derive::Form;
     match form {
         Form::Symbol(name) => BuildArg::Str(name.clone()),
         Form::String(text) => BuildArg::Str(text.clone()),
@@ -598,8 +598,8 @@ fn form_to_build_arg(form: &crate::::spec::plan_derive::Form) -> BuildArg {
     }
 }
 
-fn form_to_build_step(form: &crate::::spec::plan_derive::Form) -> Option<BuildStep> {
-    use crate::::spec::plan_derive::Form;
+fn form_to_build_step(form: &crate::package_manager::spec::plan_derive::Form) -> Option<BuildStep> {
+    use crate::package_manager::spec::plan_derive::Form;
     match form {
         Form::List(items) => {
             let name = items.first()?.to_string();
@@ -610,8 +610,8 @@ fn form_to_build_step(form: &crate::::spec::plan_derive::Form) -> Option<BuildSt
     }
 }
 
-fn form_to_install_arg(form: &crate::::spec::plan_derive::Form) -> InstallArg {
-    use crate::::spec::plan_derive::Form;
+fn form_to_install_arg(form: &crate::package_manager::spec::plan_derive::Form) -> InstallArg {
+    use crate::package_manager::spec::plan_derive::Form;
     match form {
         Form::String(text) => InstallArg::Str(text.clone()),
         Form::Symbol(name) => InstallArg::Str(name.clone()),
@@ -619,8 +619,8 @@ fn form_to_install_arg(form: &crate::::spec::plan_derive::Form) -> InstallArg {
     }
 }
 
-fn form_to_install_form(form: &crate::::spec::plan_derive::Form) -> Option<InstallForm> {
-    use crate::::spec::plan_derive::Form;
+fn form_to_install_form(form: &crate::package_manager::spec::plan_derive::Form) -> Option<InstallForm> {
+    use crate::package_manager::spec::plan_derive::Form;
     match form {
         Form::List(items) if !items.is_empty() => Some(InstallForm {
             kind: items[0].to_string(),
@@ -630,8 +630,8 @@ fn form_to_install_form(form: &crate::::spec::plan_derive::Form) -> Option<Insta
     }
 }
 
-impl From<crate::::spec::plan_derive::PackagePlan> for PackagePlan {
-    fn from(plan: crate::::spec::plan_derive::PackagePlan) -> Self {
+impl From<crate::package_manager::spec::plan_derive::PackagePlan> for PackagePlan {
+    fn from(plan: crate::package_manager::spec::plan_derive::PackagePlan) -> Self {
         let steps = plan.build.iter().filter_map(form_to_build_step).collect();
         let forms = plan
             .install
@@ -640,7 +640,7 @@ impl From<crate::::spec::plan_derive::PackagePlan> for PackagePlan {
             .filter_map(form_to_install_form)
             .collect();
         let check = plan.check_form.as_ref().map(|form| match form {
-            crate::::spec::plan_derive::Form::List(items) => {
+            crate::package_manager::spec::plan_derive::Form::List(items) => {
                 items.iter().map(ToString::to_string).collect()
             }
             other => vec![other.to_string()],

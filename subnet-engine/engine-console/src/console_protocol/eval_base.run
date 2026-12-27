@@ -10,7 +10,7 @@ file: eval_base.rs
 //! Foundational [`Eval`] trait allowing dispatch between const-eval and regular evaluation
 use _path::expand_path;
 
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, Config, ENV_VARIABLE_ID, GetSpan, Range, Record, ShellError, Span, Value, VarId,
     ast::{
         Assignment, Bits, Boolean, Call, Comparison, Expr, Expression, ExternalArgument, ListItem,
@@ -362,7 +362,7 @@ pub trait Eval {
             Expr::Overlay(_) => Self::eval_overlay(state, expr_span),
             Expr::GlobPattern(pattern, quoted) => {
                 // GlobPattern is similar to Filepath
-                // But we don't want to expand path during eval time, it's required for `crate::_protocol::_engine::glob_from` to run correctly
+                // But we don't want to expand path during eval time, it's required for `crate::console_engine::glob_from` to run correctly
                 Ok(Value::glob(pattern, *quoted, expr_span))
             }
             Expr::MatchBlock(_) // match blocks are handled by `match`

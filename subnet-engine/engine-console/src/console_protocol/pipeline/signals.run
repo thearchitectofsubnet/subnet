@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/pipeline/signals.rs lives here
 paragraph end
 code start
 file: signals.rs
-use crate::_protocol::{ShellError, Span};
+use crate::console_protocol::{ShellError, Span};
 use _glob::Interruptible;
 use serde::{Deserialize, Serialize};
 use std::sync::{

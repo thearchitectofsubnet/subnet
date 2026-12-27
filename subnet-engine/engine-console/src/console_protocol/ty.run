@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/ty.rs lives here as .run only 
 paragraph end
 code start
 file: ty.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     CollectionColumns, CompareTypes, OneOf, SyntaxShape, TypeRelation, TypeSet, ast::PathMember,
 };
 use serde::{Deserialize, Serialize};
@@ -317,7 +317,7 @@ impl CompareTypes for Type {
     /// Determine of the [`Type`] is a [subtype](https://en.wikipedia.org/wiki/Subtyping) of `other`.
     ///
     /// This should only be used at parse-time.
-    /// If you have a concrete [`Value`](crate::_protocol::Value) or [`PipelineData`](crate::_protocol::PipelineData),
+    /// If you have a concrete [`Value`](crate::console_protocol::Value) or [`PipelineData`](crate::console_protocol::PipelineData),
     /// you should use their respective `is_subtype_of` methods instead.
     // This is identical to this method's default implementation. Written here to attach doccomment.
     fn is_subtype_of(&self, other: &Self) -> bool {

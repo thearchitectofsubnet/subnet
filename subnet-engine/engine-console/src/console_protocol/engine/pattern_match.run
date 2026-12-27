@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/pattern_match.rs lives 
 paragraph end
 code start
 file: pattern_match.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     Span, Value, VarId,
     ast::{Expr, MatchPattern, Pattern, RangeInclusion},
 };

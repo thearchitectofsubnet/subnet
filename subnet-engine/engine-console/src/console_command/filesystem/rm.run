@@ -8,10 +8,10 @@ paragraph end
 code start
 file: rm.rs
 use super::util::try_interaction;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use _glob::MatchOptions;
 use _path::expand_path_with;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     NuGlob,
     shell_error::{self, generic::GenericError, io::IoError},
 };
@@ -238,7 +238,7 @@ fn rm(
                 if first_error.is_none() {
                     first_error = Some(err);
                 } else {
-                    crate::_command::_protocol::report_shell_error(Some(&*stack), engine_state, &err);
+                    crate::console_protocol::report_shell_error(Some(&*stack), engine_state, &err);
                 }
             }
         };
@@ -313,7 +313,7 @@ fn rm(
             continue;
         }
 
-        match crate::_command::_engine::glob_from(
+        match crate::console_engine::glob_from(
             &target,
             &currentdir_path,
             call.head,

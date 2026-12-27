@@ -9,9 +9,9 @@ code start
 file: find.rs
 use fancy_regex::{Regex, escape};
 use nu_ansi_term::Style;
-use crate::_command::_color_config::StyleComputer;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::Config;
+use crate::console_color_config::StyleComputer;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::Config;
 
 #[derive(Clone)]
 pub struct Find;
@@ -473,7 +473,7 @@ fn highlight_matches_in_string(pattern: &MatchPattern, val: String) -> String {
         return val;
     }
 
-    let stripped_val = crate::_command::_utils::strip_ansi_string_unlikely(val);
+    let stripped_val = crate::console_utils::strip_ansi_string_unlikely(val);
 
     if pattern.rfind {
         highlight_last_match(pattern, &stripped_val)
@@ -758,7 +758,7 @@ fn only_matching_matches_in_string(pattern: &MatchPattern, text: &str, span: Spa
             Err(err) => {
                 return vec![Value::error(
                     ShellError::Generic(
-                        crate::_command::_protocol::shell_error::generic::GenericError::new_internal(
+                        crate::console_protocol::shell_error::generic::GenericError::new_internal(
                             "Regex error while matching",
                             err.to_string(),
                         ),

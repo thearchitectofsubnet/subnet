@@ -19,9 +19,9 @@ file: ledger.rs
 
 use runfile::data::json::{json_object, JsonNumber, JsonValue};
 
-use crate::::bus;
-use crate::::error::Result;
-use crate::::store::Store;
+use crate::console_orchestrator::bus;
+use crate::console_orchestrator::error::Result;
+use crate::console_orchestrator::store::Store;
 
 /// The record kind of one ledger event.
 pub const EVENT: &str = "event";
@@ -170,11 +170,11 @@ fn string(value: &str) -> JsonValue {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::::bus::Member;
-    use crate::::store::FileStore;
+    use crate::console_orchestrator::bus::Member;
+    use crate::console_orchestrator::store::FileStore;
 
     fn temp_store() -> FileStore {
-        FileStore::open(crate::::store::temp_root("ledger")).unwrap()
+        FileStore::open(crate::console_orchestrator::store::temp_root("ledger")).unwrap()
     }
 
     #[test]

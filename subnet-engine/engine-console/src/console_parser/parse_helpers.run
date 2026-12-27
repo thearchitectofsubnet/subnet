@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_helpers.rs lives here as .
 paragraph end
 code start
 file: parse_helpers.rs
-use crate::_parser::_protocol::{Span, Spanned, ast::*, engine::StateWorkingSet};
+use crate::console_protocol::{Span, Spanned, ast::*, engine::StateWorkingSet};
 use std::{
     collections::{HashMap, hash_map::Entry},
     hash::Hash,

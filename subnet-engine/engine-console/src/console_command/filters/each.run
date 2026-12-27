@@ -8,8 +8,8 @@ paragraph end
 code start
 file: each.rs
 use super::utils::wrap_error_with_input;
-use crate::_command::_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
-use crate::_command::_protocol::engine::Closure;
+use crate::console_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone)]
 pub struct Each;
@@ -56,7 +56,7 @@ they represent."#
         vec!["for", "loop", "iterate", "map"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("each")
             .input_output_types(vec![
                 (
@@ -171,7 +171,7 @@ they represent."#
                 if val.type_name() == "matrix" =>
             {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Unsupported type",
                         "Use `matrix map` for element-wise operations or `matrix reduce` to fold values.",
                         call.head,
@@ -262,7 +262,7 @@ they represent."#
                 if val.type_name() == "matrix" =>
             {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Unsupported type",
                         "Use `matrix map` for element-wise operations.",
                         call.head,

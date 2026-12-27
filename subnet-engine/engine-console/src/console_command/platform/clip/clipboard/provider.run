@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/platform/clip/clipboard/provide
 paragraph end
 code start
 file: provider.rs
-use crate::_command::_protocol::ShellError;
-use crate::_command::_protocol::{
+use crate::console_protocol::ShellError;
+use crate::console_protocol::{
     Config,
     engine::{EngineState, Stack},
 };
@@ -25,7 +25,7 @@ pub trait Clipboard {
 mod arboard_clipboard {
     use super::super::arboard_provider::with_clipboard_instance;
     use super::Clipboard;
-    use crate::_command::_protocol::ShellError;
+    use crate::console_protocol::ShellError;
 
     pub(super) struct ArboardClipboard;
 

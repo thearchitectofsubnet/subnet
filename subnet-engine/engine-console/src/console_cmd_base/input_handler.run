@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_base/input_handler.rs lives here as
 paragraph end
 code start
 file: input_handler.rs
-use crate::_cmd_base::_protocol::{PipelineData, ShellError, Signals, Span, Value, ast::CellPath};
+use crate::console_protocol::{PipelineData, ShellError, Signals, Span, Value, ast::CellPath};
 use std::sync::Arc;
 
 pub trait CmdArgument {

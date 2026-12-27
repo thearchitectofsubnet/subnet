@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/error_make.rs li
 paragraph end
 code start
 file: error_make.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_protocol::{ErrorLabel, ErrorSource, FromValue, IntoValue, LabeledError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{ErrorLabel, ErrorSource, FromValue, IntoValue, LabeledError};
 
 #[derive(Clone)]
 pub struct ErrorMake;

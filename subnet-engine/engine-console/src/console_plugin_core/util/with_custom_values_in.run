@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_plugin_core/util/with_custom_values_in.
 paragraph end
 code start
 file: with_custom_values_in.rs
-use crate::_plugin_core::_protocol::{CustomValue, IntoSpanned, ShellError, Spanned, Value};
+use crate::console_protocol::{CustomValue, IntoSpanned, ShellError, Spanned, Value};
 
 #[allow(unused_imports)] // both are definitely used
-use crate::_plugin_core::_protocol::{BlockId, VarId};
+use crate::console_protocol::{BlockId, VarId};
 
 /// Do something with all [`CustomValue`]s recursively within a `Value`. This is not limited to
 /// plugin custom values.
@@ -35,8 +35,8 @@ where
 
 #[test]
 fn find_custom_values() {
-    use crate::_plugin_core::_plugin_protocol::test_util::test_plugin_custom_value;
-    use crate::_plugin_core::_protocol::{engine::Closure, record};
+    use crate::console_plugin_protocol::test_util::test_plugin_custom_value;
+    use crate::console_protocol::{engine::Closure, record};
 
     let mut cv = Value::test_custom_value(Box::new(test_plugin_custom_value()));
 

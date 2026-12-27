@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/math/reducers.rs lives here as 
 paragraph end
 code start
 file: reducers.rs
-use crate::_command::_protocol::{ShellError, Span, Value};
+use crate::console_protocol::{ShellError, Span, Value};
 use std::cmp::Ordering;
 
 use super::utils::{NUMBER_INPUT_TYPES, NUMERIC_INPUT_TYPES};

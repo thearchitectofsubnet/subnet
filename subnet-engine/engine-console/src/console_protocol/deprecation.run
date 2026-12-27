@@ -7,16 +7,16 @@ subnet-engine/engine-console/src/console_protocol/deprecation.rs lives here as .
 paragraph end
 code start
 file: deprecation.rs
-use crate::_protocol::{FromValue, IntoValue, ParseWarning, ShellError, Type, Value, ast::Call, record};
+use crate::console_protocol::{FromValue, IntoValue, ParseWarning, ShellError, Type, Value, ast::Call, record};
 
 // Make _protocol available in this namespace, consumers of this crate will
 // have this without such an export.
 // The `FromValue` derive macro fully qualifies paths to "_protocol".
-use crate::_protocol::{self as _protocol, ReportMode, Span};
+use crate::console_protocol::{self as _protocol, ReportMode, Span};
 
 /// A entry which indicates that some part of, or all of, a command is deprecated
 ///
-/// Commands can implement [`Command::deprecation_info`](crate::_protocol::engine::Command::deprecation_info)
+/// Commands can implement [`Command::deprecation_info`](crate::console_protocol::engine::Command::deprecation_info)
 /// to return deprecation entries, which will cause a parse-time warning.
 /// Additionally, custom commands can use the `@deprecated` attribute to add a
 /// `DeprecationEntry`.

@@ -9,7 +9,7 @@ code start
 file: duration_max_unit.rs
 use super::{config_update_string_enum, prelude::*};
 
-use crate::_protocol::{self as _protocol};
+use crate::console_protocol::{self as _protocol};
 
 /// The largest time unit used when formatting durations for display.
 ///

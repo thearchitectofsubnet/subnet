@@ -12,7 +12,7 @@ use hyper_util::{
     server::conn::auto::Builder,
     service::TowerToHyperService,
 };
-use crate::_mcp::_protocol::{ShellError, engine::EngineState, shell_error::generic::GenericError};
+use crate::console_protocol::{ShellError, engine::EngineState, shell_error::generic::GenericError};
 use rmcp::{
     ServiceExt,
     transport::{

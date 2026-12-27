@@ -8,8 +8,8 @@ paragraph end
 code start
 file: delimited.rs
 use csv::WriterBuilder;
-use crate::_command::_cmd_base::formats::to::delimited::merge_descriptors;
-use crate::_command::_protocol::{
+use crate::console_command::_cmd_base::formats::to::delimited::merge_descriptors;
+use crate::console_protocol::{
     ByteStream, ByteStreamType, Config, PipelineData, ShellError, Signals, Span, Spanned, Value,
     shell_error::generic::GenericError, shell_error::io::IoError,
 };
@@ -140,7 +140,7 @@ fn current_stream_columns<'a>(
 /// Helper function to write a single row to CSV
 fn write_csv_row(
     wtr: &mut csv::Writer<&mut Vec<u8>>,
-    record: &crate::_command::_protocol::Record,
+    record: &crate::console_protocol::Record,
     columns: &[String],
     config: &Config,
     format_name: &'static str,

@@ -8,7 +8,7 @@ paragraph end
 code start
 file: value.rs
 use ndarray::ArrayD;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     CellPathMutation, CustomValue, HASH_ITEM_LIMIT, ShellError, Span, Type, Value,
     ast::{Comparison, Math, Operator, PathMember},
     casing::Casing,
@@ -238,7 +238,7 @@ impl MatrixValue {
         ArrayD::from_shape_vec(shape, data)
             .map(Self::new)
             .map_err(|e| {
-                ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                     "Matrix shape error",
                     e.to_string(),
                     span,
@@ -259,7 +259,7 @@ impl MatrixValue {
                     if let Some(expected) = ncols {
                         if row.len() != expected {
                             return Err(ShellError::Generic(
-                                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                                crate::console_protocol::shell_error::generic::GenericError::new(
                                     "Inconsistent row lengths",
                                     format!(
                                         "row {} has {} elements, expected {}",
@@ -278,7 +278,7 @@ impl MatrixValue {
                 }
                 _ => {
                     return Err(ShellError::Generic(
-                        crate::_command::_protocol::shell_error::generic::GenericError::new(
+                        crate::console_protocol::shell_error::generic::GenericError::new(
                             "Invalid matrix input",
                             format!("row {} is not a list", i),
                             span,
@@ -298,7 +298,7 @@ impl MatrixValue {
     pub fn from_list_of_records(values: &[Value], span: Span) -> Result<Self, ShellError> {
         if values.is_empty() {
             let array = ArrayD::from_shape_vec(vec![0, 0], vec![]).map_err(|e| {
-                ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                     "Matrix shape error",
                     e.to_string(),
                     span,
@@ -311,7 +311,7 @@ impl MatrixValue {
             Value::Record { val, .. } => val,
             _ => {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Invalid matrix input",
                         "expected a list of records",
                         span,
@@ -332,7 +332,7 @@ impl MatrixValue {
                     for col in &cols {
                         let element = val.get(col).ok_or_else(|| {
                             ShellError::Generic(
-                                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                                crate::console_protocol::shell_error::generic::GenericError::new(
                                     "Missing column",
                                     format!("row {} is missing column '{}'", i, col),
                                     span,
@@ -344,7 +344,7 @@ impl MatrixValue {
                 }
                 _ => {
                     return Err(ShellError::Generic(
-                        crate::_command::_protocol::shell_error::generic::GenericError::new(
+                        crate::console_protocol::shell_error::generic::GenericError::new(
                             "Invalid matrix input",
                             format!("row {} is not a record", i),
                             span,
@@ -384,7 +384,7 @@ impl MatrixValue {
                         .broadcast(target_shape.as_slice())
                         .ok_or_else(|| {
                             ShellError::Generic(
-                                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                                crate::console_protocol::shell_error::generic::GenericError::new(
                                     "Broadcast error",
                                     "shapes are not compatible for broadcasting",
                                     head,
@@ -396,7 +396,7 @@ impl MatrixValue {
                     Ok(f_matrix(self.array, other_matrix.array))
                 } else {
                     Err(ShellError::Generic(
-                        crate::_command::_protocol::shell_error::generic::GenericError::new(
+                        crate::console_protocol::shell_error::generic::GenericError::new(
                             "Shape mismatch",
                             format!(
                                 "shapes do not match: {:?} vs {:?}. Use --broadcast to enable broadcasting.",
@@ -409,7 +409,7 @@ impl MatrixValue {
                 }
             }
             _ => Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Invalid argument",
                     "expected a matrix, int, or float",
                     head,
@@ -459,7 +459,7 @@ pub(crate) fn positive_dim(dim: i64, span: Span) -> Result<usize, ShellError> {
         Ok(dim as usize)
     } else {
         Err(ShellError::Generic(
-            crate::_command::_protocol::shell_error::generic::GenericError::new(
+            crate::console_protocol::shell_error::generic::GenericError::new(
                 "Invalid dimensions",
                 "dimensions must be positive integers",
                 span,

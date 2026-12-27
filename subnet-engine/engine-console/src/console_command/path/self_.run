@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/path/self_.rs lives here as .ru
 paragraph end
 code start
 file: self_.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use _path::expand_path_with;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     engine::StateWorkingSet,
     shell_error::{self, generic::GenericError, io::IoError},
 };

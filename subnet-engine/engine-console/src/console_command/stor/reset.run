@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/stor/reset.rs lives here as .ru
 paragraph end
 code start
 file: reset.rs
-use crate::_command::database::{MEMORY_DB, SQLiteDatabase, get_shared_mem_conn};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_command::database::{MEMORY_DB, SQLiteDatabase, get_shared_mem_conn};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct StorReset;

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/system/sys/sys_.rs lives here a
 paragraph end
 code start
 file: sys_.rs
-use crate::_command::_engine::{command_prelude::*, get_full_help};
+use crate::console_engine::{command_prelude::*, get_full_help};
 
 #[derive(Clone)]
 pub struct Sys;

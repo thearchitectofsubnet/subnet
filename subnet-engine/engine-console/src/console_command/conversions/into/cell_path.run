@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/conversions/into/cell_path.rs l
 paragraph end
 code start
 file: cell_path.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{ast::PathMember, casing::Casing};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{ast::PathMember, casing::Casing};
 
 #[derive(Clone)]
 pub struct IntoCellPath;
@@ -18,7 +18,7 @@ impl Command for IntoCellPath {
         "into cell-path"
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("into cell-path")
             .input_output_types(vec![
                 (Type::CellPath, Type::CellPath),

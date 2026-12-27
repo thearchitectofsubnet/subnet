@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/math/sqrt.rs lives here as .run
 paragraph end
 code start
 file: sqrt.rs
-use crate::_command::math::utils::run_with_elementwise;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::math::utils::run_with_elementwise;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MathSqrt;
@@ -150,7 +150,7 @@ fn operate(value: Value, head: Span) -> Value {
         Value::Error { .. } => value,
         other => Value::error(
             ShellError::OnlySupportsThisInputType {
-                exp_input_type: crate::_command::math::utils::NUMBER_INPUT_TYPES.into(),
+                exp_input_type: crate::console_command::math::utils::NUMBER_INPUT_TYPES.into(),
                 wrong_type: other.get_type().to_string(),
                 dst_span: head,
                 src_span: other.span(),

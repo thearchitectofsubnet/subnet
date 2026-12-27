@@ -8,10 +8,10 @@ paragraph end
 code start
 file: hover.rs
 use lsp_types::{Hover, HoverContents, HoverParams, MarkupContent, MarkupKind};
-use crate::_lsp::_protocol::{PositionalArg, engine::Command};
+use crate::console_protocol::{PositionalArg, engine::Command};
 use std::{borrow::Cow, fmt::Write};
 
-use crate::_lsp::{
+use crate::console_lsp::{
     Id, LanguageServer,
     signature::{display_flag, doc_for_arg, get_signature_label},
 };
@@ -221,7 +221,7 @@ impl LanguageServer {
                     std::process::Command::new("man").arg(&cmd).output()
                 };
                 let manpage_str = match command_output {
-                    Ok(output) => crate::_lsp::_utils::strip_ansi_likely(
+                    Ok(output) => crate::console_utils::strip_ansi_likely(
                         fix_manpage_ascii_shenanigans(
                             String::from_utf8_lossy(&output.stdout).as_ref(),
                         )

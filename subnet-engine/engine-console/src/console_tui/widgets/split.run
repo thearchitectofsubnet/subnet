@@ -8,10 +8,10 @@ paragraph end
 code start
 file: split.rs
 //! `tui split`: children side by side or stacked, with draggable handles.
-use crate::_tui::keys::KeyPress;
-use crate::_tui::session::Session;
-use crate::_tui::widget::{Caps, Effect, Size, SplitState, TuiWidget, WidgetState};
-use crate::_tui::_protocol::{Record, Span, Value};
+use crate::package_manager::keys::KeyPress;
+use crate::package_manager::session::Session;
+use crate::package_manager::widget::{Caps, Effect, Size, SplitState, TuiWidget, WidgetState};
+use crate::console_protocol::{Record, Span, Value};
 use ratatui::Frame;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use serde::{Deserialize, Serialize};
@@ -240,8 +240,8 @@ impl TuiWidget for SplitWidget {
 
 /// Parse `--sizes` entries: an int is cells, `"30%"`, `"1fr"`, `"min:10"`,
 /// `"max:40"`.
-pub fn parse_size(value: &Value) -> Result<Size, crate::_tui::_protocol::ShellError> {
-    let bad = |what: &str| crate::_tui::_protocol::ShellError::TypeMismatch {
+pub fn parse_size(value: &Value) -> Result<Size, crate::console_protocol::ShellError> {
+    let bad = |what: &str| crate::console_protocol::ShellError::TypeMismatch {
         err_message: format!(
             "expected a size like 12, \"30%\", \"1fr\", \"min:10\" or \"max:40\", found {what}"
         ),

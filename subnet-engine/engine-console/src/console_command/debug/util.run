@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/debug/util.rs lives here as .ru
 paragraph end
 code start
 file: util.rs
-use crate::_command::_protocol::{DataSource, IntoValue, PipelineData, PipelineMetadata, Record, Span, Value};
+use crate::console_protocol::{DataSource, IntoValue, PipelineData, PipelineMetadata, Record, Span, Value};
 use std::path::PathBuf;
 
 pub fn extend_record_with_metadata(

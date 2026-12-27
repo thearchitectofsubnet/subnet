@@ -15,8 +15,8 @@ file: box_stats.rs
 //! readable after the process exits. [`stamp`] is the one-line form for a box
 //! edge, [`info_box`] the boxed table the info overlay shows.
 
-use crate::_screen::box_frame::BoxFrame;
-use crate::_screen::pair_screen::PairInfo;
+use crate::console_screen::box_frame::BoxFrame;
+use crate::console_screen::pair_screen::PairInfo;
 use std::time::Duration;
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

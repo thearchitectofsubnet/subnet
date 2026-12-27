@@ -23,8 +23,8 @@ use std::path::{Component, Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use crate::::build::build_executor::keep_modified_time;
-use crate::::store::local_source_pin::local_source_folder_is_skipped;
+use crate::package_manager::build::build_executor::keep_modified_time;
+use crate::package_manager::store::local_source_pin::local_source_folder_is_skipped;
 
 // ---------------------------------------------------------------------------
 // Constants supplied by neighbouring policy/store modules
@@ -1490,9 +1490,9 @@ pub fn local_perform(
     )
 }
 
-impl From<StateError> for crate::::errors::error_type::ExnFailState {
+impl From<StateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: StateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let kind = match error.kind {
             ErrorKind::Config => StateKind::Config,
             ErrorKind::Install => StateKind::Install,
@@ -1506,9 +1506,9 @@ impl From<StateError> for crate::::errors::error_type::ExnFailState {
     }
 }
 
-impl From<&crate::::spec::plan_actions::Action> for Action {
-    fn from(action: &crate::::spec::plan_actions::Action) -> Self {
-        use crate::::spec::plan_actions::Action as PlanAction;
+impl From<&crate::package_manager::spec::plan_actions::Action> for Action {
+    fn from(action: &crate::package_manager::spec::plan_actions::Action) -> Self {
+        use crate::package_manager::spec::plan_actions::Action as PlanAction;
         match action {
             PlanAction::Fetch(a) => Action::Fetch(FetchAction {
                 dest: PathBuf::from(&a.dest),

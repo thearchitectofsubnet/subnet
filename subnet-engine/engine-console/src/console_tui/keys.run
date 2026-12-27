@@ -12,7 +12,7 @@ file: keys.rs
 use crossterm::event::{
     Event, KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEvent, MouseEventKind,
 };
-use crate::_tui::_protocol::{ShellError, Span, Value, shell_error::generic::GenericError};
+use crate::console_protocol::{ShellError, Span, Value, shell_error::generic::GenericError};
 
 /// A key press as widgets see it: the raw event plus its normalized chord
 /// (`ctrl+r`, `shift+tab`, `a`).

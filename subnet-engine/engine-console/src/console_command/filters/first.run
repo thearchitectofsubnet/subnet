@@ -8,9 +8,9 @@ paragraph end
 code start
 file: first.rs
 #[cfg(feature = "_command__sqlite")]
-use crate::_command::database::QueryPlan;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Signals, shell_error::io::IoError};
+use crate::console_command::database::QueryPlan;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Signals, shell_error::io::IoError};
 use std::io::Read;
 
 #[derive(Clone)]

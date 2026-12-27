@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_color_config/style_computer.rs lives he
 paragraph end
 code start
 file: style_computer.rs
-use crate::_color_config::{TextStyle, color_record_to_nustyle, lookup_ansi_color_style, text_style::Alignment};
+use crate::console_color_config::{TextStyle, color_record_to_nustyle, lookup_ansi_color_style, text_style::Alignment};
 use nu_ansi_term::Style;
-use crate::_color_config::_engine::ClosureEvalOnce;
-use crate::_color_config::_protocol::{
+use crate::console_engine::ClosureEvalOnce;
+use crate::console_protocol::{
     Span, Value, default_color_config,
     engine::{Closure, EngineState, Stack},
     report_shell_error,

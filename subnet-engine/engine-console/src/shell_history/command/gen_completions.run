@@ -72,7 +72,7 @@ impl Cmd {
     pub fn run(self) -> Result<()> {
         let Cmd { shell, out_dir } = self;
 
-        let mut cli = crate::::RunShellHistory::command();
+        let mut cli = crate::shell_history::RunShellHistory::command();
 
         match out_dir {
             Some(out_dir) => {

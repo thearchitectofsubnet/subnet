@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/shell_jump/directory_jump.rs lives here as .run
 paragraph end
 code start
 file: directory_jump.rs
-use crate::::config;
-use crate::::db::{Database, Stream, StreamOptions};
-use crate::::util;
+use crate::shell_jump::config;
+use crate::shell_jump::db::{Database, Stream, StreamOptions};
+use crate::shell_jump::util;
 use anyhow::Result;
 use std::path::Path;
 

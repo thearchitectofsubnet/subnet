@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/config/layers.rs lives here as .ru
 paragraph end
 code start
 file: layers.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::{Action, CUSTOM_ACTION_PREFIX},
     channels::prototypes::{
         ActionSpec, BinaryRequirement, ChannelPrototype, CommandSpec, Template,

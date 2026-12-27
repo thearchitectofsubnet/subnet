@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/console_lsp/completion.rs lives here as .run on
 paragraph end
 code start
 file: completion.rs
-use crate::_lsp::{LanguageServer, span_to_range, uri_to_path};
+use crate::console_lsp::{LanguageServer, span_to_range, uri_to_path};
 use lsp_types::{
     CompletionItem, CompletionItemKind, CompletionItemLabelDetails, CompletionParams,
     CompletionResponse, CompletionTextEdit, Documentation, InsertTextFormat, MarkupContent,
     MarkupKind, Range, TextEdit,
 };
-use crate::_lsp::::{CompletionEngine, SemanticSuggestion, SuggestionKind};
-use crate::_lsp::_protocol::{
+use crate::console_lsp::{CompletionEngine, SemanticSuggestion, SuggestionKind};
+use crate::console_protocol::{
     PositionalArg, Span, SyntaxShape,
     engine::{CommandType, EngineState, Stack},
 };
@@ -183,7 +183,7 @@ impl LanguageServer {
     ) -> Option<CompletionItemKind> {
         suggestion_kind.and_then(|suggestion_kind| match suggestion_kind {
             SuggestionKind::Value(t) => match t {
-                crate::_lsp::_protocol::Type::String => Some(CompletionItemKind::VALUE),
+                crate::console_protocol::Type::String => Some(CompletionItemKind::VALUE),
                 _ => None,
             },
             SuggestionKind::CellPath => Some(CompletionItemKind::PROPERTY),

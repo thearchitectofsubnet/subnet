@@ -17,7 +17,7 @@ mod remove;
 
 use anyhow::Result;
 
-pub use crate::::cmd::cmd::*;
+pub use crate::shell_jump::cmd::cmd::*;
 
 pub trait Run {
     fn run(&self) -> Result<()>;

@@ -8,7 +8,7 @@ paragraph end
 code start
 file: operator.rs
 use super::{Expr, Expression};
-use crate::_protocol::{ShellError, Span, Type};
+use crate::console_protocol::{ShellError, Span, Type};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use strum_macros::{EnumIter, EnumMessage};

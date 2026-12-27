@@ -22,7 +22,7 @@ file: startup_context.rs
 
 use std::path::PathBuf;
 
-use crate::::_protocol::{
+use crate::console_protocol::{
     ParseError, Span,
     engine::{EngineState, StateWorkingSet},
     report_parse_error,

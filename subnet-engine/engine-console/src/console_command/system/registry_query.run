@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/system/registry_query.rs lives 
 paragraph end
 code start
 file: registry_query.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_protocol::shell_error::io::IoError;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::shell_error::io::IoError;
 use windows::{Win32::System::Environment::ExpandEnvironmentStringsW, core::PCWSTR};
 use winreg::{RegKey, enums::*, types::FromRegValue};
 
@@ -200,7 +200,7 @@ fn reg_value_to_nu_value(
     mut reg_value: winreg::RegValue,
     call_span: Span,
     skip_expand: bool,
-) -> crate::_command::_protocol::Value {
+) -> crate::console_protocol::Value {
     match reg_value.vtype {
         REG_NONE => Value::nothing(call_span),
         REG_BINARY => Value::binary(reg_value.bytes, call_span),
@@ -231,7 +231,7 @@ fn reg_value_to_nu_string(
     reg_value: winreg::RegValue,
     call_span: Span,
     skip_expand: bool,
-) -> crate::_command::_protocol::Value {
+) -> crate::console_protocol::Value {
     let value = String::from_reg_value(&reg_value)
         .expect("registry value type should be REG_SZ or REG_EXPAND_SZ");
 
@@ -286,7 +286,7 @@ fn reg_value_to_nu_string(
     }
 }
 
-fn reg_value_to_nu_list_string(reg_value: winreg::RegValue, call_span: Span) -> crate::_command::_protocol::Value {
+fn reg_value_to_nu_list_string(reg_value: winreg::RegValue, call_span: Span) -> crate::console_protocol::Value {
     let values = <Vec<String>>::from_reg_value(&reg_value)
         .expect("registry value type should be REG_MULTI_SZ")
         .into_iter()
@@ -296,7 +296,7 @@ fn reg_value_to_nu_list_string(reg_value: winreg::RegValue, call_span: Span) -> 
     Value::list(values.collect(), call_span)
 }
 
-fn reg_value_to_nu_int(reg_value: winreg::RegValue, call_span: Span) -> crate::_command::_protocol::Value {
+fn reg_value_to_nu_int(reg_value: winreg::RegValue, call_span: Span) -> crate::console_protocol::Value {
     let value =
         match reg_value.vtype {
             // See discussion here https://github.com/nushell/shell/pull/10806#issuecomment-1791832088

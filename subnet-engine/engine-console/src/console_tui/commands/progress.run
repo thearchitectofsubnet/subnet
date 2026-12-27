@@ -8,8 +8,8 @@ paragraph end
 code start
 file: progress.rs
 use super::{WidgetKind, builder_io_types, data_flags, push_widget, with_app};
-use crate::_tui::widgets::progress::ProgressWidget;
-use crate::_tui::_engine::command_prelude::*;
+use crate::package_manager::widgets::progress::ProgressWidget;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct TuiProgress;

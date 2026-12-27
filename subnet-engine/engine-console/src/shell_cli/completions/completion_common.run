@@ -8,19 +8,19 @@ paragraph end
 code start
 file: completion_common.rs
 use super::{MatchAlgorithm, completion_options::NuMatcher};
-use crate::::completions::{
+use crate::shell_cli::completions::{
     CompletionOptions, Context, Fetched, SemanticSuggestion, to_reedline_span,
 };
 use nu_ansi_term::Style;
-use crate::::_engine::env_to_string;
+use crate::console_engine::env_to_string;
 use _path::dots::expand_ndots;
 use _path::{expand_to_real_path, home_dir};
-use crate::::_protocol::{
+use crate::console_protocol::{
     Span, SuggestionKind,
     engine::{EngineState, Stack, StateWorkingSet},
 };
-use crate::::_utils::IgnoreCaseExt;
-use crate::::_utils::get_ls_colors;
+use crate::console_utils::IgnoreCaseExt;
+use crate::console_utils::get_ls_colors;
 use reedline::Suggestion;
 use std::fmt::Write;
 use std::path::{Component, MAIN_SEPARATOR as SEP, Path, PathBuf, is_separator};
@@ -204,7 +204,7 @@ pub fn surround_remove(partial: &str) -> String {
 }
 
 pub struct FileSuggestion {
-    pub span: crate::::_protocol::Span,
+    pub span: crate::console_protocol::Span,
     pub path: String,
     pub style: Option<Style>,
     pub is_dir: bool,
@@ -223,8 +223,8 @@ fn hidden_files_last(items: &mut [SemanticSuggestion]) {
     });
 }
 
-/// Path completion shared by [`FileCompletion`](crate::::completions::FileCompletion) and
-/// [`DirectoryCompletion`](crate::::completions::DirectoryCompletion).
+/// Path completion shared by [`FileCompletion`](crate::shell_cli::completions::FileCompletion) and
+/// [`DirectoryCompletion`](crate::shell_cli::completions::DirectoryCompletion).
 ///
 /// `directories_only` restricts results to directories; file completion also restricts
 /// when the view was readjusted mid-path.
@@ -276,7 +276,7 @@ pub(crate) fn complete_paths(ctx: &Context, directories_only: bool) -> Fetched {
 ///   is because dotnu_completions searches in multiple directories at once
 pub fn complete_item(
     want_directory: bool,
-    span: crate::::_protocol::Span,
+    span: crate::console_protocol::Span,
     partial: &str,
     cwds: &[impl AsRef<str>],
     options: &CompletionOptions,
@@ -463,7 +463,7 @@ pub struct AdjustView {
 pub fn adjust_if_intermediate(
     prefix: &str,
     working_set: &StateWorkingSet,
-    mut span: crate::::_protocol::Span,
+    mut span: crate::console_protocol::Span,
 ) -> AdjustView {
     let span_contents = String::from_utf8_lossy(working_set.get_span_contents(span)).into_owned();
     let mut prefix = prefix.to_string();

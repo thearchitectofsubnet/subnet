@@ -14,7 +14,7 @@ file: menu.rs
 //! to, and one box per command group. This module keeps that as data
 //! (`MenuData`) and can also lay it out as text rows.
 
-use crate::_screen::keymap::{EDITOR_LAYERS, Keymap, kname};
+use crate::console_screen::keymap::{EDITOR_LAYERS, Keymap, kname};
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::style::Style;
@@ -1501,7 +1501,7 @@ impl Widget for MenuWidget<'_> {
         };
         Clear.render(rect, buf);
         Paragraph::new(shown.join("\n"))
-            .style(Style::default().fg(crate::_screen::theme::text()))
+            .style(Style::default().fg(crate::console_screen::theme::text()))
             .render(rect, buf);
     }
 }

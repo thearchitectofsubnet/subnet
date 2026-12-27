@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/exportable.rs lives here as .run
 paragraph end
 code start
 file: exportable.rs
-use crate::_parser::_protocol::{DeclId, ModuleId, TypeAliasId, VarId};
+use crate::console_protocol::{DeclId, ModuleId, TypeAliasId, VarId};
 
 /// Symbol that can be exported with its associated name and ID
 pub enum Exportable {

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_parser/known_external.rs lives here as 
 paragraph end
 code start
 file: known_external.rs
-use crate::_parser::_engine::{ClosureEvalOnce, command_prelude::*};
-use crate::_parser::_protocol::{
+use crate::console_engine::{ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::{
     CustomExample, OutDest,
     ast::{self, Expr, Expression},
     engine::{self, CallImpl, Closure, CommandType, UNKNOWN_SPAN_ID},
@@ -28,7 +28,7 @@ pub struct KnownExternal {
 }
 
 /// The `@structured` attribute of an extern (the record `attr structured` returns).
-#[derive(Clone, crate::_parser::_protocol::FromValue)]
+#[derive(Clone, crate::console_protocol::FromValue)]
 pub struct StructuredOutput {
     /// Arguments that make the command print structured output. They go right after the
     /// command's name words, so a `--` the user passes still comes after them.

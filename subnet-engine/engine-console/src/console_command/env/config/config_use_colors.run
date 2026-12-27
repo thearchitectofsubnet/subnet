@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/env/config/config_use_colors.rs
 paragraph end
 code start
 file: config_use_colors.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct ConfigUseColors;

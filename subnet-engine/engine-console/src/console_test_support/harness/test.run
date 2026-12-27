@@ -16,10 +16,10 @@ use kitest::{
     runner::{DefaultRunner, SimpleRunner, scope::NoScopeFactory},
     test::{TestMeta, TestResult},
 };
-use crate::_test_support::_experimental::ExperimentalOption;
-use crate::_test_support::_utils::downcast;
+use crate::console_experimental::ExperimentalOption;
+use crate::console_utils::downcast;
 
-use crate::_test_support::{
+use crate::console_test_support::{
     harness::{deps::*, group::RUN_TEST_GROUP_IN_SERIAL},
     tester::*,
 };

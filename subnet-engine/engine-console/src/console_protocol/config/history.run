@@ -8,7 +8,7 @@ paragraph end
 code start
 file: history.rs
 use super::{config_update_string_enum, prelude::*};
-use crate::_protocol::{self as _protocol, ConfigWarning};
+use crate::console_protocol::{self as _protocol, ConfigWarning};
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Copy, Debug, IntoValue, PartialEq, Eq, Serialize, Deserialize)]

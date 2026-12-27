@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/flatten.rs lives here as .run on
 paragraph end
 code start
 file: flatten.rs
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     DeclId, GetSpan, Span, SyntaxShape, VarId,
     ast::{
         Argument, Block, Expr, Expression, ExternalArgument, ImportPatternMember, ListItem,

@@ -14,9 +14,9 @@ file: inspect_table.rs
 // FIXME: `inspect` wrapping produces too much new lines with small terminal
 
 use self::global_horizontal_char::SetHorizontalChar;
-use crate::_command::_protocol::Value;
-use crate::_command::_protocol::engine::EngineState;
-use crate::_command::_table::{string_width, string_wrap};
+use crate::console_protocol::Value;
+use crate::console_protocol::engine::EngineState;
+use crate::console_table::{string_width, string_wrap};
 use tabled::{
     Table,
     grid::config::ColoredConfig,
@@ -208,10 +208,10 @@ fn push_empty_column(data: &mut Vec<Vec<String>>) {
 }
 
 mod util {
-    use crate::_command::debug::explain::debug_string_without_formatting;
-    use crate::_command::_engine::get_columns;
-    use crate::_command::_protocol::Value;
-    use crate::_command::_protocol::engine::EngineState;
+    use crate::console_command::debug::explain::debug_string_without_formatting;
+    use crate::console_engine::get_columns;
+    use crate::console_protocol::Value;
+    use crate::console_protocol::engine::EngineState;
 
     /// Try to build column names and a table grid.
     pub fn collect_input(
@@ -326,7 +326,7 @@ mod util {
 }
 
 mod global_horizontal_char {
-    use crate::_command::_table::NuRecords;
+    use crate::console_table::NuRecords;
     use tabled::{
         grid::{
             config::{ColoredConfig, Offset, Position},

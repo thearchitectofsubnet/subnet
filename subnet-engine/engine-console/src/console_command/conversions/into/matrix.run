@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/conversions/into/matrix.rs live
 paragraph end
 code start
 file: matrix.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct IntoMatrix;
@@ -69,7 +69,7 @@ impl Command for IntoMatrix {
 fn into_matrix(values: &[Value], span: Span) -> Result<PipelineData, ShellError> {
     if values.is_empty() {
         let array = ndarray::ArrayD::from_shape_vec(vec![0, 0], vec![]).map_err(|e| {
-            ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+            ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                 "Matrix shape error",
                 e.to_string(),
                 span,
@@ -93,7 +93,7 @@ fn into_matrix(values: &[Value], span: Span) -> Result<PipelineData, ShellError>
             Ok(val.clone_value(span).into_pipeline_data())
         }
         _ => Err(ShellError::Generic(
-            crate::_command::_protocol::shell_error::generic::GenericError::new(
+            crate::console_protocol::shell_error::generic::GenericError::new(
                 "Invalid input",
                 "expected a list of lists, a list of records, or a matrix",
                 span,

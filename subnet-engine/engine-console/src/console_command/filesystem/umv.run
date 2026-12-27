@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/filesystem/umv.rs lives here as
 paragraph end
 code start
 file: umv.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use _glob::MatchOptions;
 use _path::expand_path_with;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     NuGlob, record,
     shell_error::{self, generic::GenericError, io::IoError},
 };
@@ -76,7 +76,7 @@ impl Command for UMv {
         vec!["move", "file", "files", "coreutils", "rename", "ren"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("mv")
             .input_output_types(vec![
                 (
@@ -179,7 +179,7 @@ impl Command for UMv {
         };
         for mut p in paths {
             p.item = p.item.strip_ansi_string_unlikely();
-            let exp_files: Vec<Result<PathBuf, ShellError>> = crate::_command::_engine::glob_from(
+            let exp_files: Vec<Result<PathBuf, ShellError>> = crate::console_engine::glob_from(
                 &p,
                 &cwd,
                 call.head,
@@ -216,7 +216,7 @@ impl Command for UMv {
 
         // Add back the target after globbing
         let abs_target_path = expand_path_with(
-            crate::_command::_utils::strip_ansi_string_unlikely(spanned_target.item.to_string()),
+            crate::console_utils::strip_ansi_string_unlikely(spanned_target.item.to_string()),
             &cwd,
             matches!(spanned_target.item, NuGlob::Expand(..)),
         );

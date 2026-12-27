@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/stor/update.rs lives here as .r
 paragraph end
 code start
 file: update.rs
-use crate::_command::database::{MEMORY_DB, SQLiteDatabase, get_shared_mem_conn, values_to_sql};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_command::database::{MEMORY_DB, SQLiteDatabase, get_shared_mem_conn, values_to_sql};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 use rusqlite::{Connection, params_from_iter};
 use std::fmt::Write;
 

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/input.rs lives here as .run only (
 paragraph end
 code start
 file: input.rs
-use crate::::{action::Action, utils::input::InputRequest};
+use crate::fuzzy_finder::{action::Action, utils::input::InputRequest};
 
 pub fn convert_action_to_input_request(
     action: &Action,

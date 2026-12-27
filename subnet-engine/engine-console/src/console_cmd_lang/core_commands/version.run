@@ -10,8 +10,8 @@ file: version.rs
 use std::{borrow::Cow, sync::OnceLock};
 
 use itertools::Itertools;
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_protocol::engine::StateWorkingSet;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::StateWorkingSet;
 use shadow_rs::shadow;
 
 shadow!(build);
@@ -29,7 +29,7 @@ shadow!(build);
 ///     .parse()
 ///     .expect("cargo sets valid version");
 ///
-/// crate::_cmd_lang::_cmd_lang::VERSION
+/// crate::console_cmd_lang::VERSION
 ///     .set(version)
 ///     .expect("VERSION is unset");
 /// ```
@@ -65,7 +65,7 @@ pub static VERSION: OnceLock<semver::Version> = OnceLock::new();
 ///     .map(Cow::Borrowed)
 ///     .collect();
 ///
-/// crate::_cmd_lang::_cmd_lang::VERSION_NU_FEATURES
+/// crate::console_cmd_lang::VERSION_NU_FEATURES
 ///     .set(features)
 ///     .expect("couldn't set VERSION_NU_FEATURES");
 /// ```
@@ -241,7 +241,7 @@ pub fn version(engine_state: &EngineState, span: Span) -> Result<PipelineData, S
     record.push(
         "experimental_options",
         Value::string(
-            crate::_cmd_lang::_experimental::ALL
+            crate::console_experimental::ALL
                 .iter()
                 .map(|option| format!("{}={}", option.identifier(), option.get()))
                 .join(", "),

@@ -9,7 +9,7 @@ code start
 file: last_result.rs
 //! Interactive last-result (`$ans` by default) helpers: truncation and AST detection.
 
-use crate::_protocol::{
+use crate::console_protocol::{
     LAST_VARIABLE_ID, Span, Value,
     ast::{Block, Expr, Expression, Pipeline},
 };
@@ -116,13 +116,13 @@ fn can_partially_truncate_list_item(item: &Value) -> bool {
     )
 }
 
-fn truncate_record(record: crate::_protocol::Record, budget: usize, span: Span) -> (Value, bool) {
-    let base = Value::record(crate::_protocol::Record::new(), span).memory_size();
+fn truncate_record(record: crate::console_protocol::Record, budget: usize, span: Span) -> (Value, bool) {
+    let base = Value::record(crate::console_protocol::Record::new(), span).memory_size();
     if base > budget {
         return (Value::nothing(span), true);
     }
 
-    let mut out = crate::_protocol::Record::new();
+    let mut out = crate::console_protocol::Record::new();
     let mut used = base;
     let mut truncated = false;
     let original_len = record.len();
@@ -299,7 +299,7 @@ fn expr_is_bare_last_result(expr: &Expression) -> bool {
 /// Uses a trait object so recursive subexpression walks do not monomorphize infinitely.
 pub fn block_is_bare_last_result_with<'a>(
     block: &Block,
-    get_block: &mut dyn FnMut(crate::_protocol::BlockId) -> &'a Block,
+    get_block: &mut dyn FnMut(crate::console_protocol::BlockId) -> &'a Block,
 ) -> bool {
     if block.pipelines.len() != 1 {
         return false;
@@ -317,7 +317,7 @@ pub fn block_is_bare_last_result_with<'a>(
 
 fn expr_is_bare_last_result_with<'a>(
     expr: &Expression,
-    get_block: &mut dyn FnMut(crate::_protocol::BlockId) -> &'a Block,
+    get_block: &mut dyn FnMut(crate::console_protocol::BlockId) -> &'a Block,
 ) -> bool {
     match &expr.expr {
         Expr::Var(var_id) => *var_id == LAST_VARIABLE_ID,

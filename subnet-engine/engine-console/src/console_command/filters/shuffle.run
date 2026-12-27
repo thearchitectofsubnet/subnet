@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/filters/shuffle.rs lives here a
 paragraph end
 code start
 file: shuffle.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use rand::{prelude::SliceRandom, rng};
 
 #[derive(Clone)]
@@ -18,7 +18,7 @@ impl Command for Shuffle {
         "shuffle"
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("shuffle")
             .input_output_types(vec![(
                 Type::List(Box::new(Type::Any)),

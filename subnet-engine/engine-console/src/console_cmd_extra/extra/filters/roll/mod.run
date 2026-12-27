@@ -13,7 +13,7 @@ mod roll_left;
 mod roll_right;
 mod roll_up;
 
-use crate::_cmd_extra::_protocol::{ShellError, Value};
+use crate::console_protocol::{ShellError, Value};
 
 pub use roll_::Roll;
 pub use roll_down::RollDown;

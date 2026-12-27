@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/console_command/env/config/config_.rs lives her
 paragraph end
 code start
 file: config_.rs
-use crate::_command::_cmd_base::util::get_editor;
-use crate::_command::_config::ConfigFileKind;
-use crate::_command::_engine::{command_prelude::*, env_to_strings, get_full_help};
-use crate::_command::_protocol::{PipelineMetadata, shell_error::io::IoError};
-use crate::_command::_system::ForegroundChild;
+use crate::console_command::_cmd_base::util::get_editor;
+use crate::console_config::ConfigFileKind;
+use crate::console_engine::{command_prelude::*, env_to_strings, get_full_help};
+use crate::console_protocol::{PipelineMetadata, shell_error::io::IoError};
+use crate::console_system::ForegroundChild;
 
 #[cfg(feature = "_command__os")]
-use crate::_command::_protocol::process::PostWaitCallback;
+use crate::console_protocol::process::PostWaitCallback;
 
 #[derive(Clone)]
 pub struct ConfigMeta;
@@ -80,10 +80,10 @@ pub(super) fn start_editor(
     // Find the editor executable.
 
     let (editor_name, editor_args) = get_editor(engine_state, stack, call.head)?;
-    let paths = crate::_command::_engine::env::path_str(engine_state, stack, call.head)?;
+    let paths = crate::console_engine::env::path_str(engine_state, stack, call.head)?;
     let cwd = engine_state.cwd(Some(stack))?;
     let editor_executable =
-        crate::_command::which(&editor_name, &paths, cwd.as_ref()).ok_or(ShellError::ExternalCommand {
+        crate::console_command::which(&editor_name, &paths, cwd.as_ref()).ok_or(ShellError::ExternalCommand {
             label: format!("`{editor_name}` not found"),
             help: "Failed to find the editor executable".into(),
             span: call.head,
@@ -134,7 +134,7 @@ pub(super) fn start_editor(
     let post_wait_callback = PostWaitCallback::for_job_control(engine_state, None, None);
 
     // Wrap the output into a `PipelineData::byte_stream`.
-    let child = crate::_command::_protocol::process::ChildProcess::new(
+    let child = crate::console_protocol::process::ChildProcess::new(
         child,
         None,
         false,

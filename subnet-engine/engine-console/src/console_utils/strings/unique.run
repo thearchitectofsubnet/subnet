@@ -97,7 +97,7 @@ impl UniqueString {
     /// Builds a new `UniqueString` from the given formatting arguments.
     ///
     /// You can get an [`Arguments`] instance by calling [`format_args!`].
-    /// This function is used when using [`uformat!`](crate::_utils::uformat) instead of [`format!`] to
+    /// This function is used when using [`uformat!`](crate::console_utils::uformat) instead of [`format!`] to
     /// create a `UniqueString`.
     #[inline]
     pub fn from_fmt(arguments: Arguments) -> Self {
@@ -205,11 +205,11 @@ impl<'de> Deserialize<'de> for UniqueString {
 #[macro_export]
 macro_rules! uformat {
     ($fmt:expr) => {
-        $crate::_utils::strings::UniqueString::from_fmt(::std::format_args!($fmt))
+        $crate::console_utils::strings::UniqueString::from_fmt(::std::format_args!($fmt))
     };
 
     ($fmt:expr, $($args:tt)*) => {
-        $crate::_utils::strings::UniqueString::from_fmt(::std::format_args!($fmt, $($args)*))
+        $crate::console_utils::strings::UniqueString::from_fmt(::std::format_args!($fmt, $($args)*))
     };
 }
 

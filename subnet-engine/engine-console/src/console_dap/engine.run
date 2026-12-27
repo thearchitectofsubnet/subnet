@@ -10,15 +10,15 @@ file: engine.rs
 //! Embeds shell: builds the EngineState, parses the target script, and
 //! runs it on a dedicated thread with the DapDebugger activated.
 
-use crate::_dap::dap::protocol::DapWriter;
-use crate::_dap::dap::types::{Breakpoint, DapEvent, LaunchArgs, Source};
-use crate::_dap::debugger::DapDebugger;
-use crate::_dap::state::DebugState;
-use crate::_dap::_protocol::ast::Block;
-use crate::_dap::_protocol::debugger::WithDebug;
-use crate::_dap::_protocol::engine::{EngineState, Stack, StateWorkingSet};
-use crate::_dap::_protocol::shell_error::generic::GenericError;
-use crate::_dap::_protocol::{PipelineData, Signals, Span, Value};
+use crate::console_dap::dap::protocol::DapWriter;
+use crate::console_dap::dap::types::{Breakpoint, DapEvent, LaunchArgs, Source};
+use crate::console_dap::debugger::DapDebugger;
+use crate::console_dap::state::DebugState;
+use crate::console_protocol::ast::Block;
+use crate::console_protocol::debugger::WithDebug;
+use crate::console_protocol::engine::{EngineState, Stack, StateWorkingSet};
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{PipelineData, Signals, Span, Value};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::Arc;
 
@@ -80,7 +80,7 @@ pub(crate) fn spawn_eval_thread(
             // announcing termination here would end that session.
             if !state_for_exit.is_restarting() {
                 // Late output must reach the client before termination.
-                crate::_dap::stdio::flush_output(std::time::Duration::from_secs(2));
+                crate::console_dap::stdio::flush_output(std::time::Duration::from_secs(2));
                 writer.event(DapEvent::Terminated);
                 writer.event(DapEvent::Exited { exit_code });
             }
@@ -107,7 +107,7 @@ fn run(
 
     // After the parse, so the script's own `def`s are in scope, and before
     // `activate_debugger`, so the clone starts out undebugged.
-    *state.scratch.lock() = Some(crate::_dap::eval_scratch::Scratch::from_run_engine(
+    *state.scratch.lock() = Some(crate::console_dap::eval_scratch::Scratch::from_run_engine(
         &engine_state,
     )?);
 
@@ -217,21 +217,21 @@ fn register_dap_commands(
 ) -> Result<EngineState, String> {
     let mut working_set = StateWorkingSet::new(&engine_state);
 
-    working_set.add_decl(Box::new(crate::_dap::print_cmd::DapPrint {
+    working_set.add_decl(Box::new(crate::console_dap::print_cmd::DapPrint {
         writer: writer.clone(),
     }));
 
-    working_set.add_decl(Box::new(crate::_dap::print_cmd::DapInput {
+    working_set.add_decl(Box::new(crate::console_dap::print_cmd::DapInput {
         state: state.clone(),
         writer: writer.clone(),
     }));
 
-    working_set.add_decl(Box::new(crate::_dap::print_cmd::DapInputList {
+    working_set.add_decl(Box::new(crate::console_dap::print_cmd::DapInputList {
         state: state.clone(),
         writer: writer.clone(),
     }));
 
-    working_set.add_decl(Box::new(crate::_dap::print_cmd::DapInputUnsupported {
+    working_set.add_decl(Box::new(crate::console_dap::print_cmd::DapInputUnsupported {
         name: "input listen",
         reason: "raw key events need a real terminal",
         help: "run the script with `nu` directly",
@@ -251,7 +251,7 @@ fn register_dap_commands(
 fn parse_script(engine_state: &mut EngineState, target: &Target) -> Result<Arc<Block>, String> {
     let mut working_set = StateWorkingSet::new(engine_state);
 
-    let block = crate::_dap::_parser::parse(
+    let block = crate::console_parser::parse(
         &mut working_set,
         Some(&target.program.to_string_lossy()),
         &target.contents,
@@ -280,7 +280,7 @@ fn parse_script(engine_state: &mut EngineState, target: &Target) -> Result<Arc<B
 /// exists — the server thread can't reach `engine_state` to do it later (see
 /// the concurrency rule in state.rs).
 fn cache_render_facts(engine_state: &EngineState, state: &DebugState) {
-    *state.cache.lock() = Arc::new(crate::_dap::variables::collect_render_cache(engine_state));
+    *state.cache.lock() = Arc::new(crate::console_dap::variables::collect_render_cache(engine_state));
 }
 
 /// Run the script: top-level code first, then an entry point if there is one.
@@ -288,11 +288,11 @@ fn cache_render_facts(engine_state: &EngineState, state: &DebugState) {
 fn eval_program(
     engine_state: &mut EngineState,
     stack: &mut Stack,
-    block: &crate::_dap::_protocol::ast::Block,
+    block: &crate::console_protocol::ast::Block,
     launch: &LaunchArgs,
-) -> Result<crate::_dap::_protocol::PipelineExecutionData, crate::_dap::_protocol::ShellError> {
+) -> Result<crate::console_protocol::PipelineExecutionData, crate::console_protocol::ShellError> {
     let top =
-        crate::_dap::_engine::eval_block::<WithDebug>(engine_state, stack, block, PipelineData::empty())?;
+        crate::console_engine::eval_block::<WithDebug>(engine_state, stack, block, PipelineData::empty())?;
 
     let (name, explicit) = entry_point(launch);
     match call_entry(engine_state, stack, &name, &launch.args, explicit)? {
@@ -317,10 +317,10 @@ fn entry_point(launch: &LaunchArgs) -> (String, bool) {
 /// (`ls | each { … }`) runs its closures only when consumed here, so
 /// draining after deactivate would fire no breakpoints inside them.
 fn drain_final_value(
-    result: Result<crate::_dap::_protocol::PipelineExecutionData, crate::_dap::_protocol::ShellError>,
+    result: Result<crate::console_protocol::PipelineExecutionData, crate::console_protocol::ShellError>,
     engine_state: &EngineState,
     writer: &DapWriter,
-) -> Result<(), crate::_dap::_protocol::ShellError> {
+) -> Result<(), crate::console_protocol::ShellError> {
     let value = result?.body.into_value(Span::unknown())?;
     if !matches!(value, Value::Nothing { .. }) {
         let s = value.to_expanded_string("\n", engine_state.get_config());
@@ -332,14 +332,14 @@ fn drain_final_value(
 }
 
 /// Map the run's outcome onto the thread's exit status.
-fn into_exit(outcome: Result<(), crate::_dap::_protocol::ShellError>) -> Result<(), String> {
+fn into_exit(outcome: Result<(), crate::console_protocol::ShellError>) -> Result<(), String> {
     match outcome {
         Ok(()) => Ok(()),
         // Interrupted == user hit stop. Matched on the variant rather than
         // scraped out of a `Debug` dump: `Debug` is not a stable interface,
         // and matching its text swallowed any error merely mentioning the
         // word, reporting a failed run as a clean exit.
-        Err(crate::_dap::_protocol::ShellError::Interrupted { .. }) => Ok(()),
+        Err(crate::console_protocol::ShellError::Interrupted { .. }) => Ok(()),
         // Display, not Debug: users get the message, not the enum.
         Err(e) => Err(format!("{e}")),
     }
@@ -355,7 +355,7 @@ fn call_entry(
     name: &str,
     args: &[String],
     explicit: bool,
-) -> Result<Option<crate::_dap::_protocol::PipelineExecutionData>, crate::_dap::_protocol::ShellError> {
+) -> Result<Option<crate::console_protocol::PipelineExecutionData>, crate::console_protocol::ShellError> {
     // Only a command the script itself defined (block-backed decl) counts.
     let decl_ok = engine_state
         .find_decl(name.as_bytes(), &[])
@@ -364,7 +364,7 @@ fn call_entry(
 
     if !decl_ok {
         if explicit {
-            return Err(crate::_dap::_protocol::ShellError::Generic(
+            return Err(crate::console_protocol::ShellError::Generic(
                 GenericError::new_internal(
                     format!("entry point `{name}` is not a command defined by this script"),
                     String::new(),
@@ -379,12 +379,12 @@ fn call_entry(
     let mut source = String::from(name);
     for a in args {
         source.push(' ');
-        source.push_str(&crate::_dap::_parser::escape_for_script_arg(a));
+        source.push_str(&crate::console_parser::escape_for_script_arg(a));
     }
 
     let block = {
         let mut working_set = StateWorkingSet::new(engine_state);
-        let block = crate::_dap::_parser::parse(
+        let block = crate::console_parser::parse(
             &mut working_set,
             Some("<entry-call>"),
             source.as_bytes(),
@@ -395,7 +395,7 @@ fn call_entry(
             // The common failure is launching without required args; make that
             // actionable instead of dumping a parse error.
             let detail = match err {
-                crate::_dap::_protocol::ParseError::MissingPositional(arg, _, usage) => format!(
+                crate::console_protocol::ParseError::MissingPositional(arg, _, usage) => format!(
                     "`{name}` requires the argument `{arg}` (usage: {}). \
                      Set \"args\" in launch.json, e.g. \"args\": [\"value\"]",
                     usage.trim()
@@ -403,7 +403,7 @@ fn call_entry(
                 other => format!("cannot call `{name}` with these args: {other}"),
             };
 
-            return Err(crate::_dap::_protocol::ShellError::Generic(
+            return Err(crate::console_protocol::ShellError::Generic(
                 GenericError::new_internal(detail, String::new()),
             ));
         }
@@ -413,7 +413,7 @@ fn call_entry(
         block
     };
 
-    crate::_dap::_engine::eval_block::<WithDebug>(engine_state, stack, &block, PipelineData::empty()).map(Some)
+    crate::console_engine::eval_block::<WithDebug>(engine_state, stack, &block, PipelineData::empty()).map(Some)
 }
 
 /// Collect the `(line, column)` of every steppable instruction, per file, and
@@ -421,17 +421,17 @@ fn call_entry(
 /// left unverified, either way announced as a `breakpoint` changed event.
 fn publish_valid_positions(
     engine_state: &EngineState,
-    top_block: &crate::_dap::_protocol::ast::Block,
+    top_block: &crate::console_protocol::ast::Block,
     state: &Arc<DebugState>,
     writer: &DapWriter,
 ) {
     // The session's table, so these ids are the ones `setBreakpoints`
     // interned the client's paths under.
-    let mut source_map = crate::_dap::source_map::SourceMap::new(state.files.clone());
+    let mut source_map = crate::console_dap::source_map::SourceMap::new(state.files.clone());
     source_map.refresh(engine_state);
 
-    let mut valid: HashMap<crate::_dap::file_table::FileId, BTreeSet<(i64, i64)>> = HashMap::new();
-    let mut collect = |ir: &crate::_dap::_protocol::ir::IrBlock| {
+    let mut valid: HashMap<crate::console_dap::file_table::FileId, BTreeSet<(i64, i64)>> = HashMap::new();
+    let mut collect = |ir: &crate::console_protocol::ir::IrBlock| {
         for span in &ir.spans {
             if let Some(pos) = source_map.resolve_steppable(*span) {
                 valid
@@ -449,7 +449,7 @@ fn publish_valid_positions(
     // ...then every registered block (custom command bodies, closures,
     // sourced files).
     for i in 0..engine_state.num_blocks() {
-        let block = engine_state.get_block(crate::_dap::_protocol::BlockId::new(i));
+        let block = engine_state.get_block(crate::console_protocol::BlockId::new(i));
         if let Some(ir) = &block.ir_block {
             collect(ir);
         }

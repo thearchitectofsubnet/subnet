@@ -135,13 +135,13 @@ impl StateMessage for StateError {
     }
 }
 
-impl StateMessage for crate::::errors::error_type::ExnFailState {
+impl StateMessage for crate::package_manager::errors::error_type::ExnFailState {
     fn state_message(&self) -> &str {
         &self.message
     }
 }
 
-impl StateMessage for crate::::spec::spec_read::StateError {
+impl StateMessage for crate::package_manager::spec::spec_read::StateError {
     fn state_message(&self) -> &str {
         &self.message
     }

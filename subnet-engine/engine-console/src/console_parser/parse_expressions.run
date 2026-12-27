@@ -9,7 +9,7 @@ code start
 file: parse_expressions.rs
 #![allow(clippy::byte_char_slices)]
 
-use crate::_parser::{
+use crate::console_parser::{
     Token, TokenContents,
     lex::{LexState, is_assignment_operator},
     lex_once::{find_bracket_table, lex_list_items, lex_n_tokens_in, lex_span},
@@ -40,7 +40,7 @@ use crate::_parser::{
 };
 use itertools::Itertools;
 use log::trace;
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     CompareTypes, IntoSpanned, ParseError, PositionalArg, Signature, Span, Spanned, SyntaxShape,
     Type, TypeSet, VarId, ast::*, engine::StateWorkingSet,
 };
@@ -1258,7 +1258,7 @@ pub fn parse_assignment_expression(
     match &lhs.expr {
         Expr::FullCellPath(p) => {
             if let Expr::Var(var_id) = p.head.expr
-                && var_id != crate::_parser::_protocol::ENV_VARIABLE_ID
+                && var_id != crate::console_protocol::ENV_VARIABLE_ID
                 && !working_set.get_variable(var_id).mutable
             {
                 working_set.error(ParseError::AssignmentRequiresMutableVar(lhs.span))

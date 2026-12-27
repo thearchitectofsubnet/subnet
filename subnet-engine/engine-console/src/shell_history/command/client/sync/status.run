@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/shell_history/command/client/sync/status.rs liv
 paragraph end
 code start
 file: status.rs
-use crate::::{SHA, VERSION};
+use crate::shell_history::{SHA, VERSION};
 use _client::{api_client, database::Database, settings::Settings};
-use crate::::style::Paint;
+use crate::shell_history::style::Paint;
 use eyre::{Result, bail};
 
 pub async fn run(settings: &Settings, db: &impl Database) -> Result<()> {

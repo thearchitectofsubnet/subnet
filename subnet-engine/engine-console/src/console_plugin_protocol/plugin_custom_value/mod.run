@@ -9,8 +9,8 @@ code start
 file: mod.rs
 use std::{cmp::Ordering, path::Path};
 
-use crate::_plugin_protocol::_protocol::{CustomValue, ShellError, Span, Spanned, Value, ast::Operator, casing::Casing};
-use crate::_plugin_protocol::_utils::SharedCow;
+use crate::console_protocol::{CustomValue, ShellError, Span, Spanned, Value, ast::Operator, casing::Casing};
+use crate::console_utils::SharedCow;
 
 use serde::{Deserialize, Serialize};
 
@@ -28,7 +28,7 @@ use serde::{Deserialize, Serialize};
 /// sent matches the plugin it is being sent to.
 ///
 /// Most of the [`CustomValue`] methods on this type will result in a panic. The source must be
-/// added (see `crate::_plugin_protocol::_plugin_engine::PluginCustomValueWithSource`) in order to implement the
+/// added (see `crate::console_plugin_engine::PluginCustomValueWithSource`) in order to implement the
 /// functionality via plugin calls.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct PluginCustomValue(SharedCow<SharedContent>);

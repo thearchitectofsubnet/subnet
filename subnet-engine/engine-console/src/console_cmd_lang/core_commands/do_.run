@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/do_.rs lives her
 paragraph end
 code start
 file: do_.rs
-use crate::_cmd_lang::_engine::{ClosureEvalOnce, command_prelude::*};
+use crate::console_engine::{ClosureEvalOnce, command_prelude::*};
 #[cfg(feature = "_cmd_lang__os")]
-use crate::_cmd_lang::_protocol::process::{ChildPipe, ChildProcess};
-use crate::_cmd_lang::_protocol::{
+use crate::console_protocol::process::{ChildPipe, ChildProcess};
+use crate::console_protocol::{
     ByteStream, ByteStreamSource, OutDest, engine::Closure, shell_error::io::IoError,
 };
 
@@ -256,9 +256,9 @@ impl Command for Do {
 
 mod test {
     #[test]
-    fn test_examples() -> crate::_cmd_lang::_test_support::Result {
+    fn test_examples() -> crate::console_test_support::Result {
         use super::Do;
-        crate::_cmd_lang::_test_support::test().examples(Do)
+        crate::console_test_support::test().examples(Do)
     }
 }
 code end

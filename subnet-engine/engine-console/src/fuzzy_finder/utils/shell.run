@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/utils/shell.rs lives here as .run 
 paragraph end
 code start
 file: shell.rs
-use crate::::{
+use crate::fuzzy_finder::{
     cli::args::{Cli, Shell as CliShell},
     config::shell_integration::ShellIntegrationConfig,
 };

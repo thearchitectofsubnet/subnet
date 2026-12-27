@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/shell_history_nucleo_matcher/fuzzy_greedy.rs li
 paragraph end
 code start
 file: fuzzy_greedy.rs
-use crate::_nucleo_matcher::chars::Char;
-use crate::_nucleo_matcher::Matcher;
+use crate::shell_history_nucleo_matcher::chars::Char;
+use crate::shell_history_nucleo_matcher::Matcher;
 
 impl Matcher {
     /// greedy fallback algorithm, much faster (linear time) but reported scores/indices

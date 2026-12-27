@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/variable.rs lives here 
 paragraph end
 code start
 file: variable.rs
-use crate::_protocol::{Span, Type, Value};
+use crate::console_protocol::{Span, Type, Value};
 
 #[derive(Clone, Debug)]
 pub struct Variable {
@@ -19,7 +19,7 @@ pub struct Variable {
     /// working-set delta.
     ///
     /// Set when the name→id mapping is inserted into a scope (see
-    /// [`StateWorkingSet::insert_variable_into_scope`](crate::_protocol::engine::StateWorkingSet::insert_variable_into_scope)).
+    /// [`StateWorkingSet::insert_variable_into_scope`](crate::console_protocol::engine::StateWorkingSet::insert_variable_into_scope)).
     /// Permanent engine-state variables often leave this as `None` and are still listed by
     /// `scope variables` via permanent overlay name maps. Locals that never reach permanent
     /// overlays rely on this field so stack-based collection can recover their names.

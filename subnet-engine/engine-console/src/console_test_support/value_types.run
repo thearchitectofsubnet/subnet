@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_test_support/value_types.rs lives here 
 paragraph end
 code start
 file: value_types.rs
-use crate::_test_support::_protocol::FromValue;
+use crate::console_protocol::FromValue;
 
 /// Output of the `complete` command as a struct.
 ///
@@ -16,8 +16,8 @@ use crate::_test_support::_protocol::FromValue;
 /// This is easy to achieve using `complete`:
 /// ```no_run
 /// # #[macro_use] extern crate _test_support;
-/// use crate::_test_support::_protocol::Record;
-/// use crate::_test_support::_test_support::prelude::*;
+/// use crate::console_protocol::Record;
+/// use crate::console_test_support::prelude::*;
 ///
 /// #[test]
 /// #[deps(NU)]
@@ -41,7 +41,7 @@ use crate::_test_support::_protocol::FromValue;
 /// This type exists to avoid repetition and to make it more convenient to work with `complete`:
 /// ```no_run
 /// # #[macro_use] extern crate _test_support;
-/// use crate::_test_support::_test_support::prelude::*;
+/// use crate::console_test_support::prelude::*;
 ///
 /// #[test]
 /// #[deps(NU)]

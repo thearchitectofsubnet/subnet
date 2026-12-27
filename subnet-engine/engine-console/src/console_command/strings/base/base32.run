@@ -9,7 +9,7 @@ code start
 file: base32.rs
 use data_encoding::Encoding;
 
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 const EXTRA_USAGE: &str = "The default alphabet is taken from RFC 4648, section 6.
 

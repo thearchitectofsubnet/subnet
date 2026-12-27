@@ -20,9 +20,9 @@ use std::{
     time::{Duration, UNIX_EPOCH},
 };
 
-use crate::_system::process::{ProcessInfo, name_and_command};
-use crate::_system::unix::{UserNames, c_string, split_nul};
-use crate::_system::_utils::time::Instant;
+use crate::console_system::process::{ProcessInfo, name_and_command};
+use crate::console_system::unix::{UserNames, c_string, split_nul};
+use crate::console_utils::time::Instant;
 
 #[cfg(target_os = "netbsd")]
 type KInfoProc = libc::kinfo_proc2;

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_mcp/history.rs lives here as .run only 
 paragraph end
 code start
 file: history.rs
-use crate::_mcp::_protocol::{
+use crate::console_protocol::{
     Span, Type, Value, VarId,
     engine::{EngineState, Stack, StateWorkingSet},
 };

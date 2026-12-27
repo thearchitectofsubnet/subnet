@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_module.rs lives here as .r
 paragraph end
 code start
 file: parse_module.rs
-use crate::_parser::{
+use crate::console_parser::{
     Token, TokenContents,
     exportable::Exportable,
     lex_once::lex_file,
@@ -21,14 +21,14 @@ use crate::_parser::{
     unescape_unquote_string,
 };
 
-use crate::_parser::parse_alias::parse_alias;
-use crate::_parser::parse_bindings::parse_const;
-use crate::_parser::parse_def::{
+use crate::console_parser::parse_alias::parse_alias;
+use crate::console_parser::parse_bindings::parse_const;
+use crate::console_parser::parse_def::{
     has_flag_const, parse_attribute_block, parse_def, parse_def_predecl, parse_extern,
 };
-use crate::_parser::parse_type_alias::parse_type_alias;
+use crate::console_parser::parse_type_alias::parse_type_alias;
 
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     BlockId, Module, ModuleId, ParseError, Span, Type,
     ast::{
         Argument, Block, Call, Expr, Expression, ImportPattern, ImportPatternHead,
@@ -39,7 +39,7 @@ use crate::_parser::_protocol::{
 };
 use std::{collections::HashSet, sync::Arc};
 
-use crate::_parser::_protocol::parser_path::ParserPath;
+use crate::console_protocol::parser_path::ParserPath;
 
 fn warp_export_call(
     working_set: &mut StateWorkingSet,
@@ -802,7 +802,7 @@ fn find_in_dirs(
     cwd: &str,
     dirs_var_name: Option<&str>,
 ) -> Option<ParserPath> {
-    crate::_parser::parse_source::find_in_dirs(filename, working_set, cwd, dirs_var_name)
+    crate::console_parser::parse_source::find_in_dirs(filename, working_set, cwd, dirs_var_name)
 }
 
 pub fn parse_module_file_or_dir(
@@ -831,7 +831,7 @@ pub fn parse_module_file_or_dir(
         &module_path_str,
         working_set,
         &cwd,
-        Some(crate::_parser::parse_source::LIB_DIRS_VAR),
+        Some(crate::console_parser::parse_source::LIB_DIRS_VAR),
     ) {
         path
     } else {
@@ -1113,7 +1113,7 @@ fn check_main_keyword_shadow(
     name: &[u8],
     span: Span,
 ) -> bool {
-    if has_main && crate::_parser::parse_keywords::is_parser_keyword(name) {
+    if has_main && crate::console_parser::parse_keywords::is_parser_keyword(name) {
         working_set.error(ParseError::KeywordShadowModuleMain(
             String::from_utf8_lossy(name).to_string(),
             span,
@@ -1638,7 +1638,7 @@ pub fn parse_overlay_new(working_set: &mut StateWorkingSet, call: Box<Call>) -> 
     working_set.add_overlay(
         overlay_name.as_bytes().to_vec(),
         module_id,
-        crate::_parser::_protocol::ResolvedImportPattern::new(vec![], vec![], vec![], vec![], vec![]),
+        crate::console_protocol::ResolvedImportPattern::new(vec![], vec![], vec![], vec![], vec![]),
         false,
     );
 
@@ -1662,7 +1662,7 @@ pub fn parse_overlay_use(working_set: &mut StateWorkingSet, call: Box<Call>) -> 
     };
 
     let (overlay_name, overlay_name_span) = match eval_constant(working_set, overlay_name_expr) {
-        Ok(crate::_parser::_protocol::Value::Nothing { .. }) => {
+        Ok(crate::console_protocol::Value::Nothing { .. }) => {
             let mut call = call;
             call.set_parser_info(
                 "noop".to_string(),
@@ -1694,7 +1694,7 @@ pub fn parse_overlay_use(working_set: &mut StateWorkingSet, call: Box<Call>) -> 
         };
 
         match eval_constant(working_set, new_name_expression).and_then(|v| v.coerce_into_string()) {
-            Ok(s) => Some(crate::_parser::_protocol::Spanned {
+            Ok(s) => Some(crate::console_protocol::Spanned {
                 item: s,
                 span: new_name_expression.span,
             }),
@@ -1841,7 +1841,7 @@ pub fn parse_overlay_use(working_set: &mut StateWorkingSet, call: Box<Call>) -> 
         }
     } else {
         (
-            crate::_parser::_protocol::ResolvedImportPattern::new(vec![], vec![], vec![], vec![], vec![]),
+            crate::console_protocol::ResolvedImportPattern::new(vec![], vec![], vec![], vec![], vec![]),
             vec![],
         )
     };
@@ -1915,7 +1915,7 @@ pub fn parse_overlay_hide(working_set: &mut StateWorkingSet, call: Box<Call>) ->
         Type::Any,
     )]);
 
-    if overlay_name == crate::_parser::_protocol::engine::DEFAULT_OVERLAY_NAME {
+    if overlay_name == crate::console_protocol::engine::DEFAULT_OVERLAY_NAME {
         working_set.error(ParseError::CantHideDefaultOverlay(
             overlay_name,
             overlay_name_span,

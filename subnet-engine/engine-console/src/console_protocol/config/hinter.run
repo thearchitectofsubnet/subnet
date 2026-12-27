@@ -9,7 +9,7 @@ code start
 file: hinter.rs
 use super::prelude::*;
 use crate as _protocol;
-use crate::_protocol::engine::Closure;
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone, Debug, Default, IntoValue, Serialize, Deserialize)]
 pub struct HinterConfig {

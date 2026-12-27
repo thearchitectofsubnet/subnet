@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/shell_cli/completions/static_completions.rs liv
 paragraph end
 code start
 file: static_completions.rs
-use crate::::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
-use crate::::_protocol::SuggestionKind;
-use crate::::_utils::NuCow;
+use crate::shell_cli::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
+use crate::console_protocol::SuggestionKind;
+use crate::console_utils::NuCow;
 use reedline::Suggestion;
 
 use super::completion_options::NuMatcher;
@@ -37,7 +37,7 @@ impl Completer for StaticCompletion {
                     description: None,
                     ..Suggestion::default()
                 },
-                kind: Some(SuggestionKind::Value(crate::::_protocol::Type::String)),
+                kind: Some(SuggestionKind::Value(crate::console_protocol::Type::String)),
             });
         };
 

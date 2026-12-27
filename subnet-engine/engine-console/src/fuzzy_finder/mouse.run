@@ -10,7 +10,7 @@ file: mouse.rs
 use crossterm::event::{MouseEvent, MouseEventKind};
 use ratatui::layout::Position;
 
-use crate::::{action::Action, screen::layout::Layout, fzf_tui::Mode};
+use crate::fuzzy_finder::{action::Action, screen::layout::Layout, fzf_tui::Mode};
 
 /// Handles mouse events (scrolling) and returns the corresponding action
 /// based on the cursor position, the current UI layout and mode.

@@ -14,9 +14,9 @@ file: console_plugin_test_support.rs
 //! ```rust
 //! use std::sync::Arc;
 //!
-//! use crate::_plugin_test_support::_plugin::*;
-//! use crate::_plugin_test_support::_plugin_test_support::PluginTest;
-//! use crate::_plugin_test_support::_protocol::{
+//! use crate::console_plugin::*;
+//! use crate::console_plugin_test_support::PluginTest;
+//! use crate::console_protocol::{
 //!     Example, IntoInterruptiblePipelineData, LabeledError, PipelineData, ShellError, Signals,
 //!     Signature, Span, Type, Value,
 //! };

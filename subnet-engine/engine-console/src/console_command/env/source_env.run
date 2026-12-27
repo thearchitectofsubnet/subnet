@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_command/env/source_env.rs lives here as
 paragraph end
 code start
 file: source_env.rs
-use crate::_command::_engine::{
+use crate::console_engine::{
     command_prelude::*, find_in_dirs_env, get_dirs_var_from_call, get_eval_block_with_early_return,
     redirect_env,
 };
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     BlockId,
     engine::CommandType,
     shell_error::{self, io::IoError},

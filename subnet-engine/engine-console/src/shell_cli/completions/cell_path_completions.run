@@ -9,9 +9,9 @@ code start
 file: cell_path_completions.rs
 use std::borrow::Cow;
 
-use crate::::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
-use crate::::_engine::{column::get_columns, eval_variable};
-use crate::::_protocol::{
+use crate::shell_cli::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
+use crate::console_engine::{column::get_columns, eval_variable};
+use crate::console_protocol::{
     ShellError, Span, SuggestionKind, Type, Value,
     ast::{Expr, Expression, FullCellPath, PathMember},
     engine::{Stack, StateWorkingSet},
@@ -109,7 +109,7 @@ pub(crate) fn eval_cell_path(
                 // Read `$ans` without deferring truncation warnings (completions are not
                 // a user-facing display of the value).
                 || {
-                    if var_id == crate::::_protocol::LAST_VARIABLE_ID {
+                    if var_id == crate::console_protocol::LAST_VARIABLE_ID {
                         stack.get_var(var_id, span)
                     } else {
                         eval_variable(working_set.permanent_state, stack, var_id, span)

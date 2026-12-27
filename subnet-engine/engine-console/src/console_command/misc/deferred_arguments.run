@@ -14,8 +14,8 @@ file: deferred_arguments.rs
 //! those arguments as `any` instead (`add_script_arguments` in `-parser`), and `run` and
 //! `run-internal` bind them to the callee's signature here, when they execute.
 
-use crate::_command::_engine::{command_prelude::*, get_eval_expression};
-use crate::_command::_protocol::{
+use crate::console_engine::{command_prelude::*, get_eval_expression};
+use crate::console_protocol::{
     Flag, ParseError, ast, did_you_mean,
     engine::{
         self, CallImpl,

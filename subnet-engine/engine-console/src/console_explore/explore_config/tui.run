@@ -9,17 +9,17 @@ code start
 file: tui.rs
 //! TUI runtime functions for running the explore config application.
 
-use crate::_explore::explore_config::input::{
+use crate::console_explore::explore_config::input::{
     handle_editor_editing_input, handle_editor_normal_input, handle_search_input, handle_tree_input,
 };
-use crate::_explore::explore_config::types::{App, AppResult, EditorMode, Focus, NuValueType};
+use crate::console_explore::explore_config::types::{App, AppResult, EditorMode, Focus, NuValueType};
 use crossterm::event::{
     self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEventKind, KeyModifiers,
 };
 use crossterm::terminal::{
     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
 };
-use crate::_explore::_protocol::engine::{EngineState, Stack};
+use crate::console_protocol::engine::{EngineState, Stack};
 use ratatui::Terminal;
 use ratatui::backend::CrosstermBackend;
 use serde_json::Value;

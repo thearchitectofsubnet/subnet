@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/skip/skip_until.rs live
 paragraph end
 code start
 file: skip_until.rs
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::engine::Closure;
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone)]
 pub struct SkipUntil;

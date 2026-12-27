@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_calls.rs lives here as .ru
 paragraph end
 code start
 file: parse_calls.rs
-use crate::_parser::{
+use crate::console_parser::{
     lite_parser::LiteCommand,
     parse_helpers::{
         PERCENT_FORCED_BUILTIN_PARSER_INFO, extract_spread_list, extract_spread_record, garbage,
@@ -16,8 +16,8 @@ use crate::_parser::{
     type_check::type_compatible,
 };
 use log::trace;
-use crate::_parser::_engine::DIR_VAR_PARSER_INFO;
-use crate::_parser::_protocol::{
+use crate::console_engine::DIR_VAR_PARSER_INFO;
+use crate::console_protocol::{
     DeclId, Flag, IntoSpanned, ParseError, PositionalArg, ShellError, Signature, Span, Spanned,
     SyntaxShape, Type, TypeSet,
     ast::*,
@@ -135,7 +135,7 @@ fn parse_unknown_arg(
         (shape, _) => shape,
     };
 
-    crate::_parser::parser::parse_value(working_set, span, &shape, None)
+    crate::console_parser::parser::parse_value(working_set, span, &shape, None)
 }
 
 /// Whether `extern --strict` still forwards a flag its signature doesn't declare. `--help`
@@ -157,7 +157,7 @@ fn parse_external_string(working_set: &mut StateWorkingSet, span: Span) -> Expre
     let contents = working_set.get_span_contents(span);
 
     if contents.starts_with(b"r#") {
-        crate::_parser::parser::parse_raw_string(working_set, span)
+        crate::console_parser::parser::parse_raw_string(working_set, span)
     } else if contents
         .iter()
         .any(|b| matches!(b, b'"' | b'\'' | b'(' | b')' | b'`'))
@@ -312,7 +312,7 @@ fn parse_external_string(working_set: &mut StateWorkingSet, span: Span) -> Expre
         // Parse each as its own string
         let exprs: Vec<Expression> = spans
             .into_iter()
-            .map(|span| crate::_parser::parser::parse_string(working_set, span))
+            .map(|span| crate::console_parser::parser::parse_string(working_set, span))
             .collect();
 
         if exprs
@@ -367,7 +367,7 @@ fn parse_external_string(working_set: &mut StateWorkingSet, span: Span) -> Expre
             }
         }
     } else {
-        crate::_parser::parser::parse_glob_pattern(working_set, span)
+        crate::console_parser::parser::parse_glob_pattern(working_set, span)
     }
 }
 
@@ -379,7 +379,7 @@ fn parse_external_arg(working_set: &mut StateWorkingSet, span: Span) -> External
     let contents = working_set.get_span_contents(span);
 
     if let Some(Spanned { item: _, span }) = extract_spread_list(contents.into_spanned(span)) {
-        ExternalArgument::Spread(crate::_parser::parser::parse_value(
+        ExternalArgument::Spread(crate::console_parser::parser::parse_value(
             working_set,
             span,
             &SyntaxShape::List(Box::new(SyntaxShape::Any)),
@@ -395,10 +395,10 @@ pub(crate) fn parse_regular_external_arg(
     span: Span,
 ) -> Expression {
     match working_set.get_span_contents(span) {
-        [b'$', ..] => crate::_parser::parser::parse_dollar_expr(working_set, span, &SyntaxShape::Any, None),
-        [b'(', ..] => crate::_parser::parser::parse_paren_expr(working_set, span, &SyntaxShape::Any),
-        [b'[', ..] => crate::_parser::parser::parse_list_expression(working_set, span, &SyntaxShape::Any),
-        [b'{', ..] => crate::_parser::parser::parse_brace_expr(working_set, span, &SyntaxShape::Any, None),
+        [b'$', ..] => crate::console_parser::parser::parse_dollar_expr(working_set, span, &SyntaxShape::Any, None),
+        [b'(', ..] => crate::console_parser::parser::parse_paren_expr(working_set, span, &SyntaxShape::Any),
+        [b'[', ..] => crate::console_parser::parser::parse_list_expression(working_set, span, &SyntaxShape::Any),
+        [b'{', ..] => crate::console_parser::parser::parse_brace_expr(working_set, span, &SyntaxShape::Any, None),
         _ => parse_external_string(working_set, span),
     }
 }
@@ -416,7 +416,7 @@ pub fn parse_external_call(
 
     let head = if let [b'$' | b'(', ..] = head_contents {
         // the expression is inside external_call, so it's a subexpression
-        let arg = crate::_parser::parser::parse_expression(working_set, &[head_span], None);
+        let arg = crate::console_parser::parser::parse_expression(working_set, &[head_span], None);
         Box::new(arg)
     } else {
         Box::new(parse_external_string(working_set, head_span))
@@ -514,7 +514,7 @@ fn parse_long_flag(
                         let mut span = arg_span;
                         span.start += long_name_len + 3; //offset by long flag and '='
 
-                        let arg = crate::_parser::parser::parse_value(working_set, span, arg_shape, None);
+                        let arg = crate::console_parser::parser::parse_value(working_set, span, arg_shape, None);
                         let (arg_name, val_expression) = ensure_flag_arg_type(
                             working_set,
                             long_name,
@@ -524,7 +524,7 @@ fn parse_long_flag(
                         );
                         LongFlagParseResult::FoundFlag(arg_name, Some(val_expression))
                     } else if let Some(arg) = spans.get(*spans_idx + 1) {
-                        let arg = crate::_parser::parser::parse_value(working_set, *arg, arg_shape, None);
+                        let arg = crate::console_parser::parser::parse_value(working_set, *arg, arg_shape, None);
 
                         *spans_idx += 1;
                         let (arg_name, val_expression) =
@@ -554,7 +554,7 @@ fn parse_long_flag(
                         let mut span = arg_span;
                         span.start += long_name_len + 3; //offset by long flag and '='
 
-                        let arg = crate::_parser::parser::parse_value(
+                        let arg = crate::console_parser::parser::parse_value(
                             working_set,
                             span,
                             &SyntaxShape::Boolean,
@@ -808,7 +808,7 @@ pub(crate) fn parse_oneof(
         *spans_idx = starting_spans_idx;
         let value = match multispan {
             true => parse_multispan_value(working_set, spans, spans_idx, shape, input_type),
-            false => crate::_parser::parser::parse_value(working_set, spans[*spans_idx], shape, input_type),
+            false => crate::console_parser::parser::parse_value(working_set, spans[*spans_idx], shape, input_type),
         };
 
         let new_errors = &working_set.parse_errors[starting_error_count..];
@@ -885,12 +885,12 @@ pub fn parse_multispan_value(
         SyntaxShape::VarWithOptType => {
             trace!("parsing: var with opt type");
 
-            crate::_parser::parser::parse_var_with_opt_type(working_set, spans, spans_idx, false, input_type)
+            crate::console_parser::parser::parse_var_with_opt_type(working_set, spans, spans_idx, false, input_type)
                 .0
         }
         SyntaxShape::RowCondition => {
             trace!("parsing: row condition");
-            let arg = crate::_parser::parser::parse_row_condition(working_set, &spans[*spans_idx..]);
+            let arg = crate::console_parser::parser::parse_row_condition(working_set, &spans[*spans_idx..]);
             *spans_idx = spans.len() - 1;
 
             arg
@@ -898,7 +898,7 @@ pub fn parse_multispan_value(
         SyntaxShape::MathExpression => {
             trace!("parsing: math expression");
 
-            let arg = crate::_parser::parser::parse_math_expression(
+            let arg = crate::console_parser::parser::parse_math_expression(
                 working_set,
                 &spans[*spans_idx..],
                 None,
@@ -923,7 +923,7 @@ pub fn parse_multispan_value(
             // is it subexpression?
             // Not sure, but let's make it not, so the behavior is the same as previous version of shell.
             let arg =
-                crate::_parser::parser::parse_expression(working_set, &spans[*spans_idx..], input_type);
+                crate::console_parser::parser::parse_expression(working_set, &spans[*spans_idx..], input_type);
             *spans_idx = spans.len().saturating_sub(1);
 
             arg
@@ -931,7 +931,7 @@ pub fn parse_multispan_value(
         SyntaxShape::Signature => {
             trace!("parsing: signature");
 
-            let sig = crate::_parser::parser::parse_full_signature(working_set, &spans[*spans_idx..], false);
+            let sig = crate::console_parser::parser::parse_full_signature(working_set, &spans[*spans_idx..], false);
             *spans_idx = spans.len().saturating_sub(1);
 
             sig
@@ -939,7 +939,7 @@ pub fn parse_multispan_value(
         SyntaxShape::ExternalSignature => {
             trace!("parsing: external signature");
 
-            let sig = crate::_parser::parser::parse_full_signature(working_set, &spans[*spans_idx..], true);
+            let sig = crate::console_parser::parser::parse_full_signature(working_set, &spans[*spans_idx..], true);
             *spans_idx = spans.len().saturating_sub(1);
 
             sig
@@ -1006,7 +1006,7 @@ pub fn parse_multispan_value(
             // All other cases are single-span values
             let arg_span = spans[*spans_idx];
 
-            crate::_parser::parser::parse_value(working_set, arg_span, shape, input_type)
+            crate::console_parser::parser::parse_value(working_set, arg_span, shape, input_type)
         }
     }
 }
@@ -1102,10 +1102,10 @@ pub fn parse_internal_call(
     // storing the var ID for later due to borrowing issues
     let lib_dirs_var_id = match decl.name() {
         "use" | "overlay use" | "source-env" if decl.is_keyword() => {
-            find_dirs_var(working_set, crate::_parser::parse_source::LIB_DIRS_VAR)
+            find_dirs_var(working_set, crate::console_parser::parse_source::LIB_DIRS_VAR)
         }
         "shell-check" if decl.is_builtin() => {
-            find_dirs_var(working_set, crate::_parser::parse_source::LIB_DIRS_VAR)
+            find_dirs_var(working_set, crate::console_parser::parse_source::LIB_DIRS_VAR)
         }
         _ => None,
     };
@@ -1244,7 +1244,7 @@ pub fn parse_internal_call(
                         if let Some(arg_shape) = flag.arg {
                             if let Some(arg) = spans.get(spans_idx + 1) {
                                 let arg =
-                                    crate::_parser::parser::parse_value(working_set, *arg, &arg_shape, None);
+                                    crate::console_parser::parser::parse_value(working_set, *arg, &arg_shape, None);
                                 let (arg_name, val_expression) = ensure_flag_arg_type(
                                     working_set,
                                     flag.long.clone(),
@@ -1337,7 +1337,7 @@ pub fn parse_internal_call(
                         call.add_positional(Expression::garbage(working_set, arg_span));
                     } else {
                         // Field types / unknown keys are validated at runtime against the signature.
-                        let args = crate::_parser::parser::parse_value(
+                        let args = crate::console_parser::parser::parse_value(
                             working_set,
                             spread_arg_span,
                             &SyntaxShape::Record(std::iter::empty().collect()),
@@ -1383,7 +1383,7 @@ pub fn parse_internal_call(
                             Some(arg) => arg.shape.clone(),
                             None => SyntaxShape::Any,
                         };
-                        let args = crate::_parser::parser::parse_value(
+                        let args = crate::console_parser::parser::parse_value(
                             working_set,
                             spread_arg_span,
                             &SyntaxShape::List(Box::new(rest_shape)),
@@ -1416,7 +1416,7 @@ pub fn parse_internal_call(
                         // Do not advance positional_idx when named spreads are possible: a
                         // flag record does not consume positionals, so `f ...$flags a` must
                         // still bind `a`. Pure rest-only commands still advance below.
-                        let args = crate::_parser::parser::parse_value(
+                        let args = crate::console_parser::parser::parse_value(
                             working_set,
                             spread_arg_span,
                             &SyntaxShape::Any,
@@ -1526,7 +1526,7 @@ pub fn parse_internal_call(
                         Some(SpecialCmd::Def) if &positional.name == "block" => {
                             let starting_error_count = working_set.parse_errors.len();
 
-                            let out = crate::_parser::parse_expressions::parse_closure_expression(
+                            let out = crate::console_parser::parse_expressions::parse_closure_expression(
                                 working_set,
                                 &positional.shape,
                                 spans[spans_idx],
@@ -1616,7 +1616,7 @@ pub fn parse_internal_call(
                 for one_shape in shapes {
                     if let SyntaxShape::Keyword(keyword, ..) = one_shape
                         && keyword == b"catch"
-                        && let [crate::_parser::_protocol::CompileError::NotInALoop { .. }] =
+                        && let [crate::console_protocol::CompileError::NotInALoop { .. }] =
                             &working_set.compile_errors[compile_error_count..]
                         && let Expr::Keyword(clause) = &arg.expr
                         && let Expr::Closure(block_id) = clause.expr.expr
@@ -1755,7 +1755,7 @@ pub fn parse_call(
         if is_dynamic_head {
             trace!("parsing: dynamic percent builtin dispatch");
 
-            let head_expr = crate::_parser::parser::parse_expression(working_set, &[head_span], input_type);
+            let head_expr = crate::console_parser::parser::parse_expression(working_set, &[head_span], input_type);
 
             // Create a placeholder call; the IR compiler will rewrite this to `run-internal`.
             let mut call = Call::new(call_span);
@@ -1880,7 +1880,7 @@ pub fn parse_call(
             trace!("-- found leading range indicator");
             let starting_error_count = working_set.parse_errors.len();
 
-            if let Some(range_expr) = crate::_parser::parser::parse_range(working_set, spans[0]) {
+            if let Some(range_expr) = crate::console_parser::parser::parse_range(working_set, spans[0]) {
                 trace!("-- successfully parsed range");
                 return range_expr;
             }
@@ -1940,7 +1940,7 @@ fn find_longest_decl_with_command_type(
     usize,
     usize,
     Vec<u8>,
-    Option<crate::_parser::_protocol::Id<crate::_parser::_protocol::marker::Decl>>,
+    Option<crate::console_protocol::Id<crate::console_protocol::marker::Decl>>,
 ) {
     let mut pos = spans.len();
     let cmd_start = 0;
@@ -1973,7 +1973,7 @@ pub fn find_longest_decl(
     usize,
     usize,
     Vec<u8>,
-    Option<crate::_parser::_protocol::Id<crate::_parser::_protocol::marker::Decl>>,
+    Option<crate::console_protocol::Id<crate::console_protocol::marker::Decl>>,
 ) {
     find_longest_decl_with_prefix(working_set, spans, b"")
 }
@@ -1986,7 +1986,7 @@ pub fn find_longest_decl_with_prefix(
     usize,
     usize,
     Vec<u8>,
-    Option<crate::_parser::_protocol::Id<crate::_parser::_protocol::marker::Decl>>,
+    Option<crate::console_protocol::Id<crate::console_protocol::marker::Decl>>,
 ) {
     let cmd_start = 0;
 
@@ -2077,7 +2077,7 @@ pub fn parse_shorter_head_reading(
     head: Span,
     input_type: Option<&Type>,
 ) -> Option<Expression> {
-    let (tokens, _) = crate::_parser::lex_once::lex_span(working_set, head, &[], &[], true);
+    let (tokens, _) = crate::console_parser::lex_once::lex_span(working_set, head, &[], &[], true);
     let spans: Vec<Span> = tokens.into_iter().map(|token| token.span).collect();
 
     // Only multi-word heads have a shorter reading.

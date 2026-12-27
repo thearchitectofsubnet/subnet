@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/channels/entry.rs lives here as .r
 paragraph end
 code start
 file: entry.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::prototypes::Template, event::Key,
     screen::result_item::ResultItem,
 };
@@ -52,7 +52,7 @@ impl PartialEq<Entry> for Entry {
 ///
 /// # Example
 /// ```
-/// use crate::::::channels::entry::into_ranges;
+/// use crate::fuzzy_finder::channels::entry::into_ranges;
 /// let indices = vec![1, 2, 7, 8];
 /// let ranges = into_ranges(&indices);
 /// assert_eq!(ranges[..], [(1, 3), (7, 9)]);
@@ -80,7 +80,7 @@ impl Entry {
     ///
     /// Additional fields can be set using the builder pattern.
     /// ```
-    /// use crate::::::channels::entry::Entry;
+    /// use crate::fuzzy_finder::channels::entry::Entry;
     /// use devicons::FileIcon;
     ///
     /// let entry = Entry::new("name".to_string())

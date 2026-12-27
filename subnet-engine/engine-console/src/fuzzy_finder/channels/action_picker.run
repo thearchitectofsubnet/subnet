@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/channels/action_picker.rs lives he
 paragraph end
 code start
 file: action_picker.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::CUSTOM_ACTION_PREFIX, channels::entry::into_ranges,
     channels::prototypes::ActionSpec, event::Key, matcher::Matcher,
     screen::result_item::ResultItem,

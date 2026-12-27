@@ -8,8 +8,8 @@ paragraph end
 code start
 file: rename.rs
 use indexmap::IndexMap;
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::engine::Closure;
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::engine::Closure;
 use std::collections::HashSet;
 
 #[derive(Clone)]

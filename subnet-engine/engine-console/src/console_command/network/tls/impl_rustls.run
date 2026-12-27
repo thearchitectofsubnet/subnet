@@ -9,8 +9,8 @@ code start
 file: impl_rustls.rs
 use std::sync::{Arc, OnceLock};
 
-use crate::_command::_protocol::ShellError;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::ShellError;
+use crate::console_protocol::shell_error::generic::GenericError;
 use rustls::crypto::CryptoProvider;
 use ureq::tls::{RootCerts, TlsConfig};
 
@@ -40,7 +40,7 @@ use ureq::tls::{RootCerts, TlsConfig};
 ///   Lets you provide your own `CryptoProvider` using a closure:
 ///
 ///   ```rust
-///   use crate::_command::_command::tls::CRYPTO_PROVIDER;
+///   use crate::console_command::tls::CRYPTO_PROVIDER;
 ///
 ///   // Call once at startup
 ///   CRYPTO_PROVIDER.set(|| Ok(rustls::crypto::ring::default_provider()));
@@ -79,7 +79,7 @@ impl NuCryptoProvider {
                     "tls crypto provider not found",
                     "no crypto provider for rustls was defined",
                 )
-                .with_help("ensure that crate::_command::_command::tls::CRYPTO_PROVIDER is set"),
+                .with_help("ensure that crate::console_command::tls::CRYPTO_PROVIDER is set"),
             )),
         }
     }

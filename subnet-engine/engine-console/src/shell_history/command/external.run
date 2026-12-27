@@ -17,7 +17,7 @@ use clap::CommandFactory;
 use clap::builder::{StyledStr, Styles};
 use eyre::Result;
 
-use crate::::RunShellHistory;
+use crate::shell_history::RunShellHistory;
 
 pub fn run(args: &[String]) -> Result<()> {
     let subcommand = &args[0];

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/draw.rs lives here as .run only (o
 paragraph end
 code start
 file: draw.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::Action,
     channels::{
         action_picker::ActionEntry, entry::Entry, remote_control::CableEntry,

@@ -11,7 +11,7 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::_protocol::{
+use crate::console_protocol::{
     DeclId, FromValue, ShellError, Span, Spanned, Value, ast::Expression, engine::StateWorkingSet,
     eval_const::eval_constant,
 };
@@ -123,7 +123,7 @@ impl ExternalArgument {
 /// Some of its methods lazily evaluate those to [`Value`] while others return the underlying
 /// [`Expression`].
 ///
-/// For further utilities check the `crate::_protocol::_engine::CallExt` trait that extends [`Call`]
+/// For further utilities check the `crate::console_engine::CallExt` trait that extends [`Call`]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Call {
     /// identifier of the declaration to call

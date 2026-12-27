@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/strings/str_/ends_with.rs lives
 paragraph end
 code start
 file: ends_with.rs
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
 
-use crate::_command::_utils::IgnoreCaseExt;
+use crate::console_utils::IgnoreCaseExt;
 
 struct Arguments {
     substring: String,

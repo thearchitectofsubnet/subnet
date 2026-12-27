@@ -35,16 +35,16 @@ file: serialize.rs
 //! This documentation is private to the implementors, as this module itself is not public.
 //! Only [`serialize`], [`SerializeOptions`], and their field types are public.
 
-use crate::_heavy_utils::yaml::{KnownTag, Spec, error::SerializeError};
+use crate::console_heavy_utils::yaml::{KnownTag, Spec, error::SerializeError};
 use base64::{Engine, engine::general_purpose::STANDARD as BASE64_STANDARD};
 use chrono::{DateTime, FixedOffset};
 use derive_setters::Setters;
-use crate::_heavy_utils::_protocol::{
+use crate::console_protocol::{
     FromValue, Range, ShellError, Span, Value,
     ast::CellPath,
     engine::{Closure, EngineState},
 };
-use crate::_heavy_utils::_utils::FmtHandle;
+use crate::console_utils::FmtHandle;
 use scopeguard::defer;
 use serde::{
     Serialize,
@@ -65,7 +65,7 @@ use std::{
 /// This type provides builder-style setters directly, so options can be chained while building it.
 ///
 /// ```rust
-/// # use crate::_heavy_utils::_heavy_utils::yaml::*;
+/// # use crate::console_heavy_utils::yaml::*;
 /// #
 /// let options = SerializeOptions::default()
 ///     .with_spec(Spec::V1_2)

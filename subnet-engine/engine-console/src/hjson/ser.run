@@ -15,7 +15,7 @@ use std::fmt::{Display, LowerExp};
 use std::io;
 use std::num::FpCategory;
 
-use crate::::_utils::ObviousFloat;
+use crate::console_utils::ObviousFloat;
 
 use super::error::{Error, ErrorCode, Result};
 use serde::ser;

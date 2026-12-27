@@ -18,9 +18,9 @@ mod help_text;
 mod spec;
 mod zsh;
 
-use crate::_command::_engine::{command_prelude::*, env_to_strings};
+use crate::console_engine::{command_prelude::*, env_to_strings};
 use _path::AbsolutePathBuf;
-use crate::_command::_protocol::{engine::CommandType, shell_error::generic::GenericError};
+use crate::console_protocol::{engine::CommandType, shell_error::generic::GenericError};
 use spec::{CommandSpec, is_command_word};
 use std::{
     collections::HashMap,
@@ -384,7 +384,7 @@ fn walk_help(
     words: &[String],
     helps: &mut Vec<String>,
     specs: Vec<CommandSpec>,
-    signals: &crate::_command::_protocol::Signals,
+    signals: &crate::console_protocol::Signals,
     span: Span,
 ) -> Result<Vec<CommandSpec>, ShellError> {
     let mut specs = specs.into_iter();
@@ -627,7 +627,7 @@ struct Runner {
 impl Runner {
     fn new(engine_state: &EngineState, stack: &Stack, span: Span) -> Result<Self, ShellError> {
         Ok(Self {
-            paths: crate::_command::_engine::env::path_str(engine_state, stack, span)?,
+            paths: crate::console_engine::env::path_str(engine_state, stack, span)?,
             cwd: engine_state.cwd(Some(stack))?,
             envs: env_to_strings(engine_state, stack)?,
         })
@@ -641,7 +641,7 @@ impl Runner {
     /// far, it is closed, so the program gets SIGPIPE when it writes more, and a program still
     /// writing to stdout is killed.
     fn stdout(&self, program: &str, args: &[&str], envs: &[(&str, &str)]) -> Option<String> {
-        let executable = crate::_command::which(program, &self.paths, self.cwd.as_ref())?;
+        let executable = crate::console_command::which(program, &self.paths, self.cwd.as_ref())?;
         let mut child = Process::new(executable)
             .args(args)
             .current_dir(&self.cwd)

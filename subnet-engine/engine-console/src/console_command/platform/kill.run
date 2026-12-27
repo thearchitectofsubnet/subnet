@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/platform/kill.rs lives here as 
 paragraph end
 code start
 file: kill.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_system::build_kill_command;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_system::build_kill_command;
 use std::process::Stdio;
 
 #[derive(Clone)]

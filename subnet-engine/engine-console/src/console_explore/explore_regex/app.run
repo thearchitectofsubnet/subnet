@@ -9,8 +9,8 @@ code start
 file: app.rs
 //! Application state and logic for the regex explorer.
 
-use crate::_explore::explore_regex::colors;
-use crate::_explore::explore_regex::quick_ref::{QuickRefEntry, get_flattened_entries};
+use crate::console_explore::explore_regex::colors;
+use crate::console_explore::explore_regex::quick_ref::{QuickRefEntry, get_flattened_entries};
 use edtui::{EditorMode, EditorState, Highlight, Index2, Lines, actions::InsertChar};
 use fancy_regex::Regex;
 

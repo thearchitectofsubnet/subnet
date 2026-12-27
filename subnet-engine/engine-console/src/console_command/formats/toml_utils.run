@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/formats/toml_utils.rs lives her
 paragraph end
 code start
 file: toml_utils.rs
-use crate::_command::formats::shell_value_to_toml_value;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{DataSource, PipelineMetadata};
+use crate::console_command::formats::shell_value_to_toml_value;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{DataSource, PipelineMetadata};
 use toml_edit::{DocumentMut, Item, TableLike};
 
 #[derive(Clone, Copy)]
@@ -119,7 +119,7 @@ fn toml_edit_value_to_nu_value(v: &toml_edit::Value, span: Span) -> Value {
         toml_edit::Value::Float(f) => Value::float(*f.value(), span),
         toml_edit::Value::Boolean(b) => Value::bool(*b.value(), span),
         toml_edit::Value::Datetime(dt) => {
-            crate::_command::formats::from::toml_datetime_to_value(dt.value(), span)
+            crate::console_command::formats::from::toml_datetime_to_value(dt.value(), span)
         }
         toml_edit::Value::Array(arr) => {
             let vals: Vec<Value> = arr

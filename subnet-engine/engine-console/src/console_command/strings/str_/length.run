@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/strings/str_/length.rs lives he
 paragraph end
 code start
 file: length.rs
-use crate::_command::{grapheme_flags, grapheme_flags_const};
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::{grapheme_flags, grapheme_flags_const};
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
 
 use unicode_segmentation::UnicodeSegmentation;
 

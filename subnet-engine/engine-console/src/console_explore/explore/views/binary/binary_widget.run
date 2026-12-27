@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_explore/explore/views/binary/binary_wid
 paragraph end
 code start
 file: binary_widget.rs
-use crate::_explore::_color_config::TextStyle;
-use crate::_explore::_pretty_hex::{HexStyles, categorize_byte};
+use crate::console_color_config::TextStyle;
+use crate::console_pretty_hex::{HexStyles, categorize_byte};
 use ratatui::{
     buffer::Buffer,
     layout::Rect,

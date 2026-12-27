@@ -7,15 +7,15 @@ subnet-engine/engine-console/src/shell_cli/menus/menu_completions.rs lives here 
 paragraph end
 code start
 file: menu_completions.rs
-use crate::::{
+use crate::shell_cli::{
     completions::{
         CompletionEngine, DeclaredInputs, LegacyInputs, Returned, SpanClamp, bind_declared_inputs,
         catch_completion_panic, map_value_completions, panic_to_shell_error, report,
     },
     menus::{MenuLine, sourced_menu::SourceMode},
 };
-use crate::::_engine::eval_block;
-use crate::::_protocol::{
+use crate::console_engine::eval_block;
+use crate::console_protocol::{
     BlockId, IntoPipelineData, Span, Value,
     debugger::WithoutDebug,
     engine::{EngineState, Stack},

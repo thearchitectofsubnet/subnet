@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/strings/format/filesize.rs live
 paragraph end
 code start
 file: filesize.rs
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     FilesizeFormatter, FilesizeUnit, SUPPORTED_FILESIZE_UNITS, engine::StateWorkingSet,
 };
 

@@ -29,7 +29,7 @@ use std::os::unix::net::UnixStream;
 #[cfg(windows)]
 use win_uds::net::UnixStream;
 
-use crate::_command::_protocol::HandlerGuard;
+use crate::console_protocol::HandlerGuard;
 use ureq::Error;
 use ureq::unversioned::transport::{
     Buffers, ConnectionDetails, Connector, LazyBuffers, NextTimeout, Transport,
@@ -207,7 +207,7 @@ impl fmt::Debug for InterruptibleUnixSocketTransport {
 /// Create an `OnConnectUnix` callback that registers a signal handler to interrupt the socket.
 ///
 /// See [`super::interruptible_tcp::make_on_connect`] for the interrupt strategy.
-pub fn make_on_connect_unix(handlers: &crate::_command::_protocol::Handlers) -> OnConnectUnix {
+pub fn make_on_connect_unix(handlers: &crate::console_protocol::Handlers) -> OnConnectUnix {
     let handlers = handlers.clone();
     Arc::new(move |stream: &UnixStream| {
         let closed = Arc::new(AtomicBool::new(false));
@@ -217,7 +217,7 @@ pub fn make_on_connect_unix(handlers: &crate::_command::_protocol::Handlers) -> 
             let clone = stream.try_clone().ok()?;
             handlers
                 .register(Box::new(move |action| {
-                    if matches!(action, crate::_command::_protocol::SignalAction::Interrupt) {
+                    if matches!(action, crate::console_protocol::SignalAction::Interrupt) {
                         let _ = clone.shutdown(Shutdown::Both);
                     }
                 }))

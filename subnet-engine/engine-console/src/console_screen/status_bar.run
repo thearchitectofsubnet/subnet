@@ -79,7 +79,7 @@ pub fn status_lines(width: usize, spare: usize) -> Vec<String> {
         known
     };
     let count = error_count();
-    let right = if crate::_screen::command_runner::dev_mode_active() {
+    let right = if crate::console_screen::command_runner::dev_mode_active() {
         Some(box3(&if count > 0 {
             format!("DEV MODE ACTIVE  errors {}", count)
         } else {
@@ -92,7 +92,7 @@ pub fn status_lines(width: usize, spare: usize) -> Vec<String> {
     };
     // The identity is this terminal's profile, shown beside the server so a
     // glance says both which machine and which profile the prompt is under.
-    let label = match crate::_screen::profiles::current() {
+    let label = match crate::console_screen::profiles::current() {
         Some(name) => format!("RUN server: {}  ⛭ {}", server, name),
         None => format!("RUN server: {}", server),
     };
@@ -124,9 +124,9 @@ pub fn status_items() -> Vec<(&'static str, String)> {
     let mut items = vec![("server", server)];
     items.push((
         "identity",
-        crate::_screen::profiles::current().unwrap_or_else(|| String::from("none")),
+        crate::console_screen::profiles::current().unwrap_or_else(|| String::from("none")),
     ));
-    if crate::_screen::command_runner::dev_mode_active() {
+    if crate::console_screen::command_runner::dev_mode_active() {
         items.push(("dev", String::from("on")));
     }
     let count = error_count();

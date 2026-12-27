@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/matrix/zeros.rs lives here as .
 paragraph end
 code start
 file: zeros.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::matrix::value::positive_dim;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_command::matrix::value::positive_dim;
 use ndarray::ArrayD;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixZeros;
@@ -58,7 +58,7 @@ impl Command for MatrixZeros {
         let mut shape = vec![positive_dim(first_dim, head)?];
         for v in rest_dims {
             let d = v.as_int().map_err(|_| {
-                ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                     "Invalid dimensions",
                     "dimensions must be positive integers",
                     head,

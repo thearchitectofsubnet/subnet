@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/filters/drop/column.rs lives he
 paragraph end
 code start
 file: column.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 use std::collections::HashSet;
 

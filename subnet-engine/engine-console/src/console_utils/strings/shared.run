@@ -97,7 +97,7 @@ impl SharedString {
     /// Builds a new `SharedString` from the given formatting arguments.
     ///
     /// You can get an [`Arguments`] instance by calling [`format_args!`].
-    /// This function is used when using [`sformat!`](crate::_utils::sformat) instead of [`format!`] to
+    /// This function is used when using [`sformat!`](crate::console_utils::sformat) instead of [`format!`] to
     /// create a `SharedString`.
     #[inline]
     pub fn from_fmt(arguments: Arguments) -> Self {
@@ -207,11 +207,11 @@ impl<'de> Deserialize<'de> for SharedString {
 #[macro_export]
 macro_rules! sformat {
     ($fmt:expr) => {
-        $crate::_utils::strings::SharedString::from_fmt(::std::format_args!($fmt))
+        $crate::console_utils::strings::SharedString::from_fmt(::std::format_args!($fmt))
     };
 
     ($fmt:expr, $($args:tt)*) => {
-        $crate::_utils::strings::SharedString::from_fmt(::std::format_args!($fmt, $($args)*))
+        $crate::console_utils::strings::SharedString::from_fmt(::std::format_args!($fmt, $($args)*))
     };
 }
 

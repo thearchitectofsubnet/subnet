@@ -18,7 +18,7 @@ use std::{
 };
 use thiserror::Error;
 
-use crate::_protocol::Span;
+use crate::console_protocol::Span;
 
 /// Alias for a `Result` with the error type [`ErrorKind`] by default.
 ///
@@ -52,8 +52,8 @@ pub type Result<T, E = ErrorKind> = std::result::Result<T, E>;
 ///
 /// ## User Input Error
 /// ```rust
-/// # use crate::_protocol::_protocol::shell_error::io::{IoError, ErrorKind};
-/// # use crate::_protocol::_protocol::Span;
+/// # use crate::console_protocol::shell_error::io::{IoError, ErrorKind};
+/// # use crate::console_protocol::Span;
 /// use std::path::PathBuf;
 ///
 /// # let span = Span::test_data();
@@ -64,7 +64,7 @@ pub type Result<T, E = ErrorKind> = std::result::Result<T, E>;
 ///
 /// ## Internal Error
 /// ```rust
-/// # use crate::_protocol::_protocol::shell_error::io::{IoError, ErrorKind};
+/// # use crate::console_protocol::shell_error::io::{IoError, ErrorKind};
 //  #
 /// let error = IoError::new_internal(
 ///     ErrorKind::from_std(std::io::ErrorKind::UnexpectedEof),
@@ -75,8 +75,8 @@ pub type Result<T, E = ErrorKind> = std::result::Result<T, E>;
 ///
 /// ## Using the Factory Method
 /// ```rust
-/// # use crate::_protocol::_protocol::shell_error::io::{IoError, ErrorKind};
-/// # use crate::_protocol::_protocol::{Span, ShellError};
+/// # use crate::console_protocol::shell_error::io::{IoError, ErrorKind};
+/// # use crate::console_protocol::{Span, ShellError};
 /// use std::path::PathBuf;
 ///
 /// # fn should_return_err() -> Result<(), ShellError> {
@@ -164,7 +164,7 @@ pub enum ErrorKind {
     /// Matching is still easy:
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::shell_error::io::ErrorKind;
+    /// # use crate::console_protocol::shell_error::io::ErrorKind;
     /// #
     /// # let err_kind = ErrorKind::from_std(std::io::ErrorKind::NotFound);
     /// match err_kind {
@@ -311,7 +311,7 @@ impl IoError {
     ///
     /// # Examples
     /// ```rust
-    /// use crate::_protocol::_protocol::shell_error::{self, io::IoError};
+    /// use crate::console_protocol::shell_error::{self, io::IoError};
     ///
     /// let error = IoError::new_internal(
     ///     shell_error::io::ErrorKind::from_std(std::io::ErrorKind::UnexpectedEof),
@@ -357,7 +357,7 @@ impl IoError {
     ///
     /// # Examples
     /// ```rust
-    /// use crate::_protocol::_protocol::shell_error::{self, io::IoError};
+    /// use crate::console_protocol::shell_error::{self, io::IoError};
     /// use std::path::PathBuf;
     ///
     /// let error = IoError::new_internal_with_path(
@@ -441,7 +441,7 @@ impl From<&std::io::Error> for ErrorKind {
                 "\
 suspicious conversion:
     tried to convert `std::io::Error` with `std::io::ErrorKind::Other`
-    into `crate::_protocol::_protocol::shell_error::io::ErrorKind`
+    into `crate::console_protocol::shell_error::io::ErrorKind`
 
 I/O errors should always be specific, provide more context
 
@@ -454,11 +454,11 @@ I/O errors should always be specific, provide more context
     }
 }
 
-impl From<crate::_protocol::_system::KillByPidError> for ErrorKind {
-    fn from(value: crate::_protocol::_system::KillByPidError) -> Self {
+impl From<crate::console_system::KillByPidError> for ErrorKind {
+    fn from(value: crate::console_system::KillByPidError) -> Self {
         match value {
-            crate::_protocol::_system::KillByPidError::Output(error) => error.into(),
-            crate::_protocol::_system::KillByPidError::KillProcess => ErrorKind::KillJobProcess,
+            crate::console_system::KillByPidError::Output(error) => error.into(),
+            crate::console_system::KillByPidError::KillProcess => ErrorKind::KillJobProcess,
         }
     }
 }
@@ -618,7 +618,7 @@ pub trait IoErrorExt {
     /// Reading a file.
     /// If the file isn't found, return [`FileNotFound`](ErrorKind::FileNotFound).
     /// ```rust
-    /// # use crate::_protocol::_protocol::{
+    /// # use crate::console_protocol::{
     /// #     shell_error::io::{ErrorKind, IoErrorExt, IoError, NotFound},
     /// #     ShellError, Span,
     /// # };

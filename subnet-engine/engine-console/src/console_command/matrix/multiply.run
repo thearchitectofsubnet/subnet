@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/matrix/multiply.rs lives here a
 paragraph end
 code start
 file: multiply.rs
-use crate::_command::matrix::MatrixValue;
+use crate::console_command::matrix::MatrixValue;
 use ndarray::ArrayD;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixMultiply;
@@ -122,7 +122,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
         (1, 1) => {
             if a.len() != b.len() {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Shape mismatch",
                         format!(
                             "vectors must have the same length: {} vs {}",
@@ -137,7 +137,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 .and(&b)
                 .fold(0.0, |acc, &x, &y| acc + x * y);
             Ok(ArrayD::from_shape_vec(vec![], vec![dot]).map_err(|e| {
-                ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                     "Shape error",
                     e.to_string(),
                     head,
@@ -149,7 +149,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 .view()
                 .into_dimensionality::<ndarray::Ix2>()
                 .map_err(|e| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Dimension error",
                         e.to_string(),
                         head,
@@ -159,7 +159,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 .view()
                 .into_dimensionality::<ndarray::Ix1>()
                 .map_err(|_| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Dimension error",
                         "expected a 1D vector",
                         head,
@@ -167,7 +167,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 })?;
             if a_view.shape()[1] != b_view.shape()[0] {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Shape mismatch",
                         format!(
                             "inner dimensions do not match: ({} x {}) dot {}",
@@ -187,7 +187,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 .view()
                 .into_dimensionality::<ndarray::Ix1>()
                 .map_err(|_| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Dimension error",
                         "expected a 1D vector",
                         head,
@@ -197,7 +197,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 .view()
                 .into_dimensionality::<ndarray::Ix2>()
                 .map_err(|e| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Dimension error",
                         e.to_string(),
                         head,
@@ -205,7 +205,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 })?;
             if a_view.shape()[0] != b_view.shape()[0] {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Shape mismatch",
                         format!(
                             "inner dimensions do not match: {} dot {}",
@@ -224,7 +224,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 .view()
                 .into_dimensionality::<ndarray::Ix2>()
                 .map_err(|e| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Dimension error",
                         e.to_string(),
                         head,
@@ -234,7 +234,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 .view()
                 .into_dimensionality::<ndarray::Ix2>()
                 .map_err(|e| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Dimension error",
                         e.to_string(),
                         head,
@@ -242,7 +242,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
                 })?;
             if a_view.shape()[1] != b_view.shape()[0] {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Shape mismatch",
                         format!(
                             "inner dimensions do not match: ({} x {}) dot ({} x {})",
@@ -259,7 +259,7 @@ fn multiply_arrays(a: ArrayD<f64>, b: ArrayD<f64>, head: Span) -> Result<ArrayD<
             Ok(result.into_dyn())
         }
         _ => Err(ShellError::Generic(
-            crate::_command::_protocol::shell_error::generic::GenericError::new(
+            crate::console_protocol::shell_error::generic::GenericError::new(
                 "Unsupported dimensions",
                 format!(
                     "matrix multiply only supports 1D and 2D arrays, got shapes {:?} and {:?}",

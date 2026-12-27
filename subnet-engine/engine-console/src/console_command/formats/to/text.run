@@ -9,9 +9,9 @@ code start
 file: text.rs
 use chrono::Datelike;
 use chrono_humanize::HumanTime;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{ByteStream, PipelineMetadata, format_duration, shell_error::io::IoError};
-use crate::_command::_utils::{ObviousFloat, consts::LINE_SEPARATOR_STR};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{ByteStream, PipelineMetadata, format_duration, shell_error::io::IoError};
+use crate::console_utils::{ObviousFloat, consts::LINE_SEPARATOR_STR};
 use std::io::Write;
 
 #[derive(Clone)]

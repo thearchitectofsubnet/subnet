@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/strings/str_/expand.rs lives he
 paragraph end
 code start
 file: expand.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Signals, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Signals, shell_error::generic::GenericError};
 
 // Stand-in for `bracoxide::{ExpansionError, expand_with}` until a bracoxide release
 // has them: see the BEGIN comment above `mod brace_expansion` for the swap.
@@ -48,7 +48,7 @@ impl Command for StrExpand {
             .category(Category::Strings)
     }
 
-    fn examples(&self) -> Vec<crate::_command::_protocol::Example<'_>> {
+    fn examples(&self) -> Vec<crate::console_protocol::Example<'_>> {
         vec![
             Example {
                 description: "Define a range inside braces to produce a list of string.",

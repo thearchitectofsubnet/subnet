@@ -7,16 +7,16 @@ subnet-engine/engine-console/src/console_table/common.rs lives here as .run only
 paragraph end
 code start
 file: common.rs
-use crate::_table::{
+use crate::console_table::{
     TableOutput, TableTheme, clean_charset, colorize_space_str, string_truncate, string_width,
     string_wrap,
 };
-use crate::_table::_color_config::{Alignment, StyleComputer, TextStyle};
-use crate::_table::_protocol::{
+use crate::console_color_config::{Alignment, StyleComputer, TextStyle};
+use crate::console_protocol::{
     Config, FooterMode, ShellError, Span, TableMode, TrimStrategy, Value,
     shell_error::generic::GenericError,
 };
-use crate::_table::_utils::terminal_size;
+use crate::console_utils::terminal_size;
 use std::sync::Arc;
 
 pub type NuText = (String, TextStyle);

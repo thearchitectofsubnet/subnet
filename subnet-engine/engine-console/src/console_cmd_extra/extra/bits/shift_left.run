@@ -9,9 +9,9 @@ code start
 file: shift_left.rs
 use super::{InputNumType, NumberBytes, get_input_num_type, get_number_bytes};
 use itertools::Itertools;
-use crate::_cmd_extra::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_cmd_extra::_engine::command_prelude::*;
-use crate::_cmd_extra::_protocol::shell_error::generic::GenericError;
+use crate::console_cmd_extra::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 use std::iter;
 

@@ -26,9 +26,9 @@ mod lifecycle;
 mod stepping;
 mod timetravel;
 
-use crate::_dap::dap::protocol::{DapWriter, Request, read_message};
-use crate::_dap::dap::types::LaunchArgs;
-use crate::_dap::state::{DebugState, RunMode};
+use crate::console_dap::dap::protocol::{DapWriter, Request, read_message};
+use crate::console_dap::dap::types::LaunchArgs;
+use crate::console_dap::state::{DebugState, RunMode};
 use std::io::BufRead;
 use std::sync::Arc;
 
@@ -38,22 +38,22 @@ pub(crate) const THREAD_ID: i64 = 1;
 /// The transport-agnostic DAP dispatch loop: read framed requests from
 /// `reader`, dispatch them, write responses/events through `writer`, on the
 /// calling thread until the client disconnects. The seam an alternative
-/// transport plugs into (see [`crate::_dap::serve`]); process-stdio capture belongs
-/// to [`crate::_dap::run_stdio`].
+/// transport plugs into (see [`crate::console_dap::serve`]); process-stdio capture belongs
+/// to [`crate::console_dap::run_stdio`].
 ///
 /// `engine_state` is the template each run is cloned from (see
-/// [`crate::_dap::engine::spawn_eval_thread`]).
+/// [`crate::console_dap::engine::spawn_eval_thread`]).
 pub(crate) fn run_loop<R: BufRead>(
     mut reader: R,
     writer: DapWriter,
-    engine_state: crate::_dap::_protocol::engine::EngineState,
+    engine_state: crate::console_protocol::engine::EngineState,
 ) {
     let mut session = Session {
         writer: writer.clone(),
         engine_state,
         state: None,
-        files: crate::_dap::file_table::FileTable::default(),
-        coords: crate::_dap::state::ClientCoords::default(),
+        files: crate::console_dap::file_table::FileTable::default(),
+        coords: crate::console_dap::state::ClientCoords::default(),
         pending_launch: None,
         configuration_done: false,
         launch_args: None,
@@ -81,15 +81,15 @@ struct Session {
     writer: DapWriter,
     /// The host's engine, untouched: every run gets its own clone, so parsing
     /// or restarting never mutates what the next run starts from.
-    engine_state: crate::_dap::_protocol::engine::EngineState,
+    engine_state: crate::console_protocol::engine::EngineState,
     state: Option<Arc<DebugState>>,
     /// Session-wide path <-> `FileId` interning, handed to every `DebugState`.
     /// Lives here so ids survive a `restart` and carried-over breakpoints stay
     /// pointed at their files.
-    files: crate::_dap::file_table::FileTable,
+    files: crate::console_dap::file_table::FileTable,
     /// How the client numbers lines and columns, from `initialize`. The
     /// adapter is 1-based throughout and converts at the wire boundary only.
-    coords: crate::_dap::state::ClientCoords,
+    coords: crate::console_dap::state::ClientCoords,
     pending_launch: Option<LaunchArgs>,
     configuration_done: bool,
     /// Retained past configurationDone so `restart` can respawn the run.
@@ -144,14 +144,14 @@ impl Session {
         }
     }
 
-    fn with_state<T>(&self, f: impl FnOnce(&crate::_dap::state::SessionState) -> T) -> Option<T> {
+    fn with_state<T>(&self, f: impl FnOnce(&crate::console_dap::state::SessionState) -> T) -> Option<T> {
         self.state.as_ref().map(|s| {
             let session = s.session_state.lock();
             f(&session)
         })
     }
 
-    fn with_state_mut<T>(&self, f: impl FnOnce(&mut crate::_dap::state::SessionState) -> T) -> Option<T> {
+    fn with_state_mut<T>(&self, f: impl FnOnce(&mut crate::console_dap::state::SessionState) -> T) -> Option<T> {
         self.state.as_ref().map(|s| {
             let mut session = s.session_state.lock();
             f(&mut session)

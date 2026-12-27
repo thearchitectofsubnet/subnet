@@ -15,7 +15,7 @@ use super::super::{
 use super::{Layout, Orientation, View, ViewConfig, record::RecordView, util::shell_style_to_tui};
 use anyhow::Result;
 use crossterm::event::{KeyCode, KeyEvent};
-use crate::_explore::_protocol::{
+use crate::console_protocol::{
     PipelineData, Value,
     engine::{EngineState, Stack},
 };

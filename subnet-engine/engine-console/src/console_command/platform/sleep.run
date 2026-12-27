@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_command/platform/sleep.rs lives here as
 paragraph end
 code start
 file: sleep.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 use std::{thread, time::Duration};
 
-use crate::_command::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 
 const CTRL_C_CHECK_INTERVAL: Duration = Duration::from_millis(100);
 

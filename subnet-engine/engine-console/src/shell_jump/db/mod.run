@@ -17,9 +17,9 @@ use anyhow::{Context, Result, bail};
 use bincode::Options;
 use ouroboros::self_referencing;
 
-pub use crate::::db::dir::{Dir, Epoch, Rank};
-pub use crate::::db::stream::{Stream, StreamOptions};
-use crate::::{config, util};
+pub use crate::shell_jump::db::dir::{Dir, Epoch, Rank};
+pub use crate::shell_jump::db::stream::{Stream, StreamOptions};
+use crate::shell_jump::{config, util};
 
 #[self_referencing]
 pub struct Database {

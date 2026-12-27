@@ -8,7 +8,7 @@ paragraph end
 code start
 file: linux.rs
 use super::{arboard_provider::with_clipboard_instance, provider::Clipboard};
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     Config, ShellError, Value,
     engine::{EngineState, Stack},
     shell_error::generic::GenericError,
@@ -126,7 +126,7 @@ fn should_use_resident_thread(
     // Backward-compatible override from old plugin config style:
     // `$env.config.plugins.clip.NO_RESIDENT = true`
     if let Some(no_resident) = read_no_resident_legacy(
-        crate::_command::platform::clip::get_config::get_clip_config_with_plugin_fallback(
+        crate::console_command::platform::clip::get_config::get_clip_config_with_plugin_fallback(
             engine_state,
             stack,
         )

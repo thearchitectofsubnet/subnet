@@ -8,9 +8,9 @@ paragraph end
 code start
 file: parse.rs
 use fancy_regex::{Captures, Regex, RegexBuilder};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_protocol::{ListStream, Signals, engine::StateWorkingSet};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{ListStream, Signals, engine::StateWorkingSet};
 use std::collections::VecDeque;
 
 #[derive(Clone)]
@@ -33,7 +33,7 @@ impl Command for Parse {
         "The parse command always uses regular expressions even when you use a simple pattern. If a simple pattern is supplied, parse will transform that pattern into a regular expression."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("parse")
             .required("pattern", SyntaxShape::String, "The pattern to match.")
             .input_output_types(vec![
@@ -195,7 +195,7 @@ fn operate(
             .backtrack_limit(backtrack_limit)
             .build()
             .map_err(|e| {
-                crate::_command::_protocol::engine::invalid_regex_value(&item_to_parse, e, pattern_span)
+                crate::console_protocol::engine::invalid_regex_value(&item_to_parse, e, pattern_span)
             })?
     };
 

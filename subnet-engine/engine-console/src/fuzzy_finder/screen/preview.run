@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/preview.rs lives here as .r
 paragraph end
 code start
 file: preview.rs
-use crate::::{
+use crate::fuzzy_finder::{
     config::ui::{BorderType, Padding},
     event::Key,
     previewer::state::PreviewState,

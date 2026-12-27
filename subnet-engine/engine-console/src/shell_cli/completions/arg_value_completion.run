@@ -8,15 +8,15 @@ paragraph end
 code start
 file: arg_value_completion.rs
 use super::completer::touches;
-use crate::::{
+use crate::shell_cli::{
     FileCompletion,
     completions::{
         Completer, Context, DirectoryCompletion, ExportableCompletion, Fetched, SemanticSuggestion,
         completion_options::NuMatcher, to_reedline_span,
     },
 };
-use crate::::_parser::parse_module_file_or_dir;
-use crate::::_protocol::{
+use crate::console_parser::parse_module_file_or_dir;
+use crate::console_protocol::{
     DynamicCompletionCallRef, Span, SyntaxShape,
     ast::{Argument, Call, Expr, Expression, ListItem},
     engine::{ArgType, StateWorkingSet},
@@ -75,7 +75,7 @@ impl<'a> ArgValueCompletion<'a> {
             dynamic_completion_call,
             &self.arg_type,
             #[expect(deprecated, reason = "internal usage")]
-            crate::::_protocol::engine::ExperimentalMarker,
+            crate::console_protocol::engine::ExperimentalMarker,
         );
 
         match completion_result {
@@ -190,7 +190,7 @@ impl<'a> ArgValueCompletion<'a> {
         working_set: &'set StateWorkingSet,
         module_name: &[u8],
         span: Span,
-    ) -> Option<(crate::::_protocol::ModuleId, Option<StateWorkingSet<'set>>)> {
+    ) -> Option<(crate::console_protocol::ModuleId, Option<StateWorkingSet<'set>>)> {
         if let Some(module_id) = working_set.find_module(module_name) {
             return Some((module_id, None));
         }

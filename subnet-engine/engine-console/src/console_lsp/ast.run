@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_lsp/ast.rs lives here as .run only (own
 paragraph end
 code start
 file: ast.rs
-use crate::_lsp::Id;
-use crate::_lsp::_protocol::{
+use crate::console_lsp::Id;
+use crate::console_protocol::{
     DeclId, ModuleId, Span,
     ast::{Argument, Block, Call, Expr, Expression, ListItem, PathMember, Traverse},
     engine::StateWorkingSet,

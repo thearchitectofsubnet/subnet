@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/interleave.rs lives her
 paragraph end
 code start
 file: interleave.rs
-use crate::_command::_engine::{ClosureEvalOnce, command_prelude::*};
-use crate::_command::_protocol::{engine::Closure, shell_error::io::IoError};
+use crate::console_engine::{ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::{engine::Closure, shell_error::io::IoError};
 use std::{sync::mpsc, thread};
 
 #[derive(Clone)]

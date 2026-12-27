@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/shell_cli/completions/dotnu_completions.rs live
 paragraph end
 code start
 file: dotnu_completions.rs
-use crate::::completions::{
+use crate::shell_cli::completions::{
     Completer, Context, Fetched, SemanticSuggestion, completion_common::FileSuggestion,
     completion_options::NuMatcher, to_reedline_span,
 };
 use _path::expand_tilde;
-use crate::::_protocol::{SuggestionKind, engine::VirtualPath};
+use crate::console_protocol::{SuggestionKind, engine::VirtualPath};
 use reedline::Suggestion;
 use std::collections::{HashMap, HashSet};
 

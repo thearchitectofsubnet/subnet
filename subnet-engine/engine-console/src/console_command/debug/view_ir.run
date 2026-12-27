@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/debug/view_ir.rs lives here as 
 paragraph end
 code start
 file: view_ir.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_protocol::{BlockId, DeclId};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{BlockId, DeclId};
 
 #[derive(Clone)]
 pub struct ViewIr;

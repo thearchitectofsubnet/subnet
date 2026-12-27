@@ -9,29 +9,29 @@ code start
 file: mod.rs
 //! Interface used by the engine to communicate with the plugin.
 
-use crate::_plugin_engine::_plugin_core::{
+use crate::console_plugin_core::{
     Interface, InterfaceManager, PipelineDataWriter, PluginRead, PluginWrite, StreamManager,
     StreamManagerHandle,
     util::{Waitable, WaitableMut, with_custom_values_in},
 };
-use crate::_plugin_engine::_plugin_protocol::{
+use crate::console_plugin_protocol::{
     CallInfo, CustomValueOp, EngineCall, EngineCallId, EngineCallResponse, EvaluatedCall,
     GetCompletionInfo, Ordering, PluginCall, PluginCallId, PluginCallResponse, PluginCustomValue,
     PluginInput, PluginOption, PluginOutput, ProtocolInfo, StreamId, StreamMessage,
 };
-use crate::_plugin_engine::_protocol::{
+use crate::console_protocol::{
     CustomValue, DynamicSuggestion, IntoSpanned, PipelineData, PluginMetadata, PluginSignature,
     ShellError, SignalAction, Signals, Span, Spanned, Value, ast::Operator, casing::Casing,
     engine::Sequence, shell_error::generic::GenericError,
 };
-use crate::_plugin_engine::_utils::SharedCow;
+use crate::console_utils::SharedCow;
 use std::{
     collections::{BTreeMap, btree_map},
     path::Path,
     sync::{Arc, OnceLock, mpsc},
 };
 
-use crate::_plugin_engine::{
+use crate::console_plugin_engine::{
     PluginCustomValueWithSource, PluginExecutionContext, PluginGc, PluginSource,
     process::PluginProcess,
 };

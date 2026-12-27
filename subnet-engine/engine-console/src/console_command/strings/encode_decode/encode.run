@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/strings/encode_decode/encode.rs
 paragraph end
 code start
 file: encode.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct Encode;
@@ -29,7 +29,7 @@ impl Command for Encode {
         vec!["text", "encoding", "decoding"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("encode")
             .input_output_types(vec![(Type::String, Type::Binary)])
             .required("encoding", SyntaxShape::String, "The text encoding to use.")

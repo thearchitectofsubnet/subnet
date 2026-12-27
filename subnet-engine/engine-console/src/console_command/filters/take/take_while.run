@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/take/take_while.rs live
 paragraph end
 code start
 file: take_while.rs
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::{engine::Closure, test_table, test_value};
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::{engine::Closure, test_table, test_value};
 
 #[derive(Clone)]
 pub struct TakeWhile;

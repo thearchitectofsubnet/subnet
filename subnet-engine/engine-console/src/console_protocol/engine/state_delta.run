@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/state_delta.rs lives he
 paragraph end
 code start
 file: state_delta.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     Module, Span, TypeAlias,
     ast::Block,
     engine::{
@@ -18,7 +18,7 @@ use crate::_protocol::{
 use std::sync::Arc;
 
 #[cfg(feature = "_protocol__plugin")]
-use crate::_protocol::{PluginRegistryItem, RegisteredPlugin};
+use crate::console_protocol::{PluginRegistryItem, RegisteredPlugin};
 
 /// A delta (or change set) between the current global state and a possible future global state. Deltas
 /// can be applied to the global state to update it to contain both previous state and the state held

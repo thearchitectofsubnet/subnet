@@ -9,8 +9,8 @@ code start
 file: encoding.rs
 use chardetng::EncodingDetector;
 use encoding_rs::Encoding;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_protocol::{ShellError, Span, Spanned, Value};
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{ShellError, Span, Spanned, Value};
 
 pub fn detect_encoding_name(
     _head: Span,

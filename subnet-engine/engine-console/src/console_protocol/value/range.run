@@ -9,14 +9,14 @@ code start
 file: range.rs
 //! A Range is an iterator over integers or floats.
 
-use crate::_protocol::{ShellError, Signals, Span, Value, ast::RangeInclusion};
+use crate::console_protocol::{ShellError, Signals, Span, Value, ast::RangeInclusion};
 use core::ops::Bound;
 use serde::{Deserialize, Serialize};
 use std::{cmp::Ordering, fmt::Display, str::FromStr};
 use winnow::Parser;
 
 mod int_range {
-    use crate::_protocol::{FromValue, ShellError, Signals, Span, Value, ast::RangeInclusion};
+    use crate::console_protocol::{FromValue, ShellError, Signals, Span, Value, ast::RangeInclusion};
     use serde::{Deserialize, Serialize};
     use std::{
         cmp::Ordering,
@@ -326,8 +326,8 @@ mod int_range {
 }
 
 mod float_range {
-    use crate::_protocol::{IntRange, Range, ShellError, Signals, Span, Value, ast::RangeInclusion, hash_f64};
-    use crate::_protocol::_utils::ObviousFloat;
+    use crate::console_protocol::{IntRange, Range, ShellError, Signals, Span, Value, ast::RangeInclusion, hash_f64};
+    use crate::console_utils::ObviousFloat;
     use serde::{Deserialize, Serialize};
     use std::{
         cmp::Ordering,

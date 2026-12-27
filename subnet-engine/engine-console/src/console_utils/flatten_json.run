@@ -14,28 +14,28 @@ use serde_json::{Map, Value as SerdeValue, json};
 /// ```
 /// use _utils;
 ///
-/// let flattener = crate::_utils::_utils::JsonFlattener { ..Default::default() };
+/// let flattener = crate::console_utils::JsonFlattener { ..Default::default() };
 /// ```
 pub struct JsonFlattener<'a> {
     /// Alternate separator used between keys when flattening
     /// # Examples
     /// ```
     /// use _utils;
-    /// let flattener = crate::_utils::_utils::JsonFlattener { separator: "_", ..Default::default()};
+    /// let flattener = crate::console_utils::JsonFlattener { separator: "_", ..Default::default()};
     /// ```
     pub separator: &'a str,
     /// Opinionated flattening format that places values in an array if the object is nested inside an array
     /// # Examples
     /// ```
     /// use _utils;
-    /// let flattener = crate::_utils::_utils::JsonFlattener { alt_array_flattening: true, ..Default::default()};
+    /// let flattener = crate::console_utils::JsonFlattener { alt_array_flattening: true, ..Default::default()};
     /// ```
     pub alt_array_flattening: bool,
     /// Completely flatten JSON and keep array structure in the key when flattening
     /// # Examples
     /// ```
     /// use _utils;
-    /// let flattener = crate::_utils::_utils::JsonFlattener { preserve_arrays: true, ..Default::default()};
+    /// let flattener = crate::console_utils::JsonFlattener { preserve_arrays: true, ..Default::default()};
     /// ```
     pub preserve_arrays: bool,
 }
@@ -56,7 +56,7 @@ impl Default for JsonFlattener<'_> {
 /// use _utils;
 /// use serde_json::json;
 ///
-/// let flattener = crate::_utils::_utils::JsonFlattener::new();
+/// let flattener = crate::console_utils::JsonFlattener::new();
 /// let example = json!({
 ///     "a": {
 ///         "b": "c"
@@ -71,7 +71,7 @@ impl JsonFlattener<'_> {
     /// ```
     /// use _utils;
     ///
-    /// let flattener = crate::_utils::_utils::JsonFlattener::new();
+    /// let flattener = crate::console_utils::JsonFlattener::new();
     /// ```
     pub fn new() -> Self {
         JsonFlattener {
@@ -90,7 +90,7 @@ impl JsonFlattener<'_> {
     /// use _utils;
     /// use serde_json::json;
     ///
-    /// let flattener = crate::_utils::_utils::JsonFlattener::new();
+    /// let flattener = crate::console_utils::JsonFlattener::new();
     /// let example = json!({
     ///     "name": "John Doe",
     ///     "age": 43,

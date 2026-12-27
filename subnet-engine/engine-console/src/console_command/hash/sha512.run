@@ -8,7 +8,7 @@ paragraph end
 code start
 file: sha512.rs
 use super::generic_digest::{GenericDigest, HashDigest};
-use crate::_command::_protocol::{Example, Span, Value};
+use crate::console_protocol::{Example, Span, Value};
 use sha2::Sha512;
 
 pub type HashSha512 = GenericDigest<Sha512>;

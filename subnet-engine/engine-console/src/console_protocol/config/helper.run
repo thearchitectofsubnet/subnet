@@ -8,7 +8,7 @@ paragraph end
 code start
 file: helper.rs
 use super::error::ConfigErrors;
-use crate::_protocol::{Record, ShellError, Span, Type, Value};
+use crate::console_protocol::{Record, ShellError, Span, Type, Value};
 use std::{
     borrow::Borrow,
     collections::HashMap,

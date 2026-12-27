@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/remote_control.rs lives her
 paragraph end
 code start
 file: remote_control.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::{prototypes::BinaryRequirement, remote_control::CableEntry},
     screen::{
         colors::{Colorscheme, GeneralColorscheme},
@@ -161,9 +161,9 @@ fn draw_requirements_block(
                 format!("{} ", &requirement.bin_name),
                 Style::default()
                     .fg(if requirement.is_met() {
-                        crate::::config::themes::role_text()
+                        crate::fuzzy_finder::config::themes::role_text()
                     } else {
-                        crate::::config::themes::role_error()
+                        crate::fuzzy_finder::config::themes::role_error()
                     })
                     .bold()
                     .italic(),
@@ -183,12 +183,12 @@ fn draw_requirements_block(
             {
                 title.push(Span::styled(
                     "[OK] ",
-                    Style::default().fg(crate::::config::themes::role_text()),
+                    Style::default().fg(crate::fuzzy_finder::config::themes::role_text()),
                 ));
             } else {
                 title.push(Span::styled(
                     "[MISSING] ",
-                    Style::default().fg(crate::::config::themes::role_error()),
+                    Style::default().fg(crate::fuzzy_finder::config::themes::role_error()),
                 ));
             }
             title

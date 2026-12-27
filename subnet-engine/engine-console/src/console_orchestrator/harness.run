@@ -24,9 +24,9 @@ use std::process::{Command, Stdio};
 
 use runfile::data::json::{json_object, JsonNumber, JsonValue};
 
-use crate::::backend;
-use crate::::error::{Error, Result};
-use crate::::store::Store;
+use crate::console_orchestrator::backend;
+use crate::console_orchestrator::error::{Error, Result};
+use crate::console_orchestrator::store::Store;
 
 /// The record kind of one finished harness turn.
 pub const TURN: &str = "turn";
@@ -71,7 +71,7 @@ pub fn run(
     name: &str,
     prompt: &str,
 ) -> Result<(String, Turn)> {
-    if let Some(reason) = crate::::kill::is_set(root) {
+    if let Some(reason) = crate::console_orchestrator::kill::is_set(root) {
         return Err(Error::new(
             "orchestrator.stopped",
             format!("the kill switch is set: {reason}"),
@@ -116,7 +116,7 @@ pub fn run(
     };
     let key = (store.all(TURN).len() + 1).to_string();
     store.put(TURN, &key, turn.json())?;
-    crate::::audit::append(store, "harness", name, &format!("turn {key} exit {}", turn.exit))?;
+    crate::console_orchestrator::audit::append(store, "harness", name, &format!("turn {key} exit {}", turn.exit))?;
     Ok((key, turn))
 }
 
@@ -143,10 +143,10 @@ fn string(value: &str) -> JsonValue {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::::store::FileStore;
+    use crate::console_orchestrator::store::FileStore;
 
     fn temp_root() -> std::path::PathBuf {
-        let root = crate::::store::temp_root("harness");
+        let root = crate::console_orchestrator::store::temp_root("harness");
         std::fs::create_dir_all(&root).unwrap();
         root
     }

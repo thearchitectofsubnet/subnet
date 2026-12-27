@@ -11,12 +11,12 @@ file: parse_shape_specs.rs
 
 use std::borrow::Cow;
 
-use crate::_parser::{TokenContents, lex::lex_signature, parser::parse_value};
-use crate::_parser::_protocol::{
+use crate::console_parser::{TokenContents, lex::lex_signature, parser::parse_value};
+use crate::console_protocol::{
     CollectionColumns, Completion, IntoSpanned, ParseError, ShellError, Span, Spanned, SyntaxShape,
     Type, Value, engine::StateWorkingSet, eval_const::eval_constant,
 };
-use crate::_parser::_utils::NuCow;
+use crate::console_utils::NuCow;
 
 /// The words [`parse_shape_name`] reads as built-in types, which a type alias can't be named.
 pub const BUILTIN_TYPE_NAMES: &[&[u8]] = &[

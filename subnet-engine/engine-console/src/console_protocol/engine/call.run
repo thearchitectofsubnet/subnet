@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/call.rs lives here as .
 paragraph end
 code start
 file: call.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     DeclId, FromValue, ShellError, Span, Value,
     ast::{self, Expression},
     ir,

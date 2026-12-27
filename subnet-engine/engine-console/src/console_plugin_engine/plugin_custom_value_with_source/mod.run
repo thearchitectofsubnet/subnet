@@ -9,15 +9,15 @@ code start
 file: mod.rs
 use std::{cmp::Ordering, path::Path, sync::Arc};
 
-use crate::_plugin_engine::_plugin_core::util::with_custom_values_in;
-use crate::_plugin_engine::_plugin_protocol::PluginCustomValue;
-use crate::_plugin_engine::_protocol::{
+use crate::console_plugin_core::util::with_custom_values_in;
+use crate::console_plugin_protocol::PluginCustomValue;
+use crate::console_protocol::{
     CustomValue, IntoSpanned, ShellError, Span, Spanned, Value, ast::Operator, casing::Casing,
     shell_error::generic::GenericError,
 };
 use serde::Serialize;
 
-use crate::_plugin_engine::{PluginInterface, PluginSource};
+use crate::console_plugin_engine::{PluginInterface, PluginSource};
 
 
 /// Wraps a [`PluginCustomValue`] together with its [`PluginSource`], so that the [`CustomValue`]

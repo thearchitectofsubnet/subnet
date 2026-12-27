@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/console_protocol/collection_columns.rs lives he
 paragraph end
 code start
 file: collection_columns.rs
-use crate::_protocol::{CompareTypes, TypeRelation, TypeSet};
+use crate::console_protocol::{CompareTypes, TypeRelation, TypeSet};
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;
 
 #[allow(unused_imports)]
-use crate::_protocol::SyntaxShape;
+use crate::console_protocol::SyntaxShape;
 
 /// Very basic ordered mapping, essentially a list of pairs.
 ///
@@ -21,7 +21,7 @@ use crate::_protocol::SyntaxShape;
 ///
 /// Implements [`Display`] for `T: Display`:
 /// ```rust
-/// # use crate::_protocol::_protocol::{CollectionColumns, Type};
+/// # use crate::console_protocol::{CollectionColumns, Type};
 /// let cols = CollectionColumns::from(vec![
 ///     ("a".to_string(), 1),
 ///     ("b".to_string(), 2),
@@ -31,7 +31,7 @@ use crate::_protocol::SyntaxShape;
 ///
 /// Type widening (union) for [`Type`]:
 /// ```rust
-/// # use crate::_protocol::_protocol::{CollectionColumns, Type, TypeSet};
+/// # use crate::console_protocol::{CollectionColumns, Type, TypeSet};
 /// let foo = CollectionColumns::from(vec![
 ///     ("a".to_string(), Type::Int),
 ///     ("b".to_string(), Type::String),

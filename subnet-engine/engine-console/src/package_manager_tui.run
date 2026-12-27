@@ -1873,8 +1873,8 @@ pub fn run(args: Vec<String>) {
     // The phone's cargo speed settings are part of the machine setup: put
     // them back whenever they are missing, before anything builds. This is
     // the runpm binary the package installs; the library door in
-    // `crate::_tui::::entry::cli` is only reached by the `runpm` binary.
-    crate::_tui::::machine::cargo_config::ensure_cargo_config();
+    // `crate::package_manager::entry::cli` is only reached by the `runpm` binary.
+    crate::package_manager::machine::cargo_config::ensure_cargo_config();
     // Reached as ` pm ...`, anything that runs this executable again
     // (the dev build, a jobs worker) has to say `pm` again. The runpm wrapper
     // binary is already the package manager, so it needs no prefix.
@@ -1912,7 +1912,7 @@ pub fn run(args: Vec<String>) {
         return;
     }
     if !args.is_empty() && args[0] != "dev" && args[0] != "live" {
-        std::process::exit(crate::_tui::::entry::dispatch::run_cli(&args));
+        std::process::exit(crate::package_manager::entry::dispatch::run_cli(&args));
     }
     let mut app = App::new();
     let unset = std::env::var("CONSOLE_SOURCE_ROOT")

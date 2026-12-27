@@ -10,8 +10,8 @@ file: tab.rs
 use super::{
     WidgetKind, builder_io_types, children_from_values, common_flags, push_widget, with_app,
 };
-use crate::_tui::widgets::tab::TabWidget;
-use crate::_tui::_engine::command_prelude::*;
+use crate::package_manager::widgets::tab::TabWidget;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct TuiTab;

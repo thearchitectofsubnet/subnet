@@ -9,7 +9,7 @@ code start
 file: parse_literals.rs
 #![allow(clippy::byte_char_slices)]
 
-use crate::_parser::{
+use crate::console_parser::{
     Token, TokenContents,
     lex::{LexState, interp_subexpr_step},
     lex_once::{find_bracket_table, lex_n_tokens_in, lex_span},
@@ -21,17 +21,17 @@ use crate::_parser::{
 };
 use itertools::Itertools;
 use log::trace;
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     DidYouMean, FilesizeUnit, IntoSpanned, ParseError, Span, Spanned, SyntaxShape, Type, Unit,
     VarId, ast::*, casing::Casing, engine::StateWorkingSet,
 };
 use std::{borrow::Cow, num::IntErrorKind, sync::Arc};
 
-use crate::_parser::parse_expressions::{
+use crate::console_parser::parse_expressions::{
     parse_block_expression, parse_closure_expression, parse_match_block_expression, parse_record,
     parse_table_expression,
 };
-use crate::_parser::parse_signatures::parse_signature;
+use crate::console_parser::parse_signatures::parse_signature;
 
 pub fn parse_binary(working_set: &mut StateWorkingSet, span: Span) -> Expression {
     trace!("parsing: binary");
@@ -465,7 +465,7 @@ pub fn parse_range(working_set: &mut StateWorkingSet, span: Span) -> Option<Expr
         None
     } else {
         let from_span = Span::new(span.start, span.start + dotdot_pos[0]);
-        Some(crate::_parser::parser::parse_value(
+        Some(crate::console_parser::parser::parse_value(
             working_set,
             from_span,
             &SyntaxShape::Number,
@@ -477,7 +477,7 @@ pub fn parse_range(working_set: &mut StateWorkingSet, span: Span) -> Option<Expr
         None
     } else {
         let to_span = Span::new(range_op_span.end, span.end);
-        Some(crate::_parser::parser::parse_value(
+        Some(crate::console_parser::parser::parse_value(
             working_set,
             to_span,
             &SyntaxShape::Number,
@@ -497,7 +497,7 @@ pub fn parse_range(working_set: &mut StateWorkingSet, span: Span) -> Option<Expr
         let next_span = Span::new(next_op_span.end, range_op_span.start);
 
         (
-            Some(crate::_parser::parser::parse_value(
+            Some(crate::console_parser::parser::parse_value(
                 working_set,
                 next_span,
                 &SyntaxShape::Number,
@@ -946,30 +946,30 @@ pub fn parse_variable_expr(
     if contents == b"$nu" {
         return Expression::new(
             working_set,
-            Expr::Var(crate::_parser::_protocol::NU_VARIABLE_ID),
+            Expr::Var(crate::console_protocol::NU_VARIABLE_ID),
             span,
             Type::Any,
         );
     } else if contents == b"$in" {
         return Expression::new(
             working_set,
-            Expr::Var(crate::_parser::_protocol::IN_VARIABLE_ID),
+            Expr::Var(crate::console_protocol::IN_VARIABLE_ID),
             span,
             input_type.cloned().unwrap_or(Type::Any),
         );
     } else if contents == b"$env" {
         return Expression::new(
             working_set,
-            Expr::Var(crate::_parser::_protocol::ENV_VARIABLE_ID),
+            Expr::Var(crate::console_protocol::ENV_VARIABLE_ID),
             span,
             Type::Any,
         );
-    } else if contents.strip_prefix(b"$") == Some(crate::_parser::_protocol::LAST_RESULT_VAR_NAME.as_bytes()) {
+    } else if contents.strip_prefix(b"$") == Some(crate::console_protocol::LAST_RESULT_VAR_NAME.as_bytes()) {
         // Interactive last-result special (`LAST_VARIABLE_ID`). The name is reserved
         // (see `RESERVED_VARIABLE_NAMES`); rename site-wide via `LAST_RESULT_VAR_NAME`.
         return Expression::new(
             working_set,
-            Expr::Var(crate::_parser::_protocol::LAST_VARIABLE_ID),
+            Expr::Var(crate::console_protocol::LAST_VARIABLE_ID),
             span,
             Type::Any,
         );
@@ -1301,7 +1301,7 @@ pub fn parse_full_cell_path(
 
         let tail = parse_cell_path(working_set, tokens, expect_dot);
         let ty = if !tail.is_empty() {
-            if crate::_parser::_experimental::CELL_PATH_TYPES.get() {
+            if crate::console_experimental::CELL_PATH_TYPES.get() {
                 head.ty
                     .follow_cell_path(&tail)
                     .map(|ty| ty.into_owned())

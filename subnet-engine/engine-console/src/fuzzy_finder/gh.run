@@ -13,7 +13,7 @@ use std::path::Path;
 use tracing::debug;
 use ureq::{RequestBuilder, get, http::HeaderValue, typestate::WithoutBody};
 
-use crate::::{
+use crate::fuzzy_finder::{
     cable::{CABLE_DIR_NAME, CHANNEL_FILE_FORMAT},
     channels::prototypes::{BinaryRequirement, ChannelPrototype},
     config::get_config_dir,

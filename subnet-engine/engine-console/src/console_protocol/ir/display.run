@@ -8,7 +8,7 @@ paragraph end
 code start
 file: display.rs
 use super::{DataSlice, Instruction, IrBlock, Literal, RedirectMode};
-use crate::_protocol::{DeclId, VarId, ast::Pattern, engine::EngineState};
+use crate::console_protocol::{DeclId, VarId, ast::Pattern, engine::EngineState};
 use std::fmt::{self};
 
 pub struct FmtIrBlock<'a> {

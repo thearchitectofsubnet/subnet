@@ -9,8 +9,8 @@ code start
 file: value.rs
 use super::NuSpan;
 use anyhow::Result;
-use crate::_explore::_engine::get_columns;
-use crate::_explore::_protocol::{ByteStream, ListStream, PipelineData, PipelineMetadata, Value, record};
+use crate::console_engine::get_columns;
+use crate::console_protocol::{ByteStream, ListStream, PipelineData, PipelineMetadata, Value, record};
 use std::collections::HashMap;
 
 pub fn collect_pipeline(input: PipelineData) -> Result<(Vec<String>, Vec<Vec<Value>>)> {

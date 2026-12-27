@@ -9,7 +9,7 @@ code start
 file: state.rs
 use ratatui::text::Text;
 
-use crate::::previewer::Preview;
+use crate::fuzzy_finder::previewer::Preview;
 
 #[derive(Debug, Clone, Default)]
 pub struct PreviewState {

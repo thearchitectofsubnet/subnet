@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_command/math/median.rs lives here as .r
 paragraph end
 code start
 file: median.rs
-use crate::_command::math::{
+use crate::console_command::math::{
     avg::average,
     utils::{run_with_function_with_cell_paths, run_with_function_with_cell_paths_const},
 };
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use std::cmp::Ordering;
 
 #[derive(Clone)]
@@ -132,7 +132,7 @@ pub fn median(values: &[Value], span: Span, head: Span) -> Result<Value, ShellEr
             Value::Error { error, .. } => return Err(*error.clone()),
             other => {
                 return Err(ShellError::OnlySupportsThisInputType {
-                    exp_input_type: crate::_command::math::utils::NUMERIC_INPUT_TYPES.into(),
+                    exp_input_type: crate::console_command::math::utils::NUMERIC_INPUT_TYPES.into(),
                     wrong_type: other.get_type().to_string(),
                     dst_span: head,
                     src_span: other.span(),

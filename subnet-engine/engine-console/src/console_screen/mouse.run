@@ -14,8 +14,8 @@ file: mouse.rs
 //! second tap on the same box expands it. The router keeps only the press and
 //! the last tap; the app applies the [`MouseAction`] it returns.
 
-use crate::_screen::box_actions::{self, BoxAction, BoxHit};
-use crate::_screen::input_state::InputState;
+use crate::console_screen::box_actions::{self, BoxAction, BoxHit};
+use crate::console_screen::input_state::InputState;
 use crossterm::event::{MouseButton, MouseEvent, MouseEventKind};
 use std::time::{Duration, Instant};
 

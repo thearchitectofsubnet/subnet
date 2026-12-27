@@ -8,7 +8,7 @@ paragraph end
 code start
 file: error.rs
 use super::ConfigPath;
-use crate::_protocol::{Config, ConfigError, ConfigWarning, ShellError, ShellWarning, Span, Type, Value};
+use crate::console_protocol::{Config, ConfigError, ConfigWarning, ShellError, ShellWarning, Span, Type, Value};
 
 #[derive(Debug)]
 #[must_use]

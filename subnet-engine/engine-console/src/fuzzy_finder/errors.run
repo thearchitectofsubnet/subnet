@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/errors.rs lives here as .run only 
 paragraph end
 code start
 file: errors.rs
-use crate::::tui::{Tui, TuiMode};
+use crate::fuzzy_finder::tui::{Tui, TuiMode};
 use anyhow::Result;
 use std::panic;
 use tracing::error;

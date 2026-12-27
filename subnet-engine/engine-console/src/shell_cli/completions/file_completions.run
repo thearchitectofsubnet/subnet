@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/shell_cli/completions/file_completions.rs lives
 paragraph end
 code start
 file: file_completions.rs
-use crate::::completions::{Completer, Context, Fetched, completion_common::complete_paths};
+use crate::shell_cli::completions::{Completer, Context, Fetched, completion_common::complete_paths};
 
 pub struct FileCompletion;
 

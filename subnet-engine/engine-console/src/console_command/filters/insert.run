@@ -9,8 +9,8 @@ code start
 file: insert.rs
 use std::borrow::Cow;
 
-use crate::_command::_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
-use crate::_command::_protocol::ast::PathMember;
+use crate::console_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::ast::PathMember;
 
 #[derive(Clone)]
 pub struct Insert;

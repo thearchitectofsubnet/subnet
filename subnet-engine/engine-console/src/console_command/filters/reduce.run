@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/filters/reduce.rs lives here as
 paragraph end
 code start
 file: reduce.rs
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::engine::Closure;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::engine::Closure;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct Reduce;
@@ -117,7 +117,7 @@ impl Command for Reduce {
         if matches!(&input, PipelineData::Value(Value::Custom { val, .. }, _) if val.type_name() == "matrix")
         {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Unsupported type",
                     "Use `matrix reduce --fold <initial> { ... }`.",
                     call.head,

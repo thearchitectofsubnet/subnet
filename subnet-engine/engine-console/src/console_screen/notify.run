@@ -57,7 +57,7 @@ pub fn take_notice(notice: &mut String, age: &mut u32) {
     if notice.is_empty() {
         return;
     }
-    if notice.as_str() == crate::_screen::input_state::RUNNING_NOTICE {
+    if notice.as_str() == crate::console_screen::input_state::RUNNING_NOTICE {
         return;
     }
     notify("info", notice.as_str());
@@ -137,9 +137,9 @@ pub fn draw_notify(frame: &mut Frame, area: Rect) {
             height: h,
         };
         let color = if level == "error" {
-            crate::_screen::theme::error()
+            crate::console_screen::theme::error()
         } else {
-            crate::_screen::theme::text()
+            crate::console_screen::theme::text()
         };
         frame.render_widget(Clear, rect);
         frame.render_widget(

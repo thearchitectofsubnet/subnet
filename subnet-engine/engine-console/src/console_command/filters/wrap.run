@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/filters/wrap.rs lives here as .
 paragraph end
 code start
 file: wrap.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct Wrap;
@@ -21,7 +21,7 @@ impl Command for Wrap {
         "Wrap the value into a column."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("wrap")
             .input_output_types(vec![
                 (Type::List(Box::new(Type::Any)), Type::table()),

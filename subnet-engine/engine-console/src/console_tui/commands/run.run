@@ -8,10 +8,10 @@ paragraph end
 code start
 file: run.rs
 use super::{empty_tui, session_cwd, size_flag};
-use crate::_tui::app::TuiApp;
-use crate::_tui::runtime::{RunOptions, run};
-use crate::_tui::_engine::command_prelude::*;
-use crate::_tui::_protocol::engine::Closure;
+use crate::package_manager::app::TuiApp;
+use crate::package_manager::runtime::{RunOptions, run};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::Closure;
 use std::time::Duration;
 
 #[derive(Clone)]

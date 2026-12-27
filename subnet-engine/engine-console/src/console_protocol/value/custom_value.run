@@ -7,15 +7,15 @@ subnet-engine/engine-console/src/console_protocol/value/custom_value.rs lives he
 paragraph end
 code start
 file: custom_value.rs
-use crate::_protocol::ast::PathMember;
-use crate::_protocol::shell_error::generic::GenericError;
-use crate::_protocol::value::CellPathMutation;
-use crate::_protocol::{ShellError, Span, Spanned, Type, Value, ast::Operator, casing::Casing};
+use crate::console_protocol::ast::PathMember;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::value::CellPathMutation;
+use crate::console_protocol::{ShellError, Span, Spanned, Type, Value, ast::Operator, casing::Casing};
 use std::any::Any;
 use std::hash::Hasher;
 use std::{cmp::Ordering, fmt, path::Path};
 
-/// Trait definition for a custom [`Value`](crate::_protocol::Value) type
+/// Trait definition for a custom [`Value`](crate::console_protocol::Value) type
 #[typetag::serde(tag = "type")]
 pub trait CustomValue: fmt::Debug + Send + Sync + Any {
     /// Custom `Clone` implementation
@@ -129,8 +129,8 @@ pub trait CustomValue: fmt::Debug + Send + Sync + Any {
     /// The default hashes nothing more, which is always consistent but puts every value of the
     /// type in one bucket. Do not hash [`to_base_value`](Self::to_base_value): it is not an
     /// equality proxy, and for plugin values it panics or crosses into the plugin. Hash floats
-    /// with [`hash_f64`](crate::_protocol::hash_f64), and stop a collection after
-    /// [`HASH_ITEM_LIMIT`](crate::_protocol::HASH_ITEM_LIMIT) items.
+    /// with [`hash_f64`](crate::console_protocol::hash_f64), and stop a collection after
+    /// [`HASH_ITEM_LIMIT`](crate::console_protocol::HASH_ITEM_LIMIT) items.
     ///
     /// Plugin custom values keep the default. Their equality is decided by the plugin, and equal
     /// values need not serialize to the same bytes.

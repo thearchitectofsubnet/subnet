@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/sort_utils.rs lives here as .ru
 paragraph end
 code start
 file: sort_utils.rs
-use crate::_command::_engine::ClosureEval;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_protocol::{PipelineData, Record, ShellError, Span, Value, ast::CellPath};
-use crate::_command::_utils::IgnoreCaseExt;
+use crate::console_engine::ClosureEval;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{PipelineData, Record, ShellError, Span, Value, ast::CellPath};
+use crate::console_utils::IgnoreCaseExt;
 use std::cmp::Ordering;
 
 /// A specification of sort order for `sort_by`.

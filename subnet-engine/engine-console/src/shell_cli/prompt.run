@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/shell_cli/prompt.rs lives here as .run only (ow
 paragraph end
 code start
 file: prompt.rs
-use crate::::_protocol::engine::{PromptContents, PromptState};
+use crate::console_protocol::engine::{PromptContents, PromptState};
 #[cfg(windows)]
-use crate::::_utils::enable_vt_processing;
+use crate::console_utils::enable_vt_processing;
 use reedline::PromptHelixMode;
 use reedline::{
     DefaultPrompt, Prompt, PromptEditMode, PromptHistorySearch, PromptHistorySearchStatus,

@@ -9,7 +9,7 @@ code start
 file: app.rs
 use std::{thread::sleep, time::Duration};
 
-use crate::::{
+use crate::fuzzy_finder::{
     action::{Action, CUSTOM_ACTION_PREFIX},
     cable::Cable,
     channels::{

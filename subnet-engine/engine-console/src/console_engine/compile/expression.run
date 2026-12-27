@@ -12,7 +12,7 @@ use super::{
     compile_external_call, compile_load_env,
 };
 
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     ENV_VARIABLE_ID, IN_VARIABLE_ID, IntoSpanned, RegId, Value,
     ast::{CellPath, Expr, Expression, ListItem, Math, Operator, RecordItem, ValueWithUnit},
     engine::StateWorkingSet,

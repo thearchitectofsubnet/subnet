@@ -52,12 +52,12 @@ impl Args {
 }
 
 fn main() {
-    let args = crate::::::parse_args(Args::parse());
+    let args = crate::testbins::parse_args(Args::parse());
     if args.help {
         Args::help();
-        crate::::::exit_help();
+        crate::testbins::exit_help();
     }
 
-    crate::::::echo_env::<Stdout>(args.keys);
+    crate::testbins::echo_env::<Stdout>(args.keys);
 }
 code end

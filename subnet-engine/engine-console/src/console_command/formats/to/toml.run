@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/formats/to/toml.rs lives here a
 paragraph end
 code start
 file: toml.rs
-use crate::_command::formats::{preserve_toml_document, read_toml_source_from_metadata};
+use crate::console_command::formats::{preserve_toml_document, read_toml_source_from_metadata};
 use chrono::{DateTime, Datelike, FixedOffset, Timelike};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{PipelineMetadata, ast::PathMember};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{PipelineMetadata, ast::PathMember};
 
 #[derive(Clone)]
 pub struct ToToml;
@@ -57,7 +57,7 @@ impl Command for ToToml {
     }
 }
 
-// Helper method to recursively convert crate::_command::_protocol::Value -> toml::Value
+// Helper method to recursively convert crate::console_protocol::Value -> toml::Value
 // This shouldn't be called at the top-level
 pub(crate) fn shell_value_to_toml_value(
     engine_state: &EngineState,

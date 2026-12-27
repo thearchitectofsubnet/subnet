@@ -26,7 +26,7 @@ use commands::{ExpandCmd, HelpCmd, NuCmd, QuitCmd, TableCmd, TryCmd};
 pub use config::ExploreConfig;
 use crossterm::terminal::size;
 use shell_common::{collect_pipeline, has_simple_value};
-use crate::_explore::_protocol::{
+use crate::console_protocol::{
     PipelineData, Value,
     engine::{EngineState, Stack},
 };

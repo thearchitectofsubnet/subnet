@@ -8,7 +8,7 @@ paragraph end
 code start
 file: config.rs
 #![allow(unused_assignments)]
-use crate::_protocol::{ShellError, Span, Type};
+use crate::console_protocol::{ShellError, Span, Type};
 use miette::Diagnostic;
 use std::hash::Hash;
 use thiserror::Error;

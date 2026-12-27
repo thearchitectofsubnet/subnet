@@ -19,8 +19,8 @@ file: spend.rs
 
 use runfile::data::json::{json_object, JsonNumber, JsonValue};
 
-use crate::::error::{Error, Result};
-use crate::::store::Store;
+use crate::console_orchestrator::error::{Error, Result};
+use crate::console_orchestrator::store::Store;
 
 /// The record kind of one budget.
 pub const BUDGET: &str = "budget";
@@ -141,10 +141,10 @@ fn number(value: &JsonValue, name: &str) -> Option<u64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::::store::FileStore;
+    use crate::console_orchestrator::store::FileStore;
 
     fn temp_store() -> FileStore {
-        FileStore::open(crate::::store::temp_root("spend")).unwrap()
+        FileStore::open(crate::console_orchestrator::store::temp_root("spend")).unwrap()
     }
 
     #[test]

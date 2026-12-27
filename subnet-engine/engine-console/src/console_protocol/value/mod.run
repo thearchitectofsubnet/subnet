@@ -25,11 +25,11 @@ pub use filesize::*;
 pub use from_value::FromValue;
 pub use glob::*;
 pub use into_value::{IntoValue, TryIntoValue};
-pub use crate::_protocol::_utils::MultiLife;
+pub use crate::console_utils::MultiLife;
 pub use range::{FloatRange, IntRange, ParseRangeError, Range};
 pub use record::Record;
 
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, CompareTypes, Config, ShellError, Signals, Span, Type, TypeRelation,
     ast::{Bits, Boolean, CellPath, Comparison, Math, Operator, PathMember},
     did_you_mean,
@@ -37,7 +37,7 @@ use crate::_protocol::{
 };
 use chrono::{DateTime, Datelike, Duration, FixedOffset, Local, Locale, TimeZone, Utc};
 use chrono_humanize::HumanTime;
-use crate::_protocol::_utils::{ObviousFloat, SharedCow, contains_emoji, get_locale_from_env_vars};
+use crate::console_utils::{ObviousFloat, SharedCow, contains_emoji, get_locale_from_env_vars};
 pub use semver::Version as SemVerVersion;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -62,7 +62,7 @@ use std::{
 /// The `-` flag is used because it is not used by [`std::fmt`], unlike `+`.
 ///
 /// ```
-/// # use crate::_protocol::_protocol::Value;
+/// # use crate::console_protocol::Value;
 /// let value = Value::test_string("Ellie 🐘");
 ///
 /// // compact format
@@ -524,7 +524,7 @@ impl Value {
     /// - `Float`
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::Value;
+    /// # use crate::console_protocol::Value;
     /// for val in Value::test_values() {
     ///     assert_eq!(
     ///         matches!(val, Value::Float { .. } | Value::Int { .. }),
@@ -615,7 +615,7 @@ impl Value {
     /// - `Date`
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::Value;
+    /// # use crate::console_protocol::Value;
     /// for val in Value::test_values() {
     ///     assert_eq!(
     ///         matches!(
@@ -671,7 +671,7 @@ impl Value {
     /// - `Date`
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::Value;
+    /// # use crate::console_protocol::Value;
     /// for val in Value::test_values() {
     ///     assert_eq!(
     ///         matches!(
@@ -704,7 +704,7 @@ impl Value {
     /// - `Date`
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::Value;
+    /// # use crate::console_protocol::Value;
     /// for val in Value::test_values() {
     ///     assert_eq!(
     ///         matches!(
@@ -846,7 +846,7 @@ impl Value {
     /// - `String`
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::Value;
+    /// # use crate::console_protocol::Value;
     /// for val in Value::test_values() {
     ///     assert_eq!(
     ///         matches!(val, Value::Binary { .. } | Value::String { .. }),
@@ -869,7 +869,7 @@ impl Value {
     /// - `String`
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::Value;
+    /// # use crate::console_protocol::Value;
     /// for val in Value::test_values() {
     ///     assert_eq!(
     ///         matches!(val, Value::Binary { .. } | Value::String { .. }),
@@ -1254,7 +1254,7 @@ impl Value {
     /// Should only be called when the value being accessed is a list of records,
     /// and the first path member is a string.
     pub fn try_put_int_path_member_on_top(cell_paths: &[PathMember]) -> Option<Vec<PathMember>> {
-        if !crate::_protocol::_experimental::REORDER_CELL_PATHS.get() {
+        if !crate::console_experimental::REORDER_CELL_PATHS.get() {
             return None;
         }
         let idx = cell_paths
@@ -1277,7 +1277,7 @@ impl Value {
         let mut store: Value = Value::test_nothing();
         let mut current: MultiLife<'out, '_, Value> = MultiLife::Out(self);
 
-        let reorder_cell_paths = crate::_protocol::_experimental::REORDER_CELL_PATHS.get();
+        let reorder_cell_paths = crate::console_experimental::REORDER_CELL_PATHS.get();
 
         let mut members: Vec<_> = if reorder_cell_paths {
             cell_path.iter().map(Some).collect()
@@ -2232,7 +2232,7 @@ impl CompareTypes<Type> for Value {
     /// Lists of mixed records where some column is present in all record is a subtype of `table<column>`.
     /// For example, `[{a: 1, b: 2}, {a: 1}]` is a subtype of `table<a: int>` (but not `table<a: int, b: int>`).
     ///
-    /// See also: [`PipelineData::is_subtype_of`](crate::_protocol::PipelineData::is_subtype_of)
+    /// See also: [`PipelineData::is_subtype_of`](crate::console_protocol::PipelineData::is_subtype_of)
     // This is identical to this method's default implementation. Written here to attach doccomment.
     fn is_subtype_of(&self, other: &Type) -> bool {
         matches!(
@@ -2905,7 +2905,7 @@ impl Value {
     ///
     /// ```compile_fail,E0277
     /// fn requires_eq<T: Eq>() {}
-    /// requires_eq::<crate::_protocol::_protocol::Value>();
+    /// requires_eq::<crate::console_protocol::Value>();
     /// ```
     pub fn strict_eq(&self, other: &Value) -> bool {
         match (self, other) {

@@ -8,11 +8,11 @@ paragraph end
 code start
 file: app.rs
 //! Pipeline value that carries a TUI definition between `tui` commands.
-use crate::_tui::stream::Feed;
-use crate::_tui::widget::{TYPE_NAME, Widget, WidgetKind};
-use crate::_tui::_protocol::engine::Closure;
-use crate::_tui::_protocol::shell_error::generic::GenericError;
-use crate::_tui::_protocol::{
+use crate::package_manager::stream::Feed;
+use crate::package_manager::widget::{TYPE_NAME, Widget, WidgetKind};
+use crate::console_protocol::engine::Closure;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_protocol::{
     CustomValue, IntoPipelineData, IntoValue, ListStream, PipelineData, Record, ShellError,
     Signals, Span, Type, Value,
 };
@@ -263,7 +263,7 @@ impl TuiApp {
     }
 
     /// Rows a stream keeps before the oldest are dropped (see
-    /// [`crate::_tui::stream::trim_front`]): 100k, or more when a log keeps more
+    /// [`crate::package_manager::stream::trim_front`]): 100k, or more when a log keeps more
     /// lines (`--max-lines`). A finite stream up to this size is shown in
     /// full.
     pub fn stream_row_cap(&self) -> usize {
@@ -453,7 +453,7 @@ impl CustomValue for TuiApp {
         column_name: String,
         path_span: Span,
         optional: bool,
-        _casing: crate::_tui::_protocol::casing::Casing,
+        _casing: crate::console_protocol::casing::Casing,
     ) -> Result<Value, ShellError> {
         let base = self.to_base_value(self_span)?;
         match base

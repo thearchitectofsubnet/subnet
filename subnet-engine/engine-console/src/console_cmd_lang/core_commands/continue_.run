@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/continue_.rs liv
 paragraph end
 code start
 file: continue_.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
-use crate::_cmd_lang::_protocol::engine::CommandType;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::CommandType;
 
 #[derive(Clone)]
 pub struct Continue;
@@ -22,7 +22,7 @@ impl Command for Continue {
         "Continue a loop from the next iteration."
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("continue")
             .input_output_types(vec![(Type::Nothing, Type::Nothing)])
             .category(Category::Core)

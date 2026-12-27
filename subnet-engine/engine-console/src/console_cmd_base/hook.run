@@ -8,9 +8,9 @@ paragraph end
 code start
 file: hook.rs
 use miette::Result;
-use crate::_cmd_base::_engine::{eval_block, eval_block_with_early_return, redirect_env};
-use crate::_cmd_base::_parser::parse;
-use crate::_cmd_base::_protocol::{
+use crate::console_engine::{eval_block, eval_block_with_early_return, redirect_env};
+use crate::console_parser::parse;
+use crate::console_protocol::{
     PipelineData, PositionalArg, ShellError, Span, Type, Value, VarId,
     debugger::WithoutDebug,
     engine::{Closure, EngineState, EnvName, Stack, StateWorkingSet},

@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/matrix/scale.rs lives here as .
 paragraph end
 code start
 file: scale.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::matrix::value::value_to_f64;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_command::matrix::value::value_to_f64;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixScale;
@@ -53,7 +53,7 @@ impl Command for MatrixScale {
         let matrix = MatrixValue::from_value(&input.into_value(head)?)?;
 
         let factor = value_to_f64(&scalar, head).map_err(|_| {
-            ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+            ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                 "Invalid argument",
                 "expected a number",
                 head,

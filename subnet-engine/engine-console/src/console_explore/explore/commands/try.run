@@ -10,7 +10,7 @@ file: try.rs
 use super::super::views::{TryView, ViewConfig};
 use super::ViewCommand;
 use anyhow::Result;
-use crate::_explore::_protocol::{
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };

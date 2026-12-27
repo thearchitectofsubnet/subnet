@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/errors/shell_error/eval_block_
 paragraph end
 code start
 file: eval_block_with_input.rs
-use crate::_protocol::{ShellError, Span};
+use crate::console_protocol::{ShellError, Span};
 use miette::{Diagnostic, LabeledSpan, Severity, SourceSpan};
 use std::{
     error::Error as StdError,
@@ -47,7 +47,7 @@ impl EvalBlockWithInputError {
     pub const SOURCE_VALUE: &'static str = "source value";
 
     /// Label for a call that a failing stream passed through, the same text
-    /// [`ChainedError`](crate::_protocol::ChainedError) uses for a backtrace frame.
+    /// [`ChainedError`](crate::console_protocol::ChainedError) uses for a backtrace frame.
     pub const CALLER: &'static str = "error happened when running this";
 
     /// Wraps `error` with a `label` at `span`.

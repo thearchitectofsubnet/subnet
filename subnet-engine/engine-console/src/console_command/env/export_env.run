@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/env/export_env.rs lives here as
 paragraph end
 code start
 file: export_env.rs
-use crate::_command::_engine::{command_prelude::*, get_eval_block, redirect_env};
-use crate::_command::_protocol::engine::{Closure, CommandType};
+use crate::console_engine::{command_prelude::*, get_eval_block, redirect_env};
+use crate::console_protocol::engine::{Closure, CommandType};
 
 #[derive(Clone)]
 pub struct ExportEnv;

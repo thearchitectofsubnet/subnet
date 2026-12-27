@@ -10,7 +10,7 @@ file: mod.rs
 use super::pager::{Pager, Transition};
 use super::views::ViewConfig;
 use anyhow::Result;
-use crate::_explore::_protocol::{
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };

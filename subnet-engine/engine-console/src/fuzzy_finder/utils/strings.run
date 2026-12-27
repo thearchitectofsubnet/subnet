@@ -11,7 +11,7 @@ use std::borrow::Cow;
 
 use lazy_regex::{Lazy, Regex, regex};
 
-use crate::::screen::result_item::ResultItem;
+use crate::fuzzy_finder::screen::result_item::ResultItem;
 
 /// Returns the index of the next character boundary in the given string.
 ///
@@ -20,7 +20,7 @@ use crate::::screen::result_item::ResultItem;
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::next_char_boundary;
+/// use crate::fuzzy_finder::utils::strings::next_char_boundary;
 ///
 /// let s = "Hello, World!";
 /// assert_eq!(next_char_boundary(s, 0), 0);
@@ -54,7 +54,7 @@ pub fn next_char_boundary(s: &str, start: usize) -> usize {
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::prev_char_boundary;
+/// use crate::fuzzy_finder::utils::strings::prev_char_boundary;
 ///
 /// let s = "Hello, World!";
 /// assert_eq!(prev_char_boundary(s, 0), 0);
@@ -81,7 +81,7 @@ pub fn prev_char_boundary(s: &str, start: usize) -> usize {
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::slice_at_char_boundaries;
+/// use crate::fuzzy_finder::utils::strings::slice_at_char_boundaries;
 ///
 /// let s = "Hello, World!";
 /// assert_eq!(slice_at_char_boundaries(s, 0, 0), "");
@@ -115,7 +115,7 @@ pub fn slice_at_char_boundaries(
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::slice_up_to_char_boundary;
+/// use crate::fuzzy_finder::utils::strings::slice_up_to_char_boundary;
 ///
 /// let s = "Hello, World!";
 /// assert_eq!(slice_up_to_char_boundary(s, 0), "");
@@ -138,7 +138,7 @@ pub fn slice_up_to_char_boundary(s: &str, byte_index: usize) -> &str {
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::try_parse_utf8_char;
+/// use crate::fuzzy_finder::utils::strings::try_parse_utf8_char;
 ///
 /// let input = b"Hello, World!";
 /// let (chr, n) = try_parse_utf8_char(input).unwrap();
@@ -370,7 +370,7 @@ fn is_emoji(ch: char) -> bool {
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::{replace_non_printable_bulk, ReplaceNonPrintableConfig};
+/// use crate::fuzzy_finder::utils::strings::{replace_non_printable_bulk, ReplaceNonPrintableConfig};
 ///
 /// let input = "Hello, World!";
 /// let (output, offsets) = replace_non_printable_bulk(input, &ReplaceNonPrintableConfig::default());
@@ -534,7 +534,7 @@ pub const PRINTABLE_ASCII_THRESHOLD: f32 = 0.7;
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::proportion_of_printable_ascii_characters;
+/// use crate::fuzzy_finder::utils::strings::proportion_of_printable_ascii_characters;
 ///
 /// let buffer = b"Hello, World!";
 /// let proportion = proportion_of_printable_ascii_characters(buffer);
@@ -567,7 +567,7 @@ const MAX_LINE_LENGTH: usize = 300;
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::preprocess_line;
+/// use crate::fuzzy_finder::utils::strings::preprocess_line;
 ///
 /// let line = "Hello, World!";
 /// let (processed, offsets) = preprocess_line(line);
@@ -604,8 +604,8 @@ pub fn preprocess_line(line: &str) -> (Cow<'_, str>, Vec<i16>) {
 ///
 /// # Examples
 /// ```ignore
-/// use crate::::::channels::entry::Entry;
-/// use crate::::::utils::strings::make_result_item_printable;
+/// use crate::fuzzy_finder::channels::entry::Entry;
+/// use crate::fuzzy_finder::utils::strings::make_result_item_printable;
 ///
 /// let entry = Entry::new("Hello, World!".to_string()).with_match_indices(&[0, 7]);
 /// let (printable, match_indices) = make_result_item_printable(&entry);
@@ -692,7 +692,7 @@ pub fn make_result_item_printable(
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::strings::shrink_with_ellipsis;
+/// use crate::fuzzy_finder::utils::strings::shrink_with_ellipsis;
 ///
 /// let s = "Hello, World!";
 /// assert_eq!(shrink_with_ellipsis(s, 13), "Hello, World!");
@@ -716,7 +716,7 @@ pub static CMD_RE: &Lazy<Regex> = regex!(r"\{(\d+)\}");
 ///
 /// # Example
 /// ```
-/// use crate::::::utils::strings::format_string;
+/// use crate::fuzzy_finder::utils::strings::format_string;
 ///
 /// let template = "cat {} {1}";
 /// let source = "foo:bar:baz";

@@ -10,8 +10,8 @@ file: breakpoints.rs
 //! Breakpoint handlers: setBreakpoints, setExceptionBreakpoints, exceptionInfo.
 
 use super::Session;
-use crate::_dap::dap::protocol::Request;
-use crate::_dap::dap::types::{
+use crate::console_dap::dap::protocol::Request;
+use crate::console_dap::dap::types::{
     Breakpoint, BreakpointLocation, BreakpointLocationsArgs, BreakpointLocationsResponse,
     ExceptionInfoResponse, SetBreakpointsArgs, SetBreakpointsResponse,
 };
@@ -65,7 +65,7 @@ impl Session {
                 }
                 map.insert(
                     pos,
-                    crate::_dap::state::Breakpoint {
+                    crate::console_dap::state::Breakpoint {
                         id,
                         verified: ok,
                         condition: bp.condition.clone(),

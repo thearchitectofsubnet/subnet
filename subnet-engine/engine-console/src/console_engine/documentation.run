@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_engine/documentation.rs lives here as .
 paragraph end
 code start
 file: documentation.rs
-use crate::_engine::eval_ir_call;
+use crate::console_engine::eval_ir_call;
 use fancy_regex::{Captures, Regex};
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     Alias, Category, Config, IntoPipelineData, PipelineData, PositionalArg, Signature, Span,
     SyntaxShape, Value,
     ast::Expr,
@@ -17,7 +17,7 @@ use crate::_engine::_protocol::{
     engine::{Command, EngineState, Stack},
     ir, record,
 };
-use crate::_engine::_utils::terminal_size;
+use crate::console_utils::terminal_size;
 use std::{
     borrow::Cow,
     collections::HashSet,
@@ -92,7 +92,7 @@ pub fn get_full_help(
     };
 
     let mut final_help = if !_config.use_ansi_coloring.get(engine_state) {
-        crate::_engine::_utils::strip_ansi_string_likely(long_desc)
+        crate::console_utils::strip_ansi_string_likely(long_desc)
     } else {
         long_desc
     };
@@ -809,7 +809,7 @@ pub enum FormatterValue<'a> {
 }
 
 fn write_flag_to_long_desc<F>(
-    flag: &crate::_engine::_protocol::Flag,
+    flag: &crate::console_protocol::Flag,
     long_desc: &mut String,
     help_subcolor_one: &str,
     help_subcolor_two: &str,

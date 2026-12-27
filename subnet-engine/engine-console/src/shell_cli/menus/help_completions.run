@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/shell_cli/menus/help_completions.rs lives here 
 paragraph end
 code start
 file: help_completions.rs
-use crate::::_engine::documentation::{FormatterValue, HelpStyle, get_flags_section};
-use crate::::_protocol::{Config, Span, engine::EngineState, levenshtein_distance};
-use crate::::_utils::IgnoreCaseExt;
+use crate::console_engine::documentation::{FormatterValue, HelpStyle, get_flags_section};
+use crate::console_protocol::{Config, Span, engine::EngineState, levenshtein_distance};
+use crate::console_utils::IgnoreCaseExt;
 use reedline::{Completer, CompletionResult, Suggestion};
 use std::{fmt::Write, sync::Arc};
 

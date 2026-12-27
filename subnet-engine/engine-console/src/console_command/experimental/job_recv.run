@@ -12,11 +12,11 @@ use std::{
     time::Duration,
 };
 
-use crate::_command::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     Signals,
     engine::{FilterTag, Mailbox},
 };
@@ -52,7 +52,7 @@ in no particular order, regardless of the specified timeout parameter.
 "#
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("job recv")
             .category(Category::Experimental)
             .named("tag", SyntaxShape::Int, "A tag for the message.", None)

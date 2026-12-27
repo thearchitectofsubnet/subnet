@@ -19,9 +19,9 @@ file: install-command.rs
 
 use std::path::Path;
 
-use crate::::errors::error_type::{raise_state_error, ErrorKind, StateError};
-use crate::::install::local_perform::local_perform;
-use crate::::spec::plan::{list_to_plan, Action};
+use crate::package_manager::errors::error_type::{raise_state_error, ErrorKind, StateError};
+use crate::package_manager::install::local_perform::local_perform;
+use crate::package_manager::spec::plan::{list_to_plan, Action};
 
 /// Any action -> bool, the four placement actions `local_perform` owns.
 pub fn is_install_action(action: &Action) -> bool {
@@ -47,7 +47,7 @@ pub fn install_actions(actions: Vec<Action>, prefix: &Path) -> Result<(), StateE
         }
     }
 
-    let plan = crate::::install::local_perform::Plan {
+    let plan = crate::package_manager::install::local_perform::Plan {
         actions: actions.iter().map(Into::into).collect(),
     };
     local_perform(&plan, Some(prefix), None, None).map_err(Into::into)

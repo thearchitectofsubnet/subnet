@@ -89,20 +89,20 @@ impl Args {
 }
 
 fn main() {
-    let args = crate::::::parse_args(Args::parse());
+    let args = crate::testbins::parse_args(Args::parse());
     if args.help {
         Args::help();
-        crate::::::exit_help();
+        crate::testbins::exit_help();
     }
 
     match args.mixed_type {
         MixedType::OutErr => {
-            crate::::::echo_one_env::<Stdout>(&args.first_key);
-            crate::::::echo_one_env::<Stderr>(&args.second_key);
+            crate::testbins::echo_one_env::<Stdout>(&args.first_key);
+            crate::testbins::echo_one_env::<Stderr>(&args.second_key);
         }
         MixedType::ErrOut => {
-            crate::::::echo_one_env::<Stderr>(&args.first_key);
-            crate::::::echo_one_env::<Stdout>(&args.second_key);
+            crate::testbins::echo_one_env::<Stderr>(&args.first_key);
+            crate::testbins::echo_one_env::<Stdout>(&args.second_key);
         }
     }
 }

@@ -14,7 +14,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use crate::_protocol::{
+use crate::console_protocol::{
     CompileError, Config, ErrorStyle, ParseError, ParseWarning, ShellError, ShellWarning,
     ShortReportHandler,
     engine::{EngineState, Stack, StateWorkingSet},
@@ -204,7 +204,7 @@ fn report_error(
     // reset vt processing, aka ansi because illbehaved externals can break it
     #[cfg(windows)]
     {
-        let _ = crate::_protocol::_utils::enable_vt_processing();
+        let _ = crate::console_utils::enable_vt_processing();
     }
 }
 
@@ -228,7 +228,7 @@ fn report_warning(
     // reset vt processing, aka ansi because illbehaved externals can break it
     #[cfg(windows)]
     {
-        let _ = crate::_protocol::_utils::enable_vt_processing();
+        let _ = crate::console_utils::enable_vt_processing();
     }
 }
 

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_screen/bar_view.rs lives here as .run o
 paragraph end
 code start
 file: bar_view.rs
-use crate::_screen::input_state::{InputState, Mode};
+use crate::console_screen::input_state::{InputState, Mode};
 use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::Style;
@@ -59,12 +59,12 @@ fn directory_name() -> String {
 fn bar_rows(state: &InputState, width: usize) -> Vec<String> {
     let mut model = bar_model(state);
     model.count = 1;
-    model.bar_rows(crate::_screen::keymap::shared(), width)
+    model.bar_rows(crate::console_screen::keymap::shared(), width)
 }
 
 /// The bar model for the current input state.
-pub fn bar_model(state: &InputState) -> crate::_screen::bar_model::BarModel {
-    let mut model = crate::_screen::bar_model::BarModel::new();
+pub fn bar_model(state: &InputState) -> crate::console_screen::bar_model::BarModel {
+    let mut model = crate::console_screen::bar_model::BarModel::new();
     model.layer = String::from(state.layer_name());
     model.pending = state.key.pending.clone();
     model.menu_pinned = state.menu_pinned || state.key.pinned;
@@ -74,8 +74,8 @@ pub fn bar_model(state: &InputState) -> crate::_screen::bar_model::BarModel {
 }
 
 /// Draw a composed bar plan: top and bottom rows, left and right strips.
-pub fn draw_bar_plan(frame: &mut Frame, plan: &crate::_screen::bar_model::BarPlan, area: Rect) {
-    frame.render_widget(crate::_screen::bar_model::BarWidget { plan }, area);
+pub fn draw_bar_plan(frame: &mut Frame, plan: &crate::console_screen::bar_model::BarPlan, area: Rect) {
+    frame.render_widget(crate::console_screen::bar_model::BarWidget { plan }, area);
 }
 
 pub fn flow_rows(state: &InputState, width: usize) -> Vec<String> {
@@ -131,7 +131,7 @@ pub fn bar_lines(state: &InputState, width: usize, height: u16, reserved: u16) -
         bar[0] = format!("├{}┤", middle);
     }
     tabs.extend(bar);
-    let mut top = crate::_screen::status_bar::status_lines(width, available.saturating_sub(tabs.len()));
+    let mut top = crate::console_screen::status_bar::status_lines(width, available.saturating_sub(tabs.len()));
     top.extend(tabs);
     let tabs = top;
     tabs
@@ -147,11 +147,11 @@ pub fn draw_bar(frame: &mut Frame, lines: &[String], full: Rect, inner_height: u
         width: full.width,
         height: lines.len() as u16,
     };
-    let plan = crate::_screen::bar_model::BarPlan {
+    let plan = crate::console_screen::bar_model::BarPlan {
         bottom: lines.to_vec(),
         ..Default::default()
     };
-    frame.render_widget(crate::_screen::bar_model::BarWidget { plan: &plan }, rect);
+    frame.render_widget(crate::console_screen::bar_model::BarWidget { plan: &plan }, rect);
 }
 
 /// The keys menu as an overlay box just above the input box.
@@ -163,14 +163,14 @@ pub fn draw_menu(frame: &mut Frame, state: &InputState, area: Rect, input: Rect)
     if width < 24 {
         return;
     }
-    let mut data = crate::_screen::menu_shell::shell_menu(
-        crate::_screen::keymap::shared(),
+    let mut data = crate::console_screen::menu_shell::shell_menu(
+        crate::console_screen::keymap::shared(),
         state.layer_name(),
         &state.key.pending,
         width,
     );
     data.pinned = state.menu_pinned || state.key.pinned;
-    let lines = crate::_screen::menu::menu_text(&data);
+    let lines = crate::console_screen::menu::menu_text(&data);
     if lines.is_empty() {
         return;
     }
@@ -183,7 +183,7 @@ pub fn draw_menu(frame: &mut Frame, state: &InputState, area: Rect, input: Rect)
         height,
     };
     frame.render_widget(
-        crate::_screen::menu::MenuWidget {
+        crate::console_screen::menu::MenuWidget {
             data: &data,
             scroll: state.menu_scroll,
         },
@@ -192,11 +192,11 @@ pub fn draw_menu(frame: &mut Frame, state: &InputState, area: Rect, input: Rect)
 }
 
 /// The bar's name prompt as an overlay box just above the input box.
-pub fn draw_prompt(frame: &mut Frame, bar: &crate::_screen::bar_model::BarModel, area: Rect, input: Rect) {
+pub fn draw_prompt(frame: &mut Frame, bar: &crate::console_screen::bar_model::BarModel, area: Rect, input: Rect) {
     if bar.prompt.is_none() || input.height == 0 || input.y <= area.y {
         return;
     }
-    let rows = bar.bar_rows(crate::_screen::keymap::shared(), area.width as usize);
+    let rows = bar.bar_rows(crate::console_screen::keymap::shared(), area.width as usize);
     if rows.is_empty() {
         return;
     }
@@ -213,7 +213,7 @@ pub fn draw_prompt(frame: &mut Frame, bar: &crate::_screen::bar_model::BarModel,
     };
     frame.render_widget(Clear, rect);
     frame.render_widget(
-        Paragraph::new(rows[..shown].join("\n")).style(Style::default().fg(crate::_screen::theme::text())),
+        Paragraph::new(rows[..shown].join("\n")).style(Style::default().fg(crate::console_screen::theme::text())),
         rect,
     );
 }
@@ -258,12 +258,12 @@ pub fn draw_full_input(frame: &mut Frame, state: &InputState, area: Rect) {
     }
     let last_width = rows.last().map(|row| row.chars().count()).unwrap_or(0);
     let last_row = rows.len().saturating_sub(1) as u16;
-    let frame_box = crate::_screen::box_frame::BoxFrame {
+    let frame_box = crate::console_screen::box_frame::BoxFrame {
         title: String::from("full input  esc visual  f closes"),
         rows,
     };
     frame.render_widget(Clear, area);
-    let white = Style::default().fg(crate::_screen::theme::text());
+    let white = Style::default().fg(crate::console_screen::theme::text());
     frame.render_widget(frame_box.view(white), area);
     let x = (area.x + 2 + last_width as u16).min(area.x + area.width - 2);
     let y = (area.y + 1 + last_row).min(area.y + area.height - 2);
@@ -271,7 +271,7 @@ pub fn draw_full_input(frame: &mut Frame, state: &InputState, area: Rect) {
 }
 fn context_box(width: usize) -> Vec<String> {
     let inner = width.saturating_sub(4).max(1);
-    let lines = crate::_screen::context_bar::rows(inner);
+    let lines = crate::console_screen::context_bar::rows(inner);
     if lines.is_empty() {
         return Vec::new();
     }
@@ -284,7 +284,7 @@ fn context_box(width: usize) -> Vec<String> {
 }
 
 fn context_rows(width: usize) -> Vec<String> {
-    let git = crate::_screen::splash_bar::git_text(width.saturating_sub(4));
+    let git = crate::console_screen::splash_bar::git_text(width.saturating_sub(4));
     let mut ctx = context_box(width);
     if git.is_empty() {
         return ctx;
@@ -304,7 +304,7 @@ fn context_rows(width: usize) -> Vec<String> {
 }
 
 pub fn home_rows(width: usize) -> Vec<String> {
-    let lines = crate::_screen::splash_bar::home_text(width.saturating_sub(4));
+    let lines = crate::console_screen::splash_bar::home_text(width.saturating_sub(4));
     if lines.is_empty() {
         return Vec::new();
     }
@@ -329,19 +329,19 @@ fn tab_rows(width: usize) -> Vec<String> {
 }
 
 pub fn draw_splash(frame: &mut Frame, state: &InputState, area: Rect) {
-    if !crate::_screen::splash_bar::overlay_open() {
-        crate::_screen::splash_bar::set_offset(0);
+    if !crate::console_screen::splash_bar::overlay_open() {
+        crate::console_screen::splash_bar::set_offset(0);
         return;
     }
     if state.mode != Mode::Visual {
-        crate::_screen::splash_bar::close_all();
+        crate::console_screen::splash_bar::close_all();
         return;
     }
     let width = area.width as usize;
     if width < 24 || area.height < 4 {
         return;
     }
-    let shown = crate::_screen::splash_bar::overlay(width.saturating_sub(4));
+    let shown = crate::console_screen::splash_bar::overlay(width.saturating_sub(4));
     let (name, mut lines) = match shown {
         Some(x) => x,
         None => return,
@@ -351,15 +351,15 @@ pub fn draw_splash(frame: &mut Frame, state: &InputState, area: Rect) {
     }
     let keep = area.height as usize - 2;
     let max = lines.len().saturating_sub(keep);
-    let off = crate::_screen::splash_bar::offset().min(max);
-    crate::_screen::splash_bar::set_offset(off);
+    let off = crate::console_screen::splash_bar::offset().min(max);
+    crate::console_screen::splash_bar::set_offset(off);
     let rows: Vec<String> = lines.into_iter().skip(off).take(keep).collect();
-    let frame_box = crate::_screen::box_frame::BoxFrame {
+    let frame_box = crate::console_screen::box_frame::BoxFrame {
         title: format!("{}  up down scroll  j k close", name),
         rows,
     };
     frame.render_widget(Clear, area);
-    let white = Style::default().fg(crate::_screen::theme::text());
+    let white = Style::default().fg(crate::console_screen::theme::text());
     frame.render_widget(frame_box.view(white), area);
 }
 
@@ -372,8 +372,8 @@ pub fn scroll_box(delta: isize) {
 }
 
 pub fn scroll_any(delta: isize) {
-    if crate::_screen::splash_bar::overlay_open() {
-        crate::_screen::splash_bar::scroll(delta);
+    if crate::console_screen::splash_bar::overlay_open() {
+        crate::console_screen::splash_bar::scroll(delta);
     } else {
         scroll_box(delta);
     }

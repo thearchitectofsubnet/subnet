@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/formats/to/md.rs lives here as 
 paragraph end
 code start
 file: md.rs
-use crate::_command::_cmd_base::formats::to::delimited::merge_descriptors;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Config, ast::PathMember};
+use crate::console_command::_cmd_base::formats::to::delimited::merge_descriptors;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Config, ast::PathMember};
 use std::collections::HashSet;
 
 #[derive(Clone)]
@@ -53,7 +53,7 @@ struct ToMdOptions {
 const SPECIAL_MARKDOWN_HEADERS: &[&str] = &["h1", "h2", "h3", "blockquote"];
 
 /// Check if a record represents a special markdown element (h1, h2, h3, blockquote)
-fn is_special_markdown_record(record: &crate::_command::_protocol::Record) -> bool {
+fn is_special_markdown_record(record: &crate::console_protocol::Record) -> bool {
     record.len() == 1
         && record.get_index(0).is_some_and(|(header, _)| {
             SPECIAL_MARKDOWN_HEADERS.contains(&header.to_ascii_lowercase().as_str())

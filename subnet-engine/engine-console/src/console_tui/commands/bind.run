@@ -8,10 +8,10 @@ paragraph end
 code start
 file: bind.rs
 use super::{builder_io_types, with_app};
-use crate::_tui::app::Bind;
-use crate::_tui::keys::chord_from_value;
-use crate::_tui::_engine::command_prelude::*;
-use crate::_tui::_protocol::engine::Closure;
+use crate::package_manager::app::Bind;
+use crate::package_manager::keys::chord_from_value;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone)]
 pub struct TuiBind;

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/semver/range.rs lives here as .
 paragraph end
 code start
 file: range.rs
-use crate::_command::_protocol::{ShellError, Span, Value};
+use crate::console_protocol::{ShellError, Span, Value};
 use serde::{Deserialize, Serialize};
 use std::any::Any;
 use std::cmp::Ordering;
@@ -19,7 +19,7 @@ pub struct SemverRangeValue {
 }
 
 #[typetag::serde]
-impl crate::_command::_protocol::CustomValue for SemverRangeValue {
+impl crate::console_protocol::CustomValue for SemverRangeValue {
     fn clone_value(&self, span: Span) -> Value {
         Value::custom(Box::new(self.clone()), span)
     }

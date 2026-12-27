@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/fuzzy_finder/channels/prototypes.rs lives here 
 paragraph end
 code start
 file: prototypes.rs
-use crate::::cli::parse_source_entry_delimiter;
-use crate::::config::ui::InputBarConfig;
-use crate::::utils::shell::Shell;
-use crate::::utils::strings::SPACE;
-use crate::::{
+use crate::fuzzy_finder::cli::parse_source_entry_delimiter;
+use crate::fuzzy_finder::config::ui::InputBarConfig;
+use crate::fuzzy_finder::utils::shell::Shell;
+use crate::fuzzy_finder::utils::strings::SPACE;
+use crate::fuzzy_finder::{
     config::{Keybindings, ui},
     event::Key,
     screen::layout::Orientation,
@@ -507,8 +507,8 @@ pub struct UiSpec {
 
 pub const DEFAULT_PROTOTYPE_NAME: &str = "files";
 
-impl From<&crate::::config::UiConfig> for UiSpec {
-    fn from(config: &crate::::config::UiConfig) -> Self {
+impl From<&crate::fuzzy_finder::config::UiConfig> for UiSpec {
+    fn from(config: &crate::fuzzy_finder::config::UiConfig) -> Self {
         UiSpec {
             ui_scale: Some(config.ui_scale),
             orientation: Some(config.orientation),

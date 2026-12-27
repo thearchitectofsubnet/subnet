@@ -12,7 +12,7 @@ file: profiler.rs
 //! Profiler implements the Debugger trait and can be used via the `debug profile` command for
 //! profiling Nushell code.
 
-use crate::_protocol::{
+use crate::console_protocol::{
     PipelineData, PipelineExecutionData, ShellError, Span, Value,
     ast::{Block, Expr, PipelineElement},
     debugger::Debugger,
@@ -21,7 +21,7 @@ use crate::_protocol::{
     record,
     shell_error::generic::GenericError,
 };
-use crate::_protocol::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use std::{
     borrow::{Borrow, Cow},
     io::BufRead,

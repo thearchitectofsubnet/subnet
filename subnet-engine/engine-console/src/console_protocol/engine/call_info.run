@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/call_info.rs lives here
 paragraph end
 code start
 file: call_info.rs
-use crate::_protocol::{Span, ast::Call};
+use crate::console_protocol::{Span, ast::Call};
 
 #[derive(Debug, Clone)]
 pub struct UnevaluatedCallInfo {

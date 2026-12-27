@@ -418,9 +418,9 @@ fn now_stamp() -> String {
     }
 }
 
-impl From<StateError> for crate::::errors::error_type::ExnFailState {
+impl From<StateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: StateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let kind = match error.kind {
             ErrorKind::Config => StateKind::Config,
             ErrorKind::Other => StateKind::Internal,

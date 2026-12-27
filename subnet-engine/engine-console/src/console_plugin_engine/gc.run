@@ -7,15 +7,15 @@ subnet-engine/engine-console/src/console_plugin_engine/gc.rs lives here as .run 
 paragraph end
 code start
 file: gc.rs
-use crate::_plugin_engine::PersistentPlugin;
-use crate::_plugin_engine::_protocol::{PluginGcConfig, RegisteredPlugin};
+use crate::console_plugin_engine::PersistentPlugin;
+use crate::console_protocol::{PluginGcConfig, RegisteredPlugin};
 use std::{
     sync::{Arc, Weak, mpsc},
     thread,
     time::Duration,
 };
 
-use crate::_plugin_engine::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 
 /// Plugin garbage collector
 ///

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/description.rs lives he
 paragraph end
 code start
 file: description.rs
-use crate::_protocol::{ModuleId, Span};
+use crate::console_protocol::{ModuleId, Span};
 use std::collections::HashMap;
 
 /// Organizes documentation comments for various primitives

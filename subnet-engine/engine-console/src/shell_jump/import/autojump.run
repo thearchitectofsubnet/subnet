@@ -15,8 +15,8 @@ use std::{env, str};
 
 use anyhow::{Context, Result, anyhow};
 
-use crate::::db::Dir;
-use crate::::import::{ImportError, Importer};
+use crate::shell_jump::db::Dir;
+use crate::shell_jump::import::{ImportError, Importer};
 
 #[derive(clap::Args, Clone, Debug)]
 pub(crate) struct Autojump {}

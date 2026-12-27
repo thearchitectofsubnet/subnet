@@ -496,7 +496,7 @@ async fn handle_end(
                     record::sync::sync(settings, &store, &history_store.encryption_key).await?;
                 Settings::save_sync_time().await?;
 
-                crate::::sync::build(settings, &store, db, Some(&downloaded)).await?;
+                crate::shell_history::sync::build(settings, &store, db, Some(&downloaded)).await?;
             } else {
                 debug!("running periodic background sync");
                 sync::sync(settings, false, db).await?;

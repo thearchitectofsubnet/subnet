@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/experimental/job_describe.rs li
 paragraph end
 code start
 file: job_describe.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::JobId;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::JobId;
 
 #[derive(Clone)]
 pub struct JobDescribe;
@@ -22,7 +22,7 @@ impl Command for JobDescribe {
         "Add a description to a background job."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("job describe")
             .category(Category::Experimental)
             .required("id", SyntaxShape::Int, "The id of the job to describe.")

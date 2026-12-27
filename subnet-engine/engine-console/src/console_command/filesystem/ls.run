@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/console_command/filesystem/ls.rs lives here as 
 paragraph end
 code start
 file: ls.rs
-use crate::_command::{DirBuilder, DirInfo, SeenSet};
+use crate::console_command::{DirBuilder, DirInfo, SeenSet};
 use chrono::{DateTime, Local, LocalResult, TimeZone, Utc};
-use crate::_command::_engine::{command_prelude::*, glob_from};
+use crate::console_engine::{command_prelude::*, glob_from};
 use _glob::MatchOptions;
 use _path::{expand_path_with, expand_to_real_path};
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     NuGlob, PipelineMetadata, Signals,
     shell_error::{self, generic::GenericError, io::IoError},
 };
@@ -164,7 +164,7 @@ impl Command for Ls {
         vec!["dir"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("ls")
             .input_output_types(vec![(Type::Nothing, Type::table())])
             // LsGlobPattern is similar to string, it won't auto-expand
@@ -796,7 +796,7 @@ pub(crate) fn dir_entry_dict(
 
         #[cfg(unix)]
         {
-            use crate::_command::_utils::filesystem::users;
+            use crate::console_utils::filesystem::users;
             use std::os::unix::fs::MetadataExt;
 
             let mode = md.permissions().mode();
@@ -958,7 +958,7 @@ fn unix_time_to_local_date_time(secs: i64) -> Option<DateTime<Local>> {
 mod windows_helper {
     use super::*;
 
-    use crate::_command::_protocol::shell_error;
+    use crate::console_protocol::shell_error;
     use std::os::windows::prelude::OsStrExt;
     use windows::Win32::Foundation::FILETIME;
     use windows::Win32::Storage::FileSystem::{

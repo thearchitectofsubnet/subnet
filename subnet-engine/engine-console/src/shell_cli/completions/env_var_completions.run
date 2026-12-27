@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/shell_cli/completions/env_var_completions.rs li
 paragraph end
 code start
 file: env_var_completions.rs
-use crate::::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
-use crate::::_protocol::SuggestionKind;
+use crate::shell_cli::completions::{Completer, Context, Fetched, SemanticSuggestion, to_reedline_span};
+use crate::console_protocol::SuggestionKind;
 use reedline::Suggestion;
 
 use super::completion_options::NuMatcher;
@@ -30,7 +30,7 @@ impl Completer for EnvVarCompletion {
                     description: None,
                     ..Suggestion::default()
                 },
-                kind: Some(SuggestionKind::Value(crate::::_protocol::Type::String)),
+                kind: Some(SuggestionKind::Value(crate::console_protocol::Type::String)),
             });
         }
 

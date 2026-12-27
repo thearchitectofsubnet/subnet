@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_system/linux.rs lives here as .run only
 paragraph end
 code start
 file: linux.rs
-use crate::_system::process::{ProcessInfo, command_line};
-use crate::_system::unix::UserNames;
+use crate::console_system::process::{ProcessInfo, command_line};
+use crate::console_system::unix::UserNames;
 use log::info;
-use crate::_system::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use procfs::process::{Process, Stat, Status};
 use procfs::{FromBufRead, ProcResult, WithCurrentSystemInfo};
 use std::io::Read;
@@ -94,7 +94,7 @@ fn read_status(proc: &Process) -> ProcResult<Status> {
 fn read_environ(proc: &Process) -> ProcResult<Vec<String>> {
     let mut buf = Vec::new();
     proc.open_relative("environ")?.read_to_end(&mut buf)?;
-    Ok(crate::_system::unix::split_nul(&buf))
+    Ok(crate::console_system::unix::split_nul(&buf))
 }
 
 /// Lists every process, measuring CPU usage over `interval`. When `long` is false, the details

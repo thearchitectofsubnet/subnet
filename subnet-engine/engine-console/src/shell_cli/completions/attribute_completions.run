@@ -8,8 +8,8 @@ paragraph end
 code start
 file: attribute_completions.rs
 use super::{SemanticSuggestion, completion_options::NuMatcher};
-use crate::::completions::{Completer, Context, Fetched, to_reedline_span};
-use crate::::_protocol::SuggestionKind;
+use crate::shell_cli::completions::{Completer, Context, Fetched, to_reedline_span};
+use crate::console_protocol::SuggestionKind;
 use reedline::Suggestion;
 
 pub struct AttributeCompletion;

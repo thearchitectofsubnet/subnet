@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_command/debug/view_source.rs lives here
 paragraph end
 code start
 file: view_source.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     Config, DeclId, PipelineMetadata, Span, VarId,
     ast::{Expr, Expression, Traverse},
     shell_error::generic::GenericError,
 };
-use crate::_command::_nuon::{ToNuonConfig, to_nuon};
+use crate::console_nuon::{ToNuonConfig, to_nuon};
 
 use std::collections::HashSet;
 use std::fmt::Write;
@@ -30,7 +30,7 @@ impl Command for ViewSource {
         "View a block, module, or a definition."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("view source")
             .input_output_types(vec![(Type::Nothing, Type::String)])
             .required("item", SyntaxShape::Any, "Name or block to view.")
@@ -131,7 +131,7 @@ and an explicit type annotation is lost. `$nu` and the record bound by
         match arg {
             Value::Int { val, .. } => {
                 if let Some(block) =
-                    engine_state.try_get_block(crate::_command::_protocol::BlockId::new(val as usize))
+                    engine_state.try_get_block(crate::console_protocol::BlockId::new(val as usize))
                 {
                     if let Some(span) = block.span {
                         let contents = engine_state.get_span_contents(span);
@@ -526,7 +526,7 @@ fn make_output(
     if let Some(span) = span_opt
         && let Some(fname) = file_for_span(engine_state, span)
     {
-        metadata.data_source = crate::_command::_protocol::DataSource::FilePath(std::path::PathBuf::from(fname));
+        metadata.data_source = crate::console_protocol::DataSource::FilePath(std::path::PathBuf::from(fname));
     }
 
     pd.set_metadata(Some(metadata))

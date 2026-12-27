@@ -10,7 +10,7 @@ file: quit.rs
 use super::super::pager::{Pager, Transition};
 use super::SimpleCommand;
 use anyhow::Result;
-use crate::_explore::_protocol::{
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };

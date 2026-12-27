@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/hjson/shell_value.rs lives here as .run only (o
 paragraph end
 code start
 file: shell_value.rs
-use crate::::_protocol::{
+use crate::console_protocol::{
     CustomValue, FromValue, IntoValue, Record, ShellError, Span, Type,
     engine::{Closure, EngineState},
 };
 
-use crate::::Value as JsonValue;
-use crate::::_protocol::Value as NuValue;
+use crate::hjson::Value as JsonValue;
+use crate::console_protocol::Value as NuValue;
 
 impl IntoValue for JsonValue {
     fn into_value(self, span: Span) -> NuValue {

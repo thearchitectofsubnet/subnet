@@ -13,7 +13,7 @@ mod query_db;
 mod schema;
 
 use into_sqlite::IntoSqliteDb;
-use crate::_command::_protocol::engine::StateWorkingSet;
+use crate::console_protocol::engine::StateWorkingSet;
 use query::Query;
 use query_db::QueryDb;
 use schema::SchemaDb;

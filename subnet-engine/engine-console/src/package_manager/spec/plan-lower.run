@@ -13,14 +13,14 @@ file: plan-lower.rs
 
 use std::collections::HashSet;
 
-use crate::::errors::error_type::{Category, StateError};
-use crate::::security::security::{install_mode_allowed, security_rule_id, RULE_INSTALL_MODE};
-use crate::::spec::plan_actions::{
+use crate::package_manager::errors::error_type::{Category, StateError};
+use crate::package_manager::security::security::{install_mode_allowed, security_rule_id, RULE_INSTALL_MODE};
+use crate::package_manager::spec::plan_actions::{
     Action, CheckAction, ClearIncompleteAction, ExportAction, ExtractAction, FetchAction,
     InstallFileAction, MarkIncompleteAction, PackagePlan, Plan, RemovePathAction, RunStepAction,
     SetCurrentAction, SymlinkAction, WriteFileAction,
 };
-use crate::::spec::spec::{BuildArg, BuildStep, InstallArg, InstallForm};
+use crate::package_manager::spec::spec::{BuildArg, BuildStep, InstallArg, InstallForm};
 
 // ---------------------------------------------------------------------------
 // Lowering (E-06: package plan -> actions in stage order)
@@ -277,7 +277,7 @@ pub fn lower_plans(
     let mut seen: HashSet<String> = HashSet::new();
     let mut out: Vec<Action> = Vec::new();
     for (i, pp) in pps.iter().enumerate() {
-        let identity = crate::::spec::plan_hash::package_plan_identity(pp);
+        let identity = crate::package_manager::spec::plan_hash::package_plan_identity(pp);
         if !seen.insert(identity) {
             continue;
         }

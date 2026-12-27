@@ -52,7 +52,7 @@ pub fn cli_main(mut args: Vec<std::ffi::OsString>) -> std::process::ExitCode {
     );
     argv.extend(args);
 
-    match crate::::cli_main::run(argv) {
+    match crate::fuzzy_finder::cli_main::run(argv) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("{error:?}");

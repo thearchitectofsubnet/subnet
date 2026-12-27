@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/package_manager_tui/mouse.rs lives here as .run
 paragraph end
 code start
 file: mouse.rs
-use crate::_tui::theme;
-use crate::_tui::App;
+use crate::package_manager::theme;
+use crate::package_manager::App;
 use ratatui::buffer::Buffer;
 use ratatui::crossterm::event::{
     KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEvent, MouseEventKind,
@@ -206,8 +206,8 @@ fn back(app: &mut App) -> bool {
     } else if !app.filter.is_empty() {
         app.filter.clear();
         app.sel = 0;
-    } else if app.screen != crate::_tui::Screen::Ecosystem {
-        app.goto(crate::_tui::Screen::Ecosystem);
+    } else if app.screen != crate::package_manager::Screen::Ecosystem {
+        app.goto(crate::package_manager::Screen::Ecosystem);
     }
     false
 }
@@ -274,7 +274,7 @@ fn click(app: &mut App, x: u16, y: u16) -> bool {
 }
 
 fn key(app: &mut App, code: KeyCode) -> bool {
-    crate::_tui::modes::handle(app, KeyEvent::new(code, KeyModifiers::NONE))
+    crate::package_manager::modes::handle(app, KeyEvent::new(code, KeyModifiers::NONE))
 }
 
 fn press(app: &mut App, b: Button) -> bool {
@@ -285,14 +285,14 @@ fn press(app: &mut App, b: Button) -> bool {
         }
         Button::Engine => {
             if app.open == 3 {
-                crate::_tui::views::toggle_engine(app);
+                crate::package_manager::views::toggle_engine(app);
             }
             false
         }
         Button::Install => key(app, KeyCode::Char('i')),
         Button::Live => key(app, KeyCode::Char('l')),
         Button::Update => {
-            if app.screen == crate::_tui::Screen::Builds {
+            if app.screen == crate::package_manager::Screen::Builds {
                 key(app, KeyCode::Char('u'))
             } else {
                 key(app, KeyCode::Char('a'))
@@ -334,14 +334,14 @@ fn wheel(app: &mut App, x: u16, y: u16, down: bool) {
             app.sel = step(app.sel, n, down);
         }
         ScrollArea::Journal => {
-            let n = crate::_tui::journal::visible(&app.entries).len();
+            let n = crate::package_manager::journal::visible(&app.entries).len();
             app.jsel = step(app.jsel, n, down);
         }
         ScrollArea::History => {
             let n = app.hist.len();
             app.jsel = step(app.jsel, n, down);
         }
-        ScrollArea::Definition => crate::_tui::defs::scroll(app, down),
+        ScrollArea::Definition => crate::package_manager::defs::scroll(app, down),
         ScrollArea::BuildLog | ScrollArea::Builds => {
             app.scroll = if down {
                 app.scroll.saturating_sub(PAGE)

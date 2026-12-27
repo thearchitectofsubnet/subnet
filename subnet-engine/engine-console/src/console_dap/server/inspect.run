@@ -11,13 +11,13 @@ file: inspect.rs
 //! threads, stackTrace, scopes, variables, evaluate.
 
 use super::{Session, THREAD_ID};
-use crate::_dap::dap::protocol::{DapWriter, Request};
-use crate::_dap::dap::types::{
+use crate::console_dap::dap::protocol::{DapWriter, Request};
+use crate::console_dap::dap::types::{
     EvaluateArgs, EvaluateResponse, Scope, ScopesResponse, StackFrame, StackTraceArgs,
     StackTraceResponse, Thread, ThreadsResponse, Variable, VariablesArgs, VariablesResponse,
 };
-use crate::_dap::state::{DebugState, PauseSnapshot};
-use crate::_dap::_protocol::Value;
+use crate::console_dap::state::{DebugState, PauseSnapshot};
+use crate::console_protocol::Value;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::RecvTimeoutError;
@@ -134,7 +134,7 @@ impl Session {
             .with_state_mut(|session| {
                 let snap = session.active_snapshot_mut();
                 // Lazy hydration: children appear on first expansion.
-                crate::_dap::variables::materialize_children(snap, args.variables_reference);
+                crate::console_dap::variables::materialize_children(snap, args.variables_reference);
                 snap.var_refs
                     .get(&args.variables_reference)
                     .map(|children| {
@@ -215,7 +215,7 @@ fn spawn_evaluate(seq: i64, cmd: String, expr: String, state: Arc<DebugState>, w
         let interrupt = Arc::new(AtomicBool::new(false));
         let (tx, rx) = std::sync::mpsc::channel();
         let worker = std::thread::Builder::new()
-            .stack_size(crate::_dap::engine::EVAL_STACK_SIZE)
+            .stack_size(crate::console_dap::engine::EVAL_STACK_SIZE)
             .spawn({
                 let (state, interrupt) = (state.clone(), interrupt.clone());
                 move || {
@@ -253,7 +253,7 @@ fn spawn_evaluate(seq: i64, cmd: String, expr: String, state: Arc<DebugState>, w
 fn respond_with_value(writer: &DapWriter, state: &DebugState, seq: i64, cmd: &str, v: Value) {
     let mut session = state.session_state.lock();
     let snap = session.active_snapshot_mut();
-    let idx = crate::_dap::variables::add_value(
+    let idx = crate::console_dap::variables::add_value(
         snap,
         "result".into(),
         &v,

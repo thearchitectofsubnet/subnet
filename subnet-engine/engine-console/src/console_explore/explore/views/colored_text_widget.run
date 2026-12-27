@@ -10,7 +10,7 @@ file: colored_text_widget.rs
 use std::borrow::Cow;
 
 use ansi_str::{AnsiStr, get_blocks};
-use crate::_explore::_table::{string_truncate, string_width};
+use crate::console_table::{string_truncate, string_width};
 use ratatui::{
     layout::Rect,
     style::{Color, Modifier, Style},

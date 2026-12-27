@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/platform/clip/get_config.rs liv
 paragraph end
 code start
 file: get_config.rs
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };

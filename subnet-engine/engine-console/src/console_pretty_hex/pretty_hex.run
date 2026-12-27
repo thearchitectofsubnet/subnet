@@ -166,11 +166,11 @@ pub struct HexStyles {
 impl Default for HexStyles {
     fn default() -> Self {
         Self {
-            null_char: Style::default().fg(crate::_pretty_hex::roles::dim()),
-            printable: Style::default().fg(crate::_pretty_hex::roles::text()).bold(),
-            whitespace: Style::default().fg(crate::_pretty_hex::roles::dim()).bold(),
-            ascii_other: Style::default().fg(crate::_pretty_hex::roles::text()).bold(),
-            non_ascii: Style::default().fg(crate::_pretty_hex::roles::err()).bold(),
+            null_char: Style::default().fg(crate::console_pretty_hex::roles::dim()),
+            printable: Style::default().fg(crate::console_pretty_hex::roles::text()).bold(),
+            whitespace: Style::default().fg(crate::console_pretty_hex::roles::dim()).bold(),
+            ascii_other: Style::default().fg(crate::console_pretty_hex::roles::text()).bold(),
+            non_ascii: Style::default().fg(crate::console_pretty_hex::roles::err()).bold(),
         }
     }
 }
@@ -227,7 +227,7 @@ where
 
     for (i, row) in lines.enumerate() {
         if cfg.width > 0 {
-            let style = Style::default().fg(crate::_pretty_hex::roles::text());
+            let style = Style::default().fg(crate::console_pretty_hex::roles::text());
             if use_color {
                 write!(
                     writer,

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_table/unstructured_table.rs lives here 
 paragraph end
 code start
 file: unstructured_table.rs
-use crate::_table::_color_config::StyleComputer;
-use crate::_table::_protocol::{Config, Record, Span, TableIndent, Value};
+use crate::console_color_config::StyleComputer;
+use crate::console_protocol::{Config, Record, Span, TableIndent, Value};
 
 use tabled::{
     grid::{
@@ -21,9 +21,9 @@ use tabled::{
     tables::{PoolTable, TableValue},
 };
 
-use crate::_table::{TableTheme, is_color_empty, string_width, string_wrap};
+use crate::console_table::{TableTheme, is_color_empty, string_width, string_wrap};
 
-/// UnstructuredTable has a recursive table representation of crate::_table::_protocol::Value.
+/// UnstructuredTable has a recursive table representation of crate::console_protocol::Value.
 ///
 /// Text is always left-aligned. [`UnstructuredTable::truncate`] fits the table to a width by
 /// wrapping text and dropping columns from the right, not by sizing columns.
@@ -420,7 +420,7 @@ fn build_map_from_record(vals: Vec<Value>, config: &Config) -> Node {
     Node::Table(columns.into_iter().map(Node::Column).collect())
 }
 
-fn get_as_record(val: Value) -> crate::_table::_utils::SharedCow<Record> {
+fn get_as_record(val: Value) -> crate::console_utils::SharedCow<Record> {
     match val {
         Value::Record { val, .. } => val,
         _ => unreachable!(),

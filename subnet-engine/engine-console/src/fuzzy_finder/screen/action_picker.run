@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/action_picker.rs lives here
 paragraph end
 code start
 file: action_picker.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::action_picker::ActionEntry,
     screen::{colors::Colorscheme, result_item},
     utils::input::Input,

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/formats/from/command.rs lives h
 paragraph end
 code start
 file: command.rs
-use crate::_command::_engine::{command_prelude::*, get_full_help};
+use crate::console_engine::{command_prelude::*, get_full_help};
 
 #[derive(Clone)]
 pub struct From;
@@ -21,7 +21,7 @@ impl Command for From {
         "Parse a string or binary data into structured data."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("from")
             .category(Category::Formats)
             .input_output_types(vec![(Type::Nothing, Type::String)])

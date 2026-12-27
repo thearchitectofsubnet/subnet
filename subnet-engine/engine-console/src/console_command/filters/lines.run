@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/lines.rs lives here as 
 paragraph end
 code start
 file: lines.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::Signals;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::Signals;
 
 #[derive(Clone)]
 pub struct Lines;
@@ -22,7 +22,7 @@ impl Command for Lines {
         "Converts input to lines."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("lines")
             .input_output_types(vec![(Type::Any, Type::List(Box::new(Type::String)))])
             .switch("skip-empty", "Skip empty lines.", Some('s'))

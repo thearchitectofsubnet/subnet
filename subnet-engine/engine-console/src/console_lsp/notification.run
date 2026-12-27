@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_lsp/notification.rs lives here as .run 
 paragraph end
 code start
 file: notification.rs
-use crate::_lsp::LanguageServer;
+use crate::console_lsp::LanguageServer;
 use lsp_types::{
     DidChangeTextDocumentParams, DidChangeWorkspaceFoldersParams, DidCloseTextDocumentParams,
     DidOpenTextDocumentParams, LogMessageParams, MessageType, ProgressParams, ProgressParamsValue,

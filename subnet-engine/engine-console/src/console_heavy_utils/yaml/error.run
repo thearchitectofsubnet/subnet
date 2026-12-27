@@ -9,14 +9,14 @@ code start
 file: error.rs
 use std::num::{ParseFloatError, ParseIntError};
 
-use crate::_heavy_utils::_protocol::{
+use crate::console_protocol::{
     ParseRangeError, ShellError, Span, Type, ast::ParseCellPathError,
     shell_error::generic::GenericError,
 };
-use crate::_heavy_utils::_utils::location::Location;
+use crate::console_utils::location::Location;
 use serde_saphyr::granit_parser::{Event, ScanError};
 
-use crate::_heavy_utils::yaml::KnownTag;
+use crate::console_heavy_utils::yaml::KnownTag;
 
 #[expect(
     private_interfaces,
@@ -588,7 +588,7 @@ impl From<SerializeError> for ShellError {
                     span,
                 )
                 .with_code("shell::yaml::serialize::closure_block_not_found")
-                .with_help(crate::_heavy_utils::_protocol::engine::MISSING_CLOSURE_BLOCK_HELP)
+                .with_help(crate::console_protocol::engine::MISSING_CLOSURE_BLOCK_HELP)
             }
             SerError::Message { msg } if msg == SerializeError::NON_ROUNDTRIPPABLE_ERROR => {
                 GenericError::new(

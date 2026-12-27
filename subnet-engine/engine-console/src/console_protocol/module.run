@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/console_protocol/module.rs lives here as .run o
 paragraph end
 code start
 file: module.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, DeclId, FileId, ModuleId, ParseError, Span, TypeAliasId, Value, VarId,
     ast::ImportPatternMember, engine::StateWorkingSet,
 };
 
-use crate::_protocol::parser_path::ParserPath;
+use crate::console_protocol::parser_path::ParserPath;
 use indexmap::IndexMap;
 
 pub struct ResolvedImportPattern {

@@ -37,7 +37,7 @@ where
     ///
     /// # Example
     /// ```
-    /// use crate::::::matcher::{Matcher};
+    /// use crate::fuzzy_finder::matcher::{Matcher};
     /// use nucleo::SortStrategy;
     ///
     /// let matcher = Matcher::new(SortStrategy::Score, 2);

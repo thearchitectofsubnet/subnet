@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/database/query_plan/mod.rs live
 paragraph end
 code start
 file: mod.rs
-use crate::_command::database::values::sqlite::SQLiteQueryBuilder;
-use crate::_command::_protocol::{PipelineData, ShellError, Span, Value};
+use crate::console_command::database::values::sqlite::SQLiteQueryBuilder;
+use crate::console_protocol::{PipelineData, ShellError, Span, Value};
 
 /// A lazy query plan that can be composed and executed by filter commands.
 ///

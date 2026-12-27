@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/shell_cli/completions/custom_completions/input.
 paragraph end
 code start
 file: input.rs
-use crate::::completions::{
+use crate::shell_cli::completions::{
     Context,
     completer::{CompletionContext, ResolvedCursor, is_flag_text},
     to_reedline_span,
 };
-use crate::::_parser::{FlatShape, flatten_expression};
-use crate::::_protocol::{Record, Signature, Span, SyntaxShape, Value, ast::Expr, record};
+use crate::console_parser::{FlatShape, flatten_expression};
+use crate::console_protocol::{Record, Signature, Span, SyntaxShape, Value, ast::Expr, record};
 
 /// A `{start, end}` record of byte offsets into the commandline.
 fn span_record(start: usize, end: usize, span: Span) -> Value {
@@ -396,8 +396,8 @@ impl PlaceCommand {
 
 /// One argument as zero to two shell words: flags stay whole (`--flag=value`) or
 /// split (`--flag value`); everything else is one word or skipped when empty.
-fn arg_pair(words: &Words, arg: &crate::::_protocol::ast::Argument) -> [Option<String>; 2] {
-    use crate::::_protocol::ast::Argument;
+fn arg_pair(words: &Words, arg: &crate::console_protocol::ast::Argument) -> [Option<String>; 2] {
+    use crate::console_protocol::ast::Argument;
     match arg {
         Argument::Positional(e) | Argument::Unknown(e) => [words.word(e.span), None],
         Argument::Spread(e) => [words.spread(e.span), None],
@@ -431,7 +431,7 @@ fn arg_pair(words: &Words, arg: &crate::::_protocol::ast::Argument) -> [Option<S
 /// in from an alias definition, and those are part of the argv too: `gco ma` is
 /// `git checkout ma` to a completer. `None` means an empty (synthetic) span.
 struct Words<'a> {
-    working_set: &'a crate::::_protocol::engine::StateWorkingSet<'a>,
+    working_set: &'a crate::console_protocol::engine::StateWorkingSet<'a>,
 }
 
 impl<'a> Words<'a> {
@@ -445,7 +445,7 @@ impl<'a> Words<'a> {
     /// declaration and spliced the definition's arguments in ahead of the typed ones,
     /// so the declared name plus every argument is the expansion: `ll x` is `ls -l x`.
     /// Nested aliases were flattened the same way when the definition was parsed.
-    fn call(&self, call: &crate::::_protocol::ast::Call) -> Vec<String> {
+    fn call(&self, call: &crate::console_protocol::ast::Call) -> Vec<String> {
         let head = self.working_set.get_decl(call.decl_id).name().to_string();
         std::iter::once(head)
             .chain(
@@ -462,10 +462,10 @@ impl<'a> Words<'a> {
     /// the sigil sits outside the head span.
     fn external(
         &self,
-        head: &crate::::_protocol::ast::Expression,
-        args: &[crate::::_protocol::ast::ExternalArgument],
+        head: &crate::console_protocol::ast::Expression,
+        args: &[crate::console_protocol::ast::ExternalArgument],
     ) -> Vec<String> {
-        use crate::::_protocol::ast::ExternalArgument;
+        use crate::console_protocol::ast::ExternalArgument;
         let head = match &head.expr {
             Expr::String(name) | Expr::GlobPattern(name, _) => Some(name.clone()),
             _ => self.word(head.span),

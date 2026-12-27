@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_engine/exit.rs lives here as .run only 
 paragraph end
 code start
 file: exit.rs
-use crate::_engine::_protocol::engine::{EngineState, Jobs};
-use crate::_engine::_protocol::{ShellWarning, report_shell_warning};
+use crate::console_protocol::engine::{EngineState, Jobs};
+use crate::console_protocol::{ShellWarning, report_shell_warning};
 use std::sync::{Mutex, PoisonError, atomic::Ordering};
 
 /// Exit the process or clean jobs if appropriate.

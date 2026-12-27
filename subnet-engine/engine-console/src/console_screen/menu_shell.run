@@ -14,8 +14,8 @@ file: menu_shell.rs
 //! bindings that only touch the shell: modes, scrolling, floats, apps and the
 //! boxes on screen.
 
-use crate::_screen::keymap::{Keymap, kname};
-use crate::_screen::menu::{self, MenuData, MenuEntry, MenuSection};
+use crate::console_screen::keymap::{Keymap, kname};
+use crate::console_screen::menu::{self, MenuData, MenuEntry, MenuSection};
 
 /// Layers the shell itself uses.
 pub const SHELL_LAYERS: [&str; 4] = ["visual", "write", "find", "ai"];
@@ -97,12 +97,12 @@ fn action_cells() -> Vec<String> {
 /// The first-class packages that ship a TUI, and the command that opens each.
 /// Show each launch shortcut beside its TUI package.
 fn package_cells() -> Vec<String> {
-    crate::_screen::command_runner::tui_packages()
+    crate::console_screen::command_runner::tui_packages()
         .into_iter()
         .map(|(name, command, sequence)| {
             let keys = sequence
                 .split_whitespace()
-                .map(crate::_screen::keymap::kname)
+                .map(crate::console_screen::keymap::kname)
                 .collect::<Vec<String>>()
                 .join(" ");
             format!("{} > {} ({})", keys, name, command)
@@ -216,7 +216,7 @@ pub fn shell_menu(keymap: &Keymap, layer: &str, pending: &[String], width: usize
             "keys after {}",
             pending
                 .iter()
-                .map(|key| crate::_screen::keymap::kname(key))
+                .map(|key| crate::console_screen::keymap::kname(key))
                 .collect::<Vec<String>>()
                 .join(" ")
         )
@@ -235,7 +235,7 @@ mod tests {
 
     #[test]
     fn the_picker_lists_the_commands_the_overlay_groups() {
-        let keymap = crate::_screen::keymap::shared();
+        let keymap = crate::console_screen::keymap::shared();
         let pending = vec![String::from("space")];
         let entries = shell_entries(keymap, "visual", &pending);
         assert!(entries.iter().any(|entry| entry.command == "float-toggle"));

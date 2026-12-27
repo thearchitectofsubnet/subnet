@@ -12,7 +12,7 @@ pub mod __private {
     /// Returns the module path without the leading crate segment.
     ///
     /// For example:
-    /// - `"crate::_utils::a::b"` -> `"a::b"`
+    /// - `"crate::console_utils::a::b"` -> `"a::b"`
     ///
     /// This looks for the first occurrence of `"::"` and returns everything after it.
     ///
@@ -39,7 +39,7 @@ pub mod __private {
             }
         }
 
-        panic!("expected a module path containing '::', like 'crate::_utils::module'");
+        panic!("expected a module path containing '::', like 'crate::console_utils::module'");
     }
 }
 
@@ -54,7 +54,7 @@ pub mod __private {
 #[macro_export]
 macro_rules! module_path_without_crate {
     () => {
-        const { $crate::_utils::module_path::__private::module_path_without_crate_impl(module_path!()) }
+        const { $crate::console_utils::module_path::__private::module_path_without_crate_impl(module_path!()) }
     };
 }
 

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_engine/compile/builder.rs lives here as
 paragraph end
 code start
 file: builder.rs
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     CompileError, IntoSpanned, RegId, Span, Spanned,
     ast::Pattern,
     ir::{DataSlice, Instruction, IrBlock, Literal, ScopeRegion},

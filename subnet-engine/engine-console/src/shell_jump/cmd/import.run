@@ -9,9 +9,9 @@ code start
 file: import.rs
 use anyhow::{Result, bail};
 
-use crate::::cmd::{Import, ImportFrom, Run};
-use crate::::db::Database;
-use crate::::import;
+use crate::shell_jump::cmd::{Import, ImportFrom, Run};
+use crate::shell_jump::db::Database;
+use crate::shell_jump::import;
 
 impl Run for Import {
     fn run(&self) -> Result<()> {

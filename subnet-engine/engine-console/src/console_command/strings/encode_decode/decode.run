@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/strings/encode_decode/decode.rs
 paragraph end
 code start
 file: decode.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use oem_cp::decode_string_complete_table;
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -56,7 +56,7 @@ impl Command for Decode {
         vec!["text", "encoding", "decoding"]
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("decode")
             .input_output_types(vec![(Type::Binary, Type::String)])
             .optional("encoding", SyntaxShape::String, "The text encoding to use.")

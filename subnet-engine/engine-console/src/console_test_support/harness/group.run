@@ -13,7 +13,7 @@ use kitest::{
     group::{SimpleGroupRunner, TestGroupOutcomes, TestGroupRunner, TestGrouper},
     test::TestMeta,
 };
-use crate::_test_support::_experimental::ExperimentalOption;
+use crate::console_experimental::ExperimentalOption;
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap},
     env,
@@ -23,13 +23,13 @@ use std::{
     sync::atomic::{AtomicBool, AtomicU64, Ordering},
 };
 
-use crate::_test_support::{
+use crate::console_test_support::{
     harness::{deps::Dependency, test::Extra},
     tester::PATH_ENV_AUTO_LOAD,
 };
 
 #[cfg(feature = "_test_support__plugin")]
-use crate::_test_support::{
+use crate::console_test_support::{
     harness::deps::PreloadedPlugin,
     tester::{PLUGIN_AUTO_LOAD, PluginAutoLoader},
 };
@@ -212,7 +212,7 @@ impl<'t> TestGroupRunner<'t, Extra, GroupKey, GroupCtx> for GroupRunner {
     {
         CURRENT_GROUP_KEY.store(key.0, Ordering::Relaxed);
 
-        crate::_test_support::_experimental::ALL
+        crate::console_experimental::ALL
             .iter()
             .for_each(|exp| unsafe { exp.unset() });
         if let Some(ctx) = ctx {

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/debug/view_span.rs lives here a
 paragraph end
 code start
 file: view_span.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{PipelineMetadata, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{PipelineMetadata, shell_error::generic::GenericError};
 
 #[derive(Clone)]
 pub struct ViewSpan;
@@ -26,7 +26,7 @@ impl Command for ViewSpan {
         "This command is meant for debugging purposes.\nIt allows you to view the contents of shell spans.\nOne way to get spans is to pipe something into 'debug --raw'.\nThen you can use the Span { start, end } values as the start and end values for this command."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("view span")
             .input_output_types(vec![(Type::Nothing, Type::String)])
             .required("start", SyntaxShape::Int, "Start of the span.")

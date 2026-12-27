@@ -26,16 +26,16 @@ use std::path::Path;
 use std::sync::mpsc::Receiver;
 use std::sync::{Condvar, Mutex};
 
-use crate::::errors::error_type::StateError;
-use crate::::git::vault::{
+use crate::package_manager::errors::error_type::StateError;
+use crate::package_manager::git::vault::{
     vault_add, vault_init, vault_list, vault_namespace, RunOptions, VaultAddOptions,
 };
-use crate::::install::activate::profile_held;
-use crate::::install::apply::{apply_plan, ApplyPlanOptions};
-use crate::::narration::narration::{skip, step, with_op};
-use crate::::spec::plan::{Action, Plan};
-use crate::::store::lockfile::LockEntry;
-use crate::::store::manifest::{manifest_read, ManifestEntry};
+use crate::package_manager::install::activate::profile_held;
+use crate::package_manager::install::apply::{apply_plan, ApplyPlanOptions};
+use crate::package_manager::narration::narration::{skip, step, with_op};
+use crate::package_manager::spec::plan::{Action, Plan};
+use crate::package_manager::store::lockfile::LockEntry;
+use crate::package_manager::store::manifest::{manifest_read, ManifestEntry};
 
 /// The status symbol carried by an update or fetch result.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -92,7 +92,7 @@ impl UpdateResult {
 pub type Writer = Option<(String, String)>;
 
 /// The cancellation event handed to apply_plan.
-pub type Cancel = Option<crate::::install::apply::Cancel>;
+pub type Cancel = Option<crate::package_manager::install::apply::Cancel>;
 
 /// path-string string string string -> result, fetch plus compare.
 /// Cancelled escapes; every other state failure becomes fetch-failed.

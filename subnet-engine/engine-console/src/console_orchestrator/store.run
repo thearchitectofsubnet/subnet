@@ -24,7 +24,7 @@ use surrealdb::engine::local::{Db, SurrealKv};
 use surrealdb::Surreal;
 use tokio::runtime::Runtime;
 
-use crate::::error::{Error, Result};
+use crate::console_orchestrator::error::{Error, Result};
 
 /// One record store: put, get, list.
 pub trait Store {
@@ -325,7 +325,7 @@ mod tests {
 
     #[test]
     fn a_record_survives_reopening() {
-        let root = crate::::store::temp_root("store");
+        let root = crate::console_orchestrator::store::temp_root("store");
         {
             let mut store = FileStore::open(&root).unwrap();
             store.put("agent", "w1", JsonValue::String(String::from("worker"))).unwrap();

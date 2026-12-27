@@ -10,7 +10,7 @@ file: mod.rs
 //! Subcommands for working with semantic versions (SemVer 2.0.0).
 //!
 //! These commands operate on [`SemverValue`] custom values created via
-//! [`crate::_command::conversions::into::semver::IntoSemver`].
+//! [`crate::console_command::conversions::into::semver::IntoSemver`].
 //!
 //! | Command | Description |
 //! |---|---|

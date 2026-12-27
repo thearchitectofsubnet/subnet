@@ -8,8 +8,8 @@ paragraph end
 code start
 file: example_support.rs
 use itertools::Itertools;
-use crate::_cmd_lang::_engine::{command_prelude::*, compile};
-use crate::_cmd_lang::_protocol::{
+use crate::console_engine::{command_prelude::*, compile};
+use crate::console_protocol::{
     CompareTypes, Range, ast::Block, debugger::WithoutDebug, engine::StateWorkingSet,
     report_shell_error,
 };
@@ -116,7 +116,7 @@ pub fn parse<'engine>(
     engine_state: &'engine EngineState,
 ) -> (Arc<Block>, StateWorkingSet<'engine>) {
     let mut working_set = StateWorkingSet::new(engine_state);
-    let output = crate::_cmd_lang::_parser::parse(&mut working_set, None, contents.as_bytes(), false);
+    let output = crate::console_parser::parse(&mut working_set, None, contents.as_bytes(), false);
 
     if let Some(err) = working_set.parse_errors.first() {
         panic!("test parse error in `{contents}`: {err:?}");
@@ -139,7 +139,7 @@ pub fn eval_block(
 
     stack.add_env_var("PWD".to_string(), Value::test_string(cwd.to_string_lossy()));
 
-    crate::_cmd_lang::_engine::eval_block::<WithoutDebug>(engine_state, &mut stack, &block, input)
+    crate::console_engine::eval_block::<WithoutDebug>(engine_state, &mut stack, &block, input)
         .map(|p| p.body)
         .and_then(|data| data.into_value(Span::test_data()))
         .unwrap_or_else(|err| {

@@ -11,11 +11,11 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-use crate::_protocol::{Record, Span, Value};
+use crate::console_protocol::{Record, Span, Value};
 
 pub const TABLE_WIDTH_PRIORITY_COLUMNS_METADATA_KEY: &str = "table_width_priority_columns";
 
-/// Metadata that is valid for the whole [`PipelineData`](crate::_protocol::PipelineData)
+/// Metadata that is valid for the whole [`PipelineData`](crate::console_protocol::PipelineData)
 ///
 /// ## Custom Metadata
 ///

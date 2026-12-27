@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_experimental/options/reorder_cell_paths
 paragraph end
 code start
 file: reorder_cell_paths.rs
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 /// Reorder cell-path members in `Value::follow_cell_path` to decrease memory usage.
 ///

@@ -17,8 +17,8 @@ use ansiopt::{
     },
     trace::Fate,
 };
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     DataSource, PipelineMetadata,
     shell_error::{bridge::ShellErrorBridge, generic::GenericError, io::IoError},
 };

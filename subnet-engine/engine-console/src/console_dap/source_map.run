@@ -12,11 +12,11 @@ file: source_map.rs
 //! `EngineState::files()` holds every parsed source with a `covered_span`
 //! locating it in nu's global span space. Line starts are indexed per file
 //! once, lazily; positions are reported against the [`FileId`] the path
-//! interned to (see [`crate::_dap::file_table`]).
+//! interned to (see [`crate::console_dap::file_table`]).
 
-use crate::_dap::file_table::{FileId, FileTable};
-use crate::_dap::_protocol::Span;
-use crate::_dap::_protocol::engine::EngineState;
+use crate::console_dap::file_table::{FileId, FileTable};
+use crate::console_protocol::Span;
+use crate::console_protocol::engine::EngineState;
 
 #[derive(Debug, Clone)]
 pub(crate) struct SourcePos {

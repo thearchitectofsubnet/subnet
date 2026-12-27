@@ -8,7 +8,7 @@ paragraph end
 code start
 file: parse_error.rs
 #![allow(unused_assignments)]
-use crate::_protocol::{Span, Type, ast::RedirectionSource, did_you_mean};
+use crate::console_protocol::{Span, Type, ast::RedirectionSource, did_you_mean};
 use miette::Diagnostic;
 use serde::{Deserialize, Serialize};
 use std::{

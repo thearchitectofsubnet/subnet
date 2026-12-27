@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/filters/reject.rs lives here as
 paragraph end
 code start
 file: reject.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{ast::PathMember, casing::Casing, shell_error::generic::GenericError};
-use crate::_command::_utils::IgnoreCaseExt;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{ast::PathMember, casing::Casing, shell_error::generic::GenericError};
+use crate::console_utils::IgnoreCaseExt;
 use std::{cmp::Reverse, collections::HashSet};
 
 #[derive(Clone)]

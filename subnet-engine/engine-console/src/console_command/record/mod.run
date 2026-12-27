@@ -32,7 +32,7 @@ pub use record_::RecordCommand;
 pub use walk::RecordWalk;
 pub use where_::RecordWhere;
 
-use crate::_command::_protocol::{IntoPipelineData, PipelineData, Record, ShellError, Signals, Span, Value};
+use crate::console_protocol::{IntoPipelineData, PipelineData, Record, ShellError, Signals, Span, Value};
 
 /// Run `f` on each record in the input of a `record` subcommand.
 ///

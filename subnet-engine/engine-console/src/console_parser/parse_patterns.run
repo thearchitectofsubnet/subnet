@@ -9,14 +9,14 @@ code start
 file: parse_patterns.rs
 #![allow(clippy::byte_char_slices)]
 
-use crate::_parser::{
+use crate::console_parser::{
     TokenContents,
     lex_once::lex_span,
     lite_parse,
     parse_helpers::is_variable,
     parser::{ensure_not_reserved_variable_name, parse_value},
 };
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     ParseError, Span, SyntaxShape, Type, VarId,
     ast::{Expr, MatchPattern, Pattern},
     engine::StateWorkingSet,

@@ -12,7 +12,7 @@ file: mod.rs
     reason = "The marker structs don't need to be exposed, only the static values."
 )]
 
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 mod cell_path_types;
 mod dc_glob;

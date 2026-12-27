@@ -15,7 +15,7 @@ file: input_layout.rs
 //! row and a bottom edge, with the keys on the top edge and the counts on the
 //! bottom one.
 
-use crate::_screen::input_state::{InputState, Mode};
+use crate::console_screen::input_state::{InputState, Mode};
 use ratatui::layout::Rect;
 
 /// Top edge, text row, bottom edge.

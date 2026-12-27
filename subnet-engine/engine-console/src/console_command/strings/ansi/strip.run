@@ -9,9 +9,9 @@ code start
 file: strip.rs
 use std::sync::Arc;
 
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::Config;
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::Config;
 
 struct Arguments {
     cell_paths: Option<Vec<CellPath>>,
@@ -98,7 +98,7 @@ fn action(input: &Value, args: &Arguments, _span: Span) -> Value {
     let span = input.span();
     match input {
         Value::String { val, .. } => {
-            Value::string(crate::_command::_utils::strip_ansi_likely(val).to_string(), span)
+            Value::string(crate::console_utils::strip_ansi_likely(val).to_string(), span)
         }
         other => {
             // Fake stripping ansi for other types and just show the abbreviated string

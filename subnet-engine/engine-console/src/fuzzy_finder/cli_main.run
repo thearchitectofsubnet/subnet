@@ -13,11 +13,11 @@ use std::env;
 use std::io::{BufWriter, IsTerminal, Write, stderr, stdout};
 use std::path::PathBuf;
 use std::process::exit;
-use crate::::channels::prototypes::remove_enter_keybinding;
-use crate::::cli::ChannelCli;
-use crate::::config::layers::ConfigLayers;
-use crate::::config::shell_integration::ShellIntegrationConfig;
-use crate::::{
+use crate::fuzzy_finder::channels::prototypes::remove_enter_keybinding;
+use crate::fuzzy_finder::cli::ChannelCli;
+use crate::fuzzy_finder::config::layers::ConfigLayers;
+use crate::fuzzy_finder::config::shell_integration::ShellIntegrationConfig;
+use crate::fuzzy_finder::{
     app::App,
     cable::{Cable, load_cable},
     channels::prototypes::ChannelPrototype,
@@ -47,8 +47,8 @@ where
     I: IntoIterator<Item = T>,
     T: Into<std::ffi::OsString> + Clone,
 {
-    crate::::errors::init()?;
-    crate::::logging::init()?;
+    crate::fuzzy_finder::errors::init()?;
+    crate::fuzzy_finder::logging::init()?;
 
     debug!("\n\n====  NEW SESSION  =====\n");
 

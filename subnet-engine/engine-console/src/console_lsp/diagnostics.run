@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_lsp/diagnostics.rs lives here as .run o
 paragraph end
 code start
 file: diagnostics.rs
-use crate::_lsp::{LanguageServer, span_to_range};
+use crate::console_lsp::{LanguageServer, span_to_range};
 use lsp_types::{
     Diagnostic, DiagnosticSeverity, PublishDiagnosticsParams, Uri,
     notification::{Notification, PublishDiagnostics},

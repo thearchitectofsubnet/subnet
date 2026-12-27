@@ -232,9 +232,9 @@ impl std::fmt::Display for StateError {
 
 impl std::error::Error for StateError {}
 
-impl From<StateError> for crate::::errors::error_type::ExnFailState {
+impl From<StateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: StateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let kind = match error.kind {
             ErrorKind::Config => StateKind::Config,
             ErrorKind::Spec => StateKind::Spec,
@@ -1344,7 +1344,7 @@ pub fn spec_file_name(path: &Path) -> bool {
 /// fields without the leading `spec` atom.
 pub fn read_spec_file(file: &Path) -> Result<Spec, StateError> {
     // A `.run` spec is converted to its s-expression text first.
-    let text = crate::::spec::run_file::call_with_spec(file, |input| {
+    let text = crate::package_manager::spec::run_file::call_with_spec(file, |input| {
         let mut text = String::new();
         let _ = std::io::Read::read_to_string(input, &mut text);
         text

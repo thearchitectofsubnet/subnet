@@ -11,10 +11,10 @@ use lsp_types::{
     Documentation, MarkupContent, MarkupKind, ParameterInformation, SignatureHelp,
     SignatureHelpParams, SignatureInformation,
 };
-use crate::_lsp::::{SignatureLabel, find_active_call};
-use crate::_lsp::_protocol::{Flag, PositionalArg, Signature, SyntaxShape, Value, engine::StateWorkingSet};
+use crate::console_lsp::{SignatureLabel, find_active_call};
+use crate::console_protocol::{Flag, PositionalArg, Signature, SyntaxShape, Value, engine::StateWorkingSet};
 
-use crate::_lsp::{LanguageServer, uri_to_path};
+use crate::console_lsp::{LanguageServer, uri_to_path};
 use std::fmt::Write;
 
 pub(crate) fn display_flag(flag: &Flag, verbitam: bool) -> String {
@@ -103,7 +103,7 @@ impl LanguageServer {
         };
 
         let block = if need_placeholder {
-            crate::_lsp::_parser::parse(
+            crate::console_parser::parse(
                 &mut working_set,
                 Some(filename),
                 format!(
@@ -115,7 +115,7 @@ impl LanguageServer {
                 false,
             )
         } else {
-            crate::_lsp::_parser::parse(
+            crate::console_parser::parse(
                 &mut working_set,
                 Some(filename),
                 file_text.as_bytes(),

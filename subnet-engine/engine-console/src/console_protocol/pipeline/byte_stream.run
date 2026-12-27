@@ -12,12 +12,12 @@ file: byte_stream.rs
 //! This module also handles conversions the [`ShellError`] <-> [`io::Error`](std::io::Error),
 //! so remember the usage of [`ShellErrorBridge`] where applicable.
 #[cfg(feature = "_protocol__os")]
-use crate::_protocol::process::{ChildPipe, ChildProcess};
-use crate::_protocol::{
+use crate::console_protocol::process::{ChildPipe, ChildProcess};
+use crate::console_protocol::{
     IntRange, PipelineData, ShellError, Signals, Span, Type, Value,
     shell_error::{bridge::ShellErrorBridge, io::IoError},
 };
-use crate::_protocol::_utils::SplitRead as SplitReadInner;
+use crate::console_utils::SplitRead as SplitReadInner;
 use serde::{Deserialize, Serialize};
 use std::ops::Bound;
 #[cfg(unix)]
@@ -1259,7 +1259,7 @@ pub fn copy_with_signals(
     } else {
         // #[cfg(any(target_os = "linux", target_os = "android"))]
         // {
-        //     return crate::_protocol::sys::kernel_copy::copy_spec(reader, writer);
+        //     return crate::console_protocol::sys::kernel_copy::copy_spec(reader, writer);
         // }
         match generic_copy(&mut reader, &mut writer, span, signals) {
             Ok(len) => {

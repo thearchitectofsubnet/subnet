@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/where_.rs lives here as
 paragraph end
 code start
 file: where_.rs
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::engine::{Closure, CommandType};
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::engine::{Closure, CommandType};
 
 #[derive(Clone)]
 pub struct Where;
@@ -40,7 +40,7 @@ Row conditions cannot be stored in a variable. To pass a condition with a variab
         CommandType::Keyword
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("where")
             .input_output_types(vec![
                 (

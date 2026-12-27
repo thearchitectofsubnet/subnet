@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/conversions/into/record.rs live
 paragraph end
 code start
 file: record.rs
-use crate::_command::semver::value::SemverValue;
+use crate::console_command::semver::value::SemverValue;
 use chrono::{DateTime, Datelike, FixedOffset, Timelike};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{DurationMaxUnit, format_duration_as_timeperiod};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{DurationMaxUnit, format_duration_as_timeperiod};
 
 #[derive(Clone)]
 pub struct IntoRecord;

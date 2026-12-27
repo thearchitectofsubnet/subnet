@@ -19,8 +19,8 @@ use super::super::{
 use super::ViewCommand;
 use anyhow::Result;
 use crossterm::event::{KeyCode, KeyEvent};
-use crate::_explore::_engine::get_columns;
-use crate::_explore::_protocol::{
+use crate::console_engine::get_columns;
+use crate::console_protocol::{
     PipelineData, Value,
     engine::{EngineState, Stack},
 };

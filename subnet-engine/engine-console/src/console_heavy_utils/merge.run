@@ -18,8 +18,8 @@ file: merge.rs
 //!
 //! Execute a merge of two values and ensure both are records:
 //! ```
-//! use crate::_heavy_utils::_heavy_utils::merge::{self, MergeStrategy, Merge};
-//! # use crate::_heavy_utils::_protocol::{test_record, Span, ShellError};
+//! use crate::console_heavy_utils::merge::{self, MergeStrategy, Merge};
+//! # use crate::console_protocol::{test_record, Span, ShellError};
 //! #
 //! # fn main() -> Result<(), ShellError> {
 //! let lhs = test_record! {
@@ -47,7 +47,7 @@ file: merge.rs
 //! # }
 //! ```
 
-use crate::_heavy_utils::_protocol::{Record, ShellError, Span, Type, Value};
+use crate::console_protocol::{Record, ShellError, Span, Type, Value};
 
 type Table = Vec<Value>;
 
@@ -98,8 +98,8 @@ impl Merge for Table {
     /// Merge `rhs`-table into `self`-table, element-wise.
     ///
     /// ```
-    /// # use crate::_heavy_utils::_protocol::{test_table, Span};
-    /// # use crate::_heavy_utils::_heavy_utils::merge::{MergeStrategy, Merge};
+    /// # use crate::console_protocol::{test_table, Span};
+    /// # use crate::console_heavy_utils::merge::{MergeStrategy, Merge};
     /// #
     /// let lhs = test_table![
     ///     ["a", "b"];

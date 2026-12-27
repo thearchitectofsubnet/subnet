@@ -9,11 +9,11 @@ code start
 file: render.rs
 //! Draw a [`Session`] onto a ratatui frame: the dialog chrome, every widget
 //! in its area, then the overlays (tab bar, split handles, open dropdown).
-use crate::_tui::session::Session;
-use crate::_tui::theme::Theme;
-use crate::_tui::widget::{WidgetKind, WidgetState};
-use crate::_tui::widgets::label::Slot;
-use crate::_tui::widgets::split::SplitDir;
+use crate::package_manager::session::Session;
+use crate::package_manager::theme::Theme;
+use crate::package_manager::widget::{WidgetKind, WidgetState};
+use crate::package_manager::widgets::label::Slot;
+use crate::package_manager::widgets::split::SplitDir;
 use ratatui::Frame;
 use ratatui::layout::{Alignment, Rect};
 use ratatui::style::{Color, Modifier, Style};
@@ -78,8 +78,8 @@ fn render_dialog_frame(frame: &mut Frame, session: &Session, theme: &Theme) {
             Line::from(Span::styled(
                 " x ",
                 Style::default()
-                    .fg(crate::_tui::roles::text())
-                    .bg(crate::_tui::roles::err())
+                    .fg(crate::package_manager::roles::text())
+                    .bg(crate::package_manager::roles::err())
                     .add_modifier(Modifier::BOLD),
             ))
             .alignment(Alignment::Right),

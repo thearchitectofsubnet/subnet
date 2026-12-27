@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/shell_cli/commands/abbr_list.rs lives here as .
 paragraph end
 code start
 file: abbr_list.rs
-use crate::::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct AbbreviationsList;

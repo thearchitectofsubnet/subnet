@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/cable.rs lives here as .run only (
 paragraph end
 code start
 file: cable.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::Action, channels::prototypes::ChannelPrototype,
     config::Keybindings, errors::unknown_channel_exit, event::Key,
 };

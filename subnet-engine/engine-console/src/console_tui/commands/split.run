@@ -10,9 +10,9 @@ file: split.rs
 use super::{
     WidgetKind, builder_io_types, children_from_values, common_flags, push_widget, with_app,
 };
-use crate::_tui::widget::Size;
-use crate::_tui::widgets::split::{SplitDir, SplitWidget, parse_size};
-use crate::_tui::_engine::command_prelude::*;
+use crate::package_manager::widget::Size;
+use crate::package_manager::widgets::split::{SplitDir, SplitWidget, parse_size};
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct TuiSplit;

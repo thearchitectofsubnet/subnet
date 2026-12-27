@@ -7,16 +7,16 @@ subnet-engine/engine-console/src/console_protocol/syntax_shape.rs lives here as 
 paragraph end
 code start
 file: syntax_shape.rs
-use crate::_protocol::{CollectionColumns, Type};
+use crate::console_protocol::{CollectionColumns, Type};
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;
 
 /// The syntactic shapes that describe how a sequence should be parsed.
 ///
-/// This extends beyond [`Type`] which describes how [`Value`](crate::_protocol::Value)s are represented.
+/// This extends beyond [`Type`] which describes how [`Value`](crate::console_protocol::Value)s are represented.
 /// `SyntaxShape`s can describe the parsing rules for arguments to a command.
 /// e.g. [`SyntaxShape::GlobPattern`]/[`SyntaxShape::Filepath`] serve the completer,
-/// but don't have an associated [`Value`](crate::_protocol::Value)
+/// but don't have an associated [`Value`](crate::console_protocol::Value)
 /// There are additional `SyntaxShape`s that only make sense in particular expressions or keywords
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SyntaxShape {
@@ -141,11 +141,11 @@ pub enum SyntaxShape {
 impl SyntaxShape {
     /// If possible provide the associated concrete [`Type`]
     ///
-    /// Note: Some [`SyntaxShape`]s don't have a corresponding [`Value`](crate::_protocol::Value)
+    /// Note: Some [`SyntaxShape`]s don't have a corresponding [`Value`](crate::console_protocol::Value)
     /// Here we currently return [`Type::Any`]
     ///
     /// ```rust
-    /// use crate::_protocol::_protocol::{SyntaxShape, Type};
+    /// use crate::console_protocol::{SyntaxShape, Type};
     /// let non_value = SyntaxShape::ImportPattern;
     /// assert_eq!(non_value.to_type(), Type::Any);
     /// ```

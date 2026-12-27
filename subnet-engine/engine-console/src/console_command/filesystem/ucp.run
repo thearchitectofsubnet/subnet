@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/filesystem/ucp.rs lives here as
 paragraph end
 code start
 file: ucp.rs
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 use _glob::MatchOptions;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     NuGlob,
     shell_error::{self, generic::GenericError, io::IoError},
 };
@@ -189,7 +189,7 @@ impl Command for UCp {
             )));
         }
         let target = paths.pop().expect("Should not be reached?");
-        let target_path = PathBuf::from(&crate::_command::_utils::strip_ansi_string_unlikely(
+        let target_path = PathBuf::from(&crate::console_utils::strip_ansi_string_unlikely(
             target.item.to_string(),
         ));
         let cwd = engine_state.cwd(Some(stack))?.into_std_path_buf();
@@ -216,7 +216,7 @@ impl Command for UCp {
         };
         for mut p in paths {
             p.item = p.item.strip_ansi_string_unlikely();
-            let exp_files: Vec<Result<PathBuf, ShellError>> = crate::_command::_engine::glob_from(
+            let exp_files: Vec<Result<PathBuf, ShellError>> = crate::console_engine::glob_from(
                 &p,
                 &cwd,
                 call.head,

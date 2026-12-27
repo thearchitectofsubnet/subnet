@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_experimental/options/native_clip.rs liv
 paragraph end
 code start
 file: native_clip.rs
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 /// Enable `clip copy` and `clip paste` commands that use native API.
 ///

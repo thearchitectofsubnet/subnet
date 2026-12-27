@@ -18,7 +18,7 @@ use std::{cell::RefCell, fmt, rc::Rc};
 ///
 /// ```rust
 /// use std::fmt::Write;
-/// use crate::_utils::_utils::FmtHandle;
+/// use crate::console_utils::FmtHandle;
 ///
 /// let mut string = String::new();
 /// let mut a = FmtHandle::new(&mut string);

@@ -13,24 +13,26 @@ use crate::{
 };
 use log::trace;
 #[cfg(feature = "plugin")]
-use ::::::read_plugin_file;
-use ::::::{EvaluateCommandsOpts, evaluate_commands, evaluate_file, evaluate_repl};
-use ::::_config::ConfigFileKind;
-use ::::_engine::exit::kill_jobs_and_exit;
-use ::::_protocol::{
+use crate::shell_cli::config_files::read_plugin_file;
+use crate::shell_cli::eval_cmds::{EvaluateCommandsOpts, evaluate_commands};
+use crate::shell_cli::eval_file::evaluate_file;
+use crate::shell_cli::repl::evaluate_repl;
+use crate::console_config::ConfigFileKind;
+use crate::console_engine::exit::kill_jobs_and_exit;
+use crate::console_protocol::{
     PipelineData, ShellError,
     engine::{EngineState, Stack},
     report_shell_error,
 };
-use ::::_utils::perf;
-use ::::_utils::time::Instant;
+use crate::console_utils::perf;
+use crate::console_utils::time::Instant;
 
 pub(crate) fn run_commands(
     engine_state: &mut EngineState,
     mut stack: Stack,
     parsed_cli: command::ParsedCli,
     use_color: bool,
-    commands: &::::_protocol::Spanned<String>,
+    commands: &crate::console_protocol::Spanned<String>,
     input: PipelineData,
 ) {
     trace!("run_commands");
@@ -41,7 +43,7 @@ pub(crate) fn run_commands(
         ..
     } = parsed_cli;
 
-    let start_time = ::::_utils::time::Instant::now();
+    let start_time = crate::console_utils::time::Instant::now();
     let create_scaffold = !engine_state.config_dirs.config_home.exists();
 
     // if the --no-config-file(-n) option is NOT passed, load the plugin file,
@@ -229,7 +231,7 @@ pub(crate) fn run_repl(
     parsed_nu_cli_args: command::NushellCliArgs,
 ) -> Result<(), miette::ErrReport> {
     trace!("run_repl");
-    let start_time = ::::_utils::time::Instant::now();
+    let start_time = crate::console_utils::time::Instant::now();
 
     if parsed_nu_cli_args.no_config_file.is_none() {
         setup_config(
@@ -273,15 +275,15 @@ pub(crate) fn run_lsp(
     mut engine_state: EngineState,
     parsed_nu_cli_args: command::NushellCliArgs,
     use_color: bool,
-    start_time: ::::_utils::time::Instant,
+    start_time: crate::console_utils::time::Instant,
 ) -> Result<(), miette::ErrReport> {
     if parsed_nu_cli_args.no_config_file.is_none() {
-        let mut stack = ::::_protocol::engine::Stack::new();
+        let mut stack = crate::console_protocol::engine::Stack::new();
         config_files::setup_config(&mut engine_state, &mut stack, false);
     }
 
     engine_state.finish_startup();
     perf!("lsp starting", start_time, use_color);
-    ::::_lsp::LanguageServer::initialize_stdio_connection(engine_state)?.serve_requests()
+    crate::console_lsp::LanguageServer::initialize_stdio_connection(engine_state)?.serve_requests()
 }
 code end

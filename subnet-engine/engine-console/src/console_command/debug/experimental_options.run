@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/debug/experimental_options.rs l
 paragraph end
 code start
 file: experimental_options.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_experimental::Status;
+use crate::console_engine::command_prelude::*;
+use crate::console_experimental::Status;
 
 #[derive(Clone)]
 pub struct DebugExperimentalOptions;
@@ -50,11 +50,11 @@ impl Command for DebugExperimentalOptions {
     ) -> Result<PipelineData, ShellError> {
         Ok(PipelineData::value(
             Value::list(
-                crate::_command::_experimental::ALL
+                crate::console_experimental::ALL
                     .iter()
                     .map(|option| {
                         Value::record(
-                            crate::_command::_protocol::record! {
+                            crate::console_protocol::record! {
                                 "identifier" => Value::string(option.identifier(), call.head),
                                 "enabled" => Value::bool(option.get(), call.head),
                                 "status" => Value::string(match option.status() {

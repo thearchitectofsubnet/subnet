@@ -9,7 +9,7 @@ code start
 file: mod.rs
 //! YAML parsing and serialization for Nushell values.
 //!
-//! This module converts between YAML strings and [`crate::_heavy_utils::_protocol::Value`]s through
+//! This module converts between YAML strings and [`crate::console_protocol::Value`]s through
 //! [`parse`] and [`serialize`].
 //!
 //! The implementation supports YAML 1.1 and YAML 1.2 behavior through [`Spec`].
@@ -18,9 +18,9 @@ file: mod.rs
 //!
 //! In addition to standard YAML types, the parser and serializer understand
 //! Nushell-specific tagged values for variants that YAML cannot represent
-//! directly, such as [`CellPath`](crate::_heavy_utils::_protocol::Value::CellPath),
-//! [`Duration`](crate::_heavy_utils::_protocol::Value::Duration), [`Filesize`](crate::_heavy_utils::_protocol::Value::Filesize),
-//! [`Glob`](crate::_heavy_utils::_protocol::Value::Glob), and [`Range`](crate::_heavy_utils::_protocol::Value::Range).
+//! directly, such as [`CellPath`](crate::console_protocol::Value::CellPath),
+//! [`Duration`](crate::console_protocol::Value::Duration), [`Filesize`](crate::console_protocol::Value::Filesize),
+//! [`Glob`](crate::console_protocol::Value::Glob), and [`Range`](crate::console_protocol::Value::Range).
 //! It also recognizes the YAML 1.1
 //! [language-independent types](https://yaml.org/type/).
 //!
@@ -29,8 +29,8 @@ file: mod.rs
 //! parsing or serialization behavior.
 //!
 //! ```rust
-//! # use crate::_heavy_utils::_heavy_utils::yaml::*;
-//! # use crate::_heavy_utils::_protocol::{Span, Spanned, Value};
+//! # use crate::console_heavy_utils::yaml::*;
+//! # use crate::console_protocol::{Span, Spanned, Value};
 //! #
 //! # let value_span = Span::test_data();
 //! # let op_span = Span::test_data();
@@ -44,10 +44,10 @@ file: mod.rs
 //!
 //! assert!(matches!(value, Value::Record { .. }));
 //! assert!(yaml.contains("name: shell"));
-//! # Ok::<(), crate::_heavy_utils::_protocol::ShellError>(())
+//! # Ok::<(), crate::console_protocol::ShellError>(())
 //! ```
 
-use crate::_heavy_utils::_protocol::FromValue;
+use crate::console_protocol::FromValue;
 
 // Future Consideration
 //
@@ -96,7 +96,7 @@ pub enum Spec {
 ///
 /// This includes the YAML 1.1 language-independent types from
 /// <https://yaml.org/type/>, plus Nushell-specific extension tags that map to
-/// selected [`crate::_heavy_utils::_protocol::Value`] variants.
+/// selected [`crate::console_protocol::Value`] variants.
 #[derive(strum::Display, strum::EnumString, Debug, Clone, Copy)]
 #[strum(parse_err_ty = UnknownTagError, parse_err_fn = UnknownTagError::new)]
 enum KnownTag {
@@ -194,43 +194,43 @@ enum KnownTag {
     // Nushell custom tags
     /// Nushell glob value.
     ///
-    /// Reference: [`crate::_heavy_utils::_protocol::Value::Glob`]
+    /// Reference: [`crate::console_protocol::Value::Glob`]
     #[strum(to_string = "!glob", serialize = "tag:nushell.sh,2026:glob")]
     Glob,
 
     /// Nushell filesize value.
     ///
-    /// Reference: [`crate::_heavy_utils::_protocol::Value::Filesize`]
+    /// Reference: [`crate::console_protocol::Value::Filesize`]
     #[strum(to_string = "!filesize", serialize = "tag:nushell.sh,2026:filesize")]
     Filesize,
 
     /// Nushell duration value.
     ///
-    /// Reference: [`crate::_heavy_utils::_protocol::Value::Duration`]
+    /// Reference: [`crate::console_protocol::Value::Duration`]
     #[strum(to_string = "!duration", serialize = "tag:nushell.sh,2026:duration")]
     Duration,
 
     /// Nushell range value.
     ///
-    /// Reference: [`crate::_heavy_utils::_protocol::Value::Range`]
+    /// Reference: [`crate::console_protocol::Value::Range`]
     #[strum(to_string = "!range", serialize = "tag:nushell.sh,2026:range")]
     Range,
 
     /// Nushell closure value.
     ///
-    /// Reference: [`crate::_heavy_utils::_protocol::Value::Closure`]
+    /// Reference: [`crate::console_protocol::Value::Closure`]
     #[strum(to_string = "!closure", serialize = "tag:nushell.sh,2026:closure")]
     Closure,
 
     /// Nushell error value.
     ///
-    /// Reference: [`crate::_heavy_utils::_protocol::Value::Error`]
+    /// Reference: [`crate::console_protocol::Value::Error`]
     #[strum(to_string = "!error", serialize = "tag:nushell.sh,2026:error")]
     Error,
 
     /// Nushell cell path value.
     ///
-    /// Reference: [`crate::_heavy_utils::_protocol::Value::CellPath`]
+    /// Reference: [`crate::console_protocol::Value::CellPath`]
     #[strum(to_string = "!cell-path", serialize = "tag:nushell.sh,2026:cell-path")]
     CellPath,
 }

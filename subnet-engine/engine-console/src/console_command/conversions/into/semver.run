@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/conversions/into/semver.rs live
 paragraph end
 code start
 file: semver.rs
-use crate::_command::semver::value::SemverValue;
-use crate::_command::_cmd_base::input_handler::{CmdArgument, operate};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_command::semver::value::SemverValue;
+use crate::console_command::_cmd_base::input_handler::{CmdArgument, operate};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct IntoSemver;
@@ -159,7 +159,7 @@ fn into_semver(input: &Value, args: &Arguments, head: Span) -> Value {
     }
 }
 
-fn parse_record_to_semver(record: &crate::_command::_protocol::Record, head: Span) -> Value {
+fn parse_record_to_semver(record: &crate::console_protocol::Record, head: Span) -> Value {
     let major = record.get("major").and_then(|v| v.as_int().ok());
     let minor = record.get("minor").and_then(|v| v.as_int().ok());
     let patch = record.get("patch").and_then(|v| v.as_int().ok());

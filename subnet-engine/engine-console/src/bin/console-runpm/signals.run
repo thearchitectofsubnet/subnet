@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/bin/console-runpm/signals.rs lives here as .run
 paragraph end
 code start
 file: signals.rs
-use ::::_engine::exit::kill_all_jobs;
-use ::::_protocol::{
+use crate::console_engine::exit::kill_all_jobs;
+use crate::console_protocol::{
     Handlers, SignalAction, Signals,
     engine::{EngineState, Jobs},
 };

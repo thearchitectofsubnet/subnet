@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/matrix/get_row.rs lives here as
 paragraph end
 code start
 file: get_row.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixGetRow;
@@ -53,7 +53,7 @@ impl Command for MatrixGetRow {
 
         if index >= matrix.array.shape()[0] {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Index out of bounds",
                     format!(
                         "row index {} is out of bounds, matrix has {} rows",

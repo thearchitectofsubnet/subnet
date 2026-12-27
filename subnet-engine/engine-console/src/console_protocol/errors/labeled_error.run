@@ -8,7 +8,7 @@ paragraph end
 code start
 file: labeled_error.rs
 use super::{ShellError, shell_error::io::IoError};
-use crate::_protocol::{
+use crate::console_protocol::{
     FromValue, IntoValue, Span, Type, Value, engine::StateWorkingSet, record,
     shell_error::generic::GenericError,
 };
@@ -16,7 +16,7 @@ use miette::{Diagnostic, LabeledSpan, NamedSource, SourceSpan};
 use serde::{Deserialize, Serialize};
 use std::{fmt, fs};
 
-// # use crate::_protocol::_protocol::{FromValue, Value, ShellError, record, Span};
+// # use crate::console_protocol::{FromValue, Value, ShellError, record, Span};
 
 /// A very generic type of error used for interfacing with external code, such as scripts and
 /// plugins.
@@ -54,7 +54,7 @@ impl LabeledError {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::LabeledError;
+    /// # use crate::console_protocol::LabeledError;
     /// let error = LabeledError::new("Something bad happened");
     /// assert_eq!("Something bad happened", error.to_string());
     /// ```
@@ -70,7 +70,7 @@ impl LabeledError {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::{LabeledError, Span};
+    /// # use crate::console_protocol::{LabeledError, Span};
     /// # let span = Span::test_data();
     /// let error = LabeledError::new("An error")
     ///     .with_label("happened here", span);
@@ -91,7 +91,7 @@ impl LabeledError {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::LabeledError;
+    /// # use crate::console_protocol::LabeledError;
     /// let error = LabeledError::new("An error")
     ///     .with_code("my_product::error");
     /// assert_eq!(Some("my_product::error"), error.code.as_deref());
@@ -106,7 +106,7 @@ impl LabeledError {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::LabeledError;
+    /// # use crate::console_protocol::LabeledError;
     /// let error = LabeledError::new("An error")
     ///     .with_url("https://example.org/");
     /// assert_eq!(Some("https://example.org/"), error.url.as_deref());
@@ -121,7 +121,7 @@ impl LabeledError {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::LabeledError;
+    /// # use crate::console_protocol::LabeledError;
     /// let error = LabeledError::new("An error")
     ///     .with_help("did you try turning it off and back on again?");
     /// assert_eq!(Some("did you try turning it off and back on again?"), error.help.as_deref());
@@ -136,7 +136,7 @@ impl LabeledError {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::{LabeledError, ShellError};
+    /// # use crate::console_protocol::{LabeledError, ShellError};
     /// let error = LabeledError::new("An error")
     ///     .with_inner(LabeledError::new("out of coolant"));
     /// let check: ShellError = LabeledError::new("out of coolant").into();
@@ -155,7 +155,7 @@ impl LabeledError {
     /// [`ShellError`] implements `miette::Diagnostic`:
     ///
     /// ```rust
-    /// # use crate::_protocol::_protocol::{ShellError, LabeledError, shell_error::{self, io::IoError}, Span};
+    /// # use crate::console_protocol::{ShellError, LabeledError, shell_error::{self, io::IoError}, Span};
     /// #
     /// let error = LabeledError::from_diagnostic(
     ///     &ShellError::Io(IoError::new_with_additional_context(
@@ -265,7 +265,7 @@ impl FromValue for ErrorLabel {
         }
     }
 
-    fn expected_type() -> crate::_protocol::Type {
+    fn expected_type() -> crate::console_protocol::Type {
         Type::Record([("text", Type::String), ("span", Span::expected_type())].into())
     }
 }
@@ -379,7 +379,7 @@ impl FromValue for ErrorSource {
             }),
         }
     }
-    fn expected_type() -> crate::_protocol::Type {
+    fn expected_type() -> crate::console_protocol::Type {
         Type::Record(
             vec![
                 ("name".into(), Type::String),

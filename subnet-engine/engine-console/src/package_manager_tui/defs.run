@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/package_manager_tui/defs.rs lives here as .run 
 paragraph end
 code start
 file: defs.rs
-use crate::_tui::box_frame::BoxFrame;
-use crate::_tui::{theme, App};
+use crate::package_manager::box_frame::BoxFrame;
+use crate::package_manager::{theme, App};
 use ratatui::layout::{Constraint, Layout, Rect};
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
@@ -95,10 +95,10 @@ fn preview(app: &App, name: &str, w: usize) -> Vec<Line<'static>> {
         Some(r) => r,
         None => return vec![Line::raw("no definition found")],
     };
-    let Some(file) = crate::_tui::pkgs::manifest_path(
+    let Some(file) = crate::package_manager::pkgs::manifest_path(
         root,
         name,
-        app.screen == crate::_tui::Screen::Ecosystem,
+        app.screen == crate::package_manager::Screen::Ecosystem,
     ) else {
         return vec![Line::raw("no definition found")];
     };
@@ -119,9 +119,9 @@ pub fn draw_full(f: &mut Frame, app: &App, area: Rect, name: &str) {
     if area.width < 8 || area.height < 3 {
         return;
     }
-    crate::_tui::mouse::add(
+    crate::package_manager::mouse::add(
         area,
-        crate::_tui::mouse::Target::Scroll(crate::_tui::mouse::ScrollArea::Definition),
+        crate::package_manager::mouse::Target::Scroll(crate::package_manager::mouse::ScrollArea::Definition),
     );
     let w = area.width as usize - 4;
     let h = area.height as usize - 2;
@@ -170,7 +170,7 @@ pub fn draw(f: &mut Frame, app: &App, area: Rect) {
     };
     let w = list_a.width.saturating_sub(4) as usize;
     let n = list_a.height.saturating_sub(2) as usize;
-    let start = crate::_tui::window(app.sel, n, vis.len());
+    let start = crate::package_manager::window(app.sel, n, vis.len());
     let mut rows: Vec<Line<'static>> = Vec::new();
     if app.loading.is_some() && app.pkgs.is_empty() {
         rows.push(Line::raw("loading status..."));
@@ -196,7 +196,7 @@ pub fn draw(f: &mut Frame, app: &App, area: Rect) {
         } else if busy.is_some() {
             st = st.add_modifier(Modifier::BOLD);
         }
-        rows.push(Line::styled(crate::_tui::fit(&line, w), st));
+        rows.push(Line::styled(crate::package_manager::fit(&line, w), st));
     }
     let mut title = format!("packages {}/{}", vis.len(), app.pkgs.len());
     if app.typing || !app.filter.is_empty() {

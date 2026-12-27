@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/help/help_modules.rs lives here
 paragraph end
 code start
 file: help_modules.rs
-use crate::_command::filters::find_internal;
-use crate::_command::_engine::{command_prelude::*, scope::ScopeData};
-use crate::_command::_protocol::DeclId;
+use crate::console_command::filters::find_internal;
+use crate::console_engine::{command_prelude::*, scope::ScopeData};
+use crate::console_protocol::DeclId;
 use std::fmt::Write;
 
 #[derive(Clone)]
@@ -264,7 +264,7 @@ pub fn help_modules(
 
         let config = stack.get_config(engine_state);
         if !config.use_ansi_coloring.get(engine_state) {
-            long_desc = crate::_command::_utils::strip_ansi_string_likely(long_desc);
+            long_desc = crate::console_utils::strip_ansi_string_likely(long_desc);
         }
 
         Ok(Value::string(long_desc, call.head).into_pipeline_data())

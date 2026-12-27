@@ -9,7 +9,7 @@ code start
 file: histogram.rs
 use super::hashable_value::HashableValue;
 use itertools::Itertools;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 use std::collections::HashMap;
 

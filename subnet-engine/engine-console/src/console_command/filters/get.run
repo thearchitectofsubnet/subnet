@@ -9,8 +9,8 @@ code start
 file: get.rs
 use std::borrow::Cow;
 
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{
     Signals,
     ast::{self, PathMember},
     engine::CallImpl,
@@ -36,7 +36,7 @@ With no cell path, the input is returned unchanged. With one cell path and no sp
 Strings in a spread are single column names: `...[a.b]` looks for a column named `a.b`. To spread nested paths, use cell-path values such as `$.a.b`, or convert with `into cell-path`."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("get")
             .input_output_types(vec![
                 (

@@ -8,8 +8,8 @@ paragraph end
 code start
 file: uniq_by.rs
 pub use super::uniq;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{ast::PathMember, casing::Casing};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{ast::PathMember, casing::Casing};
 
 #[derive(Clone)]
 pub struct UniqBy;
@@ -138,8 +138,8 @@ impl Command for UniqBy {
 
 fn item_mapper_by_col(
     columns: Vec<PathMember>,
-) -> impl Fn(crate::_command::ItemMapperState) -> Result<crate::_command::ValueCounter, ShellError> {
-    move |ms: crate::_command::ItemMapperState| -> Result<crate::_command::ValueCounter, ShellError> {
+) -> impl Fn(crate::console_command::ItemMapperState) -> Result<crate::console_command::ValueCounter, ShellError> {
+    move |ms: crate::console_command::ItemMapperState| -> Result<crate::console_command::ValueCounter, ShellError> {
         // Resolve each requested column while building the comparison value.
         // Validation and extraction share the same access semantics.
         let item_column_values = columns
@@ -153,7 +153,7 @@ fn item_mapper_by_col(
 
         let col_vals = Value::list(item_column_values, ms.head);
 
-        Ok(crate::_command::ValueCounter::new_vals_to_compare(
+        Ok(crate::console_command::ValueCounter::new_vals_to_compare(
             ms.item,
             ms.flag_ignore_case,
             col_vals,

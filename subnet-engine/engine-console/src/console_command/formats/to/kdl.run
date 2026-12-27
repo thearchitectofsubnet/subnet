@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_command/formats/to/kdl.rs lives here as
 paragraph end
 code start
 file: kdl.rs
-use crate::_command::formats::kdl::{
+use crate::console_command::formats::kdl::{
     KdlFormat, KdlMetadata, KdlSpec, document_to_string, node_rows_to_kdl_document,
     resolve_non_roundtrip, value_to_jik_document,
 };
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct ToKdl;

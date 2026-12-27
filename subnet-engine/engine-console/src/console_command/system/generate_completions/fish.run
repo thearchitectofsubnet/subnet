@@ -22,7 +22,7 @@ file: fish.rs
 
 use super::completers::{self, Dynamic, FishScript, FishWord, Shared};
 use super::spec::{CommandSpec, Completions, FlagSpec, is_command_word, spec_at};
-use crate::_command::_protocol::SyntaxShape;
+use crate::console_protocol::SyntaxShape;
 use std::collections::HashMap;
 
 /// Reads the specs of `tool` from its fish completion script, starting at the subcommand

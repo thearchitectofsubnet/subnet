@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_color_config/matching_brackets_style.rs
 paragraph end
 code start
 file: matching_brackets_style.rs
-use crate::_color_config::{color_config::lookup_ansi_color_style, color_record_to_nustyle};
+use crate::console_color_config::{color_config::lookup_ansi_color_style, color_record_to_nustyle};
 use nu_ansi_term::Style;
-use crate::_color_config::_protocol::{Config, Value};
+use crate::console_protocol::{Config, Value};
 
 pub fn get_matching_brackets_style(default_style: Style, conf: &Config) -> Style {
     const MATCHING_BRACKETS_CONFIG_KEY: &str = "shape_matching_brackets";

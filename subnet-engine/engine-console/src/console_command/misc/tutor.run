@@ -8,7 +8,7 @@ paragraph end
 code start
 file: tutor.rs
 use itertools::Itertools;
-use crate::_command::_engine::{command_prelude::*, shell_highlight_string};
+use crate::console_engine::{command_prelude::*, shell_highlight_string};
 
 #[derive(Clone)]
 pub struct Tutor;

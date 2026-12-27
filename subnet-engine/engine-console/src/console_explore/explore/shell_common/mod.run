@@ -13,11 +13,11 @@ mod string;
 mod table;
 mod value;
 
-use crate::_explore::_color_config::TextStyle;
-use crate::_explore::_protocol::Value;
+use crate::console_color_config::TextStyle;
+use crate::console_protocol::Value;
 
 pub use nu_ansi_term::{Color as NuColor, Style as NuStyle};
-pub use crate::_explore::_protocol::{Config as NuConfig, Span as NuSpan};
+pub use crate::console_protocol::{Config as NuConfig, Span as NuSpan};
 
 pub type NuText = (String, TextStyle);
 

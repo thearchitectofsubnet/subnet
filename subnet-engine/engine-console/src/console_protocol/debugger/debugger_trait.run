@@ -22,7 +22,7 @@ file: debugger_trait.rs
 //! (`NoopDebugger` is placed in its place inside `EngineState`.) After deactivating, you can call
 //! `Debugger::report()` to get some output from the debugger, if necessary.
 
-use crate::_protocol::{
+use crate::console_protocol::{
     PipelineData, PipelineExecutionData, ShellError, Span, Value,
     ast::{Block, PipelineElement},
     engine::{EngineState, Stack},

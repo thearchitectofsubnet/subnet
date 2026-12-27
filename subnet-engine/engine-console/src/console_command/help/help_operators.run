@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/help/help_operators.rs lives he
 paragraph end
 code start
 file: help_operators.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::ast::{Assignment, Bits, Boolean, Comparison, Math, NOT_PRECEDENCE, Operator};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::ast::{Assignment, Bits, Boolean, Comparison, Math, NOT_PRECEDENCE, Operator};
 use strum::IntoEnumIterator;
 
 #[derive(Clone)]

@@ -16,11 +16,11 @@ file: print_cmd.rs
 //! Ours renders through the `table` command as nu's does, but writes to the
 //! DAP client as `output` events: process stdout belongs to the protocol.
 
-use crate::_dap::dap::protocol::DapWriter;
-use crate::_dap::dap::types::DapEvent;
-use crate::_dap::state::DebugState;
-use crate::_dap::_engine::{command_prelude::*, eval_ir_call};
-use crate::_dap::_protocol::{ir, shell_error::generic::GenericError};
+use crate::console_dap::dap::protocol::DapWriter;
+use crate::console_dap::dap::types::DapEvent;
+use crate::console_dap::state::DebugState;
+use crate::console_engine::{command_prelude::*, eval_ir_call};
+use crate::console_protocol::{ir, shell_error::generic::GenericError};
 use std::sync::Arc;
 
 #[derive(Clone)]
@@ -108,9 +108,9 @@ const UI_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(600);
 fn wait_ui_reply(
     state: &DebugState,
     id: u64,
-    span: crate::_dap::_protocol::Span,
-) -> Result<crate::_dap::state::UiReply, ShellError> {
-    let deadline = crate::_dap::_utils::time::Instant::now() + UI_TIMEOUT;
+    span: crate::console_protocol::Span,
+) -> Result<crate::console_dap::state::UiReply, ShellError> {
+    let deadline = crate::console_utils::time::Instant::now() + UI_TIMEOUT;
     let mut replies = state.ui.replies.lock();
     loop {
         if let Some(reply) = replies.remove(&id) {
@@ -126,7 +126,7 @@ fn wait_ui_reply(
                 span,
             )));
         }
-        if crate::_dap::_utils::time::Instant::now() >= deadline {
+        if crate::console_utils::time::Instant::now() >= deadline {
             return Err(ShellError::Generic(GenericError::new(
                 "no answer from the debugger UI".to_string(),
                 "the prompt dialog timed out".to_string(),
@@ -144,13 +144,13 @@ fn wait_ui_reply(
 ///
 /// Strings pass through bare, matching upstream `input list`: `[apple banana]
 /// | input list` must read `apple`, not the Variables row's quoted `"apple"`.
-/// Everything else borrows [`crate::_dap::variables::short_render`], the only
+/// Everything else borrows [`crate::console_dap::variables::short_render`], the only
 /// renderer that keeps a container to one bounded line. See
 /// `docs/value-rendering.md`.
-fn pick_label(value: &Value, ctx: crate::_dap::variables::RenderCtx<'_>) -> String {
+fn pick_label(value: &Value, ctx: crate::console_dap::variables::RenderCtx<'_>) -> String {
     match value {
         Value::String { val, .. } => val.clone(),
-        other => crate::_dap::variables::short_render(other, ctx),
+        other => crate::console_dap::variables::short_render(other, ctx),
     }
 }
 
@@ -287,7 +287,7 @@ impl Command for DapInputList {
         const MAX_ITEMS: usize = 1000;
         let config = engine_state.get_config();
         let cache = self.state.cache.lock().clone();
-        let ctx = crate::_dap::variables::RenderCtx {
+        let ctx = crate::console_dap::variables::RenderCtx {
             config,
             cache: &cache,
         };
@@ -350,7 +350,7 @@ impl Command for DapInputList {
 }
 
 /// A prompt command replaced by an error: it either needs a terminal, or has
-/// no UI to prompt with (the scratch engine — see [`crate::_dap::eval_scratch`]).
+/// no UI to prompt with (the scratch engine — see [`crate::console_dap::eval_scratch`]).
 #[derive(Clone, Debug)]
 pub(crate) struct DapInputUnsupported {
     pub name: &'static str,

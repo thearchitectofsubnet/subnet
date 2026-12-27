@@ -20,9 +20,9 @@ file: hooks.rs
 //! - anything else: it replaces the shared data list, so every table, log,
 //!   and tree that shows the outer pipeline's data redraws.
 
-use crate::_tui::_engine::ClosureEvalOnce;
-use crate::_tui::_protocol::engine::{Closure, EngineState, Stack};
-use crate::_tui::_protocol::{IntoPipelineData, PipelineData, ShellError, Span, Value};
+use crate::console_engine::ClosureEvalOnce;
+use crate::console_protocol::engine::{Closure, EngineState, Stack};
+use crate::console_protocol::{IntoPipelineData, PipelineData, ShellError, Span, Value};
 
 #[derive(Debug, Clone)]
 pub enum HookOutcome {
@@ -47,7 +47,7 @@ pub fn closure_arity(engine_state: &EngineState, closure: &Closure) -> Result<us
 }
 
 /// How many positional parameters the closure's block declares.
-fn block_arity(block: &crate::_tui::_protocol::ast::Block) -> usize {
+fn block_arity(block: &crate::console_protocol::ast::Block) -> usize {
     block.signature.required_positional.len() + block.signature.optional_positional.len()
 }
 

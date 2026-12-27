@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_plugin_protocol/evaluated_call.rs lives
 paragraph end
 code start
 file: evaluated_call.rs
-use crate::_plugin_protocol::_protocol::{
+use crate::console_protocol::{
     FromValue, ShellError, Span, Spanned, Value,
     ast::{self, Expression},
     engine::{Call, CallImpl, EngineState, Stack},
@@ -51,8 +51,8 @@ impl EvaluatedCall {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_plugin_protocol::_protocol::{Value, Span, IntoSpanned};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Value, Span, IntoSpanned};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let head = Span::test_data();
     /// let mut call = EvaluatedCall::new(head);
     /// call.add_positional(Value::test_int(1337));
@@ -67,8 +67,8 @@ impl EvaluatedCall {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_plugin_protocol::_protocol::{Value, Span, IntoSpanned};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Value, Span, IntoSpanned};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let head = Span::test_data();
     /// let mut call = EvaluatedCall::new(head);
     /// call.add_named("foo".into_spanned(head), Value::test_string("bar"));
@@ -84,8 +84,8 @@ impl EvaluatedCall {
     /// # Example
     ///
     /// ```rust
-    /// # use crate::_plugin_protocol::_protocol::{Value, Span, IntoSpanned};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Value, Span, IntoSpanned};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let head = Span::test_data();
     /// let mut call = EvaluatedCall::new(head);
     /// call.add_flag("pretty".into_spanned(head));
@@ -182,8 +182,8 @@ impl EvaluatedCall {
     /// # Examples
     /// Invoked as `my_command --foo`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -198,8 +198,8 @@ impl EvaluatedCall {
     ///
     /// Invoked as `my_command --bar`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -214,8 +214,8 @@ impl EvaluatedCall {
     ///
     /// Invoked as `my_command --foo=true`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -230,8 +230,8 @@ impl EvaluatedCall {
     ///
     /// Invoked as `my_command --foo=false`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -246,8 +246,8 @@ impl EvaluatedCall {
     ///
     /// Invoked with wrong type as `my_command --foo=1`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -293,8 +293,8 @@ impl EvaluatedCall {
     /// # Examples
     /// Invoked as `my_command --foo 123`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -314,8 +314,8 @@ impl EvaluatedCall {
     ///
     /// Invoked as `my_command`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -344,8 +344,8 @@ impl EvaluatedCall {
     /// Examples:
     /// Invoked as `my_command a b c`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -374,8 +374,8 @@ impl EvaluatedCall {
     /// # Examples
     /// Invoked as `my_command --foo 123`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -391,8 +391,8 @@ impl EvaluatedCall {
     ///
     /// Invoked as `my_command --bar 123`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -408,8 +408,8 @@ impl EvaluatedCall {
     ///
     /// Invoked as `my_command --foo abc`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,
@@ -435,8 +435,8 @@ impl EvaluatedCall {
     /// # Example
     /// Invoked as `my_command zero one two three`:
     /// ```
-    /// # use crate::_plugin_protocol::_protocol::{Spanned, Span, Value};
-    /// # use crate::_plugin_protocol::_plugin_protocol::EvaluatedCall;
+    /// # use crate::console_protocol::{Spanned, Span, Value};
+    /// # use crate::console_plugin_protocol::EvaluatedCall;
     /// # let null_span = Span::new(0, 0);
     /// # let call = EvaluatedCall {
     /// #     head: null_span,

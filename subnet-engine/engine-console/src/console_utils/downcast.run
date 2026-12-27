@@ -13,7 +13,7 @@ use std::any::Any;
 /// ```
 /// # use std::any::Any;
 /// # use std::fmt::Display;
-/// # use crate::_utils::_utils::downcast;
+/// # use crate::console_utils::downcast;
 /// fn foo<T: Display + Any>(x: T) {
 ///     match downcast::<T, usize>(x) {
 ///         Ok(x) => println!("usize: {x}"),

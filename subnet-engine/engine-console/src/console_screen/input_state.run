@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_screen/input_state.rs lives here as .ru
 paragraph end
 code start
 file: input_state.rs
-use crate::_screen::box_frame::BoxFrame;
-use crate::_screen::command_runner::{start_line, RunningJob};
-use crate::_screen::history_view::{filter_rows, load_database_rows, unique_commands, HistoryRow};
-use crate::_screen::pair_screen::{sample_pairs, CommandPair};
+use crate::console_screen::box_frame::BoxFrame;
+use crate::console_screen::command_runner::{start_line, RunningJob};
+use crate::console_screen::history_view::{filter_rows, load_database_rows, unique_commands, HistoryRow};
+use crate::console_screen::pair_screen::{sample_pairs, CommandPair};
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -53,7 +53,7 @@ impl KeyState {
                 "waiting after {}",
                 self.pending
                     .iter()
-                    .map(|key| crate::_screen::keymap::kname(key))
+                    .map(|key| crate::console_screen::keymap::kname(key))
                     .collect::<Vec<String>>()
                     .join(" ")
             )
@@ -134,12 +134,12 @@ pub struct InputState {
     pub tick: usize,
     pub block_until_job_done: bool,
     pub expanded: Vec<usize>,
-    pub infos: Vec<Option<crate::_screen::pair_screen::PairInfo>>,
+    pub infos: Vec<Option<crate::console_screen::pair_screen::PairInfo>>,
     pub info_open: Vec<usize>,
     pub comp_open: bool,
     pub comp_items: Vec<String>,
     pub comp_index: usize,
-    pub ai: crate::_screen::ai::AiState,
+    pub ai: crate::console_screen::ai::AiState,
 }
 
 impl Default for InputState {
@@ -186,7 +186,7 @@ impl InputState {
             tick: 0,
             block_until_job_done: false,
             expanded: Vec::new(),
-            ai: crate::_screen::ai::AiState::new(),
+            ai: crate::console_screen::ai::AiState::new(),
         }
     }
 
@@ -259,13 +259,13 @@ impl InputState {
 
     fn dispatch_tui_command(&mut self, command: &str) -> bool {
         if command == "open-tui-settings" {
-            crate::_screen::command_runner::toggle_tui_settings();
+            crate::console_screen::command_runner::toggle_tui_settings();
             return true;
         }
         let Some(package) = command.strip_prefix("open-tui-") else {
             return false;
         };
-        if let Err(error) = crate::_screen::command_runner::request_tui_package(package) {
+        if let Err(error) = crate::console_screen::command_runner::request_tui_package(package) {
             self.notice = error;
         }
         true
@@ -276,7 +276,7 @@ impl InputState {
         let layer = String::from(self.layer_name());
         let mut pending = self.key.pending.clone();
         pending.push(String::from(name));
-        let map = crate::_screen::keymap::shared();
+        let map = crate::console_screen::keymap::shared();
         if let Some(binding) = map.binding_of(&layer, &pending) {
             self.key.pending.clear();
             return Chord::Command(binding.command.clone());
@@ -428,7 +428,7 @@ impl InputState {
             .get(index)
             .map(|pair| pair.output.rows.len())
             .unwrap_or(0);
-        crate::_screen::box_stats::info_lines(info, count)
+        crate::console_screen::box_stats::info_lines(info, count)
     }
 
     pub fn toggle_expand(&mut self) {
@@ -466,7 +466,7 @@ impl InputState {
         self.info_open.clear();
         let total = self.pairs.len() * 2;
         self.focus = self.focus.min(total.saturating_sub(1));
-        crate::_screen::bar_view::scroll_box(-1000000);
+        crate::console_screen::bar_view::scroll_box(-1000000);
         self.notice = format!("closed command {}", index + 1);
     }
 
@@ -491,19 +491,19 @@ impl InputState {
         if self.expanded.contains(&self.focus) {
             match key {
                 "n" => {
-                    crate::_screen::bar_view::scroll_box(-1000000);
+                    crate::console_screen::bar_view::scroll_box(-1000000);
                     return;
                 }
                 "s" => {
-                    crate::_screen::bar_view::scroll_box(1000000);
+                    crate::console_screen::bar_view::scroll_box(1000000);
                     return;
                 }
                 "t" => {
-                    crate::_screen::bar_view::scroll_box(-3);
+                    crate::console_screen::bar_view::scroll_box(-3);
                     return;
                 }
                 "h" => {
-                    crate::_screen::bar_view::scroll_box(3);
+                    crate::console_screen::bar_view::scroll_box(3);
                     return;
                 }
                 _ => {}
@@ -612,10 +612,10 @@ impl InputState {
     }
 
     fn start_job(&mut self, line: &str) -> Vec<String> {
-        if let Some(message) = crate::_screen::command_runner::try_theme(line) {
+        if let Some(message) = crate::console_screen::command_runner::try_theme(line) {
             return vec![message];
         }
-        if let Some(message) = crate::_screen::command_runner::try_cd(line) {
+        if let Some(message) = crate::console_screen::command_runner::try_cd(line) {
             return vec![message];
         }
         match start_line(line) {
@@ -642,7 +642,7 @@ impl InputState {
         let _ = crossterm::execute!(std::io::stdout(), crossterm::event::DisableBracketedPaste);
         let early = job.poll();
         if let Some(Some(info)) = self.infos.last_mut() {
-            if let Some(stats) = crate::_screen::box_stats::read(job.pid()) {
+            if let Some(stats) = crate::console_screen::box_stats::read(job.pid()) {
                 info.stats = Some(stats);
             }
         }
@@ -650,7 +650,7 @@ impl InputState {
             pair.output.rows.extend(early);
         }
         ratatui::restore();
-        let code = crate::_screen::command_runner::run_passthrough(&mut job);
+        let code = crate::console_screen::command_runner::run_passthrough(&mut job);
         *terminal = ratatui::init();
         let _ = terminal.clear();
         let _ = crossterm::execute!(std::io::stdout(), crossterm::event::EnableBracketedPaste);
@@ -676,14 +676,14 @@ impl InputState {
         let new_rows = job.poll();
         let finished = job.exit;
         if let Some(Some(info)) = self.infos.last_mut() {
-            if let Some(stats) = crate::_screen::box_stats::read(pid) {
+            if let Some(stats) = crate::console_screen::box_stats::read(pid) {
                 info.stats = Some(stats);
             }
         }
         let Some(pair) = self.pairs.last_mut() else {
             return;
         };
-        let limit = crate::_screen::command_runner::MAX_ROWS;
+        let limit = crate::console_screen::command_runner::MAX_ROWS;
         for row in new_rows {
             let count = pair.output.rows.len();
             if count == limit {
@@ -740,7 +740,7 @@ impl InputState {
         self.text.push_str(cleaned.trim_end_matches("\n"));
         self.cursor = None;
         if self.text.chars().count() > 400 || self.text.lines().count() > 6 {
-            crate::_screen::bar_view::open_full_input();
+            crate::console_screen::bar_view::open_full_input();
         }
     }
 
@@ -768,7 +768,7 @@ impl InputState {
         let running = self.job.is_some();
         let finished_ok = !running && self.run_commands;
         let pid = self.job.as_ref().map(|job| job.pid());
-        self.infos.push(Some(crate::_screen::pair_screen::PairInfo {
+        self.infos.push(Some(crate::console_screen::pair_screen::PairInfo {
             started,
             duration: if running {
                 None
@@ -779,7 +779,7 @@ impl InputState {
             cwd,
             by: std::env::var("CONSOLE_ACTOR").unwrap_or_else(|_| String::from("user")),
             pid,
-            stats: pid.and_then(crate::_screen::box_stats::read),
+            stats: pid.and_then(crate::console_screen::box_stats::read),
         }));
         self.pairs.push(CommandPair {
             command: BoxFrame {
@@ -817,8 +817,8 @@ impl InputState {
             if handled {
                 return;
             }
-            if let Some(name) = crate::_screen::ai::key_name(&key)
-                && let Some(binding) = crate::_screen::keymap::shared().binding_of("ai", &[name])
+            if let Some(name) = crate::console_screen::ai::key_name(&key)
+                && let Some(binding) = crate::console_screen::keymap::shared().binding_of("ai", &[name])
                 && binding.command == "ai-leave"
             {
                 self.apply_command("ai-leave");
@@ -866,21 +866,21 @@ impl InputState {
         }
         match self.mode {
             Mode::Visual => {
-                if !crate::_screen::splash_bar::overlay_open() {
+                if !crate::console_screen::splash_bar::overlay_open() {
                     match key.code {
-                        KeyCode::Down => crate::_screen::bar_view::scroll_box(3),
-                        KeyCode::Up => crate::_screen::bar_view::scroll_box(-3),
-                        KeyCode::PageDown => crate::_screen::bar_view::scroll_box(12),
-                        KeyCode::PageUp => crate::_screen::bar_view::scroll_box(-12),
+                        KeyCode::Down => crate::console_screen::bar_view::scroll_box(3),
+                        KeyCode::Up => crate::console_screen::bar_view::scroll_box(-3),
+                        KeyCode::PageDown => crate::console_screen::bar_view::scroll_box(12),
+                        KeyCode::PageUp => crate::console_screen::bar_view::scroll_box(-12),
                         _ => {}
                     }
                 }
-                if crate::_screen::splash_bar::overlay_open() {
+                if crate::console_screen::splash_bar::overlay_open() {
                     match key.code {
-                        KeyCode::Down => crate::_screen::splash_bar::scroll(3),
-                        KeyCode::Up => crate::_screen::splash_bar::scroll(-3),
-                        KeyCode::PageDown => crate::_screen::splash_bar::scroll(12),
-                        KeyCode::PageUp => crate::_screen::splash_bar::scroll(-12),
+                        KeyCode::Down => crate::console_screen::splash_bar::scroll(3),
+                        KeyCode::Up => crate::console_screen::splash_bar::scroll(-3),
+                        KeyCode::PageDown => crate::console_screen::splash_bar::scroll(12),
+                        KeyCode::PageUp => crate::console_screen::splash_bar::scroll(-12),
                         _ => {}
                     }
                 }
@@ -940,7 +940,7 @@ impl InputState {
                             self.move_in_boxes(c.to_string().as_str())
                         }
                         "a" => self.apply_command("ai-mode"),
-                        "o" => crate::_screen::command_runner::request_fullscreen("opencode"),
+                        "o" => crate::console_screen::command_runner::request_fullscreen("opencode"),
                         "i" => {
                             self.menu_open = false;
                             self.mode = Mode::Insert;
@@ -969,12 +969,12 @@ impl InputState {
                             self.expanded.clear();
                             self.info_open.clear();
                             self.focus = (self.pairs.len() * 2).saturating_sub(1);
-                            crate::_screen::bar_view::scroll_box(-1000000);
+                            crate::console_screen::bar_view::scroll_box(-1000000);
                             self.notice = String::from("history cleared");
                         }
-                        "j" => crate::_screen::splash_bar::toggle_git(),
-                        "k" => crate::_screen::splash_bar::toggle_home(),
-                        "b" => crate::_screen::bar_view::scroll_any(-8),
+                        "j" => crate::console_screen::splash_bar::toggle_git(),
+                        "k" => crate::console_screen::splash_bar::toggle_home(),
+                        "b" => crate::console_screen::bar_view::scroll_any(-8),
                         "g" => {
                             let saved = std::mem::take(&mut self.text);
                             self.text = String::from("git gg");
@@ -1003,21 +1003,21 @@ impl InputState {
                             ],
                             &["Close"],
                         )),
-                        "f" => crate::_screen::bar_view::toggle_full_input(),
+                        "f" => crate::console_screen::bar_view::toggle_full_input(),
                         "m" => {
-                            self.notice = crate::_screen::command_runner::dev_mode_toggle();
+                            self.notice = crate::console_screen::command_runner::dev_mode_toggle();
                         }
                         "M" => {
-                            self.notice = crate::_screen::command_runner::dev_build_all();
+                            self.notice = crate::console_screen::command_runner::dev_build_all();
                         }
-                        "z" => crate::_screen::command_runner::request_jump(),
+                        "z" => crate::console_screen::command_runner::request_jump(),
                         "Z" => {
-                            self.notice = crate::_screen::command_runner::add_current_dir();
+                            self.notice = crate::console_screen::command_runner::add_current_dir();
                         }
                         "w" => {
-                            self.notice = crate::_screen::command_runner::open_website();
+                            self.notice = crate::console_screen::command_runner::open_website();
                         }
-                        "q" => crate::_screen::command_runner::quit_key(&mut self.quit),
+                        "q" => crate::console_screen::command_runner::quit_key(&mut self.quit),
                         _ => {}
                     }
                 }
@@ -1062,7 +1062,7 @@ impl InputState {
                 KeyCode::Esc => self.mode = Mode::Visual,
                 KeyCode::Enter if self.comp_open => self.comp_apply(),
                 KeyCode::Enter => {
-                    crate::_screen::bar_view::close_full_input();
+                    crate::console_screen::bar_view::close_full_input();
                     self.keep_line();
                     self.mode = Mode::Visual;
                 }
@@ -1100,7 +1100,7 @@ impl InputState {
     /// in; several open the completion box under the input, extended to
     /// their common prefix first.
     fn complete(&mut self) {
-        let candidates = crate::_screen::completion::candidates(&self.text);
+        let candidates = crate::console_screen::completion::candidates(&self.text);
         if candidates.is_empty() {
             self.notice = String::from("no completion");
             return;
@@ -1111,8 +1111,8 @@ impl InputState {
             self.comp_apply();
             return;
         }
-        let word = crate::_screen::completion::token(&self.text).len();
-        let common = crate::_screen::completion::common_prefix(&candidates);
+        let word = crate::console_screen::completion::token(&self.text).len();
+        let common = crate::console_screen::completion::common_prefix(&candidates);
         if common.len() > word {
             let keep = self.text.len() - word;
             self.text.truncate(keep);
@@ -1146,10 +1146,10 @@ impl InputState {
             self.comp_close();
             return;
         };
-        let keep = self.text.len() - crate::_screen::completion::token(&self.text).len();
+        let keep = self.text.len() - crate::console_screen::completion::token(&self.text).len();
         self.text.truncate(keep);
         self.text.push_str(&item);
-        if !item.ends_with('/') && !crate::_screen::completion::is_dir(&item) {
+        if !item.ends_with('/') && !crate::console_screen::completion::is_dir(&item) {
             self.text.push(' ');
         }
         self.cursor = None;
@@ -1158,7 +1158,7 @@ impl InputState {
 
     /// Typing with the box open re-lists candidates for the new word.
     fn comp_refresh(&mut self) {
-        let candidates = crate::_screen::completion::candidates(&self.text);
+        let candidates = crate::console_screen::completion::candidates(&self.text);
         if candidates.is_empty() {
             self.comp_close();
         } else {

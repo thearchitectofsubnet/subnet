@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/console_protocol/signature.rs lives here as .ru
 paragraph end
 code start
 file: signature.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, CompareTypes, DeclId, DeprecationEntry, Example, FromValue, IntoValue, PipelineData,
     ShellError, Span, SyntaxShape, Type, TypeSet, Value, VarId,
     engine::{Call, Command, CommandType, EngineState, Stack},
     shell_error::generic::GenericError,
 };
 use _derive_value::FromValue as DeriveFromValue;
-use crate::_protocol::_utils::NuCow;
+use crate::console_utils::NuCow;
 use serde::{Deserialize, Serialize};
 use std::fmt::Write;
 
@@ -477,7 +477,7 @@ impl Signature {
     ///
     /// - If the signature's output was unspecified [`Type::Any`] is returned.
     /// - If `input` is [`None`], it's treated as [`Type::Any`]. i.e. all IO pairs are considered.
-    /// - IO pairs where the given `input` is [assignable to](crate::_protocol::CompareTypes::is_assignable_to)
+    /// - IO pairs where the given `input` is [assignable to](crate::console_protocol::CompareTypes::is_assignable_to)
     ///   the input type are considered valid.
     /// - Custom values are assignable to list/table/record. Those fallback pairs are ignored
     ///   when a lattice match exists (so `semver | into string` is `string`).
@@ -1001,10 +1001,10 @@ impl Command for Predeclaration {
         _stack: &mut Stack,
         call: &Call,
         _input: PipelineData,
-    ) -> Result<PipelineData, crate::_protocol::ShellError> {
+    ) -> Result<PipelineData, crate::console_protocol::ShellError> {
         // A call can only resolve to a predeclaration whose `def` never defined it; report that
         // instead of panicking on the user's input.
-        Err(crate::_protocol::ShellError::NushellFailedSpanned {
+        Err(crate::console_protocol::ShellError::NushellFailedSpanned {
             msg: "Can't run a predeclaration without a body".to_string(),
             label: "originates from here".to_string(),
             span: call.head,
@@ -1083,7 +1083,7 @@ impl Command for BlockCommand {
         _stack: &mut Stack,
         _call: &Call,
         _input: PipelineData,
-    ) -> Result<crate::_protocol::PipelineData, crate::_protocol::ShellError> {
+    ) -> Result<crate::console_protocol::PipelineData, crate::console_protocol::ShellError> {
         Err(ShellError::Generic(GenericError::new_internal(
             "Internal error: can't run custom command with 'run', use block_id",
             "",

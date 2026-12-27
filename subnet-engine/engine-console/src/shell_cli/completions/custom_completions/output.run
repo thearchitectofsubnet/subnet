@@ -8,13 +8,13 @@ paragraph end
 code start
 file: output.rs
 use super::Narrowing;
-use crate::::completions::{
+use crate::shell_cli::completions::{
     CompletionOptions, Context, Fetched, MatchAlgorithm, NuMatcher, SemanticSuggestion,
     to_reedline_span,
 };
-use crate::::_color_config::{color_record_to_nustyle, lookup_ansi_color_style};
-use crate::::_protocol::{FromValue, ShellError, SuggestionKind, Type, Value, engine::CommandType};
-use crate::::_utils::strip_ansi_string_unlikely;
+use crate::console_color_config::{color_record_to_nustyle, lookup_ansi_color_style};
+use crate::console_protocol::{FromValue, ShellError, SuggestionKind, Type, Value, engine::CommandType};
+use crate::console_utils::strip_ansi_string_unlikely;
 use reedline::Suggestion;
 
 /// A completer's return value, after both accepted shapes are normalized.
@@ -432,7 +432,7 @@ pub(crate) fn map_value_completions(
                 .map(|suggestion| suggestion.into_semantic(default_span, clamp));
         }
 
-        let kind = crate::::_protocol::SuggestionKind::Value(value.get_type());
+        let kind = crate::console_protocol::SuggestionKind::Value(value.get_type());
         value
             .coerce_into_string()
             .ok()

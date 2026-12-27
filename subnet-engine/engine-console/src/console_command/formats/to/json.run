@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/formats/to/json.rs lives here a
 paragraph end
 code start
 file: json.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{FromValue, PipelineMetadata};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{FromValue, PipelineMetadata};
 
 #[derive(Clone)]
 pub struct ToJson;
@@ -70,20 +70,20 @@ impl Command for ToJson {
         let json_value = value_to_json_value(engine_state, value, span, serialize_types)?;
 
         let json_result = if raw {
-            crate::_command::::to_string_raw(&json_value)
+            crate::console_command::to_string_raw(&json_value)
         } else if let Some(tab_count) = use_tabs {
-            crate::_command::::to_string_with_tab_indentation(&json_value, tab_count)
+            crate::console_command::to_string_with_tab_indentation(&json_value, tab_count)
         } else if let Some(indent) = indent {
-            crate::_command::::to_string_with_indent(&json_value, indent)
+            crate::console_command::to_string_with_indent(&json_value, indent)
         } else {
-            crate::_command::::to_string(&json_value)
+            crate::console_command::to_string(&json_value)
         };
 
         match json_result {
             Ok(serde_json_string) => {
                 let res = Value::string(serde_json_string, span);
                 let metadata = PipelineMetadata {
-                    data_source: crate::_command::_protocol::DataSource::None,
+                    data_source: crate::console_protocol::DataSource::None,
                     content_type: Some(mime::APPLICATION_JSON.to_string()),
                     ..Default::default()
                 };
@@ -126,11 +126,11 @@ pub fn value_to_json_value(
     v: Value,
     call_span: Span,
     serialize_types: bool,
-) -> Result<crate::_command::::Value, ShellError> {
+) -> Result<crate::console_command::Value, ShellError> {
     let value_span = v.span();
     match serialize_types {
-        false => crate::_command::::Value::from_value(v),
-        true => crate::_command::::Value::from_value_serialized(v, engine_state)
+        false => crate::console_command::Value::from_value(v),
+        true => crate::console_command::Value::from_value_serialized(v, engine_state)
     }.map_err(|err| match err {
         ShellError::CantConvert { from_type, .. } if from_type == "closure" => ShellError::UnsupportedInput {
             msg: "closures are currently not deserializable (use --serialize to serialize as a string)".into(),

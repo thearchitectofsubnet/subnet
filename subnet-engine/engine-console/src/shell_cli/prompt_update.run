@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/shell_cli/prompt_update.rs lives here as .run o
 paragraph end
 code start
 file: prompt_update.rs
-use crate::::NushellPrompt;
+use crate::shell_cli::NushellPrompt;
 use log::{info, trace};
-use crate::::_engine::ClosureEvalOnce;
-use crate::::_protocol::{
+use crate::console_engine::ClosureEvalOnce;
+use crate::console_protocol::{
     Config, PipelineData, Value,
     engine::{EngineState, PromptContents, Stack},
     report_shell_error,

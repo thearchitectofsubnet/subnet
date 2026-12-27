@@ -12,8 +12,8 @@ file: mod.rs
 mod binary_widget;
 
 use crossterm::event::KeyEvent;
-use crate::_explore::_pretty_hex::HexStyles;
-use crate::_explore::_protocol::{
+use crate::console_pretty_hex::HexStyles;
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };

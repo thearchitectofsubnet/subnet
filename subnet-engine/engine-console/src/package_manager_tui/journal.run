@@ -21,7 +21,7 @@ pub struct Entry {
 }
 
 pub fn load() -> (String, Vec<Entry>) {
-    let dir = crate::_tui::pkgs::data_home().join("state/events");
+    let dir = crate::package_manager::pkgs::data_home().join("state/events");
     let name = fs::read_to_string(dir.join("current")).unwrap_or_default();
     let name = name.trim().to_string();
     let text = fs::read_to_string(dir.join(format!("{name}.jsonl")))

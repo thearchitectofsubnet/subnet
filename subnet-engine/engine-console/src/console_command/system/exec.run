@@ -9,7 +9,7 @@ code start
 file: exec.rs
 use std::borrow::Cow;
 
-use crate::_command::_engine::{command_prelude::*, env_to_strings};
+use crate::console_engine::{command_prelude::*, env_to_strings};
 
 #[derive(Clone)]
 pub struct Exec;
@@ -67,9 +67,9 @@ On Windows based systems, Nushell will wait for the command to finish and then e
         // Find the absolute path to the executable. If the command is not
         // found, display a helpful error message.
         let executable = {
-            let paths = crate::_command::_engine::env::path_str(engine_state, stack, call.head)?;
-            let Some(executable) = crate::_command::which(name_str.as_ref(), &paths, cwd.as_ref()) else {
-                return Err(crate::_command::command_not_found(
+            let paths = crate::console_engine::env::path_str(engine_state, stack, call.head)?;
+            let Some(executable) = crate::console_command::which(name_str.as_ref(), &paths, cwd.as_ref()) else {
+                return Err(crate::console_command::command_not_found(
                     &name_str,
                     call.head,
                     engine_state,
@@ -102,7 +102,7 @@ On Windows based systems, Nushell will wait for the command to finish and then e
         }
 
         // Configure args.
-        let args = crate::_command::eval_external_arguments(engine_state, stack, call_args.to_vec())?;
+        let args = crate::console_command::eval_external_arguments(engine_state, stack, call_args.to_vec())?;
         command.args(args.into_iter().map(|s| s.item));
 
         // Execute the child process, replacing/terminating the current process

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/status_bar.rs lives here as
 paragraph end
 code start
 file: status_bar.rs
-use crate::::{
+use crate::fuzzy_finder::{
     action::Action, draw::Ctx, fzf_tui::Mode, utils::strings::SPACE,
 };
 use ratatui::{

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_extra/extra/filters/each_while.rs l
 paragraph end
 code start
 file: each_while.rs
-use crate::_cmd_extra::_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
-use crate::_cmd_extra::_protocol::engine::Closure;
+use crate::console_engine::{ClosureEval, ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone)]
 pub struct EachWhile;
@@ -26,7 +26,7 @@ impl Command for EachWhile {
         vec!["for", "loop", "iterate"]
     }
 
-    fn signature(&self) -> crate::_cmd_extra::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build(self.name())
             .input_output_types(vec![(
                 Type::List(Box::new(Type::Any)),

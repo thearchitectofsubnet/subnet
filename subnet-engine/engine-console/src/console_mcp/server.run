@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_mcp/server.rs lives here as .run only (
 paragraph end
 code start
 file: server.rs
-use crate::_mcp::evaluation::Evaluator;
-use crate::_mcp::_protocol::{UseAnsiColoring, engine::EngineState};
+use crate::console_mcp::evaluation::Evaluator;
+use crate::console_protocol::{UseAnsiColoring, engine::EngineState};
 use rmcp::{
     RoleServer, ServerHandler,
     handler::server::{tool::ToolRouter, wrapper::Parameters},

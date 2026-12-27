@@ -15,8 +15,8 @@ file: types.rs
 use base64::{Engine, engine::general_purpose::STANDARD as BASE64_STANDARD};
 use chrono::{DateTime, FixedOffset};
 use kdl::{KdlEntry, KdlValue};
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::{Range, ast::CellPath, engine::EngineState};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{Range, ast::CellPath, engine::EngineState};
 use num_traits::ToPrimitive;
 use std::str::FromStr;
 

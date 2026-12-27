@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_engine/compile/redirect.rs lives here a
 paragraph end
 code start
 file: redirect.rs
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     IntoSpanned, OutDest, RegId, Span, Spanned,
     ast::{Expression, RedirectionTarget},
     engine::StateWorkingSet,

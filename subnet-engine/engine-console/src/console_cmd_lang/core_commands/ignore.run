@@ -7,15 +7,15 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/ignore.rs lives 
 paragraph end
 code start
 file: ignore.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 #[cfg(feature = "_cmd_lang__os")]
-use crate::_cmd_lang::_protocol::{
+use crate::console_protocol::{
     ByteStream,
     process::{ChildPipe, check_ok},
     shell_error::io::IoError,
     write_to_out_dest,
 };
-use crate::_cmd_lang::_protocol::{OutDest, engine::StateWorkingSet};
+use crate::console_protocol::{OutDest, engine::StateWorkingSet};
 #[cfg(feature = "_cmd_lang__os")]
 use std::{
     io::{self, Cursor},
@@ -34,7 +34,7 @@ impl Command for Ignore {
         "Ignore selected output streams from the previous command in the pipeline."
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("ignore")
             .input_output_types(vec![(Type::Any, Type::Any)])
             .switch(
@@ -228,9 +228,9 @@ fn handle_external_child(
     engine_state: &EngineState,
     stack: &mut Stack,
     span: Span,
-    mut child: crate::_cmd_lang::_protocol::process::ChildProcess,
-    stream_type: crate::_cmd_lang::_protocol::ByteStreamType,
-    metadata: Option<crate::_cmd_lang::_protocol::PipelineMetadata>,
+    mut child: crate::console_protocol::process::ChildProcess,
+    stream_type: crate::console_protocol::ByteStreamType,
+    metadata: Option<crate::console_protocol::PipelineMetadata>,
     consume_stdout: bool,
     consume_stderr: bool,
     show_errors: bool,

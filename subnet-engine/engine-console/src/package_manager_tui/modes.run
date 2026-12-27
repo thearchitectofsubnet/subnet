@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/package_manager_tui/modes.rs lives here as .run
 paragraph end
 code start
 file: modes.rs
-use crate::_tui::box_frame::BoxFrame;
-use crate::_tui::pkgs::Pkg;
-use crate::_tui::{journal, theme, App, Screen};
+use crate::package_manager::box_frame::BoxFrame;
+use crate::package_manager::pkgs::Pkg;
+use crate::package_manager::{journal, theme, App, Screen};
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::Rect;
 use ratatui::style::Style;
@@ -110,14 +110,14 @@ fn run_cmd(app: &mut App, line: &str) -> bool {
     let arg = it.next().map(String::from);
     match verb {
         "" => {}
-        "q" | "quit" => return crate::_tui::on_key(app, KeyCode::Char('q')),
+        "q" | "quit" => return crate::package_manager::on_key(app, KeyCode::Char('q')),
         "r" => app.refresh_status(),
         "vault" => match arg {
             Some(u) => {
                 let _ = std::process::Command::new("-entry")
                     .args(["vault", "remote", &u])
                     .output();
-                let _ = crate::_tui::build::capture(vec![
+                let _ = crate::package_manager::build::capture(vec![
                     String::from("-entry"),
                     String::from("vault"),
                     String::from("push"),
@@ -168,7 +168,7 @@ pub fn handle(app: &mut App, k: KeyEvent) -> bool {
     if app.vault_open {
         match code {
             KeyCode::Char('p') => {
-                app.vault_rx = Some(crate::_tui::build::capture(vec![
+                app.vault_rx = Some(crate::package_manager::build::capture(vec![
                     String::from("sh"),
                     String::from("-c"),
                     String::from("-entry vault push >/dev/null 2>&1; -entry vault"),
@@ -250,7 +250,7 @@ pub fn handle(app: &mut App, k: KeyEvent) -> bool {
         }
         KeyCode::Char('v') if packages && app.screen == Screen::Packages && app.open == 0 => {
             if app.vault.contains("no backup remote") {
-                let _ = crate::_tui::build::capture(vec![
+                let _ = crate::package_manager::build::capture(vec![
                     String::from("sh"),
                     String::from("-c"),
                     String::from("-entry vault setup && -entry vault push"),
@@ -268,7 +268,7 @@ pub fn handle(app: &mut App, k: KeyEvent) -> bool {
         KeyCode::Char('o') if packages && app.open == 0 => {
             return launch(app)
         }
-        _ => return crate::_tui::on_key(app, code),
+        _ => return crate::package_manager::on_key(app, code),
     }
     false
 }
@@ -298,7 +298,7 @@ pub fn overlay(f: &mut Frame, app: &App) {
         let st = Style::default().fg(theme::text());
         f.render_widget(Clear, r);
         f.render_widget(BoxFrame::lines("PM update", rows).view(st), r);
-        crate::_tui::mouse::add(r, crate::_tui::mouse::Target::Popup);
+        crate::package_manager::mouse::add(r, crate::package_manager::mouse::Target::Popup);
         return;
     }
     if app.vault_open {
@@ -320,21 +320,21 @@ pub fn overlay(f: &mut Frame, app: &App) {
         let st = Style::default().fg(theme::text());
         f.render_widget(Clear, r);
         f.render_widget(BoxFrame::lines("vault", rows).view(st), r);
-        crate::_tui::mouse::add(r, crate::_tui::mouse::Target::Popup);
+        crate::package_manager::mouse::add(r, crate::package_manager::mouse::Target::Popup);
         let base = r.x + 2;
         for (part, b) in [
-            ("p push now", crate::_tui::mouse::Button::Push),
-            ("r refresh", crate::_tui::mouse::Button::Refresh),
-            ("esc close", crate::_tui::mouse::Button::Close),
+            ("p push now", crate::package_manager::mouse::Button::Push),
+            ("r refresh", crate::package_manager::mouse::Button::Refresh),
+            ("esc close", crate::package_manager::mouse::Button::Close),
         ] {
             if let Some(off) = keys.find(part) {
                 let n = part.chars().count() as u16;
                 let col = keys[..off].chars().count() as u16;
                 let x = base + col;
                 if x + n <= r.x + r.width.saturating_sub(2) {
-                    crate::_tui::mouse::add(
+                    crate::package_manager::mouse::add(
                         Rect::new(x, keys_y, n, 1),
-                        crate::_tui::mouse::Target::Button(b),
+                        crate::package_manager::mouse::Target::Button(b),
                     );
                 }
             }
@@ -368,7 +368,7 @@ pub fn overlay(f: &mut Frame, app: &App) {
     let st = Style::default().fg(theme::text());
     f.render_widget(Clear, r);
     f.render_widget(BoxFrame::lines("keys", rows).view(st), r);
-    crate::_tui::mouse::add(r, crate::_tui::mouse::Target::Popup);
+    crate::package_manager::mouse::add(r, crate::package_manager::mouse::Target::Popup);
 }
 
 fn vault_info() -> Vec<String> {
@@ -440,7 +440,7 @@ fn overlay_list(f: &mut Frame, app: &App) {    if !app.help {
     let st = Style::default().fg(theme::text());
     f.render_widget(Clear, r);
     f.render_widget(BoxFrame::lines("keys", rows).view(st), r);
-    crate::_tui::mouse::add(r, crate::_tui::mouse::Target::Popup);
+    crate::package_manager::mouse::add(r, crate::package_manager::mouse::Target::Popup);
 }
 
 fn open(app: &mut App) {
@@ -461,7 +461,7 @@ fn launch(app: &mut App) -> bool {
         Some(p) => p.name.clone(),
         None => return false,
     };
-    let dir = crate::_tui::pkgs::data_home()
+    let dir = crate::package_manager::pkgs::data_home()
         .join("state/prefix")
         .join(&name)
         .join("current/bin");

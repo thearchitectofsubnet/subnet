@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_screen/pair_screen.rs lives here as .ru
 paragraph end
 code start
 file: pair_screen.rs
-use crate::_screen::box_frame::BoxFrame;
+use crate::console_screen::box_frame::BoxFrame;
 use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Color, Style};
@@ -60,7 +60,7 @@ pub fn draw_pairs(frame: &mut Frame, pairs: &[CommandPair]) {
     let area = frame.area();
     let mut used_height: u16 = 0;
     for pair in pairs {
-        let boxes = [(&pair.command, crate::_screen::theme::text()), (&pair.output, crate::_screen::theme::text())];
+        let boxes = [(&pair.command, crate::console_screen::theme::text()), (&pair.output, crate::console_screen::theme::text())];
         for (current, color) in boxes {
             let remaining = area.height.saturating_sub(used_height);
             if remaining == 0 {
@@ -86,6 +86,6 @@ pub struct PairInfo {
     pub cwd: String,
     pub by: String,
     pub pid: Option<u32>,
-    pub stats: Option<crate::_screen::box_stats::ProcStats>,
+    pub stats: Option<crate::console_screen::box_stats::ProcStats>,
 }
 code end

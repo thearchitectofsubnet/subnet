@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/utils/command.rs lives here as .ru
 paragraph end
 code start
 file: command.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::{
         entry::Entry,
         prototypes::{ActionSpec, ExecutionMode, Template},

@@ -10,25 +10,25 @@ file: session.rs
 //! Orchestration of a running TUI: focus, pages, data resolution, hooks,
 //! mouse routing, and the result record. Widget-specific behaviour lives in
 //! `widgets/*`; the session only applies the [`Effect`]s they return.
-use crate::_tui::app::{TuiApp, widget_to_record};
-use crate::_tui::filter::Filter;
-use crate::_tui::hooks::{self, HookOutcome, call_closure};
-use crate::_tui::keys::{KeyPress, normalize_bind, single_char};
-use crate::_tui::layout::{SplitterHandle, assign_areas, subtree_ids};
-use crate::_tui::stream::trim_front;
-use crate::_tui::theme::Theme;
-use crate::_tui::tree::TreeRow;
-use crate::_tui::widget::{Effect, Widget, WidgetKind, WidgetState};
-use crate::_tui::widgets::label::Slot;
-use crate::_tui::widgets::split::{SplitDir, SplitWidget};
+use crate::package_manager::app::{TuiApp, widget_to_record};
+use crate::package_manager::filter::Filter;
+use crate::package_manager::hooks::{self, HookOutcome, call_closure};
+use crate::package_manager::keys::{KeyPress, normalize_bind, single_char};
+use crate::package_manager::layout::{SplitterHandle, assign_areas, subtree_ids};
+use crate::package_manager::stream::trim_front;
+use crate::package_manager::theme::Theme;
+use crate::package_manager::tree::TreeRow;
+use crate::package_manager::widget::{Effect, Widget, WidgetKind, WidgetState};
+use crate::package_manager::widgets::label::Slot;
+use crate::package_manager::widgets::split::{SplitDir, SplitWidget};
 use crossterm::event::{Event, KeyEventKind, MouseButton, MouseEvent, MouseEventKind};
 use lscolors::LsColors;
-use crate::_tui::_color_config::StyleComputer;
-use crate::_tui::_engine::get_columns;
-use crate::_tui::_explore::style::create_lscolors;
-use crate::_tui::_protocol::engine::{Closure, EngineState, Stack};
-use crate::_tui::_protocol::{Config, Record, Span, Value};
-use crate::_tui::_utils::get_ls_colors;
+use crate::console_color_config::StyleComputer;
+use crate::console_engine::get_columns;
+use crate::console_explore::style::create_lscolors;
+use crate::console_protocol::engine::{Closure, EngineState, Stack};
+use crate::console_protocol::{Config, Record, Span, Value};
+use crate::console_utils::get_ls_colors;
 use ratatui::layout::{Position, Rect};
 use ratatui::style::Style;
 use std::cell::RefCell;
@@ -674,7 +674,7 @@ impl Session {
     pub fn inner_size(&self, id: &str) -> (u16, u16) {
         match self.areas.get(id) {
             Some(area) => (area.width.saturating_sub(2), area.height.saturating_sub(2)),
-            None => crate::_tui::_utils::terminal_size().unwrap_or((80, 24)),
+            None => crate::console_utils::terminal_size().unwrap_or((80, 24)),
         }
     }
 
@@ -1137,7 +1137,7 @@ impl Session {
                                 .get_mut(&search)
                                 .and_then(WidgetState::as_text_mut)
                             {
-                                *text = crate::_tui::widget::TextState::new(chord);
+                                *text = crate::package_manager::widget::TextState::new(chord);
                             }
                         }
                         None => {
@@ -1470,7 +1470,7 @@ impl Session {
     pub fn row_style(&self, row: &Value, computer: Option<&StyleComputer>) -> Style {
         if self.use_ls_colors
             && self.is_path_column("name", row)
-            && let Some(path) = crate::_tui::widgets::preview::row_path(row)
+            && let Some(path) = crate::package_manager::widgets::preview::row_path(row)
         {
             return self.theme.path_cell(&path, &self.cwd, &self.ls_colors);
         }
@@ -1679,7 +1679,7 @@ fn expand_range(value: Value) -> Value {
     let span = value.span();
     match value {
         Value::Range { val, .. } if val.is_bounded() => Value::list(
-            val.into_range_iter(span, crate::_tui::_protocol::Signals::empty())
+            val.into_range_iter(span, crate::console_protocol::Signals::empty())
                 .collect(),
             span,
         ),

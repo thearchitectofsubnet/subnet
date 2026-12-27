@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_lsp/symbols.rs lives here as .run only 
 paragraph end
 code start
 file: symbols.rs
-use crate::_lsp::{Id, LanguageServer, path_to_uri, span_to_range, uri_to_path};
+use crate::console_lsp::{Id, LanguageServer, path_to_uri, span_to_range, uri_to_path};
 use lsp_textdocument::{FullTextDocument, TextDocuments};
 use lsp_types::{
     DocumentSymbolParams, DocumentSymbolResponse, Location, Range, SymbolInformation, SymbolKind,
     Uri, WorkspaceSymbolParams, WorkspaceSymbolResponse,
 };
-use crate::_lsp::_protocol::{
+use crate::console_protocol::{
     DeclId, ModuleId, Span, VarId,
     engine::{CachedFile, EngineState, StateWorkingSet},
 };
@@ -199,7 +199,7 @@ impl SymbolCache {
                 .get_document_content(uri, None)
                 .expect("Failed to get_document_content!")
                 .as_bytes();
-            crate::_lsp::_parser::parse(
+            crate::console_parser::parse(
                 &mut working_set,
                 Some(
                     uri_to_path(uri)

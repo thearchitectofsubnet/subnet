@@ -11,7 +11,7 @@ file: carapace.rs
 //! typed flags and descriptions.
 
 use super::spec::{CommandSpec, FlagSpec, is_command_word};
-use crate::_command::_protocol::SyntaxShape;
+use crate::console_protocol::SyntaxShape;
 use serde::Deserialize;
 use std::collections::HashSet;
 

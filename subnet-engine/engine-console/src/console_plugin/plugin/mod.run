@@ -19,15 +19,15 @@ use std::{
     thread,
 };
 
-use crate::_plugin::_engine::documentation::{FormatterValue, HelpStyle, get_flags_section};
-use crate::_plugin::_plugin_core::{
+use crate::console_engine::documentation::{FormatterValue, HelpStyle, get_flags_section};
+use crate::console_plugin_core::{
     ClientCommunicationIo, CommunicationMode, InterfaceManager, PluginEncoder, PluginRead,
     PluginWrite,
 };
-use crate::_plugin::_plugin_protocol::{
+use crate::console_plugin_protocol::{
     CallInfo, CustomValueOp, GetCompletionInfo, PluginCustomValue, PluginInput, PluginOutput,
 };
-use crate::_plugin::_protocol::{
+use crate::console_protocol::{
     CustomValue, IntoSpanned, LabeledError, PipelineData, PluginMetadata, ShellError, Span,
     Spanned, Value, ast::Operator, casing::Casing,
 };
@@ -59,8 +59,8 @@ pub(crate) const OUTPUT_BUFFER_SIZE: usize = 16384;
 /// # Examples
 /// Basic usage:
 /// ```
-/// # use crate::_plugin::_plugin::*;
-/// # use crate::_plugin::_protocol::{LabeledError, Signature, Type, Value};
+/// # use crate::console_plugin::plugin::*;
+/// # use crate::console_protocol::{LabeledError, Signature, Type, Value};
 /// struct HelloPlugin;
 /// struct Hello;
 ///
@@ -112,7 +112,7 @@ pub trait Plugin: Sync {
     /// file:
     ///
     /// ```no_run
-    /// # use crate::_plugin::_plugin::{Plugin, PluginCommand};
+    /// # use crate::console_plugin::plugin::{Plugin, PluginCommand};
     /// # struct MyPlugin;
     /// # impl Plugin for MyPlugin {
     /// fn version(&self) -> String {
@@ -272,8 +272,8 @@ pub trait Plugin: Sync {
 /// point for the plugin, e.g.
 ///
 /// ```rust,no_run
-/// # use crate::_plugin::_plugin::*;
-/// # use crate::_plugin::_protocol::{PluginSignature, Value};
+/// # use crate::console_plugin::plugin::*;
+/// # use crate::console_protocol::{PluginSignature, Value};
 /// # struct MyPlugin;
 /// # impl MyPlugin { fn new() -> Self { Self }}
 /// # impl Plugin for MyPlugin {
@@ -568,7 +568,7 @@ where
                         call,
                         arg_type,
                         #[expect(deprecated, reason = "internal usage")]
-                        crate::_plugin::_protocol::engine::ExperimentalMarker,
+                        crate::console_protocol::engine::ExperimentalMarker,
                     )
                 } else {
                     None

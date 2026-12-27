@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_plugin_engine/context.rs lives here as 
 paragraph end
 code start
 file: context.rs
-use crate::_plugin_engine::util::MutableCow;
-use crate::_plugin_engine::_engine::{ClosureEvalOnce, eval_ir_call, get_eval_block_with_early_return, get_full_help};
-use crate::_plugin_engine::_plugin_protocol::{DynamicCompletionCall, EvaluatedCall};
-use crate::_plugin_engine::_protocol::{
+use crate::console_plugin_engine::util::MutableCow;
+use crate::console_engine::{ClosureEvalOnce, eval_ir_call, get_eval_block_with_early_return, get_full_help};
+use crate::console_plugin_protocol::{DynamicCompletionCall, EvaluatedCall};
+use crate::console_protocol::{
     BlockId, Config, DeclId, DynamicCompletionCallRef, IntoSpanned, OutDest, PipelineData,
     PluginIdentity, ShellError, Signals, Span, Spanned, Value,
     engine::{Call, Closure, EngineState, Redirection, Stack},

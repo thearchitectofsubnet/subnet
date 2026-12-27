@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/ast/unit.rs lives here as .run
 paragraph end
 code start
 file: unit.rs
-use crate::_protocol::{
+use crate::console_protocol::{
     Filesize, FilesizeUnit, IntoValue, ShellError, Span, Value, shell_error::generic::GenericError,
 };
 use serde::{Deserialize, Serialize};
@@ -90,7 +90,7 @@ impl Unit {
     ///
     /// # Examples
     /// ```
-    /// # use crate::_protocol::_protocol::{Unit, FilesizeUnit};
+    /// # use crate::console_protocol::{Unit, FilesizeUnit};
     /// assert_eq!(Unit::Nanosecond.as_str(), "ns");
     /// assert_eq!(Unit::Filesize(FilesizeUnit::B).as_str(), "B");
     /// assert_eq!(Unit::Second.as_str().parse(), Ok(Unit::Second));

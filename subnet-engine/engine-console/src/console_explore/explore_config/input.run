@@ -9,7 +9,7 @@ code start
 file: input.rs
 //! Keyboard input handling for the explore config TUI.
 
-use crate::_explore::explore_config::types::{
+use crate::console_explore::explore_config::types::{
     App, AppResult, EditorMode, Focus, ValueType, calculate_cursor_position,
 };
 use crossterm::event::{KeyCode, KeyModifiers};

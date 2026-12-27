@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/input.rs lives here as .run
 paragraph end
 code start
 file: input.rs
-use crate::::{
+use crate::fuzzy_finder::{
     config::ui::{BorderType, DEFAULT_PROMPT, Padding},
     screen::{colors::Colorscheme, layout::InputPosition},
     utils::input::Input,
@@ -129,7 +129,7 @@ pub fn draw_input_box(
 
     if matcher_running {
         f.render_widget(
-            Span::styled(LOADING_CHAR, Style::default().fg(crate::::config::themes::role_text())),
+            Span::styled(LOADING_CHAR, Style::default().fg(crate::fuzzy_finder::config::themes::role_text())),
             inner_input_chunks[3],
         );
     }

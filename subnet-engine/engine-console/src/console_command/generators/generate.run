@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_command/generators/generate.rs lives he
 paragraph end
 code start
 file: generate.rs
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::engine::Closure;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::engine::Closure;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct Generate;

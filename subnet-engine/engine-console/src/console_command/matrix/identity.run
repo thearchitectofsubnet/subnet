@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/matrix/identity.rs lives here a
 paragraph end
 code start
 file: identity.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::matrix::value::positive_dim;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_command::matrix::value::positive_dim;
 use ndarray::ArrayD;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixIdentity;

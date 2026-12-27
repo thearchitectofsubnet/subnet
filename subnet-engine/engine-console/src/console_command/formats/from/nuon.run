@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/formats/from/nuon.rs lives here
 paragraph end
 code start
 file: nuon.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct FromNuon;
@@ -22,7 +22,7 @@ impl Command for FromNuon {
         "Convert from nuon to structured data."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("from nuon")
             .input_output_types(vec![(Type::String, Type::Any)])
             .category(Category::Formats)
@@ -66,7 +66,7 @@ impl Command for FromNuon {
         let head = call.head;
         let (string_input, _span, metadata) = input.collect_string_strict(head)?;
 
-        match crate::_command::_nuon::from_nuon(&string_input, Some(head)) {
+        match crate::console_nuon::from_nuon(&string_input, Some(head)) {
             Ok(result) => Ok(result
                 .into_pipeline_data_with_metadata(metadata.map(|md| md.with_content_type(None)))),
             Err(err) => Err(ShellError::Generic(

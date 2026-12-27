@@ -21,8 +21,8 @@ pub(crate) fn diff_by_line(old: &str, new: &str) -> String {
     for change in diff.iter_all_changes() {
         let style = match change.tag() {
             ChangeTag::Equal => Style::new(),
-            ChangeTag::Delete => crate::_plugin_test_support::roles::err().into(),
-            ChangeTag::Insert => crate::_plugin_test_support::roles::text().into(),
+            ChangeTag::Delete => crate::console_plugin_test_support::roles::err().into(),
+            ChangeTag::Insert => crate::console_plugin_test_support::roles::text().into(),
         };
         let _ = write!(
             out,

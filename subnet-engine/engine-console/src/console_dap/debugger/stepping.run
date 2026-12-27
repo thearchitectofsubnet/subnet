@@ -11,8 +11,8 @@ file: stepping.rs
 //! environment, read from the real evaluation `Stack`.
 
 use super::DapDebugger;
-use crate::_dap::state::{RunMode, ShadowVar};
-use crate::_dap::_protocol::engine::{EngineState, Stack};
+use crate::console_dap::state::{RunMode, ShadowVar};
+use crate::console_protocol::engine::{EngineState, Stack};
 use std::sync::Arc;
 
 impl DapDebugger {
@@ -21,7 +21,7 @@ impl DapDebugger {
     /// step-into also stops, so F11 walks a builtin pipeline stage by stage.
     pub(crate) fn should_pause_mode(
         &self,
-        pos: &crate::_dap::source_map::SourcePos,
+        pos: &crate::console_dap::source_map::SourcePos,
         run_mode: RunMode,
         is_call: bool,
     ) -> Option<&'static str> {
@@ -63,9 +63,9 @@ impl DapDebugger {
         for (var_id, value) in &stack.vars {
             // Reserved specials: $nu/$env live in Globals, $in is injected
             // below.
-            if *var_id == crate::_dap::_protocol::NU_VARIABLE_ID
-                || *var_id == crate::_dap::_protocol::ENV_VARIABLE_ID
-                || *var_id == crate::_dap::_protocol::IN_VARIABLE_ID
+            if *var_id == crate::console_protocol::NU_VARIABLE_ID
+                || *var_id == crate::console_protocol::ENV_VARIABLE_ID
+                || *var_id == crate::console_protocol::IN_VARIABLE_ID
             {
                 continue;
             }
@@ -79,7 +79,7 @@ impl DapDebugger {
         }
         if let Some(v) = self.frames.last().and_then(|f| f.in_value.clone()) {
             vars.insert(
-                crate::_dap::_protocol::IN_VARIABLE_ID.get(),
+                crate::console_protocol::IN_VARIABLE_ID.get(),
                 ShadowVar {
                     name: "in".to_string(),
                     value: v,
@@ -109,7 +109,7 @@ impl DapDebugger {
 ///    before `merge_delta`), but their span points at the identifier in
 ///    source, so the sigil, type annotation and flag dashes are trimmed off
 ///    (`--tag: string = "dev"` → `tag`). A heuristic, hence second.
-pub(crate) fn var_name(engine_state: &EngineState, var_id: crate::_dap::_protocol::VarId) -> String {
+pub(crate) fn var_name(engine_state: &EngineState, var_id: crate::console_protocol::VarId) -> String {
     if let Some(name) = scope_var_name(engine_state, var_id) {
         return name;
     }
@@ -134,7 +134,7 @@ pub(crate) fn var_name(engine_state: &EngineState, var_id: crate::_dap::_protoco
 /// the order `ScopeFrame::get_var` itself resolves in, so when two overlays
 /// bind the same id we report the one shell would pick. Scope keys carry
 /// the `$` sigil.
-fn scope_var_name(engine_state: &EngineState, var_id: crate::_dap::_protocol::VarId) -> Option<String> {
+fn scope_var_name(engine_state: &EngineState, var_id: crate::console_protocol::VarId) -> Option<String> {
     let scope = &engine_state.scope;
     scope
         .active_overlays

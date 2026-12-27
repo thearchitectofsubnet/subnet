@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_lang/default_context.rs lives here 
 paragraph end
 code start
 file: default_context.rs
-use crate::_cmd_lang::*;
-use crate::_cmd_lang::_protocol::engine::{EngineState, StateWorkingSet};
+use crate::console_cmd_lang::*;
+use crate::console_protocol::engine::{EngineState, StateWorkingSet};
 
 pub fn create_default_context() -> EngineState {
     let engine_state = EngineState::new();

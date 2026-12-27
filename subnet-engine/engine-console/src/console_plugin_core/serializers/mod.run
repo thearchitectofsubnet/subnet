@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_plugin_core/serializers/mod.rs lives he
 paragraph end
 code start
 file: mod.rs
-use crate::_plugin_core::_plugin_protocol::{PluginInput, PluginOutput};
-use crate::_plugin_core::_protocol::ShellError;
+use crate::console_plugin_protocol::{PluginInput, PluginOutput};
+use crate::console_protocol::ShellError;
 
 pub mod json;
 pub mod msgpack;

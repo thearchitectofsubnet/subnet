@@ -20,12 +20,12 @@ use std::error::Error;
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
-use crate::::errors::error_type::raise_state_error;
-use crate::::install::generation::{
+use crate::package_manager::errors::error_type::raise_state_error;
+use crate::package_manager::install::generation::{
     build_generation, current_generation, gen_dir_name, generation_owner_names, next_gen_number,
 };
-use crate::::narration::narration::{current_run_id, skip, step, with_op};
-use crate::::store::store::swap_link;
+use crate::package_manager::narration::narration::{current_run_id, skip, step, with_op};
+use crate::package_manager::store::store::swap_link;
 
 /// Result type used by the profile actions.
 pub type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
@@ -259,9 +259,9 @@ pub fn profile_activate(
     fs::create_dir_all(profile_root)?;
 
     let generation_dir = profile_root.join(gen_dir_name(next_gen_number(profile_root)?));
-    let generation_entries: Vec<crate::::install::generation::Entry> = triples
+    let generation_entries: Vec<crate::package_manager::install::generation::Entry> = triples
         .iter()
-        .map(|triple| crate::::install::generation::Entry {
+        .map(|triple| crate::package_manager::install::generation::Entry {
             owner: triple.name.clone(),
             target: triple.target.clone(),
             rel: PathBuf::from(&triple.rel),

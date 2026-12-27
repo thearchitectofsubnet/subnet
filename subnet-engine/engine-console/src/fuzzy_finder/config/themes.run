@@ -8,7 +8,7 @@ paragraph end
 code start
 file: themes.rs
 
-use crate::::screen::colors::{
+use crate::fuzzy_finder::screen::colors::{
     Colorscheme, GeneralColorscheme, HelpColorscheme, InputColorscheme, ModeColorscheme, PreviewColorscheme, ResultsColorscheme,
 };
 use ratatui::style::Color as RatatuiColor;

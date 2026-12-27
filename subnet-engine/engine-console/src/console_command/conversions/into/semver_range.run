@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_command/conversions/into/semver_range.r
 paragraph end
 code start
 file: semver_range.rs
-use crate::_command::semver::parse;
-use crate::_command::semver::range::SemverRangeValue;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_command::semver::parse;
+use crate::console_command::semver::range::SemverRangeValue;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct IntoSemverRange;

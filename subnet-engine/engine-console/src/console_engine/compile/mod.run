@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_engine/compile/mod.rs lives here as .ru
 paragraph end
 code start
 file: mod.rs
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     CompileError, IntoSpanned, RegId, Span,
     ast::{Block, Expr, Pipeline, PipelineRedirection, RedirectionSource, RedirectionTarget},
     engine::StateWorkingSet,

@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/use_.rs lives he
 paragraph end
 code start
 file: use_.rs
-use crate::_cmd_lang::_engine::{
+use crate::console_engine::{
     command_prelude::*, find_in_dirs_env, get_dirs_var_from_call, get_eval_block, redirect_env,
 };
-use crate::_cmd_lang::_protocol::{
+use crate::console_protocol::{
     ast::{Expr, Expression},
     engine::CommandType,
     shell_error::generic::GenericError,
@@ -28,7 +28,7 @@ impl Command for Use {
         "Use definitions from a module, making them available in your shell."
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("use")
             .input_output_types(vec![(Type::Nothing, Type::Nothing)])
             .allow_variants_without_examples(true)

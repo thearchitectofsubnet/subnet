@@ -12,8 +12,8 @@ file: stepping.rs
 //! frontier do they resume the eval thread.
 
 use super::Session;
-use crate::_dap::dap::types::ContinueResponse;
-use crate::_dap::state::RunMode;
+use crate::console_dap::dap::types::ContinueResponse;
+use crate::console_dap::state::RunMode;
 
 impl Session {
     pub(super) fn on_continue(&mut self, seq: i64, cmd: &str) {

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_plugin_core/interface/stream/mod.rs liv
 paragraph end
 code start
 file: mod.rs
-use crate::_plugin_core::_plugin_protocol::{StreamData, StreamId, StreamMessage};
-use crate::_plugin_core::_protocol::{ShellError, Span, Value, shell_error::generic::GenericError};
+use crate::console_plugin_protocol::{StreamData, StreamId, StreamMessage};
+use crate::console_protocol::{ShellError, Span, Value, shell_error::generic::GenericError};
 use std::{
     collections::{BTreeMap, btree_map},
     iter::FusedIterator,

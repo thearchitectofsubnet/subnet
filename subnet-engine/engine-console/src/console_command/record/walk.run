@@ -8,8 +8,8 @@ paragraph end
 code start
 file: walk.rs
 use super::map_records;
-use crate::_command::_engine::{ClosureEval, command_prelude::*};
-use crate::_command::_protocol::{ast::PathMember, casing::Casing, engine::Closure};
+use crate::console_engine::{ClosureEval, command_prelude::*};
+use crate::console_protocol::{ast::PathMember, casing::Casing, engine::Closure};
 
 #[derive(Clone)]
 pub struct RecordWalk;

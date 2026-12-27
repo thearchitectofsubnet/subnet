@@ -10,16 +10,16 @@ file: macros.rs
 #[macro_export]
 macro_rules! record {
     {$($col:expr => $val:expr),* $(,)?} => {
-        $crate::_protocol::Record::from_iter(::std::vec![ $(
+        $crate::console_protocol::Record::from_iter(::std::vec![ $(
             (::std::string::String::from($col), $val)
         ),* ])
     };
 }
 
 /// Helper for constructing [Value::Record] instances for use in tests and
-/// [Example](crate::_protocol::Example)s
+/// [Example](crate::console_protocol::Example)s
 /// ```
-/// # use crate::_protocol::_protocol::{Value, test_record, record};
+/// # use crate::console_protocol::{Value, test_record, record};
 /// let test = test_record! {
 ///     "a" => "foo",
 ///     "b" => 42,
@@ -41,8 +41,8 @@ macro_rules! record {
 #[macro_export]
 macro_rules! test_record {
     {$($col:expr => $val:expr),* $(,)?} => {
-        $crate::_protocol::Value::test_record($crate::_protocol::record! { $(
-            $col => $crate::_protocol::IntoValue::into_value($val, $crate::_protocol::Span::test_data())
+        $crate::console_protocol::Value::test_record($crate::console_protocol::record! { $(
+            $col => $crate::console_protocol::IntoValue::into_value($val, $crate::console_protocol::Span::test_data())
         ),* })
     };
 }
@@ -53,9 +53,9 @@ pub const fn count_helper<const N: usize>(_: [(); N]) -> usize {
 }
 
 /// Helper for constructing table (list of records) values for use in tests and
-/// [Example](crate::_protocol::Example)s
+/// [Example](crate::console_protocol::Example)s
 /// ```
-/// # use crate::_protocol::_protocol::{Value, test_table, test_record, record};
+/// # use crate::console_protocol::{Value, test_table, test_record, record};
 /// let test = test_table![
 ///     ["a", "b", "c"];
 ///     [1, 2, 3],
@@ -73,34 +73,34 @@ pub const fn count_helper<const N: usize>(_: [(); N]) -> usize {
 macro_rules! test_table {
     (@replace_expr $_t:tt $sub:expr) => { $sub };
     (@count_tts $($smth:tt)*) => {
-        $crate::_protocol::macros::count_helper([$($crate::_protocol::test_table!(@replace_expr $smth ())),*])
+        $crate::console_protocol::macros::count_helper([$($crate::console_protocol::test_table!(@replace_expr $smth ())),*])
     };
     [[$($col:expr),+ $(,)?]; $([$($val:expr),+ $(,)?]),+ $(,)?] => {{
-        const COLUMNS: usize = $crate::_protocol::test_table!(@count_tts $($col)+);
+        const COLUMNS: usize = $crate::console_protocol::test_table!(@count_tts $($col)+);
         let columns: ::std::vec::Vec<::std::string::String> = ::std::vec![$($col.into()),+];
         let rows = vec![ $(
             {
-                const ROW_ITEMS: usize = $crate::_protocol::test_table!(@count_tts $($val)+);
+                const ROW_ITEMS: usize = $crate::console_protocol::test_table!(@count_tts $($val)+);
                 const _: () = assert!(ROW_ITEMS == COLUMNS) ;
-                $crate::_protocol::Value::test_record($crate::_protocol::Record::from_raw_cols_vals(
+                $crate::console_protocol::Value::test_record($crate::console_protocol::Record::from_raw_cols_vals(
                     columns.clone(),
                     ::std::vec![ $(
-                        $crate::_protocol::IntoValue::into_value($val, $crate::_protocol::Span::test_data())
+                        $crate::console_protocol::IntoValue::into_value($val, $crate::console_protocol::Span::test_data())
                     ),+ ],
-                    $crate::_protocol::Span::test_data(),
-                    $crate::_protocol::Span::test_data(),
+                    $crate::console_protocol::Span::test_data(),
+                    $crate::console_protocol::Span::test_data(),
                 ).expect("Number of columns and rows should be equal"))
             }
         ),+ ];
-        $crate::_protocol::Value::test_list(rows)
+        $crate::console_protocol::Value::test_list(rows)
     }};
 }
 
 /// Helper macro for constructing [`Value::List`] instances for use in tests and
-/// [Examples](crate::_protocol::Example)s.
+/// [Examples](crate::console_protocol::Example)s.
 ///
 /// ```
-/// # use crate::_protocol::_protocol::*;
+/// # use crate::console_protocol::*;
 /// #
 /// let test = test_list![
 ///     "abc",
@@ -119,19 +119,19 @@ macro_rules! test_table {
 #[macro_export]
 macro_rules! test_list {
     [$($entry:expr),* $(,)?] => {
-        $crate::_protocol::Value::test_list(::std::vec![
-            $($crate::_protocol::IntoValue::into_value($entry, $crate::_protocol::Span::test_data())),*
+        $crate::console_protocol::Value::test_list(::std::vec![
+            $($crate::console_protocol::IntoValue::into_value($entry, $crate::console_protocol::Span::test_data())),*
         ])
     };
 }
 
 /// Helper macro for constructing [`Value`] instances for use in tests and
-/// [Examples](crate::_protocol::Example)s.
+/// [Examples](crate::console_protocol::Example)s.
 ///
 /// Can be used to create simple scalar values with anything implementing
-/// [IntoValue](crate::_protocol::IntoValue):
+/// [IntoValue](crate::console_protocol::IntoValue):
 /// ```
-/// # use crate::_protocol::_protocol::*;
+/// # use crate::console_protocol::*;
 /// assert_eq!(test_value!(42),   Value::test_int(42));
 /// assert_eq!(test_value!(true), Value::test_bool(true));
 /// assert_eq!(test_value!(()),   Value::test_nothing());
@@ -139,7 +139,7 @@ macro_rules! test_list {
 ///
 /// Can be used in place of [`test_list!`]:
 /// ```
-/// # use crate::_protocol::_protocol::*;
+/// # use crate::console_protocol::*;
 /// let test =   test_value!(["abc", 42, true]);
 /// let expected = test_list!["abc", 42, true];
 /// assert_eq!(test, expected);
@@ -150,7 +150,7 @@ macro_rules! test_list {
 /// - keys can be bare identifiers in addition to string literals and variables.
 ///   (to use the value of an existing variable, wrap it in parentheses)
 /// ```
-/// # use crate::_protocol::_protocol::*;
+/// # use crate::console_protocol::*;
 /// let key_in_var = "foo";
 /// let test = test_value!({
 ///     a: 1,
@@ -168,7 +168,7 @@ macro_rules! test_list {
 /// The most important feature of [`test_value!`] is that it works recursively for all values.
 /// That makes it very powerful for constructing complex and nested values:
 /// ```
-/// # use crate::_protocol::_protocol::*;
+/// # use crate::console_protocol::*;
 /// let test = test_value!({
 ///     a: 1,
 ///     b: {
@@ -188,13 +188,13 @@ macro_rules! test_list {
 #[macro_export]
 macro_rules! test_value {
     (@recur, [$($item:tt),* $(,)?]) => {
-        $crate::_protocol::test_list![$(
-            $crate::_protocol::test_value!(@recur, $item)
+        $crate::console_protocol::test_list![$(
+            $crate::console_protocol::test_value!(@recur, $item)
         ),*]
     };
     (@recur, {$($col:tt : $val:tt),* $(,)?}) => {
-        $crate::_protocol::test_record! { $(
-            $crate::_protocol::test_value!(@col, $col) => $crate::_protocol::test_value!(@recur, $val)
+        $crate::console_protocol::test_record! { $(
+            $crate::console_protocol::test_value!(@col, $col) => $crate::console_protocol::test_value!(@recur, $val)
         ),* }
     };
     (@recur, $val:expr) => { $val };
@@ -203,9 +203,9 @@ macro_rules! test_value {
     (@col, $col:expr) => { $col };
 
     // top level calls
-    ([$($item:tt),* $(,)?]) => { $crate::_protocol::test_value!(@recur, [$($item),*]) };
-    ({$($col:tt : $val:tt),* $(,)?}) => { $crate::_protocol::test_value!(@recur, {$($col : $val),*}) };
-    ($val:expr) => { $crate::_protocol::IntoValue::into_value($val, $crate::_protocol::Span::test_data()) };
+    ([$($item:tt),* $(,)?]) => { $crate::console_protocol::test_value!(@recur, [$($item),*]) };
+    ({$($col:tt : $val:tt),* $(,)?}) => { $crate::console_protocol::test_value!(@recur, {$($col : $val),*}) };
+    ($val:expr) => { $crate::console_protocol::IntoValue::into_value($val, $crate::console_protocol::Span::test_data()) };
 }
 
 code end

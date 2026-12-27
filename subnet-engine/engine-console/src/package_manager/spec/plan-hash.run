@@ -333,8 +333,8 @@ pub fn package_plan_store_dir<P: PlanHashView>(pp: &P) -> String {
 // ---------------------------------------------------------------------------
 // The concrete plan-actions plan, and the spec values it carries
 
-use crate::::spec::plan_actions::PackagePlan;
-use crate::::spec::spec::{BuildArg, BuildStep, InstallArg, InstallForm, InstallSpec};
+use crate::package_manager::spec::plan_actions::PackagePlan;
+use crate::package_manager::spec::spec::{BuildArg, BuildStep, InstallArg, InstallForm, InstallSpec};
 
 impl RacketWrite for BuildArg {
     fn racket_write(&self, out: &mut String) {
@@ -432,19 +432,19 @@ impl PlanHashView for PackagePlan {
 // ---------------------------------------------------------------------------
 // The plan-derive plan, whose own module keeps a parallel set of value types
 
-impl VersionString for crate::::spec::plan_derive::Version {
+impl VersionString for crate::package_manager::spec::plan_derive::Version {
     fn version_to_string(&self) -> String {
         self.to_string()
     }
 }
 
-impl RacketWrite for crate::::spec::plan_derive::Form {
+impl RacketWrite for crate::package_manager::spec::plan_derive::Form {
     fn racket_write(&self, out: &mut String) {
         out.push_str(&self.to_string());
     }
 }
 
-impl RacketWrite for Option<crate::::spec::plan_derive::Form> {
+impl RacketWrite for Option<crate::package_manager::spec::plan_derive::Form> {
     fn racket_write(&self, out: &mut String) {
         if let Some(form) = self {
             form.racket_write(out);
@@ -452,10 +452,10 @@ impl RacketWrite for Option<crate::::spec::plan_derive::Form> {
     }
 }
 
-impl BuildStepView for crate::::spec::plan_derive::Form {
+impl BuildStepView for crate::package_manager::spec::plan_derive::Form {
     fn build_step_name(&self) -> String {
         match self {
-            crate::::spec::plan_derive::Form::List(items) => items
+            crate::package_manager::spec::plan_derive::Form::List(items) => items
                 .first()
                 .map(ToString::to_string)
                 .unwrap_or_default(),
@@ -465,7 +465,7 @@ impl BuildStepView for crate::::spec::plan_derive::Form {
 
     fn build_step_args(&self) -> Vec<String> {
         match self {
-            crate::::spec::plan_derive::Form::List(items) => {
+            crate::package_manager::spec::plan_derive::Form::List(items) => {
                 items.iter().skip(1).map(ToString::to_string).collect()
             }
             _ => Vec::new(),
@@ -473,7 +473,7 @@ impl BuildStepView for crate::::spec::plan_derive::Form {
     }
 }
 
-impl InstallSpecView for crate::::spec::plan_derive::InstallSpec {
+impl InstallSpecView for crate::package_manager::spec::plan_derive::InstallSpec {
     fn install_spec_forms(&self) -> String {
         self.forms
             .iter()
@@ -483,11 +483,11 @@ impl InstallSpecView for crate::::spec::plan_derive::InstallSpec {
     }
 }
 
-impl PlanHashView for crate::::spec::plan_derive::PackagePlan {
-    type Version = crate::::spec::plan_derive::Version;
-    type Step = crate::::spec::plan_derive::Form;
-    type Install = crate::::spec::plan_derive::InstallSpec;
-    type Check = Option<crate::::spec::plan_derive::Form>;
+impl PlanHashView for crate::package_manager::spec::plan_derive::PackagePlan {
+    type Version = crate::package_manager::spec::plan_derive::Version;
+    type Step = crate::package_manager::spec::plan_derive::Form;
+    type Install = crate::package_manager::spec::plan_derive::InstallSpec;
+    type Check = Option<crate::package_manager::spec::plan_derive::Form>;
 
     fn name(&self) -> &str {
         &self.name

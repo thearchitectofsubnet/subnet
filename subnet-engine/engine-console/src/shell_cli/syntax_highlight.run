@@ -9,10 +9,10 @@ code start
 file: syntax_highlight.rs
 use log::trace;
 use nu_ansi_term::Style;
-use crate::::_color_config::{get_matching_brackets_style, get_shape_color};
-use crate::::_engine::env;
-use crate::::_parser::{FlatShape, flatten_block, parse};
-use crate::::_protocol::{
+use crate::console_color_config::{get_matching_brackets_style, get_shape_color};
+use crate::console_engine::env;
+use crate::console_parser::{FlatShape, flatten_block, parse};
+use crate::console_protocol::{
     BlockId, ParseError, Span,
     ast::{Block, Expr, Expression, PipelineRedirection, RecordItem},
     engine::{EngineState, Stack, StateDelta, StateWorkingSet},
@@ -358,7 +358,7 @@ fn push_line_slice(out: &mut StyledText, style: Style, line: &str, start: usize,
 fn push_shaped_slice(
     out: &mut StyledText,
     shape: &FlatShape,
-    config: &crate::::_protocol::Config,
+    config: &crate::console_protocol::Config,
     line: &str,
     start: usize,
     end: usize,

@@ -19,8 +19,8 @@ file: backend.rs
 
 use runfile::data::json::{json_object, JsonValue};
 
-use crate::::error::{Error, Result};
-use crate::::store::Store;
+use crate::console_orchestrator::error::{Error, Result};
+use crate::console_orchestrator::store::Store;
 
 /// The record kind of one backend.
 pub const BACKEND: &str = "backend";
@@ -95,10 +95,10 @@ fn string(value: &str) -> JsonValue {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::::store::FileStore;
+    use crate::console_orchestrator::store::FileStore;
 
     fn temp_store() -> FileStore {
-        FileStore::open(crate::::store::temp_root("backend")).unwrap()
+        FileStore::open(crate::console_orchestrator::store::temp_root("backend")).unwrap()
     }
 
     #[test]

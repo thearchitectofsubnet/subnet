@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/list.rs 
 paragraph end
 code start
 file: list.rs
-use crate::_cmd_lang::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct OverlayList;
@@ -21,7 +21,7 @@ impl Command for OverlayList {
         "List all overlays with their active status."
     }
 
-    fn signature(&self) -> crate::_cmd_lang::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("overlay list")
             .category(Category::Core)
             .input_output_types(vec![(

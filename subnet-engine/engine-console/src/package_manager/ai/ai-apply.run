@@ -24,7 +24,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use super::ai_draft::Deliver;
-use crate::::machine::directories::{Scope, roots_data, scope_roots};
+use crate::package_manager::machine::directories::{Scope, roots_data, scope_roots};
 
 // ---------------------------------------------------------------------------
 // Applying

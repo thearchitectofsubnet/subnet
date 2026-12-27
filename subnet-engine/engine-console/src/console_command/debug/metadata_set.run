@@ -8,8 +8,8 @@ paragraph end
 code start
 file: metadata_set.rs
 use super::util::{extend_record_with_metadata, parse_metadata_from_record};
-use crate::_command::_engine::{ClosureEvalOnce, command_prelude::*};
-use crate::_command::_protocol::{DataSource, engine::Closure, shell_error::generic::GenericError};
+use crate::console_engine::{ClosureEvalOnce, command_prelude::*};
+use crate::console_protocol::{DataSource, engine::Closure, shell_error::generic::GenericError};
 
 #[derive(Clone)]
 pub struct MetadataSet;
@@ -23,7 +23,7 @@ impl Command for MetadataSet {
         "Set the metadata for items in the stream."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("metadata set")
             .input_output_types(vec![(Type::Any, Type::Any)])
             .optional(

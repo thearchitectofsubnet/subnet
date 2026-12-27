@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/package_manager_tui/install.rs lives here as .r
 paragraph end
 code start
 file: install.rs
-use crate::_tui::box_frame::BoxFrame;
-use crate::_tui::{build, pkgs, theme};
+use crate::package_manager::box_frame::BoxFrame;
+use crate::package_manager::{build, pkgs, theme};
 use ratatui::crossterm::event::{
     self, Event, KeyCode, KeyEventKind, KeyModifiers,
 };
@@ -119,7 +119,7 @@ fn draw(
     ])
     .areas(area);
     let n = a.height.saturating_sub(2) as usize;
-    let start = crate::_tui::window(sel, n, rows.len());
+    let start = crate::package_manager::window(sel, n, rows.len());
     let mut lines: Vec<Line<'static>> = Vec::new();
     for (i, r) in rows.iter().enumerate().skip(start).take(n) {
         let time = if r.state == "waiting" {
@@ -139,7 +139,7 @@ fn draw(
         if i == sel {
             st = st.add_modifier(Modifier::REVERSED);
         }
-        lines.push(Line::styled(crate::_tui::fit(&line, w), st));
+        lines.push(Line::styled(crate::package_manager::fit(&line, w), st));
     }
     let ok = rows.iter().filter(|r| r.state == "ok").count();
     let bad = rows.iter().filter(|r| r.state == "failed").count();

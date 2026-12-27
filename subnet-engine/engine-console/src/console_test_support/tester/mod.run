@@ -18,8 +18,8 @@ use std::{
 };
 
 use miette::Diagnostic;
-use crate::_test_support::_cmd_base::hook::eval_repl_hooks;
-use crate::_test_support::_protocol::{
+use crate::console_test_support::_cmd_base::hook::eval_repl_hooks;
+use crate::console_protocol::{
     CompileError, Config, FromValue, IntoValue, LabeledError, ParseError, PipelineData,
     PipelineExecutionData, ShellError, Span, Value,
     ast::Block,
@@ -27,15 +27,15 @@ use crate::_test_support::_protocol::{
     engine::{Command, EngineState, Stack, StateDelta, StateWorkingSet},
     shell_error::{io::IoError, network::NetworkError},
 };
-use crate::_test_support::_utils::{consts::ENV_PATH_SEPARATOR_CHAR, sync::KeyedLazyLock};
+use crate::console_utils::{consts::ENV_PATH_SEPARATOR_CHAR, sync::KeyedLazyLock};
 use parking_lot::{RwLock, const_rwlock};
 
-use crate::_test_support::harness::group::GroupKey;
+use crate::console_test_support::harness::group::GroupKey;
 
 #[cfg(feature = "_test_support__plugin")]
-use crate::_test_support::_plugin_engine::{GetPlugin, PersistentPlugin, PluginDeclaration};
+use crate::console_plugin_engine::{GetPlugin, PersistentPlugin, PluginDeclaration};
 #[cfg(feature = "_test_support__plugin")]
-use crate::_test_support::_protocol::{PluginIdentity, PluginSignature, RegisteredPlugin};
+use crate::console_protocol::{PluginIdentity, PluginSignature, RegisteredPlugin};
 
 /// Workspace root.
 ///
@@ -63,16 +63,16 @@ pub static ASSETS: LazyLock<PathBuf> =
 static INITIAL_ENGINE_STATES: KeyedLazyLock<GroupKey, EngineState> = KeyedLazyLock::new(|_| {
     // Some modules below are commented out because they don't depend on -test-support
     // Copied from `nu::command_context::add_command_context`
-    let engine_state = crate::_test_support::_cmd_lang::create_default_context();
+    let engine_state = crate::console_cmd_lang::create_default_context();
     #[cfg(feature = "_test_support__plugin")]
-    let engine_state = crate::_test_support::_cmd_plugin::add_plugin_command_context(engine_state);
-    let engine_state = crate::_test_support::_command::add__command_context(engine_state);
-    let engine_state = crate::_test_support::_cmd_extra::add_extra_command_context(engine_state);
+    let engine_state = crate::console_cmd_plugin::add_plugin_command_context(engine_state);
+    let engine_state = crate::console_command::add__command_context(engine_state);
+    let engine_state = crate::console_cmd_extra::add_extra_command_context(engine_state);
     #[cfg(feature = "_test_support__os")]
-    let engine_state = crate::_test_support::::add_cli_context(engine_state);
-    // let engine_state = crate::_test_support::_explore::add_explore_context(engine_state);
+    let engine_state = crate::console_test_support::add_cli_context(engine_state);
+    // let engine_state = crate::console_explore::add_explore_context(engine_state);
     #[cfg(feature = "_test_support__os")]
-    let engine_state = crate::_test_support::_tui::add_tui_context(engine_state);
+    let engine_state = crate::package_manager::add_tui_context(engine_state);
 
     // Make `engine_state` mutable without fiddling with features
     let mut engine_state = engine_state;
@@ -92,7 +92,7 @@ static INITIAL_ENGINE_STATES: KeyedLazyLock<GroupKey, EngineState> = KeyedLazyLo
         engine_state.add_env_var("PATHEXT".into(), Value::test_string(path_ext));
     }
 
-    crate::_test_support::_std::load_standard_library(&mut engine_state).expect("could not load standard library");
+    crate::console_std::load_standard_library(&mut engine_state).expect("could not load standard library");
 
     engine_state
 });
@@ -129,7 +129,7 @@ pub fn parse_file<'a>(
         .files
         .push(path.to_path_buf(), Span::unknown())
         .expect("a single file cannot be a circular import");
-    let block = crate::_test_support::_parser::parse(
+    let block = crate::console_parser::parse(
         &mut working_set,
         Some(&path.to_string_lossy()),
         source,
@@ -177,7 +177,7 @@ pub fn parse_file<'a>(
 /// # Examples
 ///
 /// ```rust
-/// use crate::_test_support::_test_support::prelude::*;
+/// use crate::console_test_support::prelude::*;
 ///
 /// let code = "use std/util ellie; ellie | ansi strip";
 /// let value: String = test().run(code)?;
@@ -187,11 +187,11 @@ pub fn parse_file<'a>(
 /// '|, . ,'
 ///  !_-(_\
 /// "#.trim_matches('\n'));
-/// # Ok::<(), crate::_test_support::_test_support::tester::TestError>(())
+/// # Ok::<(), crate::console_test_support::tester::TestError>(())
 /// ```
 ///
 /// ```rust
-/// use crate::_test_support::_test_support::prelude::*;
+/// use crate::console_test_support::prelude::*;
 ///
 /// let mut tester = test()
 ///     .env("FOO", "bar")
@@ -199,7 +199,7 @@ pub fn parse_file<'a>(
 ///
 /// let value: String = tester.run("$env.FOO")?;
 /// assert_eq!(value, "bar");
-/// # Ok::<(), crate::_test_support::_test_support::tester::TestError>(())
+/// # Ok::<(), crate::console_test_support::tester::TestError>(())
 /// ```
 pub fn test() -> NuTester {
     let mut engine_state = INITIAL_ENGINE_STATES.get(&GroupKey::current()).clone();
@@ -555,7 +555,7 @@ impl NuTester {
         let location = TestLocation(Location::caller());
         let (delta, block) = self.parse_and_compile(code)?;
         self.engine_state.merge_delta(delta)?;
-        crate::_test_support::_engine::eval_block::<WithoutDebug>(&self.engine_state, &mut self.stack, &block, data)
+        crate::console_engine::eval_block::<WithoutDebug>(&self.engine_state, &mut self.stack, &block, data)
             .map_err(|err| TestError {
                 location,
                 kind: TestErrorKind::Shell(err),
@@ -569,7 +569,7 @@ impl NuTester {
 
         let mut working_set = StateWorkingSet::new(&self.engine_state);
         let fname = format!("shell-tester-{}", self.fname_counter.get());
-        let block = crate::_test_support::_parser::parse(&mut working_set, Some(&fname), code, false);
+        let block = crate::console_parser::parse(&mut working_set, Some(&fname), code, false);
 
         if let Some(err) = working_set.parse_errors.into_iter().next() {
             return Err(TestError {

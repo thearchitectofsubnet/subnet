@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/shell_jump/shell.rs lives here as .run only (ow
 paragraph end
 code start
 file: shell.rs
-use crate::::cmd::InitHook;
+use crate::shell_jump::cmd::InitHook;
 
 #[derive(Debug, Eq, PartialEq)]
 pub struct Opts<'a> {

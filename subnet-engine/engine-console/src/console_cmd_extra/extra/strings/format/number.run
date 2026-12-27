@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_extra/extra/strings/format/number.r
 paragraph end
 code start
 file: number.rs
-use crate::_cmd_extra::_cmd_base::input_handler::{CellPathOnlyArgs, operate};
-use crate::_cmd_extra::_engine::command_prelude::*;
+use crate::console_cmd_extra::_cmd_base::input_handler::{CellPathOnlyArgs, operate};
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct FormatNumber;
@@ -22,7 +22,7 @@ impl Command for FormatNumber {
         "Format a number."
     }
 
-    fn signature(&self) -> crate::_cmd_extra::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("format number")
             .input_output_types(vec![(Type::Number, Type::record())])
             .switch(

@@ -8,7 +8,7 @@ paragraph end
 code start
 file: dir_info.rs
 use filesize::file_real_size_fast;
-use crate::_command::_protocol::{ShellError, Signals, Span, Value, record, shell_error::io::IoError};
+use crate::console_protocol::{ShellError, Signals, Span, Value, record, shell_error::io::IoError};
 use std::path::{Path, PathBuf};
 
 /// A glob pattern used for excluding entries in `du`, supporting both the legacy

@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/console_screen/cli_main.rs lives here as .run o
 paragraph end
 code start
 file: cli_main.rs
-use crate::_screen::clipboard_copy::copy_to_clipboard;
-use crate::_screen::input_state::InputState;
-use crate::_screen::screen_draw::draw_screen;
+use crate::console_screen::clipboard_copy::copy_to_clipboard;
+use crate::console_screen::input_state::InputState;
+use crate::console_screen::screen_draw::draw_screen;
 use crossterm::event::{
     self, DisableBracketedPaste, EnableBracketedPaste, Event, KeyCode, KeyEvent, KeyModifiers,
 };
@@ -61,7 +61,7 @@ fn print_headless_screen(width: u16, height: u16) {
 }
 
 fn run_screen() {
-    if crate::_screen::command_runner::enter_multiplexer() {
+    if crate::console_screen::command_runner::enter_multiplexer() {
         return;
     }
     let mut terminal = ratatui::init();
@@ -73,9 +73,9 @@ fn run_screen() {
         EnableBracketedPaste,
         crossterm::event::EnableMouseCapture
     );
-    let mut app = crate::_screen::app::App::new();
+    let mut app = crate::console_screen::app::App::new();
     loop {
-        crate::_screen::notify::take_notice(&mut app.state.notice, &mut app.state.notice_age);
+        crate::console_screen::notify::take_notice(&mut app.state.notice, &mut app.state.notice_age);
         terminal.draw(|frame| app.draw(frame)).expect("draw");
         let incoming = if event::poll(Duration::from_millis(50)).unwrap_or(false) {
             event::read().ok()
@@ -84,7 +84,7 @@ fn run_screen() {
         };
         app.state.poll_job();
         app.state.ai.poll();
-        crate::_screen::command_runner::report_run_state(app.state.run_state());
+        crate::console_screen::command_runner::report_run_state(app.state.run_state());
         app.state.run_alt(&mut terminal);
         app.state.tick += 1;
         app.state.age_notice();
@@ -95,14 +95,14 @@ fn run_screen() {
             Some(Event::Resize(width, height)) => app.on_resize(width, height),
             _ => {}
         }
-        if let Some(line) = crate::_screen::command_runner::take_fullscreen() {
+        if let Some(line) = crate::console_screen::command_runner::take_fullscreen() {
             let _ = execute!(
                 stdout(),
                 DisableBracketedPaste,
                 crossterm::event::DisableMouseCapture
             );
             ratatui::restore();
-            let code = crate::_screen::command_runner::run_fullscreen(&line);
+            let code = crate::console_screen::command_runner::run_fullscreen(&line);
             terminal = ratatui::init();
             let _ = execute!(
                 stdout(),
@@ -118,14 +118,14 @@ fn run_screen() {
                 }
             }
         }
-        if crate::_screen::command_runner::take_jump() {
+        if crate::console_screen::command_runner::take_jump() {
             let _ = execute!(
                 stdout(),
                 DisableBracketedPaste,
                 crossterm::event::DisableMouseCapture
             );
             ratatui::restore();
-            let _ = crate::_screen::command_runner::pick_directory();
+            let _ = crate::console_screen::command_runner::pick_directory();
             terminal = ratatui::init();
             let _ = execute!(
                 stdout(),
@@ -133,14 +133,14 @@ fn run_screen() {
                 crossterm::event::EnableMouseCapture
             );
         }
-        if crate::_screen::command_runner::take_theme_picker() {
+        if crate::console_screen::command_runner::take_theme_picker() {
             let _ = execute!(
                 stdout(),
                 DisableBracketedPaste,
                 crossterm::event::DisableMouseCapture
             );
             ratatui::restore();
-            crate::_screen::command_runner::pick_style();
+            crate::console_screen::command_runner::pick_style();
             terminal = ratatui::init();
             let _ = execute!(
                 stdout(),
@@ -165,7 +165,7 @@ fn run_screen() {
 
 fn print_app_screen(width: u16, height: u16) {
     let mut terminal = Terminal::new(TestBackend::new(width, height)).expect("test terminal");
-    let mut app = crate::_screen::app::App::new();
+    let mut app = crate::console_screen::app::App::new();
     app.state = scripted_state();
     app.state.menu_open = true;
     app.state.key.pending = vec![String::from("space")];
@@ -185,10 +185,10 @@ fn print_app_screen(width: u16, height: u16) {
 
 fn print_ai_screen(width: u16, height: u16) {
     let mut terminal = Terminal::new(TestBackend::new(width, height)).expect("test terminal");
-    let mut app = crate::_screen::app::App::new();
-    app.state.mode = crate::_screen::input_state::Mode::Ai;
+    let mut app = crate::console_screen::app::App::new();
+    app.state.mode = crate::console_screen::input_state::Mode::Ai;
     app.state.key.layer = String::from("ai");
-    app.state.ai = crate::_screen::ai::demo_state();
+    app.state.ai = crate::console_screen::ai::demo_state();
     terminal.draw(|frame| app.draw(frame)).expect("draw");
     let buffer = terminal.backend().buffer();
     for y in 0..height {
@@ -363,7 +363,7 @@ fn print_splash(which: &str, width: usize) {
         home_splash()
     };
     for line in lines {
-        println!("{}", crate::_screen::bar_model::cut(&line, width.max(1)));
+        println!("{}", crate::console_screen::bar_model::cut(&line, width.max(1)));
     }
 }
 

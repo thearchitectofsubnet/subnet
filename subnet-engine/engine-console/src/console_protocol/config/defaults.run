@@ -16,7 +16,7 @@ file: defaults.rs
 //! - Nushell-owned menu keybindings (not reedline's base emacs/vi maps)
 
 use super::reedline::{ParsedKeybinding, ParsedMenu};
-use crate::_protocol::{Record, Span, Value, record};
+use crate::console_protocol::{Record, Span, Value, record};
 use std::collections::HashMap;
 
 fn span() -> Span {

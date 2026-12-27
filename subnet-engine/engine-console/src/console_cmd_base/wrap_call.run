@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_cmd_base/wrap_call.rs lives here as .ru
 paragraph end
 code start
 file: wrap_call.rs
-use crate::_cmd_base::_engine::CallExt;
-use crate::_cmd_base::_protocol::{
+use crate::console_engine::CallExt;
+use crate::console_protocol::{
     DeclId, FromValue, ShellError, Span,
     engine::{Call, EngineState, Stack, StateWorkingSet},
 };
@@ -19,8 +19,8 @@ use crate::_cmd_base::_protocol::{
 ///
 /// To use, the actual command logic should be moved to a function. Then, `eval` and `eval_const` can be implemented like this:
 /// ```rust
-/// # use crate::_cmd_base::_engine::command_prelude::*;
-/// # use crate::_cmd_base::_cmd_base::WrapCall;
+/// # use crate::console_engine::command_prelude::*;
+/// # use crate::console_cmd_base::_cmd_base::WrapCall;
 /// # fn do_command_logic(call: WrapCall) -> Result<PipelineData, ShellError> { Ok(PipelineData::empty()) }
 ///
 /// # struct Command {}
@@ -40,9 +40,9 @@ use crate::_cmd_base::_protocol::{
 /// Then, the typical [`Call`] and [`CallExt`] operations can be called using destructuring:
 ///
 /// ```rust
-/// # use crate::_cmd_base::_engine::command_prelude::*;
-/// # use crate::_cmd_base::_cmd_base::WrapCall;
-/// # let ir_call = crate::_cmd_base::_protocol::ir::Call::build(crate::_cmd_base::_protocol::DeclId::new(0), Span::unknown()).finish();
+/// # use crate::console_engine::command_prelude::*;
+/// # use crate::console_cmd_base::_cmd_base::WrapCall;
+/// # let ir_call = crate::console_protocol::ir::Call::build(crate::console_protocol::DeclId::new(0), Span::unknown()).finish();
 /// # let call = WrapCall::Eval(&EngineState::new(), &mut Stack::new(), &Call::from(&ir_call));
 /// # fn do_command_logic(call: WrapCall) -> Result<(), ShellError> {
 /// let (call, required): (_, String) = call.req(0)?;

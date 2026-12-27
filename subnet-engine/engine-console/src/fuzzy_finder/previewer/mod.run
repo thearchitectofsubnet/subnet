@@ -25,7 +25,7 @@ use tokio::{
 };
 use tracing::{debug, trace, warn};
 
-use crate::::{
+use crate::fuzzy_finder::{
     channels::{
         entry::Entry,
         prototypes::{CommandSpec, Template},

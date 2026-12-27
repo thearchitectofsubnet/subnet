@@ -572,11 +572,11 @@ fn panic_message(payload: &(dyn Any + Send)) -> String {
 #[macro_export]
 macro_rules! with_trace {
     ($name:ident ( $($arg:expr),* $(,)? ) $(,)? $body:block) => {
-        $crate::::narration::event_text::call_with_trace(
+        $crate::package_manager::narration::event_text::call_with_trace(
             stringify!($name),
             || {
                 let args: Vec<String> = vec![
-                    $($crate::::narration::event_text::trace_arg_string(&$arg)),*
+                    $($crate::package_manager::narration::event_text::trace_arg_string(&$arg)),*
                 ];
                 args
             },
@@ -584,11 +584,11 @@ macro_rules! with_trace {
         )
     };
     ($name:expr, [ $($arg:expr),* $(,)? ] $(,)? $body:block) => {
-        $crate::::narration::event_text::call_with_trace(
+        $crate::package_manager::narration::event_text::call_with_trace(
             $name,
             || {
                 let args: Vec<String> = vec![
-                    $($crate::::narration::event_text::trace_arg_string(&$arg)),*
+                    $($crate::package_manager::narration::event_text::trace_arg_string(&$arg)),*
                 ];
                 args
             },

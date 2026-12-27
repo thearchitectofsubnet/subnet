@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/network/http/client.rs lives he
 paragraph end
 code start
 file: client.rs
-use crate::_command::{
+use crate::console_command::{
     formats::value_to_json_value,
     network::{
         http::{
@@ -24,9 +24,9 @@ use base64::{
 use dns_lookup::LookupErrorKind;
 use log::error;
 use multipart_rs::MultipartWriter;
-use crate::_command::_engine::{command_prelude::*, eval_ir_call};
+use crate::console_engine::{command_prelude::*, eval_ir_call};
 use _path::expand_path_with;
-use crate::_command::_protocol::{
+use crate::console_protocol::{
     ByteStream, LabeledError, PipelineMetadata, Signals, ir,
     shell_error::{
         generic::GenericError,
@@ -56,8 +56,8 @@ use ureq::unversioned::transport::NativeTlsConnector;
 #[cfg(feature = "_command__rustls-tls")]
 use ureq::unversioned::transport::RustlsConnector;
 
-use crate::_command::network::http::interruptible_tcp::{InterruptibleTcpConnector, make_on_connect};
-use crate::_command::network::http::interruptible_unix::{
+use crate::console_command::network::http::interruptible_tcp::{InterruptibleTcpConnector, make_on_connect};
+use crate::console_command::network::http::interruptible_unix::{
     InterruptibleUnixSocketConnector, make_on_connect_unix,
 };
 
@@ -607,7 +607,7 @@ fn send_json_request(
                     signals,
                 )
             } else {
-                let data = serde_json::from_str(&s).unwrap_or_else(|_| crate::_command::::Value::String(s));
+                let data = serde_json::from_str(&s).unwrap_or_else(|_| crate::console_command::Value::String(s));
                 send_cancellable_request(
                     request_url,
                     Box::new(|| req.send_json(data)),
@@ -1130,7 +1130,7 @@ fn transform_response_using_content_type(
             Some(converter_id) => {
                 let decl = engine_state.get_decl(converter_id);
                 if let Some(alias) = decl.as_alias() {
-                    return Err(crate::_command::formats::alias_converter_error(
+                    return Err(crate::console_command::formats::alias_converter_error(
                         engine_state,
                         alias,
                         "http",

@@ -12,7 +12,7 @@ file: source-url-check.rs
 // everything else must be a valid git URL. git/ and the vault keep the
 // strict check_git_url, so nothing local ever reaches a git command.
 
-use crate::::git::git_env::check_git_url;
+use crate::package_manager::git::git_env::check_git_url;
 
 /// A `local:` url or a valid git URL; anything else is refused.
 pub fn check_source_url(url: &str) {

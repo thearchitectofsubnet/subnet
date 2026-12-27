@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_bindings.rs lives here as 
 paragraph end
 code start
 file: parse_bindings.rs
-use crate::_parser::{
+use crate::console_parser::{
     lex_once::lex_span,
     parse_block,
     parse_helpers::garbage_pipeline,
@@ -18,7 +18,7 @@ use crate::_parser::{
 };
 
 use log::trace;
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     ParseError, Span, Type,
     ast::{Argument, Call, Expr, Expression, Pipeline},
     engine::StateWorkingSet,
@@ -227,10 +227,10 @@ pub fn parse_const(working_set: &mut StateWorkingSet, spans: &[Span]) -> (Pipeli
                                     let val_span = value.span();
 
                                     match value {
-                                        crate::_parser::_protocol::Value::String { val, .. }
-                                            if explicit_type == &crate::_parser::_protocol::Type::Glob =>
+                                        crate::console_protocol::Value::String { val, .. }
+                                            if explicit_type == &crate::console_protocol::Type::Glob =>
                                         {
-                                            value = crate::_parser::_protocol::Value::glob(val, false, val_span);
+                                            value = crate::console_protocol::Value::glob(val, false, val_span);
                                             const_type = value.get_type();
                                         }
                                         _ => {}

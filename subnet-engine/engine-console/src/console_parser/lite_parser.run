@@ -10,9 +10,9 @@ file: lite_parser.rs
 //! Lite parsing converts a flat stream of tokens from the lexer to a syntax element structure that
 //! can be parsed.
 
-use crate::_parser::{Token, TokenContents};
+use crate::console_parser::{Token, TokenContents};
 use itertools::{Either, Itertools};
-use crate::_parser::_protocol::{ParseError, Span, ast::RedirectionSource, engine::StateWorkingSet};
+use crate::console_protocol::{ParseError, Span, ast::RedirectionSource, engine::StateWorkingSet};
 use std::mem;
 
 #[derive(Debug, Clone, Copy)]

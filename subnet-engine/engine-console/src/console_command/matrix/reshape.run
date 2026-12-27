@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/matrix/reshape.rs lives here as
 paragraph end
 code start
 file: reshape.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixReshape;
@@ -63,7 +63,7 @@ impl Command for MatrixReshape {
                 .array
                 .into_shape_with_order(ndarray::IxDyn(&[total]))
                 .map_err(|e| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Reshape error",
                         e.to_string(),
                         head,
@@ -72,7 +72,7 @@ impl Command for MatrixReshape {
         } else {
             let first_dim: Option<i64> = call.opt(engine_state, stack, 0)?;
             let first_dim = first_dim.ok_or_else(|| {
-                ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                     "Missing dimensions",
                     "at least one dimension is required, or use --flatten",
                     head,
@@ -86,7 +86,7 @@ impl Command for MatrixReshape {
                     Ok(d) if d > 0 => shape.push(d as usize),
                     _ => {
                         return Err(ShellError::Generic(
-                            crate::_command::_protocol::shell_error::generic::GenericError::new(
+                            crate::console_protocol::shell_error::generic::GenericError::new(
                                 "Invalid dimensions",
                                 "dimensions must be positive integers",
                                 head,
@@ -99,7 +99,7 @@ impl Command for MatrixReshape {
             for &d in &shape {
                 if d == 0 {
                     return Err(ShellError::Generic(
-                        crate::_command::_protocol::shell_error::generic::GenericError::new(
+                        crate::console_protocol::shell_error::generic::GenericError::new(
                             "Invalid dimensions",
                             "dimensions must be positive",
                             head,
@@ -111,7 +111,7 @@ impl Command for MatrixReshape {
             let expected: usize = shape.iter().product();
             if expected != matrix.array.len() {
                 return Err(ShellError::Generic(
-                    crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    crate::console_protocol::shell_error::generic::GenericError::new(
                         "Shape mismatch",
                         format!(
                             "cannot reshape {} elements into shape {:?} (would have {} elements)",
@@ -128,7 +128,7 @@ impl Command for MatrixReshape {
                 .array
                 .into_shape_with_order(ndarray::IxDyn(&shape))
                 .map_err(|e| {
-                    ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                    ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                         "Reshape error",
                         e.to_string(),
                         head,

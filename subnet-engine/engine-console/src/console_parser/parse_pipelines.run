@@ -8,10 +8,10 @@ paragraph end
 code start
 file: parse_pipelines.rs
 use log::trace;
-use crate::_parser::_protocol::{ParseError, Span, SyntaxShape, Type, ast::*, engine::StateWorkingSet};
+use crate::console_protocol::{ParseError, Span, SyntaxShape, Type, ast::*, engine::StateWorkingSet};
 use std::sync::Arc;
 
-use crate::_parser::{
+use crate::console_parser::{
     Token,
     lite_parser::{LiteCommand, LitePipeline, LiteRedirection, LiteRedirectionTarget, lite_parse},
     parse_expressions::is_env_variable_name,

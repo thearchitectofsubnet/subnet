@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/channels/remote_control.rs lives h
 paragraph end
 code start
 file: remote_control.rs
-use crate::::{
+use crate::fuzzy_finder::{
     cable::Cable,
     channels::{
         entry::into_ranges,

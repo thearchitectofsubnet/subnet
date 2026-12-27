@@ -7,12 +7,12 @@ subnet-engine/engine-console/src/console_command/matrix/map.rs lives here as .ru
 paragraph end
 code start
 file: map.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::matrix::value::value_to_f64;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_command::matrix::value::value_to_f64;
 use ndarray::ArrayD;
-use crate::_command::_engine::ClosureEvalOnce;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::engine::Closure;
+use crate::console_engine::ClosureEvalOnce;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::Closure;
 
 #[derive(Clone)]
 pub struct MatrixMap;
@@ -63,7 +63,7 @@ impl Command for MatrixMap {
                 .run_with_value(element)?
                 .into_value(head)?;
             vals.push(value_to_f64(&result, head).map_err(|_| {
-                ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+                ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                     "Invalid result",
                     "closure must return a number",
                     head,
@@ -72,7 +72,7 @@ impl Command for MatrixMap {
         }
 
         let array = ArrayD::from_shape_vec(shape, vals).map_err(|e| {
-            ShellError::Generic(crate::_command::_protocol::shell_error::generic::GenericError::new(
+            ShellError::Generic(crate::console_protocol::shell_error::generic::GenericError::new(
                 "Reshape error",
                 e.to_string(),
                 head,

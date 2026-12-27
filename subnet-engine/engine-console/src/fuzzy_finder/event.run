@@ -324,7 +324,7 @@ fn flush_resize_events(first_resize: (u16, u16)) -> ((u16, u16), (u16, u16)) {
 /// # Examples
 ///
 /// ```rust
-/// use crate::::::event::{convert_raw_event_to_key, Key};
+/// use crate::fuzzy_finder::event::{convert_raw_event_to_key, Key};
 /// use crossterm::event::{KeyEvent, KeyCode, KeyModifiers, KeyEventKind};
 ///
 /// let event = KeyEvent::new(KeyCode::Char('a'), KeyModifiers::CONTROL);

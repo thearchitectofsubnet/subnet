@@ -12,10 +12,10 @@ use std::io::{self, Write};
 use anyhow::{Context, Result};
 use askama::Template;
 
-use crate::::cmd::{Init, InitShell, Run};
-use crate::::config;
-use crate::::error::BrokenPipeHandler;
-use crate::::shell::{Bash, Elvish, Fish, Nushell, Opts, Posix, Powershell, Tcsh, Xonsh, Zsh};
+use crate::shell_jump::cmd::{Init, InitShell, Run};
+use crate::shell_jump::config;
+use crate::shell_jump::error::BrokenPipeHandler;
+use crate::shell_jump::shell::{Bash, Elvish, Fish, Nushell, Opts, Posix, Powershell, Tcsh, Xonsh, Zsh};
 
 impl Run for Init {
     fn run(&self) -> Result<()> {

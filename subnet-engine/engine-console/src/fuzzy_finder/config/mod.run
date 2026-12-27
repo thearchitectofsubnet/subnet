@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/config/mod.rs lives here as .run o
 paragraph end
 code start
 file: mod.rs
-use crate::::{
+use crate::fuzzy_finder::{
     cable::CABLE_DIR_NAME, channels::prototypes::DEFAULT_PROTOTYPE_NAME,
     history::DEFAULT_HISTORY_SIZE, utils::shell::Shell,
 };

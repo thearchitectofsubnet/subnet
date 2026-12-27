@@ -18,7 +18,7 @@ use std::ops::DerefMut;
 ///
 /// # Example
 /// ```rust
-/// use crate::::::matcher::lazy::LazyMutex;
+/// use crate::fuzzy_finder::matcher::lazy::LazyMutex;
 ///
 /// struct Thing {
 ///     // ...
@@ -70,7 +70,7 @@ impl<T> LazyMutex<T> {
 ///
 /// # Example
 /// ```ignore
-/// use crate::::::matcher::{lazy::MATCHER, matched_item::MatchedItem};
+/// use crate::fuzzy_finder::matcher::{lazy::MATCHER, matched_item::MatchedItem};
 ///
 /// let snapshot = channel_matcher.snapshot();
 ///

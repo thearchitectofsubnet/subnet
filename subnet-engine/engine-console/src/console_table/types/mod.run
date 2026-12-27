@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_table/types/mod.rs lives here as .run o
 paragraph end
 code start
 file: mod.rs
-use crate::_table::_color_config::StyleComputer;
-use crate::_table::_protocol::{Config, Signals, Span, TableIndexMode, TableMode, Value};
+use crate::console_color_config::StyleComputer;
+use crate::console_protocol::{Config, Signals, Span, TableIndexMode, TableMode, Value};
 
-use crate::_table::{NuTable, common::INDEX_COLUMN_NAME};
+use crate::console_table::{NuTable, common::INDEX_COLUMN_NAME};
 
 mod collapse;
 mod expanded;

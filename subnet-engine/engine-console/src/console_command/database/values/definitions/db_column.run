@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/database/values/definitions/db_
 paragraph end
 code start
 file: db_column.rs
-use crate::_command::database::values::definitions::db_row::DbRow;
+use crate::console_command::database::values::definitions::db_row::DbRow;
 
 #[derive(Debug)]
 pub struct DbColumn {

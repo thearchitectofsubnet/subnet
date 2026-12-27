@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/channels/channel.rs lives here as 
 paragraph end
 code start
 file: channel.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::{
         entry::Entry,
         entry_processor::{

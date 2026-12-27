@@ -8,7 +8,7 @@ paragraph end
 code start
 file: chained_error.rs
 use super::shell_error::ShellError;
-use crate::_protocol::Span;
+use crate::console_protocol::Span;
 use miette::{LabeledSpan, Severity, SourceCode};
 use thiserror::Error;
 

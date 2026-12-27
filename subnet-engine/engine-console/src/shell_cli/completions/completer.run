@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/shell_cli/completions/completer.rs lives here a
 paragraph end
 code start
 file: completer.rs
-use crate::::completions::{
+use crate::shell_cli::completions::{
     ArgValueCompletion, AttributableCompletion, AttributeCompletion, CellPathCompletion,
     CommandCompletion, CommandScope, Completer, CompletionOptions, DotNuCompletion,
     EnvVarCompletion, FileCompletion, FlagCompletion, NuMatcher, OperatorCompletion,
@@ -15,8 +15,8 @@ use crate::::completions::{
     base::{Fetched, SemanticSuggestion},
 };
 use lru::LruCache;
-use crate::::_parser::{parse, parse_shorter_head_reading};
-use crate::::_protocol::{
+use crate::console_parser::{parse, parse_shorter_head_reading};
+use crate::console_protocol::{
     BlockId, BuiltinCompletion, CommandWideCompleter, Completion, Config, DeclId, Flag, Record,
     Signature, Span, SuggestionKind, SyntaxShape, Value,
     ast::{
@@ -25,7 +25,7 @@ use crate::::_protocol::{
     },
     engine::{ArgType, Closure, Command, EngineState, Stack, StateWorkingSet},
 };
-use crate::::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use reedline::{
     Completer as ReedlineCompleter, CompletionOrigin, CompletionResult, CompletionStatus,
     Suggestions,

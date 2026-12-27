@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/matrix/get_col.rs lives here as
 paragraph end
 code start
 file: get_col.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixGetCol;
@@ -53,7 +53,7 @@ impl Command for MatrixGetCol {
 
         if matrix.array.ndim() != 2 {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Invalid dimensions",
                     format!(
                         "get-col requires a 2D matrix, got {} dimensions",
@@ -67,7 +67,7 @@ impl Command for MatrixGetCol {
         let ncols = matrix.array.shape()[1];
         if index >= ncols {
             return Err(ShellError::Generic(
-                crate::_command::_protocol::shell_error::generic::GenericError::new(
+                crate::console_protocol::shell_error::generic::GenericError::new(
                     "Index out of bounds",
                     format!(
                         "column index {} is out of bounds, matrix has {} columns",

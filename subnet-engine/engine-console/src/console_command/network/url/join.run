@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/network/url/join.rs lives here 
 paragraph end
 code start
 file: join.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 use super::query::{record_to_query_string, table_to_query_string};
 
@@ -20,7 +20,7 @@ impl Command for UrlJoin {
         "url join"
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("url join")
             .input_output_types(vec![(Type::record(), Type::String)])
             .category(Category::Network)
@@ -300,7 +300,7 @@ impl UrlComponents {
                 ..self
             }),
             _ => {
-                crate::_command::_protocol::report_shell_error(
+                crate::console_protocol::report_shell_error(
                     Some(stack),
                     engine_state,
                     &ShellError::Generic(GenericError::new(

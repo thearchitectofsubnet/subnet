@@ -12,7 +12,7 @@ use std::sync::{
     atomic::{AtomicBool, Ordering},
 };
 
-use crate::_plugin_core::_protocol::ShellError;
+use crate::console_protocol::ShellError;
 
 /// A shared container that may be empty, and allows threads to block until it has a value.
 ///

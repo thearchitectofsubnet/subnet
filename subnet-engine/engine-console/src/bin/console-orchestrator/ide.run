@@ -8,9 +8,9 @@ paragraph end
 code start
 file: ide.rs
 use miette::IntoDiagnostic;
-use ::::::NuCompleter;
-use ::::_parser::{FlatShape, flatten_block, parse};
-use ::::_protocol::{
+use crate::shell_cli::completions::completer::NuCompleter;
+use crate::console_parser::{FlatShape, flatten_block, parse};
+use crate::console_protocol::{
     DeclId, ShellError, Span, Value, VarId,
     engine::{EngineState, Stack, StateWorkingSet},
     report_shell_error,

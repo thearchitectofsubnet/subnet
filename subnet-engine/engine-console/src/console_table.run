@@ -17,7 +17,7 @@ mod util;
 pub mod common;
 
 pub use common::{StringResult, TableResult};
-pub use crate::_table::_color_config::TextStyle;
+pub use crate::console_color_config::TextStyle;
 pub use table::{NuRecords, NuRecordsValue, NuTable};
 pub use table_theme::TableTheme;
 pub use types::{CollapsedTable, ExpandedTable, JustTable, TableOpts, TableOutput};

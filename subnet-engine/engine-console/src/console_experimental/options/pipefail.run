@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_experimental/options/pipefail.rs lives 
 paragraph end
 code start
 file: pipefail.rs
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 /// Enable pipefail feature to ensure that the exit status of a pipeline
 /// accurately reflects the success or failure of all commands within that pipeline, not just

@@ -19,8 +19,8 @@ use std::{env, mem};
 use anyhow::anyhow;
 use anyhow::{Context, Result, bail};
 
-use crate::::db::{Dir, Epoch};
-use crate::::error::SilentExit;
+use crate::shell_jump::db::{Dir, Epoch};
+use crate::shell_jump::error::SilentExit;
 
 pub const SECOND: Epoch = 1;
 pub const MINUTE: Epoch = 60 * SECOND;

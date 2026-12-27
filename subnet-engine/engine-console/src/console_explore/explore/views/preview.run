@@ -16,8 +16,8 @@ use super::{
     cursor::WindowCursor2D,
 };
 use crossterm::event::KeyEvent;
-use crate::_explore::_color_config::TextStyle;
-use crate::_explore::_protocol::{
+use crate::console_color_config::TextStyle;
+use crate::console_protocol::{
     Value,
     engine::{EngineState, Stack},
 };

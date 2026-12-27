@@ -7,18 +7,18 @@ subnet-engine/engine-console/src/console_engine/eval.rs lives here as .run only 
 paragraph end
 code start
 file: eval.rs
-use crate::_engine::env::is_automatic_env_var;
-use crate::_engine::env::var;
-use crate::_engine::get_full_help;
-use crate::_engine::named_flags::{
+use crate::console_engine::env::is_automatic_env_var;
+use crate::console_engine::env::var;
+use crate::console_engine::get_full_help;
+use crate::console_engine::named_flags::{
     can_rest_spread, expand_flag_record, find_signature_flag, flag_type_accepts_nothing,
     list_spread_before_required_error, list_spread_without_rest_error,
 };
-use crate::_engine::{
+use crate::console_engine::{
     EvalBlockWithEarlyReturnFn,
     eval_ir::{eval_ir_block, expect_named_var_id},
 };
-use crate::_engine::_protocol::{
+use crate::console_protocol::{
     BlockId, CompareTypes, Config, ENV_VARIABLE_ID, IntoPipelineData, PipelineData,
     PipelineExecutionData, ShellError, Signature, Span, Value, VarId,
     ast::{
@@ -346,7 +346,7 @@ impl CallEval {
             .named
             .iter()
             // Ignore named arguments without var_id.
-            // There is some code in crate::_engine::::completions that relies on this behavior of `eval_call`.
+            // There is some code in crate::console_engine::completions that relies on this behavior of `eval_call`.
             .filter_map(|flag| Some((flag.var_id?, flag)))
             // Skip provided flags
             .filter(|(var_id, _)| !self.named_args.contains(var_id));
@@ -585,21 +585,21 @@ pub fn eval_expression_with_input<D: DebugContext>(
             }
             _ => {
                 let input_value = input.into_value(expr.span)?;
-                stack.add_var(crate::_engine::_protocol::IN_VARIABLE_ID, input_value);
+                stack.add_var(crate::console_protocol::IN_VARIABLE_ID, input_value);
                 input = eval_expression::<D>(engine_state, stack, expr)?.into_pipeline_data();
             }
         },
 
         Expr::StringInterpolation(_) | Expr::GlobInterpolation(_, _) => {
             let input_value = input.into_value(expr.span)?;
-            stack.add_var(crate::_engine::_protocol::IN_VARIABLE_ID, input_value);
+            stack.add_var(crate::console_protocol::IN_VARIABLE_ID, input_value);
             let value = eval_expression::<D>(engine_state, stack, expr)?;
             input = PipelineData::Value(value, None);
         }
 
         _ => {
             let input_value = input.into_value(expr.span)?;
-            stack.add_var(crate::_engine::_protocol::IN_VARIABLE_ID, input_value);
+            stack.add_var(crate::console_protocol::IN_VARIABLE_ID, input_value);
             let value = eval_expression::<D>(engine_state, stack, expr)?;
             input = PipelineData::Value(value, None);
         }
@@ -695,7 +695,7 @@ pub fn eval_variable(
 ) -> Result<Value, ShellError> {
     match var_id {
         // $nu
-        crate::_engine::_protocol::NU_VARIABLE_ID => {
+        crate::console_protocol::NU_VARIABLE_ID => {
             if let Some(val) = engine_state.get_constant(var_id) {
                 Ok(val.clone())
             } else {
@@ -719,7 +719,7 @@ pub fn eval_variable(
         }
         // interactive last-result (e.g. `$ans`)
         // Truncation warning is deferred until after print so data is visible first.
-        id if id == crate::_engine::_protocol::LAST_VARIABLE_ID => {
+        id if id == crate::console_protocol::LAST_VARIABLE_ID => {
             stack.defer_last_result_truncation_warning();
             stack.get_var(var_id, span)
         }

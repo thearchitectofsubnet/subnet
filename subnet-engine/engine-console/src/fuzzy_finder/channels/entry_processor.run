@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/fuzzy_finder/channels/entry_processor.rs lives 
 paragraph end
 code start
 file: entry_processor.rs
-use crate::::{
+use crate::fuzzy_finder::{
     channels::{entry::Entry, prototypes::Template},
     matcher::{injector::Injector, matched_item::MatchedItem},
 };

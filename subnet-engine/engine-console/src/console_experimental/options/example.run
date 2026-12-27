@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_experimental/options/example.rs lives h
 paragraph end
 code start
 file: example.rs
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 /// Example experimental option.
 ///

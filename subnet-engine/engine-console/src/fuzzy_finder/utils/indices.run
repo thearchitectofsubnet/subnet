@@ -28,7 +28,7 @@ const ELLIPSIS_CHAR_WIDTH_USIZE: usize = 1;
 ///
 /// # Examples
 /// ```
-/// use crate::::::utils::indices::truncate_highlighted_string;
+/// use crate::fuzzy_finder::utils::indices::truncate_highlighted_string;
 ///
 /// let s = "hello world";
 /// let highlighted_ranges = vec![(0, 2), (4, 8), (10, 11)];

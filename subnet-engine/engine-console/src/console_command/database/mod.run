@@ -12,7 +12,7 @@ mod query_plan;
 mod values;
 
 use commands::add_commands_decls;
-use crate::_command::_protocol::engine::StateWorkingSet;
+use crate::console_protocol::engine::StateWorkingSet;
 pub use query_plan::QueryPlan;
 pub use values::{
     MEMORY_DB, OpenedConnection, SQLiteDatabase, SQLiteQueryBuilder,

@@ -14,7 +14,7 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 
-use crate::_protocol::{
+use crate::console_protocol::{
     PluginIdentity, PluginMetadata, PluginSignature, ShellError, Span,
     shell_error::generic::GenericError,
 };

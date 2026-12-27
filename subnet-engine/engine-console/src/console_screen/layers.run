@@ -102,7 +102,7 @@ impl PaneBox {
             bottom: String::new(),
             focused: false,
             rows,
-            style: Style::default().fg(crate::_screen::theme::text()),
+            style: Style::default().fg(crate::console_screen::theme::text()),
         }
     }
 
@@ -175,7 +175,7 @@ impl FloatOverlay {
         Self {
             title: String::from(title),
             rows,
-            style: Style::default().fg(crate::_screen::theme::text()),
+            style: Style::default().fg(crate::console_screen::theme::text()),
         }
     }
 }
@@ -304,7 +304,7 @@ impl Widget for &ModalDialog {
             bottom: String::new(),
             focused: true,
             rows,
-            style: Style::default().fg(crate::_screen::theme::text()),
+            style: Style::default().fg(crate::console_screen::theme::text()),
         };
         Widget::render(&pane, rect, buf);
     }
@@ -348,7 +348,7 @@ pub fn draw_layered(frame: &mut ratatui::Frame, view: LayeredView) {
             height: (view.bar.len() as u16).min(area.height),
         };
         frame.render_widget(
-            Paragraph::new(view.bar.join("\n")).style(Style::default().fg(crate::_screen::theme::text())),
+            Paragraph::new(view.bar.join("\n")).style(Style::default().fg(crate::console_screen::theme::text())),
             rect,
         );
     }
@@ -362,7 +362,7 @@ pub fn draw_layered(frame: &mut ratatui::Frame, view: LayeredView) {
         frame.render_widget(modal, area);
     }
     if view.notifications {
-        crate::_screen::notify::draw_notify(frame, area);
+        crate::console_screen::notify::draw_notify(frame, area);
     }
 }
 code end

@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_table/types/general.rs lives here as .r
 paragraph end
 code start
 file: general.rs
-use crate::_table::_color_config::TextStyle;
-use crate::_table::_engine::column::get_columns;
-use crate::_table::_protocol::{Record, ShellError, Value};
+use crate::console_color_config::TextStyle;
+use crate::console_engine::column::get_columns;
+use crate::console_protocol::{Record, ShellError, Value};
 
-use crate::_table::{
+use crate::console_table::{
     NuRecordsValue, NuTable, StringResult, TableOpts, TableOutput, TableResult, clean_charset,
     colorize_space,
     common::{
@@ -50,7 +50,7 @@ fn list_table(input: Vec<Value>, opts: TableOpts<'_>) -> Result<Option<String>, 
 }
 
 fn get_key_style(topts: &TableOpts<'_>) -> TextStyle {
-    get_header_style(&topts.style_computer).alignment(crate::_table::_color_config::Alignment::Left)
+    get_header_style(&topts.style_computer).alignment(crate::console_color_config::Alignment::Left)
 }
 
 fn kv_table(record: Record, opts: TableOpts<'_>) -> StringResult {

@@ -298,22 +298,22 @@ where
 /// defaults the keywords had.
 macro_rules! raise_state_error {
     ($kind:expr, $who:expr, $message:expr $(,)?) => {
-        $crate::::errors::error_type::raise_state_error_at(
+        $crate::package_manager::errors::error_type::raise_state_error_at(
             $kind, $who, $message, &[], None, None, None,
         )
     };
     ($kind:expr, $who:expr, $message:expr, &[] $(,)?) => {
-        $crate::::errors::error_type::raise_state_error_at(
+        $crate::package_manager::errors::error_type::raise_state_error_at(
             $kind, $who, $message, &[], None, None, None,
         )
     };
     ($kind:expr, $who:expr, $message:expr, &[], None $(,)?) => {
-        $crate::::errors::error_type::raise_state_error_at(
+        $crate::package_manager::errors::error_type::raise_state_error_at(
             $kind, $who, $message, &[], None, None, None,
         )
     };
     ($kind:expr, $who:expr, $message:expr, &[], $hint:expr $(,)?) => {
-        $crate::::errors::error_type::raise_state_error_at(
+        $crate::package_manager::errors::error_type::raise_state_error_at(
             $kind,
             $who,
             $message,
@@ -324,33 +324,33 @@ macro_rules! raise_state_error {
         )
     };
     ($kind:expr, $who:expr, $message:expr, $fields:expr $(,)?) => {
-        $crate::::errors::error_type::raise_state_error_at(
+        $crate::package_manager::errors::error_type::raise_state_error_at(
             $kind,
             $who,
             $message,
-            &$crate::::errors::error_type::field_pairs(($fields).iter().cloned()),
+            &$crate::package_manager::errors::error_type::field_pairs(($fields).iter().cloned()),
             None,
             None,
             None,
         )
     };
     ($kind:expr, $who:expr, $message:expr, $fields:expr, None $(,)?) => {
-        $crate::::errors::error_type::raise_state_error_at(
+        $crate::package_manager::errors::error_type::raise_state_error_at(
             $kind,
             $who,
             $message,
-            &$crate::::errors::error_type::field_pairs(($fields).iter().cloned()),
+            &$crate::package_manager::errors::error_type::field_pairs(($fields).iter().cloned()),
             None,
             None,
             None,
         )
     };
     ($kind:expr, $who:expr, $message:expr, $fields:expr, $hint:expr $(,)?) => {
-        $crate::::errors::error_type::raise_state_error_at(
+        $crate::package_manager::errors::error_type::raise_state_error_at(
             $kind,
             $who,
             $message,
-            &$crate::::errors::error_type::field_pairs(($fields).iter().cloned()),
+            &$crate::package_manager::errors::error_type::field_pairs(($fields).iter().cloned()),
             $hint.map(|hint| hint.to_string()).as_deref(),
             None,
             None,

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/experimental/job_flush.rs lives
 paragraph end
 code start
 file: job_flush.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::engine::FilterTag;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::engine::FilterTag;
 
 #[derive(Clone)]
 pub struct JobFlush;
@@ -29,7 +29,7 @@ If a message is received while this command is executing, it may also be discard
 "
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("job flush")
             .category(Category::Experimental)
             .named(

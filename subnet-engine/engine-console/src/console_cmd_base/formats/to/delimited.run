@@ -8,7 +8,7 @@ paragraph end
 code start
 file: delimited.rs
 use indexmap::{IndexSet, indexset};
-use crate::_cmd_base::_protocol::Value;
+use crate::console_protocol::Value;
 
 pub fn merge_descriptors(values: &[Value]) -> Vec<String> {
     let mut ret: Vec<String> = vec![];

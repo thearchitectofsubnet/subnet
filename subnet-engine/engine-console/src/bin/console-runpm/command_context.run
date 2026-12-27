@@ -7,17 +7,17 @@ subnet-engine/engine-console/src/bin/console-runpm/command_context.rs lives here
 paragraph end
 code start
 file: command_context.rs
-use ::::_protocol::engine::EngineState;
+use crate::console_protocol::engine::EngineState;
 
 pub(crate) fn add_command_context(engine_state: EngineState) -> EngineState {
-    let engine_state = ::::_cmd_lang::add_default_context(engine_state);
+    let engine_state = crate::console_cmd_lang::add_default_context(engine_state);
     #[cfg(feature = "plugin")]
-    let engine_state = ::::_cmd_plugin::add_plugin_command_context(engine_state);
-    let engine_state = ::::_command::add__command_context(engine_state);
-    let engine_state = ::::_cmd_extra::add_extra_command_context(engine_state);
-    let engine_state = ::::::add_cli_context(engine_state);
-    let engine_state = ::::_explore::add_explore_context(engine_state);
-    ::::_tui::add_tui_context(engine_state)
+    let engine_state = crate::console_cmd_plugin::add_plugin_command_context(engine_state);
+    let engine_state = crate::console_command::add__command_context(engine_state);
+    let engine_state = crate::console_cmd_extra::add_extra_command_context(engine_state);
+    let engine_state = crate::shell_cli::commands::default_context::add_cli_context(engine_state);
+    let engine_state = crate::console_explore::add_explore_context(engine_state);
+    crate::console_tui::default_context::add_tui_context(engine_state)
 }
 
 code end

@@ -7,10 +7,10 @@ subnet-engine/engine-console/src/console_config/resolve.rs lives here as .run on
 paragraph end
 code start
 file: resolve.rs
-use crate::_config::env_access::EnvAccess;
-use crate::_config::errors::{ConfigError, ConfigWarning};
-use crate::_config::overrides::CliOverrides;
-use crate::_config::paths::{ConfigPath, NushellConfigDirs};
+use crate::console_config::env_access::EnvAccess;
+use crate::console_config::errors::{ConfigError, ConfigWarning};
+use crate::console_config::overrides::CliOverrides;
+use crate::console_config::paths::{ConfigPath, NushellConfigDirs};
 #[cfg(unix)]
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_extra/extra/math/arcsinh.rs lives h
 paragraph end
 code start
 file: arcsinh.rs
-use crate::_cmd_extra::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MathArcSinH;

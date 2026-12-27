@@ -17,11 +17,11 @@ file: ai.rs
 //! The boxes use the shell's own chrome ([`BoxFrame`]): rounded when idle,
 //! thick when focused, titles in the top edge and keys in the bottom one.
 
-use crate::_screen::box_frame::BoxFrame;
-use crate::_screen::input_state::InputState;
-use crate::_screen::_ai_client::ollama::OllamaDaemon;
-use crate::_screen::_ai_client::server::{ConsoleServer, OpencodeServer, ServerSession, Startup, startup};
-use crate::_screen::_ai_client::{
+use crate::console_screen::box_frame::BoxFrame;
+use crate::console_screen::input_state::InputState;
+use crate::console_ai_client::ollama::OllamaDaemon;
+use crate::console_ai_client::server::{ConsoleServer, OpencodeServer, ServerSession, Startup, startup};
+use crate::console_ai_client::{
     AcpClient, AcpHandle, AgentCommand, ClientOptions, ConfigOption, Event as AcpEvent,
     PermissionRequest, PermissionResponder, SessionUpdate, Transcript,
 };
@@ -821,7 +821,7 @@ impl AiState {
         });
         match answer {
             Some(text) if !text.trim().is_empty() => {
-                crate::_screen::clipboard_copy::copy_to_clipboard(&text);
+                crate::console_screen::clipboard_copy::copy_to_clipboard(&text);
                 self.notice = String::from("answer copied");
             }
             _ => self.notice = String::from("no answer to copy"),
@@ -1017,7 +1017,7 @@ impl AiState {
         let layer = self.layer();
         let mut sequence = self.pending.clone();
         sequence.push(name);
-        let shared = crate::_screen::keymap::shared();
+        let shared = crate::console_screen::keymap::shared();
         if let Some(binding) = shared.binding_of(layer, &sequence) {
             self.pending.clear();
             let command = binding.command.clone();
@@ -1153,12 +1153,12 @@ impl AiState {
                         rows.push(Line::from(vec![
                             Span::styled(
                                 marker.to_string(),
-                                Style::default().fg(crate::_screen::theme::dim()),
+                                Style::default().fg(crate::console_screen::theme::dim()),
                             ),
                             Span::styled(
                                 line,
                                 Style::default()
-                                    .fg(crate::_screen::theme::text())
+                                    .fg(crate::console_screen::theme::text())
                                     .add_modifier(Modifier::BOLD),
                             ),
                         ]));
@@ -1185,7 +1185,7 @@ impl AiState {
                     rows.push(Line::from(Span::styled(
                         format!("{}{} thought ({} rows)", pick, mark, lines.len()),
                         Style::default()
-                            .fg(crate::_screen::theme::dim())
+                            .fg(crate::console_screen::theme::dim())
                             .add_modifier(Modifier::ITALIC),
                     )));
                     if *open {
@@ -1193,7 +1193,7 @@ impl AiState {
                             for piece in wrap_text(line, width.saturating_sub(2)) {
                                 rows.push(Line::from(Span::styled(
                                     format!("  {}", piece),
-                                    Style::default().fg(crate::_screen::theme::dim()),
+                                    Style::default().fg(crate::console_screen::theme::dim()),
                                 )));
                             }
                         }
@@ -1216,9 +1216,9 @@ impl AiState {
                     rows.push(Line::from(Span::styled(
                         format!("{}{} {} · {}", pick, mark, title, state),
                         Style::default().fg(if *done {
-                            crate::_screen::theme::dim()
+                            crate::console_screen::theme::dim()
                         } else {
-                            crate::_screen::theme::text()
+                            crate::console_screen::theme::text()
                         }),
                     )));
                     if *open {
@@ -1226,7 +1226,7 @@ impl AiState {
                             for piece in wrap_text(line, width.saturating_sub(4)) {
                                 rows.push(Line::from(Span::styled(
                                     format!("    {}", piece),
-                                    Style::default().fg(crate::_screen::theme::dim()),
+                                    Style::default().fg(crate::console_screen::theme::dim()),
                                 )));
                             }
                         }
@@ -1235,7 +1235,7 @@ impl AiState {
                 Entry::Permission { question, .. } => {
                     rows.push(Line::from(Span::styled(
                         format!("? permission: {}", question),
-                        Style::default().fg(crate::_screen::theme::text()),
+                        Style::default().fg(crate::console_screen::theme::text()),
                     )));
                 }
                 // Errors get their own box under the answer.
@@ -1245,7 +1245,7 @@ impl AiState {
         if rows.is_empty() {
             rows.push(Line::from(Span::styled(
                 String::from("a opens AI mode · type a prompt · enter sends"),
-                Style::default().fg(crate::_screen::theme::dim()),
+                Style::default().fg(crate::console_screen::theme::dim()),
             )));
         }
         rows
@@ -1340,8 +1340,8 @@ fn save_run_document_at(dir: &Path, text: &str, stamp: u64) -> Result<PathBuf, S
 /// One markdown-ish row: headings bold, list markers as bullets, inline code
 /// dimmed, fences and their body dimmed. Colours come from the style engine.
 fn markdown_line(line: &str, in_code: &mut bool) -> Line<'static> {
-    let text = Style::default().fg(crate::_screen::theme::text());
-    let dim = Style::default().fg(crate::_screen::theme::dim());
+    let text = Style::default().fg(crate::console_screen::theme::text());
+    let dim = Style::default().fg(crate::console_screen::theme::dim());
     let trimmed = line.trim_start();
     if trimmed.starts_with("```") {
         *in_code = !*in_code;
@@ -1369,7 +1369,7 @@ fn markdown_line(line: &str, in_code: &mut bool) -> Line<'static> {
         let indent = line.len() - trimmed.len();
         let mut spans = vec![Span::styled(
             format!("{}• ", " ".repeat(indent)),
-            Style::default().fg(crate::_screen::theme::dim()),
+            Style::default().fg(crate::console_screen::theme::dim()),
         )];
         spans.extend(inline_spans(rest, text, dim));
         return Line::from(spans);
@@ -1377,7 +1377,7 @@ fn markdown_line(line: &str, in_code: &mut bool) -> Line<'static> {
     if let Some(rest) = trimmed.strip_prefix("> ") {
         return Line::from(Span::styled(
             format!("│ {}", rest),
-            Style::default().fg(crate::_screen::theme::dim()),
+            Style::default().fg(crate::console_screen::theme::dim()),
         ));
     }
     Line::from(inline_spans(line, text, dim))
@@ -1569,7 +1569,7 @@ pub fn draw(frame: &mut Frame, state: &InputState, area: Rect) -> Rect {
                 .map(|row| {
                     Line::from(Span::styled(
                         row.clone(),
-                        Style::default().fg(crate::_screen::theme::text()),
+                        Style::default().fg(crate::console_screen::theme::text()),
                     ))
                 })
                 .collect::<Vec<Line>>(),
@@ -1587,7 +1587,7 @@ pub fn draw(frame: &mut Frame, state: &InputState, area: Rect) -> Rect {
             .map(|row| {
                 Line::from(Span::styled(
                     row.clone(),
-                    Style::default().fg(crate::_screen::theme::dim()),
+                    Style::default().fg(crate::console_screen::theme::dim()),
                 ))
             })
             .collect::<Vec<Line>>(),
@@ -1673,10 +1673,10 @@ fn draw_menu(frame: &mut Frame, ai: &AiState, rect: Rect) {
                 Span::styled(
                     format!("{}  ", keys),
                     Style::default()
-                        .fg(crate::_screen::theme::text())
+                        .fg(crate::console_screen::theme::text())
                         .add_modifier(Modifier::BOLD),
                 ),
-                Span::styled(label.clone(), Style::default().fg(crate::_screen::theme::dim())),
+                Span::styled(label.clone(), Style::default().fg(crate::console_screen::theme::dim())),
             ])
         })
         .collect();
@@ -1692,17 +1692,17 @@ fn draw_menu(frame: &mut Frame, ai: &AiState, rect: Rect) {
 
 /// The leader menu's command entries: the key left to type, its label and the
 /// command it runs. The floating picker lists these too.
-pub fn leader_entries(ai: &AiState) -> Vec<crate::_screen::menu::MenuEntry> {
-    crate::_screen::keymap::shared()
+pub fn leader_entries(ai: &AiState) -> Vec<crate::console_screen::menu::MenuEntry> {
+    crate::console_screen::keymap::shared()
         .following(ai.layer(), &ai.pending)
         .into_iter()
         .map(|(binding, rest)| {
             let keys = rest
                 .iter()
-                .map(|key| crate::_screen::keymap::kname(key))
+                .map(|key| crate::console_screen::keymap::kname(key))
                 .collect::<Vec<String>>()
                 .join(" ");
-            crate::_screen::menu::MenuEntry::new(&keys, &command_label(&binding.command), &binding.command)
+            crate::console_screen::menu::MenuEntry::new(&keys, &command_label(&binding.command), &binding.command)
         })
         .collect()
 }
@@ -1754,7 +1754,7 @@ fn picker_rows(picker: &SessionPicker, width: usize) -> Vec<Line<'static>> {
             .map(|row| {
                 Line::from(Span::styled(
                     row,
-                    Style::default().fg(crate::_screen::theme::error()),
+                    Style::default().fg(crate::console_screen::theme::error()),
                 ))
             })
             .collect();
@@ -1762,7 +1762,7 @@ fn picker_rows(picker: &SessionPicker, width: usize) -> Vec<Line<'static>> {
     if picker.sessions.is_empty() {
         return vec![Line::from(Span::styled(
             String::from("no sessions yet · alt-n starts one"),
-            Style::default().fg(crate::_screen::theme::dim()),
+            Style::default().fg(crate::console_screen::theme::dim()),
         ))];
     }
     let now = now_millis();
@@ -1779,13 +1779,13 @@ fn picker_rows(picker: &SessionPicker, width: usize) -> Vec<Line<'static>> {
                 width.saturating_sub(pick.len() + state.len() + 6),
             );
             Line::from(vec![
-                Span::styled(pick.to_string(), Style::default().fg(crate::_screen::theme::dim())),
-                Span::styled(state.to_string(), Style::default().fg(crate::_screen::theme::text())),
+                Span::styled(pick.to_string(), Style::default().fg(crate::console_screen::theme::dim())),
+                Span::styled(state.to_string(), Style::default().fg(crate::console_screen::theme::text())),
                 Span::styled(
                     format!("{:>4}  ", age),
-                    Style::default().fg(crate::_screen::theme::dim()),
+                    Style::default().fg(crate::console_screen::theme::dim()),
                 ),
-                Span::styled(title, Style::default().fg(crate::_screen::theme::text())),
+                Span::styled(title, Style::default().fg(crate::console_screen::theme::text())),
             ])
         })
         .collect()
@@ -1833,7 +1833,7 @@ fn draw_errors(frame: &mut Frame, rows: &[String], rect: Rect) {
         .map(|row| {
             Line::from(Span::styled(
                 row.clone(),
-                Style::default().fg(crate::_screen::theme::error()),
+                Style::default().fg(crate::console_screen::theme::error()),
             ))
         })
         .collect();
@@ -1873,7 +1873,7 @@ fn draw_prompt(frame: &mut Frame, ai: &AiState, rect: Rect, rows: &[String]) {
         .map(|row| {
             Line::from(Span::styled(
                 row.clone(),
-                Style::default().fg(crate::_screen::theme::text()),
+                Style::default().fg(crate::console_screen::theme::text()),
             ))
         })
         .collect();
@@ -1904,7 +1904,7 @@ fn draw_box(
         rows: vec![String::new(); rect.height.saturating_sub(2) as usize],
     };
     let mut view = chrome
-        .view(Style::default().fg(crate::_screen::theme::text()))
+        .view(Style::default().fg(crate::console_screen::theme::text()))
         .focused(focused);
     if let Some(bottom) = bottom {
         view = view.label_bottom(bottom);
@@ -2730,7 +2730,7 @@ mod tests {
 
     #[test]
     fn the_status_shows_the_ollama_line() {
-        use crate::_screen::_ai_client::ollama::Daemon;
+        use crate::console_ai_client::ollama::Daemon;
         let mut ai = AiState::new();
         ai.local = Daemon::Failed(String::from("no binary")).message();
         assert!(

@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_lsp/workspace.rs lives here as .run onl
 paragraph end
 code start
 file: workspace.rs
-use crate::_lsp::{
+use crate::console_lsp::{
     Id, LanguageServer,
     ast::{self, find_id, find_reference_by_id},
     path_to_uri, span_to_range, uri_to_path,
@@ -19,11 +19,11 @@ use lsp_types::{
     TextDocumentPositionParams, TextEdit, Uri, WorkspaceEdit, WorkspaceFolder,
 };
 use miette::{IntoDiagnostic, Result, miette};
-use crate::_lsp::_protocol::{
+use crate::console_protocol::{
     Span,
     engine::{EngineState, StateWorkingSet},
 };
-use crate::_lsp::_utils::time::Instant;
+use crate::console_utils::time::Instant;
 use std::{
     collections::{BTreeMap, HashMap, HashSet},
     fs,
@@ -54,7 +54,7 @@ fn find_nu_scripts_in_folder(folder_uri: &Uri) -> Result<Vec<std::path::PathBuf>
     }
 
     let mut out = Vec::new();
-    if crate::_lsp::_experimental::DC_GLOB.get() {
+    if crate::console_experimental::DC_GLOB.get() {
         let iter = _glob::dc_glob::glob_from(&path, "**/*.nu")
             .map_err(|err| miette!(err.to_string()))?;
         for entry in iter {
@@ -365,7 +365,7 @@ impl LanguageServer {
         id_tracker: &mut IDTracker,
         definition_span: Option<Span>,
     ) -> Vec<Range> {
-        let block = crate::_lsp::_parser::parse(
+        let block = crate::console_parser::parse(
             working_set,
             fp.to_str(),
             file.get_content(None).as_bytes(),

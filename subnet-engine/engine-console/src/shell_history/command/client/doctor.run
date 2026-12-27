@@ -14,7 +14,7 @@ use _client::database::Sqlite;
 use _client::settings::Settings;
 use _common::shell::{Shell, shell_name};
 use _common::utils;
-use crate::::style::Paint;
+use crate::shell_history::style::Paint;
 use eyre::Result;
 use serde::Serialize;
 
@@ -374,8 +374,8 @@ impl RunShellHistoryInfo {
         };
 
         Self {
-            version: crate::::VERSION.to_string(),
-            commit: crate::::SHA.to_string(),
+            version: crate::shell_history::VERSION.to_string(),
+            commit: crate::shell_history::SHA.to_string(),
             sync,
             sqlite_version,
             setting_paths: SettingPaths::new(settings),

@@ -10,7 +10,7 @@ file: network.rs
 use miette::{Diagnostic, LabeledSpan};
 use thiserror::Error;
 
-use crate::_protocol::{ShellError, Span, Spanned};
+use crate::console_protocol::{ShellError, Span, Spanned};
 
 #[derive(Debug, Clone, PartialEq, Error, Diagnostic)]
 pub enum NetworkError {

@@ -825,9 +825,9 @@ impl Drop for ProfileLock {
     }
 }
 
-impl From<ActivateError> for crate::::errors::error_type::ExnFailState {
+impl From<ActivateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: ActivateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let message = error.to_string();
         ExnFailState::new(message, StateKind::Activate, Vec::new(), None, Some(Box::new(error)))
     }

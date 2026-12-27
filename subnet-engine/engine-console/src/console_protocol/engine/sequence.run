@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_protocol/engine/sequence.rs lives here 
 paragraph end
 code start
 file: sequence.rs
-use crate::_protocol::ShellError;
+use crate::console_protocol::ShellError;
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 
 /// Implements an atomically incrementing sequential series of numbers

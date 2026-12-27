@@ -8,8 +8,8 @@ paragraph end
 code start
 file: console_std.rs
 use log::trace;
-use crate::_std::_parser::parse;
-use crate::_std::_protocol::{
+use crate::console_parser::parse;
+use crate::console_protocol::{
     VirtualPathId,
     engine::{FileStack, StateWorkingSet, VirtualPath},
     report_parse_error,
@@ -24,7 +24,7 @@ fn create_virt_file(working_set: &mut StateWorkingSet, name: &str, content: &str
 }
 
 pub fn load_standard_library(
-    engine_state: &mut crate::_std::_protocol::engine::EngineState,
+    engine_state: &mut crate::console_protocol::engine::EngineState,
 ) -> Result<(), miette::ErrReport> {
     trace!("load_standard_library");
 

@@ -47,11 +47,11 @@ use std::thread::{self, JoinHandle};
 
 use serde_json::{Value, json};
 
-use crate::_ai_client::acp::{
+use crate::console_ai_client::acp::{
     self, ConfigOption, FsRequest, InitializeResult, PermissionRequest, PromptResult,
     SessionNewResult, SessionUpdate,
 };
-use crate::_ai_client::rpc::{self, Inbound, RequestId, RpcError};
+use crate::console_ai_client::rpc::{self, Inbound, RequestId, RpcError};
 
 /// The program to run as the agent.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -33,7 +33,7 @@ SOFTWARE.
 
 use std::ffi::OsString;
 
-use crate::::utils::rocell::RoCell;
+use crate::fuzzy_finder::utils::rocell::RoCell;
 use parking_lot::Mutex;
 
 pub static CLIPBOARD: RoCell<Clipboard> = RoCell::new();

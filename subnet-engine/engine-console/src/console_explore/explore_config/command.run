@@ -9,16 +9,16 @@ code start
 file: command.rs
 //! Command definition for the `explore config` command.
 
-use crate::_explore::explore_config::conversion::{
+use crate::console_explore::explore_config::conversion::{
     build_nu_type_map, build_original_value_map, json_to_nu_value_with_types, shell_value_to_json,
     parse_config_documentation,
 };
-use crate::_explore::explore_config::example_data::get_example_json;
-use crate::_explore::explore_config::tree::print_json_tree;
-use crate::_explore::explore_config::tui::run_config_tui;
-use crate::_explore::explore_config::types::NuValueType;
-use crate::_explore::_engine::command_prelude::*;
-use crate::_explore::_protocol::{PipelineData, report_shell_warning, shell_error::generic::GenericError};
+use crate::console_explore::explore_config::example_data::get_example_json;
+use crate::console_explore::explore_config::tree::print_json_tree;
+use crate::console_explore::explore_config::tui::run_config_tui;
+use crate::console_explore::explore_config::types::NuValueType;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{PipelineData, report_shell_warning, shell_error::generic::GenericError};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -27,7 +27,7 @@ use std::sync::Arc;
 type ConfigDataResult = (
     Value,
     Option<HashMap<String, NuValueType>>,
-    Option<HashMap<String, crate::_explore::_protocol::Value>>,
+    Option<HashMap<String, crate::console_protocol::Value>>,
     Option<HashMap<String, String>>,
 );
 
@@ -44,7 +44,7 @@ impl Command for ExploreConfigCommand {
         "Launch a TUI to view and edit the shell configuration interactively."
     }
 
-    fn signature(&self) -> crate::_explore::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("explore config")
             .input_output_types(vec![
                 (Type::Nothing, Type::String),
@@ -184,7 +184,7 @@ TUI Keybindings:
 
             // If in config mode and data was modified, apply changes to the config
             if config_mode && let Some(modified_json) = result {
-                // Convert JSON back to crate::_explore::_protocol::Value, using type map and original values
+                // Convert JSON back to crate::console_protocol::Value, using type map and original values
                 // to preserve types like Duration, Filesize, and Closure
                 let shell_value = json_to_nu_value_with_types(
                     &modified_json,

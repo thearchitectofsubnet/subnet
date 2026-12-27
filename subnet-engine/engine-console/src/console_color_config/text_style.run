@@ -221,12 +221,12 @@ impl TextStyle {
     pub fn default_header() -> TextStyle {
         TextStyle::new()
             .alignment(Alignment::Center)
-            .fg(crate::_color_config::roles::text())
+            .fg(crate::console_color_config::roles::text())
             .bold(Some(true))
     }
 
     pub fn default_field() -> TextStyle {
-        TextStyle::new().fg(crate::_color_config::roles::text()).bold(Some(true))
+        TextStyle::new().fg(crate::console_color_config::roles::text()).bold(Some(true))
     }
 
     pub fn with_attributes(bo: bool, al: Alignment, co: Color) -> TextStyle {

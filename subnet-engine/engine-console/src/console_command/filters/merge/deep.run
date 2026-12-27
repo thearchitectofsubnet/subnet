@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/filters/merge/deep.rs lives her
 paragraph end
 code start
 file: deep.rs
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_heavy_utils::merge::{self, ListMerge, Merge as _, MergeStrategy};
+use crate::console_engine::command_prelude::*;
+use crate::console_heavy_utils::merge::{self, ListMerge, Merge as _, MergeStrategy};
 
 #[derive(Clone)]
 pub struct MergeDeep;
@@ -35,7 +35,7 @@ The way lists and tables are merged is controlled by the `--strategy` flag:
   - prepend: Lists and tables in the input are prepended with the corresponding list from the argument."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("merge deep")
             .input_output_types(vec![
                 (Type::record(), Type::record()),

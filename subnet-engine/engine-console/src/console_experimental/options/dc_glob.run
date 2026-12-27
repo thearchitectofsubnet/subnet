@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_experimental/options/dc_glob.rs lives h
 paragraph end
 code start
 file: dc_glob.rs
-use crate::_experimental::*;
+use crate::console_experimental::*;
 
 /// Enable `dc-glob` as the glob expansion backend used by command-level glob expansion.
 ///

@@ -7,11 +7,11 @@ subnet-engine/engine-console/src/console_command/math/avg.rs lives here as .run 
 paragraph end
 code start
 file: avg.rs
-use crate::_command::math::{
+use crate::console_command::math::{
     reducers::{Reduce, reducer_for},
     utils::{run_with_function_with_cell_paths, run_with_function_with_cell_paths_const},
 };
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 const NS_PER_SEC: i64 = 1_000_000_000;
 #[derive(Clone)]

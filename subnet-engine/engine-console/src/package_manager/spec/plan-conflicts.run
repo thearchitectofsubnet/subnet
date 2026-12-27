@@ -171,9 +171,9 @@ pub fn check_spec_conflicts(specs: &[Spec]) -> Result<(), StateError> {
     Ok(())
 }
 
-impl From<&crate::::spec::spec::Spec> for Spec {
-    fn from(spec: &crate::::spec::spec::Spec) -> Self {
-        use crate::::spec::spec::InstallArg;
+impl From<&crate::package_manager::spec::spec::Spec> for Spec {
+    fn from(spec: &crate::package_manager::spec::spec::Spec) -> Self {
+        use crate::package_manager::spec::spec::InstallArg;
         let forms = spec
             .install()
             .forms()
@@ -196,9 +196,9 @@ impl From<&crate::::spec::spec::Spec> for Spec {
     }
 }
 
-impl From<StateError> for crate::::errors::error_type::ExnFailState {
+impl From<StateError> for crate::package_manager::errors::error_type::ExnFailState {
     fn from(error: StateError) -> Self {
-        use crate::::errors::error_type::{ExnFailState, StateKind};
+        use crate::package_manager::errors::error_type::{ExnFailState, StateKind};
         let fields = error.fields.clone();
         let message = error.to_string();
         ExnFailState::new(message, StateKind::Activate, fields, None, Some(Box::new(error)))

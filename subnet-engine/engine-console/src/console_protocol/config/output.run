@@ -9,7 +9,7 @@ code start
 file: output.rs
 use super::{config_update_string_enum, prelude::*};
 
-use crate::_protocol::{self as _protocol};
+use crate::console_protocol::{self as _protocol};
 
 #[derive(Clone, Copy, Default, Debug, IntoValue, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ErrorStyle {

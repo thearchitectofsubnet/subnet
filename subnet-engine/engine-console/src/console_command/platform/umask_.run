@@ -10,8 +10,8 @@ file: umask_.rs
 use std::ops::Deref;
 
 use nix::libc::mode_t;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_system::get_umask;
+use crate::console_engine::command_prelude::*;
+use crate::console_system::get_umask;
 
 /// Wraps umask::Mode, providing conversions to and from mode_t regardless of its
 /// size.

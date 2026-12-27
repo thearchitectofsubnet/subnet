@@ -9,9 +9,9 @@ code start
 file: csv.rs
 use std::sync::Arc;
 
-use crate::_command::formats::to::delimited::to_delimited_data;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::Config;
+use crate::console_command::formats::to::delimited::to_delimited_data;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::Config;
 
 use super::delimited::ToDelimitedDataArgs;
 

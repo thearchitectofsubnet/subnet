@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/fuzzy_finder/screen/help_panel.rs lives here as
 paragraph end
 code start
 file: help_panel.rs
-use crate::::event::Key;
-use crate::::utils::strings::SPACE;
-use crate::::{
+use crate::fuzzy_finder::event::Key;
+use crate::fuzzy_finder::utils::strings::SPACE;
+use crate::fuzzy_finder::{
     action::{Action, Actions},
     config::{Keybindings, layers::MergedConfig},
     screen::colors::Colorscheme,

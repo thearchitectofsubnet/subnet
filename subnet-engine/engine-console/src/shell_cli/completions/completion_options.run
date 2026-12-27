@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/shell_cli/completions/completion_options.rs liv
 paragraph end
 code start
 file: completion_options.rs
-use crate::::_protocol::{CompletionAlgorithm, CompletionSort};
-use crate::::_utils::IgnoreCaseExt;
+use crate::console_protocol::{CompletionAlgorithm, CompletionSort};
+use crate::console_utils::IgnoreCaseExt;
 use nucleo_matcher::{
     Config, Matcher, Utf32Str,
     pattern::{Atom, AtomKind, CaseMatching, Normalization},

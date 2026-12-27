@@ -8,9 +8,9 @@ paragraph end
 code start
 file: ansi_.rs
 use nu_ansi_term::*;
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::Parameter;
-use crate::_command::_protocol::{Signals, engine::StateWorkingSet, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::Parameter;
+use crate::console_protocol::{Signals, engine::StateWorkingSet, shell_error::generic::GenericError};
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -925,7 +925,7 @@ fn heavy_lifting(
     } else if param_is_valid_string {
         // parse hex colors like #00FF00
         if code_string.starts_with('#') {
-            match crate::_command::_color_config::color_from_hex(&code_string) {
+            match crate::console_color_config::color_from_hex(&code_string) {
                 Ok(color) => match color {
                     Some(c) => c.prefix().to_string(),
                     None => Color::White.prefix().to_string(),
@@ -955,7 +955,7 @@ fn heavy_lifting(
         // { fg: "#ff0000" bg: "#00ff00" attr: bli }
         let record = code.into_record()?;
         // create a NuStyle to parse the information into
-        let mut shell_style = crate::_command::_color_config::NuStyle {
+        let mut shell_style = crate::console_color_config::NuStyle {
             fg: None,
             bg: None,
             attr: None,
@@ -977,7 +977,7 @@ fn heavy_lifting(
             }
         }
         // Now create a nu_ansi_term::Style from the NuStyle
-        let style = crate::_command::_color_config::parse_nustyle(shell_style)?;
+        let style = crate::console_color_config::parse_nustyle(shell_style)?;
         // Return the prefix string. The prefix is the Ansi String. The suffix would be 0m, reset/stop coloring.
         style.prefix().to_string()
     };

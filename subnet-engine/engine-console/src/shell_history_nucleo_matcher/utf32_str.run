@@ -14,7 +14,7 @@ use std::{fmt, slice};
 
 use memchr::memmem;
 
-use crate::_nucleo_matcher::chars;
+use crate::shell_history_nucleo_matcher::chars;
 
 /// Check if a given string can be represented internally as the `Ascii` variant in a
 /// [`Utf32String`] or a [`Utf32Str`].
@@ -52,14 +52,14 @@ fn has_ascii_graphemes(string: &str) -> bool {
 /// In the presence of a multi-codepoint grapheme (e.g. `"u\u{0308}"` which is `u +
 /// COMBINING_DIAERESIS`), the trailing codepoints are truncated.
 /// ```
-/// # use crate::_nucleo_matcher::_nucleo_matcher::Utf32String;
+/// # use crate::shell_history_nucleo_matcher::Utf32String;
 /// assert_eq!(Utf32String::from("u\u{0308}").to_string(), "u");
 /// ```
 ///
 /// ### Indexing is done by grapheme
 /// Indexing into a string is done by grapheme rather than by codepoint.
 /// ```
-/// # use crate::_nucleo_matcher::_nucleo_matcher::Utf32String;
+/// # use crate::shell_history_nucleo_matcher::Utf32String;
 /// assert!(Utf32String::from("au\u{0308}").len() == 2);
 /// ```
 ///
@@ -67,7 +67,7 @@ fn has_ascii_graphemes(string: &str) -> bool {
 /// Since the windows-style newline `\r\n` is ASCII only but considered to be a single grapheme,
 /// strings containing `\r\n` will still result in a `Unicode` variant.
 /// ```
-/// # use crate::_nucleo_matcher::_nucleo_matcher::Utf32String;
+/// # use crate::shell_history_nucleo_matcher::Utf32String;
 /// let s = Utf32String::from("\r\n");
 /// assert!(!s.slice(..).is_ascii());
 /// assert!(s.len() == 1);
@@ -115,7 +115,7 @@ impl<'a> Utf32Str<'a> {
             Utf32Str::Ascii(str.as_bytes())
         } else {
             buf.clear();
-            buf.extend(crate::_nucleo_matcher::chars::graphemes(str));
+            buf.extend(crate::shell_history_nucleo_matcher::chars::graphemes(str));
             Utf32Str::Unicode(buf)
         }
     }

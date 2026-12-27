@@ -15,24 +15,24 @@ use std::{collections::VecDeque, io::Read, path::PathBuf, str::FromStr, time::Du
 
 use devicons::icon_for_file;
 use lscolors::{LsColors, Style};
-use crate::_command::_color_config::lookup_ansi_color_style;
-use crate::_command::_utils::time::Instant;
+use crate::console_color_config::lookup_ansi_color_style;
+use crate::console_utils::time::Instant;
 use url::Url;
 
-use crate::_command::_color_config::{StyleComputer, TextStyle, color_from_hex};
-use crate::_command::_engine::{command_prelude::*, env_to_string, eval_ir_call};
+use crate::console_color_config::{StyleComputer, TextStyle, color_from_hex};
+use crate::console_engine::{command_prelude::*, env_to_string, eval_ir_call};
 use _path::form::Absolute;
-use crate::_command::_pretty_hex::{HexConfig, HexStyles};
-use crate::_command::_protocol::{
+use crate::console_pretty_hex::{HexConfig, HexStyles};
+use crate::console_protocol::{
     ByteStream, Config, DataSource, ListStream, PipelineMetadata, Signals,
     TABLE_WIDTH_PRIORITY_COLUMNS_METADATA_KEY, TableMode, ValueIterator, ir,
     shell_error::{bridge::ShellErrorBridge, io::IoError},
 };
-use crate::_command::_table::{
+use crate::console_table::{
     CollapsedTable, ExpandedTable, JustTable, NuTable, StringResult, TableOpts, TableOutput,
     common::configure_table,
 };
-use crate::_command::_utils::{get_ls_colors, terminal_size};
+use crate::console_utils::{get_ls_colors, terminal_size};
 
 type ShellResult<T> = Result<T, ShellError>;
 type NuPathBuf = _path::PathBuf<Absolute>;
@@ -138,7 +138,7 @@ impl Command for Table {
         // reset vt processing, aka ansi because ill behaved externals can break it
         #[cfg(windows)]
         {
-            let _ = crate::_command::_utils::enable_vt_processing();
+            let _ = crate::console_utils::enable_vt_processing();
         }
 
         handle_table_command(input)
@@ -244,7 +244,7 @@ pub(crate) fn render_value_as_plain_table_text(
         other => other.to_expanded_string("", &config),
     };
 
-    Ok(crate::_command::_utils::strip_ansi_string_likely(text))
+    Ok(crate::console_utils::strip_ansi_string_likely(text))
 }
 
 #[derive(Debug, Clone)]
@@ -549,7 +549,7 @@ fn pretty_hex_stream(stream: ByteStream, table_cfg: TableConfig, span: Span) -> 
 
             // Write the title at the beginning
             if cfg.title {
-                crate::_command::_pretty_hex::write_title(&mut write_buf, cfg, table_cfg.use_ansi_coloring)
+                crate::console_pretty_hex::write_title(&mut write_buf, cfg, table_cfg.use_ansi_coloring)
                     .expect("format error");
                 cfg.title = false;
 
@@ -569,7 +569,7 @@ fn pretty_hex_stream(stream: ByteStream, table_cfg: TableConfig, span: Span) -> 
                     })?;
 
                 if !read_buf.is_empty() {
-                    crate::_command::_pretty_hex::hex_write(
+                    crate::console_pretty_hex::hex_write(
                         &mut write_buf,
                         &read_buf,
                         cfg,
@@ -1169,7 +1169,7 @@ fn render_path_name(
         None => PathBuf::from(path),
     };
 
-    let stripped_path = crate::_command::_utils::strip_ansi_unlikely(path);
+    let stripped_path = crate::console_utils::strip_ansi_unlikely(path);
     let metadata = std::fs::symlink_metadata(fullpath);
     let has_metadata = metadata.is_ok();
     let style =
@@ -1236,7 +1236,7 @@ fn maybe_strip_color(output: String, use_ansi_coloring: bool) -> String {
     // when set to "auto"
     if !use_ansi_coloring {
         // Draw the table without ansi colors
-        crate::_command::_utils::strip_ansi_string_likely(output)
+        crate::console_utils::strip_ansi_string_likely(output)
     } else {
         // Draw the table with ansi colors
         output

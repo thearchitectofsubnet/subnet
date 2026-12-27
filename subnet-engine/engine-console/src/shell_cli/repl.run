@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/shell_cli/repl.rs lives here as .run only (owne
 paragraph end
 code start
 file: repl.rs
-use crate::::prompt_update::{
+use crate::shell_cli::prompt_update::{
     POST_EXECUTION_MARKER_PREFIX, POST_EXECUTION_MARKER_SUFFIX, PRE_EXECUTION_MARKER,
     RESET_APPLICATION_MODE, VSCODE_COMMANDLINE_MARKER_PREFIX, VSCODE_COMMANDLINE_MARKER_SUFFIX,
     VSCODE_CWD_PROPERTY_MARKER_PREFIX, VSCODE_CWD_PROPERTY_MARKER_SUFFIX,
     VSCODE_POST_EXECUTION_MARKER_PREFIX, VSCODE_POST_EXECUTION_MARKER_SUFFIX,
     VSCODE_PRE_EXECUTION_MARKER,
 };
-use crate::::{
+use crate::shell_cli::{
     NuHighlighter, NuValidator, NushellPrompt,
     completions::{NarrowingCache, NuCompleter, flush_completion_warnings},
     hints::ExternalHinter,
@@ -27,21 +27,21 @@ use crate::::{
 use crossterm::cursor::SetCursorStyle;
 use log::{error, trace, warn};
 use miette::{ErrReport, IntoDiagnostic, Result};
-use crate::::_cmd_base::util::get_editor;
-use crate::::_color_config::StyleComputer;
-use crate::::_engine::env_to_strings;
-use crate::::_engine::exit::cleanup_exit;
-use crate::::_parser::{lex, trim_quotes_str};
-use crate::::_protocol::shell_error::io::IoError;
-use crate::::_protocol::{BannerKind, ShellIntegrationConfig, shell_error};
-use crate::::_protocol::{
+use crate::shell_cli::_cmd_base::util::get_editor;
+use crate::console_color_config::StyleComputer;
+use crate::console_engine::env_to_strings;
+use crate::console_engine::exit::cleanup_exit;
+use crate::console_parser::{lex, trim_quotes_str};
+use crate::console_protocol::shell_error::io::IoError;
+use crate::console_protocol::{BannerKind, ShellIntegrationConfig, shell_error};
+use crate::console_protocol::{
     Config, PipelineData, ShellError, Span, Spanned, Value,
     config::NuCursorShape,
     engine::{EngineState, Stack},
     report_shell_error,
 };
-use crate::::_utils::time::Instant;
-use crate::::_utils::{
+use crate::console_utils::time::Instant;
+use crate::console_utils::{
     filesystem::{PermissionResult, have_permission},
     perf, stderr_write_all_and_flush, stdout_write_all_and_flush,
 };
@@ -547,7 +547,7 @@ struct RunContext<'a> {
 }
 
 fn run_command(ctx: RunContext) -> Reedline {
-    use crate::::_cmd_base::hook;
+    use crate::shell_cli::_cmd_base::hook;
 
     let RunContext {
         engine_state,
@@ -703,7 +703,7 @@ fn run_command(ctx: RunContext) -> Reedline {
 
 /// Check whether `cmd` exists in the current directory or in `$env.PATH`
 fn editor_is_resolved(engine_state: &EngineState, stack: &Stack, cmd: &str) -> bool {
-    let paths = crate::::_engine::env::path_str(engine_state, stack, Span::unknown()).ok();
+    let paths = crate::console_engine::env::path_str(engine_state, stack, Span::unknown()).ok();
     let cmd_os = OsStr::new(cmd);
     let paths_os = paths.as_deref().map(OsStr::new);
     if let Ok(cwd) = engine_state.cwd(Some(stack)) {
@@ -741,7 +741,7 @@ fn prepare_prompt(
 /// Result is bool: continue loop, current reedline
 #[inline]
 fn loop_iteration(ctx: LoopContext) -> (bool, Stack, Reedline) {
-    use crate::::_cmd_base::hook;
+    use crate::shell_cli::_cmd_base::hook;
     use reedline::Signal;
     let loop_start_time = Instant::now();
 
@@ -1197,7 +1197,7 @@ fn do_auto_cd(
 
     //FIXME: this only changes the current scope, but instead this environment variable
     //should probably be a block that loads the information from the state in the overlay
-    crate::::::directory_jump::remember_directory(std::path::Path::new(&path));
+    crate::shell_jump::directory_jump::remember_directory(std::path::Path::new(&path));
     if let Err(err) = stack.set_cwd(&path) {
         report_shell_error(Some(stack), engine_state, &err);
         return;
@@ -1731,11 +1731,11 @@ fn trailing_slash_looks_like_path() {
 }
 
 #[test]
-fn command_after_interrupted_prompt_runs_hooks_and_command() -> crate::::_test_support::Result {
-    use crate::::_protocol::engine::PromptContents;
-    use crate::::_test_support::TestResultExt;
+fn command_after_interrupted_prompt_runs_hooks_and_command() -> crate::console_test_support::Result {
+    use crate::console_protocol::engine::PromptContents;
+    use crate::console_test_support::TestResultExt;
 
-    let mut tester = crate::::_test_support::test();
+    let mut tester = crate::console_test_support::test();
     // `match` polls interruption signals; plain assignments do not.
     let () = tester.run(
         r#"
@@ -1755,7 +1755,7 @@ fn command_after_interrupted_prompt_runs_hooks_and_command() -> crate::::_test_s
         "#,
     )?;
     tester.engine_state.merge_env(&mut tester.stack)?;
-    let signals = crate::::_protocol::Signals::new(Arc::default());
+    let signals = crate::console_protocol::Signals::new(Arc::default());
     tester.engine_state.set_signals(signals.clone());
     // Seed old contents so skipping prompt evaluation also fails the assertion.
     tester

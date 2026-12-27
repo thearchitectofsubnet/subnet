@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_parser/parse_source.rs lives here as .r
 paragraph end
 code start
 file: parse_source.rs
-use crate::_parser::{
+use crate::console_parser::{
     lite_parser::LiteCommand,
     parse_def::has_flag_const,
     parse_helpers::{extract_spread_list, extract_spread_record, garbage, garbage_pipeline},
@@ -21,7 +21,7 @@ use crate::_parser::{
 
 use log::trace;
 use _path::{absolute_with, is_windows_device_path};
-use crate::_parser::_protocol::{
+use crate::console_protocol::{
     BlockId, IntoSpanned, ParseError, Span, Spanned, SyntaxShape, Type, VarId,
     ast::{Argument, Block, Call, Expr, Expression, ListItem, Pipeline, PipelineElement},
     engine::StateWorkingSet,
@@ -666,7 +666,7 @@ pub fn parse_where(working_set: &mut StateWorkingSet, lite_command: &LiteCommand
 
 #[cfg(feature = "_parser__plugin")]
 pub fn parse_plugin_use(working_set: &mut StateWorkingSet, call: Box<Call>) -> Pipeline {
-    use crate::_parser::_protocol::{FromValue, PluginRegistryFile};
+    use crate::console_protocol::{FromValue, PluginRegistryFile};
 
     let cwd = working_set
         .permanent()
@@ -679,7 +679,7 @@ pub fn parse_plugin_use(working_set: &mut StateWorkingSet, call: Box<Call>) -> P
             .next()
             .map(|expr| {
                 eval_constant(working_set, expr)
-                    .and_then(crate::_parser::_protocol::Spanned::<String>::from_value)
+                    .and_then(crate::console_protocol::Spanned::<String>::from_value)
                     .map_err(|err| err.wrap(working_set, call.head))
             })
             .expect("required positional should have been checked")?;
@@ -692,7 +692,7 @@ pub fn parse_plugin_use(working_set: &mut StateWorkingSet, call: Box<Call>) -> P
                     .as_ref()
                     .expect("--plugin-config arg should have been checked already");
                 eval_constant(working_set, expr)
-                    .and_then(crate::_parser::_protocol::Spanned::<String>::from_value)
+                    .and_then(crate::console_protocol::Spanned::<String>::from_value)
                     .map_err(|err| err.wrap(working_set, call.head))
             })
             .transpose()?;
@@ -750,7 +750,7 @@ pub fn parse_plugin_use(working_set: &mut StateWorkingSet, call: Box<Call>) -> P
                 plugin_config_span: plugin_config.as_ref().map(|p| p.span),
             })?;
 
-        crate::_parser::_plugin_engine::load_plugin_registry_item(working_set, plugin_item, Some(call.head))
+        crate::console_plugin_engine::load_plugin_registry_item(working_set, plugin_item, Some(call.head))
             .map_err(|err| err.wrap(working_set, call.head))?;
 
         Ok(())

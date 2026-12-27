@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/shells/exit.rs lives here as .r
 paragraph end
 code start
 file: exit.rs
-use crate::_command::_engine::{command_prelude::*, exit::cleanup};
+use crate::console_engine::{command_prelude::*, exit::cleanup};
 
 #[derive(Clone)]
 pub struct Exit;

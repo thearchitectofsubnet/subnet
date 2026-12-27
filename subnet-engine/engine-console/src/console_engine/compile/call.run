@@ -8,8 +8,8 @@ paragraph end
 code start
 file: call.rs
 use super::{BlockBuilder, CompileError, RedirectModes, compile_expression, keyword::*};
-use crate::_engine::{DEFERRED_ARGUMENTS_PARSER_INFO, HELP_DECL_ID_PARSER_INFO};
-use crate::_engine::_protocol::{
+use crate::console_engine::{DEFERRED_ARGUMENTS_PARSER_INFO, HELP_DECL_ID_PARSER_INFO};
+use crate::console_protocol::{
     DeclId, IntoSpanned, RegId, Span, Spanned, Type,
     ast::{Argument, Call, Expr, Expression, ExternalArgument, FlagRef},
     engine::{ENV_VARIABLE_ID, IN_VARIABLE_ID, NU_VARIABLE_ID, StateWorkingSet, UNKNOWN_SPAN_ID},
@@ -483,7 +483,7 @@ pub(crate) fn compile_unlet(
                     NU_VARIABLE_ID => Some("nu"),
                     ENV_VARIABLE_ID => Some("env"),
                     IN_VARIABLE_ID => Some("in"),
-                    crate::_engine::_protocol::LAST_VARIABLE_ID => Some(crate::_engine::_protocol::LAST_RESULT_VAR_NAME),
+                    crate::console_protocol::LAST_VARIABLE_ID => Some(crate::console_protocol::LAST_RESULT_VAR_NAME),
                     _ if variable.name.as_deref() == Some(b"$in") => Some("in"),
                     _ => None,
                 };

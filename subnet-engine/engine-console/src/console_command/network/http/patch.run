@@ -7,14 +7,14 @@ subnet-engine/engine-console/src/console_command/network/http/patch.rs lives her
 paragraph end
 code start
 file: patch.rs
-use crate::_command::network::http::client::{
+use crate::console_command::network::http::client::{
     HttpBody, RequestFlags, RequestMetadata, add_unix_socket_flag, check_response_redirection,
     expand_unix_socket_path, http_client, http_client_pool, http_parse_redirect_mode,
     http_parse_url, request_add_authorization_header, request_add_custom_headers,
     request_handle_response, request_set_host_header, request_set_timeout, send_request,
 };
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::generic::GenericError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::generic::GenericError;
 
 #[derive(Clone)]
 pub struct HttpPatch;
@@ -89,7 +89,7 @@ impl Command for HttpPatch {
                         "What to do when encountering redirects. Default: 'follow'. Valid \
                          options: 'follow' ('f'), 'manual' ('m'), 'error' ('e').",
                     )
-                    .completion(crate::_command::_protocol::Completion::new_list(
+                    .completion(crate::console_protocol::Completion::new_list(
                         super::client::RedirectMode::MODES,
                     )),
             )

@@ -14,7 +14,7 @@ file: file_table.rs
 //! under exactly that name. A breakpoint set through one spelling and hit
 //! through the other must still match, so [`FileTable`] canonicalizes and
 //! interns every spelling on the way in, and everything downstream
-//! (breakpoints, valid lines, [`crate::_dap::source_map`]) is keyed by the id.
+//! (breakpoints, valid lines, [`crate::console_dap::source_map`]) is keyed by the id.
 //! Canonicalization happens here and nowhere else, so nothing can drift.
 
 use parking_lot::Mutex;

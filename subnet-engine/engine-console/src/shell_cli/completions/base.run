@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/shell_cli/completions/base.rs lives here as .ru
 paragraph end
 code start
 file: base.rs
-use crate::::completions::completer::Context;
-use crate::::_color_config::NuStyle;
-use crate::::_protocol::{DynamicSuggestion, IntoValue, Record, Span, SuggestionKind, Value};
+use crate::shell_cli::completions::completer::Context;
+use crate::console_color_config::NuStyle;
+use crate::console_protocol::{DynamicSuggestion, IntoValue, Record, Span, SuggestionKind, Value};
 use reedline::Suggestion;
 
 pub trait Completer {

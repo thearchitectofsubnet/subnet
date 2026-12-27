@@ -9,10 +9,10 @@ code start
 file: complete.rs
 use std::borrow::Cow;
 
-use crate::::_engine::command_prelude::*;
-use crate::::_protocol::{FromValue, shell_error::generic::GenericError};
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::{FromValue, shell_error::generic::GenericError};
 
-use crate::::completions::{
+use crate::shell_cli::completions::{
     Buffer, CommandCompletion, CommandScope, Completer, CompletionEngine, DeclaredInputs,
     DirectoryCompletion, EnvVarCompletion, FileCompletion, SemanticSuggestion, VariableCompletion,
     flush_completion_warnings,
@@ -93,7 +93,7 @@ impl Command for CommandlineComplete {
                          command, variable, or env-var), so a completer can compose the \
                          engine's own sources with its results.",
                     )
-                    .completion(Completion::List(crate::::_utils::NuCow::Borrowed(
+                    .completion(Completion::List(crate::console_utils::NuCow::Borrowed(
                         &CompletionType::NAMES,
                     ))),
             )
@@ -153,7 +153,7 @@ completions, which is the supported way to develop and test a completer from ins
             Some(v) => {
                 let type_str = v
                     .as_str()
-                    .map(crate::::_utils::escape_quote_string)
+                    .map(crate::console_utils::escape_quote_string)
                     .unwrap_or_default();
 
                 Some(CompletionType::from_value(v.clone()).map_err(|_| {

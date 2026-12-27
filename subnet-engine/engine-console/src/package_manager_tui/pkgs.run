@@ -11,5 +11,5 @@ file: pkgs.rs
 //! `package-manager` (`entry::pkg_read_model`) since the dedupe phase;
 //! this module re-exports it so every `pkgs::` call site stays put.
 
-pub use crate::_tui::::entry::pkg_read_model::*;
+pub use crate::package_manager::entry::pkg_read_model::*;
 code end

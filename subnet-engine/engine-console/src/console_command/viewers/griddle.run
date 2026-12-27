@@ -9,12 +9,12 @@ code start
 file: griddle.rs
 use devicons::icon_for_file;
 use lscolors::Style;
-use crate::_command::_color_config::lookup_ansi_color_style;
-use crate::_command::_engine::{command_prelude::*, env_to_string};
-use crate::_command::_protocol::Config;
-use crate::_command::_protocol::shell_error::generic::GenericError;
-use crate::_command::_term_grid::grid::{Alignment, Cell, Direction, Filling, Grid, GridOptions};
-use crate::_command::_utils::{get_ls_colors, terminal_size};
+use crate::console_color_config::lookup_ansi_color_style;
+use crate::console_engine::{command_prelude::*, env_to_string};
+use crate::console_protocol::Config;
+use crate::console_protocol::shell_error::generic::GenericError;
+use crate::console_term_grid::grid::{Alignment, Cell, Direction, Filling, Grid, GridOptions};
+use crate::console_utils::{get_ls_colors, terminal_size};
 use std::path::Path;
 
 #[derive(Clone)]
@@ -29,7 +29,7 @@ impl Command for Griddle {
         "Renders the output to a textual terminal grid."
     }
 
-    fn signature(&self) -> crate::_command::_protocol::Signature {
+    fn signature(&self) -> crate::console_protocol::Signature {
         Signature::build("grid")
             .input_output_type(Type::List(Box::new(Type::Any)), Type::String)
             .optional(
@@ -188,7 +188,7 @@ fn create_grid_output(
     for value in items {
         if use_color {
             if icons_param {
-                let no_ansi = crate::_command::_utils::strip_ansi_unlikely(&value);
+                let no_ansi = crate::console_utils::strip_ansi_unlikely(&value);
                 let path = cwd.join(no_ansi.as_ref());
                 let file_icon = icon_for_file(&path, &None);
                 let ls_colors_style = ls_colors.style_for_path(path);
@@ -208,7 +208,7 @@ fn create_grid_output(
                 cell.alignment = Alignment::Left;
                 grid.add(cell);
             } else {
-                let no_ansi = crate::_command::_utils::strip_ansi_unlikely(&value);
+                let no_ansi = crate::console_utils::strip_ansi_unlikely(&value);
                 let path = cwd.join(no_ansi.as_ref());
                 let style = ls_colors.style_for_path(path.clone());
                 let ansi_style = style.map(Style::to_nu_ansi_term_style).unwrap_or_default();
@@ -217,7 +217,7 @@ fn create_grid_output(
                 grid.add(cell);
             }
         } else if icons_param {
-            let no_ansi = crate::_command::_utils::strip_ansi_unlikely(&value);
+            let no_ansi = crate::console_utils::strip_ansi_unlikely(&value);
             let path = cwd.join(no_ansi.as_ref());
             let file_icon = icon_for_file(&path, &None);
             let item = format!("{} {}", String::from(file_icon.icon), value);

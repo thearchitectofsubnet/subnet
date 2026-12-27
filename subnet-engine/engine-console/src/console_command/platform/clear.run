@@ -12,8 +12,8 @@ use crossterm::{
     cursor::MoveTo,
     terminal::{Clear as ClearCommand, ClearType},
 };
-use crate::_command::_engine::command_prelude::*;
-use crate::_command::_protocol::shell_error::io::IoError;
+use crate::console_engine::command_prelude::*;
+use crate::console_protocol::shell_error::io::IoError;
 
 use std::io::Write;
 
@@ -61,7 +61,7 @@ impl Command for Clear {
         #[cfg(target_os = "linux")]
         {
             let mut cfg = super::clear_anim::config::Config::default();
-            if let nu_ansi_term::Color::Rgb(r, g, b) = crate::_command::roles::text() {
+            if let nu_ansi_term::Color::Rgb(r, g, b) = crate::console_command::roles::text() {
                 cfg.color = super::clear_anim::config::Rgb(r, g, b);
             }
             cfg.clear_scrollback = !keep;

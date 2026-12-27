@@ -14,7 +14,7 @@ use super::{
     AttributeBlock, Call, CellPath, Expression, ExternalArgument, FullCellPath, Keyword,
     MatchPattern, Operator, Range, Table, ValueWithUnit,
 };
-use crate::_protocol::{
+use crate::console_protocol::{
     BlockId, ModuleId, OutDest, Signature, Span, VarId, ast::ImportPattern, engine::StateWorkingSet,
 };
 

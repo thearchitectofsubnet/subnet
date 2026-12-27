@@ -17,10 +17,10 @@ use std::{fs::File, io, process::Stdio, sync::Arc};
 pub enum OutDest {
     /// Redirect the stdout and/or stderr of one command as the input for the next command in the pipeline.
     ///
-    /// The output pipe will be available as the `stdout` of [`ChildProcess`](crate::_protocol::process::ChildProcess).
+    /// The output pipe will be available as the `stdout` of [`ChildProcess`](crate::console_protocol::process::ChildProcess).
     ///
     /// If stdout and stderr are both set to `Pipe`,
-    /// then they will combined into the `stdout` of [`ChildProcess`](crate::_protocol::process::ChildProcess).
+    /// then they will combined into the `stdout` of [`ChildProcess`](crate::console_protocol::process::ChildProcess).
     Pipe,
     /// Redirect stdout as the input for the next command, when that command reads the output as
     /// text rather than as data: an external command, `run-external` or `print`.
@@ -32,10 +32,10 @@ pub enum OutDest {
     PipeRaw,
     /// Redirect the stdout and/or stderr of one command as the input for the next command in the pipeline.
     ///
-    /// The output stream(s) will be available in the `stdout` or `stderr` of [`ChildProcess`](crate::_protocol::process::ChildProcess).
+    /// The output stream(s) will be available in the `stdout` or `stderr` of [`ChildProcess`](crate::console_protocol::process::ChildProcess).
     ///
     /// This is similar to `Pipe` but will never combine stdout and stderr
-    /// or place an external command's stderr into `stdout` of [`ChildProcess`](crate::_protocol::process::ChildProcess).
+    /// or place an external command's stderr into `stdout` of [`ChildProcess`](crate::console_protocol::process::ChildProcess).
     PipeSeparate,
     /// Signifies the result of the pipeline will be immediately collected into a value after this command.
     ///
@@ -48,12 +48,12 @@ pub enum OutDest {
     /// Output to shell's stdout or stderr (only for external commands).
     ///
     /// This causes external commands to inherit shell's stdout or stderr. This also causes
-    /// [`ListStream`](crate::_protocol::ListStream)s to be drained, but not to be printed.
+    /// [`ListStream`](crate::console_protocol::ListStream)s to be drained, but not to be printed.
     Inherit,
     /// Print to shell's stdout or stderr.
     ///
-    /// This is just like `Inherit`, except that [`ListStream`](crate::_protocol::ListStream)s and
-    /// [`Value`](crate::_protocol::Value)s are also printed.
+    /// This is just like `Inherit`, except that [`ListStream`](crate::console_protocol::ListStream)s and
+    /// [`Value`](crate::console_protocol::Value)s are also printed.
     ///
     /// This is the only destination treated as "not redirected" by
     /// [`OutDest::is_redirected`] / the `is-redirected` command.
@@ -75,7 +75,7 @@ impl OutDest {
     /// # Examples
     ///
     /// ```
-    /// # use crate::_protocol::_protocol::OutDest;
+    /// # use crate::console_protocol::OutDest;
     /// assert!(!OutDest::Print.is_redirected());
     /// assert!(OutDest::Pipe.is_redirected());
     /// assert!(OutDest::Value.is_redirected());

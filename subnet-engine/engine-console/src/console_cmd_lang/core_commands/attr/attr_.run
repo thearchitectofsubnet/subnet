@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/attr_.rs li
 paragraph end
 code start
 file: attr_.rs
-use crate::_cmd_lang::_engine::{command_prelude::*, get_full_help};
+use crate::console_engine::{command_prelude::*, get_full_help};
 
 #[derive(Clone)]
 pub struct Attr;

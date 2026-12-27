@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/matrix/add.rs lives here as .ru
 paragraph end
 code start
 file: add.rs
-use crate::_command::matrix::MatrixValue;
-use crate::_command::_engine::command_prelude::*;
+use crate::console_command::matrix::MatrixValue;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MatrixAdd;

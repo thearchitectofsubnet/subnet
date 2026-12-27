@@ -8,11 +8,11 @@ paragraph end
 code start
 file: stddev.rs
 use super::variance::{compute_variance as variance, values_unit};
-use crate::_command::math::utils::{
+use crate::console_command::math::utils::{
     NumericUnit, expand_range_input, run_with_function, run_with_function_and_cell_paths,
     wrap_unit_f64,
 };
-use crate::_command::_engine::command_prelude::*;
+use crate::console_engine::command_prelude::*;
 
 #[derive(Clone)]
 pub struct MathStddev;

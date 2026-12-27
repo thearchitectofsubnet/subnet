@@ -7,13 +7,13 @@ subnet-engine/engine-console/src/console_lsp/hints.rs lives here as .run only (o
 paragraph end
 code start
 file: hints.rs
-use crate::_lsp::{LanguageServer, span_to_range};
+use crate::console_lsp::{LanguageServer, span_to_range};
 use lsp_textdocument::FullTextDocument;
 use lsp_types::{
     InlayHint, InlayHintKind, InlayHintLabel, InlayHintParams, InlayHintTooltip, MarkupContent,
     MarkupKind, Position, Range,
 };
-use crate::_lsp::_protocol::{
+use crate::console_protocol::{
     Type,
     ast::{Argument, Block, Expr, Expression, Operator, Traverse},
     engine::StateWorkingSet,

@@ -7,8 +7,8 @@ subnet-engine/engine-console/src/console_command/default_context.rs lives here a
 paragraph end
 code start
 file: default_context.rs
-use crate::_command::*;
-use crate::_command::_protocol::engine::{EngineState, StateWorkingSet};
+use crate::console_command::*;
+use crate::console_protocol::engine::{EngineState, StateWorkingSet};
 
 pub fn add__command_context(mut engine_state: EngineState) -> EngineState {
     let delta = {
@@ -286,7 +286,7 @@ pub fn add__command_context(mut engine_state: EngineState) -> EngineState {
 
         // Platform
         #[cfg(all(feature = "_command__os", not(target_arch = "wasm32")))]
-        if crate::_command::_experimental::NATIVE_CLIP.get() {
+        if crate::console_experimental::NATIVE_CLIP.get() {
             bind_command! {
                 ClipCommand,
                 ClipCopy,

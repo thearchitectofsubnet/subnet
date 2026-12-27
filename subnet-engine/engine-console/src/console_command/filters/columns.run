@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/console_command/filters/columns.rs lives here a
 paragraph end
 code start
 file: columns.rs
-use crate::_command::_engine::{column::get_columns, command_prelude::*};
+use crate::console_engine::{column::get_columns, command_prelude::*};
 
 #[derive(Clone)]
 pub struct Columns;
