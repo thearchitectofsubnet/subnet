@@ -1,3 +1,12 @@
+title start
+kind: default
+name: Build script (subnet-engine/engine-console/build.rs)
+title end
+paragraph start
+The union build script of the one console package. It lives here as .run only (owner law: no .run-plus-native pairs); the package manager tangles it to build.rs at the package root on build and cargo auto-discovers the tangled file. In-tree cargo has no build script until it is tangled, so builds go through the PM (owner gigantic build). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: build.rs
 #[path = "src/shell_jump/cmd/cmd.rs"]
 mod cmd;
 
@@ -333,3 +342,4 @@ fn main() {
     b_directory_jump::run();
     b_shell_history::run();
 }
+code end
