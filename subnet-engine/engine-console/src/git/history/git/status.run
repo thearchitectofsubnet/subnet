@@ -42,13 +42,13 @@ pub enum StatusType {
 
 impl UncommittedChanges {
     pub fn load(repo_path: &Path) -> Result<Self, String> {
-        let output = Command::new("git")
+        let output = crate::console_process::capture(Command::new("git")
             .args(["status", "--porcelain=v2", "--branch"])
             .current_dir(repo_path)
-            .output()
+            , None)
             .map_err(|e| format!("Failed to run git status: {}", e))?;
 
-        if !output.status.success() {
+        if output.code != Some(0) {
             return Err(format!(
                 "git status failed: {}",
                 String::from_utf8_lossy(&output.stderr)

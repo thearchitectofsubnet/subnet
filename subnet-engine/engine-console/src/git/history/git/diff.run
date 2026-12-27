@@ -101,17 +101,17 @@ impl DiffEntry {
         to_hash: &str,
         context_lines: u32,
     ) -> Result<Vec<Self>, String> {
-        let output = Command::new("git")
+        let output = crate::console_process::capture(Command::new("git")
             .args([
                 "diff",
                 &format!("--unified={}", context_lines),
                 &format!("{}..{}", from_hash, to_hash),
             ])
             .current_dir(repo_path)
-            .output()
+            , None)
             .map_err(|e| format!("Failed to run git diff: {}", e))?;
 
-        if !output.status.success() {
+        if output.code != Some(0) {
             return Err(format!(
                 "git diff failed: {}",
                 String::from_utf8_lossy(&output.stderr)
@@ -151,7 +151,7 @@ impl DiffEntry {
         file_path: &str,
         context_lines: u32,
     ) -> Result<Self, String> {
-        let output = Command::new("git")
+        let output = crate::console_process::capture(Command::new("git")
             .args([
                 "diff",
                 &format!("--unified={}", context_lines),
@@ -159,7 +159,7 @@ impl DiffEntry {
                 file_path,
             ])
             .current_dir(repo_path)
-            .output()
+            , None)
             .map_err(|e| format!("Failed to run git diff: {}", e))?;
 
         let stdout = String::from_utf8_lossy(&output.stdout);
@@ -183,7 +183,7 @@ impl DiffEntry {
         file_path: &str,
         context_lines: u32,
     ) -> Result<Self, String> {
-        let output = Command::new("git")
+        let output = crate::console_process::capture(Command::new("git")
             .args([
                 "diff",
                 &format!("--unified={}", context_lines),
@@ -192,7 +192,7 @@ impl DiffEntry {
                 file_path,
             ])
             .current_dir(repo_path)
-            .output()
+            , None)
             .map_err(|e| format!("Failed to run git diff: {}", e))?;
 
         let stdout = String::from_utf8_lossy(&output.stdout);
@@ -241,12 +241,12 @@ impl DiffEntry {
 
     pub fn load_for_stash(repo_path: &Path, stash_ref: &str) -> Result<Vec<Self>, String> {
         let parent = format!("{}^1", stash_ref);
-        let output = Command::new("git")
+        let output = crate::console_process::capture(Command::new("git")
             .args(["diff", &parent, stash_ref])
             .current_dir(repo_path)
-            .output()
+            , None)
             .map_err(|e| format!("Failed to run git diff for stash: {}", e))?;
-        if !output.status.success() {
+        if output.code != Some(0) {
             return Err(format!(
                 "git diff failed: {}",
                 String::from_utf8_lossy(&output.stderr)
@@ -352,12 +352,12 @@ fn diff_against_parent(
 
 fn is_root_commit(repo_path: &Path, hash: &str) -> bool {
     // Prints the commit followed by its parents.
-    Command::new("git")
+    crate::console_process::capture(Command::new("git")
         .args(["rev-list", "--parents", "-n", "1", hash])
         .current_dir(repo_path)
-        .output()
+        , None)
         .is_ok_and(|o| {
-            o.status.success()
+            o.code == Some(0)
                 && String::from_utf8_lossy(&o.stdout)
                     .split_whitespace()
                     .count()

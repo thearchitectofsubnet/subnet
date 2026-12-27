@@ -70,13 +70,13 @@ struct CommitHeader {
 }
 
 pub fn load_blame(repo_path: &Path, file_path: &str) -> Result<Vec<BlameLine>, String> {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .args(["blame", "--porcelain", "-w", "--", file_path])
         .current_dir(repo_path)
-        .output()
+        , None)
         .map_err(|e| format!("Failed to run git blame: {}", e))?;
 
-    if !output.status.success() {
+    if output.code != Some(0) {
         return Err(format!(
             "git blame failed: {}",
             String::from_utf8_lossy(&output.stderr).trim()

@@ -116,7 +116,7 @@ impl CacheKey {
         stash_parents: &[CommitHash],
     ) -> Option<Self> {
         let head_hash = current_head_hash(repo_path)?;
-        let out = std::process::Command::new("git")
+        let out = std::process::crate::console_process::capture(Command::new("git")
             .args([
                 "for-each-ref",
                 "--format=%(objectname) %(refname)",
@@ -125,9 +125,9 @@ impl CacheKey {
                 "refs/tags",
             ])
             .current_dir(repo_path)
-            .output()
+            , None)
             .ok()?;
-        if !out.status.success() {
+        if out.code != Some(0) {
             return None;
         }
         Some(Self::from_parts(
@@ -358,13 +358,13 @@ fn cache_root() -> Option<PathBuf> {
 /// Falls back to the canonicalized repo path if the `git` call fails
 /// (covers non-repo dirs called with `--clear-cache` etc.).
 fn repo_key(path: &Path) -> String {
-    let common_dir = std::process::Command::new("git")
+    let common_dir = std::process::crate::console_process::capture(Command::new("git")
         .arg("rev-parse")
         .arg("--git-common-dir")
         .current_dir(path)
-        .output()
+        , None)
         .ok()
-        .filter(|o| o.status.success())
+        .filter(|o| o.code == Some(0))
         .and_then(|o| String::from_utf8(o.stdout).ok())
         .map(|s| s.trim().to_string())
         .and_then(|rel| {
@@ -391,13 +391,13 @@ pub fn cache_path_for(repo_path: &Path) -> Option<PathBuf> {
 
 /// `git rev-parse HEAD`. None on bare repos, unborn HEAD, non-git dirs.
 pub fn current_head_hash(repo_path: &Path) -> Option<String> {
-    let out = std::process::Command::new("git")
+    let out = std::process::crate::console_process::capture(Command::new("git")
         .arg("rev-parse")
         .arg("HEAD")
         .current_dir(repo_path)
-        .output()
+        , None)
         .ok()?;
-    if !out.status.success() {
+    if out.code != Some(0) {
         return None;
     }
     let hash = String::from_utf8(out.stdout).ok()?;
@@ -636,17 +636,17 @@ mod tests {
     }
 
     fn git(repo: &Path, args: &[&str]) -> String {
-        let out = std::process::Command::new("git")
+        let out = std::process::crate::console_process::capture(Command::new("git")
             .args(args)
             .current_dir(repo)
             .env("GIT_AUTHOR_NAME", "t")
             .env("GIT_AUTHOR_EMAIL", "t@e")
             .env("GIT_COMMITTER_NAME", "t")
             .env("GIT_COMMITTER_EMAIL", "t@e")
-            .output()
+            , None)
             .unwrap();
         assert!(
-            out.status.success(),
+            out.code == Some(0),
             "git {args:?}: {}",
             String::from_utf8_lossy(&out.stderr)
         );
