@@ -54,6 +54,10 @@ path = "src/bin/forge.rs"
 [[bin]]
 name = "rss-reader"
 path = "src/bin/rss-reader.rs"
+[[bin]]
+name = "system-dashboard"
+path = "src/bin/system-dashboard.rs"
+
 [features]
 shell_cli__plugin = []
 shell_cli__system-clipboard = ["reedline/system_clipboard"]
@@ -273,6 +277,9 @@ features = ["system-editor"]
 [dependencies.encoding_rs]
 version = "0.8"
 
+[dependencies.extism]
+version = "1.30.0"
+
 [dependencies.eyre]
 version = "0.6"
 
@@ -343,6 +350,9 @@ version = "2.3.0"
 [dependencies.hyper-util]
 version = "0.1"
 features = ["tokio", "server-auto", "service"]
+
+[dependencies.ical]
+version = "0.11.0"
 
 [dependencies.icy_sixel]
 version = "0.5"
@@ -573,6 +583,9 @@ features = ["blocking", "rustls-tls", "http2"]
 [dependencies.resvg]
 version = "0.50"
 default-features = false
+
+[dependencies.rss]
+version = "2.1.2"
 
 [dependencies.smart-default]
 version = "0.7.1"
@@ -851,6 +864,9 @@ default-features = false
 features = ["wayland-data-control"]
 
 
+[target.'cfg(not(target_os = "android"))'.dependencies.trash]
+version = "5.2.9"
+
 [target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
 [target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies.procfs]
 version = "0.18.0"
@@ -916,6 +932,7 @@ features = ["fs", "mode"]
 
 
 [target.'cfg(target_os = "linux")'.dependencies]
+dbus = "0.9"
 [target.'cfg(target_os = "linux")'.dependencies.arboard]
 version = "3.4"
 optional = true

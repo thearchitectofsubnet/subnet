@@ -849,6 +849,11 @@ const GROUPS: &[Group] = &[
         label: "rss reader",
     },
     Group {
+        command: "open-tui-system-dashboard",
+        group: "app",
+        label: "system dashboard",
+    },
+    Group {
         command: "open-tui-dotfiles-manager",
         group: "app",
         label: "dotfiles manager",

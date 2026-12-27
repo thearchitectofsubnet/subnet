@@ -1,0 +1,13 @@
+title start
+kind: default
+name: system-dashboard (subnet-engine/engine-console/src/bin/system-dashboard.rs)
+title end
+paragraph start
+System dashboard binary: thin entry into the hosted system_dashboard module (restored in step 7 from the orbit-tui tree). All logic lives in crate::system_dashboard::run; this file only delegates.
+paragraph end
+code start
+file: system-dashboard.rs
+fn main() -> std::io::Result<()> {
+    console::system_dashboard::run()
+}
+code end
