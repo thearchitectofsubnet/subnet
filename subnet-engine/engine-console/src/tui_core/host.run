@@ -156,6 +156,13 @@ pub trait HostedScreen: Checkpointable {
     fn consume_clear_request(&mut self) -> bool {
         false
     }
+    /// Quit request: the host breaks before the next draw when
+    /// this is true. Set it from hooks whose return value the
+    /// host ignores (`tick`, `handle_mouse`) to leave the loop
+    /// (relaunch-after-update, mouse quit). Default: never.
+    fn should_quit(&self) -> bool {
+        false
+    }
 
     /// Live-reload hook: called after a checkpoint round-trip when
     /// settings, theme or style changed under the running screen
@@ -313,6 +320,9 @@ where
     let mut seen_reload = reload_stamp();
     let result = loop {
         screen.tick();
+        if screen.should_quit() {
+            break Ok(());
+        }
         if screen.consume_clear_request() {
             let _ = term.clear();
         }
@@ -370,7 +380,7 @@ where
             Ok(false) => {}
             Err(error) => break Err(error),
         }
-        if quit {
+        if quit || screen.should_quit() {
             break Ok(());
         }
     };

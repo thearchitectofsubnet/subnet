@@ -1869,6 +1869,288 @@ fn next_tab(o: u8, d: usize) -> u8 { let t = [4u8, 1, 3]; let i = t.iter().posit
 /// Runs the package manager the way the `runpm` command does: the TUI when
 /// there is nothing to say, and the command line (or `__apply`/`__record`,
 /// `install`) when the words ask for it.
+/// The full PM app as a hosted screen on the one loop
+/// (`crate::tui_core::host`): `App` plus the state its old
+/// private loop carried. Drains, job polling, queue dispatch,
+/// relaunch watch and the editor handoff live in `tick`;
+/// keys/mouse/resize forward to the same handlers the loop
+/// called; redraws stay change-gated via the dirty flag.
+struct PmAppScreen {
+    app: App,
+    started: Instant,
+    tick: usize,
+    dirty: bool,
+    loops: u32,
+    relaunch: bool,
+    quit: bool,
+    clear_requested: bool,
+}
+
+impl crate::tui_core::host::Checkpointable for PmAppScreen {
+    const SCREEN: &'static str = "pm-app";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({
+                "screen": match self.app.screen {
+                    Screen::Packages => "packages",
+                    Screen::Ecosystem => "ecosystem",
+                    Screen::System => "system",
+                    Screen::Builds => "builds",
+                    Screen::Journal => "journal",
+                    Screen::Dev => "dev",
+                },
+                "sel": self.app.sel,
+                "scroll": self.app.scroll,
+                "jsel": self.app.jsel,
+                "job": self.app.job,
+                "help": self.app.help,
+                "filter": self.app.filter,
+            }),
+        )
+    }
+
+    fn restore(&mut self, state: &serde_json::Value) {
+        self.app.screen = match state.get("screen").and_then(|v| v.as_str()) {
+            Some("ecosystem") => Screen::Ecosystem,
+            Some("system") => Screen::System,
+            Some("builds") => Screen::Builds,
+            Some("journal") => Screen::Journal,
+            Some("dev") => Screen::Dev,
+            _ => Screen::Packages,
+        };
+        self.app.sel = state.get("sel").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+        self.app.scroll = state.get("scroll").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+        self.app.jsel = state.get("jsel").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+        self.app.job = state.get("job").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+        self.app.help = state.get("help").and_then(|v| v.as_bool()).unwrap_or(false);
+        if let Some(filter) = state.get("filter").and_then(|v| v.as_str()) {
+            self.app.filter = filter.to_string();
+        }
+    }
+}
+
+impl crate::tui_core::host::HostedScreen for PmAppScreen {
+    const POLL_MS: u64 = 100;
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        draw(frame, &self.app, self.tick);
+        modes::overlay(frame, &self.app);
+        self.dirty = false;
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.dirty = true;
+        self.app.focus = None;
+        modes::handle(&mut self.app, key)
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        if mouse.kind != MouseEventKind::Moved {
+            self.dirty = true;
+        }
+        let quit = mouse::handle(&mut self.app, mouse);
+        if quit {
+            self.quit = true;
+        }
+        quit
+    }
+
+    fn handle_resize(&mut self, _width: u16, _height: u16) {
+        self.dirty = true;
+    }
+
+    fn wants_redraw(&self) -> bool {
+        self.dirty
+    }
+
+    fn should_quit(&self) -> bool {
+        self.quit || self.relaunch
+    }
+
+    fn consume_clear_request(&mut self) -> bool {
+        std::mem::take(&mut self.clear_requested)
+    }
+
+    fn tick(&mut self) {
+        let got = match &self.app.dev_rx {
+            Some(rx) => rx.try_recv().ok(),
+            None => None,
+        };
+        if let Some(lines) = got {
+            self.app.dev_lines = lines;
+            self.app.dev_rx = None;
+            self.dirty = true;
+        }
+        let vg = match &self.app.vault_rx {
+            Some(rx) => rx.try_recv().ok(),
+            None => None,
+        };
+        if let Some(lines) = vg {
+            self.app.vault = lines
+                .iter()
+                .find(|l| l.starts_with("vault:"))
+                .cloned()
+                .unwrap_or_default();
+            self.app.vault_rx = None;
+            self.dirty = true;
+        }
+        let sg = match &self.app.signs_rx {
+            Some(rx) => rx.try_recv().ok(),
+            None => None,
+        };
+        if let Some(lines) = sg {
+            self.app.signs = lines
+                .iter()
+                .filter_map(|l| {
+                    let t = l.strip_prefix("gitsign: ")?;
+                    let mut it = t.split_whitespace();
+                    Some((it.next()?.to_string(), it.next()?.to_string()))
+                })
+                .collect();
+            self.app.signs_rx = None;
+            self.dirty = true;
+        }
+        let update_result = match &self.app.upd_rx {
+            Some(rx) => match rx.try_recv() {
+                Ok(result) => Some(result),
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                    Some(UpdateCheckResult::OtherPackages(Err(String::from(
+                        "update-check worker stopped",
+                    ))))
+                }
+                Err(std::sync::mpsc::TryRecvError::Empty) => None,
+            },
+            None => None,
+        };
+        if let Some(result) = update_result {
+            match result {
+                UpdateCheckResult::PackageManager(Ok(changed)) => {
+                    for name in changed {
+                        if !self.app.upd.contains(&name) {
+                            self.app.upd.push(name);
+                        }
+                    }
+                    self.app.update_check_finished();
+                }
+                UpdateCheckResult::PackageManager(Err(error)) => {
+                    self.app.message = format!("update check: {error}");
+                }
+                UpdateCheckResult::OtherPackages(Ok(changed)) => {
+                    self.app.upd_rx = None;
+                    for name in changed {
+                        if !self.app.upd.contains(&name) {
+                            self.app.upd.push(name);
+                        }
+                    }
+                }
+                UpdateCheckResult::OtherPackages(Err(error)) => {
+                    self.app.upd_rx = None;
+                    self.app.message = format!("update check: {error}");
+                }
+            }
+            self.dirty = true;
+        }
+        if self.app.pm_update_prompt
+            && app
+                .pm_update_deadline
+                .map_or(false, |deadline| Instant::now() >= deadline)
+        {
+            self.app.confirm_pm_update();
+            self.dirty = true;
+        }
+        if self.app.pm_update_prompt {
+            self.dirty = true;
+        }
+        if self.app.running() == 0 && !self.app.queue.is_empty() {
+            let bad = self.app.jobs.last().map_or(false, |j| {
+                matches!(j.status, Some(c) if c != 0)
+            });
+            if bad {
+                self.app.queue.clear();
+            } else {
+                let n = self.app.queue.remove(0);
+                if self.app.relaunch_name.is_some() {
+                    self.app.focus_package(&n);
+                }
+                self.app.start_job("dev", &n);
+                if self.app.relaunch_name.is_some() && self.app.open == 0 && self.app.running() > 0 {
+                    self.app.open_pane(1);
+                }
+            }
+            self.dirty = true;
+        }
+        if self.app.open_at.map_or(false, |t| {
+            t.elapsed().as_millis() < 700
+        }) {
+            self.dirty = true;
+        }
+        let before = self.app.running();
+        for j in self.app.jobs.iter_mut() {
+            if j.poll() {
+                self.dirty = true;
+            }
+        }
+        for job in &mut self.app.jobs {
+            if job.status == Some(0) && !job.fingerprint_recorded {
+                if let Some(root) = &self.app.root {
+                    if let Err(error) = pkgs::record_fingerprint(root, &job.name) {
+                        self.app.message = format!("fingerprint {}: {error}", job.name);
+                    }
+                }
+                job.fingerprint_recorded = true;
+            }
+        }
+        if self.app.running() < before {
+            self.app.refresh_status();
+            self.app.refresh_upd();
+        }
+        if let Some(name) = self.app.relaunch_name.as_deref() {
+            if let Some(job) = self.app.jobs.iter().find(|job| job.name == name) {
+                match job.status {
+                    Some(0) => {
+                        self.relaunch = true;
+                    }
+                    Some(_) => {
+                        self.app.relaunch_name = None;
+                        self.app.message = String::from("PM update failed; see the build log");
+                        self.dirty = true;
+                    }
+                    None => {}
+                }
+            }
+        }
+        if self.app.running() > 0 {
+            let n = (self.started.elapsed().as_millis() / 250) as usize;
+            if n != self.tick {
+                self.tick = n;
+                self.dirty = true;
+            }
+        }
+        if let Some(file) = self.app.edit.take() {
+            let run = crate::tui_core::host::host_suspend(|| {
+                mouse::capture(false);
+                let result = std::process::Command::new("runtd").arg(&file).status();
+                mouse::capture(true);
+                result
+            });
+            self.clear_requested = true;
+            if let Err(e) = run {
+                self.app.message = format!("editor: {e}");
+            }
+            self.dirty = true;
+        }
+        self.loops += 1;
+        if self.loops % 20 == 0 {
+            theme::reload();
+            self.dirty = true;
+        }
+    }
+}
+
 pub fn run(args: Vec<String>) {
     // The phone's cargo speed settings are part of the machine setup: put
     // them back whenever they are missing, before anything builds. This is
@@ -1927,216 +2209,21 @@ pub fn run(args: Vec<String>) {
     if args.len() >= 2 && (args[0] == "dev" || args[0] == "live") {
         app.start_job(&args[0], &args[1]);
     }
-    let mut terminal = ratatui::init();
     mouse::capture(true);
-    let started = Instant::now();
-    let mut tick = 0usize;
-    let mut dirty = true;
-    let mut loops = 0u32;
-    let mut relaunch = false;
-    loop {
-        let got = match &app.dev_rx {
-            Some(rx) => rx.try_recv().ok(),
-            None => None,
-        };
-        if let Some(lines) = got {
-            app.dev_lines = lines;
-            app.dev_rx = None;
-            dirty = true;
-        }
-        let vg = match &app.vault_rx {
-            Some(rx) => rx.try_recv().ok(),
-            None => None,
-        };
-        if let Some(lines) = vg {
-            app.vault = lines
-                .iter()
-                .find(|l| l.starts_with("vault:"))
-                .cloned()
-                .unwrap_or_default();
-            app.vault_rx = None;
-            dirty = true;
-        }
-        let sg = match &app.signs_rx {
-            Some(rx) => rx.try_recv().ok(),
-            None => None,
-        };
-        if let Some(lines) = sg {
-            app.signs = lines
-                .iter()
-                .filter_map(|l| {
-                    let t = l.strip_prefix("gitsign: ")?;
-                    let mut it = t.split_whitespace();
-                    Some((it.next()?.to_string(), it.next()?.to_string()))
-                })
-                .collect();
-            app.signs_rx = None;
-            dirty = true;
-        }
-        let update_result = match &app.upd_rx {
-            Some(rx) => match rx.try_recv() {
-                Ok(result) => Some(result),
-                Err(std::sync::mpsc::TryRecvError::Disconnected) => {
-                    Some(UpdateCheckResult::OtherPackages(Err(String::from(
-                        "update-check worker stopped",
-                    ))))
-                }
-                Err(std::sync::mpsc::TryRecvError::Empty) => None,
-            },
-            None => None,
-        };
-        if let Some(result) = update_result {
-            match result {
-                UpdateCheckResult::PackageManager(Ok(changed)) => {
-                    for name in changed {
-                        if !app.upd.contains(&name) {
-                            app.upd.push(name);
-                        }
-                    }
-                    app.update_check_finished();
-                }
-                UpdateCheckResult::PackageManager(Err(error)) => {
-                    app.message = format!("update check: {error}");
-                }
-                UpdateCheckResult::OtherPackages(Ok(changed)) => {
-                    app.upd_rx = None;
-                    for name in changed {
-                        if !app.upd.contains(&name) {
-                            app.upd.push(name);
-                        }
-                    }
-                }
-                UpdateCheckResult::OtherPackages(Err(error)) => {
-                    app.upd_rx = None;
-                    app.message = format!("update check: {error}");
-                }
-            }
-            dirty = true;
-        }
-        if app.pm_update_prompt
-            && app
-                .pm_update_deadline
-                .map_or(false, |deadline| Instant::now() >= deadline)
-        {
-            app.confirm_pm_update();
-            dirty = true;
-        }
-        if app.pm_update_prompt {
-            dirty = true;
-        }
-        if app.running() == 0 && !app.queue.is_empty() {
-            let bad = app.jobs.last().map_or(false, |j| {
-                matches!(j.status, Some(c) if c != 0)
-            });
-            if bad {
-                app.queue.clear();
-            } else {
-                let n = app.queue.remove(0);
-                if app.relaunch_name.is_some() {
-                    app.focus_package(&n);
-                }
-                app.start_job("dev", &n);
-                if app.relaunch_name.is_some() && app.open == 0 && app.running() > 0 {
-                    app.open_pane(1);
-                }
-            }
-            dirty = true;
-        }
-        if app.open_at.map_or(false, |t| {
-            t.elapsed().as_millis() < 700
-        }) {
-            dirty = true;
-        }
-        let before = app.running();
-        for j in app.jobs.iter_mut() {
-            if j.poll() {
-                dirty = true;
-            }
-        }
-        for job in &mut app.jobs {
-            if job.status == Some(0) && !job.fingerprint_recorded {
-                if let Some(root) = &app.root {
-                    if let Err(error) = pkgs::record_fingerprint(root, &job.name) {
-                        app.message = format!("fingerprint {}: {error}", job.name);
-                    }
-                }
-                job.fingerprint_recorded = true;
-            }
-        }
-        if app.running() < before {
-            app.refresh_status();
-            app.refresh_upd();
-        }
-        if let Some(name) = app.relaunch_name.as_deref() {
-            if let Some(job) = app.jobs.iter().find(|job| job.name == name) {
-                match job.status {
-                    Some(0) => {
-                        relaunch = true;
-                        break;
-                    }
-                    Some(_) => {
-                        app.relaunch_name = None;
-                        app.message = String::from("PM update failed; see the build log");
-                        dirty = true;
-                    }
-                    None => {}
-                }
-            }
-        }
-        if app.running() > 0 {
-            let n = (started.elapsed().as_millis() / 250) as usize;
-            if n != tick {
-                tick = n;
-                dirty = true;
-            }
-        }
-        if dirty {
-            let _ = terminal.draw(|f| { draw(f, &app, tick); modes::overlay(f, &app) });
-            dirty = false;
-        }
-        if event::poll(Duration::from_millis(100)).unwrap_or(false) {
-            match event::read() {
-                Ok(Event::Key(k)) if k.kind == KeyEventKind::Press => {
-                    dirty = true;
-                    app.focus = None;
-                    if modes::handle(&mut app, k) {
-                        break;
-                    }
-                }
-                Ok(Event::Mouse(m)) => {
-                    if m.kind != MouseEventKind::Moved {
-                        dirty = true;
-                    }
-                    if mouse::handle(&mut app, m) {
-                        break;
-                    }
-                }
-                Ok(Event::Resize(_, _)) => dirty = true,
-                _ => {}
-            }
-        }
-        if let Some(file) = app.edit.take() {
-            mouse::capture(false);
-            let _ = ratatui::crossterm::terminal::disable_raw_mode();
-            let run = std::process::Command::new("runtd")
-                .arg(&file)
-                .status();
-            terminal = ratatui::init();
-            mouse::capture(true);
-            let _ = terminal.clear();
-            if let Err(e) = run {
-                app.message = format!("editor: {e}");
-            }
-            dirty = true;
-        }
-        loops += 1;
-        if loops % 20 == 0 {
-            theme::reload();
-            dirty = true;
-        }
-    }
+    let mut screen = PmAppScreen {
+        app,
+        started: Instant::now(),
+        tick: 0,
+        dirty: true,
+        loops: 0,
+        relaunch: false,
+        quit: false,
+        clear_requested: false,
+    };
+    let _ = crate::tui_core::host::run_hosted(&mut screen);
+    let relaunch = screen.relaunch;
+    let app = screen.app;
     mouse::capture(false);
-    ratatui::restore();
     if relaunch {
         if unset {
             std::env::remove_var("CONSOLE_SOURCE_ROOT");
