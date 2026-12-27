@@ -568,12 +568,12 @@ fn check_git_repository(path: &Path) -> Result<()> {
 /// `git rev-parse` invocation, `git` prints one result per flag on its
 /// own line, so we get both answers for the cost of one fork+exec.
 pub fn find_repo_root(path: &Path) -> Option<PathBuf> {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .arg("rev-parse")
         .arg("--is-bare-repository")
         .arg("--show-toplevel")
         .current_dir(path)
-        .output()
+        , None)
         .ok()?;
     // stdout layout (git processes flags left-to-right and prints each
     // result on its own line):
@@ -594,7 +594,7 @@ pub fn find_repo_root(path: &Path) -> Option<PathBuf> {
         // Canonicalise so the caller sees a stable absolute path.
         return std::fs::canonicalize(path).ok();
     }
-    if !output.status.success() {
+    if output.code != Some(0) {
         return None;
     }
     let toplevel = lines.next().unwrap_or("").trim();
@@ -613,23 +613,23 @@ pub fn is_git_path(path: &Path) -> bool {
 }
 
 fn is_inside_work_tree(path: &Path) -> bool {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .arg("rev-parse")
         .arg("--is-inside-work-tree")
         .current_dir(path)
-        .output()
+        , None)
         .unwrap();
-    output.status.success() && output.stdout == b"true\n"
+    output.code == Some(0) && output.stdout == b"true\n"
 }
 
 fn is_bare_repository(path: &Path) -> bool {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .arg("rev-parse")
         .arg("--is-bare-repository")
         .current_dir(path)
-        .output()
+        , None)
         .unwrap();
-    output.status.success() && output.stdout == b"true\n"
+    output.code == Some(0) && output.stdout == b"true\n"
 }
 
 fn load_all_summaries(
@@ -920,7 +920,7 @@ fn load_all_stash_summaries(path: &Path) -> Vec<CommitSummary> {
 /// by the PR view to surface the existing CommitDetail / DiffView
 /// for commits that haven't been added to the in-memory commit map.
 pub fn load_commit_by_hash(path: &Path, hash: &str) -> Option<Commit> {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .arg("log")
         .arg("-1")
         .arg("-z") // NUL-terminate records so multi-line %b doesn't break parsing
@@ -928,9 +928,9 @@ pub fn load_commit_by_hash(path: &Path, hash: &str) -> Option<Commit> {
         .arg("--date=iso-strict")
         .arg(hash)
         .current_dir(path)
-        .output()
+        , None)
         .ok()?;
-    if !output.status.success() {
+    if output.code != Some(0) {
         return None;
     }
     let s = String::from_utf8_lossy(&output.stdout);
@@ -990,24 +990,24 @@ pub fn fetch_pull_request_commit(
     // Pass 1, pull/<n>/head refspec. Best-effort: ignore errors and
     // re-check whether the commit landed.
     let refspec = format!("+refs/pull/{}/head:refs/pull/{}/head", pr_number, pr_number);
-    let _ = Command::new("git")
+    let _ = crate::console_process::capture(Command::new("git")
         .args(["fetch", "--quiet", &url, &refspec])
         .current_dir(path)
-        .output();
+        , None);
     if load_commit_by_hash(path, sha).is_some() {
         return Ok(());
     }
     // Pass 2, direct SHA fetch. `--depth=1` avoids dragging the
     // commit's full ancestry along just to render a single diff.
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .args(["fetch", "--quiet", "--depth=1", &url, sha])
         .current_dir(path)
-        .output()
+        , None)
         .map_err(|e| format!("git fetch failed: {}", e))?;
     if load_commit_by_hash(path, sha).is_some() {
         return Ok(());
     }
-    if !output.status.success() {
+    if output.code != Some(0) {
         let stderr = String::from_utf8_lossy(&output.stderr);
         return Err(stderr
             .lines()
@@ -1337,7 +1337,7 @@ pub fn get_diff_summary(path: &Path, commit_hash: &CommitHash) -> Vec<FileChange
     //   0\t1\tpath
     //   3\t0\tnewpath
     //   2\t1\toldname => newname
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .arg("log")
         .arg("--format=")
         .arg("--raw")
@@ -1353,7 +1353,7 @@ pub fn get_diff_summary(path: &Path, commit_hash: &CommitHash) -> Vec<FileChange
         .current_dir(path)
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
-        .output()
+        , None)
         .unwrap();
 
     let mut status_map: FxHashMap<String, (char, Option<String>)> = FxHashMap::default();
