@@ -324,17 +324,18 @@ async fn is_worktree_of(
 /// The rule of `is_worktree_of`, for the UI thread: over a local, unlogged
 /// `git worktree list` read, `false` when git cannot list the worktrees.
 pub(crate) fn is_linked_worktree_of(checkout: &Path, path: &Path) -> bool {
-    std::process::Command::new("git")
-        .arg("-C")
-        .arg(checkout)
-        .args(["worktree", "list", "--porcelain"])
-        .env("GIT_TERMINAL_PROMPT", "0")
-        .stdin(std::process::Stdio::null())
-        .output()
-        .is_ok_and(|output| {
-            output.status.success()
-                && lists_linked_worktree(&String::from_utf8_lossy(&output.stdout), checkout, path)
-        })
+    crate::console_process::capture(
+        std::process::Command::new("git")
+            .arg("-C")
+            .arg(checkout)
+            .args(["worktree", "list", "--porcelain"])
+            .env("GIT_TERMINAL_PROMPT", "0"),
+        None,
+    )
+    .is_ok_and(|cap| {
+        cap.code == Some(0)
+            && lists_linked_worktree(&String::from_utf8_lossy(&cap.stdout), checkout, path)
+    })
 }
 
 /// Whether `path` is one of the linked worktrees in `listed`, the output of
@@ -376,22 +377,24 @@ mod tests {
     /// Runs git in `dir` with an identity and no signing, so the developer's
     /// global config cannot break commit creation.
     fn git(dir: &std::path::Path, args: &[&str]) -> String {
-        let output = std::process::Command::new("git")
-            .arg("-C")
-            .arg(dir)
-            .args([
-                "-c",
-                "user.name=glab-tui",
-                "-c",
-                "user.email=glab-tui@example.com",
-                "-c",
-                "commit.gpgsign=false",
-            ])
-            .args(args)
-            .output()
-            .unwrap();
+        let output = crate::console_process::capture(
+            std::process::Command::new("git")
+                .arg("-C")
+                .arg(dir)
+                .args([
+                    "-c",
+                    "user.name=glab-tui",
+                    "-c",
+                    "user.email=glab-tui@example.com",
+                    "-c",
+                    "commit.gpgsign=false",
+                ])
+                .args(args),
+            None,
+        )
+        .unwrap();
         assert!(
-            output.status.success(),
+            output.code == Some(0),
             "git {args:?}: {}",
             String::from_utf8_lossy(&output.stderr)
         );
