@@ -3,7 +3,7 @@ kind: default
 name: Host checkpoint protocol (subnet-engine/engine-console/src/tui_core/host.run)
 title end
 paragraph start
-The checkpoint protocol between the host and hosted screens: a Checkpoint is serialized state only (screen name, version, JSON blob) — never Rust pointers or layouts — and Checkpointable screens restore through a screen+version gate so stale blobs are rejected instead of mis-restored. HostedScreen adds the mount/unmount/resume lifecycle hooks the host calls. This host is the one TUI loop for every hosted screen, and it live-reloads on explicit trigger only (owner law, no watchers): F5 inside a screen, the `console tui reload [screen]` command, or a `tui-reload` pointer file all round-trip the screen through its own checkpoint (state survives, mount hooks and the settings hook re-run) and the theme is re-read on the next draw, so TUI settings and style edits show in real time without losing where the user was. Code changes still need a PM rebuild and relaunch — Rust cannot swap in place — but the rebuilt screen resumes from the saved checkpoint.
+The checkpoint protocol between the host and hosted screens: a Checkpoint is serialized state only (screen name, version, JSON blob) — never Rust pointers or layouts — and Checkpointable screens restore through a screen+version gate so stale blobs are rejected instead of mis-restored. HostedScreen adds the mount/unmount/resume lifecycle hooks the host calls. This host is the one TUI loop for every hosted screen, and it live-reloads on explicit trigger only (owner law, no watchers): F5 inside a screen, the `console tui reload [screen]` command, or a `tui-reload` pointer file all round-trip the screen through its own checkpoint (state survives, mount hooks and the settings hook re-run) and the theme is re-read on the next draw, so TUI settings and style edits show in real time without losing where the user was. Code changes still need a PM rebuild and relaunch — Rust cannot swap in place — but the rebuilt screen resumes from the saved checkpoint. The host also forwards paste, resize and key-release events, lets screens gate redraws, suspends the terminal for editor handoffs via `host_suspend`, and can run on a caller-supplied writer (`run_hosted_on`) for custom terminal setups — one loop in the library, every screen on it.
 paragraph end
 code start
 file: host.rs
@@ -123,6 +123,40 @@ pub trait HostedScreen: Checkpointable {
     }
     fn tick(&mut self) {}
 
+    /// Paste events (bracketed paste); return value advisory like
+    /// `handle_mouse`. Default: ignored.
+    fn handle_paste(&mut self, _text: String) -> bool {
+        false
+    }
+
+    /// Terminal resized to (width, height): ratatui resizes its
+    /// buffers itself, this is the screen's relayout cue.
+    /// Default: nothing.
+    fn handle_resize(&mut self, _width: u16, _height: u16) {}
+
+    /// Key-release events (keyboard-enhancement mode).
+    /// Default: ignored.
+    fn handle_key_release(&mut self, _key: crossterm::event::KeyEvent) -> bool {
+        false
+    }
+
+    /// Redraw gating: false skips this iteration's draw, so screens
+    /// with expensive renders draw only on change (their `tick`
+    /// sets the dirty state). Default true: the host draws every
+    /// iteration, exactly as before this hook existed.
+    fn wants_redraw(&self) -> bool {
+        true
+    }
+
+    /// Clear-after-suspend flag: a screen that released the
+    /// terminal via [`host_suspend`] from `handle_key`/`tick` sets
+    /// its own flag and returns it here once (take it); the host
+    /// clears its terminal buffer so the next draw repaints all.
+    /// Default: no clear requested.
+    fn consume_clear_request(&mut self) -> bool {
+        false
+    }
+
     /// Live-reload hook: called after a checkpoint round-trip when
     /// settings, theme or style changed under the running screen
     /// (F5, the `tui reload` command, or the reload pointer file).
@@ -219,19 +253,76 @@ pub fn apply_live_reload<S: HostedScreen>(screen: &mut S) {
 }
 
 /// Sole-owner loop: the host owns the terminal, mount/unmount and
-/// input dispatch; the screen only draws, ticks and handles keys.
+/// input dispatch; the screen only draws, ticks and handles input.
 /// Live reload triggers it honours without quitting: F5 (no
 /// modifiers), and changes to the reload pointer file written by
 /// `console tui reload` — matching requests round-trip the screen
 /// through its checkpoint (see [`apply_live_reload`]).
 pub fn run_hosted<S: HostedScreen>(screen: &mut S) -> std::io::Result<()> {
     let mut term = ratatui::init();
+    let result = run_hosted_loop(screen, &mut term);
+    ratatui::restore();
+    result
+}
+
+/// Hosted loop on a caller-supplied writer (custom terminal
+/// factory: `/dev/tty` when stdout is piped for exports, mouse
+/// capture and keyboard-enhancement flags applied by `setup` on
+/// the writer before the alternate screen is entered). Raw mode,
+/// the alternate screen and shutdown are the host's; shutdown
+/// restores through the process terminal, the same device a tty
+/// writer points at.
+pub fn run_hosted_on<S: HostedScreen, W: std::io::Write>(
+    screen: &mut S,
+    mut writer: W,
+    setup: impl FnOnce(&mut W),
+) -> std::io::Result<()> {
+    crossterm::terminal::enable_raw_mode()?;
+    setup(&mut writer);
+    crossterm::execute!(writer, crossterm::terminal::EnterAlternateScreen)?;
+    let mut term = ratatui::Terminal::new(ratatui::backend::CrosstermBackend::new(writer))?;
+    let result = run_hosted_loop(screen, &mut term);
+    ratatui::restore();
+    result
+}
+
+/// Run `work` with the terminal released (raw mode off, main screen
+/// restored) — editor handoffs and external programs — then
+/// re-enter raw mode + alternate screen and clear. The running
+/// loop's own terminal buffer is stale afterwards: a screen that
+/// suspends from `handle_key` or `tick` sets its clear flag (see
+/// `HostedScreen::consume_clear_request`) so the host clears its
+/// buffer before the next draw.
+pub fn host_suspend<R>(work: impl FnOnce() -> R) -> R {
+    ratatui::restore();
+    let out = work();
+    let mut term = ratatui::init();
+    let _ = term.clear();
+    drop(term);
+    out
+}
+
+fn run_hosted_loop<S: HostedScreen, B: ratatui::backend::Backend>(
+    screen: &mut S,
+    term: &mut ratatui::Terminal<B>,
+) -> std::io::Result<()>
+where
+    B::Error: std::fmt::Display,
+{
     screen.on_mount();
     let mut seen_reload = reload_stamp();
     let result = loop {
         screen.tick();
-        if let Err(error) = term.draw(|f| screen.draw(f)) {
-            break Err(error);
+        if screen.consume_clear_request() {
+            let _ = term.clear();
+        }
+        if screen.wants_redraw() {
+            if let Err(error) = term.draw(|f| screen.draw(f)) {
+                break Err(std::io::Error::new(
+                    std::io::ErrorKind::Other,
+                    error.to_string(),
+                ));
+            }
         }
         let stamp = reload_stamp();
         if stamp != seen_reload {
@@ -258,8 +349,19 @@ pub fn run_hosted<S: HostedScreen>(screen: &mut S) -> std::io::Result<()> {
                                 quit = screen.handle_key(key);
                             }
                         }
+                        crossterm::event::Event::Key(key)
+                            if key.kind == crossterm::event::KeyEventKind::Release =>
+                        {
+                            quit = screen.handle_key_release(key);
+                        }
                         crossterm::event::Event::Mouse(mouse) => {
                             screen.handle_mouse(mouse);
+                        }
+                        crossterm::event::Event::Paste(text) => {
+                            screen.handle_paste(text);
+                        }
+                        crossterm::event::Event::Resize(width, height) => {
+                            screen.handle_resize(width, height);
                         }
                         _ => {}
                     }
@@ -273,7 +375,6 @@ pub fn run_hosted<S: HostedScreen>(screen: &mut S) -> std::io::Result<()> {
         }
     };
     screen.on_unmount();
-    ratatui::restore();
     result
 }
 
