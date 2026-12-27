@@ -8,6 +8,6 @@ paragraph end
 code start
 file: directory-jump.rs
 fn main() -> std::process::ExitCode {
-    ::::::run(std::env::args_os())
+    crate::shell_jump::run(std::env::args_os())
 }
 code end

@@ -768,7 +768,7 @@ fn main() -> std::process::ExitCode {
         let mut argv = vec![OsString::from(sub)];
         argv.extend(all.iter().skip(2).cloned());
         match sub {
-            "jump" => return ::::::run(argv),
+            "jump" => return crate::shell_jump::run(argv),
             "pane" => {
                 crate::console_screen::cli_main::run(argv);
                 return ExitCode::SUCCESS;

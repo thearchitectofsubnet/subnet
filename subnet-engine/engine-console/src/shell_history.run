@@ -15,7 +15,7 @@ use clap::builder::Styles;
 use clap::builder::styling::{Effects, Style};
 use eyre::Result;
 
-use command::RunShellHistoryCmd;
+use crate::shell_history::command::RunShellHistoryCmd;
 
 pub mod command;
 
@@ -56,12 +56,12 @@ const STYLES: Styles = Styles::styled()
 )]
 struct RunShellHistory {
     #[command(subcommand)]
-    : RunShellHistoryCmd,
+    command: RunShellHistoryCmd,
 }
 
 impl RunShellHistory {
     fn run(self) -> Result<()> {
-        self..run()
+        self.command.run()
     }
 }
 

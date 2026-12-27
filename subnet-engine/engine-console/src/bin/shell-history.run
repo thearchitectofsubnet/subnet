@@ -8,6 +8,6 @@ paragraph end
 code start
 file: shell-history.rs
 fn main() -> eyre::Result<()> {
-    ::::::run(std::env::args_os().collect())
+    crate::shell_history::run(std::env::args_os().collect())
 }
 code end
