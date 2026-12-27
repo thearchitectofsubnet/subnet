@@ -50,6 +50,10 @@ path = "src/bin/git-history.rs"
 [[bin]]
 name = "forge"
 path = "src/bin/forge.rs"
+
+[[bin]]
+name = "rss-reader"
+path = "src/bin/rss-reader.rs"
 [features]
 shell_cli__plugin = []
 shell_cli__system-clipboard = ["reedline/system_clipboard"]
@@ -255,6 +259,9 @@ version = "7.0"
 [dependencies.dns-lookup]
 version = "4.0.1"
 
+[dependencies.dom_smoothie]
+version = "0.18.2"
+
 [dependencies.dunce]
 version = "1.0.1"
 
@@ -277,6 +284,9 @@ version = "0.13"
 
 [dependencies.fastrand]
 version = "2.0.0"
+
+[dependencies.feed-rs]
+version = "2.3.1"
 
 [dependencies.filesize]
 version = "0.2"
@@ -314,6 +324,9 @@ version = "0.3.0"
 
 [dependencies.heck]
 version = "0.5.0"
+
+[dependencies.html-to-markdown-rs]
+version = "3.4.0"
 
 [dependencies.http]
 version = "1.5.0"
@@ -368,6 +381,10 @@ version = "0.2.23"
 version = "6.7.1"
 features = ["v1"]
 
+[dependencies.keyring]
+version = "3"
+features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"]
+
 [dependencies.kitest]
 version = "0.6.0"
 
@@ -388,6 +405,10 @@ version = "0.3.2"
 
 [dependencies.libc]
 version = "0.2.189"
+
+[dependencies.limner]
+version = "0.9"
+features = ["image-protocol", "syntax-highlighting"]
 
 [dependencies.linked-hash-map]
 version = "0.5"
@@ -514,6 +535,7 @@ version = "0.6"
 [dependencies.pulldown-cmark]
 version = "0.13"
 default-features = false
+features = ["html"]
 
 [dependencies.pure-rust-locales]
 version = "0.8"
@@ -527,7 +549,12 @@ version = "0.10.2"
 [dependencies.ratatui]
 version = "0.30.2"
 default-features = false
-features = ["all-widgets", "crossterm", "layout-cache", "macros", "serde"]
+features = ["all-widgets", "crossterm", "layout-cache", "macros", "serde", "unstable-rendered-line-info"]
+
+[dependencies.ratatui-image]
+version = "11"
+default-features = false
+features = ["crossterm"]
 
 [dependencies.rayon]
 version = "1.12.0"
@@ -727,6 +754,13 @@ features = ["ansi", "env-filter", "fmt", "json", "registry"]
 
 [dependencies.tui-input]
 version = "0.15.3"
+
+[dependencies.tui-scrollbar]
+version = "0.2.4"
+features = ["crossterm"]
+
+[dependencies.tui-skeleton]
+version = "0.3"
 
 [dependencies.tui-tree-widget]
 version = "0.24"

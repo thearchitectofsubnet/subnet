@@ -1,0 +1,14 @@
+title start
+kind: default
+name: rss-reader (subnet-engine/engine-console/src/bin/rss-reader.rs)
+title end
+paragraph start
+rss-reader binary entry point (restored with the rss_reader module). Delegates to the library run_main; delete this page and the [[bin]] entry to remove the binary.
+paragraph end
+code start
+file: rss-reader.rs
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    console::rss_reader::run_main().await
+}
+code end
