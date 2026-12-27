@@ -16,12 +16,12 @@ use crate::git::history::git::diff::{DiffLineType, Hunk};
 pub type GitResult = Result<String, String>;
 
 fn run_git(path: &Path, args: &[&str]) -> GitResult {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .current_dir(path)
         .args(args)
-        .output()
+        , None)
         .map_err(|e| format!("Failed to run git: {}", e))?;
-    if output.status.success() {
+    if output.code == Some(0) {
         Ok(String::from_utf8_lossy(&output.stdout).trim().to_string())
     } else {
         let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
@@ -601,7 +601,7 @@ fn run_git_apply(repo_path: &Path, patch: &str, reverse: bool) -> GitResult {
         .wait_with_output()
         .map_err(|e| format!("Failed to wait on git apply: {}", e))?;
 
-    if output.status.success() {
+    if output.code == Some(0) {
         Ok(String::from_utf8_lossy(&output.stdout).to_string())
     } else {
         Err(String::from_utf8_lossy(&output.stderr).trim().to_string())
@@ -853,7 +853,7 @@ pub struct FileHistoryEntry {
 
 /// Run `git log --follow` for a single file and return a list of commits.
 pub fn file_history(path: &Path, file_path: &str) -> Result<Vec<FileHistoryEntry>, String> {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .args([
             "log",
             "--follow",
@@ -862,10 +862,10 @@ pub fn file_history(path: &Path, file_path: &str) -> Result<Vec<FileHistoryEntry
             file_path,
         ])
         .current_dir(path)
-        .output()
+        , None)
         .map_err(|e| format!("Failed to run git log: {}", e))?;
 
-    if !output.status.success() {
+    if output.code != Some(0) {
         return Err(format!(
             "git log failed: {}",
             String::from_utf8_lossy(&output.stderr)
@@ -907,13 +907,13 @@ pub struct WorktreeInfo {
 }
 
 pub fn add_worktree(path: &Path, worktree_path: &str, branch: &str) -> GitResult {
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .args(["worktree", "add", "-b", branch, worktree_path])
         .current_dir(path)
-        .output()
+        , None)
         .map_err(|e| format!("Failed to run git worktree add: {}", e))?;
 
-    if !output.status.success() {
+    if output.code != Some(0) {
         return Err(format!(
             "git worktree add failed: {}",
             String::from_utf8_lossy(&output.stderr).trim()
@@ -929,13 +929,13 @@ pub fn delete_worktree(repo_path: &Path, worktree_path: &str, force: bool) -> Gi
     }
     args.push(worktree_path);
 
-    let output = Command::new("git")
+    let output = crate::console_process::capture(Command::new("git")
         .args(&args)
         .current_dir(repo_path)
-        .output()
+        , None)
         .map_err(|e| format!("Failed to run git worktree remove: {}", e))?;
 
-    if !output.status.success() {
+    if output.code != Some(0) {
         return Err(format!(
             "git worktree remove failed: {}",
             String::from_utf8_lossy(&output.stderr).trim()
@@ -945,12 +945,12 @@ pub fn delete_worktree(repo_path: &Path, worktree_path: &str, force: bool) -> Gi
 }
 
 pub fn list_worktrees(repo_path: &Path) -> Vec<WorktreeInfo> {
-    let output = match Command::new("git")
+    let output = match crate::console_process::capture(Command::new("git")
         .args(["worktree", "list", "--porcelain"])
         .current_dir(repo_path)
-        .output()
+        , None)
     {
-        Ok(o) if o.status.success() => o,
+        Ok(o) if o.code == Some(0) => o,
         _ => return Vec::new(),
     };
 
@@ -995,10 +995,10 @@ pub fn list_worktrees(repo_path: &Path) -> Vec<WorktreeInfo> {
 
     // Check dirty status for each worktree
     for wt in &mut worktrees {
-        let output = Command::new("git")
+        let output = crate::console_process::capture(Command::new("git")
             .args(["status", "--porcelain"])
             .current_dir(&wt.path)
-            .output();
+            , None);
         wt.is_dirty = matches!(output, Ok(o) if !o.stdout.is_empty());
     }
 

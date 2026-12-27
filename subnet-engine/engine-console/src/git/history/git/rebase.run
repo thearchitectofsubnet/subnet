@@ -168,7 +168,7 @@ pub fn load_rebase_items(repo: &Path, base_hash: &str) -> Result<Vec<RebaseItem>
     // commit-list loader.
     let format = "%H\x1f%s\x1f%an\x1f%cr";
     let range = format!("{}..HEAD", base_hash);
-    let out = Command::new("git")
+    let out = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .args([
             "log",
@@ -177,9 +177,9 @@ pub fn load_rebase_items(repo: &Path, base_hash: &str) -> Result<Vec<RebaseItem>
             &format!("--format={}", format),
             &range,
         ])
-        .output()
+        , None)
         .map_err(|e| format!("git log failed: {}", e))?;
-    if !out.status.success() {
+    if out.code != Some(0) {
         return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
     }
     let text = String::from_utf8_lossy(&out.stdout);
@@ -271,12 +271,12 @@ pub fn read_stopped_sha(repo: &Path) -> Option<String> {
 /// `Err` when git can't resolve the ref (e.g. the commit has no
 /// grandparent because its parent is the repo root).
 fn rev_parse(repo: &Path, rev: &str) -> Result<String, String> {
-    let out = Command::new("git")
+    let out = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .args(["rev-parse", "--verify", "--end-of-options", rev])
-        .output()
+        , None)
         .map_err(|e| format!("git rev-parse failed: {}", e))?;
-    if !out.status.success() {
+    if out.code != Some(0) {
         return Err(String::from_utf8_lossy(&out.stderr).trim().to_string());
     }
     Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
@@ -300,12 +300,12 @@ pub fn squash_with_parent(repo: &Path, target_hash: &str) -> Result<RebaseOutcom
     }
     // Reject merge commits, a fixup on a merge produces surprising
     // history; better to make the user use the interactive editor.
-    let parents = Command::new("git")
+    let parents = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .args(["rev-list", "--parents", "-n", "1", target_hash])
-        .output()
+        , None)
         .map_err(|e| format!("git rev-list failed: {}", e))?;
-    if !parents.status.success() {
+    if parents.code != Some(0) {
         return Err(String::from_utf8_lossy(&parents.stderr).trim().to_string());
     }
     let parent_count = String::from_utf8_lossy(&parents.stdout)
@@ -348,12 +348,12 @@ pub fn squash_with_parent(repo: &Path, target_hash: &str) -> Result<RebaseOutcom
 
 /// `git rebase --abort`, caller verifies state first.
 pub fn abort_rebase(repo: &Path) -> Result<(), String> {
-    let out = Command::new("git")
+    let out = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .args(["rebase", "--abort"])
-        .output()
+        , None)
         .map_err(|e| format!("git rebase --abort failed to spawn: {}", e))?;
-    if out.status.success() {
+    if out.code == Some(0) {
         Ok(())
     } else {
         Err(String::from_utf8_lossy(&out.stderr).trim().to_string())
@@ -436,10 +436,10 @@ pub fn read_resume_state(repo: &Path) -> Option<ResumeState> {
     // Try to extract a meaningful headline from `git status --short`
     // the rebase-stopped state always shows unmerged paths or staged
     // changes that the user needs to address.
-    let headline = Command::new("git")
+    let headline = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .args(["status", "--short"])
-        .output()
+        , None)
         .ok()
         .and_then(|o| {
             let s = String::from_utf8_lossy(&o.stdout).trim().to_string();
@@ -462,13 +462,13 @@ pub fn read_resume_state(repo: &Path) -> Option<ResumeState> {
 /// (e.g. paused on an Edit step that's been amended) just accepts the
 /// current message instead of opening a real editor.
 pub fn continue_rebase(repo: &Path) -> Result<RebaseOutcome, String> {
-    let out = Command::new("git")
+    let out = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .env("GIT_EDITOR", "true")
         .args(["rebase", "--continue"])
-        .output()
+        , None)
         .map_err(|e| format!("git rebase --continue failed to spawn: {}", e))?;
-    if out.status.success() {
+    if out.code == Some(0) {
         Ok(RebaseOutcome::Clean)
     } else {
         let msg = String::from_utf8_lossy(&out.stderr).trim().to_string();
@@ -478,13 +478,13 @@ pub fn continue_rebase(repo: &Path) -> Result<RebaseOutcome, String> {
 
 /// `git rebase --skip`, drops the current commit and resumes the rebase.
 pub fn skip_rebase(repo: &Path) -> Result<RebaseOutcome, String> {
-    let out = Command::new("git")
+    let out = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .env("GIT_EDITOR", "true")
         .args(["rebase", "--skip"])
-        .output()
+        , None)
         .map_err(|e| format!("git rebase --skip failed to spawn: {}", e))?;
-    if out.status.success() {
+    if out.code == Some(0) {
         Ok(RebaseOutcome::Clean)
     } else {
         let msg = String::from_utf8_lossy(&out.stderr).trim().to_string();
@@ -603,19 +603,19 @@ exit 0
     let editor_arg = shell_path(&editor_path);
 
     // 4. Run rebase. We pipe stderr/stdout so the caller can surface them.
-    let out = Command::new("git")
+    let out = crate::console_process::capture(Command::new("git")
         .current_dir(repo)
         .env("GIT_SEQUENCE_EDITOR", &editor_arg)
         .env("GIT_EDITOR", &editor_arg)
         .args(["rebase", "-i", base_hash])
-        .output()
+        , None)
         .map_err(|e| format!("git rebase failed to spawn: {}", e))?;
 
     // Cleanup our scratch dir, the rebase machinery has its own state
     // in .git/rebase-merge if it's still running.
     let _ = std::fs::remove_dir_all(&scratch);
 
-    if out.status.success() {
+    if out.code == Some(0) {
         Ok(RebaseOutcome::Clean)
     } else {
         // A non-zero exit means git stopped, could be a conflict, an
