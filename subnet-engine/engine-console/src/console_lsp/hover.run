@@ -214,16 +214,14 @@ impl LanguageServer {
                     }
                 }
                 let command_output = if cfg!(windows) {
-                    std::process::Command::new("powershell.exe")
-                        .args(["-NoProfile", "-Command", "help", &cmd])
-                        .output()
+                    crate::console_process::capture(std::process::Command::new("powershell.exe").args(["-NoProfile", "-Command", "help", &cmd]), None)
                 } else {
-                    std::process::Command::new("man").arg(&cmd).output()
+                    crate::console_process::capture(std::process::Command::new("man").arg(&cmd), None)
                 };
                 let manpage_str = match command_output {
-                    Ok(output) => crate::console_utils::strip_ansi_likely(
+                    Ok(cap) => crate::console_utils::strip_ansi_likely(
                         fix_manpage_ascii_shenanigans(
-                            String::from_utf8_lossy(&output.stdout).as_ref(),
+                            String::from_utf8_lossy(&cap.stdout).as_ref(),
                         )
                         .as_ref(),
                     )

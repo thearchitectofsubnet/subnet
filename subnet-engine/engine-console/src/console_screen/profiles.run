@@ -144,9 +144,9 @@ pub fn apply(plan: &str) -> Result<usize, String> {
                 continue;
             };
             if entry.get("eval").and_then(|v| v.as_bool()).unwrap_or(false) {
-                match Command::new("sh").arg("-c").arg(&text).output() {
-                    Ok(out) if out.status.success() => {
-                        text = String::from_utf8_lossy(&out.stdout).trim().to_string();
+                match crate::console_process::capture(Command::new("sh").arg("-c").arg(&text), None) {
+                    Ok(cap) if cap.code == Some(0) => {
+                        text = String::from_utf8_lossy(&cap.stdout).trim().to_string();
                     }
                     _ => continue,
                 }

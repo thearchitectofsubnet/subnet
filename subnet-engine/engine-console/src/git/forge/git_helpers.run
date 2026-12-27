@@ -18,8 +18,8 @@ pub fn get_current_branch() -> Option<String> {
         &["branch", "--show-current"],
     ];
     for args in probes {
-        let output = std::process::Command::new("git").args(args).output().ok()?;
-        if output.status.success() {
+        let output = crate::console_process::capture(std::process::Command::new("git").args(args), None).ok()?;
+        if output.code == Some(0) {
             let branch = String::from_utf8_lossy(&output.stdout).trim().to_string();
             if !branch.is_empty() {
                 return Some(branch);

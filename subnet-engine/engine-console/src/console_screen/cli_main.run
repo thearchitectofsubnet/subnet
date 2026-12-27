@@ -318,8 +318,8 @@ fn print_bytes_screen() {
 }
 
 fn git_text(args: &[&str]) -> Option<String> {
-    let out = std::process::Command::new("git").args(args).output().ok()?;
-    if !out.status.success() {
+    let out = crate::console_process::capture(std::process::Command::new("git").args(args), None).ok()?;
+    if out.code != Some(0) {
         return None;
     }
     let text = String::from_utf8_lossy(&out.stdout).trim().to_string();

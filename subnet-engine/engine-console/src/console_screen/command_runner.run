@@ -283,7 +283,7 @@ pub fn open_website() -> String {
     }
     format!("open in browser: {}", url)
 }
-pub fn pick_style() { let _ = Command::new(self_bin()).arg("fzf-tui").arg("run-styles").stdin(std::process::Stdio::inherit()).stderr(std::process::Stdio::inherit()).stdout(std::process::Stdio::piped()).output(); crate::console_screen::theme::reload(); }
+pub fn pick_style() { let _ = crate::console_process::wait_code(Command::new(self_bin()).arg("fzf-tui").arg("run-styles").stdin(std::process::Stdio::inherit()).stderr(std::process::Stdio::inherit()).stdout(std::process::Stdio::piped())); crate::console_screen::theme::reload(); }
 pub fn take_fullscreen() -> Option<String> {
     FULLSCREEN_LINE.lock().ok().and_then(|mut slot| slot.take())
 }
@@ -360,7 +360,7 @@ fn run_detached(args: &str) -> bool {
     let home = std::env::var("HOME").unwrap_or_default();
     let _ = std::fs::create_dir_all(format!("{home}/.local/state/"));
     let line = format!("setsid {home}/.local/share/pm/prefix/-entry/current/bin/-entry {args} >> {home}/.local/state//devmode.log 2>&1 < /dev/null &");
-    Command::new("sh").arg("-c").arg(line).status().map(|s| s.success()).unwrap_or(false)
+    crate::console_process::wait_code(Command::new("sh").arg("-c").arg(line)) == 0
 }
 pub fn dev_mode_toggle() -> String {
     let was = dev_mode_active();

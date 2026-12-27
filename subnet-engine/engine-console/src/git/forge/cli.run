@@ -139,9 +139,9 @@ pub async fn run_doctor() {
     println!();
 
     // ── glab ──
-    match Command::new("glab").arg("--version").output() {
-        Ok(output) if output.status.success() => {
-            let v = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    match crate::console_process::capture(Command::new("glab").arg("--version"), None) {
+        Ok(cap) if cap.code == Some(0) => {
+            let v = String::from_utf8_lossy(&cap.stdout).trim().to_string();
             pass("[PASS]", &format!("glab: {v}"));
             has_backend = true;
         }
@@ -154,9 +154,9 @@ pub async fn run_doctor() {
     }
 
     // ── gh ──
-    match Command::new("gh").arg("--version").output() {
-        Ok(output) if output.status.success() => {
-            let v = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    match crate::console_process::capture(Command::new("gh").arg("--version"), None) {
+        Ok(cap) if cap.code == Some(0) => {
+            let v = String::from_utf8_lossy(&cap.stdout).trim().to_string();
             pass("[PASS]", &format!("gh:   {v}"));
             has_backend = true;
         }
@@ -169,9 +169,9 @@ pub async fn run_doctor() {
     }
 
     // ── git ──
-    match Command::new("git").arg("--version").output() {
-        Ok(output) if output.status.success() => {
-            let v = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    match crate::console_process::capture(Command::new("git").arg("--version"), None) {
+        Ok(cap) if cap.code == Some(0) => {
+            let v = String::from_utf8_lossy(&cap.stdout).trim().to_string();
             pass("[PASS]", &format!("git:  {v}"));
         }
         _ => {

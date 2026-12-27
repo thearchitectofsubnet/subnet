@@ -85,7 +85,7 @@ pub fn capture(argv: Vec<String>) -> Receiver<Vec<String>> {
 
 pub fn stop(child: &Child) {
     let cmd = format!("t() {{ for c in $(ps -eo pid,ppid | awk -v p=$1 '$2==p{{print $1}}'); do t $c; done; kill -TERM $1; }}; t {}", child.id());
-    let _ = Command::new("sh").args(["-c", cmd.as_str()]).status();
+    let _ = crate::console_process::wait_code(Command::new("sh").args(["-c", cmd.as_str()]));
 }
 
 pub use crate::package_manager::entry::pkg_read_model::plain;

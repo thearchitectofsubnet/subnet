@@ -711,7 +711,7 @@ pub fn run_from(argv: Vec<std::ffi::OsString>) -> Result<()> {
                                 );
                             }
                             _ => {
-                                let _ = std::process::Command::new("git").arg("init").status();
+                                let _ = std::process::crate::console_process::wait_code(Command::new("git").arg("init"));
                                 println!("Initialized repository.");
                             }
                         }
