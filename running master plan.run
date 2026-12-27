@@ -222,3 +222,70 @@ list start
 - One syntax, two kinds, decided: kind package declares what to install and only the package manager installs it; every other kind is a self file the console loads as a document. The package manager dispatches on kind; runfile reads the documents.
 list end
 chapter end
+chapter start
+title start
+Architectural expansion: live configuration and AI-orchestrated hot-swapping
+title end
+paragraph start
+Owner expansion order: Subnet evolves toward a fully modular, dynamically configurable environment where the AI can orchestrate live changes across the whole ecosystem - modify, replace, activate, deactivate, reconfigure and coordinate components in real time wherever technically possible (TOE architecture, AI interfaces, shell, TUIs, applications, languages, workflows, configurations), without manual intervention in every subsystem. Three interchangeable control surfaces operate ONE shared configuration infrastructure: the AI interface (natural-language configuration, orchestration, activation and deactivation, dependency-aware changes, automated validation, multi-component operations), the Settings TUI (manual configuration management, component selection, profile management, live inspection, enable/disable, comparison, rollback and recovery), and the TOE architecture (knowledge architecture and ontology management, dynamic domain activation, language and notation systems, relationship and dependency mapping, context-aware configuration, integration with AI knowledge and orchestration). The proposed Live Configuration Engine holds the shared infrastructure: Configuration Registry, State Manager, Hot-Swap Manager, Dependency Manager, Event Bus, Transaction Manager, Validation Engine, Rollback Manager, Permission and Authorization, Configuration Versioning, and Module Lifecycle Management, over declarative configurations and reproducible states. Final principle: one environment, one coherent configuration architecture, multiple interchangeable control surfaces, live adaptability wherever technically possible; AI, Settings TUI and TOE are different operators of the same underlying configurable environment, and the system is always usable without AI.
+paragraph end
+list start
+- Phase 0 of this expansion is inventory only: examine the existing architecture and master plan, identify what already supports parts of it, name the missing infrastructure, the architectural dependencies and the conflicts with existing decisions, then map a modular strategy into the existing directory structure before any implementation.
+- Preserve existing decisions unless a change is justified in this plan; the ARCHITECTURE law file gains condensed expansion rules, not exceptions hidden in prose.
+list end
+chapter end
+
+chapter start
+title start
+Expansion inventory: what already exists
+title end
+paragraph start
+The expansion starts from working parts, not from zero. Each item below already runs in the console today and becomes a seed the Live Configuration Engine generalizes, instead of parallel infrastructure built beside it.
+paragraph end
+list start
+- TUI hot-swap prototype is live: tui_core host owns the one terminal loop, screens are Checkpointable (versioned serialized state, never Rust pointers), and live reload round-trips a screen through its own checkpoint on explicit triggers only - F5 in-screen, the console tui reload command, or the tui-reload pointer file the host polls each iteration - then calls on_settings_changed; host hooks ai_context and ai_action already let the AI surface read and drive hosted screens.
+- Configuration primitives exist: console_dirs owns canonical homes and pointer files (state dir console/<name>), console_config_file owns typed JSON load/save with atomic temp-plus-rename writes and owner-only permissions, and console_process owns bounded command capture with timeout and cancellation for safe execution.
+- Live theme is already real-time: the style engine theme is re-read from the style directory on every draw via active_colors(), so style and settings edits apply on the next frame without restart. The console_screen terminal owner and the not-yet-hosted screens are the remaining migration debt, tracked in the tui_core audit.
+- Profile prototype exists: the dotfiles manager holds profiles in profiles.toml over the subnet/.dotfiles store with an active_profile pointer, a symlink farm, switch and doctor commands, and git save/sync - the shape environment profiles generalize.
+- Registry and versioning seed exists in the package manager: declarative .run package specs, changed-package fingerprints, and content-hash local source pins, with all builds and installs done by the PM in work copies outside the tree. The PM stays the sole builder and installer; the configuration engine never builds.
+- Declarative self-describing seed exists: every source file is a strict .run page whose title kind dispatches document versus package, and the runfile mind-map index covers the whole tree, so components, settings and profiles can be declared in the same notation instead of a second config language.
+- AI permission-boundary seeds exist: the ACP client carries a permission responder, the AI screen surfaces permission events with approve and deny, and hosted screens expose ai_context summaries and ai_action opt-ins - the controlled interface the AI surface must act through, never around.
+list end
+chapter end
+
+chapter start
+title start
+Expansion gaps, conflicts and change classes
+title end
+paragraph start
+Missing infrastructure, in dependency order: a unified Configuration Registry (one declarative inventory of components, settings, profiles and dependencies); a State Manager holding current versus desired state; a Dependency Manager for activation order; a Transaction Manager with a Validation Engine (preview, validate, then apply as one transaction); a Rollback Manager taking automatic backups before apply; Permission and Authorization boundaries with approval for sensitive operations and an audit log of every change; Configuration Versioning; Module Lifecycle Management; a profile reconciliation engine beyond dotfiles (active modules, AI agents, TOE domains, applications, shell and TUI configurations, languages, workflows, resource allocation); and the TOE domain-activation binding, where the console consumes TOE declarations and TOE itself stays external.
+paragraph end
+paragraph start
+Conflicts are resolved by the change classes, not by pretending everything is instant. One-package compile-time modules cannot become runtime plugins, so activation means configuration, data and screen state, while code changes stay PM rebuild plus relaunch resuming from checkpoints. The no-watchers law (NASA rule 2 and the one-TUI law) binds the Event Bus: fan-out happens only on explicit triggers - keybinds, commands, Settings TUI actions, and pointer files the host polls - never filesystem watchers or background daemons. Vendored trees (ai-agent, core/git, Android) stay untouched; configuration reaches them at their edges only. Generated native files are throwaway artifacts; the declarative .run source remains the only source.
+paragraph end
+list start
+- Immediate hot-swap: values re-read per draw or per poll (themes, settings files, runtime data).
+- Live reload: screen state checkpoint round-trip on explicit trigger (F5, console tui reload, pointer file), config re-read through on_settings_changed.
+- Service restart: server-side components restart under their owner with checkpoints where they have them.
+- Session restart: shell and TUI code changes land by PM rebuild and relaunch, resuming from checkpoints.
+- Reboot or platform level: outside console control; declared honestly, never faked as live.
+- Every component declares its class; the AI interface and the Settings TUI show the class of a change and refuse or re-route changes whose class forbids uninterrupted application.
+list end
+chapter end
+
+chapter start
+title start
+Expansion mapping and phases
+title end
+paragraph start
+Directory mapping inside the existing structure: the Live Configuration Engine gets its organisation index under core/ beside the other shared libraries, while its implementation is a module of the one console package (no new crate, per the one-package law). The Settings TUI is a new hosted screen under tui/, assembled from tui_core widgets and theme and reusing the dotfiles-manager profile machinery it generalizes. The AI surface stays in ai/ over console_ai_client, the AI screen, and the host ai_context and ai_action hooks, calling the engine only through controlled interfaces. The package manager in cli/runpm remains the sole builder and installer. Environment profiles - RESEARCH, DEVELOPMENT, FIELD, SURVIVAL, SECURITY, AI, WRITING, GENERAL - each declare active modules, AI agents, TOE domains, applications, shell and TUI configurations, languages, workflows and resource allocation; switching a profile reconciles current state to desired state as one validated transaction with rollback.
+paragraph end
+list start
+- P0 inventory: this expansion chapter plus condensed law in ARCHITECTURE.run; existing seeds, gaps, conflicts, mapping and phases recorded before any code.
+- P1 registry and profiles: Configuration Registry declarations in .run over the dotfiles-manager store shape, current-versus-desired state, dry-run reconciliation, no live application yet.
+- P2 Settings TUI: the manual surface as a hosted screen on run_hosted (component selection, enable and disable, live inspection, comparison, rollback and recovery), usable fully without AI.
+- P3 AI orchestration: the natural-language surface through ai/ and the host hooks - change previews, dependency checks, validation, permission prompts and approval for sensitive operations, audit log, automatic backup and rollback on every apply.
+- P4 hot-swap manager: per-change-class application (immediate values, live-reload triggers and checkpoint round-trips, restart handshakes), with the event bus as explicit-trigger fan-out only.
+- P5 TOE binding: knowledge-driven configuration from TOE domain and ontology declarations, context-aware profile suggestions, dynamic domain activation at the console edge.
+list end
+chapter end
