@@ -101,10 +101,23 @@ pub trait Checkpointable {
 /// defaults keep checkpoint-only screens (dotfiles manager)
 /// compiling unchanged.
 pub trait HostedScreen: Checkpointable {
+    /// Poll cadence for this screen's loop iteration (keys and
+    /// mouse wake it instantly regardless). Screens with frame
+    /// budgets (system-dashboard animations) lower this; idle
+    /// screens keep the 500ms default.
+    const POLL_MS: u64 = HOST_POLL_MS;
+
     fn on_mount(&mut self) {}
     fn on_unmount(&mut self) {}
     fn on_resume(&mut self) {}
     fn draw(&mut self, _frame: &mut ratatui::Frame) {}
+
+    /// Mouse events when the screen enabled mouse capture in
+    /// `on_mount`. Return value is advisory (dirty); the host
+    /// redraws next iteration either way.
+    fn handle_mouse(&mut self, _mouse: crossterm::event::MouseEvent) -> bool {
+        false
+    }
     fn handle_key(&mut self, _key: crossterm::event::KeyEvent) -> bool {
         false
     }
@@ -230,17 +243,25 @@ pub fn run_hosted<S: HostedScreen>(screen: &mut S) -> std::io::Result<()> {
             seen_reload = stamp;
         }
         let mut quit = false;
-        match crossterm::event::poll(std::time::Duration::from_millis(HOST_POLL_MS)) {
+        match crossterm::event::poll(std::time::Duration::from_millis(S::POLL_MS)) {
             Ok(true) => {
-                if let Ok(crossterm::event::Event::Key(key)) = crossterm::event::read() {
-                    if key.kind == crossterm::event::KeyEventKind::Press {
-                        let reload_key = key.code == crossterm::event::KeyCode::F(5)
-                            && key.modifiers == crossterm::event::KeyModifiers::NONE;
-                        if reload_key {
-                            apply_live_reload(screen);
-                        } else {
-                            quit = screen.handle_key(key);
+                if let Ok(event) = crossterm::event::read() {
+                    match event {
+                        crossterm::event::Event::Key(key)
+                            if key.kind == crossterm::event::KeyEventKind::Press =>
+                        {
+                            let reload_key = key.code == crossterm::event::KeyCode::F(5)
+                                && key.modifiers == crossterm::event::KeyModifiers::NONE;
+                            if reload_key {
+                                apply_live_reload(screen);
+                            } else {
+                                quit = screen.handle_key(key);
+                            }
                         }
+                        crossterm::event::Event::Mouse(mouse) => {
+                            screen.handle_mouse(mouse);
+                        }
+                        _ => {}
                     }
                 }
             }

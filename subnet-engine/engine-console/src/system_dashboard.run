@@ -29,15 +29,9 @@ mod cli_menu;
 
 
 use std::io::{self, IsTerminal, Write};
-use std::time::{Duration, Instant};
 
-use crossterm::event::{self, Event, KeyEventKind};
 use crossterm::execute;
-use crossterm::terminal::{
-    disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen,
-};
-use ratatui::backend::CrosstermBackend;
-use ratatui::Terminal;
+use crossterm::terminal::{disable_raw_mode, LeaveAlternateScreen};
 
 use crate::system_dashboard::system_dashboard::app::App;
 use crate::system_dashboard::system_dashboard::config::Config;
@@ -87,18 +81,7 @@ pub fn run() -> io::Result<()> {
         default_hook(info);
     }));
 
-    enable_raw_mode()?;
-    let mut stdout = io::stdout();
-    execute!(stdout, EnterAlternateScreen, crossterm::cursor::Hide)?;
-    let mut terminal = Terminal::new(CrosstermBackend::new(stdout))?;
-    terminal.clear()?;
-    terminal.hide_cursor()?;
-
-    let mouse = config.ui.mouse;
     let mut app = App::new(config);
-    if mouse {
-        crate::system_dashboard::system_dashboard::mouse::enable();
-    }
     if let cli::RunMode::Config = run_mode {
         app.show_settings = true;
     }
@@ -181,7 +164,9 @@ pub fn run() -> io::Result<()> {
         app.set_mode(crate::system_dashboard::system_dashboard::mode::DashboardMode::Dashboard);
     }
 
-    let res = run(&mut terminal, &mut app);
+    // One TUI (owner order): the shared tui_core host owns the
+    // terminal, input dispatch and live reload for this screen.
+    let res = crate::tui_core::host::run_hosted(&mut app);
 
     crate::system_dashboard::system_dashboard::widgets::music_viz::shutdown();
     app.ext_manager.shutdown_all();
@@ -189,64 +174,4 @@ pub fn run() -> io::Result<()> {
     res
 }
 
-fn run<B: ratatui::backend::Backend>(terminal: &mut Terminal<B>, app: &mut App) -> io::Result<()> {
-    let fps_for = |fps: u32| Duration::from_secs_f64(1.0 / fps as f64);
-    let mut last_frame = Instant::now();
-    // ORBIT_PROFILE=1: log frame-time percentiles every 60 frames.
-    let profiling = std::env::var_os("ORBIT_PROFILE").is_some();
-    let mut frame_us: Vec<u128> = Vec::with_capacity(60);
-
-    terminal.draw(|f| app.render(f))?;
-    let mut frame_time = fps_for(crate::system_dashboard::system_dashboard::anim::take(app.config.ui.fps));
-    while app.running {
-        // Coalesce all pending input, then draw once. Input and resizes
-        // redraw immediately so the UI stays responsive at idle frame rates.
-        let timeout = frame_time.saturating_sub(last_frame.elapsed());
-        let mut dirty = false;
-        if event::poll(timeout)? {
-            loop {
-                match event::read()? {
-                    Event::Key(key) if key.kind == KeyEventKind::Press => {
-                        app.handle_key(key);
-                        dirty = true;
-                    }
-                    Event::Mouse(m) => dirty |= app.handle_mouse(m),
-                    Event::Resize(_, _) => dirty = true,
-                    _ => {}
-                }
-                if !event::poll(Duration::ZERO)? {
-                    break;
-                }
-            }
-        }
-        if dirty || last_frame.elapsed() >= frame_time || !app.running {
-            let t0 = Instant::now();
-            terminal.draw(|f| app.render(f))?;
-            if profiling {
-                frame_us.push(t0.elapsed().as_micros());
-                if frame_us.len() == 60 {
-                    use std::io::Write;
-                    frame_us.sort_unstable();
-                    if let Ok(mut f) = std::fs::OpenOptions::new()
-                        .append(true)
-                        .create(true)
-                        .open("/tmp/orbit-profile.log")
-                    {
-                        let _ = writeln!(
-                            f,
-                            "frame p50={:.1}ms p95={:.1}ms max={:.1}ms",
-                            frame_us[30] as f64 / 1000.0,
-                            frame_us[57] as f64 / 1000.0,
-                            frame_us[59] as f64 / 1000.0
-                        );
-                    }
-                    frame_us.clear();
-                }
-            }
-            last_frame = Instant::now();
-            frame_time = fps_for(crate::system_dashboard::system_dashboard::anim::take(app.config.ui.fps));
-        }
-    }
-    Ok(())
-}
 code end

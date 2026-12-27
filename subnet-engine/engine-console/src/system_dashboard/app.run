@@ -3285,4 +3285,110 @@ mod tests {
         assert_eq!(app.quick_setting_label(), "power");
     }
 }
+
+// One-TUI host wiring (owner order): system-dashboard's App is a
+// hosted screen on the shared tui_core loop — the host owns the
+// terminal and live reload (F5 / console tui reload), mouse events
+// forward here, and the checkpoint carries page + overlay state so
+// a reload or rebuild resumes where the user was.
+impl crate::tui_core::host::Checkpointable for App {
+    const SCREEN: &'static str = "system-dashboard";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({
+                "mode": serde_json::to_value(&self.mode).unwrap_or(serde_json::Value::Null),
+                "show_settings": self.show_settings,
+                "show_setup_wizard": self.show_setup_wizard,
+                "setup_wizard_step": self.setup_wizard_step,
+                "show_help": self.show_help,
+                "show_menu": self.show_menu,
+                "menu_row": self.menu_row,
+                "show_notifications": self.show_notifications,
+            }),
+        )
+    }
+
+    fn restore(&mut self, state: &serde_json::Value) {
+        if let Some(mode) = state.get("mode") {
+            if let Ok(mode) = serde_json::from_value(mode.clone()) {
+                self.mode = mode;
+            }
+        }
+        self.show_settings = state
+            .get("show_settings")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(self.show_settings);
+        self.show_setup_wizard = state
+            .get("show_setup_wizard")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(self.show_setup_wizard);
+        self.setup_wizard_step = state
+            .get("setup_wizard_step")
+            .and_then(|v| v.as_u64())
+            .map(|v| v as usize)
+            .unwrap_or(self.setup_wizard_step);
+        self.show_help = state
+            .get("show_help")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(self.show_help);
+        self.show_menu = state
+            .get("show_menu")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(self.show_menu);
+        self.menu_row = state
+            .get("menu_row")
+            .and_then(|v| v.as_u64())
+            .map(|v| v as usize)
+            .unwrap_or(self.menu_row);
+        self.show_notifications = state
+            .get("show_notifications")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(self.show_notifications);
+        self.running = true;
+    }
+}
+
+impl crate::tui_core::host::HostedScreen for App {
+    /// Frame cadence for animations (host polls keys/mouse instantly).
+    const POLL_MS: u64 = 50;
+
+    fn on_mount(&mut self) {
+        if self.config.ui.mouse {
+            crate::system_dashboard::mouse::enable();
+        }
+    }
+
+    fn on_unmount(&mut self) {
+        crate::system_dashboard::mouse::disable();
+    }
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        self.render(frame);
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.handle_key(key);
+        !self.running
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        self.handle_mouse(mouse)
+    }
+
+    fn on_settings_changed(&mut self) {
+        self.config = Config::load();
+        self.night = None;
+    }
+
+    fn ai_context(&self) -> String {
+        format!(
+            "system dashboard: mode={:?} settings={} help={} menu={}",
+            self.mode, self.show_settings, self.show_help, self.show_menu
+        )
+    }
+}
 code end
