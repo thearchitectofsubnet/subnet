@@ -7,11 +7,10 @@ subnet-engine/engine-console/src/bin/console-runpm.rs lives here as .run only (o
 paragraph end
 code start
 file: console-runpm.rs
-//! The `runpm` binary: the package manager's TUI and command line, delivered
-//! under the name installed tools and specs call. It is a thin wrapper over
-//! the same code ` pm ...` reaches.
+//! The `runpm` executable: a thin door onto the CLI in
+//! [`crate::package_manager::entry::cli`].
 
 fn main() {
-    ::_tui::run(std::env::args().skip(1).collect());
+    crate::package_manager::entry::cli::main();
 }
 code end
