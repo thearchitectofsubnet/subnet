@@ -58,6 +58,7 @@ pub mod fuzzy_finder;
 pub mod git;
 pub mod rss_reader;
 pub mod system_dashboard;
+pub mod file_tree;
 pub mod tui_core;
 pub mod shell_jump;
 pub mod shell_history;

@@ -854,6 +854,11 @@ const GROUPS: &[Group] = &[
         label: "system dashboard",
     },
     Group {
+        command: "open-tui-file-tree",
+        group: "app",
+        label: "file tree",
+    },
+    Group {
         command: "open-tui-dotfiles-manager",
         group: "app",
         label: "dotfiles manager",
