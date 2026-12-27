@@ -8,23 +8,16 @@ paragraph end
 code start
 file: cli_menu.rs
 use std::fs;
-use std::io::{self, stdout, Read};
+use std::io::{self, Read};
 use std::path::PathBuf;
-use std::time::Duration;
 
-use crossterm::{
-    event::{self, Event, KeyCode, KeyEventKind},
-    execute,
-    terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
-};
+use crossterm::event::{KeyCode, KeyEventKind};
 use ratatui::{
-    backend::CrosstermBackend,
     layout::{Alignment, Constraint, Direction, Layout},
     style::{Color, Modifier, Style},
     text::{Line, Span},
     widgets::{Block, BorderType, Borders, List, ListItem, ListState, Paragraph, Tabs, Wrap},
-    Terminal,
-};
+}
 use sha2::{Digest, Sha256};
 
 const REGISTRY_URL: &str =
@@ -219,55 +212,47 @@ pub fn install_page_ext(
     ))
 }
 
-pub fn run_menu_installer() -> io::Result<()> {
-    crate::system_dashboard::system_dashboard::config::clean_orphaned_extensions();
-    println!("Fetching Orbit extensions registry...");
-    let res = match ureq::get(REGISTRY_URL).call() {
-        Ok(r) => r,
-        Err(e) => {
-            eprintln!("Failed to reach extensions registry: {}", e);
-            return Ok(());
+pub struct MenuPicker {
+    registry: Registry,
+    categories: [&'static str; 8],
+    active_cat_idx: usize,
+    list_state: ListState,
+    status_msg: String,
+    status_color: Color,
+    search_query: String,
+    search_mode: bool,
+}
+
+impl MenuPicker {
+    pub fn new(registry: Registry) -> Self {
+        let mut list_state = ListState::default();
+        list_state.select(Some(0));
+        Self {
+            registry,
+            categories: [
+                "📑 Pages",
+                "🧩 Components",
+                "All",
+                "Observability",
+                "Crypto",
+                "FileSpace",
+                "MediaDeck",
+                "Security",
+            ],
+            active_cat_idx: 0,
+            list_state,
+            status_msg: String::from(
+                "Use ↑/↓ to navigate, Enter to install, u to remove, Tab for category, q to quit.",
+            ),
+            status_color: Color::DarkGray,
+            search_query: String::new(),
+            search_mode: false,
         }
-    };
+    }
 
-    let registry: Registry = match serde_json::from_reader(res.into_body().into_reader()) {
-        Ok(reg) => reg,
-        Err(e) => {
-            eprintln!("Failed to parse registry: {}", e);
-            return Ok(());
-        }
-    };
-
-    enable_raw_mode()?;
-    let mut stdout_handle = stdout();
-    execute!(stdout_handle, EnterAlternateScreen, crossterm::cursor::Hide)?;
-    let mut terminal = Terminal::new(CrosstermBackend::new(stdout_handle))?;
-
-    let categories = [
-        "📑 Pages",
-        "🧩 Components",
-        "All",
-        "Observability",
-        "Crypto",
-        "FileSpace",
-        "MediaDeck",
-        "Security",
-    ];
-
-    let mut active_cat_idx = 0;
-    let mut list_state = ListState::default();
-    list_state.select(Some(0));
-
-    let mut status_msg = String::from(
-        "Use ↑/↓ to navigate, Enter to install, u to remove, Tab for category, q to quit.",
-    );
-    let mut status_color = Color::DarkGray;
-    let mut search_query = String::new();
-    let mut search_mode = false;
-
-    loop {
-        let current_category = categories[active_cat_idx];
-        let filtered_extensions: Vec<&RegistryExtension> = registry
+    fn filtered_extensions(&self) -> Vec<&RegistryExtension> {
+        let current_category = self.categories[self.active_cat_idx];
+        self.registry
             .extensions
             .iter()
             .filter(|e| match current_category {
@@ -277,31 +262,41 @@ pub fn run_menu_installer() -> io::Result<()> {
                 _ => get_category(&e.id) == current_category,
             })
             .filter(|e| {
-                if search_query.is_empty() {
+                if self.search_query.is_empty() {
                     true
                 } else {
-                    let q = search_query.to_lowercase();
+                    let q = self.search_query.to_lowercase();
                     e.name.to_lowercase().contains(&q)
                         || e.description.to_lowercase().contains(&q)
                         || e.id.to_lowercase().contains(&q)
                         || e.author.to_lowercase().contains(&q)
                 }
             })
-            .collect();
+            .collect()
+    }
 
-        if let Some(selected) = list_state.selected() {
-            if filtered_extensions.is_empty() {
-                list_state.select(None);
-            } else if selected >= filtered_extensions.len() {
-                list_state.select(Some(filtered_extensions.len() - 1));
-            }
-        } else if !filtered_extensions.is_empty() {
-            list_state.select(Some(0));
+    /// Owned snapshot for one draw/key pass: clamps the selection to
+    /// the filtered list (the old loop-top logic) and clones the
+    /// matching extensions so rendering/handling never borrows
+    /// `self` while mutating it.
+    fn prepare(&mut self) -> (Vec<RegistryExtension>, PathBuf) {
+        let filtered = self.filtered_extensions();
+        let len = filtered.len();
+        match self.list_state.selected() {
+            Some(sel) if len == 0 => self.list_state.select(None),
+            Some(sel) if sel >= len => self.list_state.select(Some(len - 1)),
+            Some(_) => {}
+            None if len > 0 => self.list_state.select(Some(0)),
+            None => {}
         }
+        (
+            filtered.iter().map(|e| (*e).clone()).collect(),
+            get_extensions_dir(),
+        )
+    }
 
-        let ext_dir = get_extensions_dir();
-
-        terminal.draw(|f| {
+    fn render_picker(&mut self, frame: &mut ratatui::Frame) {
+        let (filtered_extensions, ext_dir) = self.prepare();
             let chunks = Layout::default()
                 .direction(Direction::Vertical)
                 .constraints([
@@ -310,25 +305,25 @@ pub fn run_menu_installer() -> io::Result<()> {
                     Constraint::Min(10),   // Main list & details
                     Constraint::Length(3), // Status & hotkeys footer
                 ])
-                .split(f.area());
+                .split(frame.area());
 
             // 1. Header & Tabs
-            let tab_titles: Vec<Line> = categories
+            let tab_titles: Vec<Line> = self.categories
                 .iter()
                 .map(|t| {
                     let count = match *t {
-                        "📑 Pages" => registry
+                        "📑 Pages" => self.registry
                             .extensions
                             .iter()
                             .filter(|e| e.ext_type == "page")
                             .count(),
-                        "🧩 Components" => registry
+                        "🧩 Components" => self.registry
                             .extensions
                             .iter()
                             .filter(|e| e.ext_type == "component")
                             .count(),
-                        "All" => registry.extensions.len(),
-                        _ => registry
+                        "All" => self.registry.extensions.len(),
+                        _ => self.registry
                             .extensions
                             .iter()
                             .filter(|e| get_category(&e.id) == *t)
@@ -346,7 +341,7 @@ pub fn run_menu_installer() -> io::Result<()> {
                         .border_style(Style::default().fg(Color::Cyan))
                         .title(" 🧩 ORBIT EXTENSION & WORKSPACE INSTALLER "),
                 )
-                .select(active_cat_idx)
+                .select(self.active_cat_idx)
                 .style(Style::default().fg(Color::DarkGray))
                 .highlight_style(
                     Style::default()
@@ -354,20 +349,20 @@ pub fn run_menu_installer() -> io::Result<()> {
                         .bg(Color::Cyan)
                         .add_modifier(Modifier::BOLD),
                 );
-            f.render_widget(tabs, chunks[0]);
+            frame.render_widget(tabs, chunks[0]);
 
             // 2. Main Area (Split Left: List, Right: Details)
-            let search_border = if search_mode {
+            let search_border = if self.search_mode {
                 Color::Cyan
             } else {
                 Color::DarkGray
             };
-            let search_title = if search_mode {
+            let search_title = if self.search_mode {
                 " 🔍 Search (Esc to exit) "
             } else {
                 " 🔍 Search (/ to focus) "
             };
-            let search_p = Paragraph::new(format!("{}█", search_query))
+            let search_p = Paragraph::new(format!("{}█", self.search_query))
                 .style(Style::default().fg(Color::White))
                 .block(
                     Block::default()
@@ -376,7 +371,7 @@ pub fn run_menu_installer() -> io::Result<()> {
                         .border_style(Style::default().fg(search_border))
                         .title(search_title),
                 );
-            f.render_widget(search_p, chunks[1]);
+            frame.render_widget(search_p, chunks[1]);
 
             let body_chunks = Layout::default()
                 .direction(Direction::Horizontal)
@@ -443,10 +438,10 @@ pub fn run_menu_installer() -> io::Result<()> {
                         .add_modifier(Modifier::BOLD),
                 )
                 .highlight_symbol("▶ ");
-            f.render_stateful_widget(list_widget, body_chunks[0], &mut list_state);
+            frame.render_stateful_widget(list_widget, body_chunks[0], &mut self.list_state);
 
             // Right: Detail Card
-            let selected_ext = list_state
+            let selected_ext = self.list_state
                 .selected()
                 .and_then(|idx| filtered_extensions.get(idx).copied());
 
@@ -701,7 +696,7 @@ pub fn run_menu_installer() -> io::Result<()> {
                         .title(" Details "),
                 )
             };
-            f.render_widget(details_widget, body_chunks[1]);
+            frame.render_widget(details_widget, body_chunks[1]);
 
             // 3. Footer
             let footer_lines = vec![
@@ -731,48 +726,50 @@ pub fn run_menu_installer() -> io::Result<()> {
                         Style::default().fg(Color::Black).bg(Color::Red),
                     ),
                 ]),
-                Line::from(Span::styled(&status_msg, Style::default().fg(status_color))),
+                Line::from(Span::styled(&self.status_msg, Style::default().fg(self.status_color))),
             ];
 
             let footer = Paragraph::new(footer_lines).alignment(Alignment::Left);
-            f.render_widget(footer, chunks[2]);
-        })?;
+            frame.render_widget(footer, chunks[2]);
+    }
 
-        if event::poll(Duration::from_millis(150))? {
-            if let Event::Key(key) = event::read()? {
-                if key.kind == KeyEventKind::Press {
-                    if search_mode {
+    fn handle_picker_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        if key.kind != KeyEventKind::Press {
+            return false;
+        }
+        let (filtered_extensions, ext_dir) = self.prepare();
+                    if self.search_mode {
                         match key.code {
                             KeyCode::Esc => {
-                                search_mode = false;
-                                status_msg = String::from("Exited search.");
-                                status_color = Color::DarkGray;
+                                self.search_mode = false;
+                                self.status_msg = String::from("Exited search.");
+                                self.status_color = Color::DarkGray;
                             }
                             KeyCode::Backspace => {
-                                search_query.pop();
-                                list_state.select(Some(0));
+                                self.search_query.pop();
+                                self.list_state.select(Some(0));
                             }
                             KeyCode::Char(c) => {
-                                search_query.push(c);
-                                list_state.select(Some(0));
+                                self.search_query.push(c);
+                                self.list_state.select(Some(0));
                             }
                             KeyCode::Enter => {
-                                search_mode = false;
-                                status_msg = String::from("Press Enter again to install.");
-                                status_color = Color::Cyan;
+                                self.search_mode = false;
+                                self.status_msg = String::from("Press Enter again to install.");
+                                self.status_color = Color::Cyan;
                             }
                             KeyCode::Up => {
-                                let current = list_state.selected().unwrap_or(0);
+                                let current = self.list_state.selected().unwrap_or(0);
                                 if current > 0 {
-                                    list_state.select(Some(current - 1));
+                                    self.list_state.select(Some(current - 1));
                                 }
                             }
                             KeyCode::Down => {
-                                let current = list_state.selected().unwrap_or(0);
+                                let current = self.list_state.selected().unwrap_or(0);
                                 if !filtered_extensions.is_empty()
                                     && current + 1 < filtered_extensions.len()
                                 {
-                                    list_state.select(Some(current + 1));
+                                    self.list_state.select(Some(current + 1));
                                 }
                             }
                             _ => {}
@@ -780,76 +777,76 @@ pub fn run_menu_installer() -> io::Result<()> {
                     } else {
                         match key.code {
                             KeyCode::Char('/') | KeyCode::Char('s') => {
-                                search_mode = true;
-                                status_msg = String::from("Type to search...");
-                                status_color = Color::Cyan;
+                                self.search_mode = true;
+                                self.status_msg = String::from("Type to search...");
+                                self.status_color = Color::Cyan;
                             }
-                            KeyCode::Char('q') | KeyCode::Esc => break,
+                            KeyCode::Char('q') | KeyCode::Esc => return true,
                             KeyCode::Up | KeyCode::Char('k') => {
-                                let current = list_state.selected().unwrap_or(0);
+                                let current = self.list_state.selected().unwrap_or(0);
                                 if current > 0 {
-                                    list_state.select(Some(current - 1));
+                                    self.list_state.select(Some(current - 1));
                                 } else if !filtered_extensions.is_empty() {
-                                    list_state.select(Some(filtered_extensions.len() - 1));
+                                    self.list_state.select(Some(filtered_extensions.len() - 1));
                                 }
                             }
                             KeyCode::Down | KeyCode::Char('j') => {
-                                let current = list_state.selected().unwrap_or(0);
+                                let current = self.list_state.selected().unwrap_or(0);
                                 if !filtered_extensions.is_empty() {
                                     if current + 1 < filtered_extensions.len() {
-                                        list_state.select(Some(current + 1));
+                                        self.list_state.select(Some(current + 1));
                                     } else {
-                                        list_state.select(Some(0));
+                                        self.list_state.select(Some(0));
                                     }
                                 }
                             }
                             KeyCode::Tab | KeyCode::Right | KeyCode::Char('l') => {
-                                active_cat_idx = (active_cat_idx + 1) % categories.len();
-                                list_state.select(Some(0));
-                                status_msg = format!("Filtered by: {}", categories[active_cat_idx]);
-                                status_color = Color::Cyan;
+                                self.active_cat_idx = (self.active_cat_idx + 1) % self.categories.len();
+                                self.list_state.select(Some(0));
+                                self.status_msg = format!("Filtered by: {}", self.categories[self.active_cat_idx]);
+                                self.status_color = Color::Cyan;
                             }
                             KeyCode::BackTab | KeyCode::Left | KeyCode::Char('h') => {
-                                if active_cat_idx == 0 {
-                                    active_cat_idx = categories.len() - 1;
+                                if self.active_cat_idx == 0 {
+                                    self.active_cat_idx = self.categories.len() - 1;
                                 } else {
-                                    active_cat_idx -= 1;
+                                    self.active_cat_idx -= 1;
                                 }
-                                list_state.select(Some(0));
-                                status_msg = format!("Filtered by: {}", categories[active_cat_idx]);
-                                status_color = Color::Cyan;
+                                self.list_state.select(Some(0));
+                                self.status_msg = format!("Filtered by: {}", self.categories[self.active_cat_idx]);
+                                self.status_color = Color::Cyan;
                             }
                             KeyCode::Enter | KeyCode::Char('i') | KeyCode::Char(' ') => {
-                                if let Some(selected_idx) = list_state.selected() {
+                                if let Some(selected_idx) = self.list_state.selected() {
                                     if let Some(ext) = filtered_extensions.get(selected_idx) {
                                         if ext.ext_type == "page" {
-                                            match install_page_ext(ext, &registry.extensions) {
+                                            match install_page_ext(ext, &self.registry.extensions) {
                                                 Ok(msg) => {
-                                                    status_msg = format!("✓ {}", msg);
-                                                    status_color = Color::Green;
+                                                    self.status_msg = format!("✓ {}", msg);
+                                                    self.status_color = Color::Green;
                                                 }
                                                 Err(e) => {
-                                                    status_msg =
+                                                    self.status_msg =
                                                         format!("✗ Failed to install page: {}", e);
-                                                    status_color = Color::Red;
+                                                    self.status_color = Color::Red;
                                                 }
                                             }
                                         } else {
                                             match download_and_install_ext(ext) {
                                                 Ok(path) => {
-                                                    status_msg = format!(
+                                                    self.status_msg = format!(
                                                         "✓ Installed '{}' to {}",
                                                         ext.id,
                                                         path.display()
                                                     );
-                                                    status_color = Color::Green;
+                                                    self.status_color = Color::Green;
                                                 }
                                                 Err(e) => {
-                                                    status_msg = format!(
+                                                    self.status_msg = format!(
                                                         "✗ Failed to install '{}': {}",
                                                         ext.id, e
                                                     );
-                                                    status_color = Color::Red;
+                                                    self.status_color = Color::Red;
                                                 }
                                             }
                                         }
@@ -857,7 +854,7 @@ pub fn run_menu_installer() -> io::Result<()> {
                                 }
                             }
                             KeyCode::Char('u') | KeyCode::Delete | KeyCode::Backspace => {
-                                if let Some(selected_idx) = list_state.selected() {
+                                if let Some(selected_idx) = self.list_state.selected() {
                                     if let Some(ext) = filtered_extensions.get(selected_idx) {
                                         if ext.ext_type == "page" {
                                             let mut removed_count = 0;
@@ -874,11 +871,11 @@ pub fn run_menu_installer() -> io::Result<()> {
                                                 &ext.name,
                                                 &ext.components,
                                             );
-                                            status_msg = format!(
+                                            self.status_msg = format!(
                                             "✓ Uninstalled page '{}' (removed {} components & cleaned config)",
                                             ext.name, removed_count
                                         );
-                                            status_color = Color::Yellow;
+                                            self.status_color = Color::Yellow;
                                         } else {
                                             let ext_file = ext_dir.join(format!("{}.wasm", ext.id));
                                             let existed = ext_file.exists();
@@ -889,19 +886,19 @@ pub fn run_menu_installer() -> io::Result<()> {
                                                         crate::system_dashboard::system_dashboard::config::remove_component_from_config(
                                                             &ext.id,
                                                         );
-                                                        status_msg = format!(
+                                                        self.status_msg = format!(
                                                             "✓ Uninstalled '{}' ({})",
                                                             ext.id,
                                                             ext_file.display()
                                                         );
-                                                        status_color = Color::Yellow;
+                                                        self.status_color = Color::Yellow;
                                                     }
                                                     Err(e) => {
-                                                        status_msg = format!(
+                                                        self.status_msg = format!(
                                                             "✗ Failed to remove '{}': {}",
                                                             ext.id, e
                                                         );
-                                                        status_color = Color::Red;
+                                                        self.status_color = Color::Red;
                                                     }
                                                 }
                                             } else {
@@ -909,11 +906,11 @@ pub fn run_menu_installer() -> io::Result<()> {
                                                     crate::system_dashboard::system_dashboard::config::remove_component_from_config(
                                                         &ext.id,
                                                     );
-                                                status_msg = format!(
+                                                self.status_msg = format!(
                                                     "✓ Cleaned '{}' from config.toml",
                                                     ext.id
                                                 );
-                                                status_color = Color::Yellow;
+                                                self.status_color = Color::Yellow;
                                             }
                                         }
                                     }
@@ -922,20 +919,95 @@ pub fn run_menu_installer() -> io::Result<()> {
                             _ => {}
                         }
                     }
-                }
-            }
-        }
+        false
+    }
+}
+
+impl crate::tui_core::host::Checkpointable for MenuPicker {
+    const SCREEN: &'static str = "cli-menu-installer";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({
+                "cat": self.active_cat_idx,
+                "sel": self.list_state.selected(),
+                "search": self.search_query,
+                "search_mode": self.search_mode,
+            }),
+        )
     }
 
-    // Cleanup terminal
-    disable_raw_mode()?;
-    execute!(
-        terminal.backend_mut(),
-        LeaveAlternateScreen,
-        crossterm::cursor::Show
-    )?;
-    let _ = terminal.show_cursor();
+    fn restore(&mut self, state: &serde_json::Value) {
+        let cat = state
+            .get("cat")
+            .and_then(|v| v.as_u64())
+            .map(|v| v as usize)
+            .unwrap_or(self.active_cat_idx);
+        self.active_cat_idx = cat % self.categories.len();
+        match state.get("sel") {
+            Some(v) if v.is_null() => self.list_state.select(None),
+            Some(v) => {
+                if let Some(sel) = v.as_u64() {
+                    self.list_state.select(Some(sel as usize));
+                }
+            }
+            None => {}
+        }
+        if let Some(search) = state.get("search").and_then(|v| v.as_str()) {
+            self.search_query = search.to_string();
+        }
+        self.search_mode = state
+            .get("search_mode")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(self.search_mode);
+    }
+}
 
-    Ok(())
+impl crate::tui_core::host::HostedScreen for MenuPicker {
+    const POLL_MS: u64 = 150;
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        self.render_picker(frame);
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.handle_picker_key(key)
+    }
+
+    fn ai_context(&self) -> String {
+        format!(
+            "cli menu installer: cat={} selected={:?} search={:?} searching={}",
+            self.active_cat_idx,
+            self.list_state.selected(),
+            self.search_query,
+            self.search_mode
+        )
+    }
+}
+
+pub fn run_menu_installer() -> io::Result<()> {
+    crate::system_dashboard::system_dashboard::config::clean_orphaned_extensions();
+    println!("Fetching Orbit extensions registry...");
+    let res = match ureq::get(REGISTRY_URL).call() {
+        Ok(r) => r,
+        Err(e) => {
+            eprintln!("Failed to reach extensions registry: {}", e);
+            return Ok(());
+        }
+    };
+
+    let registry: Registry = match serde_json::from_reader(res.into_body().into_reader()) {
+        Ok(reg) => reg,
+        Err(e) => {
+            eprintln!("Failed to parse registry: {}", e);
+            return Ok(());
+        }
+    };
+
+    let mut picker = MenuPicker::new(registry);
+    crate::tui_core::host::run_hosted(&mut picker)
 }
 code end
