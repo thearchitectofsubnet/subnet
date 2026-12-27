@@ -990,7 +990,7 @@ impl Debug for Receiver {
 /// A symbol or an accented letter typed with both flags is that character
 /// itself: the flags go. ASCII letters and digits keep them, `Ctrl+Alt+a`
 /// is a real shortcut and AltGr gives none of those.
-fn without_altgr(
+pub(crate) fn without_altgr(
     mut key: ratatui::crossterm::event::KeyEvent,
 ) -> ratatui::crossterm::event::KeyEvent {
     use ratatui::crossterm::event::{KeyCode, KeyModifiers};
@@ -1012,17 +1012,23 @@ pub struct EventController {
 }
 
 impl EventController {
-    pub fn init() -> Self {
+    /// Channels-only controller (no poller thread): the hosted
+    /// git-history screen feeds it from the tui_core host instead.
+    pub fn new_idle() -> Self {
         let (tx, rx) = mpsc::channel();
         let tx = Sender { tx };
         let rx = Receiver { rx };
 
-        let controller = EventController {
+        EventController {
             tx: tx.clone(),
             rx,
             stop: Arc::new(AtomicBool::new(false)),
             handle: Arc::new(Mutex::new(None)),
-        };
+        }
+    }
+
+    pub fn init() -> Self {
+        let controller = Self::new_idle();
         controller.start();
 
         controller

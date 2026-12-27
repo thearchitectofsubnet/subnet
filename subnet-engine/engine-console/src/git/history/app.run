@@ -710,26 +710,46 @@ impl<'a> App<'a> {
 }
 
 impl App<'_> {
-    pub fn run(&mut self, terminal: &mut DefaultTerminal) -> Result<Ret, std::io::Error> {
-        self.configure_ci();
-        // No proactive `clear_image` / `clear_terminal` here. Those
-        // emitted Kitty delete-all escapes and full-screen blanks
-        // at EVERY entry into the App, including the silent swap
-        // path where the bg thread shipped a full-history
-        // Repository back: the user saw "3-4 s of load, then the
-        // screen wiped, then the app was unusable". Ratatui's
-        // per-frame diff handles the redraw naturally; individual
-        // view transitions still call clear_image / clear_terminal
-        // themselves at the right moments (CloseDetail, OpenConfig,
-        // etc.).
-        let mut needs_draw = true;
-        'main_loop: loop {
+    /// Hosted git-history screen (tui_core): one tick is one pass
+    /// of the old `App::run` main loop (top work, prepare, spinner,
+    /// single event + coalesced dispatch); `draw()` is the old
+    /// `terminal.draw` closure body plus the post-draw image
+    /// cleanup. The copied loop body's `terminal` arguments target
+    /// a scratch `DefaultTerminal` that is never entered (no raw
+    /// mode, no alternate screen): its `clear()`/`size()` calls
+    /// emit and query exactly what the real terminal's did, so no
+    /// `App` method signature changed. Quit/Refresh outcomes land
+    /// in `ret`; IO errors in `failure`.
+    pub struct GitHistoryScreen {
+        app: App,
+        scratch: DefaultTerminal,
+        needs_draw: bool,
+        pub ret: Option<Ret>,
+        pub failure: Option<String>,
+    }
+
+    impl GitHistoryScreen {
+        pub fn new(app: App) -> Self {
+            app.configure_ci();
+            Self {
+                app,
+                scratch: ratatui::Terminal::new(ratatui::backend::CrosstermBackend::new(
+                    std::io::stdout(),
+                ))
+                .expect("scratch terminal"),
+                needs_draw: true,
+                ret: None,
+                failure: None,
+            }
+        }
+
+        fn tick_inner(&mut self) -> Result<(), std::io::Error> {
             // Clear notifications after 3 seconds
-            if let Some(timestamp) = self.app_status.notification_timestamp {
+            if let Some(timestamp) = self.app.app_status.notification_timestamp {
                 if timestamp.elapsed() >= std::time::Duration::from_secs(2) {
-                    self.clear_status_line();
-                    self.app_status.notification_timestamp = None;
-                    needs_draw = true;
+                    self.app.clear_status_line();
+                    self.app.app_status.notification_timestamp = None;
+                    self.needs_draw = true;
                 }
             }
 
@@ -737,13 +757,13 @@ impl App<'_> {
             // suggestion dropdown. The edit methods (insert_char,
             // backspace, etc.) only mark the input as dirty, the actual
             // `read_dir()` happens here, once the user has stopped typing
-            // for `SUGGESTIONS_DEBOUNCE`. Fires regardless of `needs_draw`
+            // for `SUGGESTIONS_DEBOUNCE`. Fires regardless of `self.needs_draw`
             // because the Tick that wakes us up (spinner_active during
             // the overlay) drives this loop iteration.
-            if self.dir_input.active {
-                let recents = self.dir_recents.clone();
-                if self.dir_input.flush_pending_refresh(&recents) {
-                    needs_draw = true;
+            if self.app.dir_input.active {
+                let recents = self.app.dir_recents.clone();
+                if self.app.dir_input.flush_pending_refresh(&recents) {
+                    self.needs_draw = true;
                 }
             }
 
@@ -751,24 +771,24 @@ impl App<'_> {
             // FilesystemChanged that arrived inside the throttle
             // window / during a dialog / during text input. Once the
             // window expires and no input is blocking, fire it.
-            if let View::Actions(view) = &mut self.view {
+            if let View::Actions(view) = &mut self.app.view {
                 view.tick(std::time::Instant::now());
             }
-            if self.deferred_auto_refresh {
-                let is_dialog = matches!(self.view, View::Dialog(_));
-                let is_input = matches!(self.app_status.status_line, StatusLine::Input(_, _, _));
+            if self.app.deferred_auto_refresh {
+                let is_dialog = matches!(self.app.view, View::Dialog(_));
+                let is_input = matches!(self.app.app_status.status_line, StatusLine::Input(_, _, _));
                 let is_view_input =
-                    self.view.is_input_active() || matches!(self.view, View::Terminal(_));
+                    self.app.view.is_input_active() || matches!(self.app.view, View::Terminal(_));
                 let throttled = self
                     .app_status
                     .last_auto_refresh
                     .map(|t| t.elapsed() < AUTO_REFRESH_THROTTLE)
                     .unwrap_or(false);
                 if !is_dialog && !is_input && !is_view_input && !throttled {
-                    self.deferred_auto_refresh = false;
-                    self.app_status.last_auto_refresh = Some(std::time::Instant::now());
+                    self.app.deferred_auto_refresh = false;
+                    self.app.app_status.last_auto_refresh = Some(std::time::Instant::now());
                     crate::git::history::glog_info!("watcher: draining deferred refresh");
-                    self.view.refresh();
+                    self.app.view.refresh();
                 }
             }
 
@@ -779,153 +799,48 @@ impl App<'_> {
             // view is active, compare fingerprint vs last, fire a
             // RefreshUncommitted only on change. Idle-cheap: no work
             // outside the Uncommitted view.
-            if matches!(self.view, View::Uncommitted(_))
+            if matches!(self.app.view, View::Uncommitted(_))
                 && self
                     .last_status_poll
                     .map(|t| t.elapsed() >= std::time::Duration::from_secs(2))
                     .unwrap_or(true)
             {
-                self.last_status_poll = Some(std::time::Instant::now());
-                let new_fp = self.poll_working_tree_fingerprint();
-                if new_fp != self.last_status_fingerprint {
-                    self.last_status_fingerprint = new_fp;
-                    self.ec.sender().send(AppEvent::RefreshUncommitted);
+                self.app.last_status_poll = Some(std::time::Instant::now());
+                let new_fp = self.app.poll_working_tree_fingerprint();
+                if new_fp != self.app.last_status_fingerprint {
+                    self.app.last_status_fingerprint = new_fp;
+                    self.app.ec.sender().send(AppEvent::RefreshUncommitted);
                 }
             }
 
-            if needs_draw {
+            if self.needs_draw {
                 // Catch any queued bg-stream batches that arrived
                 // while a non-list view was active: they'll only
                 // become visible to the user if we extend the list
                 // state BEFORE the next render computes its layout.
-                self.drain_pending_append_batches();
+                self.app.drain_pending_append_batches();
                 // Same for a held-back `ReplaceGraph`: if the bg
                 // streamer's final Graph swap landed while the user
                 // was in Detail / PR / etc., apply it now so the
                 // next render rebakes lanes against the full topology.
-                self.drain_pending_replace_graph();
-                self.prepare_render(terminal)?;
-                self.flush_pending_graph_uploads()?;
-                let completed = terminal.draw(|f| {
-                    self.render(f);
-                    if let Some(selection) = &self.text_selection {
-                        crate::git::history::selection::highlight(f.buffer_mut(), selection);
-                    }
-                })?;
-                self.last_frame = Some(completed.buffer.clone());
-                self.flush_pending_avatar_deletes()?;
-                if let Some(dialog_area) = self.view.dialog_area() {
-                    if !dialog_area.is_empty() {
-                        for y in dialog_area.top()..dialog_area.bottom() {
-                            let _ = self.ctx.image_protocol.delete_row(y);
-                        }
-                    }
-                }
-                // Popup resize → graph re-sync. The Kitty Unicode-placeholder
-                // protocol creates a placement when a placeholder cell is
-                // first emitted and DOESN'T drop it when that cell is later
-                // overwritten, so we manually re-issue the cleanup whenever
-                // the dropdown's height changes:
-                //   GROW: new rows previously held graph placeholders that
-                //         became placements; those placements still display
-                //         on top of the popup until we delete the image ids.
-                //   SHRINK: rows that we cleared earlier now need their
-                //           graph back AND ratatui's diff might leave ghost
-                //           popup cells on screen, terminal.clear() forces
-                //           a full re-emit. The reset of `view.clear_graph_images`
-                //           triggers a fresh upload on the next frame so
-                //           placements regenerate everywhere outside the
-                //           current popup rectangle.
-                if self.dir_input.active {
-                    let height = self.dir_dropdown_area.map(|a| a.height).unwrap_or(0);
-                    if height != self.dir_input.last_rendered_height {
-                        // Delete only graph image placements + reset their
-                        // manager state, avatars (placed past the popup's
-                        // right edge) keep their cache intact, so the full
-                        // window doesn't blink, only the graph column does.
-                        // We do NOT `continue` here, an extra immediate
-                        // redraw would re-run flush_pending_graph_uploads,
-                        // moving the terminal cursor around via Kitty image
-                        // placement escapes (the source of the caret-jump
-                        // bug). The natural next event tick will redraw.
-                        let graph_ids = self.view.graph_image_ids_sorted();
-                        let _ = self.ctx.image_protocol.delete_images(&graph_ids);
-                        self.view.clear_graph_images();
-                        self.dir_input.last_rendered_height = height;
-                    }
-                }
+                self.app.drain_pending_replace_graph();
+                self.app.prepare_render(&mut self.scratch)?;
+                self.app.flush_pending_graph_uploads()?;
             }
-            // Advance the spinner animation on EVERY iteration of
-            // the main loop when bg loading is in flight, based on
-            // wall-clock elapsed time. We used to advance the frame
-            // counter only in the `Err(Timeout)` branch of
-            // `recv_timeout` below, but mouse movement floods the
-            // channel with events: every `recv_timeout` then returns
-            // `Ok(ev)` immediately, the Timeout branch never fires,
-            // and the animation gets stuck. Driving it off elapsed
-            // time decouples the cadence from event volume.
-            // Also tick spinner_frame while the cd popup is open so
-            // the footer braille spinner animates (it reads the same
-            // counter as the header G-logo animation).
-            if self.spinner_should_show() || self.dir_input.active || self.ci_dot().is_some() {
-                const FRAME_INTERVAL_MS: u128 = 50;
-                let should_tick = self
-                    .app_status
-                    .last_spinner_tick
-                    .map(|t| t.elapsed().as_millis() >= FRAME_INTERVAL_MS)
-                    .unwrap_or(true);
-                if should_tick {
-                    let total = if self.spinner_frames.is_empty() {
-                        10
-                    } else {
-                        crate::git::history::brand::SPINNER_FRAME_COUNT
-                    };
-                    self.app_status.spinner_frame = (self.app_status.spinner_frame + 1) % total;
-                    self.app_status.last_spinner_tick = Some(std::time::Instant::now());
-                    needs_draw = true;
-                }
-            } else {
-                // Bg done and no overlay - reset the tick clock so a
-                // new animation starts from frame 0 next time.
-                self.app_status.last_spinner_tick = None;
-            }
-            // When an animation is in flight (spinner, notification countdown,
-            // file streaming, or debounce window) we need to wake up on a
-            // regular cadence even with no user input. Otherwise we block
-            // indefinitely, no spurious 50 ms wakeups while browsing.
-            let animated = self.spinner_should_show()
-                || self.app_status.notification_timestamp.is_some()
-                || !self.file_stream.is_empty()
-                || self.dir_input.active
-                || self.ci_dot().is_some()
-                // Uncommitted view polls `git status --porcelain`
-                // periodically to pick up working-tree edits the
-                // `.git/` watcher can't see; we need the timeout-based
-                // recv to wake us up on cadence even with no events.
-                || matches!(self.view, View::Uncommitted(_))
-                || matches!(&self.view, View::Actions(v) if v.wants_ticks())
-                // Deferred auto-refresh waiting for its throttle
-                // window to expire needs the loop to tick so the
-                // drain check at the top runs.
-                || self.deferred_auto_refresh;
-
-            let event = if animated {
-                match self.ec.recv_timeout(std::time::Duration::from_millis(50)) {
-                    Ok(ev) => {
-                        needs_draw = true;
-                        Some(ev)
-                    }
-                    Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
+            self.needs_draw = true;
+            let event = match self.app.ec.try_recv() {
+                Ok(ev) => Some(ev),
+                Err(_) => {
                         // Animation tick, advance time-based state.
                         let notif_expiring = self
                             .app_status
                             .notification_timestamp
                             .map(|ts| ts.elapsed() >= std::time::Duration::from_secs(2))
                             .unwrap_or(false);
-                        let streaming = if !self.file_stream.is_empty() {
-                            let chunk_size = 100.min(self.file_stream.len());
-                            let chunk: Vec<_> = self.file_stream.drain(..chunk_size).collect();
-                            if let View::Diff(ref mut view) = self.view {
+                        let streaming = if !self.app.file_stream.is_empty() {
+                            let chunk_size = 100.min(self.app.file_stream.len());
+                            let chunk: Vec<_> = self.app.file_stream.drain(..chunk_size).collect();
+                            if let View::Diff(ref mut view) = self.app.view {
                                 view.append_addition_lines(chunk);
                             }
                             true
@@ -938,25 +853,17 @@ impl App<'_> {
                         // animation-driven redraw triggers. If bg
                         // loading is still in flight, the next iter
                         // will tick on the elapsed-time check.
-                        needs_draw = needs_draw
+                        self.needs_draw = self.needs_draw
                             || notif_expiring
                             || streaming
                             || self
                                 .ctx
                                 .bg_full_load_in_progress
                                 .load(std::sync::atomic::Ordering::Acquire);
-                        None
-                    }
-                    Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
-                        panic!("event channel disconnected");
-                    }
+                    None
                 }
-            } else {
-                needs_draw = true;
-                Some(self.ec.recv())
             };
-
-            let Some(event) = event else { continue };
+            let Some(event) = event else { return Ok(()); };
             // Coalesce: dispatch this event, then keep draining the
             // queue (try_recv, non-blocking) without yielding to
             // render until it's empty. Held-down arrows and fast
@@ -982,19 +889,19 @@ impl App<'_> {
                 match current_event {
                     AppEvent::Key(key) => {
                         // A key ends a selection in progress.
-                        self.text_selection = None;
-                        self.mouse_press = None;
+                        self.app.text_selection = None;
+                        self.app.mouse_press = None;
                         // In the integrated terminal every key belongs to the
                         // shell, except the one that leaves it.
-                        if self.handle_terminal_key(key) {
-                            continue 'main_loop;
+                        if self.app.handle_terminal_key(key) {
+                            return Ok(());
                         }
                         // Wherever there is typing the editing shortcuts are
                         // the same (Ctrl+A/E, Alt+B/F, Ctrl+W…): map them to
                         // the keys every text field already understands.
-                        let key = if self.dir_input.active
-                            || self.view.is_input_active()
-                            || matches!(self.app_status.status_line, StatusLine::Input(_, _, _))
+                        let key = if self.app.dir_input.active
+                            || self.app.view.is_input_active()
+                            || matches!(self.app.app_status.status_line, StatusLine::Input(_, _, _))
                         {
                             crate::git::history::text_edit::normalize_edit_key(key)
                         } else {
@@ -1005,24 +912,24 @@ impl App<'_> {
                         // commits. Handled before the keybind dispatch so the
                         // user can freely type letters that are otherwise bound
                         // to view actions (`d`, `b`, etc.).
-                        if self.dir_input.active {
+                        if self.app.dir_input.active {
                             let was_active = true;
-                            let target_path = self.handle_dir_input_key(key);
+                            let target_path = self.app.handle_dir_input_key(key);
                             // If the user just cancelled (Esc closed the
                             // overlay without committing) we force a full
                             // terminal redraw so ratatui's diff doesn't leave
                             // popup characters baked into the screen. The
                             // re-uploaded images come back via the next
                             // prepare_graph_uploads cycle.
-                            if was_active && !self.dir_input.active && target_path.is_none() {
+                            if was_active && !self.app.dir_input.active && target_path.is_none() {
                                 // Esc / cancel, force the graph re-render. The
                                 // popup-open path deleted the graph placements
                                 // from Kitty, so we need the manager to see
                                 // "nothing uploaded" and queue fresh uploads on
                                 // the next prepare_graph_uploads cycle.
-                                self.view.clear_graph_images();
-                                self.clear_terminal(terminal)?;
-                                continue 'main_loop;
+                                self.app.view.clear_graph_images();
+                                self.app.clear_terminal(&mut self.scratch)?;
+                                return Ok(());
                             }
                             if let Some(target) = target_path {
                                 // Reject invalid targets *before* doing the cd
@@ -1034,33 +941,33 @@ impl App<'_> {
                                 // git repo root" so the user knows whether to
                                 // fix the typo or pick a different folder.
                                 if !target.exists() {
-                                    self.dir_error_message = Some((
+                                    self.app.dir_error_message = Some((
                                         "directory does not exist".to_string(),
                                         std::time::Instant::now(),
                                     ));
-                                    continue 'main_loop;
+                                    return Ok(());
                                 }
                                 let repo_root = match crate::git::history::git::find_repo_root(&target) {
                                     Some(r) => r,
                                     None => {
-                                        self.dir_error_message = Some((
+                                        self.app.dir_error_message = Some((
                                             "not a git directory".to_string(),
                                             std::time::Instant::now(),
                                         ));
-                                        continue 'main_loop;
+                                        return Ok(());
                                     }
                                 };
                                 match std::env::set_current_dir(&repo_root) {
                                     Ok(_) => {
-                                        self.dir_recents =
-                                            crate::git::history::recents::push(&repo_root, &self.dir_recents);
-                                        self.dir_input.close();
+                                        self.app.dir_recents =
+                                            crate::git::history::recents::push(&repo_root, &self.app.dir_recents);
+                                        self.app.dir_input.close();
                                         let _ = ratatui::crossterm::execute!(
                                             std::io::stdout(),
                                             ratatui::crossterm::cursor::Show
                                         );
-                                        self.cleanup_graph_images()?;
-                                        return Ok(Ret::Refresh(RefreshRequest {
+                                        self.app.cleanup_graph_images()?;
+                                        self.ret = Some(Ret::Refresh(RefreshRequest {
                                             context: crate::git::history::view::RefreshViewContext::List {
                                                 list_context: crate::git::history::view::ListRefreshViewContext {
                                                     commit_hash: String::new(),
@@ -1073,30 +980,30 @@ impl App<'_> {
                                                     target.display()
                                                 )),
                                             },
-                                        }));
+                                        })); return Ok(());
                                     }
                                     Err(e) => {
-                                        self.ec.send(AppEvent::NotifyError(format!(
+                                        self.app.ec.send(AppEvent::NotifyError(format!(
                                             "cd failed: {}",
                                             e
                                         )));
-                                        self.dir_input.close();
-                                        self.dir_dropdown_area = None;
+                                        self.app.dir_input.close();
+                                        self.app.dir_dropdown_area = None;
                                         let _ = ratatui::crossterm::execute!(
                                             std::io::stdout(),
                                             ratatui::crossterm::cursor::Show
                                         );
                                         // Same re-upload trigger as the Esc path
                                         // so the graph reappears.
-                                        self.view.clear_graph_images();
-                                        self.clear_terminal(terminal)?;
+                                        self.app.view.clear_graph_images();
+                                        self.app.clear_terminal(&mut self.scratch)?;
                                     }
                                 }
                             }
-                            continue 'main_loop;
+                            return Ok(());
                         }
 
-                        match self.app_status.status_line {
+                        match self.app.app_status.status_line {
                             StatusLine::None
                             | StatusLine::Input(_, _, _)
                             | StatusLine::Spinner(_) => {
@@ -1107,8 +1014,8 @@ impl App<'_> {
                             | StatusLine::NotificationWarn(_) => {
                                 // Clear message and pass key input as is,
                                 // but preserve search match messages
-                                if !self.view.is_search_active() {
-                                    self.clear_status_line();
+                                if !self.app.view.is_search_active() {
+                                    self.app.clear_status_line();
                                 }
                             }
                             StatusLine::SearchStatus { .. } => {
@@ -1118,40 +1025,40 @@ impl App<'_> {
                             }
                             StatusLine::NotificationError(_) => {
                                 // Clear message and cancel key input
-                                self.clear_status_line();
-                                continue 'main_loop;
+                                self.app.clear_status_line();
+                                return Ok(());
                             }
                         }
 
-                        let user_event = self.ctx.keybind.get(&key);
+                        let user_event = self.app.ctx.keybind.get(&key);
 
                         if let Some(UserEvent::Cancel) = user_event {
-                            if !self.app_status.numeric_prefix.is_empty() {
+                            if !self.app.app_status.numeric_prefix.is_empty() {
                                 // Clear numeric prefix and cancel the event
-                                self.app_status.numeric_prefix.clear();
-                                continue 'main_loop;
+                                self.app.app_status.numeric_prefix.clear();
+                                return Ok(());
                             }
                         }
 
                         // True when a text field is actively capturing character
                         // input: dialog Input/SecondInput, config text edit, diff
                         // search, or the list search bar (StatusLine::Input).
-                        let text_input_active = self.view.is_input_active()
-                            || matches!(self.app_status.status_line, StatusLine::Input(_, _, _));
+                        let text_input_active = self.app.view.is_input_active()
+                            || matches!(self.app.app_status.status_line, StatusLine::Input(_, _, _));
 
                         match user_event {
                             Some(UserEvent::ForceQuit) => {
                                 // Ctrl+C always quits, it cannot produce a printable char.
-                                self.ec.send(AppEvent::Quit);
+                                self.app.ec.send(AppEvent::Quit);
                             }
                             Some(UserEvent::Quit) if !text_input_active => {
-                                self.ec.send(AppEvent::Quit);
+                                self.app.ec.send(AppEvent::Quit);
                             }
                             Some(UserEvent::PullRequests)
                                 if !text_input_active
-                                    && !matches!(self.view, View::PullRequests(_))
-                                    && !matches!(self.view, View::Issues(_))
-                                    && !matches!(self.view, View::Actions(_)) =>
+                                    && !matches!(self.app.view, View::PullRequests(_))
+                                    && !matches!(self.app.view, View::Issues(_))
+                                    && !matches!(self.app.view, View::Actions(_)) =>
                             {
                                 // Global shortcut, open the PR view from
                                 // anywhere EXCEPT when we're already inside
@@ -1164,34 +1071,34 @@ impl App<'_> {
                                 // says what is missing instead of failing
                                 // silently.
                                 match github_unavailable_reason(
-                                    self.ctx.github_auth_state.is_authenticated(),
-                                    self.has_github_remote,
+                                    self.app.ctx.github_auth_state.is_authenticated(),
+                                    self.app.has_github_remote,
                                 ) {
-                                    None => self.ec.send(AppEvent::OpenPullRequests),
+                                    None => self.app.ec.send(AppEvent::OpenPullRequests),
                                     Some(reason) => {
-                                        self.ec.send(AppEvent::NotifyWarn(reason.into()))
+                                        self.app.ec.send(AppEvent::NotifyWarn(reason.into()))
                                     }
                                 }
                             }
                             Some(UserEvent::Issues)
                                 if !text_input_active
-                                    && !matches!(self.view, View::Issues(_))
-                                    && !matches!(self.view, View::Actions(_)) =>
+                                    && !matches!(self.app.view, View::Issues(_))
+                                    && !matches!(self.app.view, View::Actions(_)) =>
                             {
                                 match github_unavailable_reason(
-                                    self.ctx.github_auth_state.is_authenticated(),
-                                    self.has_github_remote,
+                                    self.app.ctx.github_auth_state.is_authenticated(),
+                                    self.app.has_github_remote,
                                 ) {
-                                    None => self.ec.send(AppEvent::OpenIssues),
+                                    None => self.app.ec.send(AppEvent::OpenIssues),
                                     Some(reason) => {
-                                        self.ec.send(AppEvent::NotifyWarn(reason.into()))
+                                        self.app.ec.send(AppEvent::NotifyWarn(reason.into()))
                                     }
                                 }
                             }
                             Some(UserEvent::Drop)
-                                if matches!(self.view, View::List(_))
-                                    && !self.view.is_search_querying()
-                                    && !self.view.is_input_active() =>
+                                if matches!(self.app.view, View::List(_))
+                                    && !self.app.view.is_search_querying()
+                                    && !self.app.view.is_input_active() =>
                             {
                                 // `d` on the commit list doubles as "change
                                 // directory", `drop_commit` is only ever
@@ -1201,7 +1108,7 @@ impl App<'_> {
                                 // active (search bar, dialog text field, config
                                 // edit) so the user can freely type the letter
                                 // `d` while writing.
-                                self.dir_input.open(&self.dir_recents);
+                                self.app.dir_input.open(&self.app.dir_recents);
                                 // Only nuke the GRAPH placements, the popup
                                 // overlays the graph column at the left, so
                                 // those need to disappear. Avatars sit at the
@@ -1211,14 +1118,14 @@ impl App<'_> {
                                 // what makes the open instant; re-uploading
                                 // every avatar SVG would otherwise add ~1s of
                                 // latency on busy repos.
-                                let graph_ids = self.view.graph_image_ids_sorted();
-                                let _ = self.ctx.image_protocol.delete_images(&graph_ids);
-                                self.view.clear_graph_images();
+                                let graph_ids = self.app.view.graph_image_ids_sorted();
+                                let _ = self.app.ctx.image_protocol.delete_images(&graph_ids);
+                                self.app.view.clear_graph_images();
                                 // Reuse the global spinner machinery so the
                                 // header G-logo animates and the footer braille
                                 // ticks at the same cadence as the Pull / Fetch
                                 // background tasks.
-                                self.app_status.numeric_prefix.clear();
+                                self.app.app_status.numeric_prefix.clear();
                                 // Hide the real terminal cursor, we draw a fake
                                 // one into the buffer so image-protocol writes
                                 // (avatars, graph) can't visibly teleport the
@@ -1245,41 +1152,41 @@ impl App<'_> {
                                             | UserEvent::RefList
                                     );
                                 if forward_as_raw {
-                                    self.app_status.numeric_prefix.clear();
-                                    self.handle_view_event_clearing_detail_avatar(
+                                    self.app.app_status.numeric_prefix.clear();
+                                    self.app.handle_view_event_clearing_detail_avatar(
                                         UserEventWithCount::from_event(UserEvent::Unknown),
                                         key,
                                         terminal,
                                     )?;
                                 } else {
                                     let event_with_count = process_numeric_prefix(
-                                        &self.app_status.numeric_prefix,
+                                        &self.app.app_status.numeric_prefix,
                                         *ue,
                                         key,
                                     );
-                                    self.handle_view_event_clearing_detail_avatar(
+                                    self.app.handle_view_event_clearing_detail_avatar(
                                         event_with_count,
                                         key,
                                         terminal,
                                     )?;
-                                    self.app_status.numeric_prefix.clear();
+                                    self.app.app_status.numeric_prefix.clear();
                                 }
                             }
                             None => {
-                                if let StatusLine::Input(_, _, _) = self.app_status.status_line {
+                                if let StatusLine::Input(_, _, _) = self.app.app_status.status_line {
                                     // In input mode, pass all key events to the view
                                     // fixme: currently, the only thing that processes key_event is searching the list,
                                     //        so this probably works, but it's not the right process...
-                                    self.app_status.numeric_prefix.clear();
-                                    self.handle_view_event_clearing_detail_avatar(
+                                    self.app.app_status.numeric_prefix.clear();
+                                    self.app.handle_view_event_clearing_detail_avatar(
                                         UserEventWithCount::from_event(UserEvent::Unknown),
                                         key,
                                         terminal,
                                     )?;
-                                } else if self.view.is_input_active() {
+                                } else if self.app.view.is_input_active() {
                                     // Config text edit mode: pass all key events
-                                    self.app_status.numeric_prefix.clear();
-                                    self.handle_view_event_clearing_detail_avatar(
+                                    self.app.app_status.numeric_prefix.clear();
+                                    self.app.handle_view_event_clearing_detail_avatar(
                                         UserEventWithCount::from_event(UserEvent::Unknown),
                                         key,
                                         terminal,
@@ -1288,10 +1195,10 @@ impl App<'_> {
                                     if c.is_ascii_digit()
                                         && key.modifiers
                                             == ratatui::crossterm::event::KeyModifiers::NONE
-                                        && (c != '0' || !self.app_status.numeric_prefix.is_empty())
+                                        && (c != '0' || !self.app.app_status.numeric_prefix.is_empty())
                                     {
                                         // Accumulate numeric prefix.
-                                        self.app_status.numeric_prefix.push(c);
+                                        self.app.app_status.numeric_prefix.push(c);
                                     } else {
                                         // Globally unbound, forward to the
                                         // view so its scoped resolver gets
@@ -1303,8 +1210,8 @@ impl App<'_> {
                                         // every F-key) silently dropped at
                                         // the app layer and never reached
                                         // the view's resolve_scoped call.
-                                        self.app_status.numeric_prefix.clear();
-                                        self.handle_view_event_clearing_detail_avatar(
+                                        self.app.app_status.numeric_prefix.clear();
+                                        self.app.handle_view_event_clearing_detail_avatar(
                                             UserEventWithCount::from_event(UserEvent::Unknown),
                                             key,
                                             terminal,
@@ -1313,8 +1220,8 @@ impl App<'_> {
                                 } else {
                                     // Non-char unbound keys (F-keys, etc.)
                                     // same story: forward to the view.
-                                    self.app_status.numeric_prefix.clear();
-                                    self.handle_view_event_clearing_detail_avatar(
+                                    self.app.app_status.numeric_prefix.clear();
+                                    self.app.handle_view_event_clearing_detail_avatar(
                                         UserEventWithCount::from_event(UserEvent::Unknown),
                                         key,
                                         terminal,
@@ -1325,59 +1232,59 @@ impl App<'_> {
                     }
                     AppEvent::Resize(w, h) => {
                         let _ = (w, h);
-                        self.text_selection = None;
-                        self.mouse_press = None;
-                        self.invalidate_header();
+                        self.app.text_selection = None;
+                        self.app.mouse_press = None;
+                        self.app.invalidate_header();
                         // A resize clears the terminal, and with it every
                         // Sixel pixel. The graph column keeps the same
                         // (offset, height, area) key when only the width
                         // of the window changes, so its cache would write
                         // skip cells and leave the column black. Drop it
                         // so the rows are written again.
-                        if self.ctx.image_protocol.paints_into_cells() {
-                            self.view.clear_graph_images();
+                        if self.app.ctx.image_protocol.paints_into_cells() {
+                            self.app.view.clear_graph_images();
                         }
                     }
                     AppEvent::Mouse(mouse) => {
-                        let selection_before = self.text_selection;
-                        needs_draw = match self.select_with_mouse(mouse) {
+                        let selection_before = self.app.text_selection;
+                        self.needs_draw = match self.app.select_with_mouse(mouse) {
                             MouseSelection::Handled(draw) => draw,
-                            MouseSelection::Ignored => self.handle_mouse_event(mouse, terminal)?,
+                            MouseSelection::Ignored => self.app.handle_mouse_event(mouse, &mut self.scratch)?,
                             MouseSelection::Click(press) => {
                                 // The click the selection held back, then the release.
-                                let pressed = self.handle_mouse_event(press, terminal)?;
-                                let released = self.handle_mouse_event(mouse, terminal)?;
+                                let pressed = self.app.handle_mouse_event(press, &mut self.scratch)?;
+                                let released = self.app.handle_mouse_event(mouse, &mut self.scratch)?;
                                 pressed || released
                             }
                         };
                         // The highlight has to appear or go away.
-                        if self.text_selection != selection_before {
-                            needs_draw = true;
+                        if self.app.text_selection != selection_before {
+                            self.needs_draw = true;
                         }
-                        if let Some(req) = self.pending_refresh.take() {
+                        if let Some(req) = self.app.pending_refresh.take() {
                             // A handler (currently: dir-input dropdown 2nd-click)
                             // asked for a full app rebuild. Mirror the keyboard
                             // Enter path: drop graph images so kitty doesn't carry
                             // them into the new repo, then bubble up Ret::Refresh.
-                            self.cleanup_graph_images()?;
-                            return Ok(Ret::Refresh(req));
+                            self.app.cleanup_graph_images()?;
+                            self.ret = Some(Ret::Refresh(req)); return Ok(());
                         }
                     }
                     AppEvent::Quit => {
-                        self.cleanup_graph_images()?;
-                        return Ok(Ret::Quit);
+                        self.app.cleanup_graph_images()?;
+                        self.ret = Some(Ret::Quit); return Ok(());
                     }
                     AppEvent::OpenDetail => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_detail();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_detail();
                     }
                     AppEvent::CloseDetail => {
-                        if !self.close_detail() {
+                        if !self.app.close_detail() {
                             // No commit list state available (e.g. opened from Refs panel)
                             // Force a full refresh to rebuild the list view
-                            self.cleanup_graph_images()?;
-                            return Ok(Ret::Refresh(RefreshRequest {
+                            self.app.cleanup_graph_images()?;
+                            self.ret = Some(Ret::Refresh(RefreshRequest {
                                 context: RefreshViewContext::List {
                                     list_context: crate::git::history::view::ListRefreshViewContext {
                                         commit_hash: String::new(),
@@ -1387,73 +1294,73 @@ impl App<'_> {
                                     },
                                     pending_notification: None,
                                 },
-                            }));
+                            })); return Ok(());
                         }
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::OpenUserCommand(n) => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_user_command(n, Some(terminal));
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_user_command(n, Some(&mut self.scratch));
                     }
                     AppEvent::CloseUserCommand => {
-                        self.close_user_command();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_user_command();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::OpenRefs => {
-                        self.clear_image(Some(terminal))?;
-                        self.open_refs();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.open_refs();
                     }
                     AppEvent::CloseRefs => {
-                        self.clear_image(Some(terminal))?;
-                        self.close_refs();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.close_refs();
                     }
                     AppEvent::OpenHelp => {
-                        self.clear_image(Some(terminal))?;
-                        self.open_help();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.open_help();
                     }
                     AppEvent::CloseHelp => {
-                        self.close_help();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_help();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::OpenActions { run } => {
                         match github_unavailable_reason(
-                            self.ctx.github_auth_state.is_authenticated(),
-                            self.has_github_remote,
+                            self.app.ctx.github_auth_state.is_authenticated(),
+                            self.app.has_github_remote,
                         ) {
                             None => {
-                                self.clear_image(Some(terminal))?;
-                                self.clear_terminal(terminal)?;
-                                self.open_actions(run);
+                                self.app.clear_image(Some(&mut self.scratch))?;
+                                self.app.clear_terminal(&mut self.scratch)?;
+                                self.app.open_actions(run);
                             }
-                            Some(reason) => self.ec.send(AppEvent::NotifyWarn(reason.into())),
+                            Some(reason) => self.app.ec.send(AppEvent::NotifyWarn(reason.into())),
                         }
                     }
                     AppEvent::CloseActions => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.close_actions();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.close_actions();
                     }
                     AppEvent::ActionsRunsFetched { generation, result } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_runs_fetched(generation, result);
                         }
                     }
                     AppEvent::ActionsMoreRunsFetched { generation, result } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_more_runs_fetched(generation, result);
                         }
                     }
                     AppEvent::ActionsWorkflowsFetched { generation, result } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_workflows_fetched(generation, result);
                         }
                     }
                     AppEvent::ActionsRunFetched { generation, result } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_run_fetched(generation, result);
                         }
                     }
@@ -1462,7 +1369,7 @@ impl App<'_> {
                         run_id,
                         annotations,
                     } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_annotations_fetched(generation, run_id, annotations);
                         }
                     }
@@ -1471,7 +1378,7 @@ impl App<'_> {
                         run_id,
                         result,
                     } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_jobs_fetched(generation, run_id, result);
                         }
                     }
@@ -1480,12 +1387,12 @@ impl App<'_> {
                         job_id,
                         result,
                     } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_logs_fetched(generation, job_id, result);
                         }
                     }
                     AppEvent::ActionsRunConfirmed { run_id, kind } => {
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.perform_confirmed(run_id, kind);
                         }
                     }
@@ -1495,101 +1402,101 @@ impl App<'_> {
                         result,
                     } => {
                         if result.is_ok() {
-                            self.ci.poke();
+                            self.app.ci.poke();
                         }
-                        if let Some(view) = self.actions_view() {
+                        if let Some(view) = self.app.actions_view() {
                             view.on_action_done(label, run_id, result);
                         }
                     }
                     AppEvent::CiStatusUpdated => {}
-                    AppEvent::CiPoke => self.ci.poke(),
+                    AppEvent::CiPoke => self.app.ci.poke(),
                     AppEvent::OpenTerminal => {
-                        self.open_terminal(terminal)?;
+                        self.app.open_terminal(&mut self.scratch)?;
                     }
                     AppEvent::ShellUpdated => {
-                        self.shell.acknowledge_wake();
+                        self.app.shell.acknowledge_wake();
                         // The shell ended (`exit`): leave the terminal.
-                        if let View::Terminal(t) = &self.view {
+                        if let View::Terminal(t) = &self.app.view {
                             if t.session().status() != crate::git::history::shell::session::Status::Running {
-                                self.ec.send(AppEvent::CloseTerminal);
+                                self.app.ec.send(AppEvent::CloseTerminal);
                             }
                         }
                     }
                     AppEvent::CloseTerminal => {
-                        if let Some(ret) = self.close_terminal(terminal)? {
+                        if let Some(ret) = self.app.close_terminal(&mut self.scratch)? {
                             return Ok(ret);
                         }
                     }
                     AppEvent::OpenConfig => {
-                        self.clear_image(Some(terminal))?;
-                        self.open_config();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.open_config();
                     }
                     AppEvent::CloseConfig => {
-                        self.close_config();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_config();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::OpenConfigFile => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_config_file_in_editor();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_config_file_in_editor();
                     }
                     AppEvent::GithubAuthFinished(state) => {
-                        self.finish_github_auth(state);
+                        self.app.finish_github_auth(state);
                     }
                     AppEvent::OpenFileDiff { hash, file_path } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_file_diff(hash, file_path);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_file_diff(hash, file_path);
                     }
                     AppEvent::OpenStashDiff { stash_ref } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_stash_diff(stash_ref);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_stash_diff(stash_ref);
                     }
                     AppEvent::OpenCompareDiff { from_hash, to_hash } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_compare_diff(from_hash, to_hash);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_compare_diff(from_hash, to_hash);
                     }
                     AppEvent::CloseDiff => {
-                        self.close_diff();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_diff();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::CloseDiffToDetail => {
-                        self.close_diff_to_detail();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_diff_to_detail();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::SelectOlderCommit => {
-                        self.select_older_commit();
+                        self.app.select_older_commit();
                     }
                     AppEvent::SelectNewerCommit => {
-                        self.select_newer_commit();
+                        self.app.select_newer_commit();
                     }
                     AppEvent::SelectParentCommit => {
-                        self.select_parent_commit();
+                        self.app.select_parent_commit();
                     }
                     AppEvent::CopyToClipboard { name, value } => {
-                        self.copy_to_clipboard(name, value);
+                        self.app.copy_to_clipboard(name, value);
                     }
                     AppEvent::CopyRawToClipboard {
                         value,
                         success_message,
                     } => {
-                        self.copy_raw_to_clipboard(value, success_message);
+                        self.app.copy_raw_to_clipboard(value, success_message);
                     }
                     AppEvent::OpenUrl(url) => {
                         if let Err(msg) = open_url(&url) {
-                            self.error_notification(msg);
+                            self.app.error_notification(msg);
                         }
                     }
                     AppEvent::Refresh(context) => {
-                        self.stop_spinner();
-                        self.cleanup_graph_images()?;
+                        self.app.stop_spinner();
+                        self.app.cleanup_graph_images()?;
                         let request = RefreshRequest { context };
-                        return Ok(Ret::Refresh(request));
+                        self.ret = Some(Ret::Refresh(request)); return Ok(());
                     }
                     AppEvent::FilesystemChanged => {
                         // Auto-refresh from external git activity. Guards:
@@ -1610,11 +1517,11 @@ impl App<'_> {
                         // tick in the main loop drains it once the throttle
                         // window expires.
                         crate::git::history::glog_info!("watcher: FilesystemChanged received");
-                        let is_dialog = matches!(self.view, View::Dialog(_));
+                        let is_dialog = matches!(self.app.view, View::Dialog(_));
                         let is_input =
-                            matches!(self.app_status.status_line, StatusLine::Input(_, _, _));
+                            matches!(self.app.app_status.status_line, StatusLine::Input(_, _, _));
                         let is_view_input =
-                            self.view.is_input_active() || matches!(self.view, View::Terminal(_));
+                            self.app.view.is_input_active() || matches!(self.app.view, View::Terminal(_));
                         let throttled = self
                             .app_status
                             .last_auto_refresh
@@ -1628,15 +1535,15 @@ impl App<'_> {
                             is_view_input,
                             throttled
                         );
-                            self.deferred_auto_refresh = true;
+                            self.app.deferred_auto_refresh = true;
                         } else {
-                            self.app_status.last_auto_refresh = Some(std::time::Instant::now());
-                            self.deferred_auto_refresh = false;
+                            self.app.app_status.last_auto_refresh = Some(std::time::Instant::now());
+                            self.app.deferred_auto_refresh = false;
                             crate::git::history::glog_info!("watcher: firing view.refresh()");
-                            self.view.refresh();
+                            self.app.view.refresh();
                         }
                     }
-                    AppEvent::ReplaceGraph { gen, graph } if gen == self.bg_generation => {
+                    AppEvent::ReplaceGraph { gen, graph } if gen == self.app.bg_generation => {
                         // Background streamer finished walking the full repo
                         // history and shipped a fresh `Graph` covering every
                         // commit (not just the foreground's initial slice).
@@ -1647,15 +1554,15 @@ impl App<'_> {
                         // `AppendCommits` queue-first-drain-second pattern
                         // so we never silently drop a Graph the user paid to
                         // compute.
-                        self.pending_replace_graph = Some(graph);
-                        self.drain_pending_replace_graph();
+                        self.app.pending_replace_graph = Some(graph);
+                        self.app.drain_pending_replace_graph();
                     }
                     AppEvent::ReplaceGraph { .. } => {
                         // Stale generation, discard.
                     }
                     AppEvent::AvatarsUpdated => {}
                     AppEvent::BackgroundCacheReady { gen, total_commits }
-                        if gen == self.bg_generation =>
+                        if gen == self.app.bg_generation =>
                     {
                         // Bg streaming + cache write are done on the thread
                         // side, but `AppendCommits` / `ReplaceGraph` payloads
@@ -1672,13 +1579,13 @@ impl App<'_> {
                         // runs after every drain and only flips once both
                         // queues are empty.
                         crate::git::history::glog_info!("background work done: {} commits", total_commits);
-                        self.bg_streaming_drain_pending = true;
-                        self.try_finalize_bg_loading();
+                        self.app.bg_streaming_drain_pending = true;
+                        self.app.try_finalize_bg_loading();
                     }
                     AppEvent::BackgroundCacheReady { .. } => {
                         // Stale generation, discard.
                     }
-                    AppEvent::AppendCommits { gen, batch } if gen == self.bg_generation => {
+                    AppEvent::AppendCommits { gen, batch } if gen == self.app.bg_generation => {
                         // Queue first, drain second: the batch might
                         // arrive while the user has any non-List view
                         // open (Detail / Diff / Config / PR / Issue / ...).
@@ -1689,18 +1596,18 @@ impl App<'_> {
                         // PROGRESSIVE-UX: track size BEFORE the push so
                         // we can credit `appended_this_cycle` accurately.
                         let batch_len = batch.len();
-                        self.pending_append_batches.push(batch);
-                        self.drain_pending_append_batches();
+                        self.app.pending_append_batches.push(batch);
+                        self.app.drain_pending_append_batches();
                         appended_this_cycle = appended_this_cycle.saturating_add(batch_len);
                         // Force a redraw whenever new commits land so the
                         // list visibly grows. The bg streamer ships
                         // batches as fast as it can compute them; without
                         // this, AppendCommits events arriving inside the
                         // 50 ms `recv_timeout` window relied on the
-                        // generic post-dispatch `needs_draw = true` which
+                        // generic post-dispatch `self.needs_draw = true` which
                         // *is* set, but the yield-threshold break below
                         // lets us render mid-cycle for big repos.
-                        needs_draw = true;
+                        self.needs_draw = true;
                     }
                     AppEvent::AppendCommits { .. } => {
                         // Stale generation, discard.
@@ -1724,103 +1631,103 @@ impl App<'_> {
                             "bg-loaded repository ready ({} commits) - dropped, swap disabled",
                             repo.commit_count()
                         );
-                        self.ctx
+                        self.app.ctx
                             .bg_full_load_in_progress
                             .store(false, std::sync::atomic::Ordering::Release);
                     }
                     AppEvent::ClearStatusLine => {
-                        self.clear_status_line();
+                        self.app.clear_status_line();
                     }
                     AppEvent::UpdateStatusInput(msg, cursor_pos, msg_r) => {
-                        self.update_status_input(msg, cursor_pos, msg_r);
+                        self.app.update_status_input(msg, cursor_pos, msg_r);
                     }
                     AppEvent::NotifyInfo(msg) => {
-                        self.stop_spinner();
-                        self.info_notification(msg);
+                        self.app.stop_spinner();
+                        self.app.info_notification(msg);
                     }
                     AppEvent::NotifySuccess(msg) => {
-                        self.stop_spinner();
-                        self.success_notification(msg);
+                        self.app.stop_spinner();
+                        self.app.success_notification(msg);
                     }
                     AppEvent::NotifyWarn(msg) => {
-                        self.stop_spinner();
-                        self.warn_notification(msg);
+                        self.app.stop_spinner();
+                        self.app.warn_notification(msg);
                     }
                     AppEvent::NotifyError(msg) => {
-                        self.stop_spinner();
-                        self.error_notification(msg);
+                        self.app.stop_spinner();
+                        self.app.error_notification(msg);
                     }
                     AppEvent::SetSearchStatus { msg, warn } => {
-                        self.stop_spinner();
+                        self.app.stop_spinner();
                         // No timestamp, auto-clear loop skips this variant
                         // entirely so the message persists as long as
                         // search-applied state is on.
-                        self.app_status.status_line = StatusLine::SearchStatus { msg, warn };
-                        self.app_status.notification_timestamp = None;
+                        self.app.app_status.status_line = StatusLine::SearchStatus { msg, warn };
+                        self.app.app_status.notification_timestamp = None;
                     }
                     AppEvent::PushCurrentBranch => {
-                        self.execute_push_current_branch();
+                        self.app.execute_push_current_branch();
                     }
                     AppEvent::PullCurrentBranch => {
-                        self.execute_pull_current_branch();
+                        self.app.execute_pull_current_branch();
                     }
                     AppEvent::CheckAbortOperation => {
-                        self.check_abort_operation();
+                        self.app.check_abort_operation();
                     }
                     // Phase 2 - Git Actions
-                    AppEvent::OpenDialog(kind) => self.open_dialog(kind),
+                    AppEvent::OpenDialog(kind) => self.app.open_dialog(kind),
                     AppEvent::CloseDialog | AppEvent::DialogCancel => {
                         // Over the Actions page the dialog leaves stale cells
                         // behind (the page repaints only what it changed):
                         // repaint the whole screen, like on a view change.
-                        let over_actions = match &mut self.view {
+                        let over_actions = match &mut self.app.view {
                             View::Dialog(d) => matches!(d.before_mut(), View::Actions(_)),
                             _ => false,
                         };
-                        self.close_dialog();
+                        self.app.close_dialog();
                         if over_actions {
-                            self.clear_image(Some(terminal))?;
-                            self.clear_terminal(terminal)?;
+                            self.app.clear_image(Some(&mut self.scratch))?;
+                            self.app.clear_terminal(&mut self.scratch)?;
                         }
                     }
-                    AppEvent::DialogConfirm => self.dialog_confirm(),
+                    AppEvent::DialogConfirm => self.app.dialog_confirm(),
                     AppEvent::DialogInput(_input) => {}
                     AppEvent::ExecuteGitAction { target, action } => {
-                        self.execute_git_action(target, action);
+                        self.app.execute_git_action(target, action);
                     }
                     AppEvent::OpenBranchDetail { branch_name } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_branch_detail(branch_name);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_branch_detail(branch_name);
                     }
                     AppEvent::OpenSetUpstreamDialog { branch } => {
-                        let repo_path = self.repository.path();
+                        let repo_path = self.app.repository.path();
                         match actions::get_remotes(repo_path) {
                             Ok(remotes) if !remotes.is_empty() => {
-                                self.open_dialog(DialogKind::SetUpstream { remotes, branch });
+                                self.app.open_dialog(DialogKind::SetUpstream { remotes, branch });
                             }
                             _ => {
-                                self.ec.send(AppEvent::NotifyError(
+                                self.app.ec.send(AppEvent::NotifyError(
                                     "No remotes configured. Add a remote first.".into(),
                                 ));
                             }
                         }
                     }
                     AppEvent::OpenTagDetail { tag_name } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_tag_detail(tag_name);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_tag_detail(tag_name);
                     }
                     AppEvent::OpenUncommitted => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_uncommitted();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_uncommitted();
                     }
-                    AppEvent::StageFile { file } => self.stage_file(file),
-                    AppEvent::UnstageFile { file } => self.unstage_file(file),
-                    AppEvent::DiscardFile { file } => self.discard_file(file),
+                    AppEvent::StageFile { file } => self.app.stage_file(file),
+                    AppEvent::UnstageFile { file } => self.app.unstage_file(file),
+                    AppEvent::DiscardFile { file } => self.app.discard_file(file),
                     AppEvent::RefreshUncommitted => {
-                        self.refresh_uncommitted();
+                        self.app.refresh_uncommitted();
                     }
                     AppEvent::Tick => {
                         let notif_expiring = self
@@ -1829,10 +1736,10 @@ impl App<'_> {
                             .map(|ts| ts.elapsed() >= std::time::Duration::from_secs(2))
                             .unwrap_or(false);
                         // Progressive file loading: stream next chunk into the diff view
-                        let streaming = if !self.file_stream.is_empty() {
-                            let chunk_size = 100.min(self.file_stream.len());
-                            let chunk: Vec<_> = self.file_stream.drain(..chunk_size).collect();
-                            if let View::Diff(ref mut view) = self.view {
+                        let streaming = if !self.app.file_stream.is_empty() {
+                            let chunk_size = 100.min(self.app.file_stream.len());
+                            let chunk: Vec<_> = self.app.file_stream.drain(..chunk_size).collect();
+                            if let View::Diff(ref mut view) = self.app.view {
                                 view.append_addition_lines(chunk);
                             }
                             true
@@ -1844,68 +1751,68 @@ impl App<'_> {
                             .bg_full_load_in_progress
                             .load(std::sync::atomic::Ordering::Acquire)
                         {
-                            let total = if self.spinner_frames.is_empty() {
+                            let total = if self.app.spinner_frames.is_empty() {
                                 10
                             } else {
                                 crate::git::history::brand::SPINNER_FRAME_COUNT
                             };
-                            self.app_status.spinner_frame =
-                                (self.app_status.spinner_frame + 1) % total;
-                            needs_draw = true;
+                            self.app.app_status.spinner_frame =
+                                (self.app.app_status.spinner_frame + 1) % total;
+                            self.needs_draw = true;
                         } else {
-                            needs_draw = notif_expiring
+                            self.needs_draw = notif_expiring
                                 || streaming
-                                || matches!(&self.view, View::Actions(v) if v.is_animating());
+                                || matches!(&self.app.view, View::Actions(v) if v.is_animating());
                         }
                     }
                     AppEvent::OpenUncommittedDiff {
                         file_path,
                         is_staged,
                     } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_uncommitted_diff(file_path, is_staged);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_uncommitted_diff(file_path, is_staged);
                     }
                     AppEvent::ToggleHunkStage {
                         file_path,
                         hunk_idx,
                         currently_staged,
                     } => {
-                        self.toggle_hunk_stage(file_path, hunk_idx, currently_staged);
+                        self.app.toggle_hunk_stage(file_path, hunk_idx, currently_staged);
                     }
                     AppEvent::CloseDiffToUncommitted => {
-                        self.close_diff_to_uncommitted();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_diff_to_uncommitted();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::BackgroundFetch => {
-                        self.start_spinner("Fetching\u{2026}");
-                        self.start_background_fetch();
+                        self.app.start_spinner("Fetching\u{2026}");
+                        self.app.start_background_fetch();
                     }
                     AppEvent::OpenFileHistory { file_path } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_file_history(file_path);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_file_history(file_path);
                     }
                     AppEvent::CloseFileHistory => {
-                        self.close_file_history();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_file_history();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::OpenBlame { file_path } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_blame(file_path);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_blame(file_path);
                     }
                     AppEvent::CloseBlame => {
-                        self.close_blame();
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
+                        self.app.close_blame();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
                     }
                     AppEvent::OpenConflictEditor { file_path } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_conflict_editor(file_path);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_conflict_editor(file_path);
                     }
                     AppEvent::CloseConflictEditor => {
                         // close_conflict_editor() enqueues AppEvent::Refresh, which
@@ -1913,31 +1820,31 @@ impl App<'_> {
                         // whole app (clearing the terminal as part of that re-entry).
                         // No need to clear manually here, doing so flashed the
                         // commit list twice on every save.
-                        self.close_conflict_editor();
+                        self.app.close_conflict_editor();
                     }
                     AppEvent::OpenInteractiveRebase { base_hash } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_interactive_rebase(base_hash);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_interactive_rebase(base_hash);
                     }
                     AppEvent::OpenPullRequests => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_pull_requests();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_pull_requests();
                     }
                     AppEvent::OpenPullRequestDetail { number } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_pull_requests();
-                        if let View::PullRequests(ref mut view) = self.view {
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_pull_requests();
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.open_by_number(number);
                         }
                     }
                     AppEvent::OpenIssueDetail { number } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_issues();
-                        if let View::Issues(ref mut view) = self.view {
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_issues();
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.open_by_number(number);
                         }
                     }
@@ -1946,36 +1853,36 @@ impl App<'_> {
                         // the PR-view avatars don't bleed into the
                         // commit list we're about to render. Same
                         // routine as the open path uses.
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.close_pull_requests();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.close_pull_requests();
                     }
                     AppEvent::OpenIssues => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_issues();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_issues();
                     }
                     AppEvent::CloseIssues => {
                         // Same as ClosePullRequests, wipe lingering
                         // image-protocol placements so the avatars from
                         // the Issues view don't ghost onto the next
                         // view (commit list) we're about to render.
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.close_issues();
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.close_issues();
                     }
                     AppEvent::PullRequestsListFetched { generation, result } => {
-                        if let Some(view) = self.pull_requests_view() {
+                        if let Some(view) = self.app.pull_requests_view() {
                             view.on_list_fetched(generation, result);
                         }
                     }
                     AppEvent::IssuesListFetched { generation, result } => {
-                        if let Some(view) = self.issues_view() {
+                        if let Some(view) = self.app.issues_view() {
                             view.on_list_fetched(generation, result);
                         }
                     }
                     AppEvent::IssueDetailFetched { number, result } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_detail_fetched(number, result);
                         }
                     }
@@ -1984,27 +1891,27 @@ impl App<'_> {
                         action,
                         result,
                     } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_action_done(number, action, result);
                         }
                     }
                     AppEvent::IssueTimelineFetched { number, result } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_timeline_fetched(number, result);
                         }
                     }
                     AppEvent::IssueLinkedFetched { number, result } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_linked_fetched(number, result);
                         }
                     }
                     AppEvent::IssueMentionPrsFetched { result } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_mention_prs_fetched(result);
                         }
                     }
                     AppEvent::PrMentionIssuesFetched { issues } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_mention_issues_fetched(issues);
                         }
                     }
@@ -2014,7 +1921,7 @@ impl App<'_> {
                         kind,
                         reaction_id,
                     } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_reaction_applied(issue_number, target_idx, kind, reaction_id);
                         }
                     }
@@ -2023,7 +1930,7 @@ impl App<'_> {
                         target_idx,
                         kind,
                     } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_reaction_removed(issue_number, target_idx, kind);
                         }
                     }
@@ -2033,7 +1940,7 @@ impl App<'_> {
                         kind,
                         reaction_id,
                     } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_reaction_applied(pr_number, target_idx, kind, reaction_id);
                         }
                     }
@@ -2042,7 +1949,7 @@ impl App<'_> {
                         target_idx,
                         kind,
                     } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_reaction_removed(pr_number, target_idx, kind);
                         }
                     }
@@ -2051,7 +1958,7 @@ impl App<'_> {
                         target_idx,
                         reactions,
                     } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_viewer_reactions_fetched(issue_number, target_idx, reactions);
                         }
                     }
@@ -2060,7 +1967,7 @@ impl App<'_> {
                         target_idx,
                         reactions,
                     } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_viewer_reactions_fetched(pr_number, target_idx, reactions);
                         }
                     }
@@ -2074,7 +1981,7 @@ impl App<'_> {
                             .iter()
                             .map(|l| currently_on_issue.contains(&l.name))
                             .collect();
-                        self.ec.send(AppEvent::OpenDialog(
+                        self.app.ec.send(AppEvent::OpenDialog(
                             crate::git::history::event::DialogKind::IssueLabels {
                                 issue_number,
                                 issue_title,
@@ -2095,7 +2002,7 @@ impl App<'_> {
                             .map(|u| currently_assigned.contains(u))
                             .collect();
                         let initial = selected.clone();
-                        self.ec.send(AppEvent::OpenDialog(
+                        self.app.ec.send(AppEvent::OpenDialog(
                             crate::git::history::event::DialogKind::IssueAssignees {
                                 issue_number,
                                 issue_title,
@@ -2112,7 +2019,7 @@ impl App<'_> {
                         all_milestones,
                         currently_set,
                     } => {
-                        self.ec.send(AppEvent::OpenDialog(
+                        self.app.ec.send(AppEvent::OpenDialog(
                             crate::git::history::event::DialogKind::IssueMilestone {
                                 issue_number,
                                 issue_title,
@@ -2123,22 +2030,22 @@ impl App<'_> {
                         ));
                     }
                     AppEvent::IssueCreated { number } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_issue_created(number);
                         }
                     }
                     AppEvent::ComposeIssueLabelsPicked { labels } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_compose_labels_picked(labels);
                         }
                     }
                     AppEvent::ComposeIssueAssigneesPicked { assignees } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_compose_assignees_picked(assignees);
                         }
                     }
                     AppEvent::ComposeIssueMilestonePicked { milestone } => {
-                        if let View::Issues(ref mut view) = self.view {
+                        if let View::Issues(ref mut view) = self.app.view {
                             view.on_compose_milestone_picked(milestone);
                         }
                     }
@@ -2146,7 +2053,7 @@ impl App<'_> {
                         issue_number,
                         labels,
                     } => {
-                        self.spawn_issue_write(
+                        self.app.spawn_issue_write(
                             issue_number,
                             "Labels updated".into(),
                             move |t, c| {
@@ -2158,7 +2065,7 @@ impl App<'_> {
                         issue_number,
                         assignees,
                     } => {
-                        self.spawn_issue_write(
+                        self.app.spawn_issue_write(
                             issue_number,
                             "Assignees updated".into(),
                             move |t, c| {
@@ -2175,7 +2082,7 @@ impl App<'_> {
                         issue_number,
                         milestone,
                     } => {
-                        self.spawn_issue_write(
+                        self.app.spawn_issue_write(
                             issue_number,
                             "Milestone updated".into(),
                             move |t, c| {
@@ -2192,12 +2099,12 @@ impl App<'_> {
                         issue_number,
                         reason,
                     } => {
-                        self.spawn_issue_write(issue_number, "Issue closed".into(), move |t, c| {
+                        self.app.spawn_issue_write(issue_number, "Issue closed".into(), move |t, c| {
                             crate::git::history::github::issue::close_issue(t, c, issue_number, reason)
                         });
                     }
                     AppEvent::ReopenIssue { issue_number } => {
-                        self.spawn_issue_write(
+                        self.app.spawn_issue_write(
                             issue_number,
                             "Issue reopened".into(),
                             move |t, c| crate::git::history::github::issue::reopen_issue(t, c, issue_number),
@@ -2207,7 +2114,7 @@ impl App<'_> {
                         issue_number,
                         comment_id,
                     } => {
-                        self.spawn_issue_write(
+                        self.app.spawn_issue_write(
                             issue_number,
                             "Comment deleted".into(),
                             move |t, c| {
@@ -2216,7 +2123,7 @@ impl App<'_> {
                         );
                     }
                     AppEvent::PullRequestDetailFetched { number, result } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_detail_fetched(number, result);
                         }
                     }
@@ -2225,7 +2132,7 @@ impl App<'_> {
                         action,
                         result,
                     } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_action_done(number, action, result);
                         }
                     }
@@ -2239,7 +2146,7 @@ impl App<'_> {
                             .iter()
                             .map(|l| currently_on_pr.contains(&l.name))
                             .collect();
-                        self.ec.send(AppEvent::OpenDialog(
+                        self.app.ec.send(AppEvent::OpenDialog(
                             crate::git::history::event::DialogKind::PullRequestLabels {
                                 pr_number,
                                 pr_title,
@@ -2260,7 +2167,7 @@ impl App<'_> {
                             .map(|name| currently_requested.contains(name))
                             .collect();
                         let initial = selected.clone();
-                        self.ec.send(AppEvent::OpenDialog(
+                        self.app.ec.send(AppEvent::OpenDialog(
                             crate::git::history::event::DialogKind::PullRequestReviewers {
                                 pr_number,
                                 pr_title,
@@ -2271,12 +2178,12 @@ impl App<'_> {
                         ));
                     }
                     AppEvent::PrCommitDetailFetched { sha, result } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_commit_detail_fetched(sha, result);
                         }
                     }
                     AppEvent::PrCreated { number } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_pr_created(number);
                         }
                     }
@@ -2288,7 +2195,7 @@ impl App<'_> {
                             .iter()
                             .map(|l| currently_selected.contains(&l.name))
                             .collect();
-                        self.ec.send(AppEvent::OpenDialog(
+                        self.app.ec.send(AppEvent::OpenDialog(
                             crate::git::history::event::DialogKind::PullRequestLabels {
                                 pr_number: 0,
                                 pr_title: "New Pull Request".to_string(),
@@ -2299,7 +2206,7 @@ impl App<'_> {
                         ));
                     }
                     AppEvent::ComposeLabelsPicked { labels } => {
-                        if let View::PullRequests(ref mut view) = self.view {
+                        if let View::PullRequests(ref mut view) = self.app.view {
                             view.on_compose_labels_picked(labels);
                         }
                     }
@@ -2313,9 +2220,9 @@ impl App<'_> {
                         // rows, …) don't ghost on top of the CommitDetail
                         // / Graph view we're about to render. Same routine
                         // ClosePullRequests / OpenPullRequestDetail use.
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_pr_commit_detail(pr_number, sha, after_fetch);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_pr_commit_detail(pr_number, sha, after_fetch);
                     }
                     AppEvent::OpenPrFileDiff {
                         pr_number,
@@ -2323,30 +2230,30 @@ impl App<'_> {
                         file_path,
                         after_fetch,
                     } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_pr_file_diff(pr_number, sha, file_path, after_fetch);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_pr_file_diff(pr_number, sha, file_path, after_fetch);
                     }
                     AppEvent::CloseInteractiveRebase => {
                         // Same pattern as CloseConflictEditor: close + enqueue
                         // a full Refresh so the commit list reflects the new
                         // history (or surfaces a `rebase in progress` state).
-                        self.close_interactive_rebase();
+                        self.app.close_interactive_rebase();
                     }
                     AppEvent::OpenDetailByHash { hash } => {
-                        self.clear_image(Some(terminal))?;
-                        self.clear_terminal(terminal)?;
-                        self.open_detail_by_hash(hash);
+                        self.app.clear_image(Some(&mut self.scratch))?;
+                        self.app.clear_terminal(&mut self.scratch)?;
+                        self.app.open_detail_by_hash(hash);
                     }
                     AppEvent::SwitchWorktree { path } => {
                         if let Err(e) = std::env::set_current_dir(&path) {
-                            self.ec.send(AppEvent::NotifyError(format!(
+                            self.app.ec.send(AppEvent::NotifyError(format!(
                                 "Cannot switch to worktree: {}",
                                 e
                             )));
                         } else {
-                            self.cleanup_graph_images()?;
-                            return Ok(Ret::Refresh(RefreshRequest {
+                            self.app.cleanup_graph_images()?;
+                            self.ret = Some(Ret::Refresh(RefreshRequest {
                                 context: crate::git::history::view::RefreshViewContext::List {
                                     list_context: crate::git::history::view::ListRefreshViewContext {
                                         commit_hash: String::new(),
@@ -2356,13 +2263,13 @@ impl App<'_> {
                                     },
                                     pending_notification: Some(format!("Switched to {}", path)),
                                 },
-                            }));
+                            })); return Ok(());
                         }
                     }
                 }
                 drained += 1;
                 if drained >= 1024 {
-                    break 'dispatch;
+                    return Ok(());
                 }
                 // PROGRESSIVE-UX: when bg streaming has been pumping
                 // AppendCommits into our queue, periodically break
@@ -2377,13 +2284,123 @@ impl App<'_> {
                 // coalesce into a single render; big repos get
                 // ~1 frame per 1500 streamed commits.
                 if appended_this_cycle >= APPEND_YIELD_THRESHOLD {
-                    break 'dispatch;
+                    return Ok(());
                 }
-                match self.ec.try_recv() {
+                match self.app.ec.try_recv() {
                     Ok(next) => current_event = next,
-                    Err(_) => break 'dispatch,
+                    Err(_) => return Ok(()),
                 }
             }
+
+            Ok(())
+        }
+    }
+
+    impl crate::tui_core::host::Checkpointable for GitHistoryScreen {
+        const SCREEN: &'static str = "git-history";
+        const VERSION: u32 = 1;
+
+        fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+            crate::tui_core::host::Checkpoint::new(Self::SCREEN, Self::VERSION, serde_json::json!({}))
+        }
+
+        fn restore(&mut self, _state: &serde_json::Value) {}
+    }
+
+    impl crate::tui_core::host::HostedScreen for GitHistoryScreen {
+        const POLL_MS: u64 = 50;
+
+        fn tick(&mut self) {
+            if self.ret.is_some() || self.failure.is_some() {
+                return;
+            }
+            if let Err(e) = self.tick_inner() {
+                self.failure = Some(e.to_string());
+            }
+        }
+
+        fn draw(&mut self, frame: &mut ratatui::Frame) {
+            self.app.render(frame);
+            if let Some(selection) = &self.app.text_selection {
+                crate::git::history::selection::highlight(frame.buffer_mut(), selection);
+            }
+                self.app.last_frame = Some(frame.buffer().clone());
+            if let Err(e) = self.app.flush_pending_avatar_deletes() {
+                self.failure = Some(e.to_string());
+            }
+                self.app.flush_pending_avatar_deletes()?;
+                if let Some(dialog_area) = self.app.view.dialog_area() {
+                    if !dialog_area.is_empty() {
+                        for y in dialog_area.top()..dialog_area.bottom() {
+                            let _ = self.app.ctx.image_protocol.delete_row(y);
+                        }
+                    }
+                }
+                // Popup resize → graph re-sync. The Kitty Unicode-placeholder
+                // protocol creates a placement when a placeholder cell is
+                // first emitted and DOESN'T drop it when that cell is later
+                // overwritten, so we manually re-issue the cleanup whenever
+                // the dropdown's height changes:
+                //   GROW: new rows previously held graph placeholders that
+                //         became placements; those placements still display
+                //         on top of the popup until we delete the image ids.
+                //   SHRINK: rows that we cleared earlier now need their
+                //           graph back AND ratatui's diff might leave ghost
+                //           popup cells on screen, terminal.clear() forces
+                //           a full re-emit. The reset of `view.clear_graph_images`
+                //           triggers a fresh upload on the next frame so
+                //           placements regenerate everywhere outside the
+                //           current popup rectangle.
+                if self.app.dir_input.active {
+                    let height = self.app.dir_dropdown_area.map(|a| a.height).unwrap_or(0);
+                    if height != self.app.dir_input.last_rendered_height {
+                        // Delete only graph image placements + reset their
+                        // manager state, avatars (placed past the popup's
+                        // right edge) keep their cache intact, so the full
+                        // window doesn't blink, only the graph column does.
+                        // We do NOT `continue` here, an extra immediate
+                        // redraw would re-run flush_pending_graph_uploads,
+                        // moving the terminal cursor around via Kitty image
+                        // placement escapes (the source of the caret-jump
+                        // bug). The natural next event tick will redraw.
+                        let graph_ids = self.app.view.graph_image_ids_sorted();
+                        let _ = self.app.ctx.image_protocol.delete_images(&graph_ids);
+                        self.app.view.clear_graph_images();
+                        self.app.dir_input.last_rendered_height = height;
+                    }
+                }
+        }
+
+        fn handle_key(&mut self, mut key: ratatui::crossterm::event::KeyEvent) -> bool {
+            use ratatui::crossterm::event::{KeyEventKind, KeyEventState};
+            if key.kind == KeyEventKind::Release {
+                return false;
+            }
+            key.state = KeyEventState::NONE;
+            key = crate::git::history::keybind::normalize_key_event(key);
+            #[cfg(windows)]
+            {
+                key = crate::git::history::event::without_altgr(key);
+            }
+            self.app.ec.send(AppEvent::Key(key));
+            false
+        }
+
+        fn handle_mouse(&mut self, mouse: ratatui::crossterm::event::MouseEvent) -> bool {
+            self.app.ec.send(AppEvent::Mouse(mouse));
+            false
+        }
+
+        fn handle_resize(&mut self, width: u16, height: u16) {
+            self.app.ec.send(AppEvent::Resize(width as usize, height as usize));
+        }
+
+        fn wants_redraw(&self) -> bool {
+            self.needs_draw
+        }
+
+        fn should_quit(&self) -> bool {
+            self.ret.is_some() || self.failure.is_some()
         }
     }
 

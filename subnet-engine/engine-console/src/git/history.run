@@ -365,9 +365,9 @@ pub fn run_from(argv: Vec<std::ffi::OsString>) -> Result<()> {
     // main thread's Repository::load + calc_graph, so by the time the
     // user opens Config or a diff view, syntect is already loaded.
     highlight::warm_up_in_background();
-    let ec = event::EventController::init();
+    let ec = event::EventController::new_idle();
     let mut refresh_view_context = None;
-    let mut terminal = None;
+    let mut terminal_probed = false;
     // Latch the huge-repo auto-disable to FIRST launch only. Without
     // this, every subsequent Refresh iteration (close Config view,
     // etc.) would re-force `ui_config.list.graph_enabled = false`
@@ -1720,37 +1720,16 @@ pub fn run_from(argv: Vec<std::ffi::OsString>) -> Result<()> {
             image_protocol,
         );
 
-        if terminal.is_none() {
+        if !terminal_probed {
             // Before the screen is switched: a message that stays readable
-            // instead of a black screen that never answers.
+            // instead of a black screen that never answers. The host
+            // enters raw mode + alternate screen and pushes the kitty
+            // keyboard flags right after (see run_hosted_on below).
             if !term_probe::can_read_keys() {
                 eprint!("{}", term_probe::NO_CONSOLE_MESSAGE);
                 std::process::exit(1);
             }
-            terminal = Some(ratatui::init());
-            // Push the kitty keyboard protocol disambiguation flag
-            // RIGHT after raw mode + alt-screen are entered. Without
-            // this, terminals fall back to xterm's legacy meta encoding
-            // (Alt+letter → ESC + letter), which is unreliable when the
-            // two bytes drift apart in the read window, `Alt+c` is
-            // then delivered as a stray `Esc` that closes the active
-            // view, with the `c` arriving too late to be combined.
-            // Terminals that don't speak the protocol silently ignore
-            // the push; the `state` strip in `event::EventController`
-            // normalizes the lock-key bits this protocol attaches.
-            let _ = ratatui::crossterm::execute!(
-                std::io::stdout(),
-                ratatui::crossterm::event::PushKeyboardEnhancementFlags(
-                    ratatui::crossterm::event::KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES,
-                )
-            );
-            if mouse_enabled {
-                ratatui::crossterm::execute!(
-                    std::io::stdout(),
-                    ratatui::crossterm::event::EnableMouseCapture
-                )
-                .unwrap();
-            }
+            terminal_probed = true;
         }
 
         let mut app = App::new(
@@ -1768,18 +1747,48 @@ pub fn run_from(argv: Vec<std::ffi::OsString>) -> Result<()> {
             &ci_monitor,
         );
 
-        match app.run(terminal.as_mut().unwrap()) {
-            Ok(Ret::Quit) => {
-                break Ok(());
-            }
-            Ok(Ret::Refresh(request)) => {
-                refresh_view_context = Some(request.context);
-                continue;
-            }
-            Err(e) => {
-                // app::run returns std::io::Error; the From impl on Error wraps it.
-                break Err(e.into());
-            }
+        let mut screen = app::GitHistoryScreen::new(app);
+        let outcome = crate::tui_core::host::run_hosted_on(
+            &mut screen,
+            std::io::stdout(),
+            |w| {
+                // Push the kitty keyboard protocol disambiguation flag
+                // right after raw mode is entered (and mouse capture).
+                // Without this, terminals fall back to xterm's legacy
+                // meta encoding (Alt+letter), which is unreliable when
+                // the two bytes drift apart in the read window.
+                let _ = ratatui::crossterm::execute!(
+                    w,
+                    ratatui::crossterm::event::PushKeyboardEnhancementFlags(
+                        ratatui::crossterm::event::KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES,
+                    )
+                );
+                if mouse_enabled {
+                    let _ = ratatui::crossterm::execute!(
+                        w,
+                        ratatui::crossterm::event::EnableMouseCapture
+                    );
+                }
+            },
+        );
+        match outcome {
+            Err(e) => break Err(e.into()),
+            Ok(()) => match screen.ret {
+                Some(Ret::Quit) => break Ok(()),
+                Some(Ret::Refresh(request)) => {
+                    refresh_view_context = Some(request.context);
+                    continue;
+                }
+                None => {
+                    break Err(std::io::Error::new(
+                        std::io::ErrorKind::Other,
+                        screen
+                            .failure
+                            .unwrap_or_else(|| String::from("host loop ended without a result")),
+                    )
+                    .into());
+                }
+            },
         }
     };
 
