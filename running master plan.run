@@ -338,4 +338,45 @@ list start
 - Open questions, unresolved by design: dictionary and grammar-engine source selection (offline availability, licence, phone footprint) and NLP tooling choice; exact data model for the linguistic profile and what is stored versus derived; how editor surfaces (Emacs/Org/Denote) consume the service at their edges without Subnet owning them; model capacity and cost on-device versus opt-in remote backends; whether terminology validation belongs in the runfile parser itself or as a PLI pass over parsed pages (leaning: PLI pass, parser stays notation-only).
 list end
 chapter end
-
+chapter start
+Spatial Notation System (SNS): proposal and placement
+paragraph start
+Proposal (owner, 2026-12-27): introduce a unified Spatial Notation System across Subnet so every file and directory has a structured spatial identity and the filesystem, notation system, file manager, shell, server and website operate on one common structural model. Two interconnected mechanisms: hierarchical directory manifests and spatial coordinates. Guiding principle: one structural model, multiple interfaces, recursive organization, permanent identities, spatial addresses, multilingual representations — the ecosystem understands, navigates, visualizes and manipulates the same structured reality. This is a proposal to investigate and incorporate; no implementation begins without evaluating the existing architecture and establishing the specifications below. Existing capabilities and proposed capabilities stay separated; nothing is claimed to exist unless verified in source.
+paragraph end
+paragraph start
+Hierarchical directory manifests: every directory carries a README manifest that orchestrates its mind-map representation — which files appear, their positions and relationships, which child directories appear as nested boxes and whether they start expanded or collapsed, layout dimensions and spacing, and references to other manifests. Composition is recursive: a parent references child directories as visual containers, each child README independently controls its own interior, a collapsed child stays one identifiable container, arbitrary nesting depth. The parent never duplicates the child's internal layout.
+paragraph end
+paragraph start
+Spatial coordinates: a chessboard-inspired addressing system (A1, A2, B1, C4) giving files and directories positions local to their parent container, so hierarchical addresses like SHAPE/A1/A2 resolve level by level. Three properties stay separate: ID is permanent object identity, coordinate is current spatial position, path is physical filesystem location. Moving an object never changes its identity; coordinates and paths update independently. Manual and automatic coordinate allocation both supported; collision handling, reassignment, reserved positions and grid expansion are design questions for the specification phase.
+paragraph end
+paragraph start
+Shared spatial index: one structural index resolving the same object identities, directory relationships, coordinates and manifest definitions for every consumer — filesystem, directory manifests, the runfile notation system, file manager, shell, server, website/mind-map renderer and AI agents — instead of independent structural interpretations per application. Authority split: the filesystem stays authoritative about physical existence, the manifest stays authoritative about visual organization, the spatial index connects the two. The PLI terminology registry (built from name: declarations and link graph) is a candidate consumer of SNS identities and multilingual names.
+paragraph end
+chapter end
+chapter start
+SNS and runfile: existing mechanisms to investigate first
+paragraph start
+Required investigation before any design or implementation: map the existing relevant architecture; identify what already satisfies these requirements, what is missing, and where conflicts with existing runfile conventions arise; determine how directory manifests reference one another and how recursive composition works; design the coordinate and identity model; investigate multilingual implications; map dependencies between filesystem, server, shell and website; establish migration requirements for existing directories and manifests.
+paragraph end
+paragraph start
+Concrete surfaces to inspect: README.run conventions; layout-item records; existing box functionality (Frame and Boxed structures); recursive layout construction; coordinate parsing through parse_place(); arrange(), build() and build_far(); the existing website mind-map renderer; runfile database and filesystem integration. Open structural questions: whether the existing box mechanism can be extended to reference actual directory manifests (preferred — avoid redundant abstractions where existing mechanisms extend cleanly); whether README.run remains the authoritative manifest or a dedicated manifest type is justified; compatibility with existing runfile files preserved wherever possible.
+paragraph end
+paragraph start
+Master plan deliverables for SNS, produced from the investigation: architectural overview; component responsibility map; data model proposal; manifest specification proposal; coordinate specification proposal; multilingual specification; integration map; dependency graph; implementation phases; compatibility and migration strategy; risks and unresolved architectural decisions.
+paragraph end
+chapter end
+chapter start
+SNS: multilingual naming, visualizations, shell, phases and open questions
+paragraph start
+Multilingual architecture: Japanese is first-class from the foundation, not an afterthought — English names, Japanese names, hiragana, katakana, kanji, romaji readings, alternative names and aliases, as metadata that never forces translated filenames or changes permanent identities. Example shape: ID PHYSICAL with name en Physical / ja (kanji), reading ja (hiragana) and romaji shintai. Coordinates stay language-independent: A1 identifies the same object in every interface language. To investigate: Unicode normalization (NFC), Japanese IME input, Japanese search and sorting, unicode-aware terminal display widths.
+paragraph end
+paragraph start
+Multiple visualization models over one index: chessboard/grid layouts, nested boxes, hierarchical trees, graphs and relationship maps, cartesian positioning, timelines, layered visualizations. One physical object appears in many visualizations without duplication; how visualization-specific positions and relationships are stored remains open. Shell integration is conceptual at this stage (open/show/find/move/expand/collapse by coordinate are illustrative examples, not mandatory syntax); how coordinate resolution composes with existing commands, paths, IDs and search is decided after the identity model.
+paragraph end
+list start
+SNS phases (proposal): S0 investigation of existing architecture and conventions (this section's checklist); S1 identity/coordinate/manifest data-model and specification proposals; S2 shared spatial index over existing runfile index structures; S3 directory-manifest recursive composition in the mind-map renderer; S4 multilingual metadata and Japanese-first naming; S5 shell coordinate operations and further visualization models.
+list end
+list start
+SNS open questions: the most suitable representation for complete spatial addresses; collision handling, coordinate reassignment, reserved positions, automatic placement and grid expansion; whether README.run stays authoritative or a dedicated manifest type is justified; how manifests reference one another across trees; where per-visualization positions live; migration requirements for existing directories and manifests; dependencies between filesystem, server, shell and website index loads.
+list end
+chapter end
