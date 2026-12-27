@@ -3095,10 +3095,9 @@ impl<'a> PullRequestsView<'a> {
             // points to. We try `git push -u origin <head>` and
             // tolerate a failure (the branch may already be
             // tracking + up to date).
-            let _ = std::process::Command::new("git")
+            let _ = std::process::crate::console_process::capture(Command::new("git")
                 .args(["push", "-u", "origin", &head])
-                .current_dir(&repo_path)
-                .output();
+                .current_dir(&repo_path), None);
             let result = crate::git::history::github::pr::create_pull_request(
                 &token, &coords, &head, &base, &title, &body, draft,
             );
@@ -9310,10 +9309,9 @@ fn branch_color_from_graph_palette(
 /// can colour them accordingly.
 fn load_local_and_remote_branches(repo_path: &std::path::Path) -> Vec<BranchPickerEntry> {
     let mut out: Vec<BranchPickerEntry> = Vec::new();
-    let _ = std::process::Command::new("git")
+    let _ = std::process::crate::console_process::capture(Command::new("git")
         .args(["for-each-ref", "--format=%(refname:short)", "refs/heads"])
-        .current_dir(repo_path)
-        .output()
+        .current_dir(repo_path), None)
         .map(|o| {
             for line in String::from_utf8_lossy(&o.stdout).lines() {
                 let name = line.trim();
@@ -9325,10 +9323,9 @@ fn load_local_and_remote_branches(repo_path: &std::path::Path) -> Vec<BranchPick
                 }
             }
         });
-    let _ = std::process::Command::new("git")
+    let _ = std::process::crate::console_process::capture(Command::new("git")
         .args(["for-each-ref", "--format=%(refname:short)", "refs/remotes"])
-        .current_dir(repo_path)
-        .output()
+        .current_dir(repo_path), None)
         .map(|o| {
             for line in String::from_utf8_lossy(&o.stdout).lines() {
                 let name = line.trim();
@@ -9349,12 +9346,11 @@ fn load_local_and_remote_branches(repo_path: &std::path::Path) -> Vec<BranchPick
 /// otherwise fails), the compose form just falls back to an empty
 /// `head` field in that case.
 fn current_head_branch(repo_path: &std::path::Path) -> Option<String> {
-    let output = std::process::Command::new("git")
+    let output = std::process::crate::console_process::capture(Command::new("git")
         .args(["symbolic-ref", "--short", "HEAD"])
-        .current_dir(repo_path)
-        .output()
+        .current_dir(repo_path), None)
         .ok()?;
-    if !output.status.success() {
+    if output.code != Some(0) {
         return None;
     }
     let s = String::from_utf8_lossy(&output.stdout).trim().to_string();
@@ -9372,12 +9368,11 @@ fn latest_commit_subject(repo_path: &std::path::Path, branch: &str) -> Option<St
     if branch.is_empty() {
         return None;
     }
-    let output = std::process::Command::new("git")
+    let output = std::process::crate::console_process::capture(Command::new("git")
         .args(["log", "-1", "--pretty=%s", branch])
-        .current_dir(repo_path)
-        .output()
+        .current_dir(repo_path), None)
         .ok()?;
-    if !output.status.success() {
+    if output.code != Some(0) {
         return None;
     }
     let s = String::from_utf8_lossy(&output.stdout).trim().to_string();
@@ -9397,17 +9392,16 @@ fn compose_preview_commits(
     head: &str,
 ) -> Vec<crate::git::history::github::pr::PullCommit> {
     let range = format!("{}..{}", base, head);
-    let output = match std::process::Command::new("git")
+    let output = match std::process::crate::console_process::capture(Command::new("git")
         .args([
             "log",
             "--reverse",
             "--pretty=%H%x1f%h%x1f%an%x1f%aI%x1f%s",
             &range,
         ])
-        .current_dir(repo_path)
-        .output()
+        .current_dir(repo_path), None)
     {
-        Ok(o) if o.status.success() => o,
+        Ok(o) if o.code == Some(0) => o,
         _ => return Vec::new(),
     };
     String::from_utf8_lossy(&output.stdout)
@@ -9441,12 +9435,11 @@ fn compose_preview_files(
     head: &str,
 ) -> Vec<crate::git::history::github::pr::PullFile> {
     let range = format!("{}..{}", base, head);
-    let output = match std::process::Command::new("git")
+    let output = match std::process::crate::console_process::capture(Command::new("git")
         .args(["diff", "--numstat", &range])
-        .current_dir(repo_path)
-        .output()
+        .current_dir(repo_path), None)
     {
-        Ok(o) if o.status.success() => o,
+        Ok(o) if o.code == Some(0) => o,
         _ => return Vec::new(),
     };
     let status_map = compose_preview_file_statuses(repo_path, &range);
@@ -9480,14 +9473,13 @@ fn compose_preview_file_statuses(
     range: &str,
 ) -> rustc_hash::FxHashMap<String, crate::git::history::github::pr::FileStatus> {
     let mut map = rustc_hash::FxHashMap::default();
-    let Ok(output) = std::process::Command::new("git")
+    let Ok(output) = std::process::crate::console_process::capture(Command::new("git")
         .args(["diff", "--name-status", range])
-        .current_dir(repo_path)
-        .output()
+        .current_dir(repo_path), None)
     else {
         return map;
     };
-    if !output.status.success() {
+    if output.code != Some(0) {
         return map;
     }
     for line in String::from_utf8_lossy(&output.stdout).lines() {
