@@ -1,0 +1,14 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/ai
+title end
+paragraph start
+AI mode home (owner order: built last, wired into every hosted screen). This directory is the organization index only; the implementation lives in the one console package under src/, per the one-package law. The AI client is EC/src/console_ai_client (ACP client to the vendored agent plus the ollama daemon starter), the AI screen is EC/src/console_screen/ai.run, and the shared .run renderer every answer and shell output box goes through is EC/src/tui_core/render.run. Hosted screens opt in through the ai_context and ai_action hooks on HostedScreen in EC/src/tui_core/host.run. The vendored subnet-engine/ai-agent tree stays OUTSIDE engine-console, untouched.
+paragraph end
+list start
+console_ai_client - EC/src/console_ai_client.run module (acp, client, ollama, rpc, server, transcript pages in EC/src/console_ai_client/)
+ai screen - EC/src/console_screen/ai.run (AiSession trait, streamed answers rendered via the shared renderer, .run answer-format instruction appended to outgoing prompts)
+render.run - EC/src/tui_core/render.run (the one shared .run TUI renderer: complete code blocks boxed, still-streaming blocks raw, None when no markers so plain text keeps its path)
+host hooks - ai_context and ai_action defaults on HostedScreen in EC/src/tui_core/host.run, one-line ai_context summaries in dotfiles-manager, explore-config, explore-regex and pm-progress
+vendored agent - subnet-engine/ai-agent/ outside engine-console, do-not-touch
+list end

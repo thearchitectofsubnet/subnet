@@ -214,6 +214,16 @@ impl crate::tui_core::host::Checkpointable for ProgressScreen {
 }
 
 impl crate::tui_core::host::HostedScreen for ProgressScreen {
+    fn ai_context(&self) -> String {
+        format!(
+            "pm install progress screen: work={} selected={} following={} rows={}",
+            self.work.display(),
+            self.sel,
+            self.follow,
+            self.rows.len()
+        )
+    }
+
     fn tick(&mut self) {
         theme::reload();
         self.rows = self

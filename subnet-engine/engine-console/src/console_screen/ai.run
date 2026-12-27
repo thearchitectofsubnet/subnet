@@ -683,8 +683,17 @@ impl AiState {
         self.streaming = true;
         self.follow = true;
         self.scroll = 0;
+        // The visible prompt entry keeps the user's own words; only
+        // the wire text carries the .run answer-format instruction
+        // (item 13: AI answers render through the shared .run TUI
+        // renderer, boxed once each block closes).
+        let wire = format!(
+            "{text}
+
+Please answer using .run notation blocks when the answer has structure: wrap titled, chaptered, coded, or listed parts in `<kind> start` ... `<kind> end` blocks (kinds: title, paragraph, code, list, chapter, section). Use plain prose when no structure is needed."
+        );
         let sent = match self.session.as_mut() {
-            Some(session) => session.send(&text),
+            Some(session) => session.send(&wire),
             None => Err(String::from("no AI agent connected yet")),
         };
         if let Err(error) = sent {
@@ -1165,9 +1174,20 @@ impl AiState {
                     }
                 }
                 Entry::Answer { rows: lines, .. } => {
-                    for line in lines {
-                        for piece in wrap_text(line, width) {
-                            rows.push(markdown_line(&piece, &mut code));
+                    // Item 13: answers written in .run blocks render
+                    // through the one shared TUI renderer (complete
+                    // code boxed, a still-streaming block raw); plain
+                    // answers keep the markdown fence path.
+                    let full = lines.join("\n");
+                    if let Some(rendered) =
+                        crate::tui_core::render::render_run_lines(&full, width)
+                    {
+                        rows.extend(rendered);
+                    } else {
+                        for line in lines {
+                            for piece in wrap_text(line, width) {
+                                rows.push(markdown_line(&piece, &mut code));
+                            }
                         }
                     }
                 }

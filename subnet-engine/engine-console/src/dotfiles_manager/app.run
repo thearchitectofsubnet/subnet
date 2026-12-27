@@ -377,6 +377,14 @@ impl App {
 }
 
 impl HostedScreen for App {
+    fn ai_context(&self) -> String {
+        format!(
+            "dotfiles manager: profile={} selected={}",
+            self.store.active_profile(),
+            self.selected
+        )
+    }
+
     fn draw(&mut self, frame: &mut Frame) {
         App::draw(self, frame);
     }

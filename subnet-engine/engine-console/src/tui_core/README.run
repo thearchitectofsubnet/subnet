@@ -11,6 +11,7 @@ text.run - converted from text.rs
 host.run - Checkpoint/Checkpointable/HostedScreen host protocol
 theme.run - canonical theme colours (style engine parse point)
 widgets.run - shared popup widgets
+render.run - shared .run notation renderer (AI answers boxed, shell output boxes; ANSI-free Line output, None when no markers)
 list end
 paragraph start
 Screen-loop audit (item 11 closeout): hosted on run_hosted are dotfiles-manager, pm-progress (the PM install view), explore-config and explore-regex, each Checkpointable. Kept private loops by design: console_screen (the shell is the terminal owner), the package_manager_tui full app (dev-channel polling, mouse events, editor suspend/relaunch, dirty-only draw), the console_tui runtime (script protocol returning PipelineData), fuzzy_finder (own event backends; adopts theme/widgets), the git-history bin (vendored app/event layer), git/forge (async backend layer).

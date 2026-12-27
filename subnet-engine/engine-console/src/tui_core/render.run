@@ -1,0 +1,249 @@
+title start
+kind: default
+name: Shared .run renderer (subnet-engine/engine-console/src/tui_core/render.rs)
+title end
+paragraph start
+The one TUI renderer for .run notation (owner item 13): AI answers are instructed to answer in .run blocks, shell command output is boxed through the same code box, and hosted screens can render files with it. The web side has its own renderer in web/; this is the TUI side. A minimal line parser finds blocks by their start and end marker lines; text without any marker returns None so callers keep their plain path. Complete code blocks are boxed with dim borders, an incomplete trailing block (still streaming) renders raw and unboxed until its end marker arrives, paragraphs wrap, titles and chapters are bold, lists get bullets.
+paragraph end
+code start
+file: render.rs
+//! Shared .run notation renderer for hosted screens.
+//!
+//! One renderer for every caller that shows structured text in the
+//! TUI: AI answers (the agent is instructed to answer in .run blocks,
+//! streamed raw until a block closes, then boxed), shell command
+//! output boxes, and files a hosted screen wants to show. The web UI
+//! has its own renderer; this is the TUI one, kept deliberately small:
+//! a line state machine over the marker lines, no document model.
+
+use ratatui::style::{Modifier, Style};
+use ratatui::text::{Line, Span};
+
+use super::theme::{active_colors, role_color};
+
+/// One parsed block: source lines between its marker lines, or plain
+/// lines outside any block when the kind is empty.
+struct Block {
+    kind: String,
+    body: Vec<String>,
+    complete: bool,
+}
+
+/// The block kind named by a marker line, if the trimmed line is a
+/// single word followed by the marker word (`start` or `end`).
+fn marker_kind(trimmed: &str, word: &str) -> Option<String> {
+    let kind = trimmed.strip_suffix(word)?.trim_end();
+    if kind.is_empty()
+        || kind.contains(' ')
+        || !kind
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    {
+        return None;
+    }
+    Some(kind.to_string())
+}
+
+/// Split `text` into blocks by marker lines. Returns the blocks and
+/// whether any marker was seen at all. A trailing block whose end
+/// marker never arrived (a still-streaming answer) is incomplete.
+fn parse_blocks(text: &str) -> (Vec<Block>, bool) {
+    let mut blocks: Vec<Block> = Vec::new();
+    let mut saw_marker = false;
+    let mut current: Option<Block> = None;
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if let Some(block) = current.as_mut() {
+            if marker_kind(trimmed, "end").as_deref() == Some(block.kind.as_str()) {
+                block.complete = true;
+                blocks.push(current.take().unwrap());
+                saw_marker = true;
+                continue;
+            }
+            block.body.push(line.to_string());
+            continue;
+        }
+        if let Some(kind) = marker_kind(trimmed, "start") {
+            saw_marker = true;
+            current = Some(Block {
+                kind,
+                body: Vec::new(),
+                complete: false,
+            });
+            continue;
+        }
+        match blocks.last_mut() {
+            Some(last) if last.kind.is_empty() && last.complete => {
+                last.body.push(line.to_string());
+            }
+            _ => blocks.push(Block {
+                kind: String::new(),
+                body: vec![line.to_string()],
+                complete: true,
+            }),
+        }
+    }
+    if let Some(block) = current {
+        blocks.push(block);
+    }
+    (blocks, saw_marker)
+}
+
+/// The longest fitting prefix of `s` in `max` columns.
+fn fit(s: &str, max: usize) -> String {
+    if crate::console_text::width(s) <= max {
+        s.to_string()
+    } else {
+        let n = crate::console_text::prefix_bytes_for_width(s, max);
+        s[..n].to_string()
+    }
+}
+
+fn styled(text: String, color: ratatui::style::Color, bold: bool) -> Line<'static> {
+    let mut style = Style::default().fg(color);
+    if bold {
+        style = style.add_modifier(Modifier::BOLD);
+    }
+    Line::from(Span::styled(text, style))
+}
+
+/// Box `body` lines as one code block: a dim top border naming the
+/// kind (or the block's file declaration), dim side borders, body in
+/// the text colour. Lines wider than the box are cut, never wrapped,
+/// so boxed output keeps its shape.
+fn box_lines(
+    label: &str,
+    body: &[String],
+    width: usize,
+    text_color: ratatui::style::Color,
+    dim_color: ratatui::style::Color,
+) -> Vec<Line<'static>> {
+    let width = width.max(4);
+    let inner = width.saturating_sub(3).max(1);
+    let mut rows = Vec::new();
+    let head = format!("\u{250c}\u{2500} {} ", fit(label, width.saturating_sub(4).max(1)));
+    let head_w = crate::console_text::width(&head);
+    let mut top = head;
+    top.push_str(&"\u{2500}".repeat(width.saturating_sub(head_w + 1)));
+    top.push('\u{2510}');
+    rows.push(styled(fit(&top, width), dim_color, false));
+    for line in body {
+        rows.push(Line::from(vec![
+            Span::styled(
+                "\u{2502} ".to_string(),
+                Style::default().fg(dim_color),
+            ),
+            Span::styled(fit(line, inner), Style::default().fg(text_color)),
+            Span::styled(" \u{2502}".to_string(), Style::default().fg(dim_color)),
+        ]));
+    }
+    let bottom = format!(
+        "\u{2514}{}\u{2518}",
+        "\u{2500}".repeat(width.saturating_sub(2))
+    );
+    rows.push(styled(fit(&bottom, width), dim_color, false));
+    rows
+}
+
+/// Render one complete code-kind block. A leading file declaration
+/// line names the box and is not repeated as body.
+fn render_code(
+    block: &Block,
+    width: usize,
+    text_color: ratatui::style::Color,
+    dim_color: ratatui::style::Color,
+) -> Vec<Line<'static>> {
+    let mut label = block.kind.clone();
+    let mut body: &[String] = &block.body;
+    if let Some(first) = body.first() {
+        if let Some(file) = first.trim().strip_prefix("file:") {
+            label = file.trim().to_string();
+            body = &body[1..];
+        }
+    }
+    box_lines(&label, body, width, text_color, dim_color)
+}
+
+/// Render `.run` notation `text` at `width` columns for a hosted
+/// screen. Returns `None` when the text carries no block markers, so
+/// plain callers keep their existing rendering path. A trailing
+/// incomplete block renders raw (unboxed) so a streaming answer is
+/// readable while its block is still open.
+pub fn render_run_lines(text: &str, width: usize) -> Option<Vec<Line<'static>>> {
+    let (blocks, saw_marker) = parse_blocks(text);
+    if !saw_marker {
+        return None;
+    }
+    let width = width.max(8);
+    let theme = active_colors();
+    let text_color = role_color(&theme, "text");
+    let dim_color = role_color(&theme, "dim");
+    let mut rows: Vec<Line<'static>> = Vec::new();
+    for block in &blocks {
+        if !block.complete {
+            for line in crate::console_text::wrap_plain(&block.body.join("\n"), width) {
+                rows.push(styled(line, dim_color, false));
+            }
+            continue;
+        }
+        match block.kind.as_str() {
+            "code" => rows.extend(render_code(block, width, text_color, dim_color)),
+            "title" | "chapter" | "section" => {
+                let heading = block
+                    .body
+                    .iter()
+                    .filter_map(|line| {
+                        let line = line.trim();
+                        let line = line
+                            .strip_prefix("name:")
+                            .map(str::trim)
+                            .unwrap_or(line);
+                        if line.starts_with("kind:") || line.is_empty() {
+                            None
+                        } else {
+                            Some(line.to_string())
+                        }
+                    })
+                    .next()
+                    .unwrap_or_default();
+                for line in crate::console_text::wrap_plain(&heading, width) {
+                    rows.push(styled(line, text_color, true));
+                }
+            }
+            "list" => {
+                for item in block.body.iter().filter(|l| !l.trim().is_empty()) {
+                    let pieces =
+                        crate::console_text::wrap_plain(item.trim(), width.saturating_sub(2).max(1));
+                    for (index, piece) in pieces.into_iter().enumerate() {
+                        let prefix = if index == 0 { "\u{2022} " } else { "  " };
+                        rows.push(styled(
+                            format!("{prefix}{piece}"),
+                            text_color,
+                            false,
+                        ));
+                    }
+                }
+            }
+            // Paragraph and every other complete kind: wrapped prose.
+            _ => {
+                for line in
+                    crate::console_text::wrap_plain(&block.body.join("\n"), width)
+                {
+                    rows.push(styled(line, text_color, false));
+                }
+            }
+        }
+    }
+    Some(rows)
+}
+
+/// Box plain text (shell command output) with the same renderer the
+/// AI answers use, so output boxes look like code blocks everywhere.
+pub fn code_box_lines(text: &str, width: usize) -> Vec<Line<'static>> {
+    let theme = active_colors();
+    let text_color = role_color(&theme, "text");
+    let dim_color = role_color(&theme, "dim");
+    let body: Vec<String> = text.lines().map(str::to_string).collect();
+    box_lines("code", &body, width.max(8), text_color, dim_color)
+}
+code end

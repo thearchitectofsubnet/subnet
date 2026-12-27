@@ -109,6 +109,21 @@ pub trait HostedScreen: Checkpointable {
         false
     }
     fn tick(&mut self) {}
+
+    /// One-line plain-text summary of this screen's live state for AI
+    /// mode (item 13): the AI screen and any agent acting on a hosted
+    /// screen read it to know what is on screen without a checkpoint
+    /// decode. Empty by default; screens override with their summary.
+    fn ai_context(&self) -> String {
+        String::new()
+    }
+
+    /// Let AI mode drive one named action on this screen (item 13).
+    /// Returns true when the action was taken. No actions by default:
+    /// a screen opts in per action name.
+    fn ai_action(&mut self, _action: &str, _arg: &str) -> bool {
+        false
+    }
 }
 
 /// Poll cadence of the hosted runner: keys wake it instantly, ticks

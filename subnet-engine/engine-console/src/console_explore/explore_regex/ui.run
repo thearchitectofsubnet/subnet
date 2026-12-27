@@ -694,6 +694,13 @@ impl crate::tui_core::host::Checkpointable for HostedRegexExplorer<'_> {
 }
 
 impl crate::tui_core::host::HostedScreen for HostedRegexExplorer<'_> {
+    fn ai_context(&self) -> String {
+        format!(
+            "explore regex screen: input={:?}",
+            self.app.get_regex_input()
+        )
+    }
+
     fn draw(&mut self, frame: &mut ratatui::Frame) {
         draw_ui(frame, self.app);
     }

@@ -96,6 +96,13 @@ impl crate::tui_core::host::Checkpointable for App {
 }
 
 impl crate::tui_core::host::HostedScreen for App {
+    fn ai_context(&self) -> String {
+        format!(
+            "explore config screen: modified={} focus={:?}",
+            self.modified, self.focus
+        )
+    }
+
     fn draw(&mut self, frame: &mut ratatui::Frame) {
         App::draw(self, frame);
     }
