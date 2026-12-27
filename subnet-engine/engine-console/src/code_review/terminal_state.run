@@ -338,7 +338,7 @@ const RESET_MODIFY_OTHER_KEYS: &[u8] = b"\x1b[>4;0m";
 
 /// Enters terminal modes for the event loop. Returns whether the
 /// modifyOtherKeys fallback was enabled and must be reset on deactivation.
-fn activate_writer<W: Write>(writer: &mut W, features: TerminalFeatures) -> anyhow::Result<bool> {
+pub(crate) fn activate_writer<W: Write>(writer: &mut W, features: TerminalFeatures) -> anyhow::Result<bool> {
     enable_raw_mode()?;
     execute!(writer, EnterAlternateScreen)?;
     if features.mouse_enabled {
@@ -392,7 +392,7 @@ fn disable_keyboard_modes<W: Write>(writer: &mut W, modify_other_keys: bool) {
     }
 }
 
-fn deactivate_writer<W: Write>(
+pub(crate) fn deactivate_writer<W: Write>(
     writer: &mut W,
     mouse_enabled: bool,
     modify_other_keys: bool,

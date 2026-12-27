@@ -540,17 +540,11 @@ pub fn run_main() -> anyhow::Result<()> {
         .as_ref()
         .and_then(|cfg| cfg.mouse)
         .unwrap_or(true);
-    let mut terminal = TerminalFeatures::new()
-        .mouse_enabled(mouse_enabled)
-        .keyboard_enhancements_supported(keyboard_enhancement_supported)
-        .use_dev_tty(cli_args.output_to_stdout)
-        .enter(tty_output)?;
     if let Some(resume) = &mut resume {
         // A rerun cannot get back a piped diff, nor the reader of `--stdout`.
         if cli_args.stdin || cli_args.output_to_stdout {
             resume.forget_command();
         }
-        let _ = resume.report(terminal.backend_mut());
     }
 
     // Apply config-driven defaults
@@ -649,148 +643,59 @@ pub fn run_main() -> anyhow::Result<()> {
 
     // Only re-render when state actually changed; the diff renderer rebuilds
     // every line on each draw, so idle redraws are expensive on large diffs.
-    let mut needs_redraw = true;
-
-    // Main loop
-    loop {
-        // Check for update result (non-blocking)
-        if let Some(ref rx) = update_rx
-            && let Ok(
-                update::UpdateCheckResult::UpdateAvailable(info)
-                | update::UpdateCheckResult::AheadOfRelease(info),
-            ) = rx.try_recv()
+    // The terminal is built by the host on the same writer with the same
+    // activation sequence TerminalSession used (raw mode, alternate screen,
+    // mouse, bracketed paste, keyboard modes); a second writer handle with
+    // the same construction drives the resume report and editor suspends.
+    let output_to_stdout = cli_args.output_to_stdout;
+    let control: Box<dyn Write> = if output_to_stdout {
+        Box::new(buffered_tty(File::options().write(true).open("/dev/tty")?))
+    } else {
+        Box::new(io::stdout())
+    };
+    let modify_flag = std::sync::Arc::new(std::sync::Mutex::new(false));
+    let mut screen = CodeReviewScreen {
+        app,
+        update_rx,
+        resume,
+        control,
+        mouse_enabled,
+        keyboard_enhancements_supported,
+        use_dev_tty: output_to_stdout,
+        modify_flag: modify_flag.clone(),
+        needs_redraw: true,
+        force_repaint: false,
+        resume_cleared: false,
+    };
+    let setup_modify = modify_flag.clone();
+    let outcome = crate::tui_core::host::run_hosted_on(&mut screen, tty_output, |w| {
+        let features = TerminalFeatures::new()
+            .mouse_enabled(mouse_enabled)
+            .keyboard_enhancements_supported(keyboard_enhancement_supported)
+            .use_dev_tty(output_to_stdout);
+        if let Ok(enabled) =
+            crate::code_review::terminal_state::activate_writer(w, features)
         {
-            app.update_info = Some(info);
-            needs_redraw = true;
+            *setup_modify.lock().unwrap() = enabled;
         }
-
-        // Auto-clear expired pending Ctrl+C state and message
-        needs_redraw |= handler::clear_expired_ctrl_c(&mut app);
-
-        needs_redraw |= app.clear_expired_message();
-
-        // Snapshot before polling so the tick that drains a channel (clearing
-        // its rx) still triggers a redraw with the applied result. While work
-        // is pending we redraw every tick anyway so spinners animate.
-        let pr_pending = app.has_pending_pr_work();
-        app.poll_pr_load_events();
-        app.poll_pr_open_events();
-        app.poll_pr_reload_events();
-        app.poll_pr_range_reload_events();
-        app.poll_pr_threads_events();
-        app.poll_pr_submit_events();
-        app.poll_pr_draft_delete_events();
-        app.poll_pr_draft_state_events();
-        needs_redraw |= app.poll_editor_launches();
-        needs_redraw |= app.poll_persisted_session_changes();
-        needs_redraw |= app.poll_active_session_heartbeat();
-        needs_redraw |= app.poll_diff_watch_changes();
-        needs_redraw |= pr_pending;
-
-        if needs_redraw {
-            // Bracket the frame in a synchronized-output pair (CSI ?2026h/l)
-            // so terminals (and zellij) buffer the whole repaint and present
-            // it atomically. Without this, scrolling over a slow link visibly
-            // tears as escape sequences arrive in chunks. Terminals that do
-            // not support DEC 2026 ignore it.
-            queue!(terminal.backend_mut(), BeginSynchronizedUpdate)?;
-            // `Ctrl-l` or a resize asked for every cell to be rewritten. The
-            // clear lands inside the synchronized update, so it never flashes.
-            if app.take_full_redraw() {
-                terminal.repaint_from_scratch()?;
-            }
-            terminal.draw(|frame| {
-                ui::render(frame, &mut app);
-            })?;
-            // Minimal mode's first-file landing and `--line` both need the
-            // viewport measured by the render above. When either moves the
-            // cursor, repaint inside the same synchronized update so the
-            // unpositioned frame is never presented. `--line` runs second so
-            // an explicit target wins.
-            let landed = app.apply_pending_minimal_ui_start();
-            if app.apply_pending_start_line() || landed {
-                terminal.draw(|frame| {
-                    ui::render(frame, &mut app);
-                })?;
-            }
-            execute!(terminal.backend_mut(), EndSynchronizedUpdate)?;
-            needs_redraw = false;
-        }
-
-        // Handle events. Every already-queued event is consumed before the next
-        // repaint: a trackpad gesture or held key delivers events faster than a
-        // terminal presents frames, and the intermediate frames are never seen.
-        // `drained` caps a burst so continuous input still repaints.
-        let mut drained = 0;
-        while !app.should_quit
-            && let Some(timeout) = event_drain_timeout(drained)
-            && event::poll(timeout)?
-        {
-            drained += 1;
-            // Set before reading so every event schedules a redraw,
-            // including a key that `handle_key` returns early on.
-            needs_redraw = true;
-            let event = event::read()?;
-            if let Event::Key(key) = &event
-                && key.kind == KeyEventKind::Release
-            {
-                handler::handle_key_release(&mut app, *key);
-            }
-            match event {
-                Event::Key(key)
-                    if matches!(key.kind, KeyEventKind::Press | KeyEventKind::Repeat) =>
-                {
-                    if handler::handle_key(&mut app, key) {
-                        // The frame is drawn before the next queued key is read.
-                        break;
-                    }
-                    if let Some(target) = app.take_pending_editor_target() {
-                        match run_editor_from_tui(
-                            &mut terminal,
-                            &target,
-                            app.editor_override.as_deref(),
-                            app.output_to_stdout,
-                        ) {
-                            // The editor is still open, so there is nothing to
-                            // pick up yet; the user reloads once they are done.
-                            Ok(Ok(EditorOutcome::Detached(launch))) => {
-                                app.track_editor_launch(launch);
-                                let hint = if app.diff_source.includes_worktree_changes() {
-                                    " (:e to reload)"
-                                } else {
-                                    ""
-                                };
-                                app.set_message(format!("Opened {}{hint}", target.label));
-                            }
-                            Ok(Ok(EditorOutcome::Finished)) => {
-                                app.reload_after_editor(&target.label);
-                            }
-                            Ok(Err(err)) => app.set_error(err.to_string()),
-                            Err(err) => app.set_error(format!("Failed to restore terminal: {err}")),
-                        }
-                    }
-                }
-                Event::Mouse(mouse_event) => handle_mouse_event(&mut app, mouse_event),
-                // ratatui clears on its own only when the size changed. A
-                // font change, or a resize that lands back on the same size,
-                // can leave stale cells it would never rewrite.
-                Event::Resize(..) => app.request_full_redraw(),
-                Event::Paste(text) => {
-                    handle_paste(&mut app, text);
-                }
-                _ => {}
-            }
-        }
-
-        if app.should_quit {
-            if let Some(resume) = &resume {
-                let _ = resume.clear(terminal.backend_mut());
-            }
-            break;
-        }
+    });
+    if let Err(e) = outcome {
+        return Err(e.into());
     }
+    let mut app = screen.app;
 
-    terminal.restore()?;
+    {
+        let mut tail: Box<dyn Write> = if output_to_stdout {
+            Box::new(buffered_tty(File::options().write(true).open("/dev/tty")?))
+        } else {
+            Box::new(io::stdout())
+        };
+        crate::code_review::terminal_state::deactivate_writer(
+            &mut *tail,
+            mouse_enabled,
+            *modify_flag.lock().unwrap(),
+        )?;
+    }
 
     if let Err(e) = app.cleanup_empty_ephemeral_sessions() {
         eprintln!("Warning: failed to clean up empty review session: {e}");
@@ -819,6 +724,221 @@ pub fn run_main() -> anyhow::Result<()> {
     Ok(())
 }
 
+/// Hosted code-review screen: the old run_main loop body split into
+/// host hooks. The host owns the terminal (built by run_hosted_on
+/// on the same writer with the same activation sequence
+/// TerminalSession used), event polling and dispatch; tick drains
+/// the background channels, draw renders only on change (the diff
+/// renderer rebuilds every line), and editor handoffs toggle the
+/// terminal through deactivate/activate on a second writer handle.
+/// The first-frame pending minimal-ui / start-line handling renders
+/// twice into the same frame inside one synchronized update, and a
+/// full repaint resets the frame buffer instead of asking the
+/// terminal to clear (which would read the cursor position from
+/// stdout and hang when stdout is piped in --stdout mode).
+pub struct CodeReviewScreen {
+    app: App,
+    update_rx: Option<mpsc::Receiver<update::UpdateCheckResult>>,
+    resume: Option<ResumeReporter>,
+    control: Box<dyn Write>,
+    mouse_enabled: bool,
+    keyboard_enhancements_supported: bool,
+    use_dev_tty: bool,
+    modify_flag: std::sync::Arc<std::sync::Mutex<bool>>,
+    needs_redraw: bool,
+    force_repaint: bool,
+    resume_cleared: bool,
+}
+
+impl crate::tui_core::host::Checkpointable for CodeReviewScreen {
+    const SCREEN: &'static str = "code-review";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({}),
+        )
+    }
+
+    fn restore(&mut self, _state: &serde_json::Value) {}
+}
+
+impl crate::tui_core::host::HostedScreen for CodeReviewScreen {
+    const POLL_MS: u64 = 50;
+
+    fn on_mount(&mut self) {
+        if let Some(resume) = &self.resume {
+            let _ = resume.report(&mut *self.control);
+        }
+    }
+
+    fn tick(&mut self) {
+        if self.app.should_quit && !self.resume_cleared {
+            if let Some(resume) = &self.resume {
+                let _ = resume.clear(&mut *self.control);
+            }
+            self.resume_cleared = true;
+        }
+        // Check for update result (non-blocking)
+        if let Some(ref rx) = self.update_rx
+            && let Ok(
+                update::UpdateCheckResult::UpdateAvailable(info)
+                | update::UpdateCheckResult::AheadOfRelease(info),
+            ) = rx.try_recv()
+        {
+            self.app.update_info = Some(info);
+            self.needs_redraw = true;
+        }
+
+        // Auto-clear expired pending Ctrl+C state and message
+        self.needs_redraw |= handler::clear_expired_ctrl_c(&mut self.app);
+        self.needs_redraw |= self.app.clear_expired_message();
+
+        // Snapshot before polling so the tick that drains a channel (clearing
+        // its rx) still triggers a redraw with the applied result. While work
+        // is pending we redraw every tick anyway so spinners animate.
+        let pr_pending = self.app.has_pending_pr_work();
+        self.app.poll_pr_load_events();
+        self.app.poll_pr_open_events();
+        self.app.poll_pr_reload_events();
+        self.app.poll_pr_range_reload_events();
+        self.app.poll_pr_threads_events();
+        self.app.poll_pr_submit_events();
+        self.app.poll_pr_draft_delete_events();
+        self.app.poll_pr_draft_state_events();
+        self.needs_redraw |= self.app.poll_editor_launches();
+        self.needs_redraw |= self.app.poll_persisted_session_changes();
+        self.needs_redraw |= self.app.poll_active_session_heartbeat();
+        self.needs_redraw |= self.app.poll_diff_watch_changes();
+        self.needs_redraw |= pr_pending;
+    }
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        // Bracket the frame in a synchronized-output pair (CSI ?2026h/l)
+        // so terminals (and zellij) buffer the whole repaint and present
+        // it atomically.
+        let _ = queue!(frame.backend_mut(), BeginSynchronizedUpdate);
+        // Ctrl-l or a resize asked for every cell to be rewritten; reset
+        // the buffer so the host's diff rewrites everything.
+        if self.app.take_full_redraw() || std::mem::take(&mut self.force_repaint) {
+            frame.buffer_mut().reset();
+        }
+        ui::render(frame, &mut self.app);
+        // Minimal mode's first-file landing and `--line` both need the
+        // viewport measured by the render above; repaint into the same
+        // synchronized update so the unpositioned frame never presents.
+        let landed = self.app.apply_pending_minimal_ui_start();
+        if self.app.apply_pending_start_line() || landed {
+            ui::render(frame, &mut self.app);
+        }
+        let _ = execute!(frame.backend_mut(), EndSynchronizedUpdate);
+        self.needs_redraw = false;
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.needs_redraw = true;
+        if handler::handle_key(&mut self.app, key) {
+            return false;
+        }
+        if let Some(target) = self.app.take_pending_editor_target() {
+            let control = &mut self.control;
+            let modify = &self.modify_flag;
+            let mouse = self.mouse_enabled;
+            let kbd = self.keyboard_enhancements_supported;
+            let devtty = self.use_dev_tty;
+            let editor_override = self.app.editor_override.clone();
+            let output_to_stdout = self.app.output_to_stdout;
+            let result = {
+                let mut toggle_terminal = |suspending: bool| -> anyhow::Result<()> {
+                    if suspending {
+                        crate::code_review::terminal_state::deactivate_writer(
+                            &mut *control,
+                            mouse,
+                            *modify.lock().unwrap(),
+                        )
+                    } else {
+                        let features = TerminalFeatures::new()
+                            .mouse_enabled(mouse)
+                            .keyboard_enhancements_supported(kbd)
+                            .use_dev_tty(devtty);
+                        match crate::code_review::terminal_state::activate_writer(
+                            &mut *control,
+                            features,
+                        ) {
+                            Ok(enabled) => {
+                                *modify.lock().unwrap() = enabled;
+                                Ok(())
+                            }
+                            Err(e) => Err(e),
+                        }
+                    }
+                };
+                run_editor_from_tui(
+                    &target,
+                    editor_override.as_deref(),
+                    output_to_stdout,
+                    &mut toggle_terminal,
+                )
+            };
+            match result {
+                // The editor is still open, so there is nothing to
+                // pick up yet; the user reloads once they are done.
+                Ok(Ok(EditorOutcome::Detached(launch))) => {
+                    self.app.track_editor_launch(launch);
+                    let hint = if self.app.diff_source.includes_worktree_changes() {
+                        " (:e to reload)"
+                    } else {
+                        ""
+                    };
+                    self.app.set_message(format!("Opened {}{hint}", target.label));
+                }
+                Ok(Ok(EditorOutcome::Finished)) => {
+                    self.app.reload_after_editor(&target.label);
+                }
+                Ok(Err(err)) => self.app.set_error(err.to_string()),
+                Err(err) => {
+                    self.app.set_error(format!("Failed to restore terminal: {err}"))
+                }
+            }
+            self.force_repaint = true;
+        }
+        false
+    }
+
+    fn handle_key_release(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.needs_redraw = true;
+        handler::handle_key_release(&mut self.app, key);
+        false
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        self.needs_redraw = true;
+        handle_mouse_event(&mut self.app, mouse);
+        false
+    }
+
+    fn handle_resize(&mut self, _width: u16, _height: u16) {
+        self.needs_redraw = true;
+        self.app.request_full_redraw();
+    }
+
+    fn handle_paste(&mut self, text: String) -> bool {
+        self.needs_redraw = true;
+        handle_paste(&mut self.app, text);
+        false
+    }
+
+    fn wants_redraw(&self) -> bool {
+        self.needs_redraw
+    }
+
+    fn should_quit(&self) -> bool {
+        self.app.should_quit
+    }
+}
+
 /// How the editor handoff ended, so the caller knows whether the file could
 /// already have been edited.
 enum EditorOutcome {
@@ -828,11 +948,11 @@ enum EditorOutcome {
     Detached(EditorLaunch),
 }
 
-fn run_editor_from_tui<W: Write>(
-    terminal: &mut TerminalSession<W>,
+fn run_editor_from_tui(
     target: &EditorTarget,
     editor_override: Option<&str>,
     output_to_stdout: bool,
+    toggle_terminal: &mut dyn FnMut(bool) -> anyhow::Result<()>,
 ) -> anyhow::Result<Result<EditorOutcome, EditorError>> {
     let command = EditorCommand::from_env(editor_override, target);
     // Windowed editors never draw on our terminal, so suspending would only
@@ -840,7 +960,7 @@ fn run_editor_from_tui<W: Write>(
     if command.surface() == EditorSurface::Gui {
         return Ok(crate::code_review::editor::launch_editor(&command).map(EditorOutcome::Detached));
     }
-    let suspension = terminal.suspend()?;
+    toggle_terminal(true)?;
     // When tuicr was launched with `--stdout`, its own stdout is a file or
     // pipe. A terminal editor spawned via `.status()` would inherit that
     // non-TTY stdout and refuse to render (e.g. `vim: Output is not to a
@@ -851,7 +971,7 @@ fn run_editor_from_tui<W: Write>(
     } else {
         crate::code_review::editor::run_editor(&command)
     };
-    suspension.resume()?;
+    toggle_terminal(false)?;
     Ok(editor_result.map(|()| EditorOutcome::Finished))
 }
 
