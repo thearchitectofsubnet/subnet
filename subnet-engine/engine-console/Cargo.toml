@@ -124,6 +124,9 @@ system-clipboard = ["reedline/system_clipboard", "shell_cli__system-clipboard"]
 trash-support = ["console_command__trash-support"]
 sqlite = ["shell_cli__sqlite", "console_command__sqlite", "console_std__sqlite", "console_protocol__sqlite", "reedline/sqlite"]
 
+[[bin]]
+name = "code-review"
+path = "src/bin/code-review.rs"
 [dependencies]
 [dependencies.aegis-password-generator]
 version = "0.1.1"
@@ -423,6 +426,9 @@ version = "0.5"
 [dependencies.id-arena]
 version = "2.2.1"
 
+[dependencies.ignore]
+version = "0.4"
+
 [dependencies.image]
 version = "0.25.10"
 default-features = false
@@ -685,6 +691,12 @@ version = "6.4.1"
 version = "1.0"
 features = ["normalization", "bmp"]
 
+[dependencies.self-replace]
+version = "1.5"
+
+[dependencies.sha1]
+version = "0.10"
+
 [dependencies.smart-default]
 version = "0.7.1"
 
@@ -842,6 +854,9 @@ version = "0.34"
 [dependencies.terminal-clipboard]
 version = "0.4.1"
 
+[dependencies.terminal-colorsaurus]
+version = "1"
+
 [dependencies.terminal-light]
 version = "1.8"
 
@@ -981,6 +996,14 @@ version = "1.0.4"
 
 [dependencies.xterm-query]
 version = "0.5"
+
+[dependencies.yaml-rust]
+version = "0.4"
+
+[dependencies.zip]
+version = "4"
+default-features = false
+features = ["deflate-flate2"]
 
 [dependencies.zune-core]
 version = "0.4.12"

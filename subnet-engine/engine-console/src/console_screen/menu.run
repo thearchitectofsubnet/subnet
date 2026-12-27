@@ -864,6 +864,11 @@ const GROUPS: &[Group] = &[
         label: "music player",
     },
     Group {
+        command: "open-tui-code-review",
+        group: "app",
+        label: "code review",
+    },
+    Group {
         command: "open-tui-dotfiles-manager",
         group: "app",
         label: "dotfiles manager",
