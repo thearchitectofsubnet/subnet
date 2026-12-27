@@ -520,7 +520,7 @@ pub fn apply_rebase(
     }
 
     let git_dir = repo.join(".git");
-    let scratch = git_dir.join("git-tui-rebase");
+    let scratch = git_dir.join("git-history-rebase");
     let _ = std::fs::remove_dir_all(&scratch);
     std::fs::create_dir_all(&scratch).map_err(|e| format!("mkdir scratch: {}", e))?;
 
@@ -562,7 +562,7 @@ pub fn apply_rebase(
     let editor_path = scratch.join("editor.sh");
     let editor_src = format!(
         r#"#!/bin/bash
-# git-tui interactive-rebase editor hook.
+# git-history interactive-rebase editor hook.
 # - git-rebase-todo: overwrite with our prepared list.
 # - COMMIT_EDITMSG  : if a prompt_<N>.txt was prepared for this
 #                     position, feed it; otherwise leave git's

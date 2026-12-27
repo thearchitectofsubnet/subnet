@@ -622,7 +622,7 @@ pub fn handle_key(
                             match selector {
                                 Some(selector) => selector_to_open = Some(selector),
                                 None => app.show_error(
-                                    "Review summaries cannot be replied to, edited or deleted from glab-tui.".to_string(),
+                                    "Review summaries cannot be replied to, edited or deleted from forge.".to_string(),
                                 ),
                             }
                         } else if let Some(&idx) = matching_drafts.first() {

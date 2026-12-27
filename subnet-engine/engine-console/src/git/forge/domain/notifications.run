@@ -44,7 +44,7 @@ pub struct Notification {
 }
 
 /// The issue or MR/PR a notification points at. Other targets (commits,
-/// releases, epics, discussions) have no view in glab-tui.
+/// releases, epics, discussions) have no view in forge.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NotificationTarget {
     Issue,
@@ -83,7 +83,7 @@ impl Notification {
     }
 
     /// Short name of the target kind for the Type column: `MR` or `PR`,
-    /// `Issue`, or the raw type for targets glab-tui has no view for.
+    /// `Issue`, or the raw type for targets forge has no view for.
     pub fn type_label(&self, kind: BackendKind) -> &str {
         match self.target() {
             Some(NotificationTarget::MergeRequest) if kind.is_github() => "PR",

@@ -818,7 +818,7 @@ impl GhBackend {
         let checkout = local_git::find_checkout(project).await?.ok_or_else(|| {
             anyhow::anyhow!(
                 "the diff of PR #{pr_number} is over GitHub's 20,000-line limit and needs a \
-                 local clone of {project}; run glab-tui in a clone of {project} once, then retry"
+                 local clone of {project}; run forge in a clone of {project} once, then retry"
             )
         })?;
         let raw = self
@@ -860,7 +860,7 @@ async fn since_review_checkout(project: &str, pr_number: u64) -> Result<String> 
     local_git::find_checkout(project).await?.ok_or_else(|| {
         anyhow::anyhow!(
             "the diff of PR #{pr_number} since your last review needs a local clone of \
-             {project}; run glab-tui in a clone of {project} once, then retry"
+             {project}; run forge in a clone of {project} once, then retry"
         )
     })
 }
@@ -1407,7 +1407,7 @@ fn deployment_states_graphql_query(
 }
 
 /// Latest status per deployment id (`databaseId`, the REST id) in
-/// glab-tui's status words. A deployment without a status is left out, and
+/// forge's status words. A deployment without a status is left out, and
 /// a reply that does not parse gives no statuses at all.
 fn parse_deployment_states(raw: &str) -> HashMap<u64, String> {
     #[derive(Deserialize)]
@@ -5433,12 +5433,12 @@ mod tests {
         // Regression: the template once used a raw string with `\`-newline
         // continuations, which emitted literal backslashes into the GraphQL
         // query and made every GitHub fetch fail server-side.
-        let query = related_prs_graphql_query("rcieri", "glab-tui", 409, 100);
+        let query = related_prs_graphql_query("rcieri", "forge", 409, 100);
         assert!(
             !query.contains('\\'),
             "query must not contain backslashes: {query}"
         );
-        assert!(query.starts_with("{ repository(owner:\"rcieri\",name:\"glab-tui\") {"));
+        assert!(query.starts_with("{ repository(owner:\"rcieri\",name:\"forge\") {"));
         assert!(query.contains("issue(number:409)"));
         assert!(query.contains("closedByPullRequestsReferences(first:100)"));
         assert!(query.contains("nodes { number title state }"));
@@ -5463,7 +5463,7 @@ mod tests {
     #[test]
     fn head_ref_stays_bare_when_target_is_the_local_project() {
         assert_eq!(
-            qualify_head_ref("seflue/glab-tui", "seflue/glab-tui", "my-branch"),
+            qualify_head_ref("seflue/forge", "seflue/forge", "my-branch"),
             "my-branch"
         );
     }
@@ -6304,7 +6304,7 @@ mod tests {
     }
 
     #[test]
-    fn deployment_states_are_keyed_by_rest_id_in_glab_tui_words() {
+    fn deployment_states_are_keyed_by_rest_id_in_forge_words() {
         let raw = r#"{"data":{"repository":{"deployments":{"nodes":[
             {"databaseId":7785087816,"latestStatus":{"state":"SUCCESS"}},
             {"databaseId":2,"latestStatus":{"state":"FAILURE"}},
@@ -6345,7 +6345,7 @@ mod tests {
 
     #[test]
     fn test_pr_stack_graphql_query() {
-        let q = pr_stack_graphql_query("rcieri", "glab-tui", &[101, 102]);
+        let q = pr_stack_graphql_query("rcieri", "forge", &[101, 102]);
         assert!(q.contains("pr_101: pullRequest(number: 101)"));
         assert!(q.contains("pr_102: pullRequest(number: 102)"));
         assert!(q.contains("stack { number size }"));

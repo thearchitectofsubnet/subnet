@@ -26,7 +26,7 @@ const SHELL_SIGNIFICANT_CHARACTERS: &[char] = &[
     '}', '#', '=',
 ];
 
-const ENVIRONMENT_PREFIX: &str = "GLAB_TUI_";
+const ENVIRONMENT_PREFIX: &str = "FORGE_";
 
 /// The built-in action that takes `event` on `tab`'s list view before any
 /// custom binding is consulted.
@@ -280,7 +280,7 @@ fn validate(
     }
     let event = binding_key_event(&binding.key)
         .map(KeyPress::Key)
-        .ok_or_else(|| format!("\"{}\" is not a key glab-tui can bind", binding.key))?;
+        .ok_or_else(|| format!("\"{}\" is not a key forge can bind", binding.key))?;
     for argument in template_argument_names(&binding.command)? {
         if !pane.template_arguments().contains(&argument) {
             return Err(format!(
@@ -418,7 +418,7 @@ pub fn template_argument_names(template: &str) -> Result<Vec<&str>, String> {
         .collect())
 }
 
-/// `HeadRefName` → `GLAB_TUI_HEAD_REF_NAME`.
+/// `HeadRefName` → `FORGE_HEAD_REF_NAME`.
 pub fn environment_variable(argument: &str) -> String {
     let mut name = String::from(ENVIRONMENT_PREFIX);
     for (index, c) in argument.chars().enumerate() {
@@ -459,7 +459,7 @@ impl TemplateValues {
             .map(|(_, value)| value)
     }
 
-    /// `GLAB_TUI_*` variables for every available value. Referencing these
+    /// `FORGE_*` variables for every available value. Referencing these
     /// from the shell is safe for any content, unlike template substitution.
     pub fn environment(&self) -> impl Iterator<Item = (String, &str)> {
         self.values.iter().filter_map(|(argument, value)| {
@@ -848,7 +848,7 @@ command = "true"
             vec![
                 "unsupported pane; use universal, issues, mrs, pipelines, jobs, branches or diff",
                 "missing `key`",
-                "\"gg\" is not a key glab-tui can bind",
+                "\"gg\" is not a key forge can bind",
                 "{{.PrNumber}} is not available in custom_keybindings.issues; \
                  use RepoName, RepoPath, IssueNumber, IssueTitle, Author",
                 "`{{.IssueTitle | upper}}` is not supported; only `{{.Name}}` arguments are",
@@ -1141,7 +1141,7 @@ command = "true"
                 render("echo {{.IssueTitle}}", &values(&[("IssueTitle", hostile)])),
                 Err(format!(
                     "{{{{.IssueTitle}}}} contains {offending}, which the shell would interpret; \
-                     use \"$GLAB_TUI_ISSUE_TITLE\" in the command instead"
+                     use \"$FORGE_ISSUE_TITLE\" in the command instead"
                 )),
                 "value {hostile:?}"
             );
@@ -1164,7 +1164,7 @@ command = "true"
                 ),
                 Err(format!(
                     "{{{{.IssueTitle}}}} starts with '{prefix}', so the command could read it as an option; \
-                     pass -- \"$GLAB_TUI_ISSUE_TITLE\" in the command instead"
+                     pass -- \"$FORGE_ISSUE_TITLE\" in the command instead"
                 )),
                 "value {hostile:?}"
             );
@@ -1180,7 +1180,7 @@ command = "true"
     }
 
     #[test]
-    fn environment_exposes_available_values_under_glab_tui_names() {
+    fn environment_exposes_available_values_under_forge_names() {
         let mut values = values(&[("HeadRefName", "feat/a"), ("PrNumber", "7")]);
         values.insert_unavailable("RepoPath", "unknown".to_string());
 
@@ -1188,8 +1188,8 @@ command = "true"
         assert_eq!(
             environment,
             vec![
-                ("GLAB_TUI_HEAD_REF_NAME".to_string(), "feat/a"),
-                ("GLAB_TUI_PR_NUMBER".to_string(), "7"),
+                ("FORGE_HEAD_REF_NAME".to_string(), "feat/a"),
+                ("FORGE_PR_NUMBER".to_string(), "7"),
             ]
         );
     }

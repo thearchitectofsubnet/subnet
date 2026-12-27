@@ -223,7 +223,7 @@ fn the_shell_starts_in_the_given_directory() {
 }
 
 #[test]
-fn cd_is_reported_to_git_tui() {
+fn cd_is_reported_to_git_history() {
     for (kind, shell) in shells() {
         let (home, repo) = (test_home(kind), tempfile::tempdir().unwrap());
         let other = tempfile::tempdir().unwrap();

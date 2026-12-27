@@ -76,10 +76,10 @@ pub fn parse_reply(reply: &str) -> TerminalReport {
     report
 }
 
-/// Can git_tui read the keyboard here? On Windows keys come from the console
+/// Can git_history read the keyboard here? On Windows keys come from the console
 /// API, so stdin has to be a Windows console: Windows Terminal, PowerShell,
 /// cmd, VS Code, or any program run through `winpty`. Git Bash (mintty) and
-/// pipes give a pipe instead, where git_tui would draw its screen and then
+/// pipes give a pipe instead, where git_history would draw its screen and then
 /// never hear a key. Everywhere else a terminal is a plain file descriptor.
 #[cfg(windows)]
 pub fn can_read_keys() -> bool {
@@ -98,10 +98,10 @@ pub fn can_read_keys() -> bool {
     true
 }
 
-/// What to tell someone who started git_tui where it cannot read keys.
-pub const NO_CONSOLE_MESSAGE: &str = "git-tui needs a Windows console to read the keyboard, and \
+/// What to tell someone who started git_history where it cannot read keys.
+pub const NO_CONSOLE_MESSAGE: &str = "git-history needs a Windows console to read the keyboard, and \
 this terminal does not give it one (Git Bash / mintty, or a pipe).\n\
-Run it in Windows Terminal, PowerShell or cmd, or in Git Bash through winpty:\n\n    winpty git-tui\n";
+Run it in Windows Terminal, PowerShell or cmd, or in Git Bash through winpty:\n\n    winpty git-history\n";
 
 /// Queries the terminal. Returns an empty report when stdin or stdout is
 /// not a terminal, or when nothing could be learned.

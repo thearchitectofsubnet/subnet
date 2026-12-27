@@ -817,7 +817,7 @@ pub fn list_linked_prs(
 /// GitHub recognises). Returns `None` when no template is
 /// configured. The lookup is path-based, we don't go through the
 /// API because the user already has the repo on disk. All paths are
-/// resolved relative to `repo_path` so git_tui works even when run
+/// resolved relative to `repo_path` so git_history works even when run
 /// from a sub-directory of the worktree.
 pub fn load_first_template(repo_path: &std::path::Path) -> Option<String> {
     let candidates = [

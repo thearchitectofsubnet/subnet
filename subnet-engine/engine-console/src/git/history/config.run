@@ -127,9 +127,9 @@ impl<'de> Deserialize<'de> for DateTimeFormat {
     }
 }
 
-const APP_DIR_NAME: &str = "git-tui";
+const APP_DIR_NAME: &str = "git-history";
 const CONFIG_FILE_NAME: &str = "config.toml";
-const CONFIG_FILE_ENV_NAME: &str = "GIT_TUI_CONFIG_FILE";
+const CONFIG_FILE_ENV_NAME: &str = "GIT_HISTORY_CONFIG_FILE";
 
 pub fn load() -> Result<(
     CoreConfig,
@@ -173,8 +173,8 @@ pub fn load() -> Result<(
 }
 
 /// Resolve the config file path that `load()` reads from.
-/// `$GIT_TUI_CONFIG_FILE` first, then `$XDG_CONFIG_HOME/git_tui/config.toml`
-/// (defaulting to `~/.config/git_tui/config.toml`). Returns the path even
+/// `$GIT_HISTORY_CONFIG_FILE` first, then `$XDG_CONFIG_HOME/git-history/config.toml`
+/// (defaulting to `~/.config/git-history/config.toml`). Returns the path even
 /// if the file doesn't exist yet, callers (e.g. the in-app `o:open file`
 /// shortcut) use it to seed a new config on first edit.
 pub fn resolve_config_file_path() -> Option<PathBuf> {
@@ -275,7 +275,7 @@ pub struct CoreOptionConfig {
     pub auto_refresh: bool,
     #[default = 500]
     pub auto_refresh_debounce_ms: u64,
-    /// Commit-count cap above which git_tui force-disables the graph
+    /// Commit-count cap above which git_history force-disables the graph
     /// column at startup. Repos exceeding this many commits would
     /// otherwise hit lag / freeze / glitch in the inline-image
     /// pipeline. The user can still flip the toggle back on from
@@ -787,7 +787,7 @@ impl UiCommonConfig {
 }
 
 /// Writes the settings the Configuration view changes into the config file in
-/// use: the one `GIT_TUI_CONFIG_FILE` points to, otherwise the default one. It
+/// use: the one `GIT_HISTORY_CONFIG_FILE` points to, otherwise the default one. It
 /// is the file `load()` reads, so a change made in the page is the one the next
 /// launch sees.
 pub fn save(core: &CoreConfig, ui: &UiConfig) -> std::result::Result<(), String> {
@@ -1056,7 +1056,7 @@ pub fn load_or_diagnose() -> std::result::Result<
     ConfigDiagnostic,
 > {
     // Resolve which file to read, env var beats default path. If
-    // GIT_TUI_CONFIG_FILE is set but missing → hard fail; everything
+    // GIT_HISTORY_CONFIG_FILE is set but missing → hard fail; everything
     // else (no env var, default path missing) gracefully uses the
     // built-in defaults.
     let (chosen_path, must_exist) = match config_file_path_from_env() {
@@ -1104,7 +1104,7 @@ pub fn load_or_diagnose() -> std::result::Result<
 // ─────────────────────────────────────────────────────────────────────
 // Config diagnostics, pretty error path for invalid user configs.
 //
-// When `git_tui::run()` boots, the first `config::load()` call may fail
+// When `git_history::run()` boots, the first `config::load()` call may fail
 // for a handful of reasons: a TOML syntax error, an unknown field, a
 // keybind conflict, an invalid hex color, an unknown named theme, …
 // We render those as a single styled error block (brand splash on
@@ -1188,7 +1188,7 @@ impl ConfigDiagnostic {
     /// Write the diagnostic to stderr with ANSI styling when the
     /// stream is a TTY; raw text otherwise. The caller is expected
     /// to have rendered the brand splash beforehand (so the error
-    /// reads as a continuation of the `git_tui --help` look).
+    /// reads as a continuation of the `git_history --help` look).
     pub fn write_to_stderr(&self) {
         use std::io::IsTerminal;
         let tty = std::io::stderr().is_terminal();
@@ -1205,7 +1205,7 @@ impl ConfigDiagnostic {
         let reset = if tty { "\x1b[0m" } else { "" };
 
         eprintln!();
-        eprintln!("  {red}git-tui: {}{reset}, {}", self.title, self.summary);
+        eprintln!("  {red}git-history: {}{reset}, {}", self.title, self.summary);
         if let Some(path) = &self.path {
             eprintln!("  {dim}{}{reset}", path.display());
         }
@@ -1227,7 +1227,7 @@ mod tests {
 
     #[test]
     fn test_config_default() {
-        // Spot-check the defaults users notice when first running git_tui, anything
+        // Spot-check the defaults users notice when first running git_history, anything
         // that, if silently changed, would surprise the user or affect first-run
         // behavior. The full struct shape is exercised via `Config::default()` as
         // the base in the partial / complete TOML tests below.
@@ -1273,7 +1273,7 @@ mod tests {
 
     #[test]
     fn save_writes_to_the_given_file_and_keeps_what_is_already_there() {
-        // `save` hands `save_to` the file in use (the one GIT_TUI_CONFIG_FILE
+        // `save` hands `save_to` the file in use (the one GIT_HISTORY_CONFIG_FILE
         // points to when it is set): that file is the one written, not the
         // default one. The settings of the page are written, and the keys the
         // page does not manage (the keybinds here) are left alone.

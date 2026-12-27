@@ -2325,7 +2325,7 @@ pub fn handle_active_tab_key(
                     match crate::git::forge::utils::update::perform_self_update().await {
                         Ok(true) => {
                             let _ = tx.send(Event::Notice(
-                                "Update complete! Please restart glab-tui.".to_string(),
+                                "Update complete! Please restart forge.".to_string(),
                             ));
                         }
                         Ok(false) => {

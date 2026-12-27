@@ -696,7 +696,7 @@ impl<'a> App<'a> {
         // Seed the auto-refresh throttle window so the first FilesystemChanged
         // event after a Ret::Refresh (typically a `cd` into a new repo) is
         // suppressed. The FS watcher rebinds onto the new `.git/` and the
-        // initial `git log / rev-list` walks git_tui itself runs can wake
+        // initial `git log / rev-list` walks git_history itself runs can wake
         // inotify within the debouncer's 1.5 s window, without this seed,
         // the first user keypress would consume that queued event and
         // trigger a full second Refresh (visible as a screen clear right
@@ -3937,7 +3937,7 @@ impl App<'_> {
                     .add_modifier(Modifier::BOLD),
             ));
         } else if show_enhanced {
-            // The GitHub mark, far left, tells that git_tui is connected.
+            // The GitHub mark, far left, tells that git_history is connected.
             if self.ctx.github_auth_state.is_authenticated() {
                 let mark = if self.ctx.ui_config.common.nerd_font {
                     "\u{f09b} "
@@ -4123,7 +4123,7 @@ impl<'a> App<'a> {
     }
 
     /// Back to the graph. If the shell moved to another git repository,
-    /// git_tui follows it, like after a `d`.
+    /// git_history follows it, like after a `d`.
     fn close_terminal(
         &mut self,
         terminal: &mut DefaultTerminal,
@@ -6575,7 +6575,7 @@ impl<'a> App<'a> {
         self.view = View::of_config(before, self.ctx.clone(), self.ec.sender());
     }
 
-    /// Suspend the TUI, open `~/.config/git_tui/config.toml` in `$EDITOR`
+    /// Suspend the TUI, open `~/.config/git-history/config.toml` in `$EDITOR`
     /// (with a sensible fallback chain), then resume. The file is
     /// created on first use so the editor always lands on a valid path.
     /// The reload-on-Refresh path picks up any edits when the user
@@ -6597,7 +6597,7 @@ impl<'a> App<'a> {
         if !path.exists() {
             // Seed with a header so the editor opens on something
             // meaningful instead of a blank file.
-            let seed = "# git-tui config, see https://gitoui.nayji7.dev/configurations/\n";
+            let seed = "# git-history config, see https://gitoui.nayji7.dev/configurations/\n";
             if let Err(e) = std::fs::write(&path, seed) {
                 self.ec
                     .send(AppEvent::NotifyError(format!("create config file: {e}")));
@@ -7508,7 +7508,7 @@ impl<'a> App<'a> {
             }
             GitAction::CheckoutStash => {
                 // Auto-stash current changes (including untracked) then checkout.
-                let msg = format!("git-tui auto-stash before checkout: {}", target);
+                let msg = format!("git-history auto-stash before checkout: {}", target);
                 let r = actions::stash(repo_path, Some(&msg), true)
                     .and_then(|_| actions::checkout_commit(repo_path, &target));
                 (r, None)
@@ -7549,7 +7549,7 @@ impl<'a> App<'a> {
                 // Interactive rebase hijacks the action: instead of running
                 // `git rebase -i` (which would open the user's $EDITOR),
                 // hand off to the dedicated InteractiveRebaseView so the
-                // todo is edited inside git_tui. The non-interactive path
+                // todo is edited inside git_history. The non-interactive path
                 // still runs the plain `git rebase` underneath.
                 if interactive {
                     self.ec.send(AppEvent::OpenInteractiveRebase {
@@ -8241,8 +8241,8 @@ mod header_path_tests {
     #[test]
     fn the_running_workflow_is_named_after_the_dot_when_there_is_room() {
         assert_eq!(
-            ci_label("git-tui demo", 20, 80).as_deref(),
-            Some("git-tui demo")
+            ci_label("git-history demo", 20, 80).as_deref(),
+            Some("git-history demo")
         );
         // Cut with an ellipsis rather than overflowing.
         let cut = ci_label("Dependabot Updates", 20, 30).unwrap();
@@ -8251,14 +8251,14 @@ mod header_path_tests {
             "{cut}"
         );
         // No room, or nothing to say: the dot stands alone.
-        assert_eq!(ci_label("git-tui demo", 20, 24), None);
+        assert_eq!(ci_label("git-history demo", 20, 24), None);
         assert_eq!(ci_label("  ", 20, 80), None);
         assert_eq!(ci_label("x", 79, 80), None, "offset past the width");
     }
 
     #[test]
     fn the_dot_sits_right_after_the_path() {
-        let l = header_path_layout("~/gitstore/", "git-tui", 60, true);
+        let l = header_path_layout("~/gitstore/", "git-history", 60, true);
         assert_eq!(
             l,
             PathLayout {
@@ -8266,14 +8266,14 @@ mod header_path_tests {
                 dot_offset: Some(1 + 11 + 6 + CI_GAP)
             }
         );
-        let none = header_path_layout("~/gitstore/", "git-tui", 60, false);
+        let none = header_path_layout("~/gitstore/", "git-history", 60, false);
         assert_eq!(none.dot_offset, None);
     }
 
     #[test]
     fn the_path_is_cut_by_the_middle_to_make_room_for_the_dot() {
         // 1 + 11 + 6 = 18 for the path alone, + 5 for the gap and the dot: 23 > 20.
-        let l = header_path_layout("~/gitstore/", "git-tui", 20, true);
+        let l = header_path_layout("~/gitstore/", "git-history", 20, true);
         assert_eq!(l.prefix, "~/…/");
         assert_eq!(l.dot_offset, Some(1 + 4 + 6 + CI_GAP));
     }

@@ -7,9 +7,9 @@ subnet-engine/engine-console/src/git/history/log.rs lives here as .run only (own
 paragraph end
 code start
 file: log.rs
-//! Daily-rotating file logger for git_tui.
+//! Daily-rotating file logger for git_history.
 //!
-//! Writes to `~/.config/git_tui/logs/git_tui-YYYY-MM-DD.log` (or platform-
+//! Writes to `~/.config/git-history/logs/git_history-YYYY-MM-DD.log` (or platform-
 //! equivalent). All output goes through `glog_*!` macros so call-sites
 //! capture file+line. The logger silently no-ops if the log directory
 //! can't be created (e.g. read-only $HOME) - logging is purely an aid
@@ -50,10 +50,10 @@ struct Logger {
 static LOGGER: OnceLock<Logger> = OnceLock::new();
 
 /// Resolve the log directory: respect $XDG_CONFIG_HOME, otherwise
-/// `~/.config/git_tui/logs`. Returns None on platforms where we can't
+/// `~/.config/git-history/logs`. Returns None on platforms where we can't
 /// figure out a home dir (in which case logging is disabled).
 fn log_dir() -> Option<PathBuf> {
-    Some(crate::git::history::paths::config_base()?.join("git-tui").join("logs"))
+    Some(crate::git::history::paths::config_base()?.join("git-history").join("logs"))
 }
 
 fn today_filename() -> String {
@@ -65,7 +65,7 @@ fn today_filename() -> String {
         .map(|d| d.as_secs())
         .unwrap_or(0);
     let (y, m, d) = ymd_from_unix(now as i64);
-    format!("git-tui-{y:04}-{m:02}-{d:02}.log")
+    format!("git-history-{y:04}-{m:02}-{d:02}.log")
 }
 
 /// Civil-from-days (Howard Hinnant's algorithm). Stdlib has no
@@ -122,7 +122,7 @@ pub fn init(min_level: Level) {
             if let Some(f) = guard.as_mut() {
                 let _ = writeln!(
                     f,
-                    "[{}] [INFO] [git-tui::log] == git-tui {} started at {} ==",
+                    "[{}] [INFO] [git-history::log] == git-history {} started at {} ==",
                     timestamp_ms(),
                     env!("CARGO_PKG_VERSION"),
                     timestamp_ms()

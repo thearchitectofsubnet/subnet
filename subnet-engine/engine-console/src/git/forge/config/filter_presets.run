@@ -546,8 +546,8 @@ State = ["OPEN"]
         let _config = isolate_config();
         let repo = std::env::current_dir().unwrap();
         std::fs::create_dir_all(repo.join(".git")).unwrap();
-        std::fs::create_dir_all(repo.join(".glab-tui")).unwrap();
-        let repo_local = repo.join(".glab-tui").join("config.toml");
+        std::fs::create_dir_all(repo.join(".forge")).unwrap();
+        let repo_local = repo.join(".forge").join("config.toml");
         private_fs::write(&repo_local, "[[filter_presets.mrs]]\nname = \"repo\"\n").unwrap();
         let global = Config::config_path();
         private_fs::write(
@@ -647,8 +647,8 @@ nav_position = "top"
         let _config = isolate_config();
         let repo = std::env::current_dir().unwrap();
         std::fs::create_dir_all(repo.join(".git")).unwrap();
-        std::fs::create_dir_all(repo.join(".glab-tui")).unwrap();
-        let repo_local = repo.join(".glab-tui").join("config.toml");
+        std::fs::create_dir_all(repo.join(".forge")).unwrap();
+        let repo_local = repo.join(".forge").join("config.toml");
         private_fs::write(&repo_local, "[[filter_presets.issues]]\nname = \"l\"\n").unwrap();
         let global = Config::config_path();
         private_fs::write(&global, "[[filter_presets.issues]]\nname = \"g\"\n").unwrap();
@@ -674,8 +674,8 @@ nav_position = "top"
     fn repo_local_config(contents: &str) -> PathBuf {
         let repo = std::env::current_dir().unwrap();
         std::fs::create_dir_all(repo.join(".git")).unwrap();
-        std::fs::create_dir_all(repo.join(".glab-tui")).unwrap();
-        let path = repo.join(".glab-tui").join("config.toml");
+        std::fs::create_dir_all(repo.join(".forge")).unwrap();
+        let path = repo.join(".forge").join("config.toml");
         private_fs::write(&path, contents).unwrap();
         path
     }

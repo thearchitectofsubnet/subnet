@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/git/history/shell/host.rs lives here as .run on
 paragraph end
 code start
 file: host.rs
-//! Owner of the shell session for the whole life of git_tui.
+//! Owner of the shell session for the whole life of git_history.
 //!
 //! The app is rebuilt on every refresh, so the session cannot live in it.
 //! `run()` creates one host before the refresh loop and lends it to each app.

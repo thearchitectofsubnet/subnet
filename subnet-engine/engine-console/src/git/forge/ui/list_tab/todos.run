@@ -21,7 +21,7 @@ use crate::git::forge::ui::helpers::render_fuzzy_cell;
 use crate::git::forge::utils::format::{time_ago, truncate};
 
 const TITLE_MAX_CHARS: usize = 80;
-/// The ID cell of a target glab-tui has no view for.
+/// The ID cell of a target forge has no view for.
 const NO_REFERENCE: &str = "—";
 
 impl Row for Notification {

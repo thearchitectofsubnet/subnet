@@ -176,7 +176,7 @@ fn push_unique(out: &mut Vec<String>, name: String) {
 
 fn linux_asset_candidates(arch: &str, distro: Option<&str>) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
-    let base = format!("glab-tui-linux-{arch}");
+    let base = format!("forge-linux-{arch}");
 
     match distro.unwrap_or("") {
         d if d.starts_with("ubuntu-") => {
@@ -202,8 +202,8 @@ fn linux_asset_candidates(arch: &str, distro: Option<&str>) -> Vec<String> {
 fn asset_candidates(os: &str, arch: &str) -> Vec<String> {
     match os {
         "linux" => linux_asset_candidates(arch, read_linux_distro().as_deref()),
-        "macos" => vec![format!("glab-tui-macos-{arch}.tar.gz")],
-        "windows" => vec!["glab-tui-windows-amd64.zip".to_string()],
+        "macos" => vec![format!("forge-macos-{arch}.tar.gz")],
+        "windows" => vec!["forge-windows-amd64.zip".to_string()],
         _ => Vec::new(),
     }
 }
@@ -297,9 +297,9 @@ pub async fn perform_self_update() -> Result<bool> {
     }
 
     let exe_filename = if target_os == "windows" {
-        "glab-tui.exe"
+        "forge.exe"
     } else {
-        "glab-tui"
+        "forge"
     };
     let new_bin_path = find_file_recursive(&extract_dir, exe_filename).ok_or_else(|| {
         anyhow::anyhow!("Extracted binary `{exe_filename}` not found inside archive")
@@ -351,18 +351,18 @@ mod tests {
     fn release_asset_selection_takes_first_shipped_candidate_with_its_checksum() {
         let release = release_fixture(
             r#"{"tag_name": "v9.9.9", "assets": [
-                {"name": "glab-tui-linux-amd64-musl.tar.gz", "browser_download_url": "https://x/musl"},
-                {"name": "glab-tui-linux-amd64-musl.tar.gz.sha256", "browser_download_url": "https://x/musl.sha256"},
-                {"name": "glab-tui-linux-amd64-ubuntu-22.04.tar.gz", "browser_download_url": "https://x/2204"},
-                {"name": "glab-tui-linux-amd64-ubuntu-22.04.tar.gz.sha256", "browser_download_url": "https://x/2204.sha256"}
+                {"name": "forge-linux-amd64-musl.tar.gz", "browser_download_url": "https://x/musl"},
+                {"name": "forge-linux-amd64-musl.tar.gz.sha256", "browser_download_url": "https://x/musl.sha256"},
+                {"name": "forge-linux-amd64-ubuntu-22.04.tar.gz", "browser_download_url": "https://x/2204"},
+                {"name": "forge-linux-amd64-ubuntu-22.04.tar.gz.sha256", "browser_download_url": "https://x/2204.sha256"}
             ]}"#,
         );
         let selected = select_release_asset(
             &release,
             &candidates(&[
-                "glab-tui-linux-amd64-ubuntu-24.04.tar.gz",
-                "glab-tui-linux-amd64-ubuntu-22.04.tar.gz",
-                "glab-tui-linux-amd64-musl.tar.gz",
+                "forge-linux-amd64-ubuntu-24.04.tar.gz",
+                "forge-linux-amd64-ubuntu-22.04.tar.gz",
+                "forge-linux-amd64-musl.tar.gz",
             ]),
         )
         .unwrap();
@@ -377,31 +377,31 @@ mod tests {
     fn release_without_a_published_checksum_is_refused() {
         let release = release_fixture(
             r#"{"tag_name": "v9.9.9", "assets": [
-                {"name": "glab-tui-macos-arm64.tar.gz", "browser_download_url": "https://x/mac"}
+                {"name": "forge-macos-arm64.tar.gz", "browser_download_url": "https://x/mac"}
             ]}"#,
         );
-        let err = select_release_asset(&release, &candidates(&["glab-tui-macos-arm64.tar.gz"]))
+        let err = select_release_asset(&release, &candidates(&["forge-macos-arm64.tar.gz"]))
             .err()
             .unwrap();
         assert_eq!(
             err.to_string(),
-            "release v9.9.9 publishes no glab-tui-macos-arm64.tar.gz.sha256; refusing to install an unverified binary"
+            "release v9.9.9 publishes no forge-macos-arm64.tar.gz.sha256; refusing to install an unverified binary"
         );
     }
 
     #[test]
     fn published_sha256_accepts_text_and_binary_mode_lines() {
-        let asset = "glab-tui-linux-amd64-musl.tar.gz";
+        let asset = "forge-linux-amd64-musl.tar.gz";
         assert_eq!(
             parse_published_sha256(&format!("{ABC_SHA256}  {asset}\n"), asset).unwrap(),
             ABC_SHA256
         );
         let windows_line = format!(
-            "{} *glab-tui-windows-amd64.zip\r\n",
+            "{} *forge-windows-amd64.zip\r\n",
             ABC_SHA256.to_uppercase()
         );
         assert_eq!(
-            parse_published_sha256(&windows_line, "glab-tui-windows-amd64.zip").unwrap(),
+            parse_published_sha256(&windows_line, "forge-windows-amd64.zip").unwrap(),
             ABC_SHA256
         );
     }
@@ -409,13 +409,13 @@ mod tests {
     #[test]
     fn published_sha256_for_another_asset_is_rejected() {
         let err = parse_published_sha256(
-            &format!("{ABC_SHA256}  glab-tui-macos-arm64.tar.gz\n"),
-            "glab-tui-linux-amd64-musl.tar.gz",
+            &format!("{ABC_SHA256}  forge-macos-arm64.tar.gz\n"),
+            "forge-linux-amd64-musl.tar.gz",
         )
         .unwrap_err();
         assert_eq!(
             err.to_string(),
-            "checksum file for glab-tui-linux-amd64-musl.tar.gz names glab-tui-macos-arm64.tar.gz"
+            "checksum file for forge-linux-amd64-musl.tar.gz names forge-macos-arm64.tar.gz"
         );
     }
 
@@ -463,44 +463,44 @@ mod tests {
     #[test]
     fn ubuntu_22_falls_back_to_22_04_asset() {
         let candidates = linux_asset_candidates("amd64", Some("ubuntu-22.04"));
-        assert_eq!(candidates[0], "glab-tui-linux-amd64-ubuntu-22.04.tar.gz");
-        assert!(candidates.contains(&"glab-tui-linux-amd64-musl.tar.gz".to_string()));
+        assert_eq!(candidates[0], "forge-linux-amd64-ubuntu-22.04.tar.gz");
+        assert!(candidates.contains(&"forge-linux-amd64-musl.tar.gz".to_string()));
     }
 
     #[test]
     fn ubuntu_24_prefers_24_04_asset() {
         let candidates = linux_asset_candidates("amd64", Some("ubuntu-24.04"));
-        assert_eq!(candidates[0], "glab-tui-linux-amd64-ubuntu-24.04.tar.gz");
-        assert_eq!(candidates[1], "glab-tui-linux-amd64-ubuntu-22.04.tar.gz");
-        assert_eq!(candidates[2], "glab-tui-linux-amd64-musl.tar.gz");
+        assert_eq!(candidates[0], "forge-linux-amd64-ubuntu-24.04.tar.gz");
+        assert_eq!(candidates[1], "forge-linux-amd64-ubuntu-22.04.tar.gz");
+        assert_eq!(candidates[2], "forge-linux-amd64-musl.tar.gz");
     }
 
     #[test]
     fn future_ubuntu_prefers_local_then_walks_down() {
         let candidates = linux_asset_candidates("amd64", Some("ubuntu-26.04"));
-        assert_eq!(candidates[0], "glab-tui-linux-amd64-ubuntu-26.04.tar.gz");
-        assert_eq!(candidates[1], "glab-tui-linux-amd64-ubuntu-24.04.tar.gz");
-        assert_eq!(candidates[2], "glab-tui-linux-amd64-ubuntu-22.04.tar.gz");
-        assert_eq!(candidates[3], "glab-tui-linux-amd64-musl.tar.gz");
+        assert_eq!(candidates[0], "forge-linux-amd64-ubuntu-26.04.tar.gz");
+        assert_eq!(candidates[1], "forge-linux-amd64-ubuntu-24.04.tar.gz");
+        assert_eq!(candidates[2], "forge-linux-amd64-ubuntu-22.04.tar.gz");
+        assert_eq!(candidates[3], "forge-linux-amd64-musl.tar.gz");
     }
 
     #[test]
     fn unknown_distro_falls_back_to_22_04() {
         let candidates = linux_asset_candidates("arm64", Some("fedora-39"));
-        assert_eq!(candidates[0], "glab-tui-linux-arm64-ubuntu-22.04.tar.gz");
-        assert_eq!(candidates[1], "glab-tui-linux-arm64-ubuntu-24.04.tar.gz");
-        assert_eq!(candidates[2], "glab-tui-linux-arm64-musl.tar.gz");
+        assert_eq!(candidates[0], "forge-linux-arm64-ubuntu-22.04.tar.gz");
+        assert_eq!(candidates[1], "forge-linux-arm64-ubuntu-24.04.tar.gz");
+        assert_eq!(candidates[2], "forge-linux-arm64-musl.tar.gz");
     }
 
     #[test]
     fn macos_and_windows_keep_legacy_names() {
         assert_eq!(
             asset_candidates("macos", "arm64"),
-            vec!["glab-tui-macos-arm64.tar.gz".to_string()]
+            vec!["forge-macos-arm64.tar.gz".to_string()]
         );
         assert_eq!(
             asset_candidates("windows", "amd64"),
-            vec!["glab-tui-windows-amd64.zip".to_string()]
+            vec!["forge-windows-amd64.zip".to_string()]
         );
     }
 

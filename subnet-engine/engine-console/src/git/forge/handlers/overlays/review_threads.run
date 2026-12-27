@@ -154,6 +154,6 @@ fn review_thread_actions_selector(
             mr_iid,
         ))
     };
-    Some(selector.ok_or("Review summaries cannot be replied to, edited or deleted from glab-tui."))
+    Some(selector.ok_or("Review summaries cannot be replied to, edited or deleted from forge."))
 }
 code end

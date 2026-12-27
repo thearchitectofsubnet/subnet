@@ -8,7 +8,7 @@ paragraph end
 code start
 file: private_fs.rs
 //! Owner-only counterparts of `std::fs::create_dir_all` and `std::fs::write`
-//! for the files glab-tui keeps on disk. Cached issues, MRs, labels and member
+//! for the files forge keeps on disk. Cached issues, MRs, labels and member
 //! lists, and config files holding custom shell-command bindings, can carry
 //! private repository data, so they must not inherit a permissive umask.
 //! Outside Unix these are the plain `std::fs` calls.
@@ -23,7 +23,7 @@ const PRIVATE_FILE_MODE: u32 = 0o600;
 
 /// Creates `path` and any missing parents with mode `0700`. Directories that
 /// already exist keep their mode: they may be user-chosen, such as the parent
-/// of a `GLAB_TUI_CONFIG` file. Use `create_owned_dir` for glab-tui's own.
+/// of a `FORGE_CONFIG` file. Use `create_owned_dir` for forge's own.
 pub fn create_dir_all(path: &Path) -> io::Result<()> {
     #[cfg(unix)]
     {
@@ -39,7 +39,7 @@ pub fn create_dir_all(path: &Path) -> io::Result<()> {
     }
 }
 
-/// Creates a directory glab-tui owns outright with mode `0700`, and tightens
+/// Creates a directory forge owns outright with mode `0700`, and tightens
 /// one an older version left at `0755`: through it, other accounts could read
 /// every file inside that was written before files were made owner-only.
 pub fn create_owned_dir(path: &Path) -> io::Result<()> {
@@ -82,7 +82,7 @@ fn open_truncated(path: &Path) -> io::Result<std::fs::File> {
 /// Writes `contents` to a `0600` file beside `path` and renames it over
 /// `path`, so neither a reader nor an interrupted write can leave `path`
 /// holding part of the contents. The temporary file's name carries the
-/// process id: two glab-tui processes saving the same file must not write
+/// process id: two forge processes saving the same file must not write
 /// into one temporary file. `TEMP_FILE_SUFFIX` ends it.
 pub fn write_atomic(path: &Path, contents: impl AsRef<[u8]>) -> io::Result<()> {
     let mut temp_name = path.file_name().unwrap_or_default().to_os_string();

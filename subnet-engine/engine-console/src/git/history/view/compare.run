@@ -215,7 +215,7 @@ impl<'a> CompareView<'a> {
     }
 
     pub fn refresh(&self) {
-        // No-op for now, git_tui auto-refresh fires on file system changes,
+        // No-op for now, git_history auto-refresh fires on file system changes,
         // and the compare view is bound to two specific commit SHAs that
         // can't change underneath us. If we later support comparing a
         // commit to HEAD, refresh would re-load the diff.

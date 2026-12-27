@@ -251,13 +251,13 @@ impl Repository {
                     vec![]
                 };
 
-                // Tests pin `GIT_TUI_FAKE_NOW` to a fixed RFC3339 instant
+                // Tests pin `GIT_HISTORY_FAKE_NOW` to a fixed RFC3339 instant
                 // so snapshot baselines containing the Uncommitted node
                 // (which prints today's date next to the synthetic commit
                 // hash) stay byte-for-byte reproducible across runs. In
                 // any normal launch the env var is unset and we fall
                 // back to real wall-clock time.
-                let now = std::env::var("GIT_TUI_FAKE_NOW")
+                let now = std::env::var("GIT_HISTORY_FAKE_NOW")
                     .ok()
                     .and_then(|s| chrono::DateTime::parse_from_rfc3339(&s).ok())
                     .unwrap_or_else(|| chrono::Local::now().fixed_offset());
@@ -334,7 +334,7 @@ impl Repository {
                 } else {
                     vec![]
                 };
-                let now = std::env::var("GIT_TUI_FAKE_NOW")
+                let now = std::env::var("GIT_HISTORY_FAKE_NOW")
                     .ok()
                     .and_then(|s| chrono::DateTime::parse_from_rfc3339(&s).ok())
                     .unwrap_or_else(|| chrono::Local::now().fixed_offset());
@@ -558,11 +558,11 @@ fn check_git_repository(path: &Path) -> Result<()> {
 /// `path`. Returns `Some(root)` when `path` is *anywhere* inside a git
 /// tree, the root itself OR any sub-directory, and `None` otherwise.
 ///
-/// This is the entry point git_tui uses to anchor its whole UI at the
-/// repo root: running `git_tui` from `~/proj/src/sub/` resolves to
+/// This is the entry point git_history uses to anchor its whole UI at the
+/// repo root: running `git_history` from `~/proj/src/sub/` resolves to
 /// `~/proj/` and we `cd` there before loading. The dir-input overlay
 /// uses the same resolver so users can type any path inside a repo and
-/// git_tui rebases to the root.
+/// git_history rebases to the root.
 ///
 /// Combines `--is-bare-repository` and `--show-toplevel` into a single
 /// `git rev-parse` invocation, `git` prints one result per flag on its
@@ -672,7 +672,7 @@ fn load_all_summaries(
     // execution permission, fall back to an empty Vec with a logged
     // warning instead of panicking. The user sees an empty commit
     // list (caller treats this as "empty repo") with a clear
-    // diagnostic in `~/.config/git_tui/logs/`.
+    // diagnostic in `~/.config/git-history/logs/`.
     let mut process = match cmd.spawn() {
         Ok(p) => p,
         Err(e) => {
@@ -707,7 +707,7 @@ fn load_all_summaries(
             Some(summary) => summaries.push(summary),
             None => {
                 eprintln!(
-                    "git-tui: skipping malformed commit record (expected 6 fields, got {})",
+                    "git-history: skipping malformed commit record (expected 6 fields, got {})",
                     s.split('\x1f').count()
                 );
             }
@@ -903,7 +903,7 @@ fn load_all_stash_summaries(path: &Path) -> Vec<CommitSummary> {
             Some(summary) => summaries.push(summary),
             None => {
                 eprintln!(
-                    "git-tui: skipping malformed stash record (expected 6 fields, got {})",
+                    "git-history: skipping malformed stash record (expected 6 fields, got {})",
                     s.split('\x1f').count()
                 );
             }
@@ -1152,7 +1152,7 @@ pub(crate) fn load_refs(path: &Path) -> (RefMap, Head) {
         let parts: Vec<&str> = line.split(' ').collect();
         if parts.len() != 2 {
             eprintln!(
-                "git-tui: skipping malformed ref line (expected 2 fields, got {})",
+                "git-history: skipping malformed ref line (expected 2 fields, got {})",
                 parts.len()
             );
             continue;
@@ -1213,7 +1213,7 @@ pub(crate) fn load_stashes_as_refs(path: &Path) -> RefMap {
         let parts: Vec<&str> = line.split('\x1f').collect();
         if parts.len() != 3 {
             eprintln!(
-                "git-tui: skipping malformed stash ref line (expected 3 fields, got {})",
+                "git-history: skipping malformed stash ref line (expected 3 fields, got {})",
                 parts.len()
             );
             continue;

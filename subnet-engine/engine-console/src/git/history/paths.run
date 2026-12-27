@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/git/history/paths.rs lives here as .run only (o
 paragraph end
 code start
 file: paths.rs
-//! Where git_tui keeps its files, resolved the same way everywhere.
+//! Where git_history keeps its files, resolved the same way everywhere.
 //!
 //! Linux and macOS: `$XDG_*_HOME`, otherwise `~/.config` and `~/.cache`
 //! (macOS too, to keep existing installs where they are).
@@ -42,12 +42,12 @@ pub fn home_dir() -> Option<PathBuf> {
     var_dir("HOME").or_else(dirs::home_dir)
 }
 
-/// Base directory of the configuration files (git-tui adds its own folder).
+/// Base directory of the configuration files (git-history adds its own folder).
 pub fn config_base() -> Option<PathBuf> {
     base("XDG_CONFIG_HOME", ".config", dirs::config_dir)
 }
 
-/// Base directory of the caches (git-tui adds its own folder).
+/// Base directory of the caches (git-history adds its own folder).
 pub fn cache_base() -> Option<PathBuf> {
     base("XDG_CACHE_HOME", ".cache", dirs::cache_dir)
 }
@@ -68,11 +68,11 @@ mod tests {
 
     #[test]
     fn an_empty_variable_counts_as_unset() {
-        env::set_var("GIT_TUI_TEST_EMPTY_DIR", "");
-        assert_eq!(var_dir("GIT_TUI_TEST_EMPTY_DIR"), None);
-        env::set_var("GIT_TUI_TEST_EMPTY_DIR", "/x");
-        assert_eq!(var_dir("GIT_TUI_TEST_EMPTY_DIR"), Some(PathBuf::from("/x")));
-        env::remove_var("GIT_TUI_TEST_EMPTY_DIR");
+        env::set_var("GIT_HISTORY_TEST_EMPTY_DIR", "");
+        assert_eq!(var_dir("GIT_HISTORY_TEST_EMPTY_DIR"), None);
+        env::set_var("GIT_HISTORY_TEST_EMPTY_DIR", "/x");
+        assert_eq!(var_dir("GIT_HISTORY_TEST_EMPTY_DIR"), Some(PathBuf::from("/x")));
+        env::remove_var("GIT_HISTORY_TEST_EMPTY_DIR");
     }
 
     #[test]
@@ -86,12 +86,12 @@ mod tests {
 
     #[test]
     fn the_xdg_variable_wins() {
-        env::set_var("GIT_TUI_TEST_XDG", "/xdg");
+        env::set_var("GIT_HISTORY_TEST_XDG", "/xdg");
         assert_eq!(
-            base("GIT_TUI_TEST_XDG", ".cfg", || None),
+            base("GIT_HISTORY_TEST_XDG", ".cfg", || None),
             Some(PathBuf::from("/xdg"))
         );
-        env::remove_var("GIT_TUI_TEST_XDG");
+        env::remove_var("GIT_HISTORY_TEST_XDG");
     }
 }
 code end

@@ -258,7 +258,7 @@ pub enum Event {
 pub enum CommandOutcome {
     /// It changed data on the forge that the tab or the open diff shows.
     Mutated,
-    /// It changed nothing glab-tui lists, such as opening a page in the
+    /// It changed nothing forge lists, such as opening a page in the
     /// browser.
     ReadOnly,
 }

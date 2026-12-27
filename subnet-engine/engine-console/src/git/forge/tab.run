@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/git/forge/tab.rs lives here as .run only (owner
 paragraph end
 code start
 file: tab.rs
-//! `Tab`, the tabs glab-tui shows: their names, titles, column lists and
+//! `Tab`, the tabs forge shows: their names, titles, column lists and
 //! what listing each one needs. It holds no state.
 
 use crate::git::forge::backend::{BackendKind, Capabilities};

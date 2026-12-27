@@ -62,7 +62,7 @@ fn ss(kb: &KeyBinds, scope: &[&str], action_name: &str, action: &'static str) ->
 
 /// Build a Shortcut with a fixed key string, for symbolic keys
 /// (`Esc`, `↑↓`, `Enter`, etc.) and for terminal-level shortcuts
-/// (`Ctrl+Shift+C` copy/paste) that aren't bound through git_tui.
+/// (`Ctrl+Shift+C` copy/paste) that aren't bound through git_history.
 fn lit(key: &str, action: &'static str) -> Shortcut {
     Shortcut {
         key: key.to_string(),
@@ -531,7 +531,7 @@ fn sections(kb: &KeyBinds) -> Vec<HelpSection> {
             title: "General",
             intro: Some("Available from anywhere in the app."),
             shortcuts: vec![
-                sg(kb, UserEvent::Quit, "Quit git-tui"),
+                sg(kb, UserEvent::Quit, "Quit git-history"),
                 sg(kb, UserEvent::ForceQuit, "Force quit (always works)"),
                 sg(kb, UserEvent::HelpToggle, "Toggle this help"),
                 sg(kb, UserEvent::Config, "Open configuration"),
@@ -577,7 +577,7 @@ fn sections(kb: &KeyBinds) -> Vec<HelpSection> {
         },
         HelpSection {
             title: "Commit List",
-            intro: Some("The main view, `git-tui`'s home screen."),
+            intro: Some("The main view, `git-history`'s home screen."),
             shortcuts: vec![
                 lit("Search", ""),
                 sg(kb, UserEvent::Search, "Start a search"),
@@ -666,7 +666,7 @@ fn sections(kb: &KeyBinds) -> Vec<HelpSection> {
                 lit("exit", "Close the shell and go back to the graph"),
                 lit("Shift+PgUp / PgDn", "Scroll the history"),
                 lit("", ""),
-                lit("A `cd` to another git repository switches git-tui to it when you go back.", ""),
+                lit("A `cd` to another git repository switches git-history to it when you go back.", ""),
             ],
         },
         HelpSection {

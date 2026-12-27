@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/git/history/why.rs lives here as .run only (own
 paragraph end
 code start
 file: why.rs
-//! `git_tui --why`: the closing card of the promo film, replayed in the
+//! `git_history --why`: the closing card of the promo film, replayed in the
 //! terminal. "Say oui" with its orange underline drawn left to right,
 //! then the three reasons ticked one by one.
 //!

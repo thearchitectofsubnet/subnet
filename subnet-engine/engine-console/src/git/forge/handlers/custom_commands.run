@@ -210,7 +210,7 @@ fn run_all(
             if handoff == Handoff::Terminal {
                 // The TUI is off screen while a terminal run works; a command
                 // that prints nothing would otherwise leave a blank screen.
-                eprintln!("glab-tui: running \"{}\": {rendered}", command.label());
+                eprintln!("forge: running \"{}\": {rendered}", command.label());
             }
             let mut process = shell_process(&rendered);
             process.envs(values.environment());
@@ -1306,14 +1306,14 @@ mod tests {
         assert_eq!(
             values
                 .environment()
-                .find(|(name, _)| name == "GLAB_TUI_JOB_NAME"),
-            Some(("GLAB_TUI_JOB_NAME".to_string(), "rspec: [3.2, pg]"))
+                .find(|(name, _)| name == "FORGE_JOB_NAME"),
+            Some(("FORGE_JOB_NAME".to_string(), "rspec: [3.2, pg]"))
         );
         assert_eq!(
             render("{{.JobName}}", &values),
             Err(
                 "{{.JobName}} contains ' ', which the shell would interpret; \
-                 use \"$GLAB_TUI_JOB_NAME\" in the command instead"
+                 use \"$FORGE_JOB_NAME\" in the command instead"
                     .to_string()
             )
         );

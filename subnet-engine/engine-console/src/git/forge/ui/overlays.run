@@ -1745,13 +1745,13 @@ command = "true"
     }
 
     /// Compares against `src/ui/snapshots/<name>.txt`. Set
-    /// `GLAB_TUI_UPDATE_SNAPSHOTS=1` to rewrite the file after an intended
+    /// `FORGE_UPDATE_SNAPSHOTS=1` to rewrite the file after an intended
     /// layout change.
     fn assert_snapshot(name: &str, actual: &str) {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("src/ui/snapshots")
             .join(format!("{name}.txt"));
-        if std::env::var_os("GLAB_TUI_UPDATE_SNAPSHOTS").is_some() {
+        if std::env::var_os("FORGE_UPDATE_SNAPSHOTS").is_some() {
             std::fs::write(&path, actual).unwrap();
             return;
         }
@@ -1760,7 +1760,7 @@ command = "true"
             .replace("\r\n", "\n");
         assert_eq!(
             actual, expected,
-            "{name} changed; rerun with GLAB_TUI_UPDATE_SNAPSHOTS=1 if intended"
+            "{name} changed; rerun with FORGE_UPDATE_SNAPSHOTS=1 if intended"
         );
     }
 

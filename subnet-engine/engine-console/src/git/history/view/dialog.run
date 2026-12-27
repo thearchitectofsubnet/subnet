@@ -2002,7 +2002,7 @@ impl<'a> DialogView<'a> {
                 ]));
                 lines.push(Line::from(""));
                 lines.push(Line::from(Span::styled(
-                    "git-tui can't run or display CI logs locally, the".to_string(),
+                    "git-history can't run or display CI logs locally, the".to_string(),
                     Style::default().fg(fg),
                 )));
                 lines.push(Line::from(Span::styled(

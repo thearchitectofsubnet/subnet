@@ -12,7 +12,7 @@ file: session.rs
 //!
 //! A reader thread feeds everything the shell prints to a terminal emulator
 //! screen. The only thing it takes out of the stream is the invisible marker
-//! the injected scripts print at each prompt, which tells git_tui the shell's
+//! the injected scripts print at each prompt, which tells git_history the shell's
 //! current directory.
 
 use std::io::{self, Read, Write};
@@ -214,7 +214,7 @@ fn open_pty(rows: u16, cols: u16, spec: &LaunchSpec) -> io::Result<Spawned> {
     let mut writer = pair.master.take_writer().map_err(to_io)?;
     let (writer_tx, writer_rx) = mpsc::channel::<Vec<u8>>();
     std::thread::Builder::new()
-        .name("git-tui-shell-writer".into())
+        .name("git-history-shell-writer".into())
         .spawn(move || {
             while let Ok(bytes) = writer_rx.recv() {
                 if writer
@@ -312,7 +312,7 @@ impl ShellSession {
         let scanner = integration.as_ref().map(|i| MarkerScanner::new(i.nonce()));
         let mut child = child;
         std::thread::Builder::new()
-            .name("git-tui-shell-reader".into())
+            .name("git-history-shell-reader".into())
             .spawn(move || {
                 run_reader(ctx, reader, scanner, move || {
                     child.wait().map(|s| s.exit_code() as i32).unwrap_or(-1)

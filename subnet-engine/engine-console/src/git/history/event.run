@@ -747,7 +747,7 @@ pub enum DialogKind {
         target: String,
         is_branch: bool,
     },
-    /// Pull-request commit that git_tui can't read locally, typically
+    /// Pull-request commit that git_history can't read locally, typically
     /// a squash-merged PR whose branch was deleted. Both git fetch
     /// passes (`refs/pull/<n>/head` + direct SHA) failed to bring the
     /// commit in. Offers an "open on GitHub" escape so the user can
@@ -762,7 +762,7 @@ pub enum DialogKind {
         file_path: Option<String>,
     },
     /// Fires when the user activates a row in the Checks tab. No local
-    /// action is possible (git_tui doesn't run CI), so the only sensible
+    /// action is possible (git_history doesn't run CI), so the only sensible
     /// follow-up is to open the run on GitHub. `name` is the check's
     /// display label (e.g. "lint (stable)"), `url` is the `html_url`
     /// returned by `GET .../check-runs`.

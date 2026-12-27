@@ -2295,7 +2295,7 @@ async fn since_review_checkout(project: &str, iid: u64) -> Result<String> {
     local_git::find_checkout(project).await?.ok_or_else(|| {
         anyhow::anyhow!(
             "the diff of MR !{iid} since your last review needs a local clone of \
-             {project}; run glab-tui in a clone of {project} once, then retry"
+             {project}; run forge in a clone of {project} once, then retry"
         )
     })
 }
@@ -2386,7 +2386,7 @@ fn viewer_reviewed_range(
     }
     let Some(reviewed) = reviewed else {
         anyhow::bail!(
-            "your last note or approval predates the {MR_VERSIONS_PER_PAGE} newest versions of the MR, the most glab-tui reads"
+            "your last note or approval predates the {MR_VERSIONS_PER_PAGE} newest versions of the MR, the most forge reads"
         );
     };
     Ok(Some(ReviewedRange {
@@ -3992,7 +3992,7 @@ fn view_subcommand(entity: ViewEntity) -> &'static str {
 
 /// Every listing works in a project. A group lists its milestones (plus
 /// issues, MRs, labels and members, which need no capability): GitLab has no
-/// group endpoint for the other lists glab-tui shows.
+/// group endpoint for the other lists forge shows.
 pub(crate) fn capabilities(scope: &Scope) -> Capabilities {
     match scope {
         Scope::Repository(_) => Capabilities::all(),
@@ -5395,7 +5395,7 @@ mod tests {
             viewer_reviewed_range("test-user", &notes, &mr_versions(MR_VERSIONS)).unwrap_err();
         assert_eq!(
             error.to_string(),
-            "your last note or approval predates the 100 newest versions of the MR, the most glab-tui reads"
+            "your last note or approval predates the 100 newest versions of the MR, the most forge reads"
         );
     }
 

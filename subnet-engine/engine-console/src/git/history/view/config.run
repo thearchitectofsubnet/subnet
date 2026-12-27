@@ -489,7 +489,7 @@ impl<'a> ConfigView<'a> {
             UserEvent::Cancel | UserEvent::Close | UserEvent::Config => {
                 self.tx.send(AppEvent::CloseConfig);
             }
-            // `o` opens the user's `~/.config/git_tui/config.toml` in
+            // `o` opens the user's `~/.config/git-history/config.toml` in
             // `$EDITOR`. When the editor exits, the app reloads its
             // config so the change is live immediately. Re-uses
             // UserEvent::Checkout (the `o` key in the default keymap)
@@ -1357,7 +1357,7 @@ impl<'a> ConfigView<'a> {
         let git_name = &self.ctx.git_user_name;
         let git_email = &self.ctx.git_user_email;
         let descriptions: Vec<String> = vec![
-            "How git-tui renders images.\n\nAuto: auto-detect the best image protocol for your terminal.\nAscii: no images - graph uses Unicode box-drawing, avatars are disabled.\nKitty: Kitty graphics protocol.\niTerm2: iTerm2 inline images.\nKitty Unicode: Kitty via Unicode placeholders (for tmux).\nSixel: Sixel graphics format.".into(),
+            "How git-history renders images.\n\nAuto: auto-detect the best image protocol for your terminal.\nAscii: no images - graph uses Unicode box-drawing, avatars are disabled.\nKitty: Kitty graphics protocol.\niTerm2: iTerm2 inline images.\nKitty Unicode: Kitty via Unicode placeholders (for tmux).\nSixel: Sixel graphics format.".into(),
             {
                 let base = "Toggle the commit-graph image column.\n\nDisabling it skips all image rendering for near-instant scrolling on huge repos.";
                 if self.ctx.graph_huge_repo_warning {
@@ -1375,7 +1375,7 @@ impl<'a> ConfigView<'a> {
             conflict_view_description(self.ui_config.common.conflict_view),
             rebase_view_description(self.ui_config.common.rebase_view),
             "How commits are ordered in the list.\n\nChrono shows commits in date order (newest first). Topo (topological) walks parents before children, branches stay grouped, like `git log --topo-order`.".into(),
-            "Which commit is focused when git-tui starts.\n\nLatest selects the newest commit at the top of the list. HEAD selects whatever commit HEAD points to.\n\nWill update at next launch of git-tui.".into(),
+            "Which commit is focused when git-history starts.\n\nLatest selects the newest commit at the top of the list. HEAD selects whatever commit HEAD points to.\n\nWill update at next launch of git-history.".into(),
             "Enable mouse support for clicking and scrolling.".into(),
             "What Ctrl + drag selects and copies, in any view.\n\nClassic: everything under the drag, like a terminal does, frames and the panel next door included.\nSmart: only the text of the panel the drag started in, never its frame or the panels around it.\n\nA drag that does not start inside a framed panel selects like Classic. Needs the mouse On.".into(),
             "Date and time display format for commits in the list and detail views.".into(),
@@ -1388,7 +1388,7 @@ impl<'a> ConfigView<'a> {
                 git_email
             ),
             format!(
-                "Override the branch name used by git-tui when initializing a new git repository.\n\nCurrent git config: '{}'",
+                "Override the branch name used by git-history when initializing a new git repository.\n\nCurrent git config: '{}'",
                 self.ctx.git_default_branch
             ),
             github_auth_description(&self.github_auth_state, self.github_auth_pending),

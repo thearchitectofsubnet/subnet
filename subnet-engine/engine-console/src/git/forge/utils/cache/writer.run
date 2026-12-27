@@ -41,7 +41,7 @@ static QUEUE: Mutex<Queue> = Mutex::new(Queue {
 static QUEUE_CHANGED: Condvar = Condvar::new();
 static IS_WRITER_RUNNING: LazyLock<bool> = LazyLock::new(|| {
     std::thread::Builder::new()
-        .name("glab-tui-cache-writer".to_string())
+        .name("forge-cache-writer".to_string())
         .spawn(write_queued_saves)
         .is_ok()
 });

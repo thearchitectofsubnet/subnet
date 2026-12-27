@@ -9,8 +9,8 @@ code start
 file: markers.rs
 //! Detection of the invisible markers that the injected shell scripts emit.
 
-/// A marker is `ESC ] 7777 ; git_tui ; <nonce> ; <payload> BEL`.
-pub(crate) const MARKER_PREFIX: &[u8] = b"\x1b]7777;git-tui;";
+/// A marker is `ESC ] 7777 ; git_history ; <nonce> ; <payload> BEL`.
+pub(crate) const MARKER_PREFIX: &[u8] = b"\x1b]7777;git-history;";
 
 /// A candidate that grows past this many bytes without a BEL is plain output.
 const MAX_CANDIDATE: usize = 4096;
@@ -115,7 +115,7 @@ mod tests {
     use super::*;
 
     fn m(payload: &str) -> Vec<u8> {
-        format!("\x1b]7777;git-tui;n0nc3;{payload}\x07").into_bytes()
+        format!("\x1b]7777;git-history;n0nc3;{payload}\x07").into_bytes()
     }
 
     #[test]
@@ -174,7 +174,7 @@ mod tests {
     fn foreign_nonce_and_other_osc_pass_through() {
         let input = [
             b"\x1b]7;file://h/x\x07".to_vec(),
-            "\x1b]7777;git-tui;other;S\x07".as_bytes().to_vec(),
+            "\x1b]7777;git-history;other;S\x07".as_bytes().to_vec(),
         ]
         .concat();
         assert_eq!(

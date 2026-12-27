@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/git/forge/keymap.rs lives here as .run only (ow
 paragraph end
 code start
 file: keymap.rs
-//! The action registry: every key glab-tui handles in a list view, the diff
+//! The action registry: every key forge handles in a list view, the diff
 //! view, a selector or a confirmation dialog is one [`Action`] row here, with
 //! the context it acts in, its config name, its default keys, its help label
 //! and whether it destroys something. Handlers, the help modal and the
@@ -526,7 +526,7 @@ impl From<RawTables> for Keymap {
                 _ => {
                     keymap.report(
                         table_entry,
-                        "not a keybinding table glab-tui knows, ignored",
+                        "not a keybinding table forge knows, ignored",
                     );
                     continue;
                 }
@@ -536,7 +536,7 @@ impl From<RawTables> for Keymap {
                 let Some(action) = Action::ALL.iter().copied().find(|action| {
                     action.spec().context.table() == table_name && action.spec().field == field
                 }) else {
-                    keymap.report(entry, "not an action glab-tui knows, ignored");
+                    keymap.report(entry, "not an action forge knows, ignored");
                     continue;
                 };
                 let keys = match value.try_into::<BindingValue>() {
@@ -553,7 +553,7 @@ impl From<RawTables> for Keymap {
                 {
                     keymap.report(
                         entry,
-                        &format!("{unreadable:?} is not a key glab-tui can read, kept the default"),
+                        &format!("{unreadable:?} is not a key forge can read, kept the default"),
                     );
                     continue;
                 }
@@ -745,15 +745,15 @@ mod tests {
             [
                 problem(
                     "keybindings.issues.not_an_action",
-                    "not an action glab-tui knows, ignored"
+                    "not an action forge knows, ignored"
                 ),
                 problem(
                     "keybindings.nope",
-                    "not a keybinding table glab-tui knows, ignored"
+                    "not a keybinding table forge knows, ignored"
                 ),
                 problem(
                     "keybindings.quit",
-                    "not a keybinding table glab-tui knows, ignored"
+                    "not a keybinding table forge knows, ignored"
                 ),
             ]
         );
@@ -798,11 +798,11 @@ mod tests {
             [
                 problem(
                     "keybindings.dialog.cancel",
-                    "\"esc\" is not a key glab-tui can read, kept the default"
+                    "\"esc\" is not a key forge can read, kept the default"
                 ),
                 problem(
                     "keybindings.list.next_row",
-                    "\"down\" is not a key glab-tui can read, kept the default"
+                    "\"down\" is not a key forge can read, kept the default"
                 ),
             ]
         );

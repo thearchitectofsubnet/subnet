@@ -38,7 +38,7 @@ const MIGRATIONS: [Migration; SCHEMA_VERSION as usize] = [split_prefs_from_data]
 
 /// Pipelines whose jobs the cache keeps. Jobs of every highlighted MR's head
 /// pipeline and of every child pipeline opened land here between two pipeline
-/// listings, which alone would let the map grow for as long as glab-tui runs.
+/// listings, which alone would let the map grow for as long as forge runs.
 pub const MAX_CACHED_PIPELINE_JOBS: usize = 100;
 
 #[derive(Default, Clone)]
@@ -150,7 +150,7 @@ impl ProjectCache {
 
     /// Reads a cache file of any schema version. Unreadable sections come
     /// back empty instead of failing the whole file: prefs field by field,
-    /// data as one, and the data of a file written by a newer glab-tui, whose
+    /// data as one, and the data of a file written by a newer forge, whose
     /// fields may mean something else, is not read at all.
     pub fn from_json(content: &str) -> Self {
         let Ok(Value::Object(mut file)) = serde_json::from_str(content) else {

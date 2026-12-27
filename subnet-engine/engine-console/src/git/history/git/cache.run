@@ -267,7 +267,7 @@ static WRITER_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// Streamable writer. Writes into a temp file private to this writer,
 /// then `finish()` flushes and atomically renames it over the cache.
-/// Concurrent writers (two git_tui windows, a bg respawn while the
+/// Concurrent writers (two git_history windows, a bg respawn while the
 /// previous walk still writes) therefore never share a file: each
 /// produces a complete cache and the last rename wins. A writer dropped
 /// without `finish()` deletes its temp file.
@@ -346,7 +346,7 @@ impl Drop for StreamWriter {
 }
 
 fn cache_root() -> Option<PathBuf> {
-    Some(crate::git::history::paths::cache_base()?.join("git-tui"))
+    Some(crate::git::history::paths::cache_base()?.join("git-history"))
 }
 
 /// 64-bit FxHash that identifies a repo for cache purposes.
@@ -472,7 +472,7 @@ mod tests {
     }
 
     fn temp_dir(tag: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("git-tui-cache-{tag}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("git-history-cache-{tag}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
@@ -541,7 +541,7 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
     }
 
-    /// Two writers aimed at the same cache file (two git_tui windows on
+    /// Two writers aimed at the same cache file (two git_history windows on
     /// one repo, or a bg respawn while the previous walk still writes)
     /// must each produce a complete file: whichever lands last wins, and
     /// the result decodes end to end.

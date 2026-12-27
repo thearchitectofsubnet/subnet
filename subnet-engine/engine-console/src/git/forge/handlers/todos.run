@@ -211,7 +211,7 @@ fn jump_to_target(
 ) -> bool {
     let Some(target) = todo.target() else {
         app.show_error(format!(
-            "{} {}s have no view in glab-tui.",
+            "{} {}s have no view in forge.",
             todo.target_type,
             app.kind().term("todo").to_lowercase(),
         ));

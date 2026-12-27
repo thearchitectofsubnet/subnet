@@ -195,7 +195,7 @@ pub fn add_recent_groups(groups: &[String]) {
 
 pub fn get_cache_dir() -> PathBuf {
     let home = crate::git::forge::config::home_dir();
-    home.join(".cache").join("glab-tui")
+    home.join(".cache").join("forge")
 }
 
 pub fn cache_file_name(project_context: &str) -> String {
@@ -224,7 +224,7 @@ pub struct CleanCacheResult {
 }
 
 /// How old a temporary file must be before `clean_cache` takes it for one an
-/// interrupted write left behind, not one a running glab-tui is about to
+/// interrupted write left behind, not one a running forge is about to
 /// rename over its cache file.
 const LEFTOVER_TEMP_FILE_AGE: std::time::Duration = std::time::Duration::from_secs(60);
 
@@ -277,7 +277,7 @@ pub fn clean_cache(dry_run: bool) -> CleanCacheResult {
     if let Ok(entries) = fs::read_dir(&cache_dir) {
         for entry in entries.flatten() {
             let file_name = entry.file_name().to_string_lossy().to_string();
-            // Skip special files and anything glab-tui did not write. A
+            // Skip special files and anything forge did not write. A
             // temporary file old enough to be left over from an interrupted
             // write is never a valid cache file, so it is removed below.
             let is_cache_file = file_name.ends_with(".json");
@@ -357,7 +357,7 @@ pub fn get_sibling_repos(current_dir: &str) -> Vec<String> {
 }
 
 pub fn get_repos_dir() -> PathBuf {
-    if let Ok(dir) = std::env::var("GLAB_TUI_REPOS_DIR") {
+    if let Ok(dir) = std::env::var("FORGE_REPOS_DIR") {
         PathBuf::from(dir)
     } else {
         std::env::current_dir()
@@ -368,10 +368,10 @@ pub fn get_repos_dir() -> PathBuf {
 }
 
 /// Returns the Switch Repository overlay's row list. Driven entirely by
-/// `recent_repos.json` (every checkout glab-tui has ever been opened in):
+/// `recent_repos.json` (every checkout forge has ever been opened in):
 /// each entry pairs the basename the user sees with the absolute path the
 /// submit handler needs for `set_current_dir`. No on-disk directory scan —
-/// the list is independent of where glab-tui is currently running, and
+/// the list is independent of where forge is currently running, and
 /// only contains repos the user has actually used.
 pub fn get_switchable_repos() -> Vec<RepoEntry> {
     let mut entries: Vec<RepoEntry> = Vec::new();
@@ -467,12 +467,12 @@ mod tests {
         let path_str = temp_dir.path().to_str().unwrap().to_string();
 
         unsafe {
-            std::env::set_var("GLAB_TUI_REPOS_DIR", &path_str);
+            std::env::set_var("FORGE_REPOS_DIR", &path_str);
         }
         let repos_dir = get_repos_dir();
         assert_eq!(repos_dir, temp_dir.path().to_path_buf());
         unsafe {
-            std::env::remove_var("GLAB_TUI_REPOS_DIR");
+            std::env::remove_var("FORGE_REPOS_DIR");
         }
     }
 

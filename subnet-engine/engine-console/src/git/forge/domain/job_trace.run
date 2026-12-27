@@ -44,7 +44,7 @@ file: job_trace.rs
 //!
 //! [`trace_line_content`]: crate::git::forge::utils::format::trace_line_content
 
-/// Most bytes of one job log glab-tui reads. A longer log is cut there and
+/// Most bytes of one job log forge reads. A longer log is cut there and
 /// marked truncated rather than buffered whole.
 pub const JOB_TRACE_MAX_BYTES: usize = 16 * 1024 * 1024;
 

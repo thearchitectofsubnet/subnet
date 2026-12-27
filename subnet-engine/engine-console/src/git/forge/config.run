@@ -30,8 +30,8 @@ use std::time::Duration;
 #[cfg(test)]
 pub(crate) static TEST_ENV_MUTEX: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
-/// RAII guard that points every location variable glab-tui reads (`HOME`,
-/// `USERPROFILE`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, `GLAB_TUI_CONFIG`) at a
+/// RAII guard that points every location variable forge reads (`HOME`,
+/// `USERPROFILE`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, `FORGE_CONFIG`) at a
 /// test-owned tempdir for the duration of a scope. `XDG_CONFIG_HOME` wins over
 /// `HOME` for the config file, so redirecting `HOME` alone lets a test that
 /// saves the config overwrite the user's real `config.toml`. On drop
@@ -57,7 +57,7 @@ impl EnvGuard {
                 "XDG_CACHE_HOME",
                 Some(new_home.join(".cache").to_string_lossy().into_owned()),
             ),
-            ("GLAB_TUI_CONFIG", None),
+            ("FORGE_CONFIG", None),
         ];
         let previous = values
             .iter()
@@ -762,8 +762,8 @@ fn repo_local_config_paths() -> Vec<PathBuf> {
     find_git_root()
         .map(|root| {
             [
-                root.join(".glab-tui").join("config.toml"),
-                root.join(".config").join("glab-tui").join("config.toml"),
+                root.join(".forge").join("config.toml"),
+                root.join(".config").join("forge").join("config.toml"),
             ]
             .into_iter()
             .filter(|path| {
@@ -888,10 +888,10 @@ fn config_dir() -> PathBuf {
     user_chosen_config_dir().unwrap_or_else(default_config_dir)
 }
 
-/// The parent of a `GLAB_TUI_CONFIG` file: a directory the user picked, whose
-/// mode glab-tui must not change.
+/// The parent of a `FORGE_CONFIG` file: a directory the user picked, whose
+/// mode forge must not change.
 fn user_chosen_config_dir() -> Option<PathBuf> {
-    let mut dir = PathBuf::from(std::env::var("GLAB_TUI_CONFIG").ok()?);
+    let mut dir = PathBuf::from(std::env::var("FORGE_CONFIG").ok()?);
     dir.pop();
     Some(dir)
 }
@@ -900,7 +900,7 @@ fn default_config_dir() -> PathBuf {
     let xdg_config = std::env::var("XDG_CONFIG_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|_| home_dir().join(".config"));
-    xdg_config.join("glab-tui")
+    xdg_config.join("forge")
 }
 
 impl Default for Theme {
@@ -1283,7 +1283,7 @@ impl Config {
     }
 
     fn generate_default_toml() -> String {
-        r##"# glab-tui configuration
+        r##"# forge configuration
 # See https://github.com/rcieri/glab-tui for documentation
 
 # Tab to open on launch. Valid values: dashboard, issues, mrs, pr, pipelines, runners,
@@ -1405,7 +1405,7 @@ issue_idle_days = 14
 #   branches:  RepoName RepoPath BranchName CommitSha
 #   universal: RepoName RepoPath
 #   diff:      mrs arguments + FilePath LineNumber (the line under the diff cursor)
-# Each is also exported as GLAB_TUI_<NAME>, e.g. GLAB_TUI_PR_NUMBER.
+# Each is also exported as FORGE_<NAME>, e.g. FORGE_PR_NUMBER.
 # [[custom_keybindings.mrs]]
 # key = "w"
 # name = "worktree in a tmux window"
@@ -1517,7 +1517,7 @@ impl Config {
         let target_path = match target {
             SaveMenu::Local => {
                 if let Some(root) = find_git_root() {
-                    let repo_config_dir = root.join(".glab-tui");
+                    let repo_config_dir = root.join(".forge");
                     let _ = private_fs::create_dir_all(&repo_config_dir);
                     repo_config_dir.join("config.toml")
                 } else {
@@ -1998,10 +1998,10 @@ page_size = 250
         let _config = isolate_config();
         let repo = std::env::current_dir().unwrap().join("repo");
         std::fs::create_dir_all(repo.join(".git")).unwrap();
-        std::fs::create_dir(repo.join(".glab-tui")).unwrap();
+        std::fs::create_dir(repo.join(".forge")).unwrap();
         let _cwd = CurrentDirGuard::enter(&repo);
         private_fs::write(
-            &repo.join(".glab-tui").join("config.toml"),
+            &repo.join(".forge").join("config.toml"),
             "page_size = 77\ndisabled_tabs = [\"Runners\", \"Releases\"]\n[issues]\ngroup_by_column = \"State\"\n",
         )
         .unwrap();
@@ -2054,7 +2054,7 @@ page_size = 250
         Config::load();
         Config::default().save_layout(SaveMenu::Global).unwrap();
 
-        let config_dir = config.path().join(".config").join("glab-tui");
+        let config_dir = config.path().join(".config").join("forge");
         assert_eq!(mode_of(&config_dir), 0o700);
         assert_eq!(mode_of(&config_dir.join("config.toml")), 0o600);
     }
@@ -2065,7 +2065,7 @@ page_size = 250
         use crate::git::forge::utils::private_fs::mode_of;
         use std::os::unix::fs::PermissionsExt;
         let config = isolate_config();
-        let config_dir = config.path().join(".config").join("glab-tui");
+        let config_dir = config.path().join(".config").join("forge");
         std::fs::create_dir_all(&config_dir).unwrap();
         std::fs::set_permissions(&config_dir, std::fs::Permissions::from_mode(0o755)).unwrap();
 
@@ -2076,14 +2076,14 @@ page_size = 250
 
     #[cfg(unix)]
     #[test]
-    fn glab_tui_config_parent_keeps_its_mode() {
+    fn forge_config_parent_keeps_its_mode() {
         use crate::git::forge::utils::private_fs::mode_of;
         use std::os::unix::fs::PermissionsExt;
         let config = isolate_config();
         let chosen = config.path().join("dotfiles");
         std::fs::create_dir_all(&chosen).unwrap();
         std::fs::set_permissions(&chosen, std::fs::Permissions::from_mode(0o755)).unwrap();
-        unsafe { std::env::set_var("GLAB_TUI_CONFIG", chosen.join("glab-tui.toml")) };
+        unsafe { std::env::set_var("FORGE_CONFIG", chosen.join("forge.toml")) };
 
         Config::load();
 

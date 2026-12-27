@@ -15668,11 +15668,11 @@ index 123456..789012 100644
             [
                 (
                     "Keybinding: keybindings.issues.foo",
-                    "Failed: not an action glab-tui knows, ignored"
+                    "Failed: not an action forge knows, ignored"
                 ),
                 (
                     "Keybinding: keybindings.quit",
-                    "Failed: not a keybinding table glab-tui knows, ignored"
+                    "Failed: not a keybinding table forge knows, ignored"
                 ),
             ]
         );

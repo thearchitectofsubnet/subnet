@@ -185,7 +185,7 @@ impl CiMonitor {
         ));
         let worker = shared.clone();
         let _ = std::thread::Builder::new()
-            .name("git-tui-ci-monitor".into())
+            .name("git-history-ci-monitor".into())
             .spawn(move || poll_loop(worker, sender));
         Self { shared }
     }

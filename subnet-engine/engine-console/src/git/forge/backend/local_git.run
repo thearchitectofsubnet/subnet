@@ -7,7 +7,7 @@ subnet-engine/engine-console/src/git/forge/backend/local_git.rs lives here as .r
 paragraph end
 code start
 file: local_git.rs
-//! Local `git` calls shared by both backends: reads of the checkout glab-tui
+//! Local `git` calls shared by both backends: reads of the checkout forge
 //! runs in, and calls in another checkout (`git -C`) that never prompt and
 //! are logged to the Terminal tab like every `glab`/`gh` call.
 //!
@@ -664,7 +664,7 @@ mod tests {
 
     /// Runs from the main checkout and from a linked worktree of it, with
     /// the MR/PR worktree path a symlink to the main checkout or to the
-    /// checkout glab-tui runs in.
+    /// checkout forge runs in.
     #[cfg(unix)]
     #[rstest]
     #[case::main_checkout_to_itself(false, false)]

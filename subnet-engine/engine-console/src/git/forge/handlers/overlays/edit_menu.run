@@ -2293,7 +2293,7 @@ pub fn handle_key(
     }
 }
 
-/// Only the checkout glab-tui runs in has local refs worth offering, and only
+/// Only the checkout forge runs in has local refs worth offering, and only
 /// when the target is that same repository.
 fn reads_checkout_refs(target: &crate::git::forge::scope::Scope, checkout: Option<&str>) -> bool {
     match (target, checkout) {

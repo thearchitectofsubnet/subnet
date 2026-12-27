@@ -68,7 +68,7 @@ pub(crate) fn terminal_footer(status: &Status, keys: &FooterKeys) -> (String, Fo
 }
 
 /// The emulator leaves the default colors as `Reset`, which would show the
-/// terminal's own palette instead of the git_tui theme.
+/// terminal's own palette instead of the git_history theme.
 fn apply_theme_defaults(buf: &mut Buffer, area: Rect, fg: Color, bg: Color) {
     for y in area.y..area.y + area.height {
         for x in area.x..area.x + area.width {

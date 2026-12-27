@@ -59,7 +59,7 @@ impl PreviewPlacement {
 /// terminal cells (`40`) or a share of the room it is split from (`"35%"`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum PaneSize {
-    /// glab-tui picks the size from the terminal size.
+    /// forge picks the size from the terminal size.
     #[default]
     Auto,
     Cells(u16),

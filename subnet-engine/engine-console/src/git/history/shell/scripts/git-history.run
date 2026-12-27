@@ -1,0 +1,27 @@
+title start
+kind: default
+name: git tui (subnet-engine/engine-console/src/git/history/shell/scripts/git-history.bash)
+title end
+paragraph start
+subnet-engine/engine-console/src/git/history/shell/scripts/git-history.bash lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: git-history.bash
+if [[ -n ${GIT_HISTORY_LOGIN-} ]]; then
+  [[ -r /etc/profile ]] && builtin source /etc/profile
+  if [[ -r ~/.bash_profile ]]; then builtin source ~/.bash_profile
+  elif [[ -r ~/.bash_login ]]; then builtin source ~/.bash_login
+  elif [[ -r ~/.profile ]]; then builtin source ~/.profile
+  fi
+else
+  [[ -r ~/.bashrc ]] && builtin source ~/.bashrc
+fi
+__git_history_nonce=$GIT_HISTORY_NONCE
+builtin unset GIT_HISTORY_NONCE GIT_HISTORY_LOGIN
+__git_history_prompt() {
+  local s=$?
+  builtin printf '\033]7777;git-history;%s;C;%s\007' "$__git_history_nonce" "$PWD" >/dev/tty
+  return $s
+}
+PROMPT_COMMAND="__git_history_prompt${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+code end

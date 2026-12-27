@@ -51,7 +51,7 @@ fn subheader(text: &str) {
 }
 
 #[derive(Parser)]
-#[command(name = "glab-tui")]
+#[command(name = "forge")]
 #[command(about = "GitLab/GitHub terminal user interface")]
 #[command(version = env!("CARGO_PKG_VERSION"))]
 pub struct Cli {
@@ -82,7 +82,7 @@ pub struct Cli {
         short = 'c',
         long = "config",
         value_name = "FILE",
-        help = "Config file to use instead of ~/.config/glab-tui/config.toml"
+        help = "Config file to use instead of ~/.config/forge/config.toml"
     )]
     pub config: Option<std::path::PathBuf>,
 
@@ -134,7 +134,7 @@ pub enum Commands {
 pub async fn run_doctor() {
     let mut has_backend = false;
 
-    header("glab-tui doctor");
+    header("forge doctor");
     println!("{}", styled("================", C_CYAN));
     println!();
 
@@ -217,8 +217,8 @@ pub async fn run_doctor() {
     // Repo-local config paths
     if let Some(root) = find_git_root() {
         let repo_configs = [
-            root.join(".glab-tui").join("config.toml"),
-            root.join(".config").join("glab-tui").join("config.toml"),
+            root.join(".forge").join("config.toml"),
+            root.join(".config").join("forge").join("config.toml"),
         ];
         for repo_path in &repo_configs {
             if repo_path.exists() {
@@ -306,11 +306,11 @@ pub async fn run_doctor() {
 
 pub fn run_clean_cache(dry_run: bool) {
     if dry_run {
-        header("glab-tui clean-cache --dry-run");
+        header("forge clean-cache --dry-run");
         println!("{}", styled("===============================", C_CYAN));
         info("[INFO]", "(Preview only — no files will be removed)");
     } else {
-        header("glab-tui clean-cache");
+        header("forge clean-cache");
         println!("{}", styled("====================", C_CYAN));
     }
     println!();
@@ -582,7 +582,7 @@ pub async fn run_update() {
                 println!(
                     "{}",
                     styled(
-                        "Successfully updated to the latest version! Please restart glab-tui.",
+                        "Successfully updated to the latest version! Please restart forge.",
                         C_GREEN
                     )
                 );

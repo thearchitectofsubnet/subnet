@@ -106,7 +106,7 @@ pub fn render_spinner_frames(bg: Option<(u8, u8, u8)>) -> Vec<Vec<u8>> {
 /// 2 cols × 1 row = 16×16px → 1:1 display ratio, close to the natural 0.8:1.
 pub const LOGO_CELL_WIDTH: usize = 2;
 
-/// "git-tui" wordmark: 1044×500 (≈2.09:1 landscape). At 4 cols × 1 row (2:1 display ratio),
+/// "git-history" wordmark: 1044×500 (≈2.09:1 landscape). At 4 cols × 1 row (2:1 display ratio),
 /// the scale is width-limited (SVG slightly wider than canvas), so the text fills the full
 /// row width and is ~96% of row height, about 0.7 display-px shorter than the G logo.
 pub const WORDMARK_CELL_WIDTH: usize = 4;
@@ -198,7 +198,7 @@ pub fn render_logo_png(bg: Option<(u8, u8, u8)>) -> Option<Vec<u8>> {
     render_svg_to_png_aligned(LOGO_SVG, px, px, HAlign::Right, bg)
 }
 
-/// Render the "git_tui" wordmark.
+/// Render the "git-history" wordmark.
 /// PNG aspect is 2:1 to match the 4-col × 1-row cell aspect ratio
 /// (4 cols × cell_w : 1 row × cell_h = 4×8 : 1×16 = 32:16 = 2:1).
 /// The SVG (1.6:1) is narrower than the canvas (2:1) → scale is height-limited
@@ -228,7 +228,7 @@ pub fn render_logo_sized(cell_w: u32, cell_h: u32) -> Option<Vec<u8>> {
     render_svg_to_png(LOGO_SVG, px_w, px_h)
 }
 
-/// Render the standalone "git_tui" wordmark at the given cell size (centered in canvas).
+/// Render the standalone "git-history" wordmark at the given cell size (centered in canvas).
 pub fn render_wordmark_sized(cell_w: u32, cell_h: u32) -> Option<Vec<u8>> {
     let px_w = cell_w * 32;
     let px_h = cell_h * 64;

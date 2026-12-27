@@ -11,8 +11,8 @@ file: recents.rs
 //! switcher. Stores up to `MAX_RECENTS` absolute paths in a small JSON file
 //! under the user's config dir; the most recent sits at index 0.
 //!
-//! File location: `$XDG_CONFIG_HOME/git_tui/recents.json` (defaults to
-//! `~/.config/git_tui/recents.json`). The file is written best-effort
+//! File location: `$XDG_CONFIG_HOME/git-history/recents.json` (defaults to
+//! `~/.config/git-history/recents.json`). The file is written best-effort
 //! failures are logged to stderr and never propagate, because losing a
 //! recents entry shouldn't disrupt the user's session.
 
@@ -24,7 +24,7 @@ const MAX_RECENTS: usize = 20;
 fn recents_file() -> Option<PathBuf> {
     Some(
         crate::git::history::paths::config_base()?
-            .join("git-tui")
+            .join("git-history")
             .join("recents.json"),
     )
 }
@@ -104,7 +104,7 @@ fn save_at(path: &Path, entries: &[PathBuf]) {
     let result = fs::write(&tmp, out).and_then(|()| fs::rename(&tmp, path));
     if let Err(e) = result {
         let _ = fs::remove_file(&tmp);
-        eprintln!("git-tui: failed to write recents.json: {}", e);
+        eprintln!("git-history: failed to write recents.json: {}", e);
     }
 }
 

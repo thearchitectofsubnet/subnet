@@ -60,7 +60,7 @@ impl Drop for FlushCacheOnExit {
     }
 }
 
-/// `console glab ...` (and the standalone `glab-tui` bin) enter here: the
+/// `console glab ...` (and the standalone `forge` bin) enter here: the
 /// shell passes its own argv, whose first entry is the subcommand name.
 pub fn cli_main(args: Vec<std::ffi::OsString>) -> std::process::ExitCode {
     use clap::Parser;
@@ -73,7 +73,7 @@ pub fn cli_main(args: Vec<std::ffi::OsString>) -> std::process::ExitCode {
     match runtime.block_on(run(cli)) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("glab-tui: {error:#}");
+            eprintln!("forge: {error:#}");
             std::process::ExitCode::FAILURE
         }
     }

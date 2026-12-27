@@ -301,7 +301,7 @@ mod tests {
             &[
                 "-C",
                 env!("CARGO_MANIFEST_DIR"),
-                "no-such-subcommand-for-glab-tui",
+                "no-such-subcommand-for-forge",
             ],
         );
 
@@ -309,7 +309,7 @@ mod tests {
 
         assert_eq!(execution.exit_code, Some(1));
         assert_eq!(status, format!("Failed: {}", execution.stderr));
-        assert!(status.contains("no-such-subcommand-for-glab-tui"));
+        assert!(status.contains("no-such-subcommand-for-forge"));
     }
 
     #[cfg(unix)]

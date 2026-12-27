@@ -58,7 +58,7 @@ file: syntax.rs
 //!
 //! [`DiffView::without_highlighting`](crate::git::forge::app::DiffView::without_highlighting)
 //! parses the same diff structure with no highlighting and no word marks. The
-//! headless `glab-tui review` subcommand uses it, since it only checks
+//! headless `forge review` subcommand uses it, since it only checks
 //! anchors.
 
 use crate::git::forge::config::Theme;

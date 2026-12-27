@@ -12,7 +12,7 @@ file: selection.rs
 //!
 //! The text is read from the last frame that was drawn, so it is exactly what
 //! the user sees, whatever the view. A terminal's own selection (`Shift` +
-//! drag) is a different thing: the terminal does it, git_tui never sees it.
+//! drag) is a different thing: the terminal does it, git_history never sees it.
 //!
 //! Two modes (`selection_mode` in the config). `classic` takes whatever is
 //! under the drag, borders and neighbouring panels included, like a terminal

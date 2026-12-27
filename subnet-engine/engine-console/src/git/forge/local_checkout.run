@@ -17,7 +17,7 @@ use crate::git::forge::scope::Scope;
 use std::path::{Component, Path, PathBuf};
 
 /// Local checkout of `project`. In repository scope that is the checkout
-/// glab-tui runs in when it belongs to `project` (`checkout_names_project`):
+/// forge runs in when it belongs to `project` (`checkout_names_project`):
 /// the scope can name another project after drilling into one from a group,
 /// or with `--repo`. Otherwise, and in group scope, it is the recently used
 /// checkout whose `origin` matches.
@@ -98,14 +98,14 @@ mod tests {
 
     #[test]
     fn mr_worktree_sits_beside_the_checkout_named_after_the_host_term() {
-        let checkout = Path::new("/src/glab-tui");
+        let checkout = Path::new("/src/forge");
         assert_eq!(
             mr_worktree_path(checkout, BackendKind::GitHub, 602),
-            Some(PathBuf::from("/src/glab-tui-pr-602"))
+            Some(PathBuf::from("/src/forge-pr-602"))
         );
         assert_eq!(
             mr_worktree_path(checkout, BackendKind::GitLab, 7),
-            Some(PathBuf::from("/src/glab-tui-mr-7"))
+            Some(PathBuf::from("/src/forge-mr-7"))
         );
         assert_eq!(
             mr_worktree_path(Path::new("/"), BackendKind::GitLab, 7),
@@ -235,10 +235,10 @@ mod tests {
 
     #[test]
     fn diff_paths_stay_under_the_files_root() {
-        let root = Path::new("/src/glab-tui");
+        let root = Path::new("/src/forge");
         assert_eq!(
             file_in(root, "src/lib.rs"),
-            Some(PathBuf::from("/src/glab-tui/src/lib.rs"))
+            Some(PathBuf::from("/src/forge/src/lib.rs"))
         );
         assert_eq!(file_in(root, "/etc/passwd"), None);
         assert_eq!(file_in(root, "../other/secret"), None);

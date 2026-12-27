@@ -1948,7 +1948,7 @@ impl<'a> PullRequestsView<'a> {
 
     /// Enter / click on a row in the Checks accordion. Headers toggle
     /// the group's collapsed state; items fire the "open on GitHub"
-    /// dialog (git_tui can't display CI logs locally, so a confirmation
+    /// dialog (git_history can't display CI logs locally, so a confirmation
     /// to open the run in a browser is the only sensible action).
     fn activate_checks_row(&mut self) {
         let Some(detail) = self.opened_detail() else {
