@@ -59,6 +59,7 @@ pub mod git;
 pub mod rss_reader;
 pub mod system_dashboard;
 pub mod file_tree;
+pub mod music_player;
 pub mod tui_core;
 pub mod shell_jump;
 pub mod shell_history;

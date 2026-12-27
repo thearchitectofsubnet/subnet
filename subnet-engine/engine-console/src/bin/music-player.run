@@ -1,0 +1,13 @@
+title start
+kind: default
+name: music-player (subnet-engine/engine-console/src/bin/music-player.rs)
+title end
+paragraph start
+Music player binary (restored in step 7 from the pre-deletion rmp tree at fa4137beb^). Delegates to the hosted music_player module.
+paragraph end
+code start
+file: music-player.rs
+fn main() {
+    console::music_player::run_main();
+}
+code end

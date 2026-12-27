@@ -18,4 +18,5 @@ forge.run - glab TUI binary (folded from tui/glab-tui crate)
 rss-reader.run - rss reader binary
 system-dashboard.run - rss reader binary
 file-tree.run - file tree binary
+music-player.run - music player binary (restored)
 list end

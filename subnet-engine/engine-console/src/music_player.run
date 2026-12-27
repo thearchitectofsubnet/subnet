@@ -1,0 +1,100 @@
+title start
+kind: default
+name: lib (subnet-engine/engine-console/src/music_player/lib.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/music_player/lib.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: music_player.rs
+pub mod archive;
+mod artwork;
+pub mod audio;
+pub mod cast;
+pub mod cli;
+pub mod client;
+mod cover;
+pub mod covers;
+pub mod daemon;
+mod deletion;
+pub mod engine;
+pub mod import_config;
+pub mod imports;
+pub mod library;
+pub mod llm;
+mod local;
+pub mod loudness;
+pub mod media_controls;
+pub mod metadata;
+pub mod model;
+pub mod platform;
+pub mod plugin;
+mod queue_edit;
+#[cfg(target_os = "macos")]
+pub mod relay;
+pub mod settings;
+pub mod source;
+pub mod spectrum;
+mod spectrum_view;
+pub mod store;
+pub mod streams;
+mod subprocess;
+pub mod theme;
+mod tmux;
+pub mod tui;
+mod video;
+pub mod wire;
+pub mod youtube;
+use crate::music_player::cli::{Action, Args, report};
+
+pub fn run_main() {
+    let args = match crate::music_player::cli::parse_args() {
+        Ok(args) => args,
+        Err(error) => {
+            if error.use_stderr() && std::env::args().any(|a| a == "--json") {
+                println!(
+                    "{}",
+                    serde_json::to_string(&crate::music_player::model::Reply::failure(
+                        crate::music_player::model::ApiError::new("invalid_arguments", error.to_string())
+                    ))
+                    .unwrap()
+                );
+                std::process::exit(2);
+            }
+            error.exit();
+        }
+    };
+    let json = args.json;
+    let result = if matches!(
+        &args.command,
+        Some(Action::Server {
+            command: crate::music_player::cli::Server::Run {
+                headless: false,
+                ..
+            }
+        })
+    ) && cfg!(target_os = "macos")
+    {
+        crate::music_player::media_controls::run(move || run(args))
+    } else {
+        run(args)
+    };
+    if let Err(error) = result {
+        std::process::exit(report(error, json));
+    }
+}
+
+fn run(args: Args) -> anyhow::Result<()> {
+    // The status bar polls frequently. Avoid creating a worker pool per query.
+    let mut runtime = if matches!(&args.command, Some(Action::Tmux { .. })) {
+        tokio::runtime::Builder::new_current_thread()
+    } else {
+        tokio::runtime::Builder::new_multi_thread()
+    };
+    runtime
+        .enable_all()
+        .build()
+        .map_err(anyhow::Error::from)
+        .and_then(|runtime| runtime.block_on(crate::music_player::cli::run(args)))
+}
+code end
