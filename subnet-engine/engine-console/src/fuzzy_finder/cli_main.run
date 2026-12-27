@@ -121,7 +121,24 @@ where
     let no_tty_available = !stdout().is_terminal() && !stderr().is_terminal();
     let headless = has_auto_select && no_tty_available;
 
-    let output = app.run(stdout().is_terminal(), headless).await?;
+    let output = if headless {
+        app.run(stdout().is_terminal(), true).await?
+    } else {
+        let (mut screen, mut tui) =
+            crate::fuzzy_finder::app::FuzzyScreen::hosted(app, stdout().is_terminal())?;
+        tui.enter()?;
+        let result =
+            crate::tui_core::host::run_hosted_async_loop(&mut screen, &mut tui.terminal)
+                .await;
+        let _ = tui.exit();
+        result.map_err(anyhow::anyhow!)?;
+        if let Some(failure) = screen.failure {
+            return Err(anyhow::anyhow!(failure));
+        }
+        screen
+            .output
+            .expect("hosted fuzzy-finder finished without output")
+    };
     info!("App output: {:?}", output);
 
     let stdout_handle = stdout().lock();

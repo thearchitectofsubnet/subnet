@@ -824,4 +824,315 @@ impl App {
     }
 }
 
+
+/// Hosted fuzzy-finder screen: the same App state machine driven by
+/// the tui_core async host loop instead of its private render task
+/// and event loop. The host owns stdin (reader thread) and the
+/// terminal draw; this screen drains events into actions, runs the
+/// actions, applies the auto-select rules and keeps the latest
+/// render context for draw(). Suspend/resume mirror Tui::exit/enter
+/// raw sequences on a second writer handle (same bytes crossterm
+/// would emit), then SIGTSTP, exactly like the old render task.
+pub struct FuzzyScreen {
+    app: App,
+    event_tx: mpsc::UnboundedSender<Event<Key>>,
+    render_rx: mpsc::UnboundedReceiver<RenderingTask>,
+    pending_ctx: Option<Box<crate::fuzzy_finder::draw::Ctx>>,
+    pending_resize: Option<ratatui::layout::Rect>,
+    clear_requested: bool,
+    suspend_pending: bool,
+    resume_pending: bool,
+    last_tick: std::time::Instant,
+    tick_interval: Duration,
+    control: Box<dyn std::io::Write + Send>,
+    viewport: ratatui::Viewport,
+    pub output: Option<AppOutput>,
+    pub failure: Option<String>,
+}
+
+impl FuzzyScreen {
+    /// Build the screen + its terminal (mode detection identical to
+    /// App::run's prologue); caller enters the Tui and runs the
+    /// async host loop on `tui.terminal`.
+    pub fn hosted(
+        mut app: App,
+        is_output_tty: bool,
+    ) -> Result<(Self, Tui<Box<dyn std::io::Write + Send>>)> {
+        let tui_mode = App::determine_tui_mode(
+            app.fzf_tui.merged_config.height,
+            app.fzf_tui.merged_config.width,
+            app.fzf_tui.merged_config.inline,
+        )?;
+        let stream = if is_output_tty {
+            IoStream::Stdout.to_stream()
+        } else {
+            IoStream::BufferedStderr.to_stream()
+        };
+        let tui = Tui::new(stream, &tui_mode).expect("Failed to create TUI instance");
+        let viewport = tui.viewport.clone();
+        let control: Box<dyn std::io::Write + Send> = if is_output_tty {
+            IoStream::Stdout.to_stream()
+        } else {
+            IoStream::BufferedStderr.to_stream()
+        };
+        let (event_tx, event_rx) = mpsc::unbounded_channel();
+        app.event_rx = event_rx;
+        let (control_tx, _control_rx) = mpsc::unbounded_channel::<ControlEvent>();
+        app.event_control_tx = control_tx;
+        let (render_tx, render_rx) = mpsc::unbounded_channel();
+        app.render_tx = render_tx;
+        app.start_watch_timer();
+        app.fzf_tui.channel.load();
+        let tick_interval =
+            Duration::from_secs_f64(1.0 / app.fzf_tui.merged_config.tick_rate as f64);
+        app.action_tx
+            .send(Action::Render)
+            .expect("Failed to send initial render action");
+        let ctrl_tx = event_tx.clone();
+        tokio::spawn(async move {
+            loop {
+                if tokio::signal::ctrl_c().await.is_err() {
+                    break;
+                }
+                if ctrl_tx.send(Event::Input(Key::Ctrl('c'))).is_err() {
+                    break;
+                }
+            }
+        });
+        Ok((
+            Self {
+                app,
+                event_tx,
+                render_rx,
+                pending_ctx: None,
+                pending_resize: None,
+                clear_requested: false,
+                suspend_pending: false,
+                resume_pending: false,
+                last_tick: std::time::Instant::now(),
+                tick_interval,
+                control,
+                viewport,
+                output: None,
+                failure: None,
+            },
+            tui,
+        ))
+    }
+
+    fn enter_seq(&mut self) {
+        use std::io::Write as _;
+        let _ = self.control.write_all(b"\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h");
+        if self.viewport == ratatui::Viewport::Fullscreen {
+            let _ = self.control.write_all(b"\x1b[?1049h");
+            self.clear_requested = true;
+        }
+        let _ = self.control.flush();
+    }
+
+    fn exit_seq(&mut self) {
+        use std::io::Write as _;
+        let _ = crossterm::terminal::disable_raw_mode();
+        if let ratatui::Viewport::Fixed(rect) = self.viewport {
+            let _ = write!(self.control, "\x1b[{};1H", rect.y + 1);
+        }
+        let _ = self.control.write_all(b"\x1b[J");
+        let _ = self.control.write_all(b"\x1b[?25h");
+        let _ = self.control.write_all(b"\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l");
+        if self.viewport == ratatui::Viewport::Fullscreen {
+            let _ = self.control.write_all(b"\x1b[?1049l");
+        }
+        let _ = self.control.flush();
+    }
+
+    fn do_suspend(&mut self) {
+        self.exit_seq();
+        #[cfg(not(windows))]
+        let _ = signal_hook::low_level::raise(signal_hook::consts::signal::SIGTSTP);
+        let _ = self.app.action_tx.send(Action::Resume);
+        let _ = self.app.action_tx.send(Action::ClearScreen);
+        self.enter_seq();
+    }
+
+    async fn step(&mut self) {
+        if self.output.is_some() || self.failure.is_some() {
+            return;
+        }
+        if self.last_tick.elapsed() >= self.tick_interval {
+            self.last_tick = std::time::Instant::now();
+            let _ = self.event_tx.send(Event::Tick);
+        }
+        while let Ok(event) = self.app.event_rx.try_recv() {
+            let actions = self.app.convert_event_to_actions(event);
+            for action in actions {
+                if action != Action::Tick {
+                    debug!("Queuing new action: {action:?}");
+                }
+                if let Err(e) = self.app.action_tx.send(action) {
+                    self.failure = Some(e.to_string());
+                    return;
+                }
+            }
+        }
+        let mut action_buf = Vec::with_capacity(ACTION_BUF_SIZE);
+        let mut action_outcome = match self.app.handle_actions(&mut action_buf).await {
+            Ok(outcome) => outcome,
+            Err(e) => {
+                self.failure = Some(format!("{e:#}"));
+                return;
+            }
+        };
+        if self.app.fzf_tui.merged_config.select_1
+            && !self.app.fzf_tui.channel.running()
+            && self.app.fzf_tui.channel.result_count() == 1
+        {
+            if let Some(outcome) = self.app.maybe_select_1() {
+                action_outcome = outcome;
+            }
+        } else if self.app.fzf_tui.merged_config.take_1
+            && !self.app.fzf_tui.channel.running()
+        {
+            action_outcome = self.app.maybe_take_1();
+        } else if self.app.fzf_tui.merged_config.take_1_fast
+            && (!self.app.fzf_tui.results_picker.entries.is_empty()
+                || !self.app.fzf_tui.channel.running())
+        {
+            action_outcome = self.app.maybe_take_1();
+        }
+        while let Ok(task) = self.render_rx.try_recv() {
+            match task {
+                RenderingTask::Render(ctx) => self.pending_ctx = Some(ctx),
+                RenderingTask::ClearScreen => self.clear_requested = true,
+                RenderingTask::Resize(w, h) => {
+                    self.pending_resize =
+                        Some(ratatui::layout::Rect::new(0, 0, w, h));
+                    let _ = self.app.action_tx.send(Action::Render);
+                }
+                RenderingTask::Suspend => self.suspend_pending = true,
+                RenderingTask::Resume => self.resume_pending = true,
+                RenderingTask::Quit => {}
+            }
+        }
+        if self.suspend_pending {
+            self.suspend_pending = false;
+            self.do_suspend();
+        }
+        if self.resume_pending {
+            self.resume_pending = false;
+            self.enter_seq();
+        }
+        if self.app.should_quit {
+            let _ = self.app.event_control_tx.send(ControlEvent::Abort);
+            if let Err(e) = self.app.history.save_to_file() {
+                error!("Failed to persist history: {}", e);
+            }
+            if let Err(e) = self.app.frecency.save_to_file() {
+                error!("Failed to persist frecency: {}", e);
+            }
+            self.output = Some(AppOutput::new(action_outcome));
+        }
+    }
+}
+
+impl crate::tui_core::host::Checkpointable for FuzzyScreen {
+    const SCREEN: &'static str = "fuzzy-finder";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({ "pattern": self.app.fzf_tui.current_pattern }),
+        )
+    }
+
+    fn restore(&mut self, state: &serde_json::Value) {
+        if let Some(pattern) = state.get("pattern").and_then(|v| v.as_str()) {
+            self.app.fzf_tui.set_pattern(pattern);
+        }
+    }
+}
+
+impl crate::tui_core::host::HostedScreenAsync for FuzzyScreen {
+    const POLL_MS: u64 = 16;
+
+    async fn tick(&mut self) {
+        if self.output.is_none() && self.failure.is_none() {
+            self.step().await;
+        }
+    }
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        let Some(ctx) = self.pending_ctx.take() else {
+            return;
+        };
+        let previous_layout = ctx.layout;
+        match crate::fuzzy_finder::draw::draw(*ctx, frame, frame.area()) {
+            Ok(layout) => {
+                if layout != previous_layout {
+                    let _ = self.app.ui_state_tx.send(UiState::new(layout));
+                }
+            }
+            Err(e) => {
+                tracing::warn!("Failed to draw fzf-tui: {e}");
+                let _ = self.app.action_tx.send(Action::Error(e.to_string()));
+            }
+        }
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        let _ = self.event_tx.send(Event::Input(
+            crate::fuzzy_finder::event::convert_raw_event_to_key(key),
+        ));
+        false
+    }
+
+    fn handle_key_release(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        let _ = self.event_tx.send(Event::Input(
+            crate::fuzzy_finder::event::convert_raw_event_to_key(key),
+        ));
+        false
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        let _ = self.event_tx.send(Event::Mouse(mouse));
+        false
+    }
+
+    fn handle_resize(&mut self, width: u16, height: u16) {
+        let _ = self.event_tx.send(Event::Resize(width, height));
+    }
+
+    fn handle_focus_lost(&mut self) {
+        let _ = self.event_tx.send(Event::FocusLost);
+    }
+
+    fn handle_focus_gained(&mut self) {
+        let _ = self.event_tx.send(Event::FocusGained);
+    }
+
+    fn wants_redraw(&self) -> bool {
+        self.pending_ctx.is_some() || self.clear_requested
+    }
+
+    fn should_quit(&self) -> bool {
+        self.output.is_some() || self.failure.is_some()
+    }
+
+    fn consume_clear_request(&mut self) -> bool {
+        std::mem::take(&mut self.clear_requested)
+    }
+
+    fn take_resize(&mut self) -> Option<ratatui::layout::Rect> {
+        self.pending_resize.take()
+    }
+
+    fn ai_context(&self) -> String {
+        format!(
+            "fuzzy-finder pattern={:?} matches={}",
+            self.app.fzf_tui.current_pattern,
+            self.app.fzf_tui.channel.result_count()
+        )
+    }
+}
 code end

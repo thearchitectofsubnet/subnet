@@ -15,6 +15,8 @@ file: host.rs
 //! the host asks the screen for a [`Checkpoint`] — serialized state
 //! only (`serde_json::Value`), never Rust pointers or layouts — and
 //! restores it into a fresh screen instance later.
+//! Async (tokio-based) screens use [`HostedScreenAsync`] with
+//! [`run_hosted_async`] / [`run_hosted_async_loop`] instead.
 
 /// One saved screen state: which screen, which checkpoint version,
 /// and the JSON state blob. Version is the screen's own contract:
@@ -385,6 +387,223 @@ where
         }
     };
     screen.on_unmount();
+    result
+}
+
+/// Async counterpart of [`HostedScreen`] for tokio-based screens:
+/// the host owns the terminal, the stdin reader thread and dispatch;
+/// the screen supplies an async tick (channel drains, timers, IO)
+/// plus the same draw/key/mouse hooks. Input arrives from the
+/// host-owned reader thread over an async channel — no screen ever
+/// reads stdin itself. Paste has no default forwarding (screens
+/// that never had a paste path simply ignore it, as before).
+pub trait HostedScreenAsync: Checkpointable {
+    const POLL_MS: u64 = HOST_POLL_MS;
+
+    async fn tick(&mut self) {}
+
+    fn draw(&mut self, _frame: &mut ratatui::Frame) {}
+
+    fn handle_key(&mut self, _key: crossterm::event::KeyEvent) -> bool {
+        false
+    }
+
+    fn handle_mouse(&mut self, _mouse: crossterm::event::MouseEvent) -> bool {
+        false
+    }
+
+    fn handle_paste(&mut self, _text: String) -> bool {
+        false
+    }
+
+    fn handle_resize(&mut self, _width: u16, _height: u16) {}
+
+    fn handle_key_release(&mut self, _key: crossterm::event::KeyEvent) -> bool {
+        false
+    }
+
+    fn handle_focus_lost(&mut self) {}
+
+    fn handle_focus_gained(&mut self) {}
+
+    fn wants_redraw(&self) -> bool {
+        true
+    }
+
+    fn should_quit(&self) -> bool {
+        false
+    }
+
+    fn consume_clear_request(&mut self) -> bool {
+        false
+    }
+
+    fn take_resize(&mut self) -> Option<ratatui::layout::Rect> {
+        None
+    }
+
+    fn on_mount(&mut self) {}
+
+    fn on_unmount(&mut self) {}
+
+    fn on_resume(&mut self) {}
+
+    fn on_settings_changed(&mut self) {}
+
+    fn ai_context(&self) -> String {
+        String::new()
+    }
+
+    fn ai_action(&mut self, _action: &str, _arg: &str) -> bool {
+        false
+    }
+}
+
+/// Async twin of [`run_hosted`]: enters the alternate screen via
+/// `ratatui::init`, runs [`run_hosted_async_loop`], restores.
+pub async fn run_hosted_async<S>(screen: &mut S) -> std::io::Result<()>
+where
+    S: HostedScreenAsync,
+{
+    let mut term = ratatui::init();
+    let result = run_hosted_async_loop(screen, &mut term).await;
+    ratatui::restore();
+    result
+}
+
+/// The one async loop: host-owned reader thread (poll+read) feeding
+/// a tokio channel; each iteration ticks the screen, honours clear /
+/// resize / redraw requests, applies pointer live reloads, then
+/// waits up to `POLL_MS` for the next input event. F5 (no modifiers)
+/// round-trips the screen through its checkpoint, exactly like the
+/// sync loop. Reader thread is stopped and joined at the end.
+pub async fn run_hosted_async_loop<S, B>(
+    screen: &mut S,
+    term: &mut ratatui::Terminal<B>,
+) -> std::io::Result<()>
+where
+    S: HostedScreenAsync,
+    B: ratatui::backend::Backend,
+    B::Error: std::fmt::Display,
+{
+    use crossterm::event::{Event, KeyEventKind};
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<Event>();
+    let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let reader_stop = stop.clone();
+    let reader = std::thread::spawn(move || {
+        while !reader_stop.load(std::sync::atomic::Ordering::Relaxed) {
+            match crossterm::event::poll(std::time::Duration::from_millis(20)) {
+                Ok(true) => match crossterm::event::read() {
+                    Ok(ev) => {
+                        if tx.send(ev).is_err() {
+                            break;
+                        }
+                    }
+                    Err(_) => break,
+                },
+                Ok(false) => {}
+                Err(_) => break,
+            }
+        }
+    });
+    fn io_err<E: std::fmt::Display>(e: E) -> std::io::Error {
+        std::io::Error::new(std::io::ErrorKind::Other, e.to_string())
+    }
+    screen.on_mount();
+    let mut seen: Option<(std::time::SystemTime, String)> = None;
+    let mut result: std::io::Result<()> = Ok(());
+    loop {
+        screen.tick().await;
+        if screen.should_quit() {
+            break;
+        }
+        if screen.consume_clear_request() {
+            if let Err(e) = term.clear() {
+                result = Err(io_err(e));
+                break;
+            }
+        }
+        if let Some(rect) = screen.take_resize() {
+            if let Err(e) = term.resize(rect) {
+                result = Err(io_err(e));
+                break;
+            }
+        }
+        if screen.wants_redraw() {
+            if let Err(e) = term.draw(|f| screen.draw(f)) {
+                result = Err(io_err(e));
+                break;
+            }
+        }
+        if let Some((stamp, content)) = reload_stamp() {
+            let changed = match &seen {
+                None => true,
+                Some((mt, _)) => *mt != stamp,
+            };
+            if changed {
+                seen = Some((stamp, content.clone()));
+                if reload_matches(&content, S::SCREEN) {
+                    let saved = screen.checkpoint();
+                    screen.on_unmount();
+                    screen.restore(&saved.state);
+                    screen.on_mount();
+                    screen.on_resume();
+                    screen.on_settings_changed();
+                }
+            }
+        }
+        match tokio::time::timeout(
+            std::time::Duration::from_millis(S::POLL_MS),
+            rx.recv(),
+        )
+        .await
+        {
+            Ok(Some(Event::Key(key))) => {
+                let quit = match key.kind {
+                    KeyEventKind::Press => {
+                        if key.code == crossterm::event::KeyCode::F(5)
+                            && key.modifiers.is_empty()
+                        {
+                            let saved = screen.checkpoint();
+                            screen.on_unmount();
+                            screen.restore(&saved.state);
+                            screen.on_mount();
+                            screen.on_resume();
+                            screen.on_settings_changed();
+                            false
+                        } else {
+                            screen.handle_key(key)
+                        }
+                    }
+                    KeyEventKind::Release => screen.handle_key_release(key),
+                    _ => false,
+                };
+                if quit {
+                    break;
+                }
+            }
+            Ok(Some(Event::Mouse(m))) => {
+                if screen.handle_mouse(m) {
+                    break;
+                }
+            }
+            Ok(Some(Event::Paste(t))) => {
+                screen.handle_paste(t);
+            }
+            Ok(Some(Event::Resize(w, h))) => screen.handle_resize(w, h),
+            Ok(Some(Event::FocusLost)) => screen.handle_focus_lost(),
+            Ok(Some(Event::FocusGained)) => screen.handle_focus_gained(),
+            Ok(Some(_)) => {}
+            Ok(None) => break,
+            Err(_) => {}
+        }
+        if screen.should_quit() {
+            break;
+        }
+    }
+    screen.on_unmount();
+    stop.store(true, std::sync::atomic::Ordering::Relaxed);
+    let _ = reader.join();
     result
 }
 
