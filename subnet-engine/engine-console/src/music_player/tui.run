@@ -33,7 +33,6 @@ use anyhow::Result;
 use crossterm::event::{
     self, Event as TerminalEvent, KeyCode, KeyEvent, KeyEventKind, KeyModifiers,
 };
-use futures_util::StreamExt;
 use ratatui::{
     Frame, Terminal,
     backend::Backend,
@@ -743,171 +742,352 @@ pub async fn run(
             }
         }
     });
-    let result = async {
-        let mut presentation = Presentation::default();
-        let mut last_draw = Instant::now();
-        let mut spectrum_stream_alive = true;
-        let mut terminal_events = event::EventStream::new();
-        let mut graphics_replies = ReplyFilter::default();
-        let mut terminate =
-            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
-        let mut interrupt =
-            tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
+    let (wake_tx, wake_rx) = mpsc::unbounded_channel::<Wake>();
+    let video_wake = wake_tx.clone();
+    tokio::spawn(async move {
         loop {
-            let deadline = if presentation.previous.is_none() {
-                Some(Instant::now())
-            } else {
-                app.next_redraw(last_draw)
-            };
-            let deadline = deadline.into_iter().chain(graphics_replies.deadline()).min();
-            let previous_cover_hidden = app.cover_hidden();
-            let previous_fullscreen = app.video_fullscreen.clone();
-            let waiting = diagnostics::span("ui.wait", || serde_json::json!({
-                "deadline_in_us":deadline.map(|d| d.saturating_duration_since(Instant::now()).as_micros()),
-            }));
-            let mut wake = "timer";
-            let terminal_event = tokio::select! {
-                _ = async {
-                    if let Some(deadline) = deadline {
-                        tokio::time::sleep_until(deadline.into()).await;
-                    } else {
-                        std::future::pending::<()>().await;
-                    }
-                } => None,
-                changed = latest_spectrum.changed(), if spectrum_stream_alive => {
-                    diagnostics::record("ui.wake", || serde_json::json!({"source":"spectrum"}));
-                    if changed.is_err() {
-                        spectrum_stream_alive = false;
-                        app.spectrum.clear();
-                        app.spectrum.error = Some("Spectrum disconnected. Reattach to retry.".into());
-                    } else {
-                        match latest_spectrum.borrow_and_update().clone() {
-                            Some(Ok(frame)) if frame.current_id == app.state.current_id => app.spectrum.accept(frame),
-                            Some(Err(error)) => { app.spectrum.clear(); app.spectrum.error = Some(error); },
-                            _ => (),
-                        }
-                    }
-                    // Frames wake the animation only while bars/peaks need it.
-                    // Keep its 20 Hz deadline independent of stream arrival times.
-                    continue;
-                },
-                _ = video_mailbox.notify.notified() => {
-                    wake = "video";
-                    if let Some(notice) = app.video.accept() { app.video_fullscreen = None; app.notice(notice); }
-                    None
-                },
-                _ = plugin_notify.notified() => {
-                    wake = "plugin";
-                    app.extension_updates();
-                    None
-                },
-                Some(message) = incoming.recv() => {
-                    wake = "server";
-                    app.message(message, &messages, &commands);
-                    None
-                },
-                Some(update) = guard.detector.updates.recv() => {
-                    wake = "graphics";
-                    match update {
-                        GraphicsUpdate::Query { id, expires } if Instant::now() < expires => {
-                            crossterm::execute!(std::io::stdout(), crossterm::style::Print(Detector::query(id)))?;
-                        }
-                        GraphicsUpdate::Graphics { artwork } => {
-                            if app.change_artwork(artwork, &graphics_paths) {
-                                presentation.clear(&mut terminal)?;
-                            }
-                        }
-                        _ => (),
-                    }
-                    None
-                },
-                event = terminal_events.next() => {
-                    wake = "terminal";
-                    match event {
-                        Some(event) => Some(event?),
-                        None => return Ok(()),
-                    }
-                },
-                _ = terminate.recv() => return Ok::<_, anyhow::Error>(()),
-                _ = interrupt.recv() => return Ok::<_, anyhow::Error>(()),
-            };
-            drop(waiting);
-            diagnostics::record("ui.wake", || serde_json::json!({"source":wake}));
-            let _tick = diagnostics::span("ui.tick", || serde_json::json!({}));
-            while let Ok(message) = incoming.try_recv() {
-                app.message(message, &messages, &commands);
+            video_mailbox.notify.notified().await;
+            if video_wake.send(Wake::Video).is_err() {
+                break;
             }
-            let now = Instant::now();
-            let mut events = graphics_replies.expire(now);
-            if let Some(event) = terminal_event {
-                if guard.detector.enabled() {
-                    let (forwarded, reply) = graphics_replies.push(event, now);
-                    events.extend(forwarded);
-                    if let Some(reply) = reply { guard.detector.reply(reply); }
-                } else { events.push(event); }
-            }
-            for event in events {
-                diagnostics::record("ui.input", || serde_json::json!({"kind":match &event {
-                    TerminalEvent::Key(_) => "key",
-                    TerminalEvent::Paste(_) => "paste",
-                    TerminalEvent::Resize(_, _) => "resize",
-                    TerminalEvent::FocusGained => "focus_in",
-                    TerminalEvent::FocusLost => "focus_out",
-                    _ => "other",
-                }}));
-                match event {
-                    TerminalEvent::FocusGained => guard.detector.focus(true),
-                    TerminalEvent::FocusLost => guard.detector.focus(false),
-                    TerminalEvent::Key(key) if key.kind != KeyEventKind::Release => {
-                        let cover_hidden = app.cover_hidden();
-                        let spectrum = app.spectrum.enabled;
-                        let video = app.video.enabled;
-                        if app.key(key, &commands)? {
-                            return Ok::<_, anyhow::Error>(());
-                        }
-                        if cover_hidden != app.cover_hidden() || spectrum != app.spectrum.enabled || video != app.video.enabled {
-                            // Sixel pixels aren't represented by individual text
-                            // cells. Clear them when opening or closing a dialog.
-                            presentation.clear(&mut terminal)?;
-                        }
-                    }
-                    TerminalEvent::Paste(text) => {
-                        if !app.extension_paste(&text) && let Some(draft) = app.import_paste(&text) {
-                            app.search_typed(draft);
-                        }
-                    }
-                    TerminalEvent::Resize(_, _) => {
-                        presentation.clear(&mut terminal)?;
-                    },
-                    _ => (),
-                }
-            }
-            if previous_cover_hidden != app.cover_hidden() {
-                presentation.clear(&mut terminal)?;
-            }
-            app.flush_search(&commands);
-            app.sync_video();
-            if previous_fullscreen != app.video_fullscreen {
-                presentation.clear(&mut terminal)?;
-            }
-            presentation.draw(&mut terminal, |frame| {
-                app.draw(frame);
-                app.caret
-            })?;
-            app.sync_video();
-            last_draw = Instant::now();
-            let wanted = app.spectrum_visible() && app.connected;
-            spectrum_enabled.send_if_modified(|value| {
-                if *value == wanted { false } else { *value = wanted; true }
-            });
         }
-    }
-    .await;
-    app.extensions.close().await;
+    });
+    let plugin_wake = wake_tx.clone();
+    tokio::spawn(async move {
+        loop {
+            plugin_notify.notified().await;
+            if plugin_wake.send(Wake::Plugin).is_err() {
+                break;
+            }
+        }
+    });
+    let mut terminate =
+        tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
+    let mut interrupt =
+        tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
+    let signal_wake = wake_tx.clone();
+    tokio::spawn(async move {
+        tokio::select! {
+            _ = terminate.recv() => {},
+            _ = interrupt.recv() => {},
+        }
+        let _ = signal_wake.send(Wake::Signal);
+    });
+    let mut screen = MusicScreen {
+        app,
+        incoming,
+        messages,
+        commands,
+        guard,
+        graphics_paths,
+        spectrum_enabled,
+        latest_spectrum,
+        wake_rx,
+        pending: std::collections::VecDeque::new(),
+        graphics_replies: ReplyFilter::default(),
+        last_draw: Instant::now(),
+        spectrum_stream_alive: true,
+        has_previous: false,
+        reset_next_draw: false,
+        dirty: true,
+        done: false,
+        failure: None,
+    };
+    let result =
+        crate::tui_core::host::run_hosted_async_loop(&mut screen, &mut terminal).await;
+    screen.app.extensions.close().await;
     spectrum_task.abort();
     watch_task.abort();
     command_task.abort();
-    result
+    if let Some(failure) = screen.failure {
+        return Err(anyhow::anyhow!(failure));
+    }
+    result.map_err(anyhow::Error::from)
+}
+
+/// Wakeups for the video mailbox, plugin extension notifier and
+/// SIGTERM/SIGINT, forwarded by small spawned tasks so the hosted
+/// tick stays poll-based (the old loop selected on all of them).
+#[derive(Debug)]
+enum Wake {
+    Video,
+    Plugin,
+    Signal,
+}
+
+/// Hosted music-player screen: the old async main loop split into
+/// host hooks. The host owns stdin (reader thread) and the
+/// terminal; tick polls the wakeups, the spectrum watch channel,
+/// detector updates and incoming daemon messages, runs queued
+/// terminal events through the same graphics-reply pipeline, then
+/// the shared post-event segment. Presentation::clear becomes a
+/// frame-buffer reset at draw time (the backend clear would query
+/// the cursor position from stdout, which can time out while the
+/// host reader thread owns input); Presentation::draw becomes a
+/// plain app.draw call (App::draw already positions the cursor).
+/// The Presentation struct itself stays for its unit tests.
+pub struct MusicScreen {
+    app: App,
+    incoming: mpsc::UnboundedReceiver<Message>,
+    messages: mpsc::UnboundedSender<Message>,
+    commands: mpsc::Sender<Command>,
+    guard: TerminalGuard,
+    graphics_paths: crate::music_player::platform::Paths,
+    spectrum_enabled: watch::Sender<bool>,
+    latest_spectrum: tokio::sync::watch::Receiver<Option<Result<SpectrumFrame, String>>>,
+    wake_rx: mpsc::UnboundedReceiver<Wake>,
+    pending: std::collections::VecDeque<TerminalEvent>,
+    graphics_replies: ReplyFilter,
+    last_draw: Instant,
+    spectrum_stream_alive: bool,
+    has_previous: bool,
+    reset_next_draw: bool,
+    dirty: bool,
+    done: bool,
+    failure: Option<String>,
+}
+
+impl MusicScreen {
+    fn request_clear(&mut self) {
+        self.reset_next_draw = true;
+        self.has_previous = false;
+        self.dirty = true;
+    }
+
+    async fn tick_inner(&mut self) -> anyhow::Result<()> {
+        if self.done {
+            return Ok(());
+        }
+        let previous_cover_hidden = self.app.cover_hidden();
+        let previous_fullscreen = self.app.video_fullscreen.clone();
+        if self.spectrum_stream_alive {
+            match self.latest_spectrum.has_changed() {
+                Err(_) => {
+                    self.spectrum_stream_alive = false;
+                    self.app.spectrum.clear();
+                    self.app.spectrum.error =
+                        Some("Spectrum disconnected. Reattach to retry.".into());
+                }
+                Ok(true) => match self.latest_spectrum.borrow_and_update().clone() {
+                    Some(Ok(frame)) if frame.current_id == self.app.state.current_id => {
+                        self.app.spectrum.accept(frame)
+                    }
+                    Some(Err(error)) => {
+                        self.app.spectrum.clear();
+                        self.app.spectrum.error = Some(error);
+                    }
+                    _ => {}
+                },
+                Ok(false) => {}
+            }
+        }
+        while let Ok(wake) = self.wake_rx.try_recv() {
+            match wake {
+                Wake::Signal => {
+                    self.done = true;
+                    return Ok(());
+                }
+                Wake::Video => {
+                    if let Some(notice) = self.app.video.accept() {
+                        self.app.video_fullscreen = None;
+                        self.app.notice(notice);
+                        self.dirty = true;
+                    }
+                }
+                Wake::Plugin => {
+                    self.app.extension_updates();
+                    self.dirty = true;
+                }
+            }
+        }
+        while let Ok(update) = self.guard.detector.updates.try_recv() {
+            match update {
+                GraphicsUpdate::Query { id, expires }
+                    if Instant::now() < expires =>
+                {
+                    crossterm::execute!(
+                        std::io::stdout(),
+                        crossterm::style::Print(Detector::query(id))
+                    )?;
+                }
+                GraphicsUpdate::Graphics { artwork } => {
+                    if self.app.change_artwork(artwork, &self.graphics_paths) {
+                        self.request_clear();
+                    }
+                }
+                _ => {}
+            }
+        }
+        while let Ok(message) = self.incoming.try_recv() {
+            self.app.message(message, &self.messages, &self.commands);
+            self.dirty = true;
+        }
+        let now = Instant::now();
+        let mut events = self.graphics_replies.expire(now);
+        while let Some(event) = self.pending.pop_front() {
+            if self.guard.detector.enabled() {
+                let (forwarded, reply) = self.graphics_replies.push(event, now);
+                events.extend(forwarded);
+                if let Some(reply) = reply {
+                    self.guard.detector.reply(reply);
+                }
+            } else {
+                events.push(event);
+            }
+        }
+        if !events.is_empty() {
+            self.dirty = true;
+        }
+        for event in events {
+            match event {
+                TerminalEvent::FocusGained => self.guard.detector.focus(true),
+                TerminalEvent::FocusLost => self.guard.detector.focus(false),
+                TerminalEvent::Key(key) if key.kind != KeyEventKind::Release => {
+                    let cover_hidden = self.app.cover_hidden();
+                    let spectrum = self.app.spectrum.enabled;
+                    let video = self.app.video.enabled;
+                    if self.app.key(key, &self.commands)? {
+                        self.done = true;
+                        return Ok(());
+                    }
+                    if cover_hidden != self.app.cover_hidden()
+                        || spectrum != self.app.spectrum.enabled
+                        || video != self.app.video.enabled
+                    {
+                        // Sixel pixels aren't represented by individual text
+                        // cells. Clear them when opening or closing a dialog.
+                        self.request_clear();
+                    }
+                }
+                TerminalEvent::Paste(text) => {
+                    if !self.app.extension_paste(&text)
+                        && let Some(draft) = self.app.import_paste(&text)
+                    {
+                        self.app.search_typed(draft);
+                    }
+                }
+                TerminalEvent::Resize(_, _) => {
+                    self.request_clear();
+                }
+                _ => {}
+            }
+        }
+        if previous_cover_hidden != self.app.cover_hidden() {
+            self.request_clear();
+        }
+        self.app.flush_search(&self.commands);
+        self.app.sync_video();
+        if previous_fullscreen != self.app.video_fullscreen {
+            self.request_clear();
+        }
+        let wanted = self.app.spectrum_visible() && self.app.connected;
+        self.spectrum_enabled.send_if_modified(|value| {
+            if *value == wanted { false } else { *value = wanted; true }
+        });
+        Ok(())
+    }
+}
+
+impl crate::tui_core::host::Checkpointable for MusicScreen {
+    const SCREEN: &'static str = "music-player";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({}),
+        )
+    }
+
+    fn restore(&mut self, _state: &serde_json::Value) {}
+}
+
+impl crate::tui_core::host::HostedScreenAsync for MusicScreen {
+    const POLL_MS: u64 = 16;
+
+    async fn tick(&mut self) {
+        if self.done || self.failure.is_some() {
+            return;
+        }
+        if let Err(e) = self.tick_inner().await {
+            self.failure = Some(format!("{e:#}"));
+        }
+    }
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        if std::mem::take(&mut self.reset_next_draw) {
+            frame.buffer_mut().reset();
+        }
+        self.app.draw(frame);
+        self.app.sync_video();
+        self.has_previous = true;
+        self.last_draw = Instant::now();
+        self.dirty = false;
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.pending.push_back(TerminalEvent::Key(key));
+        self.dirty = true;
+        false
+    }
+
+    fn handle_key_release(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.pending.push_back(TerminalEvent::Key(key));
+        self.dirty = true;
+        false
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        self.pending.push_back(TerminalEvent::Mouse(mouse));
+        self.dirty = true;
+        false
+    }
+
+    fn handle_paste(&mut self, text: String) -> bool {
+        self.pending.push_back(TerminalEvent::Paste(text));
+        self.dirty = true;
+        false
+    }
+
+    fn handle_resize(&mut self, width: u16, height: u16) {
+        self.pending.push_back(TerminalEvent::Resize(width, height));
+        self.dirty = true;
+    }
+
+    fn handle_focus_gained(&mut self) {
+        self.pending.push_back(TerminalEvent::FocusGained);
+        self.dirty = true;
+    }
+
+    fn handle_focus_lost(&mut self) {
+        self.pending.push_back(TerminalEvent::FocusLost);
+        self.dirty = true;
+    }
+
+    fn wants_redraw(&self) -> bool {
+        if self.dirty || !self.has_previous {
+            return true;
+        }
+        let now = Instant::now();
+        match (self.app.next_redraw(self.last_draw), self.graphics_replies.deadline()) {
+            (Some(a), Some(b)) => now >= std::cmp::min(a, b),
+            (Some(a), None) => now >= a,
+            (None, Some(b)) => now >= b,
+            (None, None) => false,
+        }
+    }
+
+    fn should_quit(&self) -> bool {
+        self.done || self.failure.is_some()
+    }
+
+    fn ai_context(&self) -> String {
+        format!(
+            "music-player connected={} status={:?}",
+            self.app.connected, self.app.state.status
+        )
+    }
 }
 
 async fn spectrum_stream(
