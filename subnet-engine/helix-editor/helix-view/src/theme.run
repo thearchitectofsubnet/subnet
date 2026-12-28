@@ -24,9 +24,187 @@ use toml::{map::Map, Value};
 use crate::graphics::UnderlineStyle;
 pub use crate::graphics::{Color, Modifier, Style};
 
+
+/// Owner style engine (console core/style-engine): the active `.style`
+/// theme supplies every colour helix draws with. Resolution mirrors
+/// `style_dir()` there: $CONSOLE_STYLE_DIR, else the directory named by
+/// ~/.config/run/style-dir. Roles and defaults are the same four:
+/// text, dim, error, bg.
+fn owner_style_dir() -> Option<PathBuf> {
+    if let Ok(dir) = std::env::var("CONSOLE_STYLE_DIR") {
+        let dir = PathBuf::from(dir);
+        if dir.is_dir() {
+            return Some(dir);
+        }
+    }
+    let pointer = std::env::var_os("HOME")
+        .map(|home| PathBuf::from(home).join(".config").join("run").join("style-dir"))?;
+    let dir = std::fs::read_to_string(pointer).ok()?;
+    let dir = PathBuf::from(dir.trim());
+    if dir.is_dir() {
+        Some(dir)
+    } else {
+        None
+    }
+}
+
+fn owner_style_role(style: &str, role: &str) -> Option<String> {
+    style.lines().find_map(|line| {
+        let line = line.trim_start();
+        let rest = line.strip_prefix(role)?;
+        let rest = rest.trim_start().strip_prefix('=')?;
+        Some(rest.trim().to_string())
+    })
+}
+
+fn owner_style_colors() -> (String, String, String, Option<String>) {
+    let mut text = "#ffffff".to_string();
+    let mut dim = "#6e6e6e".to_string();
+    let mut error = "#dc2828".to_string();
+    let mut bg: Option<String> = None;
+    if let Some(dir) = owner_style_dir() {
+        if let Ok(active) = std::fs::read_to_string(dir.join("active")) {
+            let active = active.trim();
+            if !active.is_empty() {
+                if let Ok(style) = std::fs::read_to_string(dir.join(format!("{active}.style"))) {
+                    if let Some(v) = owner_style_role(&style, "text") {
+                        text = v;
+                    }
+                    if let Some(v) = owner_style_role(&style, "dim") {
+                        dim = v;
+                    }
+                    if let Some(v) = owner_style_role(&style, "error") {
+                        error = v;
+                    }
+                    if let Some(v) = owner_style_role(&style, "bg") {
+                        if v != "none" {
+                            bg = Some(v);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    (text, dim, error, bg)
+}
+
+/// Rewrite a theme value onto the owner style-engine roles: the scopes
+/// helix draws with get text/dim/error/bg from the active `.style`.
+fn apply_owner_style(value: &mut Value) {
+    let (text, dim, error, bg) = owner_style_colors();
+    let Some(table) = value.as_table_mut() else {
+        return;
+    };
+    let palette = table
+        .entry("palette".to_string())
+        .or_insert_with(|| Value::Table(Map::new()));
+    if !matches!(palette, Value::Table(_)) {
+        *palette = Value::Table(Map::new());
+    }
+    if let Some(palette) = palette.as_table_mut() {
+        palette.insert("owner-text".into(), Value::String(text));
+        palette.insert("owner-dim".into(), Value::String(dim));
+        palette.insert("owner-error".into(), Value::String(error));
+        if let Some(bg) = &bg {
+            palette.insert("owner-bg".into(), Value::String(bg.clone()));
+        }
+    }
+    fn scope_entry<'a>(table: &'a mut Map<String, Value>, scope: &str) -> Option<&'a mut Map<String, Value>> {
+        let entry = table
+            .entry(scope.to_string())
+            .or_insert_with(|| Value::Table(Map::new()));
+        if !matches!(entry, Value::Table(_)) {
+            *entry = Value::Table(Map::new());
+        }
+        entry.as_table_mut()
+    }
+    for scope in [
+        "ui.text",
+        "ui.text.focus",
+        "ui.text.directory",
+        "ui.menu",
+        "ui.statusline",
+        "ui.statusline.inactive",
+        "ui.linenr.selected",
+        "comment",
+        "keyword",
+        "keyword.directive",
+        "namespace",
+        "operator",
+        "punctuation",
+        "punctuation.delimiter",
+        "punctuation.bracket",
+        "special",
+        "variable",
+        "variable.parameter",
+        "variable.builtin",
+        "variable.other.member",
+        "type",
+        "type.builtin",
+        "constructor",
+        "function",
+        "function.macro",
+        "function.builtin",
+        "tag",
+        "string",
+        "constant",
+        "constant.builtin",
+        "constant.numeric",
+        "constant.character.escape",
+        "label",
+        "attribute",
+        "markup.heading",
+        "markup.link.text",
+        "markup.raw",
+    ] {
+        if let Some(t) = scope_entry(table, scope) {
+            t.insert("fg".into(), Value::String("owner-text".into()));
+        }
+    }
+    for scope in ["ui.virtual.jump-label", "ui.debug.breakpoint"] {
+        if let Some(t) = scope_entry(table, scope) {
+            t.insert("fg".into(), Value::String("owner-error".into()));
+        }
+    }
+    for scope in [
+        "ui.virtual",
+        "ui.linenr",
+        "ui.text.inactive",
+        "ui.background.separator",
+    ] {
+        if let Some(t) = scope_entry(table, scope) {
+            t.insert("fg".into(), Value::String("owner-dim".into()));
+        }
+    }
+    if bg.is_some() {
+        if let Some(t) = scope_entry(table, "ui.background") {
+            t.insert("bg".into(), Value::String("owner-bg".into()));
+        }
+    }
+    for scope in ["ui.selection", "ui.selection.primary"] {
+        if let Some(t) = scope_entry(table, scope) {
+            t.insert("bg".into(), Value::String("owner-dim".into()));
+        }
+    }
+    if let Some(diag) = scope_entry(table, "diagnostic.error") {
+        let underline = diag
+            .entry("underline".to_string())
+            .or_insert_with(|| Value::Table(Map::new()));
+        if !matches!(underline, Value::Table(_)) {
+            *underline = Value::Table(Map::new());
+        }
+        if let Some(underline) = underline.as_table_mut() {
+            underline.insert("color".into(), Value::String("owner-error".into()));
+        }
+    }
+}
+
 pub static DEFAULT_THEME_DATA: LazyLock<Value> = LazyLock::new(|| {
     let bytes = include_bytes!("../../theme.toml");
-    toml::from_str(str::from_utf8(bytes).unwrap()).expect("Failed to parse base default theme")
+    let mut value: Value =
+        toml::from_str(str::from_utf8(bytes).unwrap()).expect("Failed to parse base default theme");
+    apply_owner_style(&mut value);
+    value
 });
 
 pub static BASE16_DEFAULT_THEME_DATA: LazyLock<Value> = LazyLock::new(|| {
@@ -131,9 +309,9 @@ impl Loader {
         }
 
         let mut visited_paths = HashSet::new();
-        let (theme, warnings) = self
-            .load_theme(name, &mut visited_paths)
-            .map(Theme::from_toml)?;
+        let mut theme_value = self.load_theme(name, &mut visited_paths)?;
+        apply_owner_style(&mut theme_value);
+        let (theme, warnings) = Theme::from_toml(theme_value);
 
         let theme = Theme {
             name: name.into(),
