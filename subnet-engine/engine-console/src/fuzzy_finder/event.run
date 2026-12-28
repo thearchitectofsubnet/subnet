@@ -149,9 +149,9 @@ impl Future for PollFuture {
         self: Pin<&mut Self>,
         cx: &mut Context<'_>,
     ) -> TaskPoll<Self::Output> {
-        // Polling crossterm::event::poll, which is a blocking call
+        // Polling the host poll_event wrapper, a blocking call
         // Spawn it in a separate task, to avoid blocking async runtime
-        match crossterm::event::poll(self.timeout) {
+        match crate::tui_core::host::poll_event(self.timeout) {
             Ok(true) => TaskPoll::Ready(true),
             Ok(false) => {
                 // Register the task to be polled again after a delay to avoid busy-looping
@@ -169,8 +169,8 @@ async fn poll_event(timeout: Duration) -> bool {
 
 fn flush_existing_events() {
     let mut counter = 0;
-    while let Ok(true) = crossterm::event::poll(Duration::from_millis(0)) {
-        if let Ok(crossterm::event::Event::Key(_)) = crossterm::event::read() {
+    while let Ok(true) = crate::tui_core::host::poll_event(Duration::from_millis(0)) {
+        if let Ok(crossterm::event::Event::Key(_)) = crate::tui_core::host::read_event() {
             counter += 1;
         }
     }
@@ -249,7 +249,7 @@ impl EventLoop {
                     () = tx.closed() => break,
                     // if an event was received, process it
                     _ = event_available => {
-                        let maybe_event = crossterm::event::read();
+                        let maybe_event = crate::tui_core::host::read_event();
                         match maybe_event {
                             Ok(crossterm::event::Event::Key(key)) => {
                                 let key = convert_raw_event_to_key(key);
@@ -289,9 +289,9 @@ impl EventLoop {
 // This function will keep the first and last resize event.
 fn flush_resize_events(first_resize: (u16, u16)) -> ((u16, u16), (u16, u16)) {
     let mut last_resize = first_resize;
-    while let Ok(true) = crossterm::event::poll(Duration::from_millis(50)) {
+    while let Ok(true) = crate::tui_core::host::poll_event(Duration::from_millis(50)) {
         if let Ok(crossterm::event::Event::Resize(x, y)) =
-            crossterm::event::read()
+            crate::tui_core::host::read_event()
         {
             last_resize = (x, y);
         }

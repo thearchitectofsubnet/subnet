@@ -105,7 +105,7 @@ pub fn print_events(config: &Config, span: Span) -> Result<Value, ShellError> {
     let mut stdout = std::io::BufWriter::new(std::io::stderr());
 
     loop {
-        let event = crossterm::event::read()
+        let event = crate::tui_core::host::read_event()
             .map_err(|err| IoError::new_internal(err, "Could not read event"))?;
         // match Esc with no modifiers, but ignoring KeyEventState (e.g. NumLock/CapsLock)
         if let Event::Key(KeyEvent {

@@ -10,7 +10,7 @@ file: list.rs
 use crate::console_command::platform::RawModeGuard;
 use crossterm::{
     cursor::{Hide, MoveDown, MoveToColumn, MoveUp, Show},
-    event::{self, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
+    event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
     execute,
     style::Print,
     terminal::{BeginSynchronizedUpdate, Clear, ClearType, EndSynchronizedUpdate},
@@ -1762,10 +1762,10 @@ impl<'a> SelectWidget<'a> {
                 IDLE_POLL_INTERVAL
             };
             let has_event =
-                event::poll(poll_interval).map_err(io_context("poll terminal event"))?;
+                crate::tui_core::host::poll_event(poll_interval).map_err(io_context("poll terminal event"))?;
 
             if has_event {
-                match event::read().map_err(io_context("read terminal event"))? {
+                match crate::tui_core::host::read_event().map_err(io_context("read terminal event"))? {
                     Event::Key(key_event) => {
                         match self.handle_key(key_event) {
                             KeyAction::Continue => {}
@@ -2896,7 +2896,7 @@ impl<'a> SelectWidget<'a> {
         checked > 0
             && checked.is_multiple_of(FUZZY_FILTER_INTERRUPT_CHECK_INTERVAL)
             && start.elapsed() >= FUZZY_FILTER_MIN_INTERRUPT_TIME
-            && event::poll(Duration::ZERO).is_ok_and(|has_event| has_event)
+            && crate::tui_core::host::poll_event(Duration::ZERO).is_ok_and(|has_event| has_event)
     }
 
     fn score_filter_candidates<I>(

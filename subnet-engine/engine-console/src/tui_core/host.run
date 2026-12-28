@@ -311,6 +311,19 @@ pub fn host_suspend<R>(work: impl FnOnce() -> R) -> R {
     out
 }
 
+/// Poll for a terminal event without owning a loop. For bounded
+/// one-shot reads outside screens (key listens, terminal queries,
+/// fuzzy event backends feeding a hosted screen): tui_core is the
+/// only module that calls crossterm's poll/read directly.
+pub fn poll_event(timeout: std::time::Duration) -> std::io::Result<bool> {
+    crossterm::event::poll(timeout)
+}
+
+/// Read one terminal event. See [`poll_event`].
+pub fn read_event() -> std::io::Result<crossterm::event::Event> {
+    crossterm::event::read()
+}
+
 fn run_hosted_loop<S: HostedScreen, B: ratatui::backend::Backend>(
     screen: &mut S,
     term: &mut ratatui::Terminal<B>,

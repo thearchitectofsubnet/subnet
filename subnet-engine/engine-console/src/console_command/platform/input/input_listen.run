@@ -140,7 +140,7 @@ There are 4 `key_type` variants:
 
         loop {
             if let Some(t) = remaining_time
-                && !crossterm::event::poll(t).map_err(|_| {
+                && !crate::tui_core::host::poll_event(t).map_err(|_| {
                     ShellError::Generic(GenericError::new("Error with user input", "", head))
                 })?
             {
@@ -150,7 +150,7 @@ There are 4 `key_type` variants:
                     head,
                 )));
             }
-            let event = crossterm::event::read().map_err(|_| {
+            let event = crate::tui_core::host::read_event().map_err(|_| {
                 ShellError::Generic(GenericError::new("Error with user input", "", head))
             })?;
             let event = parse_event(head, &event, &event_type_filter, add_raw);

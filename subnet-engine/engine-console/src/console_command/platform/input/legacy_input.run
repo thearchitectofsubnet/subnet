@@ -66,16 +66,16 @@ pub trait LegacyInput {
         let mut buf = String::new();
 
         // clear terminal events
-        while crossterm::event::poll(Duration::from_secs(0)).map_err(&from_io_error)? {
+        while crate::tui_core::host::poll_event(Duration::from_secs(0)).map_err(&from_io_error)? {
             // If there's an event, read it to remove it from the queue
-            let _ = crossterm::event::read().map_err(&from_io_error)?;
+            let _ = crate::tui_core::host::read_event().map_err(&from_io_error)?;
         }
 
         loop {
             if i64::try_from(buf.len()).unwrap_or(0) >= numchar.item {
                 break;
             }
-            match crossterm::event::read() {
+            match crate::tui_core::host::read_event() {
                 Ok(Event::Key(k)) => match k.kind {
                     KeyEventKind::Press | KeyEventKind::Repeat => {
                         match k.code {
