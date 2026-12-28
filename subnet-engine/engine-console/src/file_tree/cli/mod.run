@@ -191,21 +191,39 @@ where
         return Ok(None);
     }
 
-    let mut w = display::writer();
+    let w = display::writer();
     let app = App::new(&context)?;
-    w.queue(EnterAlternateScreen)?;
-    w.queue(cursor::Hide)?;
-    if context.capture_mouse {
-        w.queue(EnableMouseCapture)?;
+    let capture_mouse = context.capture_mouse;
+    let kitty_keyboard = config.enable_kitty_keyboard.unwrap_or(false) && context.is_tty;
+    // The one hosted loop owns raw mode, the alternate screen,
+    // stdin and shutdown; the setup closure queues the same
+    // first escapes the old code queued by hand (cursor hide,
+    // optional mouse capture and kitty keyboard flags).
+    let mut screen = crate::file_tree::app::FileTreeScreen::new(app, context, config)?;
+    let hosted = crate::tui_core::host::run_hosted_on(&mut screen, w, move |w| {
+        let _ = w.queue(crossterm::cursor::Hide);
+        if capture_mouse {
+            let _ = w.queue(crossterm::event::EnableMouseCapture);
+        }
+        if kitty_keyboard {
+            let _ = w.queue(crossterm::event::PushKeyboardEnhancementFlags(
+                crossterm::event::KeyboardEnhancementFlags::REPORT_EVENT_TYPES,
+            ));
+        }
+        let _ = w.flush();
+    });
+    let r = match hosted {
+        Ok(()) => screen.finish(),
+        Err(error) => Err(ProgramError::Internal {
+            details: format!("hosted file-tree loop failed: {error}"),
+        }),
+    };
+    if capture_mouse {
+        let _ = crossterm::execute!(
+            std::io::stderr(),
+            crossterm::event::DisableMouseCapture
+        );
     }
-    let r = app.run(&mut w, &mut context, &config);
-    w.flush()?;
-    if context.capture_mouse {
-        w.queue(DisableMouseCapture)?;
-    }
-    w.queue(cursor::Show)?;
-    w.queue(LeaveAlternateScreen)?;
-    w.flush()?;
     clear_resources();
     r
 }

@@ -54,8 +54,8 @@ use {
     },
     strict::NonEmptyVec,
     termimad::{
-        EventSource,
-        EventSourceOptions,
+        TimedEvent,
+
         crossbeam::channel::{
             Receiver,
             Sender,
@@ -840,182 +840,6 @@ impl App {
         self.panels.iter().any(Panel::has_pending_task)
     }
 
-    /// This is the main loop of the application
-    pub fn run(
-        mut self,
-        w: &mut W,
-        con: &mut AppContext,
-        conf: &Conf,
-    ) -> Result<Option<Launchable>, ProgramError> {
-        #[cfg(feature = "clipboard")]
-        {
-            // different systems have different clipboard capabilities
-            // and it may be useful to know which one we have
-            debug!("Clipboard backend: {:?}", terminal_clipboard::get_type());
-        }
-        // we listen for events in a separate thread so that we can go on listening
-        // when a long search is running, and interrupt it if needed
-        w.flush()?;
-        let combine_keys = conf.enable_kitty_keyboard.unwrap_or(false) && con.is_tty;
-        let event_source = EventSource::with_options(EventSourceOptions {
-            combine_keys,
-            ..Default::default()
-        })?;
-        con.keyboard_enhanced = event_source.supports_multi_key_combinations();
-        info!(
-            "event source is combining: {}",
-            event_source.supports_multi_key_combinations()
-        );
-
-        let rx_events = event_source.receiver();
-        let mut dam = Dam::from(rx_events);
-        let skin = AppSkin::new(conf, con.launch_args.color == TriBool::No);
-        let mut app_state = AppState::new(&con.initial_root);
-        terminal::update_title(w, &app_state, con);
-
-        self.screen.clear_bottom_right_char(w, &skin.focused)?;
-
-        #[cfg(windows)]
-        if con.cmd().is_some() {
-            // Powershell sends to runtree a resize event after it was launched
-            // which interrupts its task queue. An easy fix is to wait for a
-            // few ms for the terminal to be stabilized.
-            // It's possible some other terminals, even not on Windows, might
-            // need the same trick in the future
-            let delay = std::time::Duration::from_millis(10);
-            std::thread::sleep(delay);
-            let dropped_events = dam.clear();
-            debug!("Dropped {dropped_events} events");
-            event_source.unblock(self.quitting);
-        }
-
-        if let Some(raw_sequence) = &con.cmd() {
-            self.tx_seqs
-                .send(Sequence::new_local((*raw_sequence).to_string()))
-                .map_err(|e| ProgramError::Internal {
-                    details: format!("failed to send initial command: {e}"),
-                })?;
-        }
-
-        #[cfg(unix)]
-        let _server = con
-            .server_name
-            .as_ref()
-            .map(|server_name| {
-                let shared_root = Arc::new(Mutex::new(app_state.root.clone()));
-                let server = crate::file_tree::net::Server::new(
-                    server_name,
-                    self.tx_seqs.clone(),
-                    Arc::clone(&shared_root),
-                );
-                self.shared_root = Some(shared_root);
-                server
-            })
-            .transpose()?;
-
-        loop {
-            if !self.quitting {
-                self.display_panels(w, &skin, &app_state, con)?;
-                time!(
-                    Debug,
-                    "pending_tasks",
-                    self.do_pending_tasks(w, &skin, &mut dam, &mut app_state, con)?,
-                );
-            }
-
-            // before starting to wait for events, we enable the watcher if needed
-            if app_state.watch_tree {
-                let paths = self
-                    .state()
-                    .watchable_paths();
-                if let Err(e) = self.watcher.watch(paths) {
-                    // errors aren't uncommon, especially on huge directories
-                    warn!("Failed to watch tree: {e}");
-                    // we disable watching
-                    app_state.watch_tree = false;
-                }
-            }
-            let event = dam.next(&self.rx_seqs);
-            if app_state.watch_tree {
-                // we must unwatch before applying the command, as it will probably do many system
-                // calls that would trigger events
-                self.watcher.stop_watching()?;
-            }
-
-            #[allow(unused_mut)]
-            match event {
-                Either::First(Some(event)) => {
-                    //info!("event: {:?}", &event);
-                    if let Some(key_combination) = event.key_combination {
-                        debug!("key combination: {key_combination}");
-                    }
-                    let mut handled = false;
-
-                    // app level handling
-                    if let Some((x, y)) = event.as_click() {
-                        if self.clicked_panel_index(x, y) != self.active_panel_idx {
-                            // panel activation click
-                            self.active_panel_idx = self.clicked_panel_index(x, y);
-                            handled = true;
-                        }
-                    } else if let Event::Resize(mut width, mut height) = event.event {
-                        self.screen.set_terminal_size(width, height, con);
-                        Areas::resize_all(
-                            self.panels.as_mut_slice(),
-                            &con.layout_instructions,
-                            self.screen,
-                            self.preview_panel.is_some(),
-                        );
-                        for panel in &mut self.panels {
-                            panel.mut_state().refresh(self.screen, con);
-                        }
-                        handled = true;
-                    }
-
-                    // event handled by the panel
-                    if !handled {
-                        debug!("not handled at app level: {:?}", &event);
-                        let cmd = self.mut_panel().add_event(w, &event, &app_state, con)?;
-                        info!("command after add_event: {:?}", &cmd);
-                        self.apply_command(w, &cmd, &skin.focused, &mut app_state, con)?;
-                    }
-
-                    event_source.unblock(self.quitting);
-                }
-                Either::First(None) => {
-                    // this is how we quit the application,
-                    // when the input thread is properly closed
-                    break;
-                }
-                Either::Second(Some(sequence)) => {
-                    info!("got command sequence: {:?}", &sequence);
-                    for (input, arg_cmd) in sequence.parse(con)? {
-                        if !matches!(&arg_cmd, Command::Internal { .. }) {
-                            self.mut_panel().set_input_content(&input);
-                        }
-                        self.apply_command(w, &arg_cmd, &skin.focused, &mut app_state, con)?;
-                        if self.quitting {
-                            return Ok(self.launch_at_end.take());
-                        }
-                        self.display_panels(w, &skin, &app_state, con)?;
-                        time!(
-                            "sequence pending tasks",
-                            self.do_pending_tasks(w, &skin, &mut dam, &mut app_state, con)?,
-                        );
-                    }
-                }
-                Either::Second(None) => {
-                    warn!("I didn't expect a None to occur here");
-                }
-            }
-        }
-        terminal::reset_title(w, con);
-        if let Ok(mut manager) =  kitty::manager().lock() {
-             manager.erase_images_before(w, usize::MAX)?;
-        }
-        w.flush()?;
-
-        Ok(self.launch_at_end.take())
     }
 }
 
@@ -1027,5 +851,394 @@ fn clear_caches() {
     git::clear_status_computer_cache();
     #[cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))]
     crate::file_tree::filesystems::clear_cache();
+}
+
+/// Hosted file-tree screen (one-loop migration): the host owns
+/// stdin (its reader thread), the terminal and the reload
+/// triggers; this wrapper keeps the old App body. Host
+/// key/mouse/paste events are converted to termimad
+/// TimedEvents on the app's own channel (the Dam the
+/// pending-task computations select on, so interruptible
+/// computes keep working); resize runs the old app-level
+/// resize arm directly. Display stays termimad ANSI:
+/// display_panels and friends paint into a capture writer and
+/// draw writes the captured bytes to stderr inside the host's
+/// draw closure (the ratatui Frame buffer stays blank, the
+/// backend diff is empty, the captured paint is the frame).
+/// The sync host does not forward focus events; the panels
+/// ignored them anyway.
+pub struct FileTreeScreen {
+    app: App,
+    con: AppContext,
+    conf: Conf,
+    skin: AppSkin,
+    app_state: AppState,
+    dam: Dam,
+    event_tx: Sender<TimedEvent>,
+    scratch: W,
+    dirty: bool,
+    started: bool,
+    quit: bool,
+    launch: Option<Launchable>,
+    failure: Option<ProgramError>,
+    /// the --server listener, kept alive for the whole session
+    /// exactly as the old run loop kept it in scope
+    #[cfg(unix)]
+    server: Option<crate::file_tree::net::Server>,
+}
+
+impl FileTreeScreen {
+    /// Setup split out of the old App::run head: skin, app
+    /// state, title, initial command, optional server. The one
+    /// difference: no termimad EventSource (its stdin reader
+    /// thread would fight the host's) — host events arrive on
+    /// our own channel and con.keyboard_enhanced follows the
+    /// kitty flag the host setup pushes.
+    pub fn new(
+        mut app: App,
+        mut con: AppContext,
+        conf: Conf,
+    ) -> Result<Self, ProgramError> {
+        let (event_tx, rx_events) = unbounded::<TimedEvent>();
+        let combine_keys = conf.enable_kitty_keyboard.unwrap_or(false) && con.is_tty;
+        con.keyboard_enhanced = combine_keys;
+        info!("hosted events are combining: {combine_keys}");
+        let mut dam = Dam::from(rx_events);
+        let skin = AppSkin::new(&conf, con.launch_args.color == TriBool::No);
+        let app_state = AppState::new(&con.initial_root);
+        let mut title_window = W::capture();
+        terminal::update_title(&mut title_window, &app_state, &con);
+        let _ = std::io::stderr().write_all(&title_window.take_capture());
+
+        #[cfg(windows)]
+        if con.cmd().is_some() {
+            // Powershell sends a resize event after launch which
+            // interrupts the task queue; wait for the terminal
+            // to stabilize (the host reader has no startup queue
+            // to unblock afterwards).
+            let delay = std::time::Duration::from_millis(10);
+            std::thread::sleep(delay);
+            let dropped_events = dam.clear();
+            debug!("Dropped {dropped_events} events");
+        }
+
+        if let Some(raw_sequence) = &con.cmd() {
+            app.tx_seqs
+                .send(Sequence::new_local((*raw_sequence).to_string()))
+                .map_err(|e| ProgramError::Internal {
+                    details: format!("failed to send initial command: {e}"),
+                })?;
+        }
+
+        #[cfg(unix)]
+        let server = con
+            .server_name
+            .as_ref()
+            .map(|server_name| {
+                let shared_root = Arc::new(Mutex::new(app_state.root.clone()));
+                let server = crate::file_tree::net::Server::new(
+                    server_name,
+                    app.tx_seqs.clone(),
+                    Arc::clone(&shared_root),
+                );
+                app.shared_root = Some(shared_root);
+                server
+            })
+            .transpose()?;
+
+        Ok(Self {
+            app,
+            con,
+            conf,
+            skin,
+            app_state,
+            dam,
+            event_tx,
+            scratch: W::capture(),
+            dirty: true,
+            started: false,
+            quit: false,
+            launch: None,
+            failure: None,
+            #[cfg(unix)]
+            server,
+        })
+    }
+
+    /// Fold the session result out: quit-with-launch, or the
+    /// first captured error mapped exactly as the old `?`s did.
+    pub fn finish(mut self) -> Result<Option<Launchable>, ProgramError> {
+        if let Some(error) = self.failure.take() {
+            return Err(error);
+        }
+        Ok(self.launch.take().or_else(|| self.app.launch_at_end.take()))
+    }
+
+    fn queue_key(&mut self, key: crossterm::event::KeyEvent) {
+        let mut timed = TimedEvent::new(Event::Key(key));
+        // Termimad's EventSource always sets the combination for
+        // a key event (a combination of one when not combining);
+        // panel_input matches on this field first.
+        timed.key_combination = Some(key.into());
+        let _ = self.event_tx.send(timed);
+        self.dirty = true;
+    }
+
+    fn queue(&mut self, event: Event) {
+        let _ = self.event_tx.send(TimedEvent::new(event));
+        self.dirty = true;
+    }
+}
+
+impl crate::tui_core::host::Checkpointable for FileTreeScreen {
+    const SCREEN: &'static str = "file-tree";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({}),
+        )
+    }
+
+    fn restore(&mut self, _state: &serde_json::Value) {}
+}
+
+impl crate::tui_core::host::HostedScreen for FileTreeScreen {
+    /// Tick-driven: watcher refresh sequences and pending-task
+    /// progress land at this cadence; keys/mouse wake instantly.
+    const POLL_MS: u64 = 50;
+
+    fn on_unmount(&mut self) {
+        // the old run tail, as a capture flushed to stderr; on
+        // the sequence-quit path the old code returned before
+        // this tail — erasing images and resetting the title
+        // there too is harmless.
+        let mut w = W::capture();
+        terminal::reset_title(&mut w, &self.con);
+        if let Ok(mut manager) = kitty::manager().lock() {
+            let _ = manager.erase_images_before(&mut w, usize::MAX);
+        }
+        let bytes = w.take_capture();
+        let _ = std::io::stderr().write_all(&bytes);
+        let _ = std::io::stderr().flush();
+    }
+
+    fn tick(&mut self) {
+        if self.quit || self.failure.is_some() {
+            return;
+        }
+        if !self.app.quitting {
+            if self.app.has_pending_task() || self.dam.has_event() {
+                self.dirty = true;
+            }
+            if let Err(error) = self.app.do_pending_tasks(
+                &mut self.scratch,
+                &self.skin,
+                &mut self.dam,
+                &mut self.app_state,
+                &self.con,
+            ) {
+                self.failure = Some(error);
+                return;
+            }
+        }
+        // before waiting for events, enable the watcher if needed
+        if self.app_state.watch_tree {
+            let paths = self.app.state().watchable_paths();
+            if let Err(e) = self.app.watcher.watch(paths) {
+                // errors aren't uncommon, especially on huge directories
+                warn!("Failed to watch tree: {e}");
+                // we disable watching
+                self.app_state.watch_tree = false;
+            }
+        }
+        let Some(event) = self.dam.next_now(&self.app.rx_seqs) else {
+            return;
+        };
+        if self.app_state.watch_tree {
+            // we must unwatch before applying the command, as it will probably do many system
+            // calls that would trigger events
+            if let Err(error) = self.app.watcher.stop_watching() {
+                self.failure = Some(error.into());
+                return;
+            }
+        }
+        self.dirty = true;
+        match event {
+            Either::First(Some(event)) => {
+                // (host resize goes through handle_resize, but
+                // the arm is kept verbatim for completeness)
+                //info!("event: {:?}", &event);
+                if let Some(key_combination) = event.key_combination {
+                    debug!("key combination: {key_combination}");
+                }
+                let mut handled = false;
+
+                // app level handling
+                if let Some((x, y)) = event.as_click() {
+                    if self.app.clicked_panel_index(x, y) != self.app.active_panel_idx {
+                        // panel activation click
+                        self.app.active_panel_idx = self.app.clicked_panel_index(x, y);
+                        handled = true;
+                    }
+                } else if let Event::Resize(mut width, mut height) = event.event {
+                    self.app.screen.set_terminal_size(width, height, con);
+                    Areas::resize_all(
+                        self.app.panels.as_mut_slice(),
+                        &self.con.layout_instructions,
+                        self.screen,
+                        self.app.preview_panel.is_some(),
+                    );
+                    for panel in &mut self.app.panels {
+                        panel.mut_state().refresh(self.app.screen, &self.con);
+                    }
+                    handled = true;
+                }
+
+                // event handled by the panel
+                if !handled {
+                    debug!("not handled at app level: {:?}", &event);
+                    let cmd = self.app.mut_panel().add_event(&mut self.scratch, &event, &self.app_state, &self.con)?;
+                    info!("command after add_event: {:?}", &cmd);
+                    self.app.apply_command(&mut self.scratch, &cmd, &self.skin.focused, &mut self.app_state, &self.con)?;
+                }
+
+                // the host reader has no queue to unblock
+            }
+                if self.app.quitting {
+                    self.quit = true;
+                }
+            }
+            Either::First(None) => {
+                // the input channel is closed: cannot happen
+                // while we hold event_tx, but quit rather than spin
+                self.quit = true;
+            }
+            Either::Second(Some(sequence)) => {
+                info!("got command sequence: {:?}", &sequence);
+                let parsed = match sequence.parse(&self.con) {
+                    Ok(parsed) => parsed,
+                    Err(error) => {
+                        self.failure = Some(error);
+                        return;
+                    }
+                };
+                for (input, arg_cmd) in parsed {
+                info!("got command sequence: {:?}", &sequence);
+                for (input, arg_cmd) in sequence.parse(con)? {
+                    if !matches!(&arg_cmd, Command::Internal { .. }) {
+                        self.app.mut_panel().set_input_content(&input);
+                    }
+                    self.app.apply_command(&mut self.scratch, &arg_cmd, &self.skin.focused, &mut self.app_state, &self.con)?;
+                        if self.app.quitting {
+                            self.launch = self.app.launch_at_end.take(); self.quit = true; break;
+                    }
+                    // redraw happens in draw(); the host draws right after tick
+                    time!(
+                        "sequence pending tasks",
+                        self.app.do_pending_tasks(&mut self.scratch, &self.skin, &mut self.dam, &mut self.app_state, &self.con)?,
+                    );
+                }
+            }
+            }
+            Either::Second(None) => {
+                warn!("I didn't expect a None to occur here");
+            }
+        }
+    }
+
+    fn draw(&mut self, _frame: &mut ratatui::Frame) {
+        if self.quit || self.failure.is_some() {
+            return;
+        }
+        // discard tick-time partial writes (input-field echoes);
+        // the full display below repaints everything.
+        let _ = self.scratch.take_capture();
+        if !self.started {
+            self.started = true;
+            if let Err(error) = self
+                .app
+                .screen
+                .clear_bottom_right_char(&mut self.scratch, &self.skin.focused)
+            {
+                self.failure = Some(error);
+                return;
+            }
+        }
+        if let Err(error) = self.app.display_panels(
+            &mut self.scratch,
+            &self.skin,
+            &self.app_state,
+            &self.con,
+        ) {
+            self.failure = Some(error);
+            return;
+        }
+        let bytes = self.scratch.take_capture();
+        let painted = std::io::stderr()
+            .write_all(&bytes)
+            .and_then(|()| std::io::stderr().flush());
+        if let Err(error) = painted {
+            self.failure = Some(error.into());
+            return;
+        }
+        self.dirty = false;
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.queue_key(key);
+        true
+    }
+
+    fn handle_key_release(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.queue_key(key);
+        true
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        self.queue(Event::Mouse(mouse));
+        true
+    }
+
+    fn handle_paste(&mut self, text: String) -> bool {
+        self.queue(Event::Paste(text));
+        true
+    }
+
+    fn handle_resize(&mut self, width: u16, height: u16) {
+        // the old app-level resize arm, run directly: the host
+        // never queues resizes into the Dam
+        self.app.screen.set_terminal_size(width, height, &self.con);
+        Areas::resize_all(
+            self.app.panels.as_mut_slice(),
+            &self.con.layout_instructions,
+            self.app.screen,
+            self.app.preview_panel.is_some(),
+        );
+        for panel in &mut self.app.panels {
+            panel.mut_state().refresh(self.app.screen, &self.con);
+        }
+        self.dirty = true;
+    }
+
+    fn wants_redraw(&self) -> bool {
+        self.dirty
+    }
+
+    fn should_quit(&self) -> bool {
+        self.quit || self.failure.is_some()
+    }
+
+    fn ai_context(&self) -> String {
+        format!(
+            "file-tree root={} panels={} active={} quitting={}",
+            self.app_state.root.display(),
+            self.app.panels.len().get(),
+            self.app.active_panel_idx,
+            self.app.quitting
+        )
+    }
 }
 code end

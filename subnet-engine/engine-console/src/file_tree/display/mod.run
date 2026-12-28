@@ -77,11 +77,54 @@ pub static BRANCH_FILLING: Lazy<Filling> = Lazy::new(|| Filling::from_char('─'
 pub const WIDE_STATUS: bool = false;
 
 /// the type used by all GUI writing functions
-pub type W = std::io::BufWriter<std::io::Stderr>;
+/// The writer the application draws to: the real stderr
+/// terminal, or an in-memory capture used while hosted (the
+/// host owns the terminal; draw captures the termimad ANSI
+/// paint into a Vec and writes it to stderr inside the host's
+/// draw closure).
+pub enum W {
+    Real(std::io::BufWriter<std::io::Stderr>),
+    Capture(Vec<u8>),
+}
+
+impl W {
+    /// An in-memory capture writer (hosted draw path).
+    #[must_use]
+    pub fn capture() -> Self {
+        Self::Capture(Vec::new())
+    }
+
+    /// Take the captured bytes out (capture writers only).
+    pub fn take_capture(&mut self) -> Vec<u8> {
+        match self {
+            Self::Capture(bytes) => std::mem::take(bytes),
+            Self::Real(_) => Vec::new(),
+        }
+    }
+}
+
+impl std::io::Write for W {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        match self {
+            Self::Real(w) => w.write(buf),
+            Self::Capture(bytes) => {
+                bytes.extend_from_slice(buf);
+                Ok(buf.len())
+            }
+        }
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        match self {
+            Self::Real(w) => w.flush(),
+            Self::Capture(_) => Ok(()),
+        }
+    }
+}
 
 /// return the writer used by the application
 #[must_use]
 pub fn writer() -> W {
-    std::io::BufWriter::new(std::io::stderr())
+    W::Real(std::io::BufWriter::new(std::io::stderr()))
 }
 code end

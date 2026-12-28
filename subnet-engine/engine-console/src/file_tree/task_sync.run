@@ -183,6 +183,30 @@ impl Dam {
             }
         }
     }
+
+    /// Non-blocking version of `next`: returns None when neither
+    /// the event receiver nor `other` has anything ready. Used by
+    /// the hosted tick, which polls instead of blocking.
+    pub fn next_now<T>(
+        &mut self,
+        other: &Receiver<T>,
+    ) -> Option<Either<Option<TimedEvent>, Option<T>>> {
+        if self.in_dam.is_some() {
+            Some(Either::First(self.in_dam.take()))
+        } else {
+            select! {
+                recv(self.receiver) -> event => Some(Either::First(match event {
+                    Ok(event) => Some(event),
+                    Err(_) => None,
+                })),
+                recv(other) -> o => Some(Either::Second(match o {
+                    Ok(o) => Some(o),
+                    Err(_) => None,
+                })),
+                default => None,
+            }
+        }
+    }
 }
 
 pub struct DamObserver {
