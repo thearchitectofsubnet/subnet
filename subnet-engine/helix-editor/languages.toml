@@ -5658,7 +5658,12 @@ source = { git = "https://github.com/wharflab/tree-sitter-batch", rev = "5fc5f54
 
 [[language]]
 name = "run"
+grammar = "run"
 scope = "source.run"
 file-types = ["run"]
 roots = ["."]
 comment-tokens = ["#"]
+
+[[grammar]]
+name = "run"
+source = { path = "grammars/run" }
