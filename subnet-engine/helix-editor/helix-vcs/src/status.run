@@ -1,0 +1,40 @@
+title start
+kind: default
+name: status (subnet-engine/helix-editor/helix-vcs/src/status.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-vcs/src/status.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: status.rs
+use std::path::{Path, PathBuf};
+
+/// States for a file having been changed.
+pub enum FileChange {
+    /// Not tracked by the VCS.
+    Untracked { path: PathBuf },
+    /// File has been modified.
+    Modified { path: PathBuf },
+    /// File modification is in conflict with a different update.
+    Conflict { path: PathBuf },
+    /// File has been deleted.
+    Deleted { path: PathBuf },
+    /// File has been renamed.
+    Renamed {
+        from_path: PathBuf,
+        to_path: PathBuf,
+    },
+}
+
+impl FileChange {
+    pub fn path(&self) -> &Path {
+        match self {
+            Self::Untracked { path } => path,
+            Self::Modified { path } => path,
+            Self::Conflict { path } => path,
+            Self::Deleted { path } => path,
+            Self::Renamed { to_path, .. } => to_path,
+        }
+    }
+}
+code end

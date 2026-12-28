@@ -1,0 +1,16 @@
+title start
+kind: default
+name: calls (subnet-engine/helix-editor/tests/query/highlights/rust/calls.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/tests/query/highlights/rust/calls.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: calls.rs
+fn main() {
+    invokeit();
+//  ^ @function
+    let s = String::new();
+//          ^ @type
+}
+code end

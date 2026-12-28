@@ -1,0 +1,20 @@
+title start
+kind: default
+name: edge (subnet-engine/helix-editor/tests/query/highlights/rust/edge.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/tests/query/highlights/rust/edge.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: edge.rs
+fn m() {
+    obj.first().second();
+//      ^ @function.method
+//               ^ @function.method
+    let n = outer(inner(x));
+//          ^ @function
+//                ^ @function
+    let f = build().field;
+//                  ^ @variable.other.member
+}
+code end

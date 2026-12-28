@@ -1,0 +1,11 @@
+title start
+kind: default
+name: readme (subnet-engine/helix-editor/runtime/queries/ripple/readme.md)
+title end
+paragraph start
+subnet-engine/helix-editor/runtime/queries/ripple/readme.md lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: readme.md
+Taken from https://github.com/Ripple-TS/ripple/tree/6ccf86deaf03d48b2ca325b61bb129601628f8c6/packages/tree-sitter/queries
+code end

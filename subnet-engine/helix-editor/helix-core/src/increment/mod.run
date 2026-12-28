@@ -1,0 +1,20 @@
+title start
+kind: default
+name: mod (subnet-engine/helix-editor/helix-core/src/increment/mod.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-core/src/increment/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+mod date_time;
+mod integer;
+
+pub fn integer(selected_text: &str, amount: i64) -> Option<String> {
+    integer::increment(selected_text, amount)
+}
+
+pub fn date_time(selected_text: &str, amount: i64) -> Option<String> {
+    date_time::increment(selected_text, amount)
+}
+code end

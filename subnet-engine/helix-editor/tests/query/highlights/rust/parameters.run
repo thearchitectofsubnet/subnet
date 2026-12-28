@@ -1,0 +1,15 @@
+title start
+kind: default
+name: parameters (subnet-engine/helix-editor/tests/query/highlights/rust/parameters.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/tests/query/highlights/rust/parameters.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: parameters.rs
+fn helper(count: i32) -> i32 {
+//        ^ @variable.parameter
+//               ^ @type.builtin
+    count
+}
+code end

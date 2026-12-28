@@ -1,0 +1,11 @@
+title start
+kind: default
+name: annotations (subnet-engine/helix-editor/helix-view/src/annotations.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-view/src/annotations.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: annotations.rs
+pub mod diagnostics;
+code end

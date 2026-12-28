@@ -1,0 +1,34 @@
+title start
+kind: default
+name: integration (subnet-engine/helix-editor/helix-term/tests/integration.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-term/tests/integration.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: integration.rs
+#[cfg(feature = "integration")]
+mod test {
+    mod helpers;
+
+    use helix_core::{syntax::config::AutoPairConfig, Selection};
+    use helix_term::config::Config;
+
+    use indoc::indoc;
+
+    use self::helpers::*;
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn hello_world() -> anyhow::Result<()> {
+        test(("#[\n|]#", "ihello world<esc>", "hello world#[|\n]#")).await?;
+        Ok(())
+    }
+
+    mod auto_pairs;
+    mod command_line;
+    mod commands;
+    mod completion;
+    mod movement;
+    mod splits;
+}
+code end

@@ -1,0 +1,16 @@
+title start
+kind: default
+name: README (subnet-engine/helix-editor/helix-tui/README.md)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-tui/README.md lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: README.md
+# helix-tui
+
+This library is a fork of the great library
+[tui-rs](https://github.com/fdehau/tui-rs/). We've mainly relied on the double
+buffer implementation and render diffing, side-stepping its widget and
+layouting.
+code end

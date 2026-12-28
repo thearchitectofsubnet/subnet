@@ -1,0 +1,19 @@
+title start
+kind: default
+name: lib (subnet-engine/helix-editor/helix-tui/src/lib.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-tui/src/lib.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: lib.rs
+pub mod backend;
+pub mod buffer;
+pub mod layout;
+pub mod symbols;
+pub mod terminal;
+pub mod text;
+pub mod widgets;
+
+pub use self::terminal::{Terminal, TerminalOptions, Viewport};
+code end

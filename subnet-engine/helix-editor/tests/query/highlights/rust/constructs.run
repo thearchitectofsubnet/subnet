@@ -1,0 +1,23 @@
+title start
+kind: default
+name: constructs (subnet-engine/helix-editor/tests/query/highlights/rust/constructs.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/tests/query/highlights/rust/constructs.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: constructs.rs
+use std::fmt;
+//  ^ @namespace
+enum Color { Red }
+//           ^ @type.enum.variant
+fn f(self) {
+//   ^ @variable.builtin
+    println!("ok");
+//  ^ @function.macro
+    self.helper();
+//       ^ @function.method
+    let p = Point {};
+//          ^ @constructor
+}
+code end

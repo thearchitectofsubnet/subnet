@@ -1,0 +1,15 @@
+title start
+kind: default
+name: README (subnet-engine/helix-editor/book/src/guides/README.md)
+title end
+paragraph start
+subnet-engine/helix-editor/book/src/guides/README.md lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: README.md
+# Guides
+
+This section contains guides for adding new languages to Helix: language and
+grammar configuration, and the tree-sitter query files that drive highlighting,
+power indentation, textobjects, symbol tags, and other features.
+code end

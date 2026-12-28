@@ -1,0 +1,23 @@
+title start
+kind: default
+name: enhancement (subnet-engine/helix-editor/.github/ISSUE_TEMPLATE/enhancement.md)
+title end
+paragraph start
+subnet-engine/helix-editor/.github/ISSUE_TEMPLATE/enhancement.md lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: enhancement.md
+---
+name: Enhancement
+about: Suggest an improvement
+title: ''
+labels: C-enhancement
+assignees: ''
+---
+
+<!--
+Your enhancement may already be reported!
+Please search on the issue tracker before creating a new issue.
+If this is an idea for a feature, please open an "Idea" Discussion instead.
+-->
+code end

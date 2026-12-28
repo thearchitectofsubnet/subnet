@@ -1,0 +1,45 @@
+title start
+kind: default
+name: terminal (subnet-engine/helix-editor/helix-tui/tests/terminal.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-tui/tests/terminal.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: terminal.rs
+use helix_tui::{
+    backend::{Backend, TestBackend},
+    Terminal,
+};
+
+#[test]
+fn terminal_buffer_size_should_not_be_limited() {
+    let backend = TestBackend::new(400, 400);
+    let terminal = Terminal::new(backend).unwrap();
+    let size = terminal.backend().size().unwrap();
+    assert_eq!(size.width, 400);
+    assert_eq!(size.height, 400);
+}
+
+// #[test]
+// fn terminal_draw_returns_the_completed_frame() -> Result<(), Box<dyn Error>> {
+//     let backend = TestBackend::new(10, 10);
+//     let mut terminal = Terminal::new(backend)?;
+//     let frame = terminal.draw(|f| {
+//         let text = Text::from("Test");
+//         let paragraph = Paragraph::new(&text);
+//         f.render_widget(paragraph, f.size());
+//     })?;
+//     assert_eq!(frame.buffer.get(0, 0).symbol, "T");
+//     assert_eq!(frame.area, Rect::new(0, 0, 10, 10));
+//     terminal.backend_mut().resize(8, 8);
+//     let frame = terminal.draw(|f| {
+//         let text = Text::from("test");
+//         let paragraph = Paragraph::new(&text);
+//         f.render_widget(paragraph, f.size());
+//     })?;
+//     assert_eq!(frame.buffer.get(0, 0).symbol, "t");
+//     assert_eq!(frame.area, Rect::new(0, 0, 8, 8));
+//     Ok(())
+// }
+code end

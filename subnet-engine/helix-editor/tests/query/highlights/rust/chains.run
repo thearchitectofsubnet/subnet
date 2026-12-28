@@ -1,0 +1,17 @@
+title start
+kind: default
+name: chains (subnet-engine/helix-editor/tests/query/highlights/rust/chains.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/tests/query/highlights/rust/chains.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: chains.rs
+fn m() {
+    let r = a.b.c().d.e();
+//            ^ @variable.other.member
+//              ^ @function.method
+//                  ^ @variable.other.member
+//                    ^ @function.method
+}
+code end

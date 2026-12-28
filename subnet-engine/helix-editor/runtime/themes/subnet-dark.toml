@@ -1,0 +1,5 @@
+inherits = "default"
+"ui.text" = { fg = "#ffffff" }
+"ui.background" = { bg = "#000000" }
+"ui.dim" = { fg = "#6e6e6e" }
+error = { fg = "#dc2828" }

@@ -18,7 +18,7 @@ identity start
 identity end
 
 origin start
-  local engine-console/tui/run-editor
+  local helix-editor
 origin end
 
 forge start
@@ -26,22 +26,16 @@ forge start
   editor
     cargo build
       --target-dir target
-      --manifest-path run-editor/editor/Cargo.toml
-      --bin hot-path
-      --bin runtd
-      --bin face
+      --manifest-path Cargo.toml
+      --bin hx
   stage end
 forge end
 
 deliver start
-  target/debug/hot-path
-    -> bin/hot-path
-  target/debug/runtd
-    -> bin/runtd
-  target/debug/face
-    -> bin/face
-  tree editor
-    -> editor
+  target/debug/hx
+    -> bin/hx
+  tree runtime
+    -> bin/runtime
 deliver end
 
 proof start
