@@ -18,7 +18,7 @@ identity start
 identity end
 
 origin start
-  local engine-console/tui/terminal-multiplexer
+  local terminal-multiplexer
 origin end
 
 forge start
