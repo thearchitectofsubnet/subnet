@@ -7,6 +7,7 @@ subnet-engine/helix-editor/helix-term/src/ui/mod.rs lives here as .run only (own
 paragraph end
 code start
 file: mod.rs
+pub mod boxes;
 mod completion;
 mod document;
 pub(crate) mod editor;

@@ -1,0 +1,202 @@
+title start
+kind: default
+name: screen (subnet-engine/helix-editor/helix-term/src/ui/boxes/screen.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-term/src/ui/boxes/screen.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. Ported from the old editor's drawing/screen.rs (Rust only); the terminal emitter tail is omitted because helix-tui owns the surface.
+paragraph end
+code start
+file: screen.rs
+//! Terminal screen painting, translated from `drawing/screen.rkt`.
+//!
+//! The frame builder, cursor placement and the reversed single-line mode
+//! footer come from the old editor. Helix's `helix-tui` buffer owns the
+//! final diff/emission, so only the frame logic is ported here.
+#![allow(dead_code)]
+
+use std::sync::Mutex;
+
+use super::style;
+
+fn ansi(code: &str) -> String {
+    format!("\x1b[{code}")
+}
+
+pub const CLEAR_SCREEN: &str = "\x1b[2J\x1b[H";
+
+const SYNC_BEGIN: &str = "\x1b[?2026h";
+const SYNC_END: &str = "\x1b[?2026l";
+
+fn erase_lines(text: &str) -> String {
+    format!("\x1b[2K{}", text.replace('\n', "\n\x1b[2K"))
+}
+
+pub fn cursor_to(row: usize, column: usize) -> String {
+    ansi(&format!("{row};{column}H"))
+}
+
+/// Decode as much of `bytes[..n]` as forms valid UTF-8.
+fn decode_prefix(bytes: &[u8], n: usize) -> String {
+    let mut take = n.min(bytes.len());
+    loop {
+        if take == 0 {
+            return String::new();
+        }
+        match std::str::from_utf8(&bytes[..take]) {
+            Ok(text) => return text.to_string(),
+            Err(_) => take -= 1,
+        }
+    }
+}
+
+/// One-based line and zero-based column of a byte `point` in `text`.
+pub fn point_line(text: &str, point: usize) -> (usize, usize) {
+    let before = decode_prefix(text.as_bytes(), point);
+
+    let mut newlines = 0usize;
+    let mut last_start = 0usize;
+    for (i, ch) in before.chars().enumerate() {
+        if ch == '\n' {
+            newlines += 1;
+            last_start = i + 1;
+        }
+    }
+
+    (newlines + 1, before.chars().count() - last_start)
+}
+
+/// Cut or pad a line to `width` characters, expanding tabs to four spaces.
+pub fn fit(line: &str, width: usize) -> String {
+    let clean = line.replace('\t', "    ");
+    let length = clean.chars().count();
+    let mut fitted: String = clean.chars().take(width).collect();
+    if length < width {
+        fitted.push_str(&" ".repeat(width - length));
+    }
+    fitted
+}
+
+/// The old editor's mode footer: a reversed single-line bar, or one plain
+/// line per line of a multiline mode line.
+pub fn footer_string(mode_line: &str, width: usize) -> String {
+    if mode_line.is_empty() {
+        String::new()
+    } else if mode_line.contains('\n') {
+        let joined = mode_line
+            .split('\n')
+            .map(|line| fit(line, width))
+            .collect::<Vec<_>>()
+            .join("\n");
+        format!("{}{}{}", style::sgr("text"), joined, ansi("0m"))
+    } else {
+        format!(
+            "{}{}{}{}{}",
+            style::sgr("text"),
+            ansi("7m"),
+            fit(mode_line, width),
+            ansi("27m"),
+            ansi("39m")
+        )
+    }
+}
+
+/// Keyword options of [`paint_frame`].
+///
+/// `FrameOptions::new(width)` gives the old editor's defaults
+/// `#:offset 0 #:left 0 #:full width #:overlay ""`.
+#[derive(Clone, Copy)]
+pub struct FrameOptions<'a> {
+    pub offset: usize,
+    pub left: usize,
+    pub full: usize,
+    pub overlay: &'a str,
+}
+
+impl<'a> FrameOptions<'a> {
+    pub fn new(width: usize) -> Self {
+        Self {
+            offset: 0,
+            left: 0,
+            full: width,
+            overlay: "",
+        }
+    }
+}
+
+pub fn paint_frame(
+    text: &str,
+    point: usize,
+    width: usize,
+    height: usize,
+    top: usize,
+    mode_line: &str,
+    cursor: bool,
+    preformatted: bool,
+    options: FrameOptions<'_>,
+) -> String {
+    let rows: Vec<&str> = text.split('\n').collect();
+    let visible = height.saturating_sub(1).max(1);
+    let top_line = top.min(rows.len().max(1)).max(1);
+    let (row, column) = point_line(text, point);
+    let cursor_row = row.min(top_line + visible - 1).max(top_line);
+
+    let shown: Vec<&str> = (0..visible)
+        .map(|i| {
+            let number = top_line + i;
+            if number <= rows.len() {
+                rows[number - 1]
+            } else {
+                ""
+            }
+        })
+        .collect();
+
+    let pad = " ".repeat(options.left);
+    let body = shown
+        .iter()
+        .map(|line| {
+            format!(
+                "{}{}{}",
+                pad,
+                style::sgr("text"),
+                if preformatted {
+                    line.to_string()
+                } else {
+                    fit(line, width)
+                }
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+
+    let foot = footer_string(mode_line, options.full);
+
+    let mut erased = "\n".repeat(options.offset);
+    erased.push_str(&body);
+    if !foot.is_empty() {
+        erased.push('\n');
+        erased.push_str(&foot);
+    }
+
+    let mut frame = String::new();
+    frame.push_str(SYNC_BEGIN);
+    frame.push_str(&ansi("H"));
+    frame.push_str(&erase_lines(&erased));
+    frame.push_str(options.overlay);
+    if cursor {
+        frame.push_str(&ansi("?25h"));
+        frame.push_str(&cursor_to(
+            options.offset + cursor_row - top_line + 1,
+            options.left + column + 1,
+        ));
+    } else {
+        frame.push_str(&ansi("?25l"));
+    }
+    frame.push_str(SYNC_END);
+    frame
+}
+
+/// The last frame painted, as a mutable slot shared with the running editor.
+#[allow(dead_code)]
+static LAST_FRAME: Mutex<Option<String>> = Mutex::new(None);
+code end

@@ -15,6 +15,7 @@ use crate::{
     key,
     keymap::{KeymapResult, Keymaps},
     ui::{
+        boxes,
         document::{render_document, LinePos, TextRenderer},
         statusline,
         text_decorations::{self, Decoration, DecorationManager, InlineDiagnostics},
@@ -214,6 +215,18 @@ impl EditorView {
             inline_diagnostic_config,
             config.end_of_line_diagnostics,
         ));
+        if doc
+            .language_config()
+            .and_then(|config| config.name.as_deref())
+            == Some("run")
+            || doc
+                .path()
+                .and_then(|path| path.extension())
+                .and_then(|ext| ext.to_str())
+                == Some("run")
+        {
+            decorations.add_decoration(boxes::RunBoxes::new(doc, theme));
+        }
         render_document(
             surface,
             inner,
@@ -253,6 +266,13 @@ impl EditorView {
             statusline::RenderContext::new(editor, doc, view, is_focused, &self.spinners);
 
         statusline::render(&mut context, statusline_area, surface);
+        boxes::render_mode_footer(
+            surface,
+            statusline_area,
+            &format!("{}", editor.mode()),
+            &format!("{}:{}", primary_cursor.row + 1, primary_cursor.col + 1),
+            theme,
+        );
     }
 
     pub fn render_rulers(
@@ -1681,12 +1701,26 @@ impl Component for EditorView {
                 cx.editor.theme.get("ui.text")
             };
 
-            surface.set_string(
-                area.x,
-                area.y + area.height.saturating_sub(1),
+            status_msg_width = boxes::render_note_box(
+                surface,
+                area,
+                if *severity == Severity::Error {
+                    "error"
+                } else {
+                    "text"
+                },
                 status_msg,
-                style,
-            );
+                &cx.editor.theme,
+            ) as usize;
+            if status_msg_width == 0 {
+                status_msg_width = status_msg.width();
+                surface.set_string(
+                    area.x,
+                    area.y + area.height.saturating_sub(1),
+                    status_msg,
+                    style,
+                );
+            }
         }
 
         if area.width.saturating_sub(status_msg_width as u16) > key_width {

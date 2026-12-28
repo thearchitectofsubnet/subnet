@@ -1,0 +1,243 @@
+title start
+kind: default
+name: mod (subnet-engine/helix-editor/helix-term/src/ui/boxes/mod.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-term/src/ui/boxes/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. Helix Surface adapters over the old editor's ported Rust UI: reversed mode footer, boxed status notes, titled pane boxes and the .run box-notation decoration.
+paragraph end
+code start
+file: mod.rs
+//! One job: draw the old editor's boxes interface on Helix's surface.
+//!
+//! The style, screen frame and box shape Rust code comes verbatim from the
+//! deleted runtd editor; these adapters feed its strings into `helix-tui`'s
+//! `Buffer` so every Helix screen has the same reversed mode footer, labelled
+//! box edges, boxed status notes and `.run` block-notation rails.
+
+pub mod screen;
+pub mod shapes;
+pub mod style;
+
+use crate::ui::document::{LinePos, TextRenderer};
+use crate::ui::text_decorations::Decoration;
+use helix_core::Position;
+use helix_view::{
+    graphics::{Color, Modifier, Rect, Style},
+    Document, Theme,
+};
+use tui::buffer::Buffer as Surface;
+
+/// The owner style engine's role as a Helix colour, falling back to `theme`.
+pub fn role_color(role: &str, theme: &Theme) -> Color {
+    match style::rgb(role) {
+        Some((r, g, b)) => Color::Rgb(r, g, b),
+        None => theme.get("ui.text").fg.unwrap_or(Color::White),
+    }
+}
+
+fn surface_style(role: &str, theme: &Theme) -> Style {
+    Style::default()
+        .fg(role_color(role, theme))
+        .add_modifier(if role == "dim" {
+            Modifier::DIM
+        } else {
+            Modifier::empty()
+        })
+}
+
+/// The old editor's reversed single-line mode footer, drawn with the box edge
+/// shape `╭─┤ mode ├────┤ position ├─╮` across the statusline row.
+pub fn render_mode_footer(
+    surface: &mut Surface,
+    area: Rect,
+    mode: &str,
+    position: &str,
+    theme: &Theme,
+) {
+    if area.width == 0 || area.height == 0 {
+        return;
+    }
+    let width = area.width as usize;
+    let line = shapes::box_shared::edge_line("╭", "╮", mode, position, width);
+    let line = screen::fit(&line, width);
+    let text_style = surface_style("text", theme).add_modifier(Modifier::REVERSED);
+    surface.set_style(area.with_height(1), text_style);
+    surface.set_string(area.x, area.y, &line, text_style);
+}
+
+/// A status message as the old editor's note box: `╭─┤ error ├─╮` over wrapped
+/// body lines and a `╰────╯` rule, anchored to the right above the commandline.
+/// Returns the columns the box occupies.
+pub fn render_note_box(
+    surface: &mut Surface,
+    area: Rect,
+    level: &str,
+    message: &str,
+    theme: &Theme,
+) -> u16 {
+    if area.width < 12 || area.height < 3 {
+        return 0;
+    }
+    let width = (area.width as usize).saturating_sub(2).min(40);
+    let note = shapes::notify::Note {
+        level: level.to_string(),
+        text: message.to_string(),
+        expiry: 0.0,
+    };
+    let rows = shapes::notify::note_rows(&note, width);
+    if rows.len() > area.height.saturating_sub(1) as usize {
+        return 0;
+    }
+    let x = area.x + area.width.saturating_sub(width as u16 + 1);
+    let y = area.y + area.height.saturating_sub(1 + rows.len() as u16);
+    let note_style = surface_style(if level == "error" { "error" } else { "text" }, theme);
+    let blank = surface_style("text", theme);
+    for (i, row) in rows.iter().enumerate() {
+        surface.set_string(x, y + i as u16, &format!("{}", screen::fit(row, width)), note_style);
+    }
+    // Clear the cells to the left of the note box so old frame text does not peek through.
+    if x > area.x {
+        surface.set_style(Rect::new(area.x, y, x - area.x, rows.len() as u16), blank);
+    }
+    width as u16 + 1
+}
+
+/// A titled pane box using the old editor's split-paint corners: heavy when
+/// focused, light otherwise.
+pub fn render_box(
+    surface: &mut Surface,
+    area: Rect,
+    title: &str,
+    lines: &[String],
+    theme: &Theme,
+    focused: bool,
+) {
+    if area.width < 3 || area.height < 2 {
+        return;
+    }
+    let rows = shapes::split_paint::pane_box(
+        title,
+        lines,
+        area.width as usize,
+        area.height as usize,
+        focused,
+    );
+    let border_style = surface_style("dim", theme);
+    let text_style = surface_style("text", theme);
+    for (i, row) in rows.iter().enumerate() {
+        let style = if i == 0 || i + 1 == rows.len() {
+            border_style
+        } else {
+            text_style
+        };
+        surface.set_string(area.x, area.y + i as u16, row, style);
+    }
+}
+
+const BOX_KINDS: [&str; 8] = [
+    "title",
+    "paragraph",
+    "code",
+    "list",
+    "chapter",
+    "section",
+    "quote",
+    "table",
+];
+
+/// The `kind` of a `<kind> start` or `<kind> end` delimiter line, and whether
+/// it opens a box.
+fn delimiter_of(line: &str) -> Option<(&'static str, bool)> {
+    let text = line.trim();
+    for kind in BOX_KINDS {
+        if let Some(rest) = text.strip_prefix(kind) {
+            if rest.starts_with(" start") && rest[6..].trim().is_empty() {
+                return Some((kind, true));
+            }
+            if rest.starts_with(" end") && rest[4..].trim().is_empty() {
+                return Some((kind, false));
+            }
+        }
+    }
+    None
+}
+
+/// Draws the old editor's box notation beside `.run` block delimiters.
+///
+/// A `title start` line gets `╭─┤ title ├────╮`, an end line gets `╰──────╯`,
+/// and the lines inside get a `│` rail at the same column, indented with the
+/// old editor's `│ ` depth prefix when room permits. The document text is
+/// never overwritten.
+pub struct RunBoxes<'a> {
+    doc: &'a Document,
+    rail_style: Style,
+    depth: usize,
+}
+
+impl<'a> RunBoxes<'a> {
+    pub fn new(doc: &'a Document, theme: &Theme) -> Self {
+        RunBoxes {
+            doc,
+            rail_style: surface_style("dim", theme),
+            depth: 0,
+        }
+    }
+}
+
+impl Decoration for RunBoxes<'_> {
+    fn render_virt_lines(
+        &mut self,
+        renderer: &mut TextRenderer,
+        pos: LinePos,
+        last_line_end: u16,
+        _virt_off: Position,
+    ) -> Position {
+        if pos.doc_line >= self.doc.text().len_lines() {
+            return Position::default();
+        }
+        let line = self.doc.text().line(pos.doc_line).to_string();
+        let leading = line.len() - line.trim_start_matches([' ', '\t']).len();
+        let indent = (leading / 2).min(4);
+        let x = renderer
+            .viewport
+            .x
+            .saturating_add(last_line_end)
+            .saturating_add(2);
+        let room = renderer.viewport.right().saturating_sub(x) as usize;
+
+        match delimiter_of(&line) {
+            Some((kind, true)) => {
+                self.depth = (self.depth + 1).min(4);
+                if room >= 8 {
+                    let prefix = shapes::blockview_boxes::prefix_of(indent.min(self.depth));
+                    let label = format!(
+                        "{}{}",
+                        prefix,
+                        shapes::box_shared::edge_line("╭", "╮", kind, "", room)
+                    );
+                    renderer.set_string(x, pos.visual_line, &label, self.rail_style);
+                }
+            }
+            Some((_, false)) => {
+                if room >= 8 {
+                    let prefix = shapes::blockview_boxes::prefix_of(indent.min(self.depth));
+                    let label = format!(
+                        "{}{}",
+                        prefix,
+                        shapes::box_shared::rule_line("╰", "╯", room)
+                    );
+                    renderer.set_string(x, pos.visual_line, &label, self.rail_style);
+                }
+                self.depth = self.depth.saturating_sub(1);
+            }
+            None => {
+                if self.depth > 0 && room >= 2 {
+                    let prefix = shapes::blockview_boxes::prefix_of(indent.min(self.depth));
+                    renderer.set_string(x, pos.visual_line, &prefix, self.rail_style);
+                }
+            }
+        }
+        Position::default()
+    }
+}
+code end
