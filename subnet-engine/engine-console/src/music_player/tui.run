@@ -536,7 +536,6 @@ pub async fn run(
     let mut warnings: Vec<_> = Vec::new();
     warnings.extend(plugin_catalog.warnings.iter().cloned());
     let settings_warning = (!warnings.is_empty()).then(|| warnings.join("; "));
-    let mut terminal = ratatui::try_init()?;
     let mut guard = TerminalGuard {
         _passthrough: None,
         detector: Detector::start(art),
@@ -575,7 +574,7 @@ pub async fn run(
     let (saved_spectrum, saved_style) = Settings::load(&settings_path)
         .map(|s| (s.spectrum, s.spectrum_style))
         .unwrap_or((false, SpectrumStyle::Bars));
-    let size = terminal.size()?;
+    let size = crossterm::terminal::size()?;
     let mut app = App {
         extensions: plugins::Extensions::new(plugin_catalog, client.paths.clone()),
         import_ui: imports::ImportUi::default(),
@@ -794,7 +793,7 @@ pub async fn run(
         failure: None,
     };
     let result =
-        crate::tui_core::host::run_hosted_async_loop(&mut screen, &mut terminal).await;
+        crate::tui_core::host::run_hosted_async(&mut screen).await;
     screen.app.extensions.close().await;
     spectrum_task.abort();
     watch_task.abort();
