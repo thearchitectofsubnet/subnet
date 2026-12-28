@@ -14,9 +14,8 @@ use crate::package_manager::render::{render, render_to_string};
 use crate::package_manager::session::Session;
 use crate::package_manager::stream::Readers;
 use crossterm::cursor::{Hide, Show};
-use crossterm::event::{self, DisableMouseCapture, EnableMouseCapture, Event, MouseEventKind};
+use crossterm::event::{DisableMouseCapture, EnableMouseCapture, Event};
 use crossterm::execute;
-use crossterm::terminal::{Clear, ClearType, EnterAlternateScreen, LeaveAlternateScreen};
 use crate::console_command::RawModeGuard;
 use crate::console_protocol::{
     IntoPipelineData, PipelineData, ShellError, Span, Value,
@@ -25,7 +24,7 @@ use crate::console_protocol::{
 };
 use crate::console_utils::time::Instant;
 use ratatui::layout::Rect;
-use ratatui::{Terminal, backend::CrosstermBackend};
+use std::io::Write as _;
 use std::io::stdout;
 use std::path::PathBuf;
 use std::time::Duration;
@@ -226,6 +225,88 @@ fn until_holds(
     value.as_bool()
 }
 
+/// The interactive script session as a hosted screen: the tui_core
+/// host owns the terminal and the loop; this screen only drains
+/// streams, runs refresh hooks and forwards events into the session.
+struct ScriptScreen {
+    session: Session,
+    readers: Readers,
+    refresh: Option<Duration>,
+    using: Option<Closure>,
+    last_refresh: Instant,
+}
+
+impl crate::tui_core::host::Checkpointable for ScriptScreen {
+    const SCREEN: &'static str = "script-tui";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(Self::SCREEN, Self::VERSION, serde_json::json!({}))
+    }
+
+    fn restore(&mut self, _state: &serde_json::Value) {
+        // A script session holds closures and live streams, none of
+        // it serializable; a reload keeps the running session.
+    }
+}
+
+impl crate::tui_core::host::HostedScreen for ScriptScreen {
+    const POLL_MS: u64 = 16;
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        render(frame, &mut self.session);
+    }
+
+    fn tick(&mut self) {
+        // Collect first: the append closure runs while readers poll,
+        // so batch the rows, then append them to the session.
+        let mut batches: Vec<(Vec<String>, Vec<Value>)> = Vec::new();
+        self.readers.poll(Duration::ZERO, |owners, values| {
+            batches.push((owners.to_vec(), values));
+        });
+        for (owners, values) in batches {
+            self.session.append_values(&owners, values);
+        }
+        self.session.stream_live = self.readers.is_live();
+
+        // With --refresh the `using` hook repeats on the interval.
+        if let (Some(interval), Some(closure)) = (self.refresh, self.using.clone())
+            && self.last_refresh.elapsed() >= interval
+        {
+            self.last_refresh = Instant::now();
+            self.session.run_hook(closure);
+        }
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.session.handle_event(&Event::Key(key));
+        self.session.outcome.is_some()
+    }
+
+    fn handle_key_release(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        self.session.handle_event(&Event::Key(key));
+        self.session.outcome.is_some()
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        self.session.handle_event(&Event::Mouse(mouse));
+        false
+    }
+
+    fn handle_paste(&mut self, text: String) -> bool {
+        self.session.handle_event(&Event::Paste(text));
+        false
+    }
+
+    fn handle_resize(&mut self, width: u16, height: u16) {
+        self.session.handle_event(&Event::Resize(width, height));
+    }
+
+    fn should_quit(&self) -> bool {
+        self.session.outcome.is_some()
+    }
+}
+
 /// Own the terminal until the user submits or quits.
 pub fn run(
     app: TuiApp,
@@ -250,150 +331,59 @@ pub fn run(
             opts.popup_height,
         );
     }
-    let _guard = TerminalGuard::enter(opts.mouse, true, opts.span)?;
-    let backend = CrosstermBackend::new(stdout());
-    let mut terminal = Terminal::new(backend)
-        .map_err(|e| io_error("failed to create terminal", e.to_string(), opts.span))?;
     // Lay out once before the first frame so closures see their pane size.
-    let screen = Rect {
+    let screen_rect = Rect {
         x: 0,
         y: 0,
         width: term_w,
         height: term_h,
     };
-    session.layout(session.dialog_content_area(screen));
-    // Dropped on every return, which stops the streams still producing.
-    let mut readers = Readers::open(&session.app, engine_state);
-    session.stream_live = readers.is_live();
+    session.layout(session.dialog_content_area(screen_rect));
+    // Dropped when the screen ends, which stops the streams still producing.
+    let readers = Readers::open(&session.app, engine_state);
+    let mut screen = ScriptScreen {
+        session,
+        readers,
+        refresh: opts.refresh,
+        using: opts.using,
+        last_refresh: Instant::now(),
+    };
+    screen.session.stream_live = screen.readers.is_live();
 
     // The hook runs once before the first frame; with --refresh it then
-    // repeats on the interval. Data it returns replaces the piped data for
-    // good (see `Session::replace_data`), however far a stream has got.
-    if let Some(closure) = opts.using.clone() {
-        session.run_hook(closure);
-    }
-    let mut last_refresh = Instant::now();
-
-    loop {
-        readers.poll(Duration::ZERO, |owners, values| {
-            session.append_values(owners, values)
-        });
-        session.stream_live = readers.is_live();
-
-        if let (Some(interval), Some(closure)) = (opts.refresh, opts.using.clone())
-            && last_refresh.elapsed() >= interval
-        {
-            last_refresh = Instant::now();
-            session.run_hook(closure);
-        }
-
-        terminal
-            .draw(|frame| render(frame, &mut session))
-            .map_err(|e| io_error("failed to draw TUI", e.to_string(), opts.span))?;
-
-        let poll = if session.is_resizing() {
-            Duration::from_millis(8)
-        } else if opts.refresh.is_some() {
-            Duration::from_millis(16)
-        } else {
-            Duration::from_millis(50)
-        };
-
-        if event::poll(poll)
-            .map_err(|e| io_error("failed to poll terminal events", e.to_string(), opts.span))?
-        {
-            for event in drain_events(opts.span)? {
-                if let Event::Resize(_, _) = event {
-                    let _ = terminal.autoresize();
-                }
-                session.handle_event(&event);
-                if session.outcome.is_some() {
-                    break;
-                }
-            }
-        }
-
-        if session.outcome.is_some() {
-            break;
-        }
+    // repeats on the interval (see tick). Data it returns replaces the
+    // piped data for good (see `Session::replace_data`), however far a
+    // stream has got.
+    if let Some(closure) = screen.using.clone() {
+        screen.session.run_hook(closure);
     }
 
-    // Stop the streams while the alternate screen still hides anything a
-    // stopping producer prints.
+    // The tui_core host owns raw mode (the guard above already holds
+    // it; enabling again is the same ioctl), the alternate screen and
+    // shutdown. The setup closure queues what the old guard did by
+    // hand: mouse capture when asked, then hide the cursor last.
+    let mouse = opts.mouse;
+    let hosted = crate::tui_core::host::run_hosted_on(&mut screen, stdout(), move |w| {
+        if mouse {
+            let _ = w.queue(EnableMouseCapture);
+        }
+        let _ = w.queue(Hide);
+        let _ = w.flush();
+    });
+    if mouse {
+        let _ = execute!(stdout(), DisableMouseCapture);
+    }
+    let _ = execute!(stdout(), Show);
+    hosted.map_err(|e| io_error("failed to run TUI", e.to_string(), opts.span))?;
+    let ScriptScreen {
+        session, readers, ..
+    } = screen;
     drop(readers);
-    drop(terminal);
     Ok(Value::record(session.result_fields(opts.span, None), opts.span).into_pipeline_data())
-}
-
-/// Read every pending event. A run of drag events collapses to its last
-/// position (only the final one matters), in place, so a `Down, Drag, Up`
-/// sequence keeps its order.
-fn drain_events(span: Span) -> Result<Vec<Event>, ShellError> {
-    let mut events: Vec<Event> = Vec::new();
-    loop {
-        let event = event::read()
-            .map_err(|e| io_error("failed to read terminal event", e.to_string(), span))?;
-        let is_drag =
-            |e: &Event| matches!(e, Event::Mouse(m) if matches!(m.kind, MouseEventKind::Drag(_)));
-        match events.last_mut() {
-            Some(last) if is_drag(last) && is_drag(&event) => *last = event,
-            _ => events.push(event),
-        }
-        let more = event::poll(Duration::ZERO)
-            .map_err(|e| io_error("failed to poll terminal events", e.to_string(), span))?;
-        if !more {
-            break;
-        }
-    }
-    Ok(events)
 }
 
 fn io_error(title: impl Into<String>, msg: impl Into<String>, span: Span) -> ShellError {
     ShellError::Generic(GenericError::new(title.into(), msg.into(), span))
 }
 
-struct TerminalGuard {
-    mouse: bool,
-    alt_screen: bool,
-}
-
-impl TerminalGuard {
-    fn enter(mouse: bool, alt_screen: bool, span: Span) -> Result<Self, ShellError> {
-        let mut out = stdout();
-        if alt_screen {
-            // Blank, not whatever the alternate screen held: ratatui never
-            // writes a cell that matches its blank first buffer, and a cell
-            // over the terminal-colored surface does. (`Terminal::clear`
-            // would also query the cursor, which some terminals never answer.)
-            execute!(out, EnterAlternateScreen, Clear(ClearType::All))
-                .map_err(|e| io_error("failed to enter alternate screen", e.to_string(), span))?;
-        }
-        if mouse && let Err(e) = execute!(out, EnableMouseCapture) {
-            if alt_screen {
-                let _ = execute!(out, LeaveAlternateScreen);
-            }
-            return Err(io_error(
-                "failed to enable mouse capture",
-                e.to_string(),
-                span,
-            ));
-        }
-        // Last, so nothing above can fail with the cursor hidden.
-        let _ = execute!(out, Hide);
-        Ok(Self { mouse, alt_screen })
-    }
-}
-
-impl Drop for TerminalGuard {
-    fn drop(&mut self) {
-        let mut out = stdout();
-        if self.mouse {
-            let _ = execute!(out, DisableMouseCapture);
-        }
-        if self.alt_screen {
-            let _ = execute!(out, LeaveAlternateScreen);
-        }
-        let _ = execute!(out, Show);
-    }
-}
 code end
