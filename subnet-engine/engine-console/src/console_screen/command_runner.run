@@ -348,7 +348,13 @@ pub fn enter_multiplexer() -> bool {
         Ok(path) => path,
         Err(_) => return false,
     };
-    Command::new(&me).arg("screen")
+    // Zellij (installed by its own PM package) is the console multiplexer: this instance
+    // runs inside a zellij pane, where the env vars below stop it re-entering. Without
+    // zellij installed there is no multiplexer to enter and the plain hosted screen runs.
+    let Some(zellij) = package_executable_path("zellij", "zellij") else {
+        return false;
+    };
+    Command::new(zellij).args(["--session", "console", "run", "--"]).arg(&me).arg("screen")
         .env("CONSOLE_IN_MULTIPLEXER", "1")
         .env("CONSOLE_PANE_PROGRAM", &me)
         .status()
