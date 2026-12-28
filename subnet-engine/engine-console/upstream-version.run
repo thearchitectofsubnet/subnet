@@ -84,3 +84,20 @@ version = "0.13.0"
 cloned 2026-12-16 depth 1
 paragraph end
 
+paragraph start
+cli/fetch https://github.com/xfetch-cli/xfetch.git
+commit f7f69783ba0d952c6c0e81da1cd68d794279b2e2
+pin dir cli/.upstream/fetch (fetch.url + fetch.head), consolidated into this one file 2026-12-28
+paragraph end
+
+paragraph start
+cli/fetch-api https://github.com/xfetch-cli/api.git
+commit 83ed863cd3c8bce79c2a5a94022959be24bb6abb
+pin dir cli/.upstream/fetch-api (fetch-api.url + fetch-api.head), consolidated into this one file 2026-12-28
+paragraph end
+
+paragraph start
+glab-tui https://github.com/rcieri/glab-tui.git
+commit cfb50ce6df746c1a05e66630ae5cb1ce92c77bc8
+pin dir tui/.upstream/glab-tui (glab-tui.url + glab-tui.head), consolidated into this one file 2026-12-28; the tui/ directory itself is deleted
+paragraph end
