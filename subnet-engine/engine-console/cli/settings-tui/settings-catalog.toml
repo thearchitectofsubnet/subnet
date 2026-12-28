@@ -58,9 +58,9 @@ readers = [
   "console/tree-file-manager/src/skin/roles.rs",
   "console/core/style-engine/src/style.rs",
 ]
-writer = "console/tui/settings-tui/run-style (only picks the active file; the .style files themselves are hand-written)"
+writer = "console/cli/settings-tui/run-style (only picks the active file; the .style files themselves are hand-written)"
 reload = "watch"
-notes = "One 'key = value' per line. The editor and the multiplexer poll the file stamp every 150 ms; most other programs read it once at start. The shipped copies are in console/tui/settings-tui/styles (active = monochrome-dark)."
+notes = "One 'key = value' per line. The editor and the multiplexer poll the file stamp every 150 ms; most other programs read it once at start. The shipped copies are in console/cli/settings-tui/styles (active = monochrome-dark)."
 
   [[surface.entry]]
   key = "text"
@@ -190,7 +190,7 @@ readers = [
   "console/server/main.rs",
   "console/core/style-engine/src/style.rs",
 ]
-writer = "console/tui/settings-tui/run-style set <name>; console/core/style-engine/src/style.rs; console/tui/console-screen/src/command_runner.rs"
+writer = "console/cli/settings-tui/run-style set <name>; console/core/style-engine/src/style.rs; console/tui/console-screen/src/command_runner.rs"
 reload = "watch"
 notes = "One line naming the theme: the .style file without its extension. Only [A-Za-z0-9_-] is accepted; anything else is ignored."
 
@@ -456,7 +456,7 @@ title = "Console root pointer"
 path = "$HOME/.local/state/console/root"
 format = "key-value"
 readers = [
-  "console/tui/settings-tui/settings-pane.sh",
+  "console/cli/settings-tui/settings-pane.sh",
   "console/screen/multiplexer/entry/mux.rkt",
   "console/core/style-engine/src/settings.rs",
   "runpm/entry/console.rs",
