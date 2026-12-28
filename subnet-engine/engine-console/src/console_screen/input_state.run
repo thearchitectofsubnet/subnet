@@ -627,19 +627,23 @@ impl InputState {
         }
     }
 
-    pub fn run_alt(&mut self, terminal: &mut ratatui::DefaultTerminal) {
+    pub fn run_alt(&mut self) -> bool {
         let alt = self
             .job
             .as_ref()
             .map(|j| j.wants_terminal())
             .unwrap_or(false);
         if !alt {
-            return;
+            return false;
         }
         let Some(mut job) = self.job.take() else {
-            return;
+            return false;
         };
-        let _ = crossterm::execute!(std::io::stdout(), crossterm::event::DisableBracketedPaste);
+        let _ = crossterm::execute!(
+            std::io::stdout(),
+            crossterm::event::DisableBracketedPaste,
+            crossterm::event::DisableMouseCapture
+        );
         let early = job.poll();
         if let Some(Some(info)) = self.infos.last_mut() {
             if let Some(stats) = crate::console_screen::box_stats::read(job.pid()) {
@@ -649,11 +653,18 @@ impl InputState {
         if let Some(pair) = self.pairs.last_mut() {
             pair.output.rows.extend(early);
         }
-        ratatui::restore();
-        let code = crate::console_screen::command_runner::run_passthrough(&mut job);
-        *terminal = ratatui::init();
-        let _ = terminal.clear();
-        let _ = crossterm::execute!(std::io::stdout(), crossterm::event::EnableBracketedPaste);
+        // The tui_core host owns the terminal: release it through
+        // host_suspend for the passthrough run, then re-enable the
+        // input modes the shell ran with; the host clears its
+        // buffer before the next draw (clear flag on the screen).
+        let code = crate::tui_core::host::host_suspend(|| {
+            crate::console_screen::command_runner::run_passthrough(&mut job)
+        });
+        let _ = crossterm::execute!(
+            std::io::stdout(),
+            crossterm::event::EnableBracketedPaste,
+            crossterm::event::EnableMouseCapture
+        );
         if let Some(Some(info)) = self.infos.last_mut() {
             info.duration = Some(info.started.elapsed());
             info.exit = Some(Some(code));
@@ -666,6 +677,7 @@ impl InputState {
                 pair.output.rows.push(String::new());
             }
         }
+        true
     }
 
     pub fn poll_job(&mut self) {

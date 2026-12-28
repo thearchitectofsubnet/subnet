@@ -11,13 +11,12 @@ use crate::console_screen::clipboard_copy::copy_to_clipboard;
 use crate::console_screen::input_state::InputState;
 use crate::console_screen::screen_draw::draw_screen;
 use crossterm::event::{
-    self, DisableBracketedPaste, EnableBracketedPaste, Event, KeyCode, KeyEvent, KeyModifiers,
+    DisableBracketedPaste, EnableBracketedPaste, KeyCode, KeyEvent, KeyModifiers,
 };
 use crossterm::execute;
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 use std::io::stdout;
-use std::time::Duration;
 
 fn press_code(state: &mut InputState, code: KeyCode) {
     state.press(KeyEvent::new(code, KeyModifiers::NONE));
@@ -60,56 +59,91 @@ fn print_headless_screen(width: u16, height: u16) {
     }
 }
 
-fn run_screen() {
-    if crate::console_screen::command_runner::enter_multiplexer() {
-        return;
+/// The console shell as a hosted screen: the tui_core host owns the
+/// terminal and the loop; this screen only draws, ticks and handles
+/// input. Fullscreen handoffs (external TUIs, directory jump, theme
+/// picker) release the terminal through host_suspend and ask the
+/// host to clear before the next draw.
+pub struct ConsoleScreen {
+    app: crate::console_screen::app::App,
+    clear_requested: bool,
+}
+
+impl crate::tui_core::host::Checkpointable for ConsoleScreen {
+    const SCREEN: &'static str = "console-screen";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> crate::tui_core::host::Checkpoint {
+        crate::tui_core::host::Checkpoint::new(
+            Self::SCREEN,
+            Self::VERSION,
+            serde_json::json!({
+                "text": self.app.state.text,
+                "tick": self.app.state.tick,
+            }),
+        )
     }
-    let mut terminal = ratatui::init();
-    // Some terminals never answer the cursor-position query clear() uses;
-    // that is not a reason to abort the session.
-    let _ = terminal.clear();
+
+    fn restore(&mut self, state: &serde_json::Value) {
+        // Live jobs and history hold processes, not serializable
+        // state; a reload keeps the composer text and tick count.
+        if let Some(text) = state.get("text").and_then(|v| v.as_str()) {
+            self.app.state.text = text.to_string();
+        }
+        if let Some(tick) = state.get("tick").and_then(|v| v.as_u64()) {
+            self.app.state.tick = tick as usize;
+        }
+    }
+}
+
+fn modes_off() {
+    let _ = execute!(
+        stdout(),
+        DisableBracketedPaste,
+        crossterm::event::DisableMouseCapture
+    );
+}
+
+fn modes_on() {
     let _ = execute!(
         stdout(),
         EnableBracketedPaste,
         crossterm::event::EnableMouseCapture
     );
-    let mut app = crate::console_screen::app::App::new();
-    loop {
-        crate::console_screen::notify::take_notice(&mut app.state.notice, &mut app.state.notice_age);
-        terminal.draw(|frame| app.draw(frame)).expect("draw");
-        let incoming = if event::poll(Duration::from_millis(50)).unwrap_or(false) {
-            event::read().ok()
-        } else {
-            None
-        };
-        app.state.poll_job();
-        app.state.ai.poll();
-        crate::console_screen::command_runner::report_run_state(app.state.run_state());
-        app.state.run_alt(&mut terminal);
-        app.state.tick += 1;
-        app.state.age_notice();
-        match incoming {
-            Some(Event::Paste(text)) => app.on_paste(&text),
-            Some(Event::Key(key)) => app.on_key(key),
-            Some(Event::Mouse(mouse)) => app.on_mouse(mouse),
-            Some(Event::Resize(width, height)) => app.on_resize(width, height),
-            _ => {}
+}
+
+impl crate::tui_core::host::HostedScreen for ConsoleScreen {
+    const POLL_MS: u64 = 50;
+
+    fn on_mount(&mut self) {
+        modes_on();
+    }
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        self.app.draw(frame);
+    }
+
+    fn tick(&mut self) {
+        crate::console_screen::notify::take_notice(
+            &mut self.app.state.notice,
+            &mut self.app.state.notice_age,
+        );
+        self.app.state.poll_job();
+        self.app.state.ai.poll();
+        crate::console_screen::command_runner::report_run_state(self.app.state.run_state());
+        if self.app.state.run_alt() {
+            self.clear_requested = true;
         }
+        self.app.state.tick += 1;
+        self.app.state.age_notice();
         if let Some(line) = crate::console_screen::command_runner::take_fullscreen() {
-            let _ = execute!(
-                stdout(),
-                DisableBracketedPaste,
-                crossterm::event::DisableMouseCapture
-            );
-            ratatui::restore();
-            let code = crate::console_screen::command_runner::run_fullscreen(&line);
-            terminal = ratatui::init();
-            let _ = execute!(
-                stdout(),
-                EnableBracketedPaste,
-                crossterm::event::EnableMouseCapture
-            );
-            if let Some(last) = app.state.pairs.last_mut() {
+            self.clear_requested = true;
+            modes_off();
+            let code = crate::tui_core::host::host_suspend(|| {
+                crate::console_screen::command_runner::run_fullscreen(&line)
+            });
+            modes_on();
+            if let Some(last) = self.app.state.pairs.last_mut() {
                 if code != 0 {
                     last.output.rows.push(format!("exit {}", code));
                 }
@@ -119,48 +153,74 @@ fn run_screen() {
             }
         }
         if crate::console_screen::command_runner::take_jump() {
-            let _ = execute!(
-                stdout(),
-                DisableBracketedPaste,
-                crossterm::event::DisableMouseCapture
-            );
-            ratatui::restore();
-            let _ = crate::console_screen::command_runner::pick_directory();
-            terminal = ratatui::init();
-            let _ = execute!(
-                stdout(),
-                EnableBracketedPaste,
-                crossterm::event::EnableMouseCapture
-            );
+            self.clear_requested = true;
+            modes_off();
+            crate::tui_core::host::host_suspend(|| {
+                crate::console_screen::command_runner::pick_directory();
+            });
+            modes_on();
         }
         if crate::console_screen::command_runner::take_theme_picker() {
-            let _ = execute!(
-                stdout(),
-                DisableBracketedPaste,
-                crossterm::event::DisableMouseCapture
-            );
-            ratatui::restore();
-            crate::console_screen::command_runner::pick_style();
-            terminal = ratatui::init();
-            let _ = execute!(
-                stdout(),
-                EnableBracketedPaste,
-                crossterm::event::EnableMouseCapture
-            );
+            self.clear_requested = true;
+            modes_off();
+            crate::tui_core::host::host_suspend(|| {
+                crate::console_screen::command_runner::pick_style();
+            });
+            modes_on();
         }
-        if let Some(text) = app.state.pending_copy.take() {
+        if let Some(text) = self.app.state.pending_copy.take() {
             copy_to_clipboard(&text);
         }
-        if app.quit || app.state.quit {
-            break;
-        }
     }
-    let _ = execute!(
-        stdout(),
-        DisableBracketedPaste,
-        crossterm::event::DisableMouseCapture
-    );
-    ratatui::restore();
+
+    fn handle_key(&mut self, key: KeyEvent) -> bool {
+        self.app.on_key(key);
+        self.app.quit || self.app.state.quit
+    }
+
+    fn handle_mouse(&mut self, mouse: crossterm::event::MouseEvent) -> bool {
+        self.app.on_mouse(mouse);
+        false
+    }
+
+    fn handle_paste(&mut self, text: String) -> bool {
+        self.app.on_paste(&text);
+        false
+    }
+
+    fn handle_resize(&mut self, width: u16, height: u16) {
+        self.app.on_resize(width, height);
+    }
+
+    fn should_quit(&self) -> bool {
+        self.app.quit || self.app.state.quit
+    }
+
+    fn consume_clear_request(&mut self) -> bool {
+        let requested = self.clear_requested;
+        self.clear_requested = false;
+        requested
+    }
+
+    fn ai_context(&self) -> String {
+        format!(
+            "console screen: layer={} composer_chars={} tick={}",
+            self.app.state.layer_name(),
+            self.app.state.text.len(),
+            self.app.state.tick
+        )
+    }
+}
+
+fn run_screen() {
+    if crate::console_screen::command_runner::enter_multiplexer() {
+        return;
+    }
+    let mut screen = ConsoleScreen {
+        app: crate::console_screen::app::App::new(),
+        clear_requested: false,
+    };
+    let _ = crate::tui_core::host::run_hosted(&mut screen);
 }
 
 fn print_app_screen(width: u16, height: u16) {
