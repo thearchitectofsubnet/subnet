@@ -1,0 +1,18 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/ssh_manager
+title end
+paragraph start
+Restored ssh-manager (vendored app deleted in the one-package merge, brought back as a console module). Every file here is .run (owner law); the binary is src/bin/ssh-manager.run, the screen runs on the shared tui_core host (SshManagerScreen in app.run), and pick mode keeps its own stderr/inline terminal documented in tui_core/README.run.
+paragraph end
+list start
+mod.run - crate root: CLI parser, subcommands, askpass entry, handoff, secret prompts
+app.run - App state, key dispatch, hosted screen wrapper, pick-mode loop
+model.run config.run paths.run store.run state.run - hosts, settings, frecency state
+ssh.run sshcmd.run first_connect.run tailscale.run - connect command building and handoffs
+forwards.run search.run import.run export.run doctor.run - port forwards, search, import/export, doctor
+secrets.run vault.run askpass.run - keyring/age secrets and the SSH_ASKPASS hook
+ui/ - terminal views and popups (list, wizard, sites, settings, two-factor, transfer)
+transfer/ - file transfer screen and worker panes
+testsupport.run - shared test fixtures (cfg test only)
+list end

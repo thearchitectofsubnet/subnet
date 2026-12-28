@@ -65,6 +65,10 @@ path = "src/bin/file-tree.rs"
 [[bin]]
 name = "music-player"
 path = "src/bin/music-player.rs"
+
+[[bin]]
+name = "ssh-manager"
+path = "src/bin/ssh-manager.rs"
 [features]
 shell_cli__plugin = []
 shell_cli__system-clipboard = ["reedline/system_clipboard"]
@@ -144,6 +148,9 @@ version = "8.0"
 version = "0.4.0"
 default-features = false
 features = ["render"]
+
+[dependencies.age]
+version = "0.10"
 
 [dependencies.anyhow]
 version = "1.0.104"
@@ -225,9 +232,13 @@ version = "1.4"
 
 [dependencies.clap_complete]
 version = "4.5"
+features = ["unstable-dynamic"]
 
 [dependencies.clap_complete_nushell]
 version = "4.5.4"
+
+[dependencies.clap_mangen]
+version = "0.3"
 
 [dependencies.cli-log]
 version = "2.1"
@@ -313,6 +324,9 @@ features = ["system-editor"]
 
 [dependencies.encoding_rs]
 version = "0.8"
+
+[dependencies.etcetera]
+version = "0.11"
 
 [dependencies.extism]
 version = "1.30.0"
@@ -798,6 +812,9 @@ version = "1.3.0"
 [dependencies.signal-hook]
 version = "0.4"
 
+[dependencies.ssh2-config]
+version = "0.7.1"
+
 [dependencies.similar]
 version = "3.1"
 
@@ -917,6 +934,9 @@ features = ["syntect-fancy"]
 [dependencies.typetag]
 version = "0.2"
 
+[dependencies.ulid]
+version = "1.2.1"
+
 [dependencies.umbra]
 version = "0.6.0"
 
@@ -999,6 +1019,9 @@ version = "0.5"
 
 [dependencies.yaml-rust]
 version = "0.4"
+
+[dependencies.zeroize]
+version = "1.8.2"
 
 [dependencies.zip]
 version = "4"

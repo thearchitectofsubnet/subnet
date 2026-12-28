@@ -1,0 +1,16 @@
+title start
+kind: default
+name: ssh-manager (subnet-engine/engine-console/src/bin/ssh-manager.rs)
+title end
+paragraph start
+ssh-manager binary entry point (restored with the ssh_manager module). The askpass hook runs first (ssh-agent style secret prompts), then the library CLI. Delete this page and the [[bin]] entry to remove the binary.
+paragraph end
+code start
+file: ssh-manager.rs
+fn main() -> std::process::ExitCode {
+    if let Some(code) = console::ssh_manager::askpass_entry() {
+        return code;
+    }
+    console::ssh_manager::run_from(std::env::args_os().collect())
+}
+code end
