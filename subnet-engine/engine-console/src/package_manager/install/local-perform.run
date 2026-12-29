@@ -24,6 +24,7 @@ use std::process::{Command, Output, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::package_manager::build::build_executor::keep_modified_time;
+use crate::package_manager::spec::run_file::{load_run, tangle_document, RunFile};
 use crate::package_manager::store::local_source_pin::local_source_folder_is_skipped;
 
 // ---------------------------------------------------------------------------
@@ -1155,6 +1156,37 @@ fn copy_local_folder(source_folder: &Path, destination: &Path) -> Result<(), Sta
         }
     }
 
+    /// The source tree is `.run` only: read the code blocks of a document
+    /// page in memory and write the native files beside its copy in staging.
+    /// The source directory is never touched.
+    fn tangle_into(
+        source: &Path,
+        destination: &Path,
+        io_here: &impl Fn(&str, &Path, std::io::Error) -> StateError,
+    ) -> Result<(), StateError> {
+        let RunFile::Document { lines, .. } =
+            load_run(source).map_err(|e| io_here("cannot read", source, e))?
+        else {
+            return Ok(());
+        };
+        for tangled in tangle_document(&lines).map_err(|e| io_here("cannot tangle", source, e))? {
+            let target = Path::new(&tangled.target);
+            let safe = !tangled.target.is_empty()
+                && target
+                    .components()
+                    .all(|part| matches!(part, Component::Normal(_)));
+            if !safe {
+                continue;
+            }
+            let dest = destination.join(target);
+            if let Some(parent) = dest.parent() {
+                fs::create_dir_all(parent).map_err(|e| io_here("cannot create", parent, e))?;
+            }
+            fs::write(&dest, &tangled.text).map_err(|e| io_here("cannot write", &dest, e))?;
+        }
+        Ok(())
+    }
+
     fn walk(from: &Path, to: &Path) -> Result<(), StateError> {
         fs::create_dir_all(to).map_err(|e| io_here("cannot create", to, e))?;
 
@@ -1186,6 +1218,9 @@ fn copy_local_folder(source_folder: &Path, destination: &Path) -> Result<(), Sta
                 fs::copy(&source_path, &target_path)
                     .map_err(|e| io_here("cannot copy", &source_path, e))?;
                 keep_modified_time(&source_path, &target_path);
+                if name_text.ends_with(".run") {
+                    tangle_into(&source_path, to, &io_here)?;
+                }
             }
         }
         keep_modified_time(from, to);

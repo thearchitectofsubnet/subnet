@@ -95,6 +95,7 @@ In short:
 
 # one session per project; the rest of the vault is read-only.
 
+- `.run` is the only source in the console tree: no `.rs` files, no `target/` written into the source, no external tangler script and no tangle stage in a manifest. The PM reads `.run` code directly during local export (`copy_local_folder` in `src/package_manager/install/local-perform.rs` tangles with `tangle_document` into PM staging under state only); generated native files are throwaway build artifacts. One manifest, one package `console`, one delivered binary `console`; every console tool is a subcommand of it.
 - One session per project. A session works its own project directory
   only; the other projects and `SUBNET-OS/` are read-only (SUBNET-OS/PM
   carries a live session of its own).

@@ -88,7 +88,7 @@ Shared behaviour lives once in core libraries (paths, dirs, text, process, confi
 paragraph end
 paragraph start
 name: paragraph-run-only-code
-Code lives in .run only: explained literate code blocks (name:/file: declarations, <<name>> links, babel-style). The tree never keeps .run-plus-native pairs. Tangling is on-demand capacity only (runfile, PM tangle verb); generated native files are throwaway artifacts, never sources, and nothing auto-tangles code into files.
+Code lives in .run only: explained literate code blocks (name:/file: declarations, <<name>> links, babel-style). The tree never keeps .run-plus-native pairs, build directories or generated .rs files. The PM reads .run code directly during local export (copy_local_folder in local-perform.rs calls tangle_document in memory and writes the declared native files only into staging under state); the source tree is read-only to the build. Generated native files exist only in PM staging as throwaway build artifacts, never as sources.
 paragraph end
 paragraph start
 name: paragraph-one-tui

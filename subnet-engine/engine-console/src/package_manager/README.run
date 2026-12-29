@@ -1,0 +1,20 @@
+title start
+kind: default
+name: Package manager: /root/subnet/subnet-engine/engine-console/src/package_manager
+title end
+paragraph start
+The package manager reads literate .run code directly. engine-console source is .run only: no .rs files and no target/ directory in the source tree. Nothing auto-tangles into the source and no manifest carries a tangle stage. On a local export, copy_local_folder in install/local-perform.rs calls load_run and tangle_document from spec/run-file.rs for each .run document, writing the generated native files only into the PM's staging directory under state (~/.local/share/state/work/<package>), never beside the .run pages. The forge steps then build in staging and deliver only the declared binaries. Generated files are throwaway build artifacts; the .run pages are the sole source.
+paragraph end
+list start
+entry/ - CLI dispatch, help and read-only MCP; `tangle FILE [OUT]` stays an on-demand single-page verb
+spec/ - spec parsing and run-file.rs (load_run, run_kind, tangle_document, <<name>> link expansion)
+store/ - local source pin hashing (skips build artifacts when hashing a local source)
+install/ - apply, export (copy_local_folder tangles .run on local export), activation and install paths
+build/ - build step execution inside staging
+git/ - vault commits and export from pins
+security/ - path confinement and refusal rules
+narration/, errors/, machine/, process/, queue/, ai/ - reporting, errors, state, subprocess and drafting support
+list end
+paragraph start
+One manifest, one package, one binary: manifests/critical/console.run builds --bin console from engine-console/Cargo.toml and delivers bin/console. Every console tool is a subcommand of that one binary; hosted faces live-reload with F5 or `console tui reload [screen]`. External ecosystem tools (Zellij, Helix) stay outside this package by owner order.
+paragraph end
