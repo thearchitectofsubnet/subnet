@@ -1,0 +1,16 @@
+title start
+kind: default
+name: tabs_mod.run (helix-term/src/ui/boxes/old_editor/tabs/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's tabs Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+pub mod finder;
+#[path = "finder-keys-shared.rs"] pub mod finder_keys_shared;
+#[path = "tabs-commands.rs"] pub mod tabs_commands;
+#[path = "tabs-folders-shared.rs"] pub mod tabs_folders_shared;
+#[path = "tabs-keys-shared.rs"] pub mod tabs_keys_shared;
+#[path = "tabs-shared.rs"] pub mod tabs_shared;
+code end

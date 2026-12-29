@@ -1,0 +1,11 @@
+title start
+kind: default
+name: keys_mod.run (helix-term/src/ui/boxes/old_editor/keys/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's keys Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+#[path = "key-notes.rs"] pub mod key_notes;
+code end

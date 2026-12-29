@@ -1,0 +1,60 @@
+title start
+kind: default
+name: console_path (helix-term/src/ui/boxes/old_editor/console_path.rs)
+title end
+paragraph start
+Lexical path helpers from the deleted console-path crate, ported verbatim into Helix so the old editor's tabs, blocks, undo and git bar modules keep their exact path behaviour. Nothing auto-tangles.
+paragraph end
+code start
+file: console_path.rs
+//! One job: lexical path simplification, lifted from the old `console-path`
+//! crate so the ported Rust UI keeps its exact path semantics inside Helix.
+
+use std::path::{Component, Path, PathBuf};
+
+/// Lexical simplification of a path: removes `.` components, cancels
+/// `name/..` pairs, and keeps a `..` only where there is nothing left to
+/// cancel. Purely lexical — the filesystem is never touched.
+pub fn simplify_path(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::Prefix(prefix) => out.push(prefix.as_os_str()),
+            Component::RootDir => out.push(std::path::MAIN_SEPARATOR_STR),
+            Component::CurDir => {}
+            Component::ParentDir => {
+                let last_is_normal =
+                    matches!(out.components().last(), Some(Component::Normal(_)));
+                let last_is_root = matches!(
+                    out.components().last(),
+                    Some(Component::RootDir) | Some(Component::Prefix(_))
+                );
+                if last_is_normal {
+                    out.pop();
+                } else if !last_is_root {
+                    out.push("..");
+                }
+            }
+            Component::Normal(part) => out.push(part),
+        }
+    }
+    if out.as_os_str().is_empty() {
+        out.push(".");
+    }
+    out
+}
+
+/// Makes a path absolute (joining the current directory when relative),
+/// then simplifies it lexically. Purely lexical.
+pub fn complete_path(path: &Path) -> PathBuf {
+    if path.is_absolute() {
+        simplify_path(path)
+    } else {
+        simplify_path(
+            &std::env::current_dir()
+                .unwrap_or_else(|_| PathBuf::from("."))
+                .join(path),
+        )
+    }
+}
+code end

@@ -1,0 +1,12 @@
+title start
+kind: default
+name: layout_mod.run (helix-term/src/ui/boxes/old_editor/layout/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's layout Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+#[path = "layout-buffers-shared.rs"] pub mod layout_buffers_shared;
+#[path = "layout-tree-shared.rs"] pub mod layout_tree_shared;
+code end

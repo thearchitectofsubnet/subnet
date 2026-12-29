@@ -1,0 +1,17 @@
+title start
+kind: default
+name: split_mod.run (helix-term/src/ui/boxes/old_editor/split/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's split Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+#[path = "split-commands.rs"] pub mod split_commands;
+#[path = "split-keys-shared.rs"] pub mod split_keys_shared;
+#[path = "split-layout.rs"] pub mod split_layout;
+#[path = "split-overlay.rs"] pub mod split_overlay;
+#[path = "split-paint.rs"] pub mod split_paint;
+#[path = "split-state.rs"] pub mod split_state;
+#[path = "split-view.rs"] pub mod split_view;
+code end

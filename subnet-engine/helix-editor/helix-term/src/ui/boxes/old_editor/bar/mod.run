@@ -1,0 +1,18 @@
+title start
+kind: default
+name: bar_mod.run (helix-term/src/ui/boxes/old_editor/bar/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's bar Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+pub mod bar;
+#[path = "bar-clock-shared.rs"] pub mod bar_clock_shared;
+#[path = "bar-commands.rs"] pub mod bar_commands;
+#[path = "bar-git-shared.rs"] pub mod bar_git_shared;
+#[path = "bar-keys-shared.rs"] pub mod bar_keys_shared;
+#[path = "bar-menu-shared.rs"] pub mod bar_menu_shared;
+#[path = "bar-rows-shared.rs"] pub mod bar_rows_shared;
+#[path = "bar-state-shared.rs"] pub mod bar_state_shared;
+code end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: undo_mod.run (helix-term/src/ui/boxes/old_editor/undo/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's undo Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+pub mod undo;
+#[path = "undo-git.rs"] pub mod undo_git;
+#[path = "undo-keys-shared.rs"] pub mod undo_keys_shared;
+#[path = "undo-tree.rs"] pub mod undo_tree;
+code end

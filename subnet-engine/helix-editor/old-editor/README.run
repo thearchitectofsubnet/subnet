@@ -1,0 +1,13 @@
+title start
+kind: default
+name: old-editor README
+title end
+paragraph start
+Every Rust page of the deleted runtd editor, preserved inside the Helix tree as .run pages. Nothing auto-tangles. This is a standalone source archive (its own [workspace]), NOT a member of Helix's default build, so `cargo build --bin hx` is unaffected.
+paragraph end
+paragraph start
+`editor/` holds all 221 original .run pages verbatim (code byte-for-byte from commit 9480350a2, only the `name:` header updated): ai, audit, bridge, buffer, checkpoint, commands, devloop, drawing, entry, errors, git-inspection, input, join, journal, machine, narration, plugins, routes, security, send, src, tui. `console-path/` holds the 14 original pages of its path helper crate (from fa4137beb~1). The `runfile` file-engine crate is not duplicated here; its source is in git history.
+paragraph end
+paragraph start
+The live UI subset is ported into Helix itself at `helix-term/src/ui/boxes/old_editor/` (57 compiled Rust modules plus `console_path.rs`), wired via `helix-term/src/ui/boxes/mod.run`. The remaining subsystems here are tied to the deleted Racket file-wire runtime and are preserved verbatim rather than rewritten blind.
+paragraph end

@@ -1,0 +1,14 @@
+title start
+kind: default
+name: multi_mod.run (helix-term/src/ui/boxes/old_editor/multi/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's multi Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+pub mod multi;
+#[path = "multi-draw.rs"] pub mod multi_draw;
+#[path = "multi-keys-shared.rs"] pub mod multi_keys_shared;
+#[path = "multi-notes.rs"] pub mod multi_notes;
+code end

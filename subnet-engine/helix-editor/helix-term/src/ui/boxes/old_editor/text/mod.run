@@ -1,0 +1,15 @@
+title start
+kind: default
+name: text_mod.run (helix-term/src/ui/boxes/old_editor/text/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's text Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+pub mod clip;
+#[path = "clip-notes.rs"] pub mod clip_notes;
+#[path = "search-keys-shared.rs"] pub mod search_keys_shared;
+#[path = "search-ops.rs"] pub mod search_ops;
+#[path = "text-motion.rs"] pub mod text_motion;
+code end

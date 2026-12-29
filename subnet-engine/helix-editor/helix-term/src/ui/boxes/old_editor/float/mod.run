@@ -1,0 +1,17 @@
+title start
+kind: default
+name: float_mod.run (helix-term/src/ui/boxes/old_editor/float/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's float Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+#[path = "box-shared.rs"] pub mod box_shared;
+pub mod explorer;
+#[path = "float-commands.rs"] pub mod float_commands;
+#[path = "float-state-shared.rs"] pub mod float_state_shared;
+pub mod pins;
+#[path = "pins-keys-shared.rs"] pub mod pins_keys_shared;
+pub mod shadow;
+code end

@@ -1,0 +1,12 @@
+title start
+kind: default
+name: gutter_mod.run (helix-term/src/ui/boxes/old_editor/gutter/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's gutter Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+pub mod gutter;
+pub mod gutterview;
+code end

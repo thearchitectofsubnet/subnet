@@ -14,6 +14,7 @@ file: mod.rs
 //! `Buffer` so every Helix screen has the same reversed mode footer, labelled
 //! box edges, boxed status notes and `.run` block-notation rails.
 
+pub mod old_editor;
 pub mod screen;
 pub mod shapes;
 pub mod style;

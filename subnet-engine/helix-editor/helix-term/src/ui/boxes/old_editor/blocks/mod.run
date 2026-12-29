@@ -1,0 +1,17 @@
+title start
+kind: default
+name: blocks_mod.run (helix-term/src/ui/boxes/old_editor/blocks/mod.run)
+title end
+paragraph start
+Module declarations for the old editor's blocks Rust UI files ported into Helix.
+paragraph end
+code start
+file: mod.rs
+#[path = "blocks-edit.rs"] pub mod blocks_edit;
+#[path = "blocks-keys-shared.rs"] pub mod blocks_keys_shared;
+#[path = "blocks-kind.rs"] pub mod blocks_kind;
+#[path = "blocks-move.rs"] pub mod blocks_move;
+#[path = "blocks-view.rs"] pub mod blocks_view;
+pub mod blockview;
+#[path = "blockview-boxes.rs"] pub mod blockview_boxes;
+code end

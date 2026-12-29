@@ -1,0 +1,29 @@
+title start
+kind: default
+name: mod.run (helix-term/src/ui/boxes/old_editor/mod.run)
+title end
+paragraph start
+The deleted runtd editor's Rust UI subsystem tree (tabs, float/pins, multi, split, blocks, marks, bar, gutter, undo, text, layout, notify) ported into Helix .run pages. Nothing auto-tangles.
+paragraph end
+code start
+file: mod.rs
+//! The deleted runtd editor Rust UI, ported into Helix.
+#![allow(dead_code)]
+
+pub mod console_path;
+pub mod bar;
+pub mod blocks;
+pub mod float;
+pub mod gutter;
+pub mod keys;
+pub mod layout;
+pub mod marks;
+pub mod multi;
+pub mod notify;
+pub mod split;
+pub mod style;
+pub mod tabs;
+pub mod text;
+pub mod undo;
+
+code end

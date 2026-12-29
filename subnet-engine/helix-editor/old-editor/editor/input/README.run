@@ -1,0 +1,12 @@
+title start
+kind: default
+name: input_README (editor/input/README.rs)
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+keys.run - converted from keys.rs
+kitty.run - converted from kitty.rs
+read.run - converted from read.rs
+list end
