@@ -40,7 +40,10 @@ pub mod cli_main;
 /// `std::env::args_os().skip(1)`); the  front-end leaves its own
 /// subcommand name in front, so a leading `pick` is dropped too.
 pub fn cli_main(mut args: Vec<std::ffi::OsString>) -> std::process::ExitCode {
-    if args.first().and_then(|arg| arg.to_str()) == Some("pick") {
+    if matches!(
+        args.first().and_then(|arg| arg.to_str()),
+        Some("pick" | "fzf-tui")
+    ) {
         args.remove(0);
     }
 

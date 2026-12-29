@@ -834,6 +834,87 @@ fn main() -> std::process::ExitCode {
             "history-server" => return _server::cli_main(argv),
             "ctl" => return crate::console_ctl::cli_main(argv),
             "tui" => return crate::tui_core::host::cli_main(argv),
+            // Every tool that used to ship its own binary is now a subcommand
+            // of this one: one package, one build, one live-reloadable binary.
+            "git-history" => {
+                return match crate::git::history::run_from(argv) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("git-history: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "ssh-manager" => {
+                if let Some(code) = crate::ssh_manager::askpass_entry() {
+                    return code;
+                }
+                return crate::ssh_manager::run_from(argv);
+            }
+            "file-tree" | "runtree" => {
+                return crate::file_tree::run_main(std::env::args_os());
+            }
+            "rss-reader" | "brochure" => {
+                return match tokio::runtime::Builder::new_multi_thread()
+                    .enable_all()
+                    .build()
+                {
+                    Ok(runtime) => match runtime.block_on(crate::rss_reader::run_main()) {
+                        Ok(()) => ExitCode::SUCCESS,
+                        Err(error) => {
+                            eprintln!("rss-reader: {error}");
+                            ExitCode::FAILURE
+                        }
+                    },
+                    Err(error) => {
+                        eprintln!("rss-reader: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "system-dashboard" | "orbit" => {
+                return match crate::system_dashboard::run() {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("system-dashboard: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "music-player" | "rmp" => {
+                crate::music_player::run_main();
+                return ExitCode::SUCCESS;
+            }
+            "code-review" | "tuicr" => {
+                return match crate::code_review::run_main() {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("code-review: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "dotfiles-manager" => {
+                return match crate::dotfiles_manager::run() {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("dotfiles-manager: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "directory-jump" => return crate::shell_jump::run(std::env::args_os()),
+            "shell-history" => {
+                return match crate::shell_history::run(std::env::args_os().collect()) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("shell-history: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "forge" => return crate::git::forge::entry::cli_main(argv),
+            "fzf-tui" => return crate::fuzzy_finder::cli_main(argv),
             _ => {}
         }
     }

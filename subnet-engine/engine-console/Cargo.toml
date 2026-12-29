@@ -11,64 +11,15 @@ edition = "2024"
 rust-version = "1.97.1"
 exclude = ["images"]
 build = "build.rs"
+autobins = false
 
 [lib]
 path = "src/lib.rs"
 
 [[bin]]
-name = "runpm"
-path = "src/bin/runpm.rs"
-
-[[bin]]
-name = "directory-jump"
-path = "src/bin/directory-jump.rs"
-
-[[bin]]
-name = "shell-history"
-path = "src/bin/shell-history.rs"
-
-[[bin]]
 name = "console"
 path = "src/bin/console.rs"
 
-[[bin]]
-name = "console-runpm"
-path = "src/bin/console-runpm.rs"
-
-[[bin]]
-name = "console-orchestrator"
-path = "src/bin/console-orchestrator.rs"
-
-[[bin]]
-name = "dotfiles-manager"
-path = "src/bin/dotfiles-manager.rs"
-
-[[bin]]
-name = "git-history"
-path = "src/bin/git-history.rs"
-
-[[bin]]
-name = "forge"
-path = "src/bin/forge.rs"
-
-[[bin]]
-name = "rss-reader"
-path = "src/bin/rss-reader.rs"
-[[bin]]
-name = "system-dashboard"
-path = "src/bin/system-dashboard.rs"
-
-[[bin]]
-name = "file-tree"
-path = "src/bin/file-tree.rs"
-
-[[bin]]
-name = "music-player"
-path = "src/bin/music-player.rs"
-
-[[bin]]
-name = "ssh-manager"
-path = "src/bin/ssh-manager.rs"
 [features]
 shell_cli__plugin = []
 shell_cli__system-clipboard = ["reedline/system_clipboard"]
@@ -127,10 +78,6 @@ static-link-openssl = ["dep:openssl"]
 system-clipboard = ["reedline/system_clipboard", "shell_cli__system-clipboard"]
 trash-support = ["console_command__trash-support"]
 sqlite = ["shell_cli__sqlite", "console_command__sqlite", "console_std__sqlite", "console_protocol__sqlite", "reedline/sqlite"]
-
-[[bin]]
-name = "code-review"
-path = "src/bin/code-review.rs"
 [dependencies]
 [dependencies.aegis-password-generator]
 version = "0.1.1"

@@ -4,15 +4,15 @@ console
 title end
 
 summary start
-Every console binary and its settings helpers, in one package.
+One console package, one console binary.
 summary end
 
 description start
-The console owns its shell, entry, screen, server and settings: one package builds and delivers all of them. Forge work (glab-tui, vendored under git/) rides inside the same binary as `console glab`, themed by the style engine.
+Everything the console owns lives in one Cargo package and one executable: the shell, every hosted face, the package manager, the multiplexer entry, the settings and the built-in tools reached as subcommands. Nothing else is built or delivered.
 description end
 
 identity start
-  version 0.2.0
+  version 0.116.2
   license mit
   home github.com/CogitoGITHUB/subnet
 identity end
@@ -23,105 +23,18 @@ origin end
 
 forge start
   stage start
-  console shell
+  console
     cargo build
       --release
       --target-dir target
-      --manifest-path cli/console/Cargo.toml
+      --manifest-path Cargo.toml
       --bin console
-  stage end
-  stage start
-  console entry
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path cli/console/Cargo.toml
-      -p console-entry
-  stage end
-  stage start
-  console screen
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path cli/console/Cargo.toml
-      -p console-screen
-  stage end
-  stage start
-  console server
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path server/local-server/Cargo.toml
-  stage end
-  stage start
-  settings TUI
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path core/style-engine/Cargo.toml
-      --bin style-engine
-  stage end
-  stage start
-  fzf-tui
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path cli/console/Cargo.toml
-      -p fzf-tui
-  stage end
-  stage start
-  directory jump
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path cli/console/Cargo.toml
-      -p directory-jump
-  stage end
-  stage start
-  shell history
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path cli/console/Cargo.toml
-      -p shell-history
-  stage end
-  stage start
-  orchestrator
-    cargo build
-      --release
-      --target-dir target
-      --manifest-path cli/console/Cargo.toml
-      --bin console-orchestrator
   stage end
 forge end
 
 deliver start
   target/release/console
     -> bin/console
-  target/release/console-entry
-    -> bin/console-entry
-  target/release/console-screen
-    -> bin/console-screen
-  target/release/console-server
-    -> bin/console-server
-  target/release/style-engine
-    -> bin/style-engine
-  target/release/fuzzy-finder
-    -> bin/fuzzy-finder
-  target/release/directory-jump
-    -> bin/directory-jump
-  target/release/shell-history
-    -> bin/shell-history
-  target/release/console-orchestrator
-    -> bin/console-orchestrator
-  cli/settings-tui/run-style
-    -> bin/run-style
-  cli/settings-tui/settings-pane.sh
-    -> bin/settings-pane.sh
-  cli/settings-tui/settings-catalog.toml
-    -> cable/settings-catalog.toml
-  cli/settings-tui/run-styles.toml
-    -> cable/run-styles.toml
 deliver end
 
 proof start
@@ -129,9 +42,5 @@ proof start
 proof end
 
 notes start
-One package owns every console binary; the separate console-* specs are gone.
-console-orchestrator is built from the console workspace and delivered here.
-runpm stays in runpm.run: it is the package manager that installs packages, so
-it must exist before any package can be applied, and it is delivered by the
-spec that can install it.
+One binary: `console` dispatches its built-in tools by subcommand, and its hosted faces live in tui_core on the one terminal host. Fast rebuilds change what the owner sees immediately with no second package or binary. F5 / `console tui reload` live-reloads a hosted face in place.
 notes end

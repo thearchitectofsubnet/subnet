@@ -297,11 +297,27 @@ pub fn run_fullscreen(line: &str) -> i32 {
         .iter()
         .find(|(_, executable, _)| *executable == line)
     {
-        return run_package_tui(package, executable, None);
+        // Every console face lives in this one binary as a subcommand; only
+        // the editor (Helix) is an external ecosystem tool.
+        if package == "editor" {
+            return run_package_tui(package, executable, None);
+        }
+        return run_console_tool(executable);
     }
     match Command::new(shell_binary()).arg("-c").arg(line).status() {
         Ok(status) => status.code().unwrap_or(-1),
         Err(_) => -1,
+    }
+}
+
+/// Run a console face from this binary itself, no second package or binary.
+fn run_console_tool(subcommand: &str) -> i32 {
+    match Command::new(self_bin()).arg(subcommand).status() {
+        Ok(status) => status.code().unwrap_or(-1),
+        Err(error) => {
+            eprintln!("could not start {subcommand}: {error}");
+            -1
+        }
     }
 }
 
