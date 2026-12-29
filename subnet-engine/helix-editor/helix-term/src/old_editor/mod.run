@@ -1,0 +1,13 @@
+title start
+kind: default
+name: mod (subnet-engine/helix-editor/helix-term/src/old_editor/mod.rs)
+title end
+paragraph start
+subnet-engine/helix-editor/helix-term/src/old_editor/mod.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. The old runtd editor's Rust subsystems compiled into Helix from the verbatim source archive.
+paragraph end
+code start
+file: mod.rs
+//! The old runtd editor's Rust subsystems, compiled into Helix.
+
+pub mod hot_path;
+code end

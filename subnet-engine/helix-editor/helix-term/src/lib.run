@@ -20,7 +20,16 @@ pub mod health;
 pub mod job;
 pub mod keymap;
 pub mod logging;
+pub mod old_editor;
 pub mod ui;
+
+// The old runtd editor's flat module names, restored at the crate root so its
+// `crate::` and original crate-name references resolve unchanged.
+pub use old_editor::hot_path::{
+    blockview_rows, box_shared, console_path, directories_shared, document_shared, git_inspection,
+    security, style,
+};
+pub use old_editor::hot_path::git_inspection::{command, model};
 
 #[cfg(not(windows))]
 use std::env::var_os;
