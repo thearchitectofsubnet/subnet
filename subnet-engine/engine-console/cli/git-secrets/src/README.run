@@ -1,0 +1,34 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/src
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+cat.run - converted from cat.rs
+clean.run - converted from clean.rs
+cli.run - converted from cli.rs
+dec.run - converted from dec.rs
+diff.run - converted from diff.rs
+edit.run - converted from edit.rs
+enc.run - converted from enc.rs
+env.run - converted from env.rs
+identity.run - converted from identity.rs
+lib.run - converted from lib.rs
+metadata.run - converted from metadata.rs
+operation.run - converted from operation.rs
+prefix.run - converted from prefix.rs
+preview.run - converted from preview.rs
+project.run - converted from project.rs
+pull.run - converted from pull.rs
+push.run - converted from push.rs
+recipients.run - converted from recipients.rs
+rotate.run - converted from rotate.rs
+run.run - converted from run.rs
+status.run - converted from status.rs
+style.run - converted from style.rs
+sync.run - converted from sync.rs
+tee.run - converted from tee.rs
+verify.run - converted from verify.rs
+list end

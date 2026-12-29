@@ -1,0 +1,18 @@
+title start
+kind: default
+name:  base (subnet-engine/engine-console/core/runfile/filetypes/types/_base.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/runfile/filetypes/types/_base.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles.
+paragraph end
+code start
+file: _base.rs
+//! _base.rs -- the one door every file type uses to reach the file-type record.
+//! The engine's file type lives one folder up, so the path is written once, here.
+//! Used by: every module in filetypes/types/ (the underscore keeps the loader from
+//! reading it as a type).
+
+// Re-export everything the engine's file-type module makes public, exactly like
+// Racket's `(provide (all-from-out "../type.rkt"))`.
+pub use super::super::r#type::*;
+code end

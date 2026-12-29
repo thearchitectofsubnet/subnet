@@ -915,6 +915,43 @@ fn main() -> std::process::ExitCode {
             }
             "forge" => return crate::git::forge::entry::cli_main(argv),
             "fzf-tui" => return crate::fuzzy_finder::cli_main(argv),
+            "git-secrets" | "aiusec" => {
+                let args: Vec<std::ffi::OsString> = argv.iter().skip(1).cloned().collect();
+                return match git_secrets::cli::run_from(args) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("git-secrets: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "forge-download" | "ghg" => {
+                let runtime = match tokio::runtime::Builder::new_multi_thread()
+                    .enable_all()
+                    .build()
+                {
+                    Ok(runtime) => runtime,
+                    Err(error) => {
+                        eprintln!("forge-download: {error}");
+                        return ExitCode::FAILURE;
+                    }
+                };
+                return match runtime.block_on(forge_download::cli::run()) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("forge-download: {error}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "runfile" => {
+                let args: Vec<String> = argv
+                    .iter()
+                    .skip(1)
+                    .map(|arg| arg.to_string_lossy().into_owned())
+                    .collect();
+                runfile::entry::cli_main(args);
+            }
             _ => {}
         }
     }

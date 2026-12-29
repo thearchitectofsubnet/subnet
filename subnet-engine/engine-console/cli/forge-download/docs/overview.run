@@ -1,0 +1,87 @@
+title start
+kind: default
+name: overview (subnet/subnet-engine/engine-console/cli/forge-download/docs/overview.md)
+title end
+
+chapter start
+title start
+Overview
+title end
+chapter end
+
+paragraph start
+`ghgrab` helps you pull individual files, folders, or release artifacts from supported Git forges without cloning an entire repository.
+paragraph end
+
+section start
+title start
+What it does well
+title end
+section end
+
+paragraph start
+- Browse repositories in a full-screen terminal UI.
+- Open a repository directly from a GitHub, GitLab, Codeberg, Gitea, or Forgejo URL.
+- Search for repositories from the home screen.
+- Preview text, source files, and images before downloading.
+- Select multiple files or folders and download them in one run.
+- Download GitHub release assets with OS and architecture-aware matching.
+- Expose machine-readable commands for scripts and agent workflows.
+paragraph end
+
+section start
+title start
+Platform support
+title end
+section end
+
+paragraph start
+- Repository browsing and file or folder downloads: GitHub, GitLab, Codeberg, Gitea, Forgejo, and compatible self-hosted instances.
+- TUI quick repository search from the home screen: GitHub only.
+- Release downloads with `ghgrab release` / `ghgrab rel`: GitHub only.
+- GitHub LFS detection and download resolution: GitHub only.
+paragraph end
+
+section start
+title start
+Why use it
+title end
+section end
+
+paragraph start
+The usual alternative is `git clone`, followed by manually deleting everything you do not need. `ghgrab` is built for the opposite workflow: identify the exact paths you want, then fetch only those assets.
+paragraph end
+
+paragraph start
+That is useful when you want to:
+paragraph end
+
+paragraph start
+- inspect examples from a large repository,
+- grab one directory into an existing project,
+- download a binary release quickly,
+- automate file retrieval from CI or agent tooling.
+paragraph end
+
+section start
+title start
+Distribution options
+title end
+section end
+
+paragraph start
+`ghgrab` is published through several packaging channels:
+paragraph end
+
+paragraph start
+- Cargo
+- npm
+- pipx / pip
+- Nix
+- AUR
+paragraph end
+
+paragraph start
+The Python package acts as a lightweight launcher that downloads the platform binary when needed. The Rust crate builds the native application directly.
+paragraph end
+

@@ -1,0 +1,13 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/install/macos_packages
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+build_and_notarize.run - converted from build_and_notarize.sh
+build_component_package.run - converted from build_component_package.sh
+build_distribution_package.run - converted from build_distribution_package.sh
+common.run - converted from common.sh
+list end

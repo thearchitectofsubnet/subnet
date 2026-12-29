@@ -1,0 +1,12 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/src/context
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+git_repo.run - converted from git_repo.rs
+jj_repo.run - converted from jj_repo.rs
+mod.run - converted from mod.rs
+list end

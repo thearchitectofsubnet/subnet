@@ -1,0 +1,67 @@
+title start
+kind: default
+name: theming (subnet/subnet-engine/engine-console/cli/forge-download/docs/theming.md)
+title end
+
+chapter start
+title start
+Theming
+title end
+chapter end
+
+paragraph start
+`ghgrab` supports custom UI colors through a TOML theme file.
+paragraph end
+
+section start
+title start
+Theme file location
+title end
+section end
+
+paragraph start
+- Linux and macOS: `~/.config/ghgrab/theme.toml`
+- Windows: `%APPDATA%\\ghgrab\\theme.toml`
+paragraph end
+
+paragraph start
+Create the `ghgrab` directory first if it does not already exist.
+paragraph end
+
+section start
+title start
+Color format
+title end
+section end
+
+paragraph start
+All colors must use `#RRGGBB` hex values.
+paragraph end
+
+paragraph start
+Any missing key falls back to the default Tokyo Night theme.
+paragraph end
+
+section start
+title start
+Example theme
+title end
+section end
+
+code start
+bg_color = "#24283b"
+fg_color = "#c0caf5"
+accent_color = "#7aa2f7"
+warning_color = "#e0af68"
+error_color = "#f7768e"
+success_color = "#9ece6a"
+folder_color = "#82aaff"
+selected_color = "#ff9e64"
+border_color = "#565f89"
+highlight_bg = "#292e42"
+code end
+
+paragraph start
+The repository includes a complete example in `examples/theme.toml`.
+paragraph end
+

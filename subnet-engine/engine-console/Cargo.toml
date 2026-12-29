@@ -670,6 +670,18 @@ version = "0.2"
 [dependencies.style-engine]
 path = "core/style-engine"
 
+[dependencies.prompt]
+path = "cli/prompt"
+
+[dependencies.runfile]
+path = "core/runfile"
+
+[dependencies.forge-download]
+path = "cli/forge-download"
+
+[dependencies.git-secrets]
+path = "cli/git-secrets"
+
 [dependencies.regex]
 version = "1.13.1"
 

@@ -1,0 +1,27 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/examples/plugins
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+git-secrets-plugin-aws-secretsmanager.run - converted from git-secrets-plugin-aws-secretsmanager.py
+git-secrets-plugin-azure-keyvault.run - converted from git-secrets-plugin-azure-keyvault.py
+git-secrets-plugin-bitwarden.run - converted from git-secrets-plugin-bitwarden.py
+git-secrets-plugin-dashlane.run - converted from git-secrets-plugin-dashlane.py
+git-secrets-plugin-doppler.run - converted from git-secrets-plugin-doppler.py
+git-secrets-plugin-ejson.run - converted from git-secrets-plugin-ejson.py
+git-secrets-plugin-gcp-secretmanager.run - converted from git-secrets-plugin-gcp-secretmanager.py
+git-secrets-plugin-github-secrets.run - converted from git-secrets-plugin-github-secrets.py
+git-secrets-plugin-keeper.run - converted from git-secrets-plugin-keeper.py
+git-secrets-plugin-keyring.run - converted from git-secrets-plugin-keyring.py
+git-secrets-plugin-lastpass.run - converted from git-secrets-plugin-lastpass.py
+git-secrets-plugin-onepassword.run - converted from git-secrets-plugin-onepassword.py
+git-secrets-plugin-pass.run - converted from git-secrets-plugin-pass.py
+git-secrets-plugin-passhole.run - converted from git-secrets-plugin-passhole.py
+git-secrets-plugin-protonpass.run - converted from git-secrets-plugin-protonpass.py
+git-secrets-plugin-vault-in-kubernetes.run - converted from git-secrets-plugin-vault-in-kubernetes.py
+git-secrets-plugin-vault.run - converted from git-secrets-plugin-vault.py
+git-secrets-plugin-zoho-vault.run - converted from git-secrets-plugin-zoho-vault.py
+list end

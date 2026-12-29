@@ -1,0 +1,103 @@
+title start
+kind: default
+name: installation (subnet/subnet-engine/engine-console/cli/forge-download/docs/installation.md)
+title end
+
+chapter start
+title start
+Installation
+title end
+chapter end
+
+paragraph start
+Choose the package manager that matches your environment.
+paragraph end
+
+section start
+title start
+npm
+title end
+section end
+
+code start
+npm install -g @ghgrab/ghgrab
+code end
+
+section start
+title start
+Cargo
+title end
+section end
+
+code start
+cargo install ghgrab
+code end
+
+section start
+title start
+pipx
+title end
+section end
+
+paragraph start
+`pipx` is the cleanest way to install the Python wrapper globally:
+paragraph end
+
+code start
+pipx install ghgrab
+code end
+
+section start
+title start
+Nix
+title end
+section end
+
+paragraph start
+Run the latest commit:
+paragraph end
+
+code start
+nix run github:abhixdd/ghgrab
+code end
+
+paragraph start
+Run a tagged release:
+paragraph end
+
+code start
+nix run "github:abhixdd/ghgrab/<tag>"
+code end
+
+paragraph start
+Use full semantic version tags for releases, for example `v2.3.1`.
+paragraph end
+
+section start
+title start
+Arch Linux
+title end
+section end
+
+code start
+yay -S ghgrab-bin
+code end
+
+section start
+title start
+Verify the install
+title end
+section end
+
+paragraph start
+After installation, confirm the binary is available:
+paragraph end
+
+code start
+ghgrab --help
+code end
+
+paragraph start
+If you installed with `pipx` or `pip`, the launcher will fetch the platform-specific binary on first use when it is not already present.
+paragraph end
+
