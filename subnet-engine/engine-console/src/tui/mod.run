@@ -1,0 +1,63 @@
+title start
+kind: default
+name: minimal faces (subnet-engine/engine-console/src/tui/mod.rs)
+title end
+paragraph start
+The face layer: terminal-free data from console_data turned into box frames from tui_core/boxes.rs. Every face is a stack of BoxFrames rendered with one shared loop, focused ┏━┓ / unfocused ╭─╮. No face owns a private terminal loop or a private border alphabet; Zellij is the default shell face and Helix is launched as the editor face.
+paragraph end
+code start
+file: mod.rs
+//! Minimal box faces over the terminal-free console data.
+//!
+//! A face is a stack of [`BoxFrame`]s; all drawing goes through
+//! [`tui_core::boxes`] and this one render loop. Faces never read keys or
+//! own a terminal loop themselves.
+
+pub use crate::tui_core::boxes::{
+    body_line, box_pad, char_len, edge_line, fit, rule_line, take_chars, BoxFrame, BoxView,
+};
+
+use ratatui::buffer::Buffer;
+use ratatui::layout::Rect;
+use ratatui::style::Style;
+
+/// One face: its name, its boxes from top to bottom and its key hint.
+pub struct Face {
+    pub name: &'static str,
+    pub frames: Vec<BoxFrame>,
+    pub keys: String,
+}
+
+impl Face {
+    pub fn new(name: &'static str, keys: &str) -> Self {
+        Face {
+            name,
+            frames: Vec::new(),
+            keys: String::from(keys),
+        }
+    }
+
+    pub fn push(&mut self, frame: BoxFrame) {
+        self.frames.push(frame);
+    }
+
+    /// Draw the boxes top to bottom, highlighting `focused` with thick corners.
+    pub fn render(&self, area: Rect, focused: usize, style: Style, buf: &mut Buffer) {
+        let mut y = area.y;
+        let bottom = area.bottom();
+        for (i, frame) in self.frames.iter().enumerate() {
+            if y >= bottom {
+                break;
+            }
+            let height = (frame.height() as u16).min(bottom - y);
+            let rect = Rect {
+                y,
+                height,
+                ..area
+            };
+            frame.view(style).focused(i == focused).render(rect, buf);
+            y += height;
+        }
+    }
+}
+code end

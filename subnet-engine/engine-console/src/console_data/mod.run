@@ -1,0 +1,27 @@
+title start
+kind: default
+name: console data (subnet-engine/engine-console/src/console_data/mod.rs)
+title end
+paragraph start
+The headless half of the console: the data and operations every face draws, with no terminal, no key loop and no border code. This is the "core" the faces sit on; each feature stays in its own existing module and is gathered here under one name so a face only imports console_data, never a dozen package crates.
+paragraph end
+code start
+file: mod.rs
+//! Terminal-free data and operations shared by every console face.
+//!
+//! Each feature keeps its own module here; nothing in this layer draws a
+//! border, reads a key or owns a terminal loop. Faces turn these rows into
+//! [`BoxFrame`](crate::tui_core::boxes::BoxFrame)s through `tui`.
+
+pub use crate::code_review as review;
+pub use crate::file_tree as tree;
+pub use crate::fuzzy_finder as fuzzy;
+pub use crate::git;
+pub use crate::music_player as music;
+pub use crate::package_manager as packages;
+pub use crate::rss_reader as rss;
+pub use crate::shell_history as history;
+pub use crate::shell_jump as jump;
+pub use crate::ssh_manager as ssh;
+pub use crate::system_dashboard as dashboard;
+code end

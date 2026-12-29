@@ -1,0 +1,220 @@
+title start
+kind: default
+name: boxes (subnet-engine/engine-console/src/tui_core/boxes.rs)
+title end
+paragraph start
+The one box vocabulary for every console face. BoxFrame and BoxView are moved verbatim from console_screen/box_frame.rs (copied from the old runtd editor's pane_box); edge_line, rule_line, body_line and fit are copied verbatim from the old editor's box-shared.rs and screen.rs, now in helix-term/src/ui/boxes/. Faces use these instead of hand-rolling borders, so all boxes share focused ┏━┓ / unfocused ╭─╮ corners and the same titled edges.
+paragraph end
+code start
+file: boxes.rs
+//! The one box vocabulary for every console face.
+//!
+//! A face is core data turned into box rows; drawing those rows goes
+//! through [`BoxFrame`] / [`BoxView`] here, never through a private border
+//! loop. Copied from the old runtd editor's box code already in this repo.
+
+#![allow(dead_code)]
+
+use ratatui::buffer::Buffer;
+use ratatui::layout::Rect;
+use ratatui::style::Style;
+use ratatui::symbols::border;
+use ratatui::text::Line;
+use ratatui::widgets::{Block, Borders, Padding, Paragraph, Widget};
+
+/// A titled box as plain rows — what a face's core returns.
+pub struct BoxFrame {
+    pub title: String,
+    pub rows: Vec<String>,
+}
+
+/// How to draw a [`BoxFrame`] inside a rectangle.
+pub struct BoxView<'a> {
+    frame: &'a BoxFrame,
+    style: Style,
+    skip: usize,
+    joined: bool,
+    focused: bool,
+    top_right: Option<String>,
+    bottom: Option<String>,
+}
+
+impl BoxFrame {
+    pub fn height(&self) -> usize {
+        self.rows.len() + 2
+    }
+
+    pub fn view(&self, style: Style) -> BoxView<'_> {
+        BoxView {
+            frame: self,
+            style,
+            skip: 0,
+            joined: false,
+            focused: false,
+            top_right: None,
+            bottom: None,
+        }
+    }
+}
+
+impl BoxView<'_> {
+    pub fn skip(mut self, rows: usize) -> Self {
+        self.skip = rows;
+        self
+    }
+
+    pub fn joined(mut self, joined: bool) -> Self {
+        self.joined = joined;
+        self
+    }
+
+    /// A focused box uses `┏━┓┗┛`, an unfocused one `╭─╮╰╯`.
+    pub fn focused(mut self, focused: bool) -> Self {
+        self.focused = focused;
+        self
+    }
+
+    /// A label on the right of the top edge.
+    pub fn label_top_right(mut self, label: &str) -> Self {
+        self.top_right = Some(String::from(label));
+        self
+    }
+
+    /// A label on the bottom edge.
+    pub fn label_bottom(mut self, label: &str) -> Self {
+        self.bottom = Some(String::from(label));
+        self
+    }
+}
+
+impl Widget for BoxView<'_> {
+    fn render(self, area: Rect, buf: &mut Buffer) {
+        let total = self.frame.height();
+        if area.width < 4 || area.height == 0 || self.skip >= total {
+            return;
+        }
+        let shown = (total - self.skip).min(area.height as usize);
+        let area = Rect {
+            height: shown as u16,
+            ..area
+        };
+        let mut sides = Borders::LEFT | Borders::RIGHT;
+        if self.skip == 0 {
+            sides |= Borders::TOP;
+        }
+        if self.skip + shown == total {
+            sides |= Borders::BOTTOM;
+        }
+        let mut set = if self.focused {
+            border::THICK
+        } else {
+            border::ROUNDED
+        };
+        if self.joined {
+            set.top_left = if self.focused { "┣" } else { "├" };
+            set.top_right = if self.focused { "┫" } else { "┤" };
+        }
+        let mut block = Block::new()
+            .borders(sides)
+            .border_set(set)
+            .padding(Padding::left(1))
+            .style(self.style);
+        let horizontal = if self.focused { "━" } else { "─" };
+        if self.skip == 0 {
+            let room = area.width as usize - 3;
+            let label: String = format!(" {} ", self.frame.title)
+                .chars()
+                .take(room)
+                .collect();
+            block = block.title_top(Line::raw(format!("{}{}", horizontal, label)));
+            if let Some(label) = &self.top_right {
+                block = block
+                    .title_top(Line::raw(format!(" {}{} ", label, horizontal)).right_aligned());
+            }
+        }
+        if let Some(label) = &self.bottom {
+            block = block.title_bottom(Line::raw(format!("{}{} ", horizontal, label)));
+        }
+        let rows: Vec<Line> = self
+            .frame
+            .rows
+            .iter()
+            .skip(self.skip.saturating_sub(1))
+            .take(shown)
+            .map(|row| Line::raw(row.as_str()))
+            .collect();
+        let inner = block.inner(area);
+        block.render(area, buf);
+        Paragraph::new(rows).render(inner, buf);
+    }
+}
+
+/// The number of characters in the text.
+pub fn char_len(text: &str) -> usize {
+    text.chars().count()
+}
+
+/// The first `n` characters of the text, the whole text when it is shorter.
+pub fn take_chars(text: &str, n: usize) -> &str {
+    match text.char_indices().nth(n) {
+        Some((at, _)) => &text[..at],
+        None => text,
+    }
+}
+
+/// The text and spaces up to `n` characters: a longer text is kept whole.
+pub fn box_pad(text: &str, n: usize) -> String {
+    let mut out = String::from(text);
+    out.push_str(&" ".repeat(n.saturating_sub(char_len(text))));
+    out
+}
+
+/// The top edge of a box: the corners and the two names, filled with ─.
+pub fn edge_line(l: &str, r: &str, left: &str, right: &str, width: usize) -> String {
+    let head = format!("{}─┤ {} ├", l, left);
+    let tail0 = if right.is_empty() {
+        String::new()
+    } else {
+        format!("┤ {} ├─", right)
+    };
+    let tail = if char_len(&head) + char_len(&tail0) + 2 < width {
+        tail0
+    } else {
+        String::new()
+    };
+    let head = if char_len(&head) + 1 > width {
+        take_chars(&head, width.saturating_sub(1)).to_string()
+    } else {
+        head
+    };
+    let fill = width.saturating_sub(char_len(&head) + char_len(&tail) + 1);
+    format!("{}{}{}{}", head, "─".repeat(fill), tail, r)
+}
+
+/// A rule between two parts of a box: the ends and ─ across the width.
+pub fn rule_line(l: &str, r: &str, width: usize) -> String {
+    format!("{}{}{}", l, "─".repeat(width.saturating_sub(2)), r)
+}
+
+/// One line of a box's body: the text cut and padded to the inside width.
+pub fn body_line(text: &str, width: usize) -> String {
+    let inner = width.saturating_sub(4).max(1);
+    let kept = if char_len(text) > inner {
+        take_chars(text, inner)
+    } else {
+        text
+    };
+    format!("│ {} │", box_pad(kept, inner))
+}
+
+/// Cut or pad a line to `width` characters, expanding tabs to four spaces.
+pub fn fit(line: &str, width: usize) -> String {
+    let clean = line.replace('\t', "    ");
+    let length = clean.chars().count();
+    let mut fitted: String = clean.chars().take(width).collect();
+    if length < width {
+        fitted.push_str(&" ".repeat(width - length));
+    }
+    fitted
+}
+code end
