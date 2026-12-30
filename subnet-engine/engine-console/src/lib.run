@@ -65,6 +65,7 @@ pub mod code_review;
 pub mod console_data;
 pub mod tui;
 pub mod tui_core;
+pub mod live_config;
 pub mod shell_jump;
 pub mod shell_history;
 pub mod shell_history_nucleo_matcher;

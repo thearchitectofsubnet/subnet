@@ -8,9 +8,6 @@ paragraph end
 code start
 file: status_bar.rs
 use std::process::{Command, Stdio};
-use std::sync::{Mutex, OnceLock};
-static SERVER: Mutex<String> = Mutex::new(String::new());
-static STARTED: OnceLock<()> = OnceLock::new();
 fn home() -> String {
     std::env::var("HOME").unwrap_or_default()
 }
@@ -31,19 +28,6 @@ fn check_server() -> String {
         .map(|s| s.success())
         .unwrap_or(false);
     String::from(if ok { "running" } else { "stopped" })
-}
-fn start_watcher() {
-    STARTED.get_or_init(|| {
-        std::thread::spawn(|| {
-            loop {
-                let state = check_server();
-                if let Ok(mut guard) = SERVER.lock() {
-                    *guard = state;
-                }
-                std::thread::sleep(std::time::Duration::from_secs(2));
-            }
-        });
-    });
 }
 fn error_count() -> usize {
     std::fs::read_dir(format!("{}/.local/state//dev-errors", home()))
@@ -71,13 +55,8 @@ pub fn status_lines(width: usize, spare: usize) -> Vec<String> {
     if std::env::var_os("CONSOLE_IN_MULTIPLEXER").is_some() || spare < 7 || width < 30 {
         return Vec::new();
     }
-    start_watcher();
-    let known = SERVER.lock().map(|guard| guard.clone()).unwrap_or_default();
-    let server = if known.is_empty() {
-        String::from("checking")
-    } else {
-        known
-    };
+    // Checked on draw only (explicit trigger): no background watcher thread.
+    let server = check_server();
     let count = error_count();
     let right = if crate::console_screen::command_runner::dev_mode_active() {
         Some(box3(&if count > 0 {
@@ -114,13 +93,7 @@ pub fn status_items() -> Vec<(&'static str, String)> {
     if std::env::var_os("CONSOLE_IN_MULTIPLEXER").is_some() {
         return Vec::new();
     }
-    start_watcher();
-    let known = SERVER.lock().map(|guard| guard.clone()).unwrap_or_default();
-    let server = if known.is_empty() {
-        String::from("checking")
-    } else {
-        known
-    };
+    let server = check_server();
     let mut items = vec![("server", server)];
     items.push((
         "identity",

@@ -57,9 +57,8 @@ title start
 Order of work
 title end
 steps start
-6. Final sweeps: no duplicated helpers, no private event loops, no watchers; pass the host/runtime replacement, migration, rollback, resize and responsiveness acceptance tests.
-7. All-files-to-.run conversion, then the final sweep.
-8. AI mode very last (owner order): ai/ is filled (the AI client moved in from console_ai_client, plus the AI-mode integration), and AI mode is wired into every hosted screen through the host, so it lands on the finished screens instead of being redone as they change. The vendored ai-agent tree stays outside engine-console, untouched.
+6. All-files-to-.run conversion.
+7. AI mode very last (owner order): ai/ is filled (the AI client moved in from console_ai_client, plus the AI-mode integration), and AI mode is wired into every hosted screen through the host, so it lands on the finished screens instead of being redone as they change. The vendored ai-agent tree stays outside engine-console, untouched.
 steps end
 chapter end
 
@@ -151,9 +150,6 @@ paragraph start
 Directory mapping inside the existing structure: the Live Configuration Engine gets its organisation index under core/ beside the other shared libraries, while its implementation is a module of the one console package (no new crate, per the one-package law). The Settings TUI is a new hosted screen under tui/, assembled from tui_core widgets and theme and reusing the dotfiles-manager profile machinery it generalizes. The AI surface stays in ai/ over console_ai_client, the AI screen, and the host ai_context and ai_action hooks, calling the engine only through controlled interfaces. The package manager in cli/runpm remains the sole builder and installer. Environment profiles - RESEARCH, DEVELOPMENT, FIELD, SURVIVAL, SECURITY, AI, WRITING, GENERAL - each declare active modules, AI agents, TOE domains, applications, shell and TUI configurations, languages, workflows and resource allocation; switching a profile reconciles current state to desired state as one validated transaction with rollback.
 paragraph end
 list start
-- P0 inventory: this expansion chapter plus condensed law in ARCHITECTURE.run; existing seeds, gaps, conflicts, mapping and phases recorded before any code.
-- P1 registry and profiles: Configuration Registry declarations in .run over the dotfiles-manager store shape, current-versus-desired state, dry-run reconciliation, no live application yet.
-- P2 Settings TUI: the manual surface as a hosted screen on run_hosted (component selection, enable and disable, live inspection, comparison, rollback and recovery), usable fully without AI.
 - P3 AI orchestration: the natural-language surface through ai/ and the host hooks - change previews, dependency checks, validation, permission prompts and approval for sensitive operations, audit log, automatic backup and rollback on every apply.
 - P4 hot-swap manager: per-change-class application (immediate values, live-reload triggers and checkpoint round-trips, restart handshakes), with the event bus as explicit-trigger fan-out only.
 - P5 TOE binding: knowledge-driven configuration from TOE domain and ontology declarations, context-aware profile suggestions, dynamic domain activation at the console edge.

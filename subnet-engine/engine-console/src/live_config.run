@@ -1,0 +1,265 @@
+title start
+kind: default
+name: live_config (subnet-engine/engine-console/src/live_config.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/live_config.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. The Live Configuration Engine registry (master plan P1) over the stores that already exist, plus the existing style-engine settings TUI folded onto the one tui_core host as a hosted screen (P2 surface, reused not rebuilt): `console settings-ui` runs it through run_hosted with checkpoint live-reload, `console live-config list|plan|check` shows current versus desired state and dry-runs a profile change without writing anything.
+paragraph end
+code start
+file: live_config.rs
+//! One job: name every configurable component once, show its current
+//! state, and dry-run a desired profile without applying it.
+//!
+//! Change classes (master plan): `immediate` values are re-read per
+//! draw, `live-reload` needs an explicit trigger (F5, `console tui
+//! reload`, pointer file), `session` code changes need a PM rebuild
+//! and relaunch. This module never writes: `plan` only prints.
+
+use std::collections::HashSet;
+use std::io::IsTerminal;
+use std::path::PathBuf;
+
+use crate::tui_core::host::{Checkpoint, Checkpointable, HostedScreen};
+
+/// How a change to one component may land.
+pub const CLASS_IMMEDIATE: &str = "immediate";
+pub const CLASS_LIVE_RELOAD: &str = "live-reload";
+pub const CLASS_SESSION: &str = "session";
+
+/// One declared component of the shared configuration.
+pub struct Component {
+    pub name: &'static str,
+    pub class: &'static str,
+    pub store: &'static str,
+}
+
+/// The registry: one line per component, backed by a store that
+/// already exists (style-engine files, the profile socket, the host).
+pub const REGISTRY: &[Component] = &[
+    Component { name: "theme", class: CLASS_IMMEDIATE, store: "style dir active file (style-engine)" },
+    Component { name: "layout-settings", class: CLASS_LIVE_RELOAD, store: "style-engine settings file" },
+    Component { name: "profile", class: CLASS_IMMEDIATE, store: "PROFILES_PROFILE env via -server (console_screen::profiles)" },
+    Component { name: "settings-ui", class: CLASS_LIVE_RELOAD, store: "style-engine TUI hosted on tui_core (console settings-ui)" },
+    Component { name: "hosted-screens", class: CLASS_LIVE_RELOAD, store: "tui_core host checkpoints (F5 / console tui reload)" },
+    Component { name: "editor-face", class: CLASS_SESSION, store: "helix-editor under external/ (PM rebuild)" },
+    Component { name: "multiplexer-face", class: CLASS_SESSION, store: "terminal-multiplexer under external/ (PM rebuild)" },
+];
+
+fn theme_current() -> String {
+    match style_engine::style::style_dir() {
+        Some(dir) => style_engine::style::active_theme(&dir).unwrap_or_else(|| "none".to_string()),
+        None => "no-style-dir".to_string(),
+    }
+}
+
+fn settings_current() -> String {
+    let path = style_engine::settings::settings_path();
+    if path.is_file() {
+        format!("{} rows declared", style_engine::settings::ROWS.len())
+    } else {
+        "file missing".to_string()
+    }
+}
+
+fn profile_current() -> String {
+    crate::console_screen::profiles::current().unwrap_or_else(|| "none".to_string())
+}
+
+/// Current live value of one registry component by name.
+pub fn current_value(name: &str) -> String {
+    match name {
+        "theme" => theme_current(),
+        "layout-settings" => settings_current(),
+        "profile" => profile_current(),
+        "settings-ui" => "hosted (console settings-ui), legacy (console run-style)".to_string(),
+        "hosted-screens" => "tui_core run_hosted loop".to_string(),
+        "editor-face" => "console editor (space x)".to_string(),
+        "multiplexer-face" => "console multiplexer (default launch)".to_string(),
+        _ => "unknown".to_string(),
+    }
+}
+
+/// Validate the registry itself: names present and unique.
+pub fn check_registry() -> Result<(), String> {
+    let mut seen: HashSet<&str> = HashSet::new();
+    for component in REGISTRY {
+        if component.name.is_empty() || !seen.insert(component.name) {
+            return Err(format!("bad or duplicate component: {}", component.name));
+        }
+        if component.class.is_empty() || component.store.is_empty() {
+            return Err(format!("incomplete component: {}", component.name));
+        }
+    }
+    Ok(())
+}
+
+/// Dry-run lines for desired profile `desired` (None = current):
+/// writes nothing, applies nothing.
+pub fn plan_lines(desired: Option<&str>) -> Vec<String> {
+    let want_profile = desired.unwrap_or("");
+    REGISTRY
+        .iter()
+        .map(|component| {
+            let current = current_value(component.name);
+            let (want, action) = if component.name == "profile" && !want_profile.is_empty() {
+                let action = if want_profile == current {
+                    "none (already desired)"
+                } else {
+                    "apply on next profile switch (explicit trigger)"
+                };
+                (want_profile.to_string(), action)
+            } else {
+                (current.clone(), "none (dry-run)")
+            };
+            format!(
+                "{} [{}] current={} desired={} action={} store={}",
+                component.name, component.class, current, want, action, component.store
+            )
+        })
+        .collect()
+}
+
+/// The existing style-engine settings App as a hosted screen: the
+/// host owns the terminal, the App only draws, ticks and takes keys.
+/// State lives in the files on disk (active theme, settings file),
+/// so the checkpoint is empty and a reload re-reads them.
+pub struct SettingsScreen {
+    app: style_engine::app::App,
+}
+
+impl SettingsScreen {
+    pub fn new(tab: style_engine::app::Tab) -> Self {
+        SettingsScreen { app: style_engine::app::App::new(tab) }
+    }
+}
+
+impl Checkpointable for SettingsScreen {
+    const SCREEN: &'static str = "settings";
+    const VERSION: u32 = 1;
+
+    fn checkpoint(&self) -> Checkpoint {
+        Checkpoint::new(Self::SCREEN, Self::VERSION, serde_json::json!({}))
+    }
+
+    fn restore(&mut self, _state: &serde_json::Value) {}
+}
+
+impl HostedScreen for SettingsScreen {
+    const POLL_MS: u64 = 200;
+
+    fn draw(&mut self, frame: &mut ratatui::Frame) {
+        style_engine::ui::draw(frame, &self.app);
+    }
+
+    fn tick(&mut self) {
+        self.app.on_tick();
+    }
+
+    fn handle_key(&mut self, key: crossterm::event::KeyEvent) -> bool {
+        if key.kind == crossterm::event::KeyEventKind::Press {
+            self.app.on_key(key);
+        }
+        self.app.quit
+    }
+
+    fn should_quit(&self) -> bool {
+        self.app.quit
+    }
+
+    fn on_settings_changed(&mut self) {
+        let tab = self.app.tab;
+        self.app = style_engine::app::App::new(tab);
+    }
+
+    fn on_unmount(&mut self) {
+        if self.app.hide {
+            use std::io::Write;
+            let mut out = std::io::stdout();
+            let _ = out.write_all(b"\x1b]7704;e\x07");
+            let _ = out.flush();
+        }
+    }
+
+    fn ai_context(&self) -> String {
+        let tab = match self.app.tab {
+            style_engine::app::Tab::Styles => "styles",
+            style_engine::app::Tab::Settings => "settings",
+            style_engine::app::Tab::Profiles => "profiles",
+            style_engine::app::Tab::Opencode => "opencode",
+        };
+        format!("settings screen: tab={tab} editing={}", self.app.editing.is_some())
+    }
+}
+
+/// Launch the hosted settings screen on `tab_name`
+/// (styles|settings|profiles|opencode, default settings).
+pub fn run_settings_ui(tab_name: &str) {
+    if !std::io::stdin().is_terminal() {
+        eprintln!("settings-ui needs a real terminal");
+        std::process::exit(1);
+    }
+    let tab = match tab_name {
+        "styles" | "pick" => style_engine::app::Tab::Styles,
+        "profiles" => style_engine::app::Tab::Profiles,
+        "opencode" => style_engine::app::Tab::Opencode,
+        _ => style_engine::app::Tab::Settings,
+    };
+    let mut screen = SettingsScreen::new(tab);
+    if let Err(error) = crate::tui_core::host::run_hosted(&mut screen) {
+        eprintln!("settings-ui: {error}");
+        std::process::exit(1);
+    }
+}
+
+/// The `live-config` subcommand: list, plan <profile>, check.
+pub mod cli_main {
+    use super::{check_registry, plan_lines, REGISTRY};
+
+    pub fn run_from<I, S>(argv: I)
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        let args: Vec<String> = argv.into_iter().map(Into::into).collect();
+        let command = args.first().map(String::as_str).unwrap_or("list");
+        match command {
+            "plan" => {
+                let profile = args.get(1).map(String::as_str);
+                match check_registry() {
+                    Ok(()) => {
+                        for line in plan_lines(profile) {
+                            println!("{line}");
+                        }
+                    }
+                    Err(error) => eprintln!("live-config plan: {error}"),
+                }
+            }
+            "check" => match check_registry() {
+                Ok(()) => {
+                    let path = style_engine::settings::settings_path();
+                    if path.is_file() {
+                        let _ = style_engine::settings::Settings::load(path);
+                    }
+                    println!("ok {} components", REGISTRY.len());
+                }
+                Err(error) => eprintln!("live-config check failed: {error}"),
+            },
+            _ => {
+                for component in REGISTRY {
+                    println!(
+                        "{} [{}] = {} ({})",
+                        component.name,
+                        component.class,
+                        super::current_value(component.name),
+                        component.store
+                    );
+                }
+            }
+        }
+    }
+}
+
+pub fn settings_path_hint() -> PathBuf {
+    style_engine::settings::settings_path()
+}
+code end

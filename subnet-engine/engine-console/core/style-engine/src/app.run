@@ -148,7 +148,7 @@ impl App {
         Ok(())
     }
 
-    fn on_tick(&mut self) {
+    pub fn on_tick(&mut self) {
         while let Ok(answered) = self.reload_rx.try_recv() {
             self.settings_status = if answered {
                 "saved".to_string()
@@ -163,7 +163,7 @@ impl App {
         }
     }
 
-    fn on_key(&mut self, key: KeyEvent) {
+    pub fn on_key(&mut self, key: KeyEvent) {
         if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('c') {
             self.quit = true;
             return;

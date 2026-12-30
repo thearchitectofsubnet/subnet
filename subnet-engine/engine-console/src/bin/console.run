@@ -999,6 +999,15 @@ fn main() -> std::process::ExitCode {
                 style_engine::cli_main::run_from(argv.iter().skip(1).map(|arg| arg.to_string_lossy().into_owned()));
                 return ExitCode::SUCCESS;
             }
+            "settings-ui" => {
+                let tab = all.get(2).and_then(|arg| arg.to_str()).unwrap_or("settings");
+                crate::live_config::run_settings_ui(tab);
+                return ExitCode::SUCCESS;
+            }
+            "live-config" => {
+                crate::live_config::cli_main::run_from(argv.iter().skip(1).map(|arg| arg.to_string_lossy().into_owned()));
+                return ExitCode::SUCCESS;
+            }
             "zellij-ai" | "ai-pane" => {
                 return match zellij_ai::run_from(argv) {
                     Ok(()) => ExitCode::SUCCESS,
