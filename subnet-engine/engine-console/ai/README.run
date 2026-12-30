@@ -9,7 +9,7 @@ list start
 console_ai_client - EC/src/console_ai_client.run module (acp, client, ollama, rpc, server, transcript pages in EC/src/console_ai_client/)
 ai panel - EC/src/tui_core/ai_panel.run (AiSession trait, streamed answers rendered via the shared renderer, .run answer-format instruction appended to outgoing prompts; console_screen/ai.run shim keeps the old paths)
 host overlay - F12 toggle in both host loops in EC/src/tui_core/host.run (context from ai_context, typed /action through ai_action)
-editor face - EC/src/tui_core/editor_face.run (host_suspend + helix_term::run_from in-process; panel space-x or /edit <path> opens the file, edits land on disk)
+editor face - EC/src/tui_core/editor_face.run (host_suspend + helix_term::run_from in-process; panel space-x or /edit <path> opens the file, edits land on disk; /read <path> loads a file into the prompt, bare /read reloads the last edited file)
 book transcripts - Transcript::render_book in EC/src/console_ai_client/transcript.run, saved under .runfile/agent/conversation
 render.run - EC/src/tui_core/render.run (the one shared .run TUI renderer: complete code blocks boxed, still-streaming blocks raw, None when no markers so plain text keeps its path)
 host hooks - ai_context and ai_action defaults on HostedScreen in EC/src/tui_core/host.run, one-line ai_context summaries in dotfiles-manager, explore-config, explore-regex and pm-progress

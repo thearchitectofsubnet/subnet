@@ -57,8 +57,10 @@ always on, and everything else is built around them:
 The editor is part of it too: in the AI panel, `space x` or `/edit <path>`
 opens the file in the Helix boxes editor (the host suspends, Helix draws
 with its boxes UI and your theme, the host resumes after; edits land on
-disk and the next book save writes a new page). From the shell, `space x`
-opens the same editor standalone (`console editor`); the face lives in
+disk and the next book save writes a new page). `/read <path>` loads a file
+into the prompt (bare `/read` reloads the last edited file) so the AI can
+work on its current contents. From the shell, `space x` opens the same
+editor standalone (`console editor`); the face lives in
 `tui_core/editor_face`.
 
 ## The two load-bearing layers: PLI and the one TUI

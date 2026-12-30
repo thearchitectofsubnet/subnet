@@ -208,6 +208,7 @@ pub struct AiState {
     /// The prompt text the last language check ran on.
     pub linguist_text: String,
     pub edit_request: Option<PathBuf>,
+    pub last_edited: Option<PathBuf>,
     pub last_saved: Option<PathBuf>,
     /// Suggestions from the automatic check that ran on the last completed answer.
     pub answer_linguist: Vec<crate::linguistic::Suggestion>,
@@ -310,6 +311,7 @@ impl AiState {
             linguist: Vec::new(),
             linguist_text: String::new(),
             edit_request: None,
+            last_edited: None,
             last_saved: None,
             answer_linguist: Vec::new(),
             answer_text: String::new(),
@@ -664,6 +666,38 @@ impl AiState {
         // /reject <n> keeps the original; both record the decision in the
         // linguistic profile. The user's own typing is the confirmation.
         let trimmed = self.prompt.trim().to_string();
+        // Buffer read: /read <path> loads a file into the prompt so it can
+        // be sent to the AI; bare /read reloads the last edited file.
+        let read_rest = trimmed.strip_prefix("/read").filter(|rest| rest.is_empty() || rest.starts_with(' '));
+        if let Some(rest) = read_rest {
+            let target = if rest.trim().is_empty() {
+                self.last_edited.clone().or_else(|| self.last_saved.clone())
+            } else {
+                Some(PathBuf::from(rest.trim()))
+            };
+            match target {
+                Some(path) => match std::fs::read_to_string(&path) {
+                    Ok(text) => {
+                        let mut clipped = false;
+                        let mut text = text;
+                        if text.chars().count() > 100_000 {
+                            text = text.chars().take(100_000).collect();
+                            clipped = true;
+                        }
+                        self.prompt = text;
+                        self.editing = Editing::Insert;
+                        self.notice = format!(
+                            "loaded {} into prompt{}",
+                            path.display(),
+                            if clipped { " (truncated at 100k chars)" } else { "" }
+                        );
+                    }
+                    Err(error) => self.notice = format!("cannot read {}: {error}", path.display()),
+                },
+                None => self.notice = String::from("usage: /read <path> (or edit a file first)"),
+            }
+            return;
+        }
         // Editor loop: /edit opens a file in the Helix boxes editor
         // (the host suspends the terminal, the panel resumes after).
         // The user's own typing is the confirmation; with no path it
@@ -3052,7 +3086,11 @@ impl AiState {
     }
 
     pub fn note_edited(&mut self, path: &Path) {
-        self.notice = format!("edited {} on disk; next save writes a new book page", path.display());
+        self.last_edited = Some(path.to_path_buf());
+        self.notice = format!(
+            "edited {} on disk; /read reloads it, next save writes a new book page",
+            path.display()
+        );
     }
 
     pub fn wants_leave(&self) -> bool {
