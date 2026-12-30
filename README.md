@@ -78,7 +78,15 @@ resumes where it left off after a reload, crash or restart; an
 `on_settings_changed` fan-out so theme and settings changes reach live
 screens; and AI hooks (`ai_context` / `ai_action`) so the AI mode can see and
 drive every hosted screen. AI answers, shell output and files share one
-`.run` block renderer in `tui_core`.
+`.run` block renderer in `tui_core`. On top of the hooks sits the shared AI
+panel (`tui_core/ai_panel`): F12 opens it as an overlay on any hosted screen
+with that screen's `ai_context` filled in, and a user-typed
+`/action <name> <arg>` prompt runs the screen's `ai_action` — confirm-first,
+nothing runs on AI text alone. Pressing `i` to type prefills a prompt
+scaffold (Subject, Expectations, Suggestions, Context, Contracts) from the
+screen context and the `.runfile/contracts` rows found walking up from the
+cwd; saved conversations are book pages (one chapter per turn) under
+`.runfile/agent/conversation`, beside those contracts.
 
 Reload is explicit, never watched: pressing F5, running `console tui reload`,
 or dropping the reload pointer rebuilds the live screens in place, in three
@@ -419,13 +427,24 @@ stdio, `opencode acp` as the reference agent). The UI is the client and owns
 the terminal; the agent never draws. One shared crate,
 `console-ai-client`, does the protocol so no UI re-implements it.
 
-- **The client** - `subnet-engine/engine-console/console/crates/console-ai-client`: spawns the
+- **The client** - `subnet-engine/engine-console/src/console_ai_client`: spawns the
   agent, frames JSON-RPC, types the ACP messages, queues events, answers
   permissions and keeps the transcript. The transcript serializes to runfile
   blocks.
+- **The panel** - `subnet-engine/engine-console/src/tui_core/ai_panel.run`: one
+  session core for the shell panel and the F12 overlay on every hosted
+  screen (`console_screen/ai.run` is its shim). Opening it fills in the
+  screen's `ai_context`; `/action <name> <arg>` typed by the user runs that
+  screen's `ai_action`. First `i` in insert mode prefills the scaffold
+  (Subject, Expectations, Suggestions, Context, Contracts) from the context
+  and the `.runfile/contracts` rows walking up from the cwd.
 - **AI blocks in runfile** - `prompt`, `answer`, `thought`, `tool`,
   `permission` blocks plus an `ai` filetype, so a conversation is a page:
   saved, indexed, shown in the dashboard, rendered the same by every UI.
+  Saved conversations are book pages (`Transcript::render_book`: title
+  `kind: book`, one `chapter` per turn) under `.runfile/agent/conversation`,
+  beside `.runfile/contracts` — the same directory mechanism the runfile
+  renderer uses for contracts.
 - **`runpm ai <github-url>`** - clone the repository, draft a `.run` manifest
   for what it builds, apply it through the package manager, and prove the
   installed binary runs. A failed apply goes back to the backend with its log,
@@ -434,10 +453,11 @@ the terminal; the agent never draws. One shared crate,
   model overridden by `RUNPM_AI_MODEL`; drafts land in
   `runpm/manifests/subnet-ecosystem/NAME.run`, the log in
   `~/.local/share/state/ai/last-apply.log`.
-- **AI modes in the tools** - the shell (`alt-a` from visual mode: answer,
-  permission, status and prompt boxes), the editor (`runtd ai`, with a diff
-  approval before anything is written), zellij (an AI pane plus a keybinding
-  that pipes the selection into it) and the dashboard.
+- **AI modes in the tools** - every hosted screen (F12 overlay with the
+  screen's context and typed `/action` drive), the shell (`a` from visual
+  mode: answer, permission, status and prompt boxes), the editor
+  (`runtd ai`, with a diff approval before anything is written) and the
+  dashboard.
 
 The plan and its phases are `subnet-engine/engine-console/ai/ai-mode-plan.run`.
 

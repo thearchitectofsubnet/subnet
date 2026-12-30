@@ -57,7 +57,6 @@ title start
 Order of work
 title end
 steps start
-6. AI mode very last (owner order): ai/ is filled (the AI client moved in from console_ai_client, plus the AI-mode integration), and AI mode is wired into every hosted screen through the host, so it lands on the finished screens instead of being redone as they change. The vendored ai-agent tree stays outside engine-console, untouched.
 steps end
 chapter end
 
@@ -71,7 +70,6 @@ list start
 - Core/host rebuilds checkpoint host and screen state and use a controlled restart or proven-safe replacement with rollback.
 - Replacement, unsaved-input, running-job, invalid-artifact, protocol, restore/init failure, rollback, resize/restoration and long-operation responsiveness tests pass.
 - The gigantic build was started and finished by the owner only.
-- AI mode lives in ai/ (AI client plus integration) and is available in every hosted screen through the host; no screen carries private AI plumbing. It was built last, on the finished host and screens.
 list end
 chapter end
 

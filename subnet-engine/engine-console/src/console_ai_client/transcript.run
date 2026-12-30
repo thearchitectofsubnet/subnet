@@ -322,6 +322,69 @@ impl Transcript {
         out
     }
 
+    /// The transcript as a runfile book: title kind:book, one chapter per turn holding the same prompt/answer/thought/tool/permission blocks. Saved conversation books live under .runfile/agent/conversation/.
+pub fn render_book(&self) -> String {
+        let mut out = String::new();
+        out.push_str("title start\nkind: book\n");
+        out.push_str(&format!("AI conversation: {} turn(s)\n", self.turns.len()));
+        out.push_str("title end\n");
+
+        for (index, turn) in self.turns.iter().enumerate() {
+            out.push_str(&format!("\nchapter start\nname: turn {}\n", index + 1));
+            if !turn.prompt.is_empty() {
+                out.push_str("\nprompt start\n");
+                out.push_str(&guarded("prompt", &turn.prompt));
+                out.push_str("\nprompt end\n");
+            }
+            for piece in &turn.pieces {
+                match piece {
+                    Piece::Answer(text) => block(&mut out, "answer", "", text),
+                    Piece::Thought(text) => block(&mut out, "thought", "", text),
+                    Piece::Tool(tool) => {
+                        let mut fields = String::new();
+                        fields.push_str(&format!("tool: {}\n", one_line(&tool.name)));
+                        fields.push_str(&format!("kind: {}\n", one_line(&tool.kind)));
+                        fields.push_str(&format!("status: {}\n", one_line(&tool.status)));
+                        if !tool.locations.is_empty() {
+                            fields.push_str(&format!(
+                                "locations: {}\n",
+                                one_line(&tool.locations.join(" "))
+                            ));
+                        }
+                        if !tool.raw_input.is_null() {
+                            fields.push_str(&format!("args: {}\n", one_line(&tool.raw_input.to_string())));
+                        }
+                        block(&mut out, "tool", &fields, &tool.content);
+                    }
+                    Piece::Permission(permission) => {
+                        let mut fields = String::new();
+                        fields.push_str(&format!("request: {}\n", one_line(&permission.title)));
+                        let options: Vec<String> = permission
+                            .options
+                            .iter()
+                            .map(|option| format!("{}={}", option.kind, option.name))
+                            .collect();
+                        fields.push_str(&format!("options: {}\n", one_line(&options.join("; "))));
+                        fields.push_str(&format!(
+                            "decision: {}\n",
+                            permission.decision.as_deref().unwrap_or("pending")
+                        ));
+                        block(&mut out, "permission", &fields, "");
+                    }
+                    Piece::Plan(entries) => {
+                        let text: Vec<String> = entries
+                            .iter()
+                            .map(|entry| format!("[{}] {}", entry.status, entry.content))
+                            .collect();
+                        block(&mut out, "comment", "", &text.join("\n"));
+                    }
+                }
+            }
+            out.push_str("\nchapter end\n");
+        }
+        out
+    }
+
     /// The transcript as plain text, for a terminal or a log.
     pub fn render_text(&self) -> String {
         let mut out = String::new();

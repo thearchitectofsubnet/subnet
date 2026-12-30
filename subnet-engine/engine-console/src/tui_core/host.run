@@ -332,9 +332,13 @@ where
     B::Error: std::fmt::Display,
 {
     screen.on_mount();
+    let mut ai_panel: Option<crate::tui_core::ai_panel::AiState> = None;
     let mut seen_reload = reload_stamp();
     let result = loop {
         screen.tick();
+        if let Some(panel) = ai_panel.as_mut() {
+            panel.poll();
+        }
         if screen.should_quit() {
             break Ok(());
         }
@@ -342,7 +346,19 @@ where
             let _ = term.clear();
         }
         if screen.wants_redraw() {
-            if let Err(error) = term.draw(|f| screen.draw(f)) {
+            if let Err(error) = term.draw(|f| {
+                    screen.draw(f);
+                    if let Some(panel) = ai_panel.as_mut() {
+                        let area = f.area();
+                        let inset = ratatui::layout::Rect::new(
+                            area.x.saturating_add(2),
+                            area.y.saturating_add(2),
+                            area.width.saturating_sub(4).max(1),
+                            area.height.saturating_sub(4).max(1),
+                        );
+                        panel.draw_panel(f, inset);
+                    }
+                }) {
                 break Err(std::io::Error::new(
                     std::io::ErrorKind::Other,
                     error.to_string(),
@@ -368,7 +384,43 @@ where
                         {
                             let reload_key = key.code == crossterm::event::KeyCode::F(5)
                                 && key.modifiers == crossterm::event::KeyModifiers::NONE;
-                            if reload_key {
+                            if key.code == crossterm::event::KeyCode::F(12)
+                                && key.modifiers == crossterm::event::KeyModifiers::NONE
+                            {
+                                if ai_panel.is_some() {
+                                    ai_panel = None;
+                                } else {
+                                    let mut panel = crate::tui_core::ai_panel::AiState::new();
+                                    panel.open();
+                                    panel.context = screen.ai_context();
+                                    ai_panel = Some(panel);
+                                }
+                            } else if ai_panel.is_some() {
+                                let mut close = false;
+                                {
+                                    let panel = ai_panel.as_mut().unwrap();
+                                    if key.code == crossterm::event::KeyCode::Enter
+                                        && key.modifiers == crossterm::event::KeyModifiers::NONE
+                                    {
+                                        if let Some((name, arg)) = panel.typed_action() {
+                                            let ok = screen.ai_action(&name, &arg);
+                                            panel.note_action_result(if ok {
+                                                format!("action {name} applied")
+                                            } else {
+                                                format!("action {name} is not available on this screen")
+                                            });
+                                        } else {
+                                            panel.key(&key);
+                                        }
+                                    } else {
+                                        panel.key(&key);
+                                    }
+                                    close = panel.wants_leave();
+                                }
+                                if close {
+                                    ai_panel = None;
+                                }
+                            } else if reload_key {
                                 apply_live_reload(screen);
                             } else {
                                 quit = screen.handle_key(key);
@@ -523,10 +575,14 @@ where
         std::io::Error::new(std::io::ErrorKind::Other, e.to_string())
     }
     screen.on_mount();
+    let mut ai_panel: Option<crate::tui_core::ai_panel::AiState> = None;
     let mut seen: Option<(std::time::SystemTime, String)> = None;
     let mut result: std::io::Result<()> = Ok(());
     loop {
         screen.tick().await;
+        if let Some(panel) = ai_panel.as_mut() {
+            panel.poll();
+        }
         if screen.should_quit() {
             break;
         }
@@ -543,7 +599,19 @@ where
             }
         }
         if screen.wants_redraw() {
-            if let Err(e) = term.draw(|f| screen.draw(f)) {
+            if let Err(e) = term.draw(|f| {
+                    screen.draw(f);
+                    if let Some(panel) = ai_panel.as_mut() {
+                        let area = f.area();
+                        let inset = ratatui::layout::Rect::new(
+                            area.x.saturating_add(2),
+                            area.y.saturating_add(2),
+                            area.width.saturating_sub(4).max(1),
+                            area.height.saturating_sub(4).max(1),
+                        );
+                        panel.draw_panel(f, inset);
+                    }
+                }) {
                 result = Err(io_err(e));
                 break;
             }
@@ -574,7 +642,45 @@ where
             Ok(Some(Event::Key(key))) => {
                 let quit = match key.kind {
                     KeyEventKind::Press => {
-                        if key.code == crossterm::event::KeyCode::F(5)
+                        if key.code == crossterm::event::KeyCode::F(12)
+                            && key.modifiers == crossterm::event::KeyModifiers::NONE
+                        {
+                            if ai_panel.is_some() {
+                                ai_panel = None;
+                            } else {
+                                let mut panel = crate::tui_core::ai_panel::AiState::new();
+                                panel.open();
+                                panel.context = screen.ai_context();
+                                ai_panel = Some(panel);
+                            }
+                            false
+                        } else if ai_panel.is_some() {
+                            let mut close = false;
+                            {
+                                let panel = ai_panel.as_mut().unwrap();
+                                if key.code == crossterm::event::KeyCode::Enter
+                                    && key.modifiers == crossterm::event::KeyModifiers::NONE
+                                {
+                                    if let Some((name, arg)) = panel.typed_action() {
+                                        let ok = screen.ai_action(&name, &arg);
+                                        panel.note_action_result(if ok {
+                                            format!("action {name} applied")
+                                        } else {
+                                            format!("action {name} is not available on this screen")
+                                        });
+                                    } else {
+                                        panel.key(&key);
+                                    }
+                                } else {
+                                    panel.key(&key);
+                                }
+                                close = panel.wants_leave();
+                            }
+                            if close {
+                                ai_panel = None;
+                            }
+                            false
+                        } else if key.code == crossterm::event::KeyCode::F(5)
                             && key.modifiers.is_empty()
                         {
                             let saved = screen.checkpoint();

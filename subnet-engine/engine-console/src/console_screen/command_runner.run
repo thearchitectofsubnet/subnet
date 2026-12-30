@@ -208,19 +208,7 @@ pub fn start_line(line: &str) -> Result<RunningJob, String> {
 
 static FULLSCREEN_LINE: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
 
-pub const TUI_PACKAGES: [(&str, &str, &str); 11] = [
-    ("hcom", "hcom", "space b"),
-    ("rmp", "rmp", "space p"),
-    ("ghgrab", "ghgrab", "space c"),
-    ("tuicr", "tuicr", "space t"),
-    ("fzf-tui", "fzf-tui", "space d"),
-    ("shell-history", "shell-history", "space y"),
-    ("ssh-manager", "ssh-manager", "space h"),
-    ("git-history", "git-history", "space g"),
-    ("runtree", "runtree", "space e"),
-    ("profiles", "profiles", "space i"),
-    ("editor", "hx", "space x"),
-];
+pub use crate::tui_core::keymap::TUI_PACKAGES;
 
 /// The TUI packages whose executable is on PATH, so every key and menu entry
 /// that is shown can actually open something. A package that is not
