@@ -1028,6 +1028,15 @@ fn main() -> std::process::ExitCode {
                     }
                 };
             }
+            "hx-loader" => {
+                return match helix_loader::grammar::fetch_grammars(true) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("hx-loader: {error:#}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
             _ => {}
         }
     }
