@@ -27,6 +27,20 @@ use crate::console_orchestrator::store::{self, Store};
 /// Runs one command line and gives back the text to print.
 pub fn run(argv: &[String]) -> Result<String> {
     let words: Vec<&str> = argv.iter().map(|word| word.as_str()).collect();
+    // The linguist is a primary, always-present member: every command
+    // registers it first, so it shows in the member list and its profile
+    // is the one the automatic language checks below read and learn into.
+    {
+        let mut store = store::open(&state_root())?;
+        let _ = bus::register(
+            &mut *store,
+            &bus::Member {
+                handle: String::from("linguist"),
+                kind: String::from("service"),
+                session: String::from("pli"),
+            },
+        );
+    }
     match words.as_slice() {
         ["store", "path"] => Ok(format!("{}\n", state_root().display())),
         ["policy", tool] => Ok(format!(
@@ -58,8 +72,21 @@ pub fn run(argv: &[String]) -> Result<String> {
         }
         ["send", from, to, text @ ..] => {
             let mut store = store::open(&state_root())?;
-            let key = bus::send(&mut *store, from, to, &text.join(" "))?;
-            Ok(format!("{key}\n"))
+            let message = text.join(" ");
+            // Automatic language check on every orchestrated message: the
+            // message goes out unchanged, suggestions are reported back.
+            let profile = crate::linguistic::Profile::load_default();
+            let known = profile.known_words();
+            let analysis = crate::linguistic::analyze(&message, crate::linguistic::Mode::Suggestive, &known);
+            let key = bus::send(&mut *store, from, to, &message)?;
+            let mut out = format!("{key}\n");
+            if !analysis.suggestions.is_empty() {
+                out.push_str(&format!("linguist: {} suggestion(s) (message sent unchanged):\n", analysis.suggestions.len()));
+                for (i, s) in analysis.suggestions.iter().enumerate() {
+                    out.push_str(&format!("{}. {:?} -> {:?} ({})\n", i + 1, s.find, s.replacement, s.explanation));
+                }
+            }
+            Ok(out)
         }
         ["inbox", handle] => {
             let store = store::open(&state_root())?;

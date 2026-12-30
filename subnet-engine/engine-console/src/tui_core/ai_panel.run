@@ -207,6 +207,12 @@ pub struct AiState {
     pub linguist: Vec<crate::linguistic::Suggestion>,
     /// The prompt text the last language check ran on.
     pub linguist_text: String,
+    /// Suggestions from the automatic check that ran on the last completed answer.
+    pub answer_linguist: Vec<crate::linguistic::Suggestion>,
+    /// The last completed answer's text the check ran on.
+    pub answer_text: String,
+    /// Entry index of that answer, for /fixa updates.
+    pub answer_entry: Option<usize>,
 }
 
 /// The session list box: the server's conversations, running first.
@@ -301,6 +307,9 @@ impl AiState {
             context: String::new(),
             linguist: Vec::new(),
             linguist_text: String::new(),
+            answer_linguist: Vec::new(),
+            answer_text: String::new(),
+            answer_entry: None,
         }
     }
 
@@ -561,6 +570,26 @@ impl AiState {
                     *done = true;
                 }
             }
+            // Automatic language check on every completed answer.
+            if let Some(at) = self.entries.iter().rposition(|entry| matches!(entry, Entry::Answer { done: true, .. })) {
+                if self.answer_entry != Some(at) {
+                    let text = match &self.entries[at] {
+                        Entry::Answer { rows, .. } => rows.join("\n"),
+                        _ => String::new(),
+                    };
+                    let profile = crate::linguistic::Profile::load_default();
+                    let known = profile.known_words();
+                    let analysis = crate::linguistic::analyze(&text, crate::linguistic::Mode::Suggestive, &known);
+                    if !analysis.suggestions.is_empty() {
+                        self.answer_text = text;
+                        self.answer_linguist = analysis.suggestions.clone();
+                        self.answer_entry = Some(at);
+                        let rows = linguist_check_rows("language check on last answer", &analysis);
+                        self.notice = format!("answer language check: {} suggestion(s) - /fixa <n> applies, /rejecta <n> keeps", self.answer_linguist.len());
+                        self.entries.push(Entry::Answer { rows, done: true });
+                    }
+                }
+            }
             AiEvent::Ready => {
                 self.attached = true;
                 if let Some(text) = self.held.take() {
@@ -631,6 +660,38 @@ impl AiState {
         // /reject <n> keeps the original; both record the decision in the
         // linguistic profile. The user's own typing is the confirmation.
         let trimmed = self.prompt.trim().to_string();
+        let fixa = trimmed.strip_prefix("/fixa ").map(|rest| (true, rest.to_string()));
+        let rejecta = trimmed.strip_prefix("/rejecta ").map(|rest| (false, rest.to_string()));
+        if let Some((accepted, rest)) = fixa.or(rejecta) {
+            let number = rest.split_whitespace().next().and_then(|word| word.parse::<usize>().ok());
+            match number {
+                Some(n) if n >= 1 && n <= self.answer_linguist.len() => {
+                    let original = self.answer_text.clone();
+                    let word = self.answer_linguist[n - 1].find.split_whitespace().next().unwrap_or("").to_string();
+                    if accepted {
+                        let corrected = crate::linguistic::apply_suggestion(&original, &self.answer_linguist[n - 1]);
+                        self.answer_text = corrected.clone();
+                        if let Some(at) = self.answer_entry {
+                            if let Some(Entry::Answer { rows, .. }) = self.entries.get_mut(at) {
+                                *rows = corrected.lines().map(|line| line.to_string()).collect();
+                            }
+                        }
+                    }
+                    let mut profile = crate::linguistic::Profile::load_default();
+                    profile.record_decision(&word, accepted);
+                    let _ = profile.save_default();
+                    self.answer_linguist.clear();
+                    self.notice = if accepted {
+                        format!("applied answer suggestion {n}: {word}")
+                    } else {
+                        format!("rejected answer suggestion {n}: {word}")
+                    };
+                }
+                Some(n) => self.notice = format!("no answer suggestion {n}"),
+                None => self.notice = String::from("usage: /fixa <number> or /rejecta <number>"),
+            }
+            return;
+        }
         let fix = trimmed.strip_prefix("/fix ").map(|rest| (true, rest.to_string()));
         let reject = trimmed.strip_prefix("/reject ").map(|rest| (false, rest.to_string()));
         if let Some((accepted, rest)) = fix.or(reject) {
@@ -658,6 +719,26 @@ impl AiState {
                 None => self.notice = String::from("usage: /fix <number> or /reject <number>"),
             }
             return;
+        }
+        // Automatic language check: first enter on unchecked text shows
+        // suggestions and holds; a second enter sends as-is. /fix and
+        // /reject above set the outcome; original text never changes alone.
+        {
+            let candidate = self.prompt.trim().to_string();
+            if !candidate.is_empty() && !candidate.starts_with('/') && self.linguist_text != candidate {
+                let profile = crate::linguistic::Profile::load_default();
+                let known = profile.known_words();
+                let analysis = crate::linguistic::analyze(&candidate, crate::linguistic::Mode::Suggestive, &known);
+                if !analysis.suggestions.is_empty() {
+                    self.linguist_text = candidate;
+                    self.linguist = analysis.suggestions.clone();
+                    let rows = linguist_check_rows("language check", &analysis);
+                    self.entries.push(Entry::Answer { rows, done: true });
+                    self.follow = true;
+                    self.notice = format!("language check: {} suggestion(s) - /fix <n>, /reject <n>, or press enter again to send as-is", self.linguist.len());
+                    return;
+                }
+            }
         }
         let text = self.prompt.trim().to_string();
         if text.is_empty() {
@@ -2965,6 +3046,17 @@ fn role_error() -> ratatui::style::Color {
 /// The prompt base inserted on first entering insert mode: subject,
 /// expectations, suggestions, live screen context and the contracts
 /// found around the working directory.
+fn linguist_check_rows(title: &str, analysis: &crate::linguistic::Analysis) -> Vec<String> {
+    let mut rows = vec![format!("{title} ({} suggestion(s))", analysis.suggestions.len())];
+    for (i, s) in analysis.suggestions.iter().enumerate() {
+        rows.push(format!("{}. {:?} -> {:?} ({}) [{}]", i + 1, s.find, s.replacement, s.explanation, s.kind));
+    }
+    if !analysis.unknown.is_empty() {
+        rows.push(format!("unknown words: {}", analysis.unknown.join(", ")));
+    }
+    rows
+}
+
 fn prompt_scaffold(context: &str, contracts: &str) -> String {
     format!(
         "Subject:\n<what you are asking the agent to do - replace this line>\n\nExpectations:\n- <the result you want: files, screens, behaviour>\n- <constraints: what must not change>\n\nSuggestions:\n<suggestions for the agent, or delete this section>\n\nContext:\n{}\n\nContracts (.runfile/contracts):\n{}",

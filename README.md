@@ -28,6 +28,32 @@ This page is the map and the base for tutorials: for each tool it says what it
 is, how to start it, the commands that matter and a small example. Deeper
 reference lives in each tool's own `README`.
 
+## Primary: AI mode, orchestration, linguistics
+
+Three things are primary points of this console — they come first, they are
+always on, and everything else is built around them:
+
+- **AI mode, everywhere.** One shared panel (`tui_core/ai_panel`, F12 on any
+  hosted screen, `a` in the shell) with the screen's own context filled in.
+  User-typed `/action <name> <arg>` drives the screen it sits on —
+  confirm-first, nothing runs on AI text alone. First `i` prefills the
+  prompt scaffold (Subject, Expectations, Suggestions, Context, Contracts
+  from `.runfile/contracts`). Conversations save as book pages under
+  `.runfile/agent/conversation/`.
+- **Orchestration.** The orchestrator is the wiring between agents and
+  tools: one command surface (`orchestrator ...`), a member bus, sessions,
+  approvals, audit. New capabilities join as members, not as side doors.
+- **Linguistics (PLI), automatic everywhere.** The linguistics engine is a
+  primary, always-registered member of the orchestrator — not an add-on.
+  It checks automatically: every prompt in the AI panel is checked before
+  it sends (suggestions shown, second enter sends as-is), every completed
+  answer is checked when it lands (`/fixa <n>` applies, `/rejecta <n>`
+  keeps), and every orchestrated message is checked on send (sent
+  unchanged, suggestions reported back). Originals are never silently
+  rewritten; accepted fixes teach your profile (`console linguist`:
+  check, learn, accept, reject, due, terms). It works fully offline —
+  local rules and your learned words, no AI needed.
+
 ## The two load-bearing layers: PLI and the one TUI
 
 Two things carry more weight in this system than any single tool below, so they
