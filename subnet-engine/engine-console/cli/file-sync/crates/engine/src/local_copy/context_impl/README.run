@@ -19,3 +19,73 @@ token_stream.run - converted from token_stream.rs
 transfer.run - converted from transfer.rs
 wire_tally.run - converted from wire_tally.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-context-impl
+caption: context_impl
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/backup.run
+place: 1 0
+caption: backup (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_im
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/batch_setup.run
+place: 2 0
+caption: batch setup (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/conte
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/data_mover.run
+place: 3 0
+caption: data mover (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/contex
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/deferred_updates.run
+place: 4 0
+caption: deferred updates (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/delta_transfer.run
+place: 5 0
+caption: delta transfer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/link_dest.run
+place: 0 1
+caption: link dest (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/reporting.run
+place: 1 1
+caption: reporting (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/source_attrs.run
+place: 2 1
+caption: source attrs (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/cont
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/state.run
+place: 3 1
+caption: state (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_imp
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/token_stream.run
+place: 4 1
+caption: token stream (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/cont
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/transfer.run
+place: 5 1
+caption: transfer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/wire_tally.run
+place: 0 2
+caption: wire tally (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/contex
+card end
+layout end

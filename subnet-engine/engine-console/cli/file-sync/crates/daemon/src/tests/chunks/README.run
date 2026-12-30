@@ -329,3 +329,1623 @@ sanitize_module_identifier_preserves_clean_input.run - converted from sanitize_m
 sanitize_module_identifier_replaces_control_characters.run - converted from sanitize_module_identifier_replaces_control_characters.rs
 version_flag_renders_report.run - converted from version_flag_renders_report.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-tests-chunks
+caption: chunks
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/t
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/advertised_capability_lines_empty_without_modules.run
+place: 1 0
+caption: advertised capability lines empty without modules (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/advertised_capability_lines_include_authlist_when_required.run
+place: 2 0
+caption: advertised capability lines include authlist when required (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/advertised_capability_lines_report_modules_without_auth.run
+place: 3 0
+caption: advertised capability lines report modules without auth (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/apply_verbosity_seeds_logging_levels.run
+place: 4 0
+caption: apply verbosity seeds logging levels (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/auth_strict_modes_logs_upstream_line.run
+place: 5 0
+caption: auth strict modes logs upstream line (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/builder_allows_brand_override.run
+place: 0 1
+caption: builder allows brand override (subnet-engine/engine-console/cli/file-sync/crates/daemon/sr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/builder_collects_arguments.run
+place: 1 1
+caption: builder collects arguments (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/t
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/cached_legacy_daemon_greeting_matches_per_call_bytes.run
+place: 2 1
+caption: cached legacy daemon greeting matches per call bytes (subnet-engine/engine-console/cli/fil
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/clap_parse_error_is_reported_via_message.run
+place: 3 1
+caption: clap parse error is reported via message (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/connection_limiter_creates_the_lock_file_with_upstream_mode.run
+place: 4 1
+caption: connection limiter creates the lock file with upstream mode (subnet-engine/engine-console/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/connection_limiter_enforces_limits_across_guards.run
+place: 5 1
+caption: connection limiter enforces limits across guards (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/connection_limiter_open_preserves_existing_counts.run
+place: 0 2
+caption: connection limiter open preserves existing counts (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/connection_limiter_open_survives_an_unopenable_lock_path.run
+place: 1 2
+caption: connection limiter open survives an unopenable lock path (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/connection_limiter_propagates_io_errors.run
+place: 2 2
+caption: connection limiter propagates io errors (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/connection_limiter_reclaims_slot_on_close_without_decrement.run
+place: 3 2
+caption: connection limiter reclaims slot on close without decrement (subnet-engine/engine-console/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/connection_status_messages_describe_active_sessions.run
+place: 4 2
+caption: connection status messages describe active sessions (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_acl_push.run
+place: 5 2
+caption: daemon acl push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chunks
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_async_push_pull.run
+place: 0 3
+caption: daemon async push pull (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_auth_digest_floor.run
+place: 1 3
+caption: daemon auth digest floor (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tes
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_auth_digest_negotiation.run
+place: 2 3
+caption: daemon auth digest negotiation (subnet-engine/engine-console/cli/file-sync/crates/daemon/s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_checksum_push.run
+place: 3 3
+caption: daemon checksum push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_compare_dest_push.run
+place: 4 3
+caption: daemon compare dest push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tes
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_compress_pull_drains_peer_goodbye.run
+place: 5 3
+caption: daemon compress pull drains peer goodbye (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_compress_push.run
+place: 0 4
+caption: daemon compress push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_copy_links_push_resolves_symlinks.run
+place: 1 4
+caption: daemon copy links push resolves symlinks (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_delete_pull_emits_stats.run
+place: 2 4
+caption: daemon delete pull emits stats (subnet-engine/engine-console/cli/file-sync/crates/daemon/s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_delete_push.run
+place: 3 4
+caption: daemon delete push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chu
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_delete_push_emits_stats.run
+place: 4 4
+caption: daemon delete push emits stats (subnet-engine/engine-console/cli/file-sync/crates/daemon/s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_delta_transfer.run
+place: 5 4
+caption: daemon delta transfer (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_dry_run_push.run
+place: 0 5
+caption: daemon dry run push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/ch
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_dry_run_push_across_protocol_versions.run
+place: 1 5
+caption: daemon dry run push across protocol versions (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_early_exec_receives_early_input_on_stdin.run
+place: 2 5
+caption: daemon early exec receives early input on stdin (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_error_payloads_match_upstream_wording.run
+place: 3 5
+caption: daemon error payloads match upstream wording (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_fake_super_caps_xx.run
+place: 4 5
+caption: daemon fake super caps xx (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/te
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_fake_super_corrupt_stat.run
+place: 5 5
+caption: daemon fake super corrupt stat (subnet-engine/engine-console/cli/file-sync/crates/daemon/s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_fake_super_module_push.run
+place: 0 6
+caption: daemon fake super module push (subnet-engine/engine-console/cli/file-sync/crates/daemon/sr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_fake_super_symlink_round_trip.run
+place: 1 6
+caption: daemon fake super symlink round trip (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_files_from_push.run
+place: 2 6
+caption: daemon files from push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_files_from_stdin_pull.run
+place: 3 6
+caption: daemon files from stdin pull (subnet-engine/engine-console/cli/file-sync/crates/daemon/src
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_filter_merge_and_clear.run
+place: 4 6
+caption: daemon filter merge and clear (subnet-engine/engine-console/cli/file-sync/crates/daemon/sr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_filter_merge_with_client_filters.run
+place: 5 6
+caption: daemon filter merge with client filters (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_fuzzy_level2_pulls_basis_from_sibling_directories.run
+place: 0 7
+caption: daemon fuzzy level2 pulls basis from sibling directories (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_hardlinks_relative_receive.run
+place: 1 7
+caption: daemon hardlinks relative receive (subnet-engine/engine-console/cli/file-sync/crates/daemo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_inc_recurse_push.run
+place: 2 7
+caption: daemon inc recurse push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/test
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_inplace_push.run
+place: 3 7
+caption: daemon inplace push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/ch
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_itemize_pull.run
+place: 4 7
+caption: daemon itemize pull (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/ch
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_itemize_push.run
+place: 5 7
+caption: daemon itemize push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/ch
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_max_connections_wire_bytes_match_upstream.run
+place: 0 8
+caption: daemon max connections wire bytes match upstream (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_module_implicit_list_only.run
+place: 1 8
+caption: daemon module implicit list only (subnet-engine/engine-console/cli/file-sync/crates/daemon
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_module_temp_dir_push.run
+place: 2 8
+caption: daemon module temp dir push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_munge_symlinks_follow_probed_use_chroot.run
+place: 3 8
+caption: daemon munge symlinks follow probed use chroot (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_munge_symlinks_prefix_dir_check.run
+place: 4 8
+caption: daemon munge symlinks prefix dir check (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_munge_symlinks_pull.run
+place: 5 8
+caption: daemon munge symlinks pull (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/t
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_munge_symlinks_push.run
+place: 0 9
+caption: daemon munge symlinks push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/t
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_negotiation_authentication.run
+place: 1 9
+caption: daemon negotiation authentication (subnet-engine/engine-console/cli/file-sync/crates/daemo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_negotiation_empty_module_lists_modules.run
+place: 2 9
+caption: daemon negotiation empty module lists modules (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_negotiation_error_handling.run
+place: 3 9
+caption: daemon negotiation error handling (subnet-engine/engine-console/cli/file-sync/crates/daemo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_negotiation_error_host_allow_blocks_unlisted.run
+place: 4 9
+caption: daemon negotiation error host allow blocks unlisted (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_negotiation_module_listing.run
+place: 5 9
+caption: daemon negotiation module listing (subnet-engine/engine-console/cli/file-sync/crates/daemo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_negotiation_version.run
+place: 0 10
+caption: daemon negotiation version (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/t
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_per_module_cap_wire_bytes_match_global_path.run
+place: 1 10
+caption: daemon per module cap wire bytes match global path (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_pre_xfer_exec_rejects_on_nonzero_exit.run
+place: 2 10
+caption: daemon pre xfer exec rejects on nonzero exit (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_protocol_28_forced_negotiation.run
+place: 3 10
+caption: daemon protocol 28 forced negotiation (subnet-engine/engine-console/cli/file-sync/crates/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_proxy_protocol_empty_hosts_warns_and_fail_closes.run
+place: 4 10
+caption: daemon proxy protocol empty hosts warns and fail closes (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_proxy_protocol_trusted_peer_header_is_honoured.run
+place: 5 10
+caption: daemon proxy protocol trusted peer header is honoured (subnet-engine/engine-console/cli/fi
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_proxy_protocol_untrusted_peer_is_refused.run
+place: 0 11
+caption: daemon proxy protocol untrusted peer is refused (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_pull_default_send_zc_byte_identical.run
+place: 1 11
+caption: daemon pull default send zc byte identical (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_pull_subpath.run
+place: 2 11
+caption: daemon pull subpath (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/ch
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_push_pull_lifecycle.run
+place: 3 11
+caption: daemon push pull lifecycle (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/t
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_push_without_munging_sanitizes_symlink_targets.run
+place: 4 11
+caption: daemon push without munging sanitizes symlink targets (subnet-engine/engine-console/cli/fi
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_receiver_prefork_trailer.run
+place: 5 11
+caption: daemon receiver prefork trailer (subnet-engine/engine-console/cli/file-sync/crates/daemon/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_relative_receive.run
+place: 0 12
+caption: daemon relative receive (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/test
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_safe_links_copy_links_push.run
+place: 1 12
+caption: daemon safe links copy links push (subnet-engine/engine-console/cli/file-sync/crates/daemo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_safe_links_filters_unsafe_symlinks_on_pull.run
+place: 2 12
+caption: daemon safe links filters unsafe symlinks on pull (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_safe_links_filters_unsafe_symlinks_on_push.run
+place: 3 12
+caption: daemon safe links filters unsafe symlinks on push (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_safe_links_receive.run
+place: 4 12
+caption: daemon safe links receive (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/te
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_unicode_emoji_filenames.run
+place: 5 12
+caption: daemon unicode emoji filenames (subnet-engine/engine-console/cli/file-sync/crates/daemon/s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/daemon_xattr_push.run
+place: 0 13
+caption: daemon xattr push (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests/chun
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/default_config_candidates_prefer_legacy_for_upstream_brand.run
+place: 1 13
+caption: default config candidates prefer legacy for upstream brand (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/default_config_candidates_prefer_oc_branding.run
+place: 2 13
+caption: default config candidates prefer oc branding (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/default_secrets_path_falls_back_to_secondary_candidate.run
+place: 3 13
+caption: default secrets path falls back to secondary candidate (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/default_secrets_path_prefers_primary_candidate.run
+place: 4 13
+caption: default secrets path prefers primary candidate (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/default_secrets_path_returns_none_when_absent.run
+place: 5 13
+caption: default secrets path returns none when absent (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/first_existing_config_path_falls_back_to_legacy_candidate.run
+place: 0 14
+caption: first existing config path falls back to legacy candidate (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/first_existing_config_path_prefers_primary_candidate.run
+place: 1 14
+caption: first existing config path prefers primary candidate (subnet-engine/engine-console/cli/fil
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/first_existing_config_path_returns_none_when_absent.run
+place: 2 14
+caption: first existing config path returns none when absent (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/help_flag_renders_static_help_snapshot.run
+place: 3 14
+caption: help flag renders static help snapshot (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/help_text_documents_detach_flags.run
+place: 4 14
+caption: help text documents detach flags (subnet-engine/engine-console/cli/file-sync/crates/daemon
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/legacy_daemon_greeting_digest_list_is_protocol_independent.run
+place: 5 14
+caption: legacy daemon greeting digest list is protocol independent (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/legacy_daemon_greeting_has_single_newline.run
+place: 0 15
+caption: legacy daemon greeting has single newline (subnet-engine/engine-console/cli/file-sync/crat
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/legacy_daemon_greeting_includes_version_and_digests.run
+place: 1 15
+caption: legacy daemon greeting includes version and digests (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/log_bodies_match_upstream_wording.run
+place: 2 15
+caption: log bodies match upstream wording (subnet-engine/engine-console/cli/file-sync/crates/daemo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/log_file_open_failure_falls_back_to_syslog.run
+place: 3 15
+caption: log file open failure falls back to syslog (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/log_file_sinks_share_one_file_in_append_mode.run
+place: 4 15
+caption: log file sinks share one file in append mode (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/log_module_limit_logs_cap_reached.run
+place: 5 15
+caption: log module limit logs cap reached (subnet-engine/engine-console/cli/file-sync/crates/daemo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_empty_acls_allow_all.run
+place: 0 16
+caption: module definition empty acls allow all (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_allow_matches_exact.run
+place: 1 16
+caption: module definition hostname allow matches exact (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_deny_takes_precedence.run
+place: 2 16
+caption: module definition hostname deny takes precedence (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_wildcard_collapses_consecutive_asterisks.run
+place: 3 16
+caption: module definition hostname wildcard collapses consecutive asterisks (subnet-engine/engine-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_wildcard_handles_multiple_asterisks.run
+place: 4 16
+caption: module definition hostname wildcard handles multiple asterisks (subnet-engine/engine-conso
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_wildcard_matches.run
+place: 5 16
+caption: module definition hostname wildcard matches (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_hostname_wildcard_treats_question_as_single_character.run
+place: 0 17
+caption: module definition hostname wildcard treats question as single character (subnet-engine/eng
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_allow_deny_precedence.run
+place: 1 17
+caption: module definition ipv4 allow deny precedence (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_allow_matches_exact.run
+place: 2 17
+caption: module definition ipv4 allow matches exact (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_cidr_24_boundary.run
+place: 3 17
+caption: module definition ipv4 cidr 24 boundary (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_cidr_allow_matches_subnet.run
+place: 4 17
+caption: module definition ipv4 cidr allow matches subnet (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_deny_blocks_matching_ip.run
+place: 5 17
+caption: module definition ipv4 deny blocks matching ip (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv4_deny_cidr_blocks_subnet.run
+place: 0 18
+caption: module definition ipv4 deny cidr blocks subnet (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv6_allow_matches_exact.run
+place: 1 18
+caption: module definition ipv6 allow matches exact (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_ipv6_cidr_allow_matches_prefix.run
+place: 2 18
+caption: module definition ipv6 cidr allow matches prefix (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_leading_dot_token.run
+place: 3 18
+caption: module definition leading dot token (subnet-engine/engine-console/cli/file-sync/crates/dae
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_mixed_ip_and_hostname_acl.run
+place: 4 18
+caption: module definition mixed ip and hostname acl (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_only_allow_denies_non_matching.run
+place: 5 18
+caption: module definition only allow denies non matching (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_only_deny_allows_non_matching.run
+place: 0 19
+caption: module definition only deny allows non matching (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_definition_wildcard_any_allows_all.run
+place: 1 19
+caption: module definition wildcard any allows all (subnet-engine/engine-console/cli/file-sync/crat
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_allow_fails_closed_under_chroot.run
+place: 2 19
+caption: module hostname allow fails closed under chroot (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_allow_forward_resolve_failure_fails_closed.run
+place: 3 19
+caption: module hostname allow forward resolve failure fails closed (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_allow_forward_resolve_non_matching_denies.run
+place: 4 19
+caption: module hostname allow forward resolve non matching denies (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_allow_forward_resolves_token_to_peer.run
+place: 5 19
+caption: module hostname allow forward resolves token to peer (subnet-engine/engine-console/cli/fil
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_allow_netgroup_admits_member.run
+place: 0 20
+caption: module hostname allow netgroup admits member (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_deny_fails_closed_when_dns_unresolved.run
+place: 1 20
+caption: module hostname deny fails closed when dns unresolved (subnet-engine/engine-console/cli/fi
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_deny_forward_resolves_token_to_peer.run
+place: 2 20
+caption: module hostname deny forward resolves token to peer (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_deny_unresolvable_token_fails_closed.run
+place: 3 20
+caption: module hostname deny unresolvable token fails closed (subnet-engine/engine-console/cli/fil
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_forward_lookup_off_skips_token_resolution.run
+place: 4 20
+caption: module hostname forward lookup off skips token resolution (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_netgroup_deny_blocks_member.run
+place: 5 20
+caption: module hostname netgroup deny blocks member (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_netgroup_deny_fails_closed_without_hostname.run
+place: 0 21
+caption: module hostname netgroup deny fails closed without hostname (subnet-engine/engine-console/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_netgroup_non_member_falls_through.run
+place: 1 21
+caption: module hostname netgroup non member falls through (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_hostname_wildcard_token_not_forward_resolved.run
+place: 2 21
+caption: module hostname wildcard token not forward resolved (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_ip_deny_unaffected_by_dns_failure.run
+place: 3 21
+caption: module ip deny unaffected by dns failure (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_forward_confirm_rejects_spoofed_ptr.run
+place: 4 21
+caption: module peer hostname forward confirm rejects spoofed ptr (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_forward_lookup_off_still_confirms_the_ptr.run
+place: 5 21
+caption: module peer hostname forward lookup off still confirms the ptr (subnet-engine/engine-conso
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_missing_resolution_denies_hostname_only_rules.run
+place: 0 22
+caption: module peer hostname missing resolution denies hostname only rules (subnet-engine/engine-c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_resolution_before_chroot_denies_unknown.run
+place: 1 22
+caption: module peer hostname resolution before chroot denies unknown (subnet-engine/engine-console
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_skips_lookup_when_disabled.run
+place: 2 22
+caption: module peer hostname skips lookup when disabled (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_peer_hostname_uses_override.run
+place: 3 22
+caption: module peer hostname uses override (subnet-engine/engine-console/cli/file-sync/crates/daem
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/module_setup_refusals_log_upstream_lines.run
+place: 4 22
+caption: module setup refusals log upstream lines (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/msg_error_exit_payload_uses_little_endian_encoding.run
+place: 5 22
+caption: msg error exit payload uses little endian encoding (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/no_daemon_entry_point_hand_rolls_a_null_connection_limiter.run
+place: 0 23
+caption: no daemon entry point hand rolls a null connection limiter (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/no_daemon_process_holds_a_client_socket.run
+place: 1 23
+caption: no daemon process holds a client socket (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/oc_help_flag_renders_branded_snapshot.run
+place: 2 23
+caption: oc help flag renders branded snapshot (subnet-engine/engine-console/cli/file-sync/crates/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/oc_version_flag_renders_report.run
+place: 3 23
+caption: oc version flag renders report (subnet-engine/engine-console/cli/file-sync/crates/daemon/s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_args_passes_detach_flags_to_remainder.run
+place: 4 23
+caption: parse args passes detach flags to remainder (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_auth_user_list_keeps_names_that_differ_only_in_case.run
+place: 5 23
+caption: parse auth user list keeps names that differ only in case (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_boolean_directive_interprets_common_forms.run
+place: 0 24
+caption: parse boolean directive interprets common forms (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_config_modules_detects_recursive_include.run
+place: 1 24
+caption: parse config modules detects recursive include (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_max_connections_directive_handles_zero_positive_and_negative.run
+place: 2 24
+caption: parse max connections directive handles zero positive and negative (subnet-engine/engine-c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_numeric_identifier_rejects_blank_or_invalid_input.run
+place: 3 24
+caption: parse numeric identifier rejects blank or invalid input (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_refuse_option_list_keeps_tokens_verbatim.run
+place: 4 24
+caption: parse refuse option list keeps tokens verbatim (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/parse_timeout_seconds_supports_zero_and_non_zero_values.run
+place: 5 24
+caption: parse timeout seconds supports zero and non zero values (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_handles_consecutive_lines.run
+place: 0 25
+caption: read bounded line handles consecutive lines (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_handles_line_without_terminator.run
+place: 1 25
+caption: read bounded line handles line without terminator (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_refuses_a_line_that_fills_the_buffer.run
+place: 2 25
+caption: read bounded line refuses a line that fills the buffer (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_returns_none_on_empty_input.run
+place: 3 25
+caption: read bounded line returns none on empty input (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_strips_crlf_terminators.run
+place: 4 25
+caption: read bounded line strips crlf terminators (subnet-engine/engine-console/cli/file-sync/crat
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_strips_lf_only.run
+place: 5 25
+caption: read bounded line strips lf only (subnet-engine/engine-console/cli/file-sync/crates/daemon
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/read_bounded_line_strips_multiple_cr_lf.run
+place: 0 26
+caption: read bounded line strips multiple cr lf (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_accepts_valid_credentials.run
+place: 1 26
+caption: run daemon accepts valid credentials (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_answers_an_option_line_as_an_unknown_module.run
+place: 2 26
+caption: run daemon answers an option line as an unknown module (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_answers_early_input_errors_like_upstream.run
+place: 3 26
+caption: run daemon answers early input errors like upstream (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_auth_failure_rejects_wrong_credentials.run
+place: 4 26
+caption: run daemon auth failure rejects wrong credentials (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_caps_the_client_protocol_like_upstream.run
+place: 5 26
+caption: run daemon caps the client protocol like upstream (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_closes_on_an_oversized_handshake_line.run
+place: 0 27
+caption: run daemon closes on an oversized handshake line (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_config_flag_overrides_default_path.run
+place: 1 27
+caption: run daemon config flag overrides default path (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_denies_module_when_host_not_allowed.run
+place: 2 27
+caption: run daemon denies module when host not allowed (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_deny_rule_refuses_before_checking_the_password.run
+place: 3 27
+caption: run daemon deny rule refuses before checking the password (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_enforces_bwlimit_during_module_list.run
+place: 4 27
+caption: run daemon enforces bwlimit during module list (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_enforces_module_connection_limit.run
+place: 5 27
+caption: run daemon enforces module connection limit (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_expands_exec_hooks_like_upstream.run
+place: 0 28
+caption: run daemon expands exec hooks like upstream (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_fails_at_bind_when_the_address_does_not_resolve.run
+place: 1 28
+caption: run daemon fails at bind when the address does not resolve (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_handles_binary_negotiation.run
+place: 2 28
+caption: run daemon handles binary negotiation (subnet-engine/engine-console/cli/file-sync/crates/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_handles_parallel_sessions.run
+place: 3 28
+caption: run daemon handles parallel sessions (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_honours_max_sessions.run
+place: 4 28
+caption: run daemon honours max sessions (subnet-engine/engine-console/cli/file-sync/crates/daemon/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_lists_host_denied_module.run
+place: 5 28
+caption: run daemon lists host denied module (subnet-engine/engine-console/cli/file-sync/crates/dae
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_lists_modules_on_request.run
+place: 0 29
+caption: run daemon lists modules on request (subnet-engine/engine-console/cli/file-sync/crates/dae
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_lists_modules_with_module_timeout.run
+place: 1 29
+caption: run daemon lists modules with module timeout (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_lists_modules_with_motd_lines.run
+place: 2 29
+caption: run daemon lists modules with motd lines (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_loads_modules_from_config_file.run
+place: 3 29
+caption: run daemon loads modules from config file (subnet-engine/engine-console/cli/file-sync/crat
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_loads_modules_from_inline_config_flag.run
+place: 4 29
+caption: run daemon loads modules from inline config flag (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_logs_a_refused_option_in_upstream_words.run
+place: 5 29
+caption: run daemon logs a refused option in upstream words (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_logs_an_oversized_client_argv.run
+place: 0 30
+caption: run daemon logs an oversized client argv (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_logs_refusals_before_the_module_log_is_opened.run
+place: 1 30
+caption: run daemon logs refusals before the module log is opened (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_no_detach_serves_connection.run
+place: 2 30
+caption: run daemon no detach serves connection (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_omits_unlisted_modules_from_listing.run
+place: 3 30
+caption: run daemon omits unlisted modules from listing (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_panic_isolation_keeps_daemon_alive.run
+place: 4 30
+caption: run daemon panic isolation keeps daemon alive (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_per_module_cap_overrides_global_max_connections.run
+place: 5 30
+caption: run daemon per module cap overrides global max connections (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_pid_file_contains_correct_pid.run
+place: 0 31
+caption: run daemon pid file contains correct pid (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_post_ok_bad_option_value_uses_multiplexed_error.run
+place: 1 31
+caption: run daemon post ok bad option value uses multiplexed error (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_post_ok_refused_option_uses_multiplexed_error.run
+place: 2 31
+caption: run daemon post ok refused option uses multiplexed error (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_records_log_file_entries.run
+place: 3 31
+caption: run daemon records log file entries (subnet-engine/engine-console/cli/file-sync/crates/dae
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_refusal_lingers_so_the_peer_can_read_it.run
+place: 4 31
+caption: run daemon refusal lingers so the peer can read it (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_refuses_every_connection_on_an_unresolvable_daemon_id.run
+place: 5 31
+caption: run daemon refuses every connection on an unresolvable daemon id (subnet-engine/engine-con
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_duplicate_session_limits.run
+place: 0 32
+caption: run daemon rejects duplicate session limits (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_invalid_max_sessions.run
+place: 1 32
+caption: run daemon rejects invalid max sessions (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_invalid_port.run
+place: 2 32
+caption: run daemon rejects invalid port (subnet-engine/engine-console/cli/file-sync/crates/daemon/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_non_greeting_first_line.run
+place: 3 32
+caption: run daemon rejects non greeting first line (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_push_to_default_read_only_module.run
+place: 4 32
+caption: run daemon rejects push to default read only module (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_push_to_read_only_module.run
+place: 5 32
+caption: run daemon rejects push to read only module (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_unknown_argument.run
+place: 0 33
+caption: run daemon rejects unknown argument (subnet-engine/engine-console/cli/file-sync/crates/dae
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_rejects_unknown_hash_command.run
+place: 1 33
+caption: run daemon rejects unknown hash command (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_requests_authentication_for_protected_module.run
+place: 2 33
+caption: run daemon requests authentication for protected module (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_runs_post_xfer_exec_on_early_exec_failure.run
+place: 3 33
+caption: run daemon runs post xfer exec on early exec failure (subnet-engine/engine-console/cli/fil
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_runs_post_xfer_exec_on_read_only_refuse.run
+place: 4 33
+caption: run daemon runs post xfer exec on read only refuse (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_sends_motd_before_unknown_module_error.run
+place: 5 33
+caption: run daemon sends motd before unknown module error (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_serves_single_legacy_connection.run
+place: 0 34
+caption: run daemon serves single legacy connection (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_serves_slow_handshake.run
+place: 1 34
+caption: run daemon serves slow handshake (subnet-engine/engine-console/cli/file-sync/crates/daemon
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/run_daemon_writes_and_removes_pid_file.run
+place: 2 34
+caption: run daemon writes and removes pid file (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_accept_an_empty_hosts_directive.run
+place: 3 34
+caption: runtime options accept an empty hosts directive (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_accepts_empty_refuse_options_directive.run
+place: 4 34
+caption: runtime options accepts empty refuse options directive (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_allows_relative_path_when_use_chroot_disabled.run
+place: 5 34
+caption: runtime options allows relative path when use chroot disabled (subnet-engine/engine-consol
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_allows_timeout_zero_in_config.run
+place: 0 35
+caption: runtime options allows timeout zero in config (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_apply_global_refuse_options.run
+place: 1 35
+caption: runtime options apply global refuse options (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_bind_accepts_bracketed_ipv6.run
+place: 2 35
+caption: runtime options bind accepts bracketed ipv6 (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_bind_resolves_hostnames.run
+place: 3 35
+caption: runtime options bind resolves hostnames (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_branded_config_env_overrides_legacy_env.run
+place: 4 35
+caption: runtime options branded config env overrides legacy env (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_branded_secrets_env_overrides_legacy_env.run
+place: 5 35
+caption: runtime options branded secrets env overrides legacy env (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_cli_config_overrides_environment_variable.run
+place: 0 36
+caption: runtime options cli config overrides environment variable (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_cli_modules_inherit_global_refuse_options.run
+place: 1 36
+caption: runtime options cli modules inherit global refuse options (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_config_lock_file_respects_cli_override.run
+place: 2 36
+caption: runtime options config lock file respects cli override (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_config_pid_file_respects_cli_override.run
+place: 3 36
+caption: runtime options config pid file respects cli override (subnet-engine/engine-console/cli/fi
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_default_enables_reverse_lookup.run
+place: 4 36
+caption: runtime options default enables reverse lookup (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_defaults_lock_file_to_upstream_path.run
+place: 5 36
+caption: runtime options defaults lock file to upstream path (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_defers_an_unresolvable_uid.run
+place: 0 37
+caption: runtime options defers an unresolvable uid (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_combines_with_other_options.run
+place: 1 37
+caption: runtime options detach combines with other options (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_default_matches_platform.run
+place: 2 37
+caption: runtime options detach default matches platform (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_enables_detach.run
+place: 3 37
+caption: runtime options detach enables detach (subnet-engine/engine-console/cli/file-sync/crates/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_detach_parsed_default_matches_platform.run
+place: 4 37
+caption: runtime options detach parsed default matches platform (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_empty_module_hosts_allow_overrides_the_global.run
+place: 5 37
+caption: runtime options empty module hosts allow overrides the global (subnet-engine/engine-consol
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_global_directives_apply_as_module_defaults.run
+place: 0 38
+caption: runtime options global directives apply as module defaults (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_global_include_filter_default_inherited.run
+place: 1 38
+caption: runtime options global include filter default inherited (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_global_only_directive_after_module_stays_in_module_scope.run
+place: 2 38
+caption: runtime options global only directive after module stays in module scope (subnet-engine/en
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_ignores_a_global_bwlimit_directive.run
+place: 3 38
+caption: runtime options ignores a global bwlimit directive (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_inherits_global_secrets_file_from_config.run
+place: 4 38
+caption: runtime options inherits global secrets file from config (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_inline_module_inherits_chmod.run
+place: 5 38
+caption: runtime options inline module inherits chmod (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_inline_module_overrides_chmod.run
+place: 0 39
+caption: runtime options inline module overrides chmod (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_inline_module_uses_default_secrets_file.run
+place: 1 39
+caption: runtime options inline module uses default secrets file (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_inline_module_uses_global_secrets_file.run
+place: 2 39
+caption: runtime options inline module uses global secrets file (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_ipv4_rejects_ipv6_bind_address.run
+place: 3 39
+caption: runtime options ipv4 rejects ipv6 bind address (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_ipv6_accepts_ipv6_bind_address.run
+place: 4 39
+caption: runtime options ipv6 accepts ipv6 bind address (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_ipv6_rejects_ipv4_bind_address.run
+place: 5 39
+caption: runtime options ipv6 rejects ipv4 bind address (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_ipv6_sets_default_bind_address.run
+place: 0 40
+caption: runtime options ipv6 sets default bind address (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_detach_flag_wins.run
+place: 1 40
+caption: runtime options last detach flag wins (subnet-engine/engine-console/cli/file-sync/crates/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_global_chmod.run
+place: 2 40
+caption: runtime options last wins global chmod (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_global_refuse_options.run
+place: 3 40
+caption: runtime options last wins global refuse options (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_module_refuse_options.run
+place: 4 40
+caption: runtime options last wins module refuse options (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_reverse_lookup.run
+place: 5 40
+caption: runtime options last wins reverse lookup (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_last_wins_use_chroot.run
+place: 0 41
+caption: runtime options last wins use chroot (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_load_modules_from_config_file.run
+place: 1 41
+caption: runtime options load modules from config file (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_a_module_without_path.run
+place: 2 41
+caption: runtime options loads a module without path (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_auth_users_without_a_secrets_file.run
+place: 3 41
+caption: runtime options loads auth users without a secrets file (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_boolean_and_id_directives_from_config.run
+place: 4 41
+caption: runtime options loads boolean and id directives from config (subnet-engine/engine-console/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_config_from_branded_environment_variable.run
+place: 5 41
+caption: runtime options loads config from branded environment variable (subnet-engine/engine-conso
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_config_from_legacy_environment_variable.run
+place: 0 42
+caption: runtime options loads config from legacy environment variable (subnet-engine/engine-consol
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_global_chmod_from_config.run
+place: 1 42
+caption: runtime options loads global chmod from config (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_lock_file_from_config.run
+place: 2 42
+caption: runtime options loads lock file from config (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_max_connections_from_config.run
+place: 3 42
+caption: runtime options loads max connections from config (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_modules_from_included_config.run
+place: 4 42
+caption: runtime options loads modules from included config (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_motd_from_config_directives.run
+place: 5 42
+caption: runtime options loads motd from config directives (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_pid_file_from_config.run
+place: 0 43
+caption: runtime options loads pid file from config (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_refuse_options_from_config.run
+place: 1 43
+caption: runtime options loads refuse options from config (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_reverse_lookup_from_config.run
+place: 2 43
+caption: runtime options loads reverse lookup from config (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_secrets_from_branded_environment_variable.run
+place: 3 43
+caption: runtime options loads secrets from branded environment variable (subnet-engine/engine-cons
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_secrets_from_legacy_environment_variable.run
+place: 4 43
+caption: runtime options loads secrets from legacy environment variable (subnet-engine/engine-conso
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_syslog_facility_from_config.run
+place: 5 43
+caption: runtime options loads syslog facility from config (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_syslog_tag_from_config.run
+place: 0 44
+caption: runtime options loads syslog tag from config (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_temp_dir_from_config.run
+place: 1 44
+caption: runtime options loads temp dir from config (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_timeout_from_config.run
+place: 2 44
+caption: runtime options loads timeout from config (subnet-engine/engine-console/cli/file-sync/crat
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_unlimited_max_connections_from_config.run
+place: 3 44
+caption: runtime options loads unlimited max connections from config (subnet-engine/engine-console/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_loads_use_chroot_directive_from_config.run
+place: 4 44
+caption: runtime options loads use chroot directive from config (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_bwlimit_directive_is_unknown.run
+place: 5 44
+caption: runtime options module bwlimit directive is unknown (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_matches_parameter_names_like_upstream.run
+place: 0 45
+caption: runtime options module definition matches parameter names like upstream (subnet-engine/eng
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_parses_inline_options.run
+place: 1 45
+caption: runtime options module definition parses inline options (subnet-engine/engine-console/cli/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_preserves_escaped_backslash.run
+place: 2 45
+caption: runtime options module definition preserves escaped backslash (subnet-engine/engine-consol
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_refuses_hyphenated_parameter_names.run
+place: 3 45
+caption: runtime options module definition refuses hyphenated parameter names (subnet-engine/engine
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_rejects_duplicate_inline_option.run
+place: 4 45
+caption: runtime options module definition rejects duplicate inline option (subnet-engine/engine-co
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_rejects_unknown_inline_option.run
+place: 5 45
+caption: runtime options module definition rejects unknown inline option (subnet-engine/engine-cons
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_requires_secrets_for_inline_auth_users.run
+place: 0 46
+caption: runtime options module definition requires secrets for inline auth users (subnet-engine/en
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_definition_supports_escaped_commas.run
+place: 1 46
+caption: runtime options module definition supports escaped commas (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_directive_does_not_leak_to_sibling.run
+place: 2 46
+caption: runtime options module directive does not leak to sibling (subnet-engine/engine-console/cl
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_module_overrides_chmod_directives.run
+place: 3 46
+caption: runtime options module overrides chmod directives (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_no_detach_disables_detach.run
+place: 4 46
+caption: runtime options no detach disables detach (subnet-engine/engine-console/cli/file-sync/crat
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_auth_users_and_secrets_file.run
+place: 5 46
+caption: runtime options parse auth users and secrets file (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_bwlimit_argument.run
+place: 0 47
+caption: runtime options parse bwlimit argument (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_bwlimit_rejects_suffix_and_burst.run
+place: 1 47
+caption: runtime options parse bwlimit rejects suffix and burst (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_bwlimit_unlimited.run
+place: 2 47
+caption: runtime options parse bwlimit unlimited (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_hostname_patterns.run
+place: 3 47
+caption: runtime options parse hostname patterns (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_hosts_allow_and_deny.run
+place: 4 47
+caption: runtime options parse hosts allow and deny (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_lock_file_argument.run
+place: 5 47
+caption: runtime options parse lock file argument (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_log_file_argument.run
+place: 0 48
+caption: runtime options parse log file argument (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_module_definitions.run
+place: 1 48
+caption: runtime options parse module definitions (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_motd_sources.run
+place: 2 48
+caption: runtime options parse motd sources (subnet-engine/engine-console/cli/file-sync/crates/daem
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_no_bwlimit_argument.run
+place: 3 48
+caption: runtime options parse no bwlimit argument (subnet-engine/engine-console/cli/file-sync/crat
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_parse_pid_file_argument.run
+place: 4 48
+caption: runtime options parse pid file argument (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_per_module_max_connections_overrides_global.run
+place: 5 48
+caption: runtime options per module max connections overrides global (subnet-engine/engine-console/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_privilege_drop_windows_refusal.run
+place: 0 49
+caption: runtime options privilege drop windows refusal (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_quic_address_directive.run
+place: 1 49
+caption: runtime options quic address directive (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_quic_cert_key_pairing.run
+place: 2 49
+caption: runtime options quic cert key pairing (subnet-engine/engine-console/cli/file-sync/crates/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_quic_identity_resolution.run
+place: 3 49
+caption: runtime options quic identity resolution (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_quic_listener_enabled.run
+place: 4 49
+caption: runtime options quic listener enabled (subnet-engine/engine-console/cli/file-sync/crates/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_quic_port_directive.run
+place: 5 49
+caption: runtime options quic port directive (subnet-engine/engine-console/cli/file-sync/crates/dae
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_quic_retry_directive.run
+place: 0 50
+caption: runtime options quic retry directive (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_quic_windows_refusal.run
+place: 1 50
+caption: runtime options quic windows refusal (subnet-engine/engine-console/cli/file-sync/crates/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_bwlimit.run
+place: 2 50
+caption: runtime options reject duplicate bwlimit (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_lock_file_argument.run
+place: 3 50
+caption: runtime options reject duplicate lock file argument (subnet-engine/engine-console/cli/file
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_log_file_argument.run
+place: 4 50
+caption: runtime options reject duplicate log file argument (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_duplicate_pid_file_argument.run
+place: 5 50
+caption: runtime options reject duplicate pid file argument (subnet-engine/engine-console/cli/file-
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_invalid_bwlimit.run
+place: 0 51
+caption: runtime options reject invalid bwlimit (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_reject_whitespace_wrapped_bwlimit_argument.run
+place: 1 51
+caption: runtime options reject whitespace wrapped bwlimit argument (subnet-engine/engine-console/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_duplicate_module_across_config_and_cli.run
+place: 2 51
+caption: runtime options rejects duplicate module across config and cli (subnet-engine/engine-conso
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_invalid_boolean_directive.run
+place: 3 51
+caption: runtime options rejects invalid boolean directive (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_invalid_list_directive.run
+place: 4 51
+caption: runtime options rejects invalid list directive (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_invalid_max_connections.run
+place: 5 51
+caption: runtime options rejects invalid max connections (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_invalid_timeout.run
+place: 0 52
+caption: runtime options rejects invalid timeout (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_ipv4_ipv6_combo.run
+place: 1 52
+caption: runtime options rejects ipv4 ipv6 combo (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_rejects_missing_secrets_from_environment.run
+place: 2 52
+caption: runtime options rejects missing secrets from environment (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_resolves_a_relative_include_against_the_working_directory.run
+place: 3 52
+caption: runtime options resolves a relative include against the working directory (subnet-engine/e
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_resolves_a_relative_module_path.run
+place: 4 52
+caption: runtime options resolves a relative module path (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_secrets_file_parse_time_modes.run
+place: 5 52
+caption: runtime options secrets file parse time modes (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_syslog_defaults.run
+place: 0 53
+caption: runtime options syslog defaults (subnet-engine/engine-console/cli/file-sync/crates/daemon/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/runtime_options_unreadable_motd_is_not_fatal.run
+place: 1 53
+caption: runtime options unreadable motd is not fatal (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/sanitize_module_identifier_preserves_clean_input.run
+place: 2 53
+caption: sanitize module identifier preserves clean input (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/sanitize_module_identifier_replaces_control_characters.run
+place: 3 53
+caption: sanitize module identifier replaces control characters (subnet-engine/engine-console/cli/f
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests/chunks/version_flag_renders_report.run
+place: 4 53
+caption: version flag renders report (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/
+card end
+layout end

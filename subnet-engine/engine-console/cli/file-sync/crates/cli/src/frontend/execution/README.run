@@ -14,3 +14,48 @@ operands.run - converted from operands.rs
 source_glob.run - converted from source_glob.rs
 stop.run - converted from stop.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-execution
+caption: execution
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/chown.run
+place: 1 0
+caption: chown (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/chown.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/compression.run
+place: 2 0
+caption: compression (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/module_list.run
+place: 4 0
+caption: module list (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/operands.run
+place: 5 0
+caption: operands (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/ope
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/source_glob.run
+place: 0 1
+caption: source glob (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/stop.run
+place: 1 1
+caption: stop (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/stop.rs
+card end
+layout end

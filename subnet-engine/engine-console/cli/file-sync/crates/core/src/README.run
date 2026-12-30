@@ -15,3 +15,53 @@ remote_shell.run - converted from remote_shell.rs
 session.run - converted from session.rs
 test_utils.run - converted from test_utils.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src
+caption: src
+card start
+target: cli/file-sync/crates/core/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src
+card end
+card start
+target: cli/file-sync/crates/core/src/bandwidth.run
+place: 1 0
+caption: bandwidth (subnet-engine/engine-console/cli/file-sync/crates/core/src/bandwidth.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/fd_limit.run
+place: 2 0
+caption: fd limit (subnet-engine/engine-console/cli/file-sync/crates/core/src/fd_limit.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/idn.run
+place: 3 0
+caption: idn (subnet-engine/engine-console/cli/file-sync/crates/core/src/idn.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/lib.run
+place: 4 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/core/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/niceness.run
+place: 5 0
+caption: niceness (subnet-engine/engine-console/cli/file-sync/crates/core/src/niceness.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/remote_shell.run
+place: 0 1
+caption: remote shell (subnet-engine/engine-console/cli/file-sync/crates/core/src/remote_shell.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/session.run
+place: 1 1
+caption: session (subnet-engine/engine-console/cli/file-sync/crates/core/src/session.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/test_utils.run
+place: 2 1
+caption: test utils (subnet-engine/engine-console/cli/file-sync/crates/core/src/test_utils.rs)
+card end
+layout end

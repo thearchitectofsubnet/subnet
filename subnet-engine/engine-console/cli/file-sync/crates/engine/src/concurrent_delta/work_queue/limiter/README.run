@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 rate.run - converted from rate.rs
 ticket.run - converted from ticket.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-concurrent-delta-work-queue-limiter
+caption: limiter
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/c
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/config.run
+place: 1 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_qu
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/rate.run
+place: 3 0
+caption: rate (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_q
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/ticket.run
+place: 4 0
+caption: ticket (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work
+card end
+layout end

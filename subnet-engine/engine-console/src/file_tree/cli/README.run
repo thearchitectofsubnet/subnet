@@ -10,3 +10,28 @@ args.run - converted from args.rs
 install_launch_args.run - converted from install_launch_args.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-file-tree-cli
+caption: cli
+card start
+target: src/file_tree/cli/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/cli
+card end
+card start
+target: src/file_tree/cli/args.run
+place: 1 0
+caption: args (subnet-engine/engine-console/src/file_tree/cli/args.rs)
+card end
+card start
+target: src/file_tree/cli/install_launch_args.run
+place: 2 0
+caption: install launch args (subnet-engine/engine-console/src/file_tree/cli/install_launch_args.rs
+card end
+card start
+target: src/file_tree/cli/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/cli/mod.rs)
+card end
+layout end

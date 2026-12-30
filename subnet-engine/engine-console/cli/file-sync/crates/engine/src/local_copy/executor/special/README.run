@@ -11,3 +11,33 @@ fifo.run - converted from fifo.rs
 mod.run - converted from mod.rs
 symlink.run - converted from symlink.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-special
+caption: special
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/special/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/special/device.run
+place: 1 0
+caption: device (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/s
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/special/fifo.run
+place: 2 0
+caption: fifo (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/spe
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/special/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/spec
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/special/symlink.run
+place: 4 0
+caption: symlink (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+layout end

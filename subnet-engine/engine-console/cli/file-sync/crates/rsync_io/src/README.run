@@ -9,3 +9,23 @@ list start
 channel_adapter.run - converted from channel_adapter.rs
 lib.run - converted from lib.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src
+caption: src
+card start
+target: cli/file-sync/crates/rsync_io/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/channel_adapter.run
+place: 1 0
+caption: channel adapter (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/channel_ad
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/lib.rs)
+card end
+layout end

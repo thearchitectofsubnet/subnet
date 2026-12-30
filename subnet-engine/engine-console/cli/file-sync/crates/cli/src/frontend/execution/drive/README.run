@@ -16,3 +16,58 @@ summary.run - converted from summary.rs
 thread_tunables.run - converted from thread_tunables.rs
 validation.run - converted from validation.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-execution-drive
+caption: drive
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/config.run
+place: 1 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/filters.run
+place: 2 0
+caption: filters (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/driv
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/messages.run
+place: 3 0
+caption: messages (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/dri
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/mo
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/module_listing.run
+place: 5 0
+caption: module listing (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/executi
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/options.run
+place: 0 1
+caption: options (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/driv
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/summary.run
+place: 1 1
+caption: summary (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/driv
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/thread_tunables.run
+place: 2 1
+caption: thread tunables (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execut
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/validation.run
+place: 3 1
+caption: validation (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/d
+card end
+layout end

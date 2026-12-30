@@ -15,3 +15,53 @@ platform.run - converted from platform.rs
 screen.run - converted from screen.rs
 session.run - converted from session.rs
 list end
+
+layout start
+name: map-src-git-history-shell
+caption: shell
+card start
+target: src/git/history/shell/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/history/shell
+card end
+card start
+target: src/git/history/shell/host.run
+place: 1 0
+caption: host (subnet-engine/engine-console/src/git/history/shell/host.rs)
+card end
+card start
+target: src/git/history/shell/keys.run
+place: 2 0
+caption: keys (subnet-engine/engine-console/src/git/history/shell/keys.rs)
+card end
+card start
+target: src/git/history/shell/launch.run
+place: 3 0
+caption: launch (subnet-engine/engine-console/src/git/history/shell/launch.rs)
+card end
+card start
+target: src/git/history/shell/markers.run
+place: 4 0
+caption: markers (subnet-engine/engine-console/src/git/history/shell/markers.rs)
+card end
+card start
+target: src/git/history/shell/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/git/history/shell/mod.rs)
+card end
+card start
+target: src/git/history/shell/platform.run
+place: 0 1
+caption: platform (subnet-engine/engine-console/src/git/history/shell/platform.rs)
+card end
+card start
+target: src/git/history/shell/screen.run
+place: 1 1
+caption: screen (subnet-engine/engine-console/src/git/history/shell/screen.rs)
+card end
+card start
+target: src/git/history/shell/session.run
+place: 2 1
+caption: session (subnet-engine/engine-console/src/git/history/shell/session.rs)
+card end
+layout end

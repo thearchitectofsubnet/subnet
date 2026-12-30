@@ -14,3 +14,48 @@ shell_style.run - converted from shell_style.rs
 style_computer.run - converted from style_computer.rs
 text_style.run - converted from text_style.rs
 list end
+
+layout start
+name: map-src-console-color-config
+caption: console_color_config
+card start
+target: src/console_color_config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_color_config
+card end
+card start
+target: src/console_color_config/color_config.run
+place: 1 0
+caption: color config (subnet-engine/engine-console/src/console_color_config/color_config.rs)
+card end
+card start
+target: src/console_color_config/matching_brackets_style.run
+place: 2 0
+caption: matching brackets style (subnet-engine/engine-console/src/console_color_config/matching_br
+card end
+card start
+target: src/console_color_config/roles.run
+place: 3 0
+caption: roles (subnet-engine/engine-console/src/console_color_config/roles.rs)
+card end
+card start
+target: src/console_color_config/shape_color.run
+place: 4 0
+caption: shape color (subnet-engine/engine-console/src/console_color_config/shape_color.rs)
+card end
+card start
+target: src/console_color_config/shell_style.run
+place: 5 0
+caption: shell style (subnet-engine/engine-console/src/console_color_config/shell_style.rs)
+card end
+card start
+target: src/console_color_config/style_computer.run
+place: 0 1
+caption: style computer (subnet-engine/engine-console/src/console_color_config/style_computer.rs)
+card end
+card start
+target: src/console_color_config/text_style.run
+place: 1 1
+caption: text style (subnet-engine/engine-console/src/console_color_config/text_style.rs)
+card end
+layout end

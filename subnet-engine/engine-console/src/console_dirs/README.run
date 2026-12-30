@@ -9,3 +9,23 @@ list start
 lib.run - module root (dirs re-exported at crate::console_dirs)
 dirs.run - canonical HOME/XDG resolution: home_dir, xdg_or_home, config/cache/data/state homes, Homes, app dirs, ensure_dir, console pointer files
 list end
+
+layout start
+name: map-src-console-dirs
+caption: console_dirs
+card start
+target: src/console_dirs/README.run
+place: 0 0
+caption: console_dirs (subnet-engine/engine-console/src/console_dirs)
+card end
+card start
+target: src/console_dirs/dirs.run
+place: 1 0
+caption: dirs (subnet-engine/engine-console/src/console_dirs/dirs.rs)
+card end
+card start
+target: src/console_dirs/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/src/console_dirs/lib.rs)
+card end
+layout end

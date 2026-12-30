@@ -14,3 +14,43 @@ roles.run - converted from roles.rs
 saved_io.run - converted from saved_io.rs
 storage.run - converted from storage.rs
 list end
+
+layout start
+name: map-src-rss-reader
+caption: rss_reader
+card start
+target: src/rss_reader/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/rss_reader/src
+card end
+card start
+target: src/rss_reader/events.run
+place: 1 0
+caption: events (subnet-engine/engine-console/src/rss_reader/events.rs)
+card end
+card start
+target: src/rss_reader/fetch.run
+place: 2 0
+caption: fetch (subnet-engine/engine-console/src/rss_reader/fetch.rs)
+card end
+card start
+target: src/rss_reader/pixel_mouse.run
+place: 3 0
+caption: pixel mouse (subnet-engine/engine-console/src/rss_reader/pixel_mouse.rs)
+card end
+card start
+target: src/rss_reader/roles.run
+place: 4 0
+caption: roles (subnet-engine/engine-console/src/rss_reader/roles.rs)
+card end
+card start
+target: src/rss_reader/saved_io.run
+place: 5 0
+caption: saved io (subnet-engine/engine-console/src/rss_reader/saved_io.rs)
+card end
+card start
+target: src/rss_reader/storage.run
+place: 0 1
+caption: storage (subnet-engine/engine-console/src/rss_reader/storage.rs)
+card end
+layout end

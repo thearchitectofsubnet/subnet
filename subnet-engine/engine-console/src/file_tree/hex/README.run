@@ -10,3 +10,28 @@ byte.run - converted from byte.rs
 hex_view.run - converted from hex_view.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-file-tree-hex
+caption: hex
+card start
+target: src/file_tree/hex/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/hex
+card end
+card start
+target: src/file_tree/hex/byte.run
+place: 1 0
+caption: byte (subnet-engine/engine-console/src/file_tree/hex/byte.rs)
+card end
+card start
+target: src/file_tree/hex/hex_view.run
+place: 2 0
+caption: hex view (subnet-engine/engine-console/src/file_tree/hex/hex_view.rs)
+card end
+card start
+target: src/file_tree/hex/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/hex/mod.rs)
+card end
+layout end

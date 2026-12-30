@@ -10,3 +10,28 @@ print_error.run - converted from print_error.rs
 style.run - converted from style.rs
 sync.run - converted from sync.rs
 list end
+
+layout start
+name: map-src-shell-history
+caption: shell_history
+card start
+target: src/shell_history/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history
+card end
+card start
+target: src/shell_history/print_error.run
+place: 1 0
+caption: print error (subnet-engine/engine-console/src/shell_history/print_error.rs)
+card end
+card start
+target: src/shell_history/style.run
+place: 2 0
+caption: style (subnet-engine/engine-console/src/shell_history/style.rs)
+card end
+card start
+target: src/shell_history/sync.run
+place: 3 0
+caption: sync (subnet-engine/engine-console/src/shell_history/sync.rs)
+card end
+layout end

@@ -20,3 +20,78 @@ stall.run - converted from stall.rs
 tests.run - converted from tests.rs
 wire.run - converted from wire.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-ssh
+caption: ssh
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/argv_split.run
+place: 1 0
+caption: argv split (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/argv_split.
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/async_transport.run
+place: 2 0
+caption: async transport (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/async_
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/builder.run
+place: 3 0
+caption: builder (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/builder.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/config_files.run
+place: 4 0
+caption: config files (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/config_fi
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/config_options.run
+place: 5 0
+caption: config options (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/config_
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/connect.run
+place: 0 1
+caption: connect (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/connect.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/connection.run
+place: 1 1
+caption: connection (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/connection.
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/operand.run
+place: 3 1
+caption: operand (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/operand.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/parse.run
+place: 4 1
+caption: parse (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/parse.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/stall.run
+place: 5 1
+caption: stall (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/stall.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/tests.run
+place: 0 2
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/wire.run
+place: 1 2
+caption: wire (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/wire.rs)
+card end
+layout end

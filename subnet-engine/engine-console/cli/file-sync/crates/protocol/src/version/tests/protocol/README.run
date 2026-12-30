@@ -15,3 +15,53 @@ style.run - converted from style.rs
 v31_compatibility.run - converted from v31_compatibility.rs
 v32_compatibility.run - converted from v32_compatibility.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-version-tests-protocol
+caption: protocol
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/constants.run
+place: 1 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/pr
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/conversions.run
+place: 2 0
+caption: conversions (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/protocol
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/negotiation.run
+place: 4 0
+caption: negotiation (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/parsing.run
+place: 5 0
+caption: parsing (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/prot
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/style.run
+place: 0 1
+caption: style (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/protoc
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/v31_compatibility.run
+place: 1 1
+caption: v31 compatibility (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/protocol/v32_compatibility.run
+place: 2 1
+caption: v32 compatibility (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/
+card end
+layout end

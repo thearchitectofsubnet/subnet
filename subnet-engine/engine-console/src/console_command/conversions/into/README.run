@@ -24,3 +24,98 @@ semver_range.run - converted from semver_range.rs
 string.run - converted from string.rs
 value.run - converted from value.rs
 list end
+
+layout start
+name: map-src-console-command-conversions-into
+caption: into
+card start
+target: src/console_command/conversions/into/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/conversions/i
+card end
+card start
+target: src/console_command/conversions/into/binary.run
+place: 1 0
+caption: binary (subnet-engine/engine-console/src/console_command/conversions/into/binary.rs)
+card end
+card start
+target: src/console_command/conversions/into/bool.run
+place: 2 0
+caption: bool (subnet-engine/engine-console/src/console_command/conversions/into/bool.rs)
+card end
+card start
+target: src/console_command/conversions/into/cell_path.run
+place: 3 0
+caption: cell path (subnet-engine/engine-console/src/console_command/conversions/into/cell_path.rs)
+card end
+card start
+target: src/console_command/conversions/into/command.run
+place: 4 0
+caption: command (subnet-engine/engine-console/src/console_command/conversions/into/command.rs)
+card end
+card start
+target: src/console_command/conversions/into/datetime.run
+place: 5 0
+caption: datetime (subnet-engine/engine-console/src/console_command/conversions/into/datetime.rs)
+card end
+card start
+target: src/console_command/conversions/into/duration.run
+place: 0 1
+caption: duration (subnet-engine/engine-console/src/console_command/conversions/into/duration.rs)
+card end
+card start
+target: src/console_command/conversions/into/filesize.run
+place: 1 1
+caption: filesize (subnet-engine/engine-console/src/console_command/conversions/into/filesize.rs)
+card end
+card start
+target: src/console_command/conversions/into/float.run
+place: 2 1
+caption: float (subnet-engine/engine-console/src/console_command/conversions/into/float.rs)
+card end
+card start
+target: src/console_command/conversions/into/glob.run
+place: 3 1
+caption: glob (subnet-engine/engine-console/src/console_command/conversions/into/glob.rs)
+card end
+card start
+target: src/console_command/conversions/into/int.run
+place: 4 1
+caption: int (subnet-engine/engine-console/src/console_command/conversions/into/int.rs)
+card end
+card start
+target: src/console_command/conversions/into/matrix.run
+place: 5 1
+caption: matrix (subnet-engine/engine-console/src/console_command/conversions/into/matrix.rs)
+card end
+card start
+target: src/console_command/conversions/into/mod.run
+place: 0 2
+caption: mod (subnet-engine/engine-console/src/console_command/conversions/into/mod.rs)
+card end
+card start
+target: src/console_command/conversions/into/record.run
+place: 1 2
+caption: record (subnet-engine/engine-console/src/console_command/conversions/into/record.rs)
+card end
+card start
+target: src/console_command/conversions/into/semver.run
+place: 2 2
+caption: semver (subnet-engine/engine-console/src/console_command/conversions/into/semver.rs)
+card end
+card start
+target: src/console_command/conversions/into/semver_range.run
+place: 3 2
+caption: semver range (subnet-engine/engine-console/src/console_command/conversions/into/semver_ran
+card end
+card start
+target: src/console_command/conversions/into/string.run
+place: 4 2
+caption: string (subnet-engine/engine-console/src/console_command/conversions/into/string.rs)
+card end
+card start
+target: src/console_command/conversions/into/value.run
+place: 5 2
+caption: value (subnet-engine/engine-console/src/console_command/conversions/into/value.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ base64.run - converted from base64.rs
 hex.run - converted from hex.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-strings-base
+caption: base
+card start
+target: src/console_command/strings/base/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/base
+card end
+card start
+target: src/console_command/strings/base/base32.run
+place: 1 0
+caption: base32 (subnet-engine/engine-console/src/console_command/strings/base/base32.rs)
+card end
+card start
+target: src/console_command/strings/base/base32hex.run
+place: 2 0
+caption: base32hex (subnet-engine/engine-console/src/console_command/strings/base/base32hex.rs)
+card end
+card start
+target: src/console_command/strings/base/base64.run
+place: 3 0
+caption: base64 (subnet-engine/engine-console/src/console_command/strings/base/base64.rs)
+card end
+card start
+target: src/console_command/strings/base/hex.run
+place: 4 0
+caption: hex (subnet-engine/engine-console/src/console_command/strings/base/hex.rs)
+card end
+card start
+target: src/console_command/strings/base/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_command/strings/base/mod.rs)
+card end
+layout end

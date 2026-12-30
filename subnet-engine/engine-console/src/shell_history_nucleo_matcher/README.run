@@ -17,3 +17,63 @@ prefilter.run - converted from prefilter.rs
 score.run - converted from score.rs
 utf32_str.run - converted from utf32_str.rs
 list end
+
+layout start
+name: map-src-shell-history-nucleo-matcher
+caption: shell_history_nucleo_matcher
+card start
+target: src/shell_history_nucleo_matcher/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history_nucleo_matcher
+card end
+card start
+target: src/shell_history_nucleo_matcher/chars.run
+place: 1 0
+caption: chars (subnet-engine/engine-console/src/shell_history_nucleo_matcher/chars.rs)
+card end
+card start
+target: src/shell_history_nucleo_matcher/config.run
+place: 2 0
+caption: config (subnet-engine/engine-console/src/shell_history_nucleo_matcher/config.rs)
+card end
+card start
+target: src/shell_history_nucleo_matcher/exact.run
+place: 3 0
+caption: exact (subnet-engine/engine-console/src/shell_history_nucleo_matcher/exact.rs)
+card end
+card start
+target: src/shell_history_nucleo_matcher/fuzzy_greedy.run
+place: 4 0
+caption: fuzzy greedy (subnet-engine/engine-console/src/shell_history_nucleo_matcher/fuzzy_greedy.r
+card end
+card start
+target: src/shell_history_nucleo_matcher/fuzzy_optimal.run
+place: 5 0
+caption: fuzzy optimal (subnet-engine/engine-console/src/shell_history_nucleo_matcher/fuzzy_optimal
+card end
+card start
+target: src/shell_history_nucleo_matcher/matrix.run
+place: 0 1
+caption: matrix (subnet-engine/engine-console/src/shell_history_nucleo_matcher/matrix.rs)
+card end
+card start
+target: src/shell_history_nucleo_matcher/pattern.run
+place: 1 1
+caption: pattern (subnet-engine/engine-console/src/shell_history_nucleo_matcher/pattern.rs)
+card end
+card start
+target: src/shell_history_nucleo_matcher/prefilter.run
+place: 2 1
+caption: prefilter (subnet-engine/engine-console/src/shell_history_nucleo_matcher/prefilter.rs)
+card end
+card start
+target: src/shell_history_nucleo_matcher/score.run
+place: 3 1
+caption: score (subnet-engine/engine-console/src/shell_history_nucleo_matcher/score.rs)
+card end
+card start
+target: src/shell_history_nucleo_matcher/utf32_str.run
+place: 4 1
+caption: utf32 str (subnet-engine/engine-console/src/shell_history_nucleo_matcher/utf32_str.rs)
+card end
+layout end

@@ -17,3 +17,63 @@ reset.run - converted from reset.rs
 stor_.run - converted from stor_.rs
 update.run - converted from update.rs
 list end
+
+layout start
+name: map-src-console-command-stor
+caption: stor
+card start
+target: src/console_command/stor/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/stor
+card end
+card start
+target: src/console_command/stor/create.run
+place: 1 0
+caption: create (subnet-engine/engine-console/src/console_command/stor/create.rs)
+card end
+card start
+target: src/console_command/stor/delete.run
+place: 2 0
+caption: delete (subnet-engine/engine-console/src/console_command/stor/delete.rs)
+card end
+card start
+target: src/console_command/stor/export.run
+place: 3 0
+caption: export (subnet-engine/engine-console/src/console_command/stor/export.rs)
+card end
+card start
+target: src/console_command/stor/import.run
+place: 4 0
+caption: import (subnet-engine/engine-console/src/console_command/stor/import.rs)
+card end
+card start
+target: src/console_command/stor/insert.run
+place: 5 0
+caption: insert (subnet-engine/engine-console/src/console_command/stor/insert.rs)
+card end
+card start
+target: src/console_command/stor/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_command/stor/mod.rs)
+card end
+card start
+target: src/console_command/stor/open.run
+place: 1 1
+caption: open (subnet-engine/engine-console/src/console_command/stor/open.rs)
+card end
+card start
+target: src/console_command/stor/reset.run
+place: 2 1
+caption: reset (subnet-engine/engine-console/src/console_command/stor/reset.rs)
+card end
+card start
+target: src/console_command/stor/stor_.run
+place: 3 1
+caption: stor (subnet-engine/engine-console/src/console_command/stor/stor_.rs)
+card end
+card start
+target: src/console_command/stor/update.run
+place: 4 1
+caption: update (subnet-engine/engine-console/src/console_command/stor/update.rs)
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 state.run - converted from state.js
 test.run - converted from test.mjs
 list end
+
+layout start
+name: map-cli-runpm-agent-opencode-plugin
+caption: opencode-plugin
+card start
+target: cli/runpm/agent/opencode-plugin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/runpm/agent/opencode-plugin
+card end
+card start
+target: cli/runpm/agent/opencode-plugin/state.run
+place: 1 0
+caption: state (subnet-engine/engine-console/cli/runpm/agent/opencode-plugin/state.js)
+card end
+card start
+target: cli/runpm/agent/opencode-plugin/test.run
+place: 2 0
+caption: test (subnet-engine/engine-console/cli/runpm/agent/opencode-plugin/test.mjs)
+card end
+layout end

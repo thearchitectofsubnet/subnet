@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/.agents/rules
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+deny-aiusec.run - deny-aiusec (subnet/subnet-engine/engine-console/cli/git-secrets/.agents/rules/deny-aiusec
+list end
+layout start
+name: map-cli-git-secrets-agents-rules
+caption: rules
+card start
+target: cli/git-secrets/.agents/rules/deny-aiusec.run
+place: 0 0
+caption: deny-aiusec (subnet/subnet-engine/engine-console/cli/git-secrets/.agents/rules/deny-aiusec
+card end
+layout end

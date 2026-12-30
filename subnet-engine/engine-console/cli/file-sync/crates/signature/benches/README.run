@@ -8,3 +8,18 @@ paragraph end
 list start
 signature_parallel.run - converted from signature_parallel.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-signature-benches
+caption: benches
+card start
+target: cli/file-sync/crates/signature/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/signature/be
+card end
+card start
+target: cli/file-sync/crates/signature/benches/signature_parallel.run
+place: 1 0
+caption: signature parallel (subnet-engine/engine-console/cli/file-sync/crates/signature/benches/si
+card end
+layout end

@@ -15,3 +15,53 @@ state.run - converted from state.rs
 stdio.run - converted from stdio.rs
 variables.run - converted from variables.rs
 list end
+
+layout start
+name: map-src-console-dap
+caption: console_dap
+card start
+target: src/console_dap/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_dap
+card end
+card start
+target: src/console_dap/engine.run
+place: 1 0
+caption: engine (subnet-engine/engine-console/src/console_dap/engine.rs)
+card end
+card start
+target: src/console_dap/eval_scratch.run
+place: 2 0
+caption: eval scratch (subnet-engine/engine-console/src/console_dap/eval_scratch.rs)
+card end
+card start
+target: src/console_dap/file_table.run
+place: 3 0
+caption: file table (subnet-engine/engine-console/src/console_dap/file_table.rs)
+card end
+card start
+target: src/console_dap/print_cmd.run
+place: 4 0
+caption: print cmd (subnet-engine/engine-console/src/console_dap/print_cmd.rs)
+card end
+card start
+target: src/console_dap/source_map.run
+place: 5 0
+caption: source map (subnet-engine/engine-console/src/console_dap/source_map.rs)
+card end
+card start
+target: src/console_dap/state.run
+place: 0 1
+caption: state (subnet-engine/engine-console/src/console_dap/state.rs)
+card end
+card start
+target: src/console_dap/stdio.run
+place: 1 1
+caption: stdio (subnet-engine/engine-console/src/console_dap/stdio.rs)
+card end
+card start
+target: src/console_dap/variables.run
+place: 2 1
+caption: variables (subnet-engine/engine-console/src/console_dap/variables.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ fake_super.run - converted from fake_super.rs
 mod.run - converted from mod.rs
 munge.run - converted from munge.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-generator-file-list-entry
+caption: entry
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/entry/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/entry/create.run
+place: 1 0
+caption: create (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/entry/device.run
+place: 2 0
+caption: device (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/entry/fake_super.run
+place: 3 0
+caption: fake super (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/entry/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list/en
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/entry/munge.run
+place: 5 0
+caption: munge (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list/
+card end
+layout end

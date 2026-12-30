@@ -10,3 +10,28 @@ deep.run - converted from deep.rs
 merge_.run - converted from merge_.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-filters-merge
+caption: merge
+card start
+target: src/console_command/filters/merge/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/filters/merge
+card end
+card start
+target: src/console_command/filters/merge/deep.run
+place: 1 0
+caption: deep (subnet-engine/engine-console/src/console_command/filters/merge/deep.rs)
+card end
+card start
+target: src/console_command/filters/merge/merge_.run
+place: 2 0
+caption: merge (subnet-engine/engine-console/src/console_command/filters/merge/merge_.rs)
+card end
+card start
+target: src/console_command/filters/merge/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/filters/merge/mod.rs)
+card end
+layout end

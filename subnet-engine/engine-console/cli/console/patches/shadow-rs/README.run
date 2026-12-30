@@ -316,3 +316,13 @@ If you are using `shadow-rs`, please tell me! Or instead, consider making a note
 here: [Shadow Users Collection](https://github.com/baoyachi/shadow-rs/issues/19).
 paragraph end
 
+
+layout start
+name: map-cli-console-patches-shadow-rs
+caption: shadow-rs
+card start
+target: cli/console/patches/shadow-rs/README.run
+place: 0 0
+caption: README (subnet/subnet-engine/engine-console/cli/console/patches/shadow-rs/README.md)
+card end
+layout end

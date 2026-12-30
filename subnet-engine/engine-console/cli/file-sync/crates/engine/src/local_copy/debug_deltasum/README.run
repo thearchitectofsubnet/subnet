@@ -11,3 +11,33 @@ matching.run - converted from matching.rs
 mod.run - converted from mod.rs
 tracer.run - converted from tracer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-debug-deltasum
+caption: debug_deltasum
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_deltasum/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_deltasum/checksum.run
+place: 1 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug_de
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_deltasum/matching.run
+place: 2 0
+caption: matching (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug_de
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_deltasum/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug_deltasu
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_deltasum/tracer.run
+place: 4 0
+caption: tracer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug_delt
+card end
+layout end

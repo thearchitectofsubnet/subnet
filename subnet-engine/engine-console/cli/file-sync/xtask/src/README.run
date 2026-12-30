@@ -12,3 +12,38 @@ main.run - converted from main.rs
 test_support.run - converted from test_support.rs
 workspace.run - converted from workspace.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src
+caption: src
+card start
+target: cli/file-sync/xtask/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src
+card end
+card start
+target: cli/file-sync/xtask/src/cli.run
+place: 1 0
+caption: cli (subnet-engine/engine-console/cli/file-sync/xtask/src/cli.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/error.run
+place: 2 0
+caption: error (subnet-engine/engine-console/cli/file-sync/xtask/src/error.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/main.run
+place: 3 0
+caption: main (subnet-engine/engine-console/cli/file-sync/xtask/src/main.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/test_support.run
+place: 4 0
+caption: test support (subnet-engine/engine-console/cli/file-sync/xtask/src/test_support.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/workspace.run
+place: 5 0
+caption: workspace (subnet-engine/engine-console/cli/file-sync/xtask/src/workspace.rs)
+card end
+layout end

@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 quick_ref.run - converted from quick_ref.rs
 ui.run - converted from ui.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-regex
+caption: explore_regex
+card start
+target: src/console_explore/explore_regex/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore_regex
+card end
+card start
+target: src/console_explore/explore_regex/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/src/console_explore/explore_regex/app.rs)
+card end
+card start
+target: src/console_explore/explore_regex/colors.run
+place: 2 0
+caption: colors (subnet-engine/engine-console/src/console_explore/explore_regex/colors.rs)
+card end
+card start
+target: src/console_explore/explore_regex/command.run
+place: 3 0
+caption: command (subnet-engine/engine-console/src/console_explore/explore_regex/command.rs)
+card end
+card start
+target: src/console_explore/explore_regex/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore_regex/mod.rs)
+card end
+card start
+target: src/console_explore/explore_regex/quick_ref.run
+place: 5 0
+caption: quick ref (subnet-engine/engine-console/src/console_explore/explore_regex/quick_ref.rs)
+card end
+card start
+target: src/console_explore/explore_regex/ui.run
+place: 0 1
+caption: ui (subnet-engine/engine-console/src/console_explore/explore_regex/ui.rs)
+card end
+layout end

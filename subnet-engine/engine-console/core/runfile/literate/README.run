@@ -11,3 +11,33 @@ scan.run - converted from scan.rs
 skip-journal.run - converted from skip-journal.rs
 targets.run - converted from targets.rs
 list end
+
+layout start
+name: map-core-runfile-literate
+caption: literate
+card start
+target: core/runfile/literate/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/literate
+card end
+card start
+target: core/runfile/literate/chunks.run
+place: 1 0
+caption: chunks (subnet-engine/engine-console/core/runfile/literate/chunks.rs)
+card end
+card start
+target: core/runfile/literate/scan.run
+place: 2 0
+caption: scan (subnet-engine/engine-console/core/runfile/literate/scan.rs)
+card end
+card start
+target: core/runfile/literate/skip-journal.run
+place: 3 0
+caption: skip-journal (subnet-engine/engine-console/core/runfile/literate/skip-journal.rs)
+card end
+card start
+target: core/runfile/literate/targets.run
+place: 4 0
+caption: targets (subnet-engine/engine-console/core/runfile/literate/targets.rs)
+card end
+layout end

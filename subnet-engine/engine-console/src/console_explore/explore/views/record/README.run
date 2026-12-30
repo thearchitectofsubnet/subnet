@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 table_widget.run - converted from table_widget.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-views-record
+caption: record
+card start
+target: src/console_explore/explore/views/record/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/views
+card end
+card start
+target: src/console_explore/explore/views/record/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/views/record/mod.rs)
+card end
+card start
+target: src/console_explore/explore/views/record/table_widget.run
+place: 2 0
+caption: table widget (subnet-engine/engine-console/src/console_explore/explore/views/record/table_
+card end
+layout end

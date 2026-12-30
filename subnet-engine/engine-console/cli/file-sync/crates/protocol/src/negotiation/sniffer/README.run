@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 observe.run - converted from observe.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-negotiation-sniffer
+caption: sniffer
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/async_read.run
+place: 1 0
+caption: async read (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sni
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/core.run
+place: 2 0
+caption: core (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffer/c
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/legacy.run
+place: 3 0
+caption: legacy (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffer
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffer/mo
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/observe.run
+place: 5 0
+caption: observe (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffe
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/util.run
+place: 0 1
+caption: util (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffer/u
+card end
+layout end

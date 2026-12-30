@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 trace.run - converted from trace.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-idlist
+caption: idlist
+card start
+target: cli/file-sync/crates/protocol/src/idlist/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/idlist/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/idlist/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/idlist/trace.run
+place: 2 0
+caption: trace (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/idlist/trace.rs)
+card end
+layout end

@@ -19,3 +19,73 @@ settings.run - converted from settings.rs
 setup_wizard.run - converted from setup_wizard.rs
 workspace.run - converted from workspace.rs
 list end
+
+layout start
+name: map-src-system-dashboard-screens
+caption: screens
+card start
+target: src/system_dashboard/screens/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/system_dashboard/screens
+card end
+card start
+target: src/system_dashboard/screens/aesthetic.run
+place: 1 0
+caption: aesthetic (subnet-engine/engine-console/src/system_dashboard/screens/aesthetic.rs)
+card end
+card start
+target: src/system_dashboard/screens/dashboard.run
+place: 2 0
+caption: dashboard (subnet-engine/engine-console/src/system_dashboard/screens/dashboard.rs)
+card end
+card start
+target: src/system_dashboard/screens/debug_logs.run
+place: 3 0
+caption: debug logs (subnet-engine/engine-console/src/system_dashboard/screens/debug_logs.rs)
+card end
+card start
+target: src/system_dashboard/screens/doctor.run
+place: 4 0
+caption: doctor (subnet-engine/engine-console/src/system_dashboard/screens/doctor.rs)
+card end
+card start
+target: src/system_dashboard/screens/help.run
+place: 5 0
+caption: help (subnet-engine/engine-console/src/system_dashboard/screens/help.rs)
+card end
+card start
+target: src/system_dashboard/screens/menu.run
+place: 0 1
+caption: menu (subnet-engine/engine-console/src/system_dashboard/screens/menu.rs)
+card end
+card start
+target: src/system_dashboard/screens/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/system_dashboard/screens/mod.rs)
+card end
+card start
+target: src/system_dashboard/screens/monitor.run
+place: 2 1
+caption: monitor (subnet-engine/engine-console/src/system_dashboard/screens/monitor.rs)
+card end
+card start
+target: src/system_dashboard/screens/notifications.run
+place: 3 1
+caption: notifications (subnet-engine/engine-console/src/system_dashboard/screens/notifications.rs)
+card end
+card start
+target: src/system_dashboard/screens/settings.run
+place: 4 1
+caption: settings (subnet-engine/engine-console/src/system_dashboard/screens/settings.rs)
+card end
+card start
+target: src/system_dashboard/screens/setup_wizard.run
+place: 5 1
+caption: setup wizard (subnet-engine/engine-console/src/system_dashboard/screens/setup_wizard.rs)
+card end
+card start
+target: src/system_dashboard/screens/workspace.run
+place: 0 2
+caption: workspace (subnet-engine/engine-console/src/system_dashboard/screens/workspace.rs)
+card end
+layout end

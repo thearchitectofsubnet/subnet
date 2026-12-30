@@ -13,3 +13,43 @@ filtered_walker.run - converted from filtered_walker.rs
 mod.run - converted from mod.rs
 walkdir_impl.run - converted from walkdir_impl.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-walk
+caption: walk
+card start
+target: cli/file-sync/crates/engine/src/walk/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/w
+card end
+card start
+target: cli/file-sync/crates/engine/src/walk/config.run
+place: 1 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/engine/src/walk/config.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/walk/entry.run
+place: 2 0
+caption: entry (subnet-engine/engine-console/cli/file-sync/crates/engine/src/walk/entry.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/walk/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/engine/src/walk/error.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/walk/filtered_walker.run
+place: 4 0
+caption: filtered walker (subnet-engine/engine-console/cli/file-sync/crates/engine/src/walk/filtere
+card end
+card start
+target: cli/file-sync/crates/engine/src/walk/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/walk/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/walk/walkdir_impl.run
+place: 0 1
+caption: walkdir impl (subnet-engine/engine-console/cli/file-sync/crates/engine/src/walk/walkdir_im
+card end
+layout end

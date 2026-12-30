@@ -9,3 +9,23 @@ list start
 blocks.run - converted from blocks.rs
 type.run - converted from type.rs
 list end
+
+layout start
+name: map-core-runfile-filetypes-types-book
+caption: book
+card start
+target: core/runfile/filetypes/types/book/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/filetypes/types/book
+card end
+card start
+target: core/runfile/filetypes/types/book/blocks.run
+place: 1 0
+caption: blocks (subnet-engine/engine-console/core/runfile/filetypes/types/book/blocks.rs)
+card end
+card start
+target: core/runfile/filetypes/types/book/type.run
+place: 2 0
+caption: type (subnet-engine/engine-console/core/runfile/filetypes/types/book/type.rs)
+card end
+layout end

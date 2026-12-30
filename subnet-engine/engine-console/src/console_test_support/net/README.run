@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 proxy.run - converted from proxy.rs
 list end
+
+layout start
+name: map-src-console-test-support-net
+caption: net
+card start
+target: src/console_test_support/net/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_test_support/net
+card end
+card start
+target: src/console_test_support/net/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_test_support/net/mod.rs)
+card end
+card start
+target: src/console_test_support/net/proxy.run
+place: 2 0
+caption: proxy (subnet-engine/engine-console/src/console_test_support/net/proxy.rs)
+card end
+layout end

@@ -11,3 +11,33 @@ common.run - converted from common.rs
 lib.run - converted from lib.rs
 zstd.run - converted from zstd.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-compress-src
+caption: src
+card start
+target: cli/file-sync/crates/compress/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/compress/src
+card end
+card start
+target: cli/file-sync/crates/compress/src/algorithm.run
+place: 1 0
+caption: algorithm (subnet-engine/engine-console/cli/file-sync/crates/compress/src/algorithm.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/common.run
+place: 2 0
+caption: common (subnet-engine/engine-console/cli/file-sync/crates/compress/src/common.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/lib.run
+place: 3 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/compress/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/zstd.run
+place: 4 0
+caption: zstd (subnet-engine/engine-console/cli/file-sync/crates/compress/src/zstd.rs)
+card end
+layout end

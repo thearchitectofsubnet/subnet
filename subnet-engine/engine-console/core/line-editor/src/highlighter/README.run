@@ -10,3 +10,28 @@ example.run - converted from example.rs
 mod.run - converted from mod.rs
 simple_match.run - converted from simple_match.rs
 list end
+
+layout start
+name: map-core-line-editor-src-highlighter
+caption: highlighter
+card start
+target: core/line-editor/src/highlighter/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/highlighter
+card end
+card start
+target: core/line-editor/src/highlighter/example.run
+place: 1 0
+caption: example (subnet-engine/engine-console/core/line-editor/src/highlighter/example.rs)
+card end
+card start
+target: core/line-editor/src/highlighter/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/highlighter/mod.rs)
+card end
+card start
+target: core/line-editor/src/highlighter/simple_match.run
+place: 3 0
+caption: simple match (subnet-engine/engine-console/core/line-editor/src/highlighter/simple_match.r
+card end
+layout end

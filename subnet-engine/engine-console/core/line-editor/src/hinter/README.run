@@ -10,3 +10,28 @@ cwd_aware.run - converted from cwd_aware.rs
 default.run - converted from default.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-core-line-editor-src-hinter
+caption: hinter
+card start
+target: core/line-editor/src/hinter/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/hinter
+card end
+card start
+target: core/line-editor/src/hinter/cwd_aware.run
+place: 1 0
+caption: cwd aware (subnet-engine/engine-console/core/line-editor/src/hinter/cwd_aware.rs)
+card end
+card start
+target: core/line-editor/src/hinter/default.run
+place: 2 0
+caption: default (subnet-engine/engine-console/core/line-editor/src/hinter/default.rs)
+card end
+card start
+target: core/line-editor/src/hinter/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/hinter/mod.rs)
+card end
+layout end

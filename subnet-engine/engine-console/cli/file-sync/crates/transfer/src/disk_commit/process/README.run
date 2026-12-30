@@ -12,3 +12,38 @@ metadata.run - converted from metadata.rs
 mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-disk-commit-process
+caption: process
+card start
+target: cli/file-sync/crates/transfer/src/disk_commit/process/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/disk_commit/process/commit.run
+place: 1 0
+caption: commit (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/disk_commit/process
+card end
+card start
+target: cli/file-sync/crates/transfer/src/disk_commit/process/file_ops.run
+place: 2 0
+caption: file ops (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/disk_commit/proce
+card end
+card start
+target: cli/file-sync/crates/transfer/src/disk_commit/process/metadata.run
+place: 3 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/disk_commit/proce
+card end
+card start
+target: cli/file-sync/crates/transfer/src/disk_commit/process/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/disk_commit/process/mo
+card end
+card start
+target: cli/file-sync/crates/transfer/src/disk_commit/process/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/disk_commit/process/
+card end
+layout end

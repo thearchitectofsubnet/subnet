@@ -1,0 +1,37 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/deployment
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+container-io-uring.run - container-io-uring (subnet-engine/engine-console/cli/file-sync/docs/deployment/container-i
+io-uring-feature-matrix.run - io-uring-feature-matrix (subnet-engine/engine-console/cli/file-sync/docs/deployment/io-uri
+kubernetes.run - kubernetes (subnet-engine/engine-console/cli/file-sync/docs/deployment/kubernetes.md)
+send-zc-kernel-availability.run - send-zc-kernel-availability (subnet-engine/engine-console/cli/file-sync/docs/deployment/se
+list end
+layout start
+name: map-cli-file-sync-docs-deployment
+caption: deployment
+card start
+target: cli/file-sync/docs/deployment/container-io-uring.run
+place: 0 0
+caption: container-io-uring (subnet-engine/engine-console/cli/file-sync/docs/deployment/container-i
+card end
+card start
+target: cli/file-sync/docs/deployment/io-uring-feature-matrix.run
+place: 1 0
+caption: io-uring-feature-matrix (subnet-engine/engine-console/cli/file-sync/docs/deployment/io-uri
+card end
+card start
+target: cli/file-sync/docs/deployment/kubernetes.run
+place: 2 0
+caption: kubernetes (subnet-engine/engine-console/cli/file-sync/docs/deployment/kubernetes.md)
+card end
+card start
+target: cli/file-sync/docs/deployment/send-zc-kernel-availability.run
+place: 3 0
+caption: send-zc-kernel-availability (subnet-engine/engine-console/cli/file-sync/docs/deployment/se
+card end
+layout end

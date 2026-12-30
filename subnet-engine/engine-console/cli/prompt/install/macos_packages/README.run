@@ -11,3 +11,33 @@ build_component_package.run - converted from build_component_package.sh
 build_distribution_package.run - converted from build_distribution_package.sh
 common.run - converted from common.sh
 list end
+
+layout start
+name: map-cli-prompt-install-macos-packages
+caption: macos_packages
+card start
+target: cli/prompt/install/macos_packages/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/install/macos_packages
+card end
+card start
+target: cli/prompt/install/macos_packages/build_and_notarize.run
+place: 1 0
+caption: build and notarize (subnet-engine/engine-console/cli/prompt/install/macos_packages/build_a
+card end
+card start
+target: cli/prompt/install/macos_packages/build_component_package.run
+place: 2 0
+caption: build component package (subnet-engine/engine-console/cli/prompt/install/macos_packages/bu
+card end
+card start
+target: cli/prompt/install/macos_packages/build_distribution_package.run
+place: 3 0
+caption: build distribution package (subnet-engine/engine-console/cli/prompt/install/macos_packages
+card end
+card start
+target: cli/prompt/install/macos_packages/common.run
+place: 4 0
+caption: common (subnet-engine/engine-console/cli/prompt/install/macos_packages/common.sh)
+card end
+layout end

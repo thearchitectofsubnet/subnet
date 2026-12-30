@@ -10,3 +10,28 @@ core.run - converted from core.rs
 mod.run - converted from mod.rs
 timeout.run - converted from timeout.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-iobuf
+caption: iobuf
+card start
+target: cli/file-sync/crates/transfer/src/iobuf/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/iobuf/core.run
+place: 1 0
+caption: core (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/iobuf/core.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/iobuf/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/iobuf/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/iobuf/timeout.run
+place: 3 0
+caption: timeout (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/iobuf/timeout.rs)
+card end
+layout end

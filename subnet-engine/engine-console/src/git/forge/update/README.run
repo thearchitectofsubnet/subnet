@@ -11,3 +11,33 @@ keys.run - converted from keys.rs
 mod.run - converted from mod.rs
 tick.run - converted from tick.rs
 list end
+
+layout start
+name: map-src-git-forge-update
+caption: update
+card start
+target: src/git/forge/update/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/update
+card end
+card start
+target: src/git/forge/update/events.run
+place: 1 0
+caption: events (subnet-engine/engine-console/src/git/forge/update/events.rs)
+card end
+card start
+target: src/git/forge/update/keys.run
+place: 2 0
+caption: keys (subnet-engine/engine-console/src/git/forge/update/keys.rs)
+card end
+card start
+target: src/git/forge/update/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/git/forge/update/mod.rs)
+card end
+card start
+target: src/git/forge/update/tick.run
+place: 4 0
+caption: tick (subnet-engine/engine-console/src/git/forge/update/tick.rs)
+card end
+layout end

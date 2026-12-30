@@ -18,3 +18,68 @@ password.run - converted from password.rs
 progress_format.run - converted from progress_format.rs
 stats_format.run - converted from stats_format.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend
+caption: frontend
+card start
+target: cli/file-sync/crates/cli/src/frontend/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/defaults.run
+place: 1 0
+caption: defaults (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/defaults.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/help.run
+place: 2 0
+caption: help (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/help.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/local_time.run
+place: 3 0
+caption: local time (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/local_time.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/lsm_status.run
+place: 4 0
+caption: lsm status (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/lsm_status.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/operator_file.run
+place: 0 1
+caption: operator file (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/operator
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/outbuf.run
+place: 1 1
+caption: outbuf (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/outbuf.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/partial_dir.run
+place: 2 1
+caption: partial dir (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/partial_di
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/password.run
+place: 3 1
+caption: password (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/password.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress_format.run
+place: 4 1
+caption: progress format (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progre
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/stats_format.run
+place: 5 1
+caption: stats format (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/stats_for
+card end
+layout end

@@ -14,3 +14,48 @@ types.run - converted from types.rs
 user_group.run - converted from user_group.rs
 wildcard.run - converted from wildcard.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-metadata-src-mapping
+caption: mapping
+card start
+target: cli/file-sync/crates/metadata/src/mapping/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping/name_mapping.run
+place: 2 0
+caption: name mapping (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping/name_
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping/parse.run
+place: 3 0
+caption: parse (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping/parse.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping/types.run
+place: 5 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping/types.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping/user_group.run
+place: 0 1
+caption: user group (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping/user_gr
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping/wildcard.run
+place: 1 1
+caption: wildcard (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping/wildcard.
+card end
+layout end

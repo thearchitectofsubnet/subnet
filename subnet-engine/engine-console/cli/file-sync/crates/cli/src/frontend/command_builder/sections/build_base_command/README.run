@@ -15,3 +15,53 @@ output.run - converted from output.rs
 privileges.run - converted from privileges.rs
 transfer.run - converted from transfer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-command-builder-sections-build-base-command
+caption: build_base_command
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/core_args.run
+place: 1 0
+caption: core args (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_buil
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/devices.run
+place: 2 0
+caption: devices (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builde
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/links.run
+place: 3 0
+caption: links (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/se
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/network.run
+place: 5 0
+caption: network (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builde
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/output.run
+place: 0 1
+caption: output (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/privileges.run
+place: 1 1
+caption: privileges (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_bui
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/build_base_command/transfer.run
+place: 2 1
+caption: transfer (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_build
+card end
+layout end

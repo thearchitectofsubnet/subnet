@@ -10,3 +10,28 @@ command.run - converted from command.rs
 config.run - converted from config.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-explore-explore
+caption: explore
+card start
+target: src/console_explore/explore/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore
+card end
+card start
+target: src/console_explore/explore/command.run
+place: 1 0
+caption: command (subnet-engine/engine-console/src/console_explore/explore/command.rs)
+card end
+card start
+target: src/console_explore/explore/config.run
+place: 2 0
+caption: config (subnet-engine/engine-console/src/console_explore/explore/config.rs)
+card end
+card start
+target: src/console_explore/explore/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/mod.rs)
+card end
+layout end

@@ -11,3 +11,33 @@ config.run - converted from config.rs
 mod.run - converted from mod.rs
 reader.run - converted from reader.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src-pipelined
+caption: pipelined
+card start
+target: cli/file-sync/crates/checksums/src/pipelined/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/pipelined/checksums.run
+place: 1 0
+caption: checksums (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/pipelined/check
+card end
+card start
+target: cli/file-sync/crates/checksums/src/pipelined/config.run
+place: 2 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/pipelined/config.r
+card end
+card start
+target: cli/file-sync/crates/checksums/src/pipelined/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/pipelined/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/pipelined/reader.run
+place: 4 0
+caption: reader (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/pipelined/reader.r
+card end
+layout end

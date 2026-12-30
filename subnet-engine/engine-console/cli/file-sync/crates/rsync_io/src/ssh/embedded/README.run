@@ -23,3 +23,93 @@ sync_bridge.run - converted from sync_bridge.rs
 token_expand.run - converted from token_expand.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-ssh-embedded
+caption: embedded
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/algorithms.run
+place: 1 0
+caption: algorithms (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/al
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/auth.run
+place: 2 0
+caption: auth (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/auth.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/cipher.run
+place: 3 0
+caption: cipher (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/cipher
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/config.run
+place: 4 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/config
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/connect.run
+place: 5 0
+caption: connect (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/conne
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/connect_failure_oracle.run
+place: 0 1
+caption: connect failure oracle (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/error.run
+place: 1 1
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/error.r
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/handler.run
+place: 2 1
+caption: handler (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/handl
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/proxy.run
+place: 4 1
+caption: proxy (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/proxy.r
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/resolve.run
+place: 5 1
+caption: resolve (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/resol
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/ssh_config.run
+place: 0 2
+caption: ssh config (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/ss
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/ssh_config_differential.run
+place: 1 2
+caption: ssh config differential (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ss
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/sync_bridge.run
+place: 2 2
+caption: sync bridge (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/s
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/token_expand.run
+place: 3 2
+caption: token expand (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/types.run
+place: 4 2
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/types.r
+card end
+layout end

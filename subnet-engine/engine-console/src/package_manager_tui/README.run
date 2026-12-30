@@ -19,3 +19,73 @@ res.run - converted from res.rs
 theme.run - converted from theme.rs
 views.run - converted from views.rs
 list end
+
+layout start
+name: map-src-package-manager-tui
+caption: package_manager_tui
+card start
+target: src/package_manager_tui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager_tui
+card end
+card start
+target: src/package_manager_tui/box_frame.run
+place: 1 0
+caption: box frame (subnet-engine/engine-console/src/package_manager_tui/box_frame.rs)
+card end
+card start
+target: src/package_manager_tui/build.run
+place: 2 0
+caption: build (subnet-engine/engine-console/src/package_manager_tui/build.rs)
+card end
+card start
+target: src/package_manager_tui/defs.run
+place: 3 0
+caption: defs (subnet-engine/engine-console/src/package_manager_tui/defs.rs)
+card end
+card start
+target: src/package_manager_tui/install.run
+place: 4 0
+caption: install (subnet-engine/engine-console/src/package_manager_tui/install.rs)
+card end
+card start
+target: src/package_manager_tui/job.run
+place: 5 0
+caption: job (subnet-engine/engine-console/src/package_manager_tui/job.rs)
+card end
+card start
+target: src/package_manager_tui/journal.run
+place: 0 1
+caption: journal (subnet-engine/engine-console/src/package_manager_tui/journal.rs)
+card end
+card start
+target: src/package_manager_tui/modes.run
+place: 1 1
+caption: modes (subnet-engine/engine-console/src/package_manager_tui/modes.rs)
+card end
+card start
+target: src/package_manager_tui/mouse.run
+place: 2 1
+caption: mouse (subnet-engine/engine-console/src/package_manager_tui/mouse.rs)
+card end
+card start
+target: src/package_manager_tui/pkgs.run
+place: 3 1
+caption: pkgs (subnet-engine/engine-console/src/package_manager_tui/pkgs.rs)
+card end
+card start
+target: src/package_manager_tui/res.run
+place: 4 1
+caption: res (subnet-engine/engine-console/src/package_manager_tui/res.rs)
+card end
+card start
+target: src/package_manager_tui/theme.run
+place: 5 1
+caption: theme (subnet-engine/engine-console/src/package_manager_tui/theme.rs)
+card end
+card start
+target: src/package_manager_tui/views.run
+place: 0 2
+caption: views (subnet-engine/engine-console/src/package_manager_tui/views.rs)
+card end
+layout end

@@ -16,3 +16,58 @@ sys_.run - converted from sys_.rs
 temp.run - converted from temp.rs
 users.run - converted from users.rs
 list end
+
+layout start
+name: map-src-console-command-system-sys
+caption: sys
+card start
+target: src/console_command/system/sys/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/system/sys
+card end
+card start
+target: src/console_command/system/sys/cpu.run
+place: 1 0
+caption: cpu (subnet-engine/engine-console/src/console_command/system/sys/cpu.rs)
+card end
+card start
+target: src/console_command/system/sys/disks.run
+place: 2 0
+caption: disks (subnet-engine/engine-console/src/console_command/system/sys/disks.rs)
+card end
+card start
+target: src/console_command/system/sys/host.run
+place: 3 0
+caption: host (subnet-engine/engine-console/src/console_command/system/sys/host.rs)
+card end
+card start
+target: src/console_command/system/sys/mem.run
+place: 4 0
+caption: mem (subnet-engine/engine-console/src/console_command/system/sys/mem.rs)
+card end
+card start
+target: src/console_command/system/sys/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_command/system/sys/mod.rs)
+card end
+card start
+target: src/console_command/system/sys/net.run
+place: 0 1
+caption: net (subnet-engine/engine-console/src/console_command/system/sys/net.rs)
+card end
+card start
+target: src/console_command/system/sys/sys_.run
+place: 1 1
+caption: sys (subnet-engine/engine-console/src/console_command/system/sys/sys_.rs)
+card end
+card start
+target: src/console_command/system/sys/temp.run
+place: 2 1
+caption: temp (subnet-engine/engine-console/src/console_command/system/sys/temp.rs)
+card end
+card start
+target: src/console_command/system/sys/users.run
+place: 3 1
+caption: users (subnet-engine/engine-console/src/console_command/system/sys/users.rs)
+card end
+layout end

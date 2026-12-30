@@ -13,3 +13,43 @@ send.run - converted from send.rs
 tests.run - converted from tests.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-acl-wire
+caption: wire
+card start
+target: cli/file-sync/crates/protocol/src/acl/wire/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/acl/wire/encoding.run
+place: 1 0
+caption: encoding (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/encoding
+card end
+card start
+target: cli/file-sync/crates/protocol/src/acl/wire/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/acl/wire/recv.run
+place: 3 0
+caption: recv (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/recv.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/acl/wire/send.run
+place: 4 0
+caption: send (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/send.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/acl/wire/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/acl/wire/types.run
+place: 0 1
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/acl/wire/types.rs)
+card end
+layout end

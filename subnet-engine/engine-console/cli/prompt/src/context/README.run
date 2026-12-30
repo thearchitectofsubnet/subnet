@@ -10,3 +10,28 @@ git_repo.run - converted from git_repo.rs
 jj_repo.run - converted from jj_repo.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-prompt-src-context
+caption: context
+card start
+target: cli/prompt/src/context/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/src/context
+card end
+card start
+target: cli/prompt/src/context/git_repo.run
+place: 1 0
+caption: git repo (subnet-engine/engine-console/cli/prompt/src/context/git_repo.rs)
+card end
+card start
+target: cli/prompt/src/context/jj_repo.run
+place: 2 0
+caption: jj repo (subnet-engine/engine-console/cli/prompt/src/context/jj_repo.rs)
+card end
+card start
+target: cli/prompt/src/context/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/prompt/src/context/mod.rs)
+card end
+layout end

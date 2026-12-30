@@ -18,3 +18,68 @@ searching.run - converted from searching.rs
 syntax_highlighting.run - converted from syntax_highlighting.rs
 toast.run - converted from toast.rs
 list end
+
+layout start
+name: map-cli-forge-download-src-ui-components
+caption: components
+card start
+target: cli/forge-download/src/ui/components/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/src/ui/compone
+card end
+card start
+target: cli/forge-download/src/ui/components/browser.run
+place: 1 0
+caption: browser (subnet-engine/engine-console/cli/forge-download/src/ui/components/browser.rs)
+card end
+card start
+target: cli/forge-download/src/ui/components/dest_prompt.run
+place: 2 0
+caption: dest prompt (subnet-engine/engine-console/cli/forge-download/src/ui/components/dest_prompt
+card end
+card start
+target: cli/forge-download/src/ui/components/frame.run
+place: 3 0
+caption: frame (subnet-engine/engine-console/cli/forge-download/src/ui/components/frame.rs)
+card end
+card start
+target: cli/forge-download/src/ui/components/image_preview.run
+place: 4 0
+caption: image preview (subnet-engine/engine-console/cli/forge-download/src/ui/components/image_pre
+card end
+card start
+target: cli/forge-download/src/ui/components/input.run
+place: 5 0
+caption: input (subnet-engine/engine-console/cli/forge-download/src/ui/components/input.rs)
+card end
+card start
+target: cli/forge-download/src/ui/components/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/forge-download/src/ui/components/mod.rs)
+card end
+card start
+target: cli/forge-download/src/ui/components/preview.run
+place: 1 1
+caption: preview (subnet-engine/engine-console/cli/forge-download/src/ui/components/preview.rs)
+card end
+card start
+target: cli/forge-download/src/ui/components/repo_search.run
+place: 2 1
+caption: repo search (subnet-engine/engine-console/cli/forge-download/src/ui/components/repo_search
+card end
+card start
+target: cli/forge-download/src/ui/components/searching.run
+place: 3 1
+caption: searching (subnet-engine/engine-console/cli/forge-download/src/ui/components/searching.rs)
+card end
+card start
+target: cli/forge-download/src/ui/components/syntax_highlighting.run
+place: 4 1
+caption: syntax highlighting (subnet-engine/engine-console/cli/forge-download/src/ui/components/syn
+card end
+card start
+target: cli/forge-download/src/ui/components/toast.run
+place: 5 1
+caption: toast (subnet-engine/engine-console/cli/forge-download/src/ui/components/toast.rs)
+card end
+layout end

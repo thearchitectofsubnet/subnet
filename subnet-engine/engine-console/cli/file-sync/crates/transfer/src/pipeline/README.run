@@ -14,3 +14,48 @@ receiver.run - converted from receiver.rs
 spsc.run - converted from spsc.rs
 state.run - converted from state.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-pipeline
+caption: pipeline
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/async_signature.run
+place: 1 0
+caption: async signature (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline/a
+card end
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/messages.run
+place: 2 0
+caption: messages (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline/messages
+card end
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/pending.run
+place: 4 0
+caption: pending (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline/pending.r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/receiver.run
+place: 5 0
+caption: receiver (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline/receiver
+card end
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/spsc.run
+place: 0 1
+caption: spsc (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline/spsc.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/pipeline/state.run
+place: 1 1
+caption: state (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/pipeline/state.rs)
+card end
+layout end

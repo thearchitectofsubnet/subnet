@@ -10,3 +10,28 @@ evaluation.run - converted from evaluation.rs
 history.run - converted from history.rs
 server.run - converted from server.rs
 list end
+
+layout start
+name: map-src-console-mcp
+caption: console_mcp
+card start
+target: src/console_mcp/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_mcp
+card end
+card start
+target: src/console_mcp/evaluation.run
+place: 1 0
+caption: evaluation (subnet-engine/engine-console/src/console_mcp/evaluation.rs)
+card end
+card start
+target: src/console_mcp/history.run
+place: 2 0
+caption: history (subnet-engine/engine-console/src/console_mcp/history.rs)
+card end
+card start
+target: src/console_mcp/server.run
+place: 3 0
+caption: server (subnet-engine/engine-console/src/console_mcp/server.rs)
+card end
+layout end

@@ -18,3 +18,68 @@ resolve.run - converted from resolve.rs
 rest_policy.run - converted from rest_policy.rs
 word.run - converted from word.rs
 list end
+
+layout start
+name: map-core-line-editor-src-core-editor
+caption: core_editor
+card start
+target: core/line-editor/src/core_editor/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/core_editor
+card end
+card start
+target: core/line-editor/src/core_editor/clip_buffer.run
+place: 1 0
+caption: clip buffer (subnet-engine/engine-console/core/line-editor/src/core_editor/clip_buffer.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/cursor.run
+place: 2 0
+caption: cursor (subnet-engine/engine-console/core/line-editor/src/core_editor/cursor.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/edit_stack.run
+place: 3 0
+caption: edit stack (subnet-engine/engine-console/core/line-editor/src/core_editor/edit_stack.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/editor.run
+place: 4 0
+caption: editor (subnet-engine/engine-console/core/line-editor/src/core_editor/editor.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/graphemes.run
+place: 5 0
+caption: graphemes (subnet-engine/engine-console/core/line-editor/src/core_editor/graphemes.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/line.run
+place: 0 1
+caption: line (subnet-engine/engine-console/core/line-editor/src/core_editor/line.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/line_buffer.run
+place: 1 1
+caption: line buffer (subnet-engine/engine-console/core/line-editor/src/core_editor/line_buffer.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/core/line-editor/src/core_editor/mod.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/resolve.run
+place: 3 1
+caption: resolve (subnet-engine/engine-console/core/line-editor/src/core_editor/resolve.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/rest_policy.run
+place: 4 1
+caption: rest policy (subnet-engine/engine-console/core/line-editor/src/core_editor/rest_policy.rs)
+card end
+card start
+target: core/line-editor/src/core_editor/word.run
+place: 5 1
+caption: word (subnet-engine/engine-console/core/line-editor/src/core_editor/word.rs)
+card end
+layout end

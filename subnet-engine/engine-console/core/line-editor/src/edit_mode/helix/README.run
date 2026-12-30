@@ -9,3 +9,23 @@ list start
 helix_keybindings.run - converted from helix_keybindings.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-core-line-editor-src-edit-mode-helix
+caption: helix
+card start
+target: core/line-editor/src/edit_mode/helix/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/edit_mode/helix
+card end
+card start
+target: core/line-editor/src/edit_mode/helix/helix_keybindings.run
+place: 1 0
+caption: helix keybindings (subnet-engine/engine-console/core/line-editor/src/edit_mode/helix/helix
+card end
+card start
+target: core/line-editor/src/edit_mode/helix/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/edit_mode/helix/mod.rs)
+card end
+layout end

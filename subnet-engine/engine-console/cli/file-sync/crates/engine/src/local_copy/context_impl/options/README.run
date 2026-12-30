@@ -12,3 +12,38 @@ filter.run - converted from filter.rs
 metadata.run - converted from metadata.rs
 transfer.run - converted from transfer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-context-impl-options
+caption: options
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/options/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/options/batch.run
+place: 1 0
+caption: batch (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_imp
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/options/dirs.run
+place: 2 0
+caption: dirs (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_impl
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/options/filter.run
+place: 3 0
+caption: filter (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_im
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/options/metadata.run
+place: 4 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context_impl/options/transfer.run
+place: 5 0
+caption: transfer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context_
+card end
+layout end

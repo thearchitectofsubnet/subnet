@@ -1,0 +1,2743 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/design
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+abw-2-pipelined-verify-write-deferred-2026-05-21.run - abw-2-pipelined-verify-write-deferred-2026-05-21 (subnet-engine/engine-console/cli/file-sy
+abw-3-closure-2026-05-21.run - abw-3-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/abw-3-clo
+abw-5b-verify-write-stress-test.run - abw-5b-verify-write-stress-test (subnet-engine/engine-console/cli/file-sync/docs/design/ab
+actor-pattern-generator-sender-receiver.run - actor-pattern-generator-sender-receiver (subnet-engine/engine-console/cli/file-sync/docs/d
+adaptive-buffer-controller.run - adaptive-buffer-controller (subnet-engine/engine-console/cli/file-sync/docs/design/adaptiv
+adaptive-buffer-ema.run - adaptive-buffer-ema (subnet-engine/engine-console/cli/file-sync/docs/design/adaptive-buffe
+adaptive-thread-pool-sizing.run - adaptive-thread-pool-sizing (subnet-engine/engine-console/cli/file-sync/docs/design/adapti
+aes-gcm-vs-chacha20-arm-bench.run - aes-gcm-vs-chacha20-arm-bench (subnet-engine/engine-console/cli/file-sync/docs/design/aes-
+aes-gcm-vs-chacha20-bench-plan.run - aes-gcm-vs-chacha20-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/design/aes
+aimd-concurrency-limiter.run - aimd-concurrency-limiter (subnet-engine/engine-console/cli/file-sync/docs/design/aimd-conc
+arc-workqueue-sender-eval.run - arc-workqueue-sender-eval (subnet-engine/engine-console/cli/file-sync/docs/design/arc-work
+arc-workqueuesender.run - arc-workqueuesender (subnet-engine/engine-console/cli/file-sync/docs/design/arc-workqueues
+arc-wrapped-worksender-multi-producer.run - arc-wrapped-worksender-multi-producer (subnet-engine/engine-console/cli/file-sync/docs/des
+architecture-rationale.run - architecture-rationale (subnet-engine/engine-console/cli/file-sync/docs/design/architectur
+asy-2-tokio-runtime-feature.run - asy-2-tokio-runtime-feature (subnet-engine/engine-console/cli/file-sync/docs/design/asy-2-
+asy-3-async-boundary-spec.run - asy-3-async-boundary-spec (subnet-engine/engine-console/cli/file-sync/docs/design/asy-3-as
+asy-5-a-embeddability-test-harness.run - asy-5-a-embeddability-test-harness (subnet-engine/engine-console/cli/file-sync/docs/design
+asy-5b-embeddability-harness-impl.run - asy-5b-embeddability-harness-impl (subnet-engine/engine-console/cli/file-sync/docs/design/
+asy-5c-embeddability-gap-list.run - asy-5c-embeddability-gap-list (subnet-engine/engine-console/cli/file-sync/docs/design/asy-
+asy-6-adopt-or-defer-decision.run - asy-6-adopt-or-defer-decision (subnet-engine/engine-console/cli/file-sync/docs/design/asy-
+asy-6-decision-status-update.run - asy-6-decision-status-update (subnet-engine/engine-console/cli/file-sync/docs/design/asy-6
+asy-7-receiver-tokio-prototype.run - asy-7-receiver-tokio-prototype (subnet-engine/engine-console/cli/file-sync/docs/design/asy
+async-channel-abstraction.run - async-channel-abstraction (subnet-engine/engine-console/cli/file-sync/docs/design/async-ch
+async-io-uring-impact.run - async-io-uring-impact (subnet-engine/engine-console/cli/file-sync/docs/design/async-io-uri
+async-iouring-integration-eval.run - async-iouring-integration-eval (subnet-engine/engine-console/cli/file-sync/docs/design/asy
+async-migration-decision-framework.run - async-migration-decision-framework (subnet-engine/engine-console/cli/file-sync/docs/design
+async-migration-plan.run - async-migration-plan (subnet-engine/engine-console/cli/file-sync/docs/design/async-migrati
+async-runtime-ssh-eval.run - async-runtime-ssh-eval (subnet-engine/engine-console/cli/file-sync/docs/design/async-runti
+async-ssh-evaluation.run - async-ssh-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/async-ssh-eva
+async-ssh-pipe-wrapper.run - async-ssh-pipe-wrapper (subnet-engine/engine-console/cli/file-sync/docs/design/async-ssh-p
+async-ssh-transport.run - async-ssh-transport (subnet-engine/engine-console/cli/file-sync/docs/design/async-ssh-tran
+avx512-md4-md5-batch.run - avx512-md4-md5-batch (subnet-engine/engine-console/cli/file-sync/docs/design/avx512-md4-md
+avx512-vpdpbusd-adler32.run - avx512-vpdpbusd-adler32 (subnet-engine/engine-console/cli/file-sync/docs/design/avx512-vpd
+basis-file-io-policy.run - basis-file-io-policy (subnet-engine/engine-console/cli/file-sync/docs/design/basis-file-io
+blake2b-256-negotiation.run - blake2b-256-negotiation (subnet-engine/engine-console/cli/file-sync/docs/design/blake2b-25
+bpf-3-envguard-gap-remediation.run - bpf-3-envguard-gap-remediation (subnet-engine/engine-console/cli/file-sync/docs/design/bpf
+bpf-4-envguard-ci-lint-spec.run - bpf-4-envguard-ci-lint-spec (subnet-engine/engine-console/cli/file-sync/docs/design/bpf-4-
+bpf-6-buffer-pool-factory-api.run - bpf-6-buffer-pool-factory-api (subnet-engine/engine-console/cli/file-sync/docs/design/bpf-
+bpf-7-buffer-pool-factory-back-compat.run - bpf-7-buffer-pool-factory-back-compat (subnet-engine/engine-console/cli/file-sync/docs/des
+bpf-8-buffer-pool-factory-impl.run - bpf-8-buffer-pool-factory-impl (subnet-engine/engine-console/cli/file-sync/docs/design/bpf
+bpf-9-envguard-migration.run - bpf-9-envguard-migration (subnet-engine/engine-console/cli/file-sync/docs/design/bpf-9-env
+br-3j-f-dashmap-rebench-2026-05-21.run - br-3j-f-dashmap-rebench-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design
+br-6-sign-off-check-in-2026-05-21.run - br-6-sign-off-check-in-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/
+buffer-pool-sharding-bench.run - buffer-pool-sharding-bench (subnet-engine/engine-console/cli/file-sync/docs/design/buffer-
+buffer-pool-sharding.run - buffer-pool-sharding (subnet-engine/engine-console/cli/file-sync/docs/design/buffer-pool-s
+capacity-multiplier-tuning.run - capacity-multiplier-tuning (subnet-engine/engine-console/cli/file-sync/docs/design/capacit
+checksum-bandwidth-bench.run - checksum-bandwidth-bench (subnet-engine/engine-console/cli/file-sync/docs/design/checksum-
+checksum-issue-closeout.run - checksum-issue-closeout (subnet-engine/engine-console/cli/file-sync/docs/design/checksum-i
+checksum-mode-rebench.run - checksum-mode-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/checksum-mod
+checksum-wallclock-rebench.run - checksum-wallclock-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/checksu
+cli-tunability-flags.run - cli-tunability-flags (subnet-engine/engine-console/cli/file-sync/docs/design/cli-tunabilit
+codebase-navigation.run - codebase-navigation (subnet-engine/engine-console/cli/file-sync/docs/design/codebase-navig
+concurrent-transfers-async-vs-threaded-bench.run - concurrent-transfers-async-vs-threaded-bench (subnet-engine/engine-console/cli/file-sync/d
+csm-3-checksum-syscall-profile-comparison.run - csm-3-checksum-syscall-profile-comparison (subnet-engine/engine-console/cli/file-sync/docs
+csm-bench-results.run - csm-bench-results (subnet-engine/engine-console/cli/file-sync/docs/design/csm-bench-result
+daemon-async-accept-sync-workers.run - daemon-async-accept-sync-workers (subnet-engine/engine-console/cli/file-sync/docs/design/d
+daemon-async-runtime-choice.run - daemon-async-runtime-choice (subnet-engine/engine-console/cli/file-sync/docs/design/daemon
+daemon-connection-fsm.run - daemon-connection-fsm (subnet-engine/engine-console/cli/file-sync/docs/design/daemon-conne
+daemon-delta-deadlock-fix.run - daemon-delta-deadlock-fix (subnet-engine/engine-console/cli/file-sync/docs/design/daemon-d
+daemon-thread-per-conn-bench.run - daemon-thread-per-conn-bench (subnet-engine/engine-console/cli/file-sync/docs/design/daemo
+daemon-tokio-async-listener-impl.run - daemon-tokio-async-listener-impl (subnet-engine/engine-console/cli/file-sync/docs/design/d
+daemon-tpc-benchmark-plan.run - daemon-tpc-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/design/daemon-t
+dashmap-scalability-decision.run - dashmap-scalability-decision (subnet-engine/engine-console/cli/file-sync/docs/design/dashm
+dashmap-shard-contention-profile.run - dashmap-shard-contention-profile (subnet-engine/engine-console/cli/file-sync/docs/design/d
+dashmap-vs-mutex-100k-delete-bench.run - dashmap-vs-mutex-100k-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design
+dashmap-vs-mutex-1m-delete-bench.run - dashmap-vs-mutex-1m-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design/d
+dasync-2-tokio-async-listener.run - dasync-2-tokio-async-listener (subnet-engine/engine-console/cli/file-sync/docs/design/dasy
+ddp-f3-sweep-removal-readiness.run - ddp-f3-sweep-removal-readiness (subnet-engine/engine-console/cli/file-sync/docs/design/ddp
+decrementguard-audit.run - decrementguard-audit (subnet-engine/engine-console/cli/file-sync/docs/design/decrementguar
+del-1a-upstream-ordering-audit.run - del-1a-upstream-ordering-audit (subnet-engine/engine-console/cli/file-sync/docs/design/del
+del-1b-reordering-buffer.run - del-1b-reordering-buffer (subnet-engine/engine-console/cli/file-sync/docs/design/del-1b-re
+del-1c-cohort-batching-strategy.run - del-1c-cohort-batching-strategy (subnet-engine/engine-console/cli/file-sync/docs/design/de
+del-3a-wire-byte-capture-harness.run - del-3a-wire-byte-capture-harness (subnet-engine/engine-console/cli/file-sync/docs/design/d
+del-3b-wire-byte-parity-test.run - del-3b-wire-byte-parity-test (subnet-engine/engine-console/cli/file-sync/docs/design/del-3
+del-3c-cohort-ordering-stress-test.run - del-3c-cohort-ordering-stress-test (subnet-engine/engine-console/cli/file-sync/docs/design
+del-4a-100k-file-delete-bench.run - del-4a-100k-file-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design/del-
+del-4b-1m-file-delete-bench.run - del-4b-1m-file-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design/del-4b
+del-4c-delete-threshold-decision.run - del-4c-delete-threshold-decision (subnet-engine/engine-console/cli/file-sync/docs/design/d
+delete-before-latency-bench.run - delete-before-latency-bench (subnet-engine/engine-console/cli/file-sync/docs/design/delete
+delete-before-rebench.run - delete-before-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/delete-befor
+delete-cohort-reorder-profile.run - delete-cohort-reorder-profile (subnet-engine/engine-console/cli/file-sync/docs/design/dele
+delete-during-strict-order-gate.run - delete-during-strict-order-gate (subnet-engine/engine-console/cli/file-sync/docs/design/de
+delete-exclude-parallelism-redesign.run - delete-exclude-parallelism-redesign (subnet-engine/engine-console/cli/file-sync/docs/desig
+delete-pass-concurrency-integration.run - delete-pass-concurrency-integration (subnet-engine/engine-console/cli/file-sync/docs/desig
+delete-small-dir-fast-path-impl.run - delete-small-dir-fast-path-impl (subnet-engine/engine-console/cli/file-sync/docs/design/de
+delete-small-dir-fast-path.run - delete-small-dir-fast-path (subnet-engine/engine-console/cli/file-sync/docs/design/delete-
+delta-apply-vs-wire-read-bench.run - delta-apply-vs-wire-read-bench (subnet-engine/engine-console/cli/file-sync/docs/design/del
+delta-intra-file-parallel.run - delta-intra-file-parallel (subnet-engine/engine-console/cli/file-sync/docs/design/delta-in
+dg-2a-option-b-spec.run - dg-2a-option-b-spec (subnet-engine/engine-console/cli/file-sync/docs/design/dg-2a-option-b
+dg-2b-migration-order.run - dg-2b-migration-order (subnet-engine/engine-console/cli/file-sync/docs/design/dg-2b-migrat
+dg-2c-atomic-vs-phased-decision.run - dg-2c-atomic-vs-phased-decision (subnet-engine/engine-console/cli/file-sync/docs/design/dg
+dg-4-a-spin-yield-removal.run - dg-4-a-spin-yield-removal (subnet-engine/engine-console/cli/file-sync/docs/design/dg-4-a-s
+dg-5a-concurrent-finish-file-stress-test.run - dg-5a-concurrent-finish-file-stress-test (subnet-engine/engine-console/cli/file-sync/docs/
+dg-5b-ci-stress-test-cell.run - dg-5b-ci-stress-test-cell (subnet-engine/engine-console/cli/file-sync/docs/design/dg-5b-ci
+differential-filter-fuzzer.run - differential-filter-fuzzer (subnet-engine/engine-console/cli/file-sync/docs/design/differe
+dis-7b-series-close-out.run - dis-7b-series-close-out (subnet-engine/engine-console/cli/file-sync/docs/design/dis-7b-ser
+dis-8-b-required-check-wiring.run - dis-8-b-required-check-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/dis-
+dmb-a-dashmap-delete-bench-harness.run - dmb-a-dashmap-delete-bench-harness (subnet-engine/engine-console/cli/file-sync/docs/design
+dmb-b-dashmap-thread-sweep.run - dmb-b-dashmap-thread-sweep (subnet-engine/engine-console/cli/file-sync/docs/design/dmb-b-d
+dmc-con-4-alternative-data-structures.run - dmc-con-4-alternative-data-structures (subnet-engine/engine-console/cli/file-sync/docs/des
+dmc-con-adaptive-sharding.run - dmc-con-adaptive-sharding (subnet-engine/engine-console/cli/file-sync/docs/design/dmc-con-
+dpc-2-drain-throughput-bench.run - dpc-2-drain-throughput-bench (subnet-engine/engine-console/cli/file-sync/docs/design/dpc-2
+dpc-5-per-worker-drain-impl.run - dpc-5-per-worker-drain-impl (subnet-engine/engine-console/cli/file-sync/docs/design/dpc-5-
+drain-parallel-consumer-thread.run - drain-parallel-consumer-thread (subnet-engine/engine-console/cli/file-sync/docs/design/dra
+drain-throughput-rebench.run - drain-throughput-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/drain-thr
+exit-cleanup-funnel-inventory.run - exit-cleanup-funnel-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/exit
+ffb-1-applier-barrier-api.run - ffb-1-applier-barrier-api (subnet-engine/engine-console/cli/file-sync/docs/design/ffb-1-ap
+ffb-3-4-pip-2-closure-2026-05-21.run - ffb-3-4-pip-2-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/f
+ffb-wa-barrier-file-boundary-verification.run - ffb-wa-barrier-file-boundary-verification (subnet-engine/engine-console/cli/file-sync/docs
+ffb-wb-rapid-drain-validation.run - ffb-wb-rapid-drain-validation (subnet-engine/engine-console/cli/file-sync/docs/design/ffb-
+ffb-wc-worker-panic-barrier-behavior.run - ffb-wc-worker-panic-barrier-behavior (subnet-engine/engine-console/cli/file-sync/docs/desi
+ffb-wd-barrier-overhead-bench.run - ffb-wd-barrier-overhead-bench (subnet-engine/engine-console/cli/file-sync/docs/design/ffb-
+ffv-1-upstream-files-from-vanished-audit.run - ffv-1-upstream-files-from-vanished-audit (subnet-engine/engine-console/cli/file-sync/docs/
+fil-aud-3-mdf-gap-tests-spec.run - fil-aud-3-mdf-gap-tests-spec (subnet-engine/engine-console/cli/file-sync/docs/design/fil-a
+fil-aud-exclude-vs-mdf-matrix.run - fil-aud-exclude-vs-mdf-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/fil-
+file-list-repository-pattern.run - file-list-repository-pattern (subnet-engine/engine-console/cli/file-sync/docs/design/file-
+filter-perishable.run - filter-perishable (subnet-engine/engine-console/cli/file-sync/docs/design/filter-perishabl
+filter-sender-side-directive.run - filter-sender-side-directive (subnet-engine/engine-console/cli/file-sync/docs/design/filte
+flist-memory-benchmark-plan.run - flist-memory-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/design/flist-
+fsm-invalid-transitions.run - fsm-invalid-transitions (subnet-engine/engine-console/cli/file-sync/docs/design/fsm-invali
+fsm-wiring.run - fsm-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/fsm-wiring.md)
+fuzz-coverage-matrix.run - fuzz-coverage-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/fuzz-coverage
+gcd-1-dispatch-ffi-evaluation.run - gcd-1-dispatch-ffi-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/gcd-
+gcd-evaluation.run - gcd-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/gcd-evaluation.md)
+hardlink-delete-audit.run - hardlink-delete-audit (subnet-engine/engine-console/cli/file-sync/docs/design/hardlink-del
+hardware-priority-order.run - hardware-priority-order (subnet-engine/engine-console/cli/file-sync/docs/design/hardware-p
+icv-1-upstream-iconv-audit.run - icv-1-upstream-iconv-audit (subnet-engine/engine-console/cli/file-sync/docs/design/icv-1-u
+icv-2-iconv-feature-audit.run - icv-2-iconv-feature-audit (subnet-engine/engine-console/cli/file-sync/docs/design/icv-2-ic
+ikv-2-min-kernel-constants-implementation.run - ikv-2-min-kernel-constants-implementation (subnet-engine/engine-console/cli/file-sync/docs
+ikv-3-runtime-probe-matrix.run - ikv-3-runtime-probe-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/ikv-3-r
+inc-recurse-sender-reenable-audit.run - inc-recurse-sender-reenable-audit (subnet-engine/engine-console/cli/file-sync/docs/design/
+init-time-backend-selection.run - init-time-backend-selection (subnet-engine/engine-console/cli/file-sync/docs/design/init-t
+intra-file-parallel-rolling-hash.run - intra-file-parallel-rolling-hash (subnet-engine/engine-console/cli/file-sync/docs/design/i
+intra-file-parallelism.run - intra-file-parallelism (subnet-engine/engine-console/cli/file-sync/docs/design/intra-file-
+io-acceleration-parity-matrix.run - io-acceleration-parity-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/io-a
+io-strategy-trait.run - io-strategy-trait (subnet-engine/engine-console/cli/file-sync/docs/design/io-strategy-trai
+io-uring-adaptive-buffer-pool.run - io-uring-adaptive-buffer-pool (subnet-engine/engine-console/cli/file-sync/docs/design/io-u
+io-uring-bgid-namespace.run - io-uring-bgid-namespace (subnet-engine/engine-console/cli/file-sync/docs/design/io-uring-b
+io-uring-rayon-composition.run - io-uring-rayon-composition (subnet-engine/engine-console/cli/file-sync/docs/design/io-urin
+io-uring-ring-pool.run - io-uring-ring-pool (subnet-engine/engine-console/cli/file-sync/docs/design/io-uring-ring-p
+io-uring-shared-ring-audit.run - io-uring-shared-ring-audit (subnet-engine/engine-console/cli/file-sync/docs/design/io-urin
+io-uring-shared-ring-bench.run - io-uring-shared-ring-bench (subnet-engine/engine-console/cli/file-sync/docs/design/io-urin
+io-uring-submission-modes-bench-plan.run - io-uring-submission-modes-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/desi
+io-uring-submission-modes-bench.run - io-uring-submission-modes-bench (subnet-engine/engine-console/cli/file-sync/docs/design/io
+iobuf-perform-io-poll-loop.run - iobuf-perform-io-poll-loop (subnet-engine/engine-console/cli/file-sync/docs/design/iobuf-p
+iobuf-perform-io.run - iobuf-perform-io (subnet-engine/engine-console/cli/file-sync/docs/design/iobuf-perform-io.
+iocp-async-file-reader.run - iocp-async-file-reader (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-async-
+iocp-ci-matrix-entry.run - iocp-ci-matrix-entry (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-ci-matri
+iocp-disk-full-tests.run - iocp-disk-full-tests (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-disk-ful
+iocp-partial-write-tests.run - iocp-partial-write-tests (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-part
+iocp-pipeline-audit.run - iocp-pipeline-audit (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-pipeline-
+iocp-stress-test.run - iocp-stress-test (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-stress-test.
+iocp-transfer-pipeline-wiring.run - iocp-transfer-pipeline-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/iocp
+iouring-async-cancel.run - iouring-async-cancel (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-async
+iouring-async-coexistence-impl.run - iouring-async-coexistence-impl (subnet-engine/engine-console/cli/file-sync/docs/design/iou
+iouring-async-dispatch.run - iouring-async-dispatch (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-asy
+iouring-bench-high-iops-workloads.run - iouring-bench-high-iops-workloads (subnet-engine/engine-console/cli/file-sync/docs/design/
+iouring-benefit-model.run - iouring-benefit-model (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-bene
+iouring-borrowed-slice-consumer.run - iouring-borrowed-slice-consumer (subnet-engine/engine-console/cli/file-sync/docs/design/io
+iouring-buffer-pool-tunable.run - iouring-buffer-pool-tunable (subnet-engine/engine-console/cli/file-sync/docs/design/iourin
+iouring-daemon-tcp.run - iouring-daemon-tcp (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-daemon-
+iouring-default-threshold-decision.run - iouring-default-threshold-decision (subnet-engine/engine-console/cli/file-sync/docs/design
+iouring-multi-gb-bench-design.run - iouring-multi-gb-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/iour
+iouring-payoff-documentation.run - iouring-payoff-documentation (subnet-engine/engine-console/cli/file-sync/docs/design/iouri
+iouring-per-thread-rings.run - iouring-per-thread-rings (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-p
+iouring-rayon-submission.run - iouring-rayon-submission (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-r
+iouring-receive-data-path.run - iouring-receive-data-path (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-
+iouring-registered-buffer-adaptive-sizing.run - iouring-registered-buffer-adaptive-sizing (subnet-engine/engine-console/cli/file-sync/docs
+iouring-send-data-path.run - iouring-send-data-path (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-sen
+iouring-send-zc.run - iouring-send-zc (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-send-zc.md
+iouring-session-ring-pool-impl.run - iouring-session-ring-pool-impl (subnet-engine/engine-console/cli/file-sync/docs/design/iou
+iouring-session-ring-pool.run - iouring-session-ring-pool (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-
+iouring-socket-daemon-tcp-readiness.run - iouring-socket-daemon-tcp-readiness (subnet-engine/engine-console/cli/file-sync/docs/desig
+isi-a-sender-inc-recurse-call-graph.run - isi-a-sender-inc-recurse-call-graph (subnet-engine/engine-console/cli/file-sync/docs/desig
+isi-f-1-sender-inc-recurse-failure-modes.run - isi-f-1-sender-inc-recurse-failure-modes (subnet-engine/engine-console/cli/file-sync/docs/
+isi-f2-failure-injection-tests.run - isi-f2-failure-injection-tests (subnet-engine/engine-console/cli/file-sync/docs/design/isi
+isi-f3-io-error-receiver-propagation.run - isi-f3-io-error-receiver-propagation (subnet-engine/engine-console/cli/file-sync/docs/desi
+isi-h-bake-window-criteria.run - isi-h-bake-window-criteria (subnet-engine/engine-console/cli/file-sync/docs/design/isi-h-b
+isi-h-flip-implementation.run - isi-h-flip-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/isi-h-fl
+isi-h1-sender-inc-recurse-flip.run - isi-h1-sender-inc-recurse-flip (subnet-engine/engine-console/cli/file-sync/docs/design/isi
+isi-h2-capability-golden-tests-update.run - isi-h2-capability-golden-tests-update (subnet-engine/engine-console/cli/file-sync/docs/des
+iubp-buffer-ring-audit.run - iubp-buffer-ring-audit (subnet-engine/engine-console/cli/file-sync/docs/design/iubp-buffer
+iur-2-per-thread-rings.run - iur-2-per-thread-rings (subnet-engine/engine-console/cli/file-sync/docs/design/iur-2-per-t
+iur-3f-shared-rings-decision.run - iur-3f-shared-rings-decision (subnet-engine/engine-console/cli/file-sync/docs/design/iur-3
+iur-3g-zerocopysender-migration-deferred.run - iur-3g-zerocopysender-migration-deferred (subnet-engine/engine-console/cli/file-sync/docs/
+iur-4a-100k-submission-stress-harness.run - iur-4a-100k-submission-stress-harness (subnet-engine/engine-console/cli/file-sync/docs/des
+ius-3-send-zc-bench-design-2026-05-21.run - ius-3-send-zc-bench-design-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/des
+ius-4-decision-2026-05-22.run - ius-4-decision-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/design/ius-4-de
+ius-4-decision-framing-2026-05-21.run - ius-4-decision-framing-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/
+ius-7a-trait-surface.run - ius-7a-trait-surface (subnet-engine/engine-console/cli/file-sync/docs/design/ius-7a-trait-
+ius-7b-zero-cost-guarantee.run - ius-7b-zero-cost-guarantee (subnet-engine/engine-console/cli/file-sync/docs/design/ius-7b-
+ius-8a-io-uring-backend-trait.run - ius-8a-io-uring-backend-trait (subnet-engine/engine-console/cli/file-sync/docs/design/ius-
+ius-8b1-linux-iouring-backend-impl.run - ius-8b1-linux-iouring-backend-impl (subnet-engine/engine-console/cli/file-sync/docs/design
+ius-8b2-caller-migration-to-trait.run - ius-8b2-caller-migration-to-trait (subnet-engine/engine-console/cli/file-sync/docs/design/
+ius-8b3-trait-migration-perf-bench.run - ius-8b3-trait-migration-perf-bench (subnet-engine/engine-console/cli/file-sync/docs/design
+ius-8c1-non-linux-iouring-stub.run - ius-8c1-non-linux-iouring-stub (subnet-engine/engine-console/cli/file-sync/docs/design/ius
+ius-8c2-stub-deletion.run - ius-8c2-stub-deletion (subnet-engine/engine-console/cli/file-sync/docs/design/ius-8c2-stub
+ius-8c3-memory-note-update.run - ius-8c3-memory-note-update (subnet-engine/engine-console/cli/file-sync/docs/design/ius-8c3
+kq-capability-audit.run - kq-capability-audit (subnet-engine/engine-console/cli/file-sync/docs/design/kq-capability-
+kqueue-async-file-writer.run - kqueue-async-file-writer (subnet-engine/engine-console/cli/file-sync/docs/design/kqueue-as
+kqueue-pipeline-audit.run - kqueue-pipeline-audit (subnet-engine/engine-console/cli/file-sync/docs/design/kqueue-pipel
+lazy-sender-inc-recurse.run - lazy-sender-inc-recurse (subnet-engine/engine-console/cli/file-sync/docs/design/lazy-sende
+lockfree-mpsc-drain-design.run - lockfree-mpsc-drain-design (subnet-engine/engine-console/cli/file-sync/docs/design/lockfre
+logcode-funnel.run - logcode-funnel (subnet-engine/engine-console/cli/file-sync/docs/design/logcode-funnel.md)
+lsm-cap-required-capabilities.run - lsm-cap-required-capabilities (subnet-engine/engine-console/cli/file-sync/docs/design/lsm-
+lsm-seccomp-allowlist.run - lsm-seccomp-allowlist (subnet-engine/engine-console/cli/file-sync/docs/design/lsm-seccomp-
+macos-fnocache-writev-fallback.run - macos-fnocache-writev-fallback (subnet-engine/engine-console/cli/file-sync/docs/design/mac
+macos-gcd-evaluation.run - macos-gcd-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/macos-gcd-eva
+macos-kqueue-fast-io.run - macos-kqueue-fast-io (subnet-engine/engine-console/cli/file-sync/docs/design/macos-kqueue-
+mdf-2-modifier-test-matrix.run - mdf-2-modifier-test-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/mdf-2-m
+mdf-3-nested-merge-depth-test.run - mdf-3-nested-merge-depth-test (subnet-engine/engine-console/cli/file-sync/docs/design/mdf-
+mdf-4-anchor-inside-merged-rule-test.run - mdf-4-anchor-inside-merged-rule-test (subnet-engine/engine-console/cli/file-sync/docs/desi
+mdf-5-per-directory-rule-scope-test.run - mdf-5-per-directory-rule-scope-test (subnet-engine/engine-console/cli/file-sync/docs/desig
+mdf-6-rsync-filter-discovery-edge-cases.run - mdf-6-rsync-filter-discovery-edge-cases (subnet-engine/engine-console/cli/file-sync/docs/d
+mdf-8-filter-diff-harness.run - mdf-8-filter-diff-harness (subnet-engine/engine-console/cli/file-sync/docs/design/mdf-8-fi
+med-match-exec-limitation.run - med-match-exec-limitation (subnet-engine/engine-console/cli/file-sync/docs/design/med-matc
+mif-7-wan-latency-bench-design.run - mif-7-wan-latency-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/mif
+mif-frame-coalescing.run - mif-frame-coalescing (subnet-engine/engine-console/cli/file-sync/docs/design/mif-frame-coa
+mmap-vs-sqpoll-conflict-resolution.run - mmap-vs-sqpoll-conflict-resolution (subnet-engine/engine-console/cli/file-sync/docs/design
+mmap-vs-sqpoll-decision.run - mmap-vs-sqpoll-decision (subnet-engine/engine-console/cli/file-sync/docs/design/mmap-vs-sq
+multi-file-delta-apply-pipeline.run - multi-file-delta-apply-pipeline (subnet-engine/engine-console/cli/file-sync/docs/design/mu
+multi-file-delta-pipeline-sender.run - multi-file-delta-pipeline-sender (subnet-engine/engine-console/cli/file-sync/docs/design/m
+multi-producer-workqueue.run - multi-producer-workqueue (subnet-engine/engine-console/cli/file-sync/docs/design/multi-pro
+net-nsl-2-implementation-design.run - net-nsl-2-implementation-design (subnet-engine/engine-console/cli/file-sync/docs/design/ne
+net-nsl-3-bench-design.run - net-nsl-3-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/net-nsl-3-b
+net-nsl-audit.run - net-nsl-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-nsl-audit.md)
+net-rio-4-bench-design.run - net-rio-4-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/net-rio-4-b
+net-rio-windows-audit.run - net-rio-windows-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-rio-wind
+net-sf-1-macos-audit.run - net-sf-1-macos-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-sf-1-maco
+net-sf-macos-audit.run - net-sf-macos-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-sf-macos-au
+net-tfo-2-daemon-listener-design.run - net-tfo-2-daemon-listener-design (subnet-engine/engine-console/cli/file-sync/docs/design/n
+net-tfo-availability-audit.run - net-tfo-availability-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-tfo
+nxt-1-nextest-harness.run - nxt-1-nextest-harness (subnet-engine/engine-console/cli/file-sync/docs/design/nxt-1-nextes
+parallel-delta-stripe-invariance-contract.run - parallel-delta-stripe-invariance-contract (subnet-engine/engine-console/cli/file-sync/docs
+parallel-deterministic-delete.run - parallel-deterministic-delete (subnet-engine/engine-console/cli/file-sync/docs/design/para
+parallel-receive-delta-application.run - parallel-receive-delta-application (subnet-engine/engine-console/cli/file-sync/docs/design
+parallel-receive-delta-bake-prerequisites.run - parallel-receive-delta-bake-prerequisites (subnet-engine/engine-console/cli/file-sync/docs
+parallel-receive-delta-bench-outcome-template.run - parallel-receive-delta-bench-outcome-template (subnet-engine/engine-console/cli/file-sync/
+parallel-receive-delta-bench-tuning.run - parallel-receive-delta-bench-tuning (subnet-engine/engine-console/cli/file-sync/docs/desig
+parallel-receive-delta-bench.run - parallel-receive-delta-bench (subnet-engine/engine-console/cli/file-sync/docs/design/paral
+parallel-receive-delta-default-on.run - parallel-receive-delta-default-on (subnet-engine/engine-console/cli/file-sync/docs/design/
+parallel-receive-delta-tuning.run - parallel-receive-delta-tuning (subnet-engine/engine-console/cli/file-sync/docs/design/para
+parallel-source-enumeration-eval.run - parallel-source-enumeration-eval (subnet-engine/engine-console/cli/file-sync/docs/design/p
+parallel-source-enumeration.run - parallel-source-enumeration (subnet-engine/engine-console/cli/file-sync/docs/design/parall
+parallel-stat-nfs-fuse-eval.run - parallel-stat-nfs-fuse-eval (subnet-engine/engine-console/cli/file-sync/docs/design/parall
+path-confinement-resolver-api.run - path-confinement-resolver-api (subnet-engine/engine-console/cli/file-sync/docs/design/path
+pattern-usage-catalog.run - pattern-usage-catalog (subnet-engine/engine-console/cli/file-sync/docs/design/pattern-usag
+per-op-adaptive-thresholds.run - per-op-adaptive-thresholds (subnet-engine/engine-console/cli/file-sync/docs/design/per-op-
+per-thread-buffer-pools.run - per-thread-buffer-pools (subnet-engine/engine-console/cli/file-sync/docs/design/per-thread
+per-thread-buffer-slab.run - per-thread-buffer-slab (subnet-engine/engine-console/cli/file-sync/docs/design/per-thread-
+per-thread-ring-bench-decision.run - per-thread-ring-bench-decision (subnet-engine/engine-console/cli/file-sync/docs/design/per
+per-thread-ring-stress-outcome.run - per-thread-ring-stress-outcome (subnet-engine/engine-console/cli/file-sync/docs/design/per
+per-worker-drain-channels.run - per-worker-drain-channels (subnet-engine/engine-console/cli/file-sync/docs/design/per-work
+per-worker-drain-decision.run - per-worker-drain-decision (subnet-engine/engine-console/cli/file-sync/docs/design/per-work
+perform-io-convergence.run - perform-io-convergence (subnet-engine/engine-console/cli/file-sync/docs/design/perform-io-
+performance-governance-model.run - performance-governance-model (subnet-engine/engine-console/cli/file-sync/docs/design/perfo
+pg2-1-upstream-progress2-audit.run - pg2-1-upstream-progress2-audit (subnet-engine/engine-console/cli/file-sync/docs/design/pg2
+pip-10a-parallel-interop-matrix.run - pip-10a-parallel-interop-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/pi
+pip-10b-adversarial-chunk-ordering-stress.run - pip-10b-adversarial-chunk-ordering-stress (subnet-engine/engine-console/cli/file-sync/docs
+pip-10c-mixed-size-correctness-test.run - pip-10c-mixed-size-correctness-test (subnet-engine/engine-console/cli/file-sync/docs/desig
+pip-10d-parallel-rss-overhead.run - pip-10d-parallel-rss-overhead (subnet-engine/engine-console/cli/file-sync/docs/design/pip-
+pip-10e-error-path-validation.run - pip-10e-error-path-validation (subnet-engine/engine-console/cli/file-sync/docs/design/pip-
+pip-4-closure-2026-05-21.run - pip-4-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/pip-4-clo
+pip-6-end-to-end-parallel-vs-sequential-bench-2026-05-21.run - pip-6-end-to-end-parallel-vs-sequential-bench-2026-05-21 (subnet-engine/engine-console/cli
+pip-7-lessons-learned.run - pip-7-lessons-learned (subnet-engine/engine-console/cli/file-sync/docs/design/pip-7-lesson
+pip-7-parallel-receive-delta-receiver-corruption-2026-05-22.run - pip-7-parallel-receive-delta-receiver-corruption-2026-05-22 (subnet-engine/engine-console/
+pip-9-b-3-parallel-arm-feed-loop.run - pip-9-b-3-parallel-arm-feed-loop (subnet-engine/engine-console/cli/file-sync/docs/design/p
+pip-9-f-1-bake-criterion.run - pip-9-f-1-bake-criterion (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9-f-1
+pip-9-parallel-receive-delta-wire-up-2026-05-22.run - pip-9-parallel-receive-delta-wire-up-2026-05-22 (subnet-engine/engine-console/cli/file-syn
+pip-9-parallel-receive-wireup.run - pip-9-parallel-receive-wireup (subnet-engine/engine-console/cli/file-sync/docs/design/pip-
+pip-9b-call-shape-audit.run - pip-9b-call-shape-audit (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9b-cal
+pip-9b2-cfg-dispatch-sketch.run - pip-9b2-cfg-dispatch-sketch (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9b
+pip-9g-bench-close-out.run - pip-9g-bench-close-out (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9g-benc
+pip-9h-worker-pool-tuning-close-out.run - pip-9h-worker-pool-tuning-close-out (subnet-engine/engine-console/cli/file-sync/docs/desig
+pip-9hb-worker-pool-knobs-impl.run - pip-9hb-worker-pool-knobs-impl (subnet-engine/engine-console/cli/file-sync/docs/design/pip
+pir-1-upstream-partial-interrupt-audit.run - pir-1-upstream-partial-interrupt-audit (subnet-engine/engine-console/cli/file-sync/docs/de
+pir-4b-5b-receiver-cleanup-audit.run - pir-4b-5b-receiver-cleanup-audit (subnet-engine/engine-console/cli/file-sync/docs/design/p
+platform-backend-unify.run - platform-backend-unify (subnet-engine/engine-console/cli/file-sync/docs/design/platform-ba
+platform-tiers.run - platform-tiers (subnet-engine/engine-console/cli/file-sync/docs/design/platform-tiers.md)
+protocol-capture-replay-harness.run - protocol-capture-replay-harness (subnet-engine/engine-console/cli/file-sync/docs/design/pr
+protocol-fsm-reference.run - protocol-fsm-reference (subnet-engine/engine-console/cli/file-sync/docs/design/protocol-fs
+protocol-fuzzing-harness.run - protocol-fuzzing-harness (subnet-engine/engine-console/cli/file-sync/docs/design/protocol-
+protocol-wire-format.run - protocol-wire-format (subnet-engine/engine-console/cli/file-sync/docs/design/protocol-wire
+quic-security-model.run - quic-security-model (subnet-engine/engine-console/cli/file-sync/docs/design/quic-security-
+quic-transport-concurrency-model.run - quic-transport-concurrency-model (subnet-engine/engine-console/cli/file-sync/docs/design/q
+quic-transport-integration.run - quic-transport-integration (subnet-engine/engine-console/cli/file-sync/docs/design/quic-tr
+quic-transport-policy.run - quic-transport-policy (subnet-engine/engine-console/cli/file-sync/docs/design/quic-transpo
+receiver-inc-recurse-conversion.run - receiver-inc-recurse-conversion (subnet-engine/engine-console/cli/file-sync/docs/design/re
+receiver-tail-confinement-fail-open.run - receiver-tail-confinement-fail-open (subnet-engine/engine-console/cli/file-sync/docs/desig
+receiver-tokio-implementation.run - receiver-tokio-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/rece
+receiver-tokio-prototype.run - receiver-tokio-prototype (subnet-engine/engine-console/cli/file-sync/docs/design/receiver-
+reflink-1-local-copy-dispatch-audit.run - reflink-1-local-copy-dispatch-audit (subnet-engine/engine-console/cli/file-sync/docs/desig
+reflink-2-cow-detection-survey.run - reflink-2-cow-detection-survey (subnet-engine/engine-console/cli/file-sync/docs/design/ref
+reflink-9-engine-dispatch-design.run - reflink-9-engine-dispatch-design (subnet-engine/engine-console/cli/file-sync/docs/design/r
+reflink-acceleration.run - reflink-acceleration (subnet-engine/engine-console/cli/file-sync/docs/design/reflink-accel
+reorderbuffer-metrics-and-bypass.run - reorderbuffer-metrics-and-bypass (subnet-engine/engine-console/cli/file-sync/docs/design/r
+rjn-3-4-fanout-deferred-2026-05-21.run - rjn-3-4-fanout-deferred-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design
+rjn-4-closure-2026-05-21.run - rjn-4-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/rjn-4-clo
+rob-7-adaptive-reorder-ring.run - rob-7-adaptive-reorder-ring (subnet-engine/engine-console/cli/file-sync/docs/design/rob-7-
+rp28-a-pre30-code-paths-inventory.run - rp28-a-pre30-code-paths-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/
+rp28-c-a-rsync-2-6-9-push-fixtures.run - rp28-c-a-rsync-2-6-9-push-fixtures (subnet-engine/engine-console/cli/file-sync/docs/design
+rp28-cb-push-interop-wiring.run - rp28-cb-push-interop-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/rp28-c
+rp28-e-1-daemon-2-6-9-client-harness.run - rp28-e-1-daemon-2-6-9-client-harness (subnet-engine/engine-console/cli/file-sync/docs/desi
+rp28-f-1-client-2-6-9-daemon-harness.run - rp28-f-1-client-2-6-9-daemon-harness (subnet-engine/engine-console/cli/file-sync/docs/desi
+rp28-k-1-protocol-drop-vs-keep-decision.run - rp28-k-1-protocol-drop-vs-keep-decision (subnet-engine/engine-console/cli/file-sync/docs/d
+rp28-k-2-execution-record.run - rp28-k-2-execution-record (subnet-engine/engine-console/cli/file-sync/docs/design/rp28-k-2
+rss-12a-ci-rss-regression-workflow.run - rss-12a-ci-rss-regression-workflow (subnet-engine/engine-console/cli/file-sync/docs/design
+rss-12b-ci-rss-required-check.run - rss-12b-ci-rss-required-check (subnet-engine/engine-console/cli/file-sync/docs/design/rss-
+rss-12c-rss-alert-notification-config.run - rss-12c-rss-alert-notification-config (subnet-engine/engine-console/cli/file-sync/docs/des
+rss-4-arena-allocator-eval.run - rss-4-arena-allocator-eval (subnet-engine/engine-console/cli/file-sync/docs/design/rss-4-a
+rss-flist-segmentation.run - rss-flist-segmentation (subnet-engine/engine-console/cli/file-sync/docs/design/rss-flist-s
+russh-11-async-native-impl.run - russh-11-async-native-impl (subnet-engine/engine-console/cli/file-sync/docs/design/russh-1
+russh-async-native-back-compat-shim.run - russh-async-native-back-compat-shim (subnet-engine/engine-console/cli/file-sync/docs/desig
+russh-async-native-migration-plan.run - russh-async-native-migration-plan (subnet-engine/engine-console/cli/file-sync/docs/design/
+russh-async-native-path.run - russh-async-native-path (subnet-engine/engine-console/cli/file-sync/docs/design/russh-asyn
+russh-spawn-blocking-decision.run - russh-spawn-blocking-decision (subnet-engine/engine-console/cli/file-sync/docs/design/russ
+rust-2024-msrv-plan.run - rust-2024-msrv-plan (subnet-engine/engine-console/cli/file-sync/docs/design/rust-2024-msrv
+sec-1-at-syscalls-refold-2026-05-21.run - sec-1-at-syscalls-refold-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/desig
+sec-1-b-dirfd-carrier.run - sec-1-b-dirfd-carrier (subnet-engine/engine-console/cli/file-sync/docs/design/sec-1-b-dirf
+sec-1-completion-summary-2026-05-22.run - sec-1-completion-summary-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/desig
+sec-1-h-mknodat-deferral-2026-05-21.run - sec-1-h-mknodat-deferral-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/desig
+sec-1-i-receiver-wiring-deferral-2026-05-22.run - sec-1-i-receiver-wiring-deferral-2026-05-22 (subnet-engine/engine-console/cli/file-sync/do
+sec-1-p-landlock-defense-in-depth-2026-05-22.run - sec-1-p-landlock-defense-in-depth-2026-05-22 (subnet-engine/engine-console/cli/file-sync/d
+sec-1-q-delete-emitter-sandbox-2026-05-22.run - sec-1-q-delete-emitter-sandbox-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs
+sec-1-q2-receiver-deletion-sandbox-2026-05-22.run - sec-1-q2-receiver-deletion-sandbox-2026-05-22 (subnet-engine/engine-console/cli/file-sync/
+sec-1-r-temp-file-sandbox-2026-05-22.run - sec-1-r-temp-file-sandbox-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/desi
+sec-1-s-recursive-unlinkat-helper-2026-05-22.run - sec-1-s-recursive-unlinkat-helper-2026-05-22 (subnet-engine/engine-console/cli/file-sync/d
+sec-mk-b-mknodat-sandbox-impl.run - sec-mk-b-mknodat-sandbox-impl (subnet-engine/engine-console/cli/file-sync/docs/design/sec-
+sec-mk-c-mkfifoat-sandbox-impl.run - sec-mk-c-mkfifoat-sandbox-impl (subnet-engine/engine-console/cli/file-sync/docs/design/sec
+sec-mk-d-receiver-mknodat-wiring.run - sec-mk-d-receiver-mknodat-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/s
+sec-mk-e-mknod-regression-test.run - sec-mk-e-mknod-regression-test (subnet-engine/engine-console/cli/file-sync/docs/design/sec
+sec-mk-f-mkfifo-regression-test.run - sec-mk-f-mkfifo-regression-test (subnet-engine/engine-console/cli/file-sync/docs/design/se
+sec-mk-g-device-fifo-interop-test.run - sec-mk-g-device-fifo-interop-test (subnet-engine/engine-console/cli/file-sync/docs/design/
+sec-mk-h-security-status-update.run - sec-mk-h-security-status-update (subnet-engine/engine-console/cli/file-sync/docs/design/se
+send-zc-5-15-lts-bench.run - send-zc-5-15-lts-bench (subnet-engine/engine-console/cli/file-sync/docs/design/send-zc-5-1
+send-zc-decision-revisit.run - send-zc-decision-revisit (subnet-engine/engine-console/cli/file-sync/docs/design/send-zc-d
+send-zc-default-on-flip.run - send-zc-default-on-flip (subnet-engine/engine-console/cli/file-sync/docs/design/send-zc-de
+sender-tokio-implementation.run - sender-tokio-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/sender
+sender-tokio-prototype.run - sender-tokio-prototype (subnet-engine/engine-console/cli/file-sync/docs/design/sender-toki
+shared-io-uring-instance.run - shared-io-uring-instance (subnet-engine/engine-console/cli/file-sync/docs/design/shared-io
+shared-ring-removal-guard.run - shared-ring-removal-guard (subnet-engine/engine-console/cli/file-sync/docs/design/shared-r
+shared-ring-removal-plan.run - shared-ring-removal-plan (subnet-engine/engine-console/cli/file-sync/docs/design/shared-ri
+socketpair-stderr-channel.run - socketpair-stderr-channel (subnet-engine/engine-console/cli/file-sync/docs/design/socketpa
+spawn-blocking-bridge.run - spawn-blocking-bridge (subnet-engine/engine-console/cli/file-sync/docs/design/spawn-blocki
+spl-38-parallel-apply-split.run - spl-38-parallel-apply-split (subnet-engine/engine-console/cli/file-sync/docs/design/spl-38
+spl-39-types-split-audit.run - spl-39-types-split-audit (subnet-engine/engine-console/cli/file-sync/docs/design/spl-39-ty
+splice-vmsplice-zero-copy.run - splice-vmsplice-zero-copy (subnet-engine/engine-console/cli/file-sync/docs/design/splice-v
+spsc-vs-mpsc-workqueue-bench.run - spsc-vs-mpsc-workqueue-bench (subnet-engine/engine-console/cli/file-sync/docs/design/spsc-
+sqm-1c-workaround-spec.run - sqm-1c-workaround-spec (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-1c-work
+sqm-2a-workaround-scoring.run - sqm-2a-workaround-scoring (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-2a-w
+sqm-2b-implementation-design.run - sqm-2b-implementation-design (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-2
+sqm-series-closeout.run - sqm-series-closeout (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-series-clo
+sqpoll-capability-error-message.run - sqpoll-capability-error-message (subnet-engine/engine-console/cli/file-sync/docs/design/sq
+sqpoll-fallback-integration-test.run - sqpoll-fallback-integration-test (subnet-engine/engine-console/cli/file-sync/docs/design/s
+sqpoll-mmap-race-symptoms.run - sqpoll-mmap-race-symptoms (subnet-engine/engine-console/cli/file-sync/docs/design/sqpoll-m
+sqpoll-nvme-rebench.run - sqpoll-nvme-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/sqpoll-nvme-re
+sqpoll-rootless-container-detection.run - sqpoll-rootless-container-detection (subnet-engine/engine-console/cli/file-sync/docs/desig
+sqpoll-rootless-container-testing.run - sqpoll-rootless-container-testing (subnet-engine/engine-console/cli/file-sync/docs/design/
+ssc-4a-match-conditions.run - ssc-4a-match-conditions (subnet-engine/engine-console/cli/file-sync/docs/design/ssc-4a-mat
+ssc-5-host-pattern-audit.run - ssc-5-host-pattern-audit (subnet-engine/engine-console/cli/file-sync/docs/design/ssc-5-hos
+ssh-async-default-linux.run - ssh-async-default-linux (subnet-engine/engine-console/cli/file-sync/docs/design/ssh-async-
+ssh-config-parser-evaluation.run - ssh-config-parser-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/ssh-c
+ssh-decouple-delta-from-socket-read.run - ssh-decouple-delta-from-socket-read (subnet-engine/engine-console/cli/file-sync/docs/desig
+ssh-explicit-backpressure-controls.run - ssh-explicit-backpressure-controls (subnet-engine/engine-console/cli/file-sync/docs/design
+ssh-transport-async-io-eval.run - ssh-transport-async-io-eval (subnet-engine/engine-console/cli/file-sync/docs/design/ssh-tr
+streaming-reorder-buffer.run - streaming-reorder-buffer (subnet-engine/engine-console/cli/file-sync/docs/design/streaming
+structural-constant-measurement-gate.run - structural-constant-measurement-gate (subnet-engine/engine-console/cli/file-sync/docs/desi
+stx-9-checksum-syscall-rebench.run - stx-9-checksum-syscall-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/stx
+sve-rolling-checksum-aarch64.run - sve-rolling-checksum-aarch64 (subnet-engine/engine-console/cli/file-sync/docs/design/sve-r
+sync-async-wire-parity-test.run - sync-async-wire-parity-test (subnet-engine/engine-console/cli/file-sync/docs/design/sync-a
+szc-a-send-zc-bench-workload.run - szc-a-send-zc-bench-workload (subnet-engine/engine-console/cli/file-sync/docs/design/szc-a
+szc-b-send-zc-10gb-bench.run - szc-b-send-zc-10gb-bench (subnet-engine/engine-console/cli/file-sync/docs/design/szc-b-sen
+szc-d-send-zc-concurrent-bench.run - szc-d-send-zc-concurrent-bench (subnet-engine/engine-console/cli/file-sync/docs/design/szc
+szc-e-send-zc-kernel-correctness.run - szc-e-send-zc-kernel-correctness (subnet-engine/engine-console/cli/file-sync/docs/design/s
+token-bucket-throughput-feedback.run - token-bucket-throughput-feedback (subnet-engine/engine-console/cli/file-sync/docs/design/t
+token-loop-async-implementation.run - token-loop-async-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/to
+token-loop-async-migration.run - token-loop-async-migration (subnet-engine/engine-console/cli/file-sync/docs/design/token-l
+tokio-spawn-blocking-rayon.run - tokio-spawn-blocking-rayon (subnet-engine/engine-console/cli/file-sync/docs/design/tokio-s
+transfer-pipeline-fsm.run - transfer-pipeline-fsm (subnet-engine/engine-console/cli/file-sync/docs/design/transfer-pip
+transmitfile-non-iocp-test-plan.run - transmitfile-non-iocp-test-plan (subnet-engine/engine-console/cli/file-sync/docs/design/tr
+type-state-protocol-phases.run - type-state-protocol-phases (subnet-engine/engine-console/cli/file-sync/docs/design/type-st
+typestate-protocol-negotiation.run - typestate-protocol-negotiation (subnet-engine/engine-console/cli/file-sync/docs/design/typ
+upstream-filter-rule-text-provenance.run - upstream-filter-rule-text-provenance (subnet-engine/engine-console/cli/file-sync/docs/desi
+upstream-match-token-reference.run - upstream-match-token-reference (subnet-engine/engine-console/cli/file-sync/docs/design/ups
+upstream-path-confinement-model.run - upstream-path-confinement-model (subnet-engine/engine-console/cli/file-sync/docs/design/up
+upstream-rrsync-model.run - upstream-rrsync-model (subnet-engine/engine-console/cli/file-sync/docs/design/upstream-rrs
+uts-dd-fix-plan.run - uts-dd-fix-plan (subnet-engine/engine-console/cli/file-sync/docs/design/uts-dd-fix-plan.md
+uts-it-flist-walk-audit.run - uts-it-flist-walk-audit (subnet-engine/engine-console/cli/file-sync/docs/design/uts-it-fli
+uts-nextest-edge-a-inventory.run - uts-nextest-edge-a-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/uts-n
+uts-nextest-edge-b-test-harness.run - uts-nextest-edge-b-test-harness (subnet-engine/engine-console/cli/file-sync/docs/design/ut
+uts-v3-a-goodbye-flush-audit.run - uts-v3-a-goodbye-flush-audit (subnet-engine/engine-console/cli/file-sync/docs/design/uts-v
+uts-v3-b-exclude-lsh-deep-audit.run - uts-v3-b-exclude-lsh-deep-audit (subnet-engine/engine-console/cli/file-sync/docs/design/ut
+uts-v3-c-reverse-daemon-delta-audit.run - uts-v3-c-reverse-daemon-delta-audit (subnet-engine/engine-console/cli/file-sync/docs/desig
+uts-v3-d-files-from-hang-audit.run - uts-v3-d-files-from-hang-audit (subnet-engine/engine-console/cli/file-sync/docs/design/uts
+v061-daemon-push-increcurse-disable.run - v061-daemon-push-increcurse-disable (subnet-engine/engine-console/cli/file-sync/docs/desig
+validate-stateful-claims-enforcement.run - validate-stateful-claims-enforcement (subnet-engine/engine-console/cli/file-sync/docs/desi
+validate-stateful-claims.run - validate-stateful-claims (subnet-engine/engine-console/cli/file-sync/docs/design/validate-
+wdf-differential-fuzzing.run - wdf-differential-fuzzing (subnet-engine/engine-console/cli/file-sync/docs/design/wdf-diffe
+win-p-3-vmsplice-equivalent.run - win-p-3-vmsplice-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-
+win-p-4-landlock-equivalent.run - win-p-4-landlock-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-
+win-p-6-windows-stub-decision-matrix.run - win-p-6-windows-stub-decision-matrix (subnet-engine/engine-console/cli/file-sync/docs/desi
+win-p-landlock-audit.run - win-p-landlock-audit (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-landloc
+win-p-sqpoll-audit.run - win-p-sqpoll-audit (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-sqpoll-au
+win-p-vmsplice-audit.run - win-p-vmsplice-audit (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-vmsplic
+win-s2-sendfile-transmitfile-audit.run - win-s2-sendfile-transmitfile-audit (subnet-engine/engine-console/cli/file-sync/docs/design
+win-s8-windows-stub-priority-matrix.run - win-s8-windows-stub-priority-matrix (subnet-engine/engine-console/cli/file-sync/docs/desig
+wind-1-device-file-audit.run - wind-1-device-file-audit (subnet-engine/engine-console/cli/file-sync/docs/design/wind-1-de
+windows-acl-xattr-ci-matrix.run - windows-acl-xattr-ci-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/window
+windows-ads-strategy.run - windows-ads-strategy (subnet-engine/engine-console/cli/file-sync/docs/design/windows-ads-s
+windows-copy-file-range-equivalent.run - windows-copy-file-range-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design
+windows-copyfileex-impl.run - windows-copyfileex-impl (subnet-engine/engine-console/cli/file-sync/docs/design/windows-co
+windows-copyfileex-platform-copy.run - windows-copyfileex-platform-copy (subnet-engine/engine-console/cli/file-sync/docs/design/w
+windows-copyfileex-status.run - windows-copyfileex-status (subnet-engine/engine-console/cli/file-sync/docs/design/windows-
+windows-device-file-strategy.run - windows-device-file-strategy (subnet-engine/engine-console/cli/file-sync/docs/design/windo
+windows-fsctl-set-zero-data.run - windows-fsctl-set-zero-data (subnet-engine/engine-console/cli/file-sync/docs/design/window
+windows-gnu-vs-msvc-evaluation.run - windows-gnu-vs-msvc-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/win
+windows-landlock-equivalent.run - windows-landlock-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/window
+windows-ntfs-acl-support.run - windows-ntfs-acl-support (subnet-engine/engine-console/cli/file-sync/docs/design/windows-n
+windows-refs-reflink.run - windows-refs-reflink (subnet-engine/engine-console/cli/file-sync/docs/design/windows-refs-
+windows-reparse-data-buffer.run - windows-reparse-data-buffer (subnet-engine/engine-console/cli/file-sync/docs/design/window
+windows-splice-vmsplice-equivalents.run - windows-splice-vmsplice-equivalents (subnet-engine/engine-console/cli/file-sync/docs/desig
+windows-target-evaluation-1636.run - windows-target-evaluation-1636 (subnet-engine/engine-console/cli/file-sync/docs/design/win
+windows-transmitfile-zerocopy.run - windows-transmitfile-zerocopy (subnet-engine/engine-console/cli/file-sync/docs/design/wind
+windows-transmitfile.run - windows-transmitfile (subnet-engine/engine-console/cli/file-sync/docs/design/windows-trans
+wire-format-differential-fuzzer.run - wire-format-differential-fuzzer (subnet-engine/engine-console/cli/file-sync/docs/design/wi
+workqueue-parallel-enum-shelved.run - workqueue-parallel-enum-shelved (subnet-engine/engine-console/cli/file-sync/docs/design/wo
+wpc-3-ads-implementation.run - wpc-3-ads-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/wpc-3-ads
+wpc-4-ads-roundtrip-test.run - wpc-4-ads-roundtrip-test (subnet-engine/engine-console/cli/file-sync/docs/design/wpc-4-ads
+wpc-6-long-path-regression-test.run - wpc-6-long-path-regression-test (subnet-engine/engine-console/cli/file-sync/docs/design/wp
+wpc-8-reparse-point-classifier.run - wpc-8-reparse-point-classifier (subnet-engine/engine-console/cli/file-sync/docs/design/wpc
+wpc-9-reparse-point-regression-test.run - wpc-9-reparse-point-regression-test (subnet-engine/engine-console/cli/file-sync/docs/desig
+wpg-1-closure-2026-05-21.run - wpg-1-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/wpg-1-clo
+wpg-10-iocp-linked-timeout-shim.run - wpg-10-iocp-linked-timeout-shim (subnet-engine/engine-console/cli/file-sync/docs/design/wp
+wpg-7-iouring-opcode-inventory.run - wpg-7-iouring-opcode-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/wpg
+wpg-7b-iouring-iocp-mapping.run - wpg-7b-iouring-iocp-mapping (subnet-engine/engine-console/cli/file-sync/docs/design/wpg-7b
+wpg-7c-iocp-gap-list.run - wpg-7c-iocp-gap-list (subnet-engine/engine-console/cli/file-sync/docs/design/wpg-7c-iocp-g
+wpg-8-send-zc-windows-equivalent.run - wpg-8-send-zc-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/w
+wpg-9-registered-buffer-windows-equivalent.run - wpg-9-registered-buffer-windows-equivalent (subnet-engine/engine-console/cli/file-sync/doc
+xap-11-per-direction-gap-tasks.run - xap-11-per-direction-gap-tasks (subnet-engine/engine-console/cli/file-sync/docs/design/xap
+xpl-2-kqueue-audit.run - xpl-2-kqueue-audit (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-2-kqueue-au
+xpl-3-transfer-crate-audit.run - xpl-3-transfer-crate-audit (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-3-t
+xpl-4-ci-flakiness-tracking.run - xpl-4-ci-flakiness-tracking (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-4-
+xpl-5-checksums-simd-audit.run - xpl-5-checksums-simd-audit (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-5-c
+zero-copy-chain-of-responsibility.run - zero-copy-chain-of-responsibility (subnet-engine/engine-console/cli/file-sync/docs/design/
+zero-copy-cli-semantics-update.run - zero-copy-cli-semantics-update (subnet-engine/engine-console/cli/file-sync/docs/design/zer
+zlib-codec-invariants.run - zlib-codec-invariants (subnet-engine/engine-console/cli/file-sync/docs/design/zlib-codec-i
+zstd-batch-compatible-compression.run - zstd-batch-compatible-compression (subnet-engine/engine-console/cli/file-sync/docs/design/
+zsync-bithash.run - zsync-bithash (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-bithash.md)
+zsync-changelog-doc.run - zsync-changelog-doc (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-changelo
+zsync-hash-layout-decision.run - zsync-hash-layout-decision (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-h
+zsync-inspired-matching.run - zsync-inspired-matching (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-insp
+zsync-prune.run - zsync-prune (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-prune.md)
+zsync-seq-match.run - zsync-seq-match (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-seq-match.md
+zsync-shifted-insertion-test.run - zsync-shifted-insertion-test (subnet-engine/engine-console/cli/file-sync/docs/design/zsync
+zsync-sparse-match-test.run - zsync-sparse-match-test (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-spar
+list end
+layout start
+name: map-cli-file-sync-docs-design
+caption: design
+card start
+target: cli/file-sync/docs/design/abw-2-pipelined-verify-write-deferred-2026-05-21.run
+place: 0 0
+caption: abw-2-pipelined-verify-write-deferred-2026-05-21 (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/docs/design/abw-3-closure-2026-05-21.run
+place: 1 0
+caption: abw-3-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/abw-3-clo
+card end
+card start
+target: cli/file-sync/docs/design/abw-5b-verify-write-stress-test.run
+place: 2 0
+caption: abw-5b-verify-write-stress-test (subnet-engine/engine-console/cli/file-sync/docs/design/ab
+card end
+card start
+target: cli/file-sync/docs/design/actor-pattern-generator-sender-receiver.run
+place: 3 0
+caption: actor-pattern-generator-sender-receiver (subnet-engine/engine-console/cli/file-sync/docs/d
+card end
+card start
+target: cli/file-sync/docs/design/adaptive-buffer-controller.run
+place: 4 0
+caption: adaptive-buffer-controller (subnet-engine/engine-console/cli/file-sync/docs/design/adaptiv
+card end
+card start
+target: cli/file-sync/docs/design/adaptive-buffer-ema.run
+place: 5 0
+caption: adaptive-buffer-ema (subnet-engine/engine-console/cli/file-sync/docs/design/adaptive-buffe
+card end
+card start
+target: cli/file-sync/docs/design/adaptive-thread-pool-sizing.run
+place: 0 1
+caption: adaptive-thread-pool-sizing (subnet-engine/engine-console/cli/file-sync/docs/design/adapti
+card end
+card start
+target: cli/file-sync/docs/design/aes-gcm-vs-chacha20-arm-bench.run
+place: 1 1
+caption: aes-gcm-vs-chacha20-arm-bench (subnet-engine/engine-console/cli/file-sync/docs/design/aes-
+card end
+card start
+target: cli/file-sync/docs/design/aes-gcm-vs-chacha20-bench-plan.run
+place: 2 1
+caption: aes-gcm-vs-chacha20-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/design/aes
+card end
+card start
+target: cli/file-sync/docs/design/aimd-concurrency-limiter.run
+place: 3 1
+caption: aimd-concurrency-limiter (subnet-engine/engine-console/cli/file-sync/docs/design/aimd-conc
+card end
+card start
+target: cli/file-sync/docs/design/arc-workqueue-sender-eval.run
+place: 4 1
+caption: arc-workqueue-sender-eval (subnet-engine/engine-console/cli/file-sync/docs/design/arc-work
+card end
+card start
+target: cli/file-sync/docs/design/arc-workqueuesender.run
+place: 5 1
+caption: arc-workqueuesender (subnet-engine/engine-console/cli/file-sync/docs/design/arc-workqueues
+card end
+card start
+target: cli/file-sync/docs/design/arc-wrapped-worksender-multi-producer.run
+place: 0 2
+caption: arc-wrapped-worksender-multi-producer (subnet-engine/engine-console/cli/file-sync/docs/des
+card end
+card start
+target: cli/file-sync/docs/design/architecture-rationale.run
+place: 1 2
+caption: architecture-rationale (subnet-engine/engine-console/cli/file-sync/docs/design/architectur
+card end
+card start
+target: cli/file-sync/docs/design/asy-2-tokio-runtime-feature.run
+place: 2 2
+caption: asy-2-tokio-runtime-feature (subnet-engine/engine-console/cli/file-sync/docs/design/asy-2-
+card end
+card start
+target: cli/file-sync/docs/design/asy-3-async-boundary-spec.run
+place: 3 2
+caption: asy-3-async-boundary-spec (subnet-engine/engine-console/cli/file-sync/docs/design/asy-3-as
+card end
+card start
+target: cli/file-sync/docs/design/asy-5-a-embeddability-test-harness.run
+place: 4 2
+caption: asy-5-a-embeddability-test-harness (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/asy-5b-embeddability-harness-impl.run
+place: 5 2
+caption: asy-5b-embeddability-harness-impl (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/asy-5c-embeddability-gap-list.run
+place: 0 3
+caption: asy-5c-embeddability-gap-list (subnet-engine/engine-console/cli/file-sync/docs/design/asy-
+card end
+card start
+target: cli/file-sync/docs/design/asy-6-adopt-or-defer-decision.run
+place: 1 3
+caption: asy-6-adopt-or-defer-decision (subnet-engine/engine-console/cli/file-sync/docs/design/asy-
+card end
+card start
+target: cli/file-sync/docs/design/asy-6-decision-status-update.run
+place: 2 3
+caption: asy-6-decision-status-update (subnet-engine/engine-console/cli/file-sync/docs/design/asy-6
+card end
+card start
+target: cli/file-sync/docs/design/asy-7-receiver-tokio-prototype.run
+place: 3 3
+caption: asy-7-receiver-tokio-prototype (subnet-engine/engine-console/cli/file-sync/docs/design/asy
+card end
+card start
+target: cli/file-sync/docs/design/async-channel-abstraction.run
+place: 4 3
+caption: async-channel-abstraction (subnet-engine/engine-console/cli/file-sync/docs/design/async-ch
+card end
+card start
+target: cli/file-sync/docs/design/async-io-uring-impact.run
+place: 5 3
+caption: async-io-uring-impact (subnet-engine/engine-console/cli/file-sync/docs/design/async-io-uri
+card end
+card start
+target: cli/file-sync/docs/design/async-iouring-integration-eval.run
+place: 0 4
+caption: async-iouring-integration-eval (subnet-engine/engine-console/cli/file-sync/docs/design/asy
+card end
+card start
+target: cli/file-sync/docs/design/async-migration-decision-framework.run
+place: 1 4
+caption: async-migration-decision-framework (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/async-migration-plan.run
+place: 2 4
+caption: async-migration-plan (subnet-engine/engine-console/cli/file-sync/docs/design/async-migrati
+card end
+card start
+target: cli/file-sync/docs/design/async-runtime-ssh-eval.run
+place: 3 4
+caption: async-runtime-ssh-eval (subnet-engine/engine-console/cli/file-sync/docs/design/async-runti
+card end
+card start
+target: cli/file-sync/docs/design/async-ssh-evaluation.run
+place: 4 4
+caption: async-ssh-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/async-ssh-eva
+card end
+card start
+target: cli/file-sync/docs/design/async-ssh-pipe-wrapper.run
+place: 5 4
+caption: async-ssh-pipe-wrapper (subnet-engine/engine-console/cli/file-sync/docs/design/async-ssh-p
+card end
+card start
+target: cli/file-sync/docs/design/async-ssh-transport.run
+place: 0 5
+caption: async-ssh-transport (subnet-engine/engine-console/cli/file-sync/docs/design/async-ssh-tran
+card end
+card start
+target: cli/file-sync/docs/design/avx512-md4-md5-batch.run
+place: 1 5
+caption: avx512-md4-md5-batch (subnet-engine/engine-console/cli/file-sync/docs/design/avx512-md4-md
+card end
+card start
+target: cli/file-sync/docs/design/avx512-vpdpbusd-adler32.run
+place: 2 5
+caption: avx512-vpdpbusd-adler32 (subnet-engine/engine-console/cli/file-sync/docs/design/avx512-vpd
+card end
+card start
+target: cli/file-sync/docs/design/basis-file-io-policy.run
+place: 3 5
+caption: basis-file-io-policy (subnet-engine/engine-console/cli/file-sync/docs/design/basis-file-io
+card end
+card start
+target: cli/file-sync/docs/design/blake2b-256-negotiation.run
+place: 4 5
+caption: blake2b-256-negotiation (subnet-engine/engine-console/cli/file-sync/docs/design/blake2b-25
+card end
+card start
+target: cli/file-sync/docs/design/bpf-3-envguard-gap-remediation.run
+place: 5 5
+caption: bpf-3-envguard-gap-remediation (subnet-engine/engine-console/cli/file-sync/docs/design/bpf
+card end
+card start
+target: cli/file-sync/docs/design/bpf-4-envguard-ci-lint-spec.run
+place: 0 6
+caption: bpf-4-envguard-ci-lint-spec (subnet-engine/engine-console/cli/file-sync/docs/design/bpf-4-
+card end
+card start
+target: cli/file-sync/docs/design/bpf-6-buffer-pool-factory-api.run
+place: 1 6
+caption: bpf-6-buffer-pool-factory-api (subnet-engine/engine-console/cli/file-sync/docs/design/bpf-
+card end
+card start
+target: cli/file-sync/docs/design/bpf-7-buffer-pool-factory-back-compat.run
+place: 2 6
+caption: bpf-7-buffer-pool-factory-back-compat (subnet-engine/engine-console/cli/file-sync/docs/des
+card end
+card start
+target: cli/file-sync/docs/design/bpf-8-buffer-pool-factory-impl.run
+place: 3 6
+caption: bpf-8-buffer-pool-factory-impl (subnet-engine/engine-console/cli/file-sync/docs/design/bpf
+card end
+card start
+target: cli/file-sync/docs/design/bpf-9-envguard-migration.run
+place: 4 6
+caption: bpf-9-envguard-migration (subnet-engine/engine-console/cli/file-sync/docs/design/bpf-9-env
+card end
+card start
+target: cli/file-sync/docs/design/br-3j-f-dashmap-rebench-2026-05-21.run
+place: 5 6
+caption: br-3j-f-dashmap-rebench-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/br-6-sign-off-check-in-2026-05-21.run
+place: 0 7
+caption: br-6-sign-off-check-in-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/buffer-pool-sharding-bench.run
+place: 1 7
+caption: buffer-pool-sharding-bench (subnet-engine/engine-console/cli/file-sync/docs/design/buffer-
+card end
+card start
+target: cli/file-sync/docs/design/buffer-pool-sharding.run
+place: 2 7
+caption: buffer-pool-sharding (subnet-engine/engine-console/cli/file-sync/docs/design/buffer-pool-s
+card end
+card start
+target: cli/file-sync/docs/design/capacity-multiplier-tuning.run
+place: 3 7
+caption: capacity-multiplier-tuning (subnet-engine/engine-console/cli/file-sync/docs/design/capacit
+card end
+card start
+target: cli/file-sync/docs/design/checksum-bandwidth-bench.run
+place: 4 7
+caption: checksum-bandwidth-bench (subnet-engine/engine-console/cli/file-sync/docs/design/checksum-
+card end
+card start
+target: cli/file-sync/docs/design/checksum-issue-closeout.run
+place: 5 7
+caption: checksum-issue-closeout (subnet-engine/engine-console/cli/file-sync/docs/design/checksum-i
+card end
+card start
+target: cli/file-sync/docs/design/checksum-mode-rebench.run
+place: 0 8
+caption: checksum-mode-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/checksum-mod
+card end
+card start
+target: cli/file-sync/docs/design/checksum-wallclock-rebench.run
+place: 1 8
+caption: checksum-wallclock-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/checksu
+card end
+card start
+target: cli/file-sync/docs/design/cli-tunability-flags.run
+place: 2 8
+caption: cli-tunability-flags (subnet-engine/engine-console/cli/file-sync/docs/design/cli-tunabilit
+card end
+card start
+target: cli/file-sync/docs/design/codebase-navigation.run
+place: 3 8
+caption: codebase-navigation (subnet-engine/engine-console/cli/file-sync/docs/design/codebase-navig
+card end
+card start
+target: cli/file-sync/docs/design/concurrent-transfers-async-vs-threaded-bench.run
+place: 4 8
+caption: concurrent-transfers-async-vs-threaded-bench (subnet-engine/engine-console/cli/file-sync/d
+card end
+card start
+target: cli/file-sync/docs/design/csm-3-checksum-syscall-profile-comparison.run
+place: 5 8
+caption: csm-3-checksum-syscall-profile-comparison (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/csm-bench-results.run
+place: 0 9
+caption: csm-bench-results (subnet-engine/engine-console/cli/file-sync/docs/design/csm-bench-result
+card end
+card start
+target: cli/file-sync/docs/design/daemon-async-accept-sync-workers.run
+place: 1 9
+caption: daemon-async-accept-sync-workers (subnet-engine/engine-console/cli/file-sync/docs/design/d
+card end
+card start
+target: cli/file-sync/docs/design/daemon-async-runtime-choice.run
+place: 2 9
+caption: daemon-async-runtime-choice (subnet-engine/engine-console/cli/file-sync/docs/design/daemon
+card end
+card start
+target: cli/file-sync/docs/design/daemon-connection-fsm.run
+place: 3 9
+caption: daemon-connection-fsm (subnet-engine/engine-console/cli/file-sync/docs/design/daemon-conne
+card end
+card start
+target: cli/file-sync/docs/design/daemon-delta-deadlock-fix.run
+place: 4 9
+caption: daemon-delta-deadlock-fix (subnet-engine/engine-console/cli/file-sync/docs/design/daemon-d
+card end
+card start
+target: cli/file-sync/docs/design/daemon-thread-per-conn-bench.run
+place: 5 9
+caption: daemon-thread-per-conn-bench (subnet-engine/engine-console/cli/file-sync/docs/design/daemo
+card end
+card start
+target: cli/file-sync/docs/design/daemon-tokio-async-listener-impl.run
+place: 0 10
+caption: daemon-tokio-async-listener-impl (subnet-engine/engine-console/cli/file-sync/docs/design/d
+card end
+card start
+target: cli/file-sync/docs/design/daemon-tpc-benchmark-plan.run
+place: 1 10
+caption: daemon-tpc-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/design/daemon-t
+card end
+card start
+target: cli/file-sync/docs/design/dashmap-scalability-decision.run
+place: 2 10
+caption: dashmap-scalability-decision (subnet-engine/engine-console/cli/file-sync/docs/design/dashm
+card end
+card start
+target: cli/file-sync/docs/design/dashmap-shard-contention-profile.run
+place: 3 10
+caption: dashmap-shard-contention-profile (subnet-engine/engine-console/cli/file-sync/docs/design/d
+card end
+card start
+target: cli/file-sync/docs/design/dashmap-vs-mutex-100k-delete-bench.run
+place: 4 10
+caption: dashmap-vs-mutex-100k-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/dashmap-vs-mutex-1m-delete-bench.run
+place: 5 10
+caption: dashmap-vs-mutex-1m-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design/d
+card end
+card start
+target: cli/file-sync/docs/design/dasync-2-tokio-async-listener.run
+place: 0 11
+caption: dasync-2-tokio-async-listener (subnet-engine/engine-console/cli/file-sync/docs/design/dasy
+card end
+card start
+target: cli/file-sync/docs/design/ddp-f3-sweep-removal-readiness.run
+place: 1 11
+caption: ddp-f3-sweep-removal-readiness (subnet-engine/engine-console/cli/file-sync/docs/design/ddp
+card end
+card start
+target: cli/file-sync/docs/design/decrementguard-audit.run
+place: 2 11
+caption: decrementguard-audit (subnet-engine/engine-console/cli/file-sync/docs/design/decrementguar
+card end
+card start
+target: cli/file-sync/docs/design/del-1a-upstream-ordering-audit.run
+place: 3 11
+caption: del-1a-upstream-ordering-audit (subnet-engine/engine-console/cli/file-sync/docs/design/del
+card end
+card start
+target: cli/file-sync/docs/design/del-1b-reordering-buffer.run
+place: 4 11
+caption: del-1b-reordering-buffer (subnet-engine/engine-console/cli/file-sync/docs/design/del-1b-re
+card end
+card start
+target: cli/file-sync/docs/design/del-1c-cohort-batching-strategy.run
+place: 5 11
+caption: del-1c-cohort-batching-strategy (subnet-engine/engine-console/cli/file-sync/docs/design/de
+card end
+card start
+target: cli/file-sync/docs/design/del-3a-wire-byte-capture-harness.run
+place: 0 12
+caption: del-3a-wire-byte-capture-harness (subnet-engine/engine-console/cli/file-sync/docs/design/d
+card end
+card start
+target: cli/file-sync/docs/design/del-3b-wire-byte-parity-test.run
+place: 1 12
+caption: del-3b-wire-byte-parity-test (subnet-engine/engine-console/cli/file-sync/docs/design/del-3
+card end
+card start
+target: cli/file-sync/docs/design/del-3c-cohort-ordering-stress-test.run
+place: 2 12
+caption: del-3c-cohort-ordering-stress-test (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/del-4a-100k-file-delete-bench.run
+place: 3 12
+caption: del-4a-100k-file-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design/del-
+card end
+card start
+target: cli/file-sync/docs/design/del-4b-1m-file-delete-bench.run
+place: 4 12
+caption: del-4b-1m-file-delete-bench (subnet-engine/engine-console/cli/file-sync/docs/design/del-4b
+card end
+card start
+target: cli/file-sync/docs/design/del-4c-delete-threshold-decision.run
+place: 5 12
+caption: del-4c-delete-threshold-decision (subnet-engine/engine-console/cli/file-sync/docs/design/d
+card end
+card start
+target: cli/file-sync/docs/design/delete-before-latency-bench.run
+place: 0 13
+caption: delete-before-latency-bench (subnet-engine/engine-console/cli/file-sync/docs/design/delete
+card end
+card start
+target: cli/file-sync/docs/design/delete-before-rebench.run
+place: 1 13
+caption: delete-before-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/delete-befor
+card end
+card start
+target: cli/file-sync/docs/design/delete-cohort-reorder-profile.run
+place: 2 13
+caption: delete-cohort-reorder-profile (subnet-engine/engine-console/cli/file-sync/docs/design/dele
+card end
+card start
+target: cli/file-sync/docs/design/delete-during-strict-order-gate.run
+place: 3 13
+caption: delete-during-strict-order-gate (subnet-engine/engine-console/cli/file-sync/docs/design/de
+card end
+card start
+target: cli/file-sync/docs/design/delete-exclude-parallelism-redesign.run
+place: 4 13
+caption: delete-exclude-parallelism-redesign (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/delete-pass-concurrency-integration.run
+place: 5 13
+caption: delete-pass-concurrency-integration (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/delete-small-dir-fast-path-impl.run
+place: 0 14
+caption: delete-small-dir-fast-path-impl (subnet-engine/engine-console/cli/file-sync/docs/design/de
+card end
+card start
+target: cli/file-sync/docs/design/delete-small-dir-fast-path.run
+place: 1 14
+caption: delete-small-dir-fast-path (subnet-engine/engine-console/cli/file-sync/docs/design/delete-
+card end
+card start
+target: cli/file-sync/docs/design/delta-apply-vs-wire-read-bench.run
+place: 2 14
+caption: delta-apply-vs-wire-read-bench (subnet-engine/engine-console/cli/file-sync/docs/design/del
+card end
+card start
+target: cli/file-sync/docs/design/delta-intra-file-parallel.run
+place: 3 14
+caption: delta-intra-file-parallel (subnet-engine/engine-console/cli/file-sync/docs/design/delta-in
+card end
+card start
+target: cli/file-sync/docs/design/dg-2a-option-b-spec.run
+place: 4 14
+caption: dg-2a-option-b-spec (subnet-engine/engine-console/cli/file-sync/docs/design/dg-2a-option-b
+card end
+card start
+target: cli/file-sync/docs/design/dg-2b-migration-order.run
+place: 5 14
+caption: dg-2b-migration-order (subnet-engine/engine-console/cli/file-sync/docs/design/dg-2b-migrat
+card end
+card start
+target: cli/file-sync/docs/design/dg-2c-atomic-vs-phased-decision.run
+place: 0 15
+caption: dg-2c-atomic-vs-phased-decision (subnet-engine/engine-console/cli/file-sync/docs/design/dg
+card end
+card start
+target: cli/file-sync/docs/design/dg-4-a-spin-yield-removal.run
+place: 1 15
+caption: dg-4-a-spin-yield-removal (subnet-engine/engine-console/cli/file-sync/docs/design/dg-4-a-s
+card end
+card start
+target: cli/file-sync/docs/design/dg-5a-concurrent-finish-file-stress-test.run
+place: 2 15
+caption: dg-5a-concurrent-finish-file-stress-test (subnet-engine/engine-console/cli/file-sync/docs/
+card end
+card start
+target: cli/file-sync/docs/design/dg-5b-ci-stress-test-cell.run
+place: 3 15
+caption: dg-5b-ci-stress-test-cell (subnet-engine/engine-console/cli/file-sync/docs/design/dg-5b-ci
+card end
+card start
+target: cli/file-sync/docs/design/differential-filter-fuzzer.run
+place: 4 15
+caption: differential-filter-fuzzer (subnet-engine/engine-console/cli/file-sync/docs/design/differe
+card end
+card start
+target: cli/file-sync/docs/design/dis-7b-series-close-out.run
+place: 5 15
+caption: dis-7b-series-close-out (subnet-engine/engine-console/cli/file-sync/docs/design/dis-7b-ser
+card end
+card start
+target: cli/file-sync/docs/design/dis-8-b-required-check-wiring.run
+place: 0 16
+caption: dis-8-b-required-check-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/dis-
+card end
+card start
+target: cli/file-sync/docs/design/dmb-a-dashmap-delete-bench-harness.run
+place: 1 16
+caption: dmb-a-dashmap-delete-bench-harness (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/dmb-b-dashmap-thread-sweep.run
+place: 2 16
+caption: dmb-b-dashmap-thread-sweep (subnet-engine/engine-console/cli/file-sync/docs/design/dmb-b-d
+card end
+card start
+target: cli/file-sync/docs/design/dmc-con-4-alternative-data-structures.run
+place: 3 16
+caption: dmc-con-4-alternative-data-structures (subnet-engine/engine-console/cli/file-sync/docs/des
+card end
+card start
+target: cli/file-sync/docs/design/dmc-con-adaptive-sharding.run
+place: 4 16
+caption: dmc-con-adaptive-sharding (subnet-engine/engine-console/cli/file-sync/docs/design/dmc-con-
+card end
+card start
+target: cli/file-sync/docs/design/dpc-2-drain-throughput-bench.run
+place: 5 16
+caption: dpc-2-drain-throughput-bench (subnet-engine/engine-console/cli/file-sync/docs/design/dpc-2
+card end
+card start
+target: cli/file-sync/docs/design/dpc-5-per-worker-drain-impl.run
+place: 0 17
+caption: dpc-5-per-worker-drain-impl (subnet-engine/engine-console/cli/file-sync/docs/design/dpc-5-
+card end
+card start
+target: cli/file-sync/docs/design/drain-parallel-consumer-thread.run
+place: 1 17
+caption: drain-parallel-consumer-thread (subnet-engine/engine-console/cli/file-sync/docs/design/dra
+card end
+card start
+target: cli/file-sync/docs/design/drain-throughput-rebench.run
+place: 2 17
+caption: drain-throughput-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/drain-thr
+card end
+card start
+target: cli/file-sync/docs/design/exit-cleanup-funnel-inventory.run
+place: 3 17
+caption: exit-cleanup-funnel-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/exit
+card end
+card start
+target: cli/file-sync/docs/design/ffb-1-applier-barrier-api.run
+place: 4 17
+caption: ffb-1-applier-barrier-api (subnet-engine/engine-console/cli/file-sync/docs/design/ffb-1-ap
+card end
+card start
+target: cli/file-sync/docs/design/ffb-3-4-pip-2-closure-2026-05-21.run
+place: 5 17
+caption: ffb-3-4-pip-2-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/f
+card end
+card start
+target: cli/file-sync/docs/design/ffb-wa-barrier-file-boundary-verification.run
+place: 0 18
+caption: ffb-wa-barrier-file-boundary-verification (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/ffb-wb-rapid-drain-validation.run
+place: 1 18
+caption: ffb-wb-rapid-drain-validation (subnet-engine/engine-console/cli/file-sync/docs/design/ffb-
+card end
+card start
+target: cli/file-sync/docs/design/ffb-wc-worker-panic-barrier-behavior.run
+place: 2 18
+caption: ffb-wc-worker-panic-barrier-behavior (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/ffb-wd-barrier-overhead-bench.run
+place: 3 18
+caption: ffb-wd-barrier-overhead-bench (subnet-engine/engine-console/cli/file-sync/docs/design/ffb-
+card end
+card start
+target: cli/file-sync/docs/design/ffv-1-upstream-files-from-vanished-audit.run
+place: 4 18
+caption: ffv-1-upstream-files-from-vanished-audit (subnet-engine/engine-console/cli/file-sync/docs/
+card end
+card start
+target: cli/file-sync/docs/design/fil-aud-3-mdf-gap-tests-spec.run
+place: 5 18
+caption: fil-aud-3-mdf-gap-tests-spec (subnet-engine/engine-console/cli/file-sync/docs/design/fil-a
+card end
+card start
+target: cli/file-sync/docs/design/fil-aud-exclude-vs-mdf-matrix.run
+place: 0 19
+caption: fil-aud-exclude-vs-mdf-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/fil-
+card end
+card start
+target: cli/file-sync/docs/design/file-list-repository-pattern.run
+place: 1 19
+caption: file-list-repository-pattern (subnet-engine/engine-console/cli/file-sync/docs/design/file-
+card end
+card start
+target: cli/file-sync/docs/design/filter-perishable.run
+place: 2 19
+caption: filter-perishable (subnet-engine/engine-console/cli/file-sync/docs/design/filter-perishabl
+card end
+card start
+target: cli/file-sync/docs/design/filter-sender-side-directive.run
+place: 3 19
+caption: filter-sender-side-directive (subnet-engine/engine-console/cli/file-sync/docs/design/filte
+card end
+card start
+target: cli/file-sync/docs/design/flist-memory-benchmark-plan.run
+place: 4 19
+caption: flist-memory-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/design/flist-
+card end
+card start
+target: cli/file-sync/docs/design/fsm-invalid-transitions.run
+place: 5 19
+caption: fsm-invalid-transitions (subnet-engine/engine-console/cli/file-sync/docs/design/fsm-invali
+card end
+card start
+target: cli/file-sync/docs/design/fsm-wiring.run
+place: 0 20
+caption: fsm-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/fsm-wiring.md)
+card end
+card start
+target: cli/file-sync/docs/design/fuzz-coverage-matrix.run
+place: 1 20
+caption: fuzz-coverage-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/fuzz-coverage
+card end
+card start
+target: cli/file-sync/docs/design/gcd-1-dispatch-ffi-evaluation.run
+place: 2 20
+caption: gcd-1-dispatch-ffi-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/gcd-
+card end
+card start
+target: cli/file-sync/docs/design/gcd-evaluation.run
+place: 3 20
+caption: gcd-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/gcd-evaluation.md)
+card end
+card start
+target: cli/file-sync/docs/design/hardlink-delete-audit.run
+place: 4 20
+caption: hardlink-delete-audit (subnet-engine/engine-console/cli/file-sync/docs/design/hardlink-del
+card end
+card start
+target: cli/file-sync/docs/design/hardware-priority-order.run
+place: 5 20
+caption: hardware-priority-order (subnet-engine/engine-console/cli/file-sync/docs/design/hardware-p
+card end
+card start
+target: cli/file-sync/docs/design/icv-1-upstream-iconv-audit.run
+place: 0 21
+caption: icv-1-upstream-iconv-audit (subnet-engine/engine-console/cli/file-sync/docs/design/icv-1-u
+card end
+card start
+target: cli/file-sync/docs/design/icv-2-iconv-feature-audit.run
+place: 1 21
+caption: icv-2-iconv-feature-audit (subnet-engine/engine-console/cli/file-sync/docs/design/icv-2-ic
+card end
+card start
+target: cli/file-sync/docs/design/ikv-2-min-kernel-constants-implementation.run
+place: 2 21
+caption: ikv-2-min-kernel-constants-implementation (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/ikv-3-runtime-probe-matrix.run
+place: 3 21
+caption: ikv-3-runtime-probe-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/ikv-3-r
+card end
+card start
+target: cli/file-sync/docs/design/inc-recurse-sender-reenable-audit.run
+place: 4 21
+caption: inc-recurse-sender-reenable-audit (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/init-time-backend-selection.run
+place: 5 21
+caption: init-time-backend-selection (subnet-engine/engine-console/cli/file-sync/docs/design/init-t
+card end
+card start
+target: cli/file-sync/docs/design/intra-file-parallel-rolling-hash.run
+place: 0 22
+caption: intra-file-parallel-rolling-hash (subnet-engine/engine-console/cli/file-sync/docs/design/i
+card end
+card start
+target: cli/file-sync/docs/design/intra-file-parallelism.run
+place: 1 22
+caption: intra-file-parallelism (subnet-engine/engine-console/cli/file-sync/docs/design/intra-file-
+card end
+card start
+target: cli/file-sync/docs/design/io-acceleration-parity-matrix.run
+place: 2 22
+caption: io-acceleration-parity-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/io-a
+card end
+card start
+target: cli/file-sync/docs/design/io-strategy-trait.run
+place: 3 22
+caption: io-strategy-trait (subnet-engine/engine-console/cli/file-sync/docs/design/io-strategy-trai
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-adaptive-buffer-pool.run
+place: 4 22
+caption: io-uring-adaptive-buffer-pool (subnet-engine/engine-console/cli/file-sync/docs/design/io-u
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-bgid-namespace.run
+place: 5 22
+caption: io-uring-bgid-namespace (subnet-engine/engine-console/cli/file-sync/docs/design/io-uring-b
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-rayon-composition.run
+place: 0 23
+caption: io-uring-rayon-composition (subnet-engine/engine-console/cli/file-sync/docs/design/io-urin
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-ring-pool.run
+place: 1 23
+caption: io-uring-ring-pool (subnet-engine/engine-console/cli/file-sync/docs/design/io-uring-ring-p
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-shared-ring-audit.run
+place: 2 23
+caption: io-uring-shared-ring-audit (subnet-engine/engine-console/cli/file-sync/docs/design/io-urin
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-shared-ring-bench.run
+place: 3 23
+caption: io-uring-shared-ring-bench (subnet-engine/engine-console/cli/file-sync/docs/design/io-urin
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-submission-modes-bench-plan.run
+place: 4 23
+caption: io-uring-submission-modes-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/io-uring-submission-modes-bench.run
+place: 5 23
+caption: io-uring-submission-modes-bench (subnet-engine/engine-console/cli/file-sync/docs/design/io
+card end
+card start
+target: cli/file-sync/docs/design/iobuf-perform-io-poll-loop.run
+place: 0 24
+caption: iobuf-perform-io-poll-loop (subnet-engine/engine-console/cli/file-sync/docs/design/iobuf-p
+card end
+card start
+target: cli/file-sync/docs/design/iobuf-perform-io.run
+place: 1 24
+caption: iobuf-perform-io (subnet-engine/engine-console/cli/file-sync/docs/design/iobuf-perform-io.
+card end
+card start
+target: cli/file-sync/docs/design/iocp-async-file-reader.run
+place: 2 24
+caption: iocp-async-file-reader (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-async-
+card end
+card start
+target: cli/file-sync/docs/design/iocp-ci-matrix-entry.run
+place: 3 24
+caption: iocp-ci-matrix-entry (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-ci-matri
+card end
+card start
+target: cli/file-sync/docs/design/iocp-disk-full-tests.run
+place: 4 24
+caption: iocp-disk-full-tests (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-disk-ful
+card end
+card start
+target: cli/file-sync/docs/design/iocp-partial-write-tests.run
+place: 5 24
+caption: iocp-partial-write-tests (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-part
+card end
+card start
+target: cli/file-sync/docs/design/iocp-pipeline-audit.run
+place: 0 25
+caption: iocp-pipeline-audit (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-pipeline-
+card end
+card start
+target: cli/file-sync/docs/design/iocp-stress-test.run
+place: 1 25
+caption: iocp-stress-test (subnet-engine/engine-console/cli/file-sync/docs/design/iocp-stress-test.
+card end
+card start
+target: cli/file-sync/docs/design/iocp-transfer-pipeline-wiring.run
+place: 2 25
+caption: iocp-transfer-pipeline-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/iocp
+card end
+card start
+target: cli/file-sync/docs/design/iouring-async-cancel.run
+place: 3 25
+caption: iouring-async-cancel (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-async
+card end
+card start
+target: cli/file-sync/docs/design/iouring-async-coexistence-impl.run
+place: 4 25
+caption: iouring-async-coexistence-impl (subnet-engine/engine-console/cli/file-sync/docs/design/iou
+card end
+card start
+target: cli/file-sync/docs/design/iouring-async-dispatch.run
+place: 5 25
+caption: iouring-async-dispatch (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-asy
+card end
+card start
+target: cli/file-sync/docs/design/iouring-bench-high-iops-workloads.run
+place: 0 26
+caption: iouring-bench-high-iops-workloads (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/iouring-benefit-model.run
+place: 1 26
+caption: iouring-benefit-model (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-bene
+card end
+card start
+target: cli/file-sync/docs/design/iouring-borrowed-slice-consumer.run
+place: 2 26
+caption: iouring-borrowed-slice-consumer (subnet-engine/engine-console/cli/file-sync/docs/design/io
+card end
+card start
+target: cli/file-sync/docs/design/iouring-buffer-pool-tunable.run
+place: 3 26
+caption: iouring-buffer-pool-tunable (subnet-engine/engine-console/cli/file-sync/docs/design/iourin
+card end
+card start
+target: cli/file-sync/docs/design/iouring-daemon-tcp.run
+place: 4 26
+caption: iouring-daemon-tcp (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-daemon-
+card end
+card start
+target: cli/file-sync/docs/design/iouring-default-threshold-decision.run
+place: 5 26
+caption: iouring-default-threshold-decision (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/iouring-multi-gb-bench-design.run
+place: 0 27
+caption: iouring-multi-gb-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/iour
+card end
+card start
+target: cli/file-sync/docs/design/iouring-payoff-documentation.run
+place: 1 27
+caption: iouring-payoff-documentation (subnet-engine/engine-console/cli/file-sync/docs/design/iouri
+card end
+card start
+target: cli/file-sync/docs/design/iouring-per-thread-rings.run
+place: 2 27
+caption: iouring-per-thread-rings (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-p
+card end
+card start
+target: cli/file-sync/docs/design/iouring-rayon-submission.run
+place: 3 27
+caption: iouring-rayon-submission (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-r
+card end
+card start
+target: cli/file-sync/docs/design/iouring-receive-data-path.run
+place: 4 27
+caption: iouring-receive-data-path (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-
+card end
+card start
+target: cli/file-sync/docs/design/iouring-registered-buffer-adaptive-sizing.run
+place: 5 27
+caption: iouring-registered-buffer-adaptive-sizing (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/iouring-send-data-path.run
+place: 0 28
+caption: iouring-send-data-path (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-sen
+card end
+card start
+target: cli/file-sync/docs/design/iouring-send-zc.run
+place: 1 28
+caption: iouring-send-zc (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-send-zc.md
+card end
+card start
+target: cli/file-sync/docs/design/iouring-session-ring-pool-impl.run
+place: 2 28
+caption: iouring-session-ring-pool-impl (subnet-engine/engine-console/cli/file-sync/docs/design/iou
+card end
+card start
+target: cli/file-sync/docs/design/iouring-session-ring-pool.run
+place: 3 28
+caption: iouring-session-ring-pool (subnet-engine/engine-console/cli/file-sync/docs/design/iouring-
+card end
+card start
+target: cli/file-sync/docs/design/iouring-socket-daemon-tcp-readiness.run
+place: 4 28
+caption: iouring-socket-daemon-tcp-readiness (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/isi-a-sender-inc-recurse-call-graph.run
+place: 5 28
+caption: isi-a-sender-inc-recurse-call-graph (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/isi-f-1-sender-inc-recurse-failure-modes.run
+place: 0 29
+caption: isi-f-1-sender-inc-recurse-failure-modes (subnet-engine/engine-console/cli/file-sync/docs/
+card end
+card start
+target: cli/file-sync/docs/design/isi-f2-failure-injection-tests.run
+place: 1 29
+caption: isi-f2-failure-injection-tests (subnet-engine/engine-console/cli/file-sync/docs/design/isi
+card end
+card start
+target: cli/file-sync/docs/design/isi-f3-io-error-receiver-propagation.run
+place: 2 29
+caption: isi-f3-io-error-receiver-propagation (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/isi-h-bake-window-criteria.run
+place: 3 29
+caption: isi-h-bake-window-criteria (subnet-engine/engine-console/cli/file-sync/docs/design/isi-h-b
+card end
+card start
+target: cli/file-sync/docs/design/isi-h-flip-implementation.run
+place: 4 29
+caption: isi-h-flip-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/isi-h-fl
+card end
+card start
+target: cli/file-sync/docs/design/isi-h1-sender-inc-recurse-flip.run
+place: 5 29
+caption: isi-h1-sender-inc-recurse-flip (subnet-engine/engine-console/cli/file-sync/docs/design/isi
+card end
+card start
+target: cli/file-sync/docs/design/isi-h2-capability-golden-tests-update.run
+place: 0 30
+caption: isi-h2-capability-golden-tests-update (subnet-engine/engine-console/cli/file-sync/docs/des
+card end
+card start
+target: cli/file-sync/docs/design/iubp-buffer-ring-audit.run
+place: 1 30
+caption: iubp-buffer-ring-audit (subnet-engine/engine-console/cli/file-sync/docs/design/iubp-buffer
+card end
+card start
+target: cli/file-sync/docs/design/iur-2-per-thread-rings.run
+place: 2 30
+caption: iur-2-per-thread-rings (subnet-engine/engine-console/cli/file-sync/docs/design/iur-2-per-t
+card end
+card start
+target: cli/file-sync/docs/design/iur-3f-shared-rings-decision.run
+place: 3 30
+caption: iur-3f-shared-rings-decision (subnet-engine/engine-console/cli/file-sync/docs/design/iur-3
+card end
+card start
+target: cli/file-sync/docs/design/iur-3g-zerocopysender-migration-deferred.run
+place: 4 30
+caption: iur-3g-zerocopysender-migration-deferred (subnet-engine/engine-console/cli/file-sync/docs/
+card end
+card start
+target: cli/file-sync/docs/design/iur-4a-100k-submission-stress-harness.run
+place: 5 30
+caption: iur-4a-100k-submission-stress-harness (subnet-engine/engine-console/cli/file-sync/docs/des
+card end
+card start
+target: cli/file-sync/docs/design/ius-3-send-zc-bench-design-2026-05-21.run
+place: 0 31
+caption: ius-3-send-zc-bench-design-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/des
+card end
+card start
+target: cli/file-sync/docs/design/ius-4-decision-2026-05-22.run
+place: 1 31
+caption: ius-4-decision-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/design/ius-4-de
+card end
+card start
+target: cli/file-sync/docs/design/ius-4-decision-framing-2026-05-21.run
+place: 2 31
+caption: ius-4-decision-framing-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/ius-7a-trait-surface.run
+place: 3 31
+caption: ius-7a-trait-surface (subnet-engine/engine-console/cli/file-sync/docs/design/ius-7a-trait-
+card end
+card start
+target: cli/file-sync/docs/design/ius-7b-zero-cost-guarantee.run
+place: 4 31
+caption: ius-7b-zero-cost-guarantee (subnet-engine/engine-console/cli/file-sync/docs/design/ius-7b-
+card end
+card start
+target: cli/file-sync/docs/design/ius-8a-io-uring-backend-trait.run
+place: 5 31
+caption: ius-8a-io-uring-backend-trait (subnet-engine/engine-console/cli/file-sync/docs/design/ius-
+card end
+card start
+target: cli/file-sync/docs/design/ius-8b1-linux-iouring-backend-impl.run
+place: 0 32
+caption: ius-8b1-linux-iouring-backend-impl (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/ius-8b2-caller-migration-to-trait.run
+place: 1 32
+caption: ius-8b2-caller-migration-to-trait (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/ius-8b3-trait-migration-perf-bench.run
+place: 2 32
+caption: ius-8b3-trait-migration-perf-bench (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/ius-8c1-non-linux-iouring-stub.run
+place: 3 32
+caption: ius-8c1-non-linux-iouring-stub (subnet-engine/engine-console/cli/file-sync/docs/design/ius
+card end
+card start
+target: cli/file-sync/docs/design/ius-8c2-stub-deletion.run
+place: 4 32
+caption: ius-8c2-stub-deletion (subnet-engine/engine-console/cli/file-sync/docs/design/ius-8c2-stub
+card end
+card start
+target: cli/file-sync/docs/design/ius-8c3-memory-note-update.run
+place: 5 32
+caption: ius-8c3-memory-note-update (subnet-engine/engine-console/cli/file-sync/docs/design/ius-8c3
+card end
+card start
+target: cli/file-sync/docs/design/kq-capability-audit.run
+place: 0 33
+caption: kq-capability-audit (subnet-engine/engine-console/cli/file-sync/docs/design/kq-capability-
+card end
+card start
+target: cli/file-sync/docs/design/kqueue-async-file-writer.run
+place: 1 33
+caption: kqueue-async-file-writer (subnet-engine/engine-console/cli/file-sync/docs/design/kqueue-as
+card end
+card start
+target: cli/file-sync/docs/design/kqueue-pipeline-audit.run
+place: 2 33
+caption: kqueue-pipeline-audit (subnet-engine/engine-console/cli/file-sync/docs/design/kqueue-pipel
+card end
+card start
+target: cli/file-sync/docs/design/lazy-sender-inc-recurse.run
+place: 3 33
+caption: lazy-sender-inc-recurse (subnet-engine/engine-console/cli/file-sync/docs/design/lazy-sende
+card end
+card start
+target: cli/file-sync/docs/design/lockfree-mpsc-drain-design.run
+place: 4 33
+caption: lockfree-mpsc-drain-design (subnet-engine/engine-console/cli/file-sync/docs/design/lockfre
+card end
+card start
+target: cli/file-sync/docs/design/logcode-funnel.run
+place: 5 33
+caption: logcode-funnel (subnet-engine/engine-console/cli/file-sync/docs/design/logcode-funnel.md)
+card end
+card start
+target: cli/file-sync/docs/design/lsm-cap-required-capabilities.run
+place: 0 34
+caption: lsm-cap-required-capabilities (subnet-engine/engine-console/cli/file-sync/docs/design/lsm-
+card end
+card start
+target: cli/file-sync/docs/design/lsm-seccomp-allowlist.run
+place: 1 34
+caption: lsm-seccomp-allowlist (subnet-engine/engine-console/cli/file-sync/docs/design/lsm-seccomp-
+card end
+card start
+target: cli/file-sync/docs/design/macos-fnocache-writev-fallback.run
+place: 2 34
+caption: macos-fnocache-writev-fallback (subnet-engine/engine-console/cli/file-sync/docs/design/mac
+card end
+card start
+target: cli/file-sync/docs/design/macos-gcd-evaluation.run
+place: 3 34
+caption: macos-gcd-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/macos-gcd-eva
+card end
+card start
+target: cli/file-sync/docs/design/macos-kqueue-fast-io.run
+place: 4 34
+caption: macos-kqueue-fast-io (subnet-engine/engine-console/cli/file-sync/docs/design/macos-kqueue-
+card end
+card start
+target: cli/file-sync/docs/design/mdf-2-modifier-test-matrix.run
+place: 5 34
+caption: mdf-2-modifier-test-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/mdf-2-m
+card end
+card start
+target: cli/file-sync/docs/design/mdf-3-nested-merge-depth-test.run
+place: 0 35
+caption: mdf-3-nested-merge-depth-test (subnet-engine/engine-console/cli/file-sync/docs/design/mdf-
+card end
+card start
+target: cli/file-sync/docs/design/mdf-4-anchor-inside-merged-rule-test.run
+place: 1 35
+caption: mdf-4-anchor-inside-merged-rule-test (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/mdf-5-per-directory-rule-scope-test.run
+place: 2 35
+caption: mdf-5-per-directory-rule-scope-test (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/mdf-6-rsync-filter-discovery-edge-cases.run
+place: 3 35
+caption: mdf-6-rsync-filter-discovery-edge-cases (subnet-engine/engine-console/cli/file-sync/docs/d
+card end
+card start
+target: cli/file-sync/docs/design/mdf-8-filter-diff-harness.run
+place: 4 35
+caption: mdf-8-filter-diff-harness (subnet-engine/engine-console/cli/file-sync/docs/design/mdf-8-fi
+card end
+card start
+target: cli/file-sync/docs/design/med-match-exec-limitation.run
+place: 5 35
+caption: med-match-exec-limitation (subnet-engine/engine-console/cli/file-sync/docs/design/med-matc
+card end
+card start
+target: cli/file-sync/docs/design/mif-7-wan-latency-bench-design.run
+place: 0 36
+caption: mif-7-wan-latency-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/mif
+card end
+card start
+target: cli/file-sync/docs/design/mif-frame-coalescing.run
+place: 1 36
+caption: mif-frame-coalescing (subnet-engine/engine-console/cli/file-sync/docs/design/mif-frame-coa
+card end
+card start
+target: cli/file-sync/docs/design/mmap-vs-sqpoll-conflict-resolution.run
+place: 2 36
+caption: mmap-vs-sqpoll-conflict-resolution (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/mmap-vs-sqpoll-decision.run
+place: 3 36
+caption: mmap-vs-sqpoll-decision (subnet-engine/engine-console/cli/file-sync/docs/design/mmap-vs-sq
+card end
+card start
+target: cli/file-sync/docs/design/multi-file-delta-apply-pipeline.run
+place: 4 36
+caption: multi-file-delta-apply-pipeline (subnet-engine/engine-console/cli/file-sync/docs/design/mu
+card end
+card start
+target: cli/file-sync/docs/design/multi-file-delta-pipeline-sender.run
+place: 5 36
+caption: multi-file-delta-pipeline-sender (subnet-engine/engine-console/cli/file-sync/docs/design/m
+card end
+card start
+target: cli/file-sync/docs/design/multi-producer-workqueue.run
+place: 0 37
+caption: multi-producer-workqueue (subnet-engine/engine-console/cli/file-sync/docs/design/multi-pro
+card end
+card start
+target: cli/file-sync/docs/design/net-nsl-2-implementation-design.run
+place: 1 37
+caption: net-nsl-2-implementation-design (subnet-engine/engine-console/cli/file-sync/docs/design/ne
+card end
+card start
+target: cli/file-sync/docs/design/net-nsl-3-bench-design.run
+place: 2 37
+caption: net-nsl-3-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/net-nsl-3-b
+card end
+card start
+target: cli/file-sync/docs/design/net-nsl-audit.run
+place: 3 37
+caption: net-nsl-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-nsl-audit.md)
+card end
+card start
+target: cli/file-sync/docs/design/net-rio-4-bench-design.run
+place: 4 37
+caption: net-rio-4-bench-design (subnet-engine/engine-console/cli/file-sync/docs/design/net-rio-4-b
+card end
+card start
+target: cli/file-sync/docs/design/net-rio-windows-audit.run
+place: 5 37
+caption: net-rio-windows-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-rio-wind
+card end
+card start
+target: cli/file-sync/docs/design/net-sf-1-macos-audit.run
+place: 0 38
+caption: net-sf-1-macos-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-sf-1-maco
+card end
+card start
+target: cli/file-sync/docs/design/net-sf-macos-audit.run
+place: 1 38
+caption: net-sf-macos-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-sf-macos-au
+card end
+card start
+target: cli/file-sync/docs/design/net-tfo-2-daemon-listener-design.run
+place: 2 38
+caption: net-tfo-2-daemon-listener-design (subnet-engine/engine-console/cli/file-sync/docs/design/n
+card end
+card start
+target: cli/file-sync/docs/design/net-tfo-availability-audit.run
+place: 3 38
+caption: net-tfo-availability-audit (subnet-engine/engine-console/cli/file-sync/docs/design/net-tfo
+card end
+card start
+target: cli/file-sync/docs/design/nxt-1-nextest-harness.run
+place: 4 38
+caption: nxt-1-nextest-harness (subnet-engine/engine-console/cli/file-sync/docs/design/nxt-1-nextes
+card end
+card start
+target: cli/file-sync/docs/design/parallel-delta-stripe-invariance-contract.run
+place: 5 38
+caption: parallel-delta-stripe-invariance-contract (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/parallel-deterministic-delete.run
+place: 0 39
+caption: parallel-deterministic-delete (subnet-engine/engine-console/cli/file-sync/docs/design/para
+card end
+card start
+target: cli/file-sync/docs/design/parallel-receive-delta-application.run
+place: 1 39
+caption: parallel-receive-delta-application (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/parallel-receive-delta-bake-prerequisites.run
+place: 2 39
+caption: parallel-receive-delta-bake-prerequisites (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/parallel-receive-delta-bench-outcome-template.run
+place: 3 39
+caption: parallel-receive-delta-bench-outcome-template (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/docs/design/parallel-receive-delta-bench-tuning.run
+place: 4 39
+caption: parallel-receive-delta-bench-tuning (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/parallel-receive-delta-bench.run
+place: 5 39
+caption: parallel-receive-delta-bench (subnet-engine/engine-console/cli/file-sync/docs/design/paral
+card end
+card start
+target: cli/file-sync/docs/design/parallel-receive-delta-default-on.run
+place: 0 40
+caption: parallel-receive-delta-default-on (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/parallel-receive-delta-tuning.run
+place: 1 40
+caption: parallel-receive-delta-tuning (subnet-engine/engine-console/cli/file-sync/docs/design/para
+card end
+card start
+target: cli/file-sync/docs/design/parallel-source-enumeration-eval.run
+place: 2 40
+caption: parallel-source-enumeration-eval (subnet-engine/engine-console/cli/file-sync/docs/design/p
+card end
+card start
+target: cli/file-sync/docs/design/parallel-source-enumeration.run
+place: 3 40
+caption: parallel-source-enumeration (subnet-engine/engine-console/cli/file-sync/docs/design/parall
+card end
+card start
+target: cli/file-sync/docs/design/parallel-stat-nfs-fuse-eval.run
+place: 4 40
+caption: parallel-stat-nfs-fuse-eval (subnet-engine/engine-console/cli/file-sync/docs/design/parall
+card end
+card start
+target: cli/file-sync/docs/design/path-confinement-resolver-api.run
+place: 5 40
+caption: path-confinement-resolver-api (subnet-engine/engine-console/cli/file-sync/docs/design/path
+card end
+card start
+target: cli/file-sync/docs/design/pattern-usage-catalog.run
+place: 0 41
+caption: pattern-usage-catalog (subnet-engine/engine-console/cli/file-sync/docs/design/pattern-usag
+card end
+card start
+target: cli/file-sync/docs/design/per-op-adaptive-thresholds.run
+place: 1 41
+caption: per-op-adaptive-thresholds (subnet-engine/engine-console/cli/file-sync/docs/design/per-op-
+card end
+card start
+target: cli/file-sync/docs/design/per-thread-buffer-pools.run
+place: 2 41
+caption: per-thread-buffer-pools (subnet-engine/engine-console/cli/file-sync/docs/design/per-thread
+card end
+card start
+target: cli/file-sync/docs/design/per-thread-buffer-slab.run
+place: 3 41
+caption: per-thread-buffer-slab (subnet-engine/engine-console/cli/file-sync/docs/design/per-thread-
+card end
+card start
+target: cli/file-sync/docs/design/per-thread-ring-bench-decision.run
+place: 4 41
+caption: per-thread-ring-bench-decision (subnet-engine/engine-console/cli/file-sync/docs/design/per
+card end
+card start
+target: cli/file-sync/docs/design/per-thread-ring-stress-outcome.run
+place: 5 41
+caption: per-thread-ring-stress-outcome (subnet-engine/engine-console/cli/file-sync/docs/design/per
+card end
+card start
+target: cli/file-sync/docs/design/per-worker-drain-channels.run
+place: 0 42
+caption: per-worker-drain-channels (subnet-engine/engine-console/cli/file-sync/docs/design/per-work
+card end
+card start
+target: cli/file-sync/docs/design/per-worker-drain-decision.run
+place: 1 42
+caption: per-worker-drain-decision (subnet-engine/engine-console/cli/file-sync/docs/design/per-work
+card end
+card start
+target: cli/file-sync/docs/design/perform-io-convergence.run
+place: 2 42
+caption: perform-io-convergence (subnet-engine/engine-console/cli/file-sync/docs/design/perform-io-
+card end
+card start
+target: cli/file-sync/docs/design/performance-governance-model.run
+place: 3 42
+caption: performance-governance-model (subnet-engine/engine-console/cli/file-sync/docs/design/perfo
+card end
+card start
+target: cli/file-sync/docs/design/pg2-1-upstream-progress2-audit.run
+place: 4 42
+caption: pg2-1-upstream-progress2-audit (subnet-engine/engine-console/cli/file-sync/docs/design/pg2
+card end
+card start
+target: cli/file-sync/docs/design/pip-10a-parallel-interop-matrix.run
+place: 5 42
+caption: pip-10a-parallel-interop-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/pi
+card end
+card start
+target: cli/file-sync/docs/design/pip-10b-adversarial-chunk-ordering-stress.run
+place: 0 43
+caption: pip-10b-adversarial-chunk-ordering-stress (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/pip-10c-mixed-size-correctness-test.run
+place: 1 43
+caption: pip-10c-mixed-size-correctness-test (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/pip-10d-parallel-rss-overhead.run
+place: 2 43
+caption: pip-10d-parallel-rss-overhead (subnet-engine/engine-console/cli/file-sync/docs/design/pip-
+card end
+card start
+target: cli/file-sync/docs/design/pip-10e-error-path-validation.run
+place: 3 43
+caption: pip-10e-error-path-validation (subnet-engine/engine-console/cli/file-sync/docs/design/pip-
+card end
+card start
+target: cli/file-sync/docs/design/pip-4-closure-2026-05-21.run
+place: 4 43
+caption: pip-4-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/pip-4-clo
+card end
+card start
+target: cli/file-sync/docs/design/pip-6-end-to-end-parallel-vs-sequential-bench-2026-05-21.run
+place: 5 43
+caption: pip-6-end-to-end-parallel-vs-sequential-bench-2026-05-21 (subnet-engine/engine-console/cli
+card end
+card start
+target: cli/file-sync/docs/design/pip-7-lessons-learned.run
+place: 0 44
+caption: pip-7-lessons-learned (subnet-engine/engine-console/cli/file-sync/docs/design/pip-7-lesson
+card end
+card start
+target: cli/file-sync/docs/design/pip-7-parallel-receive-delta-receiver-corruption-2026-05-22.run
+place: 1 44
+caption: pip-7-parallel-receive-delta-receiver-corruption-2026-05-22 (subnet-engine/engine-console/
+card end
+card start
+target: cli/file-sync/docs/design/pip-9-b-3-parallel-arm-feed-loop.run
+place: 2 44
+caption: pip-9-b-3-parallel-arm-feed-loop (subnet-engine/engine-console/cli/file-sync/docs/design/p
+card end
+card start
+target: cli/file-sync/docs/design/pip-9-f-1-bake-criterion.run
+place: 3 44
+caption: pip-9-f-1-bake-criterion (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9-f-1
+card end
+card start
+target: cli/file-sync/docs/design/pip-9-parallel-receive-delta-wire-up-2026-05-22.run
+place: 4 44
+caption: pip-9-parallel-receive-delta-wire-up-2026-05-22 (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/docs/design/pip-9-parallel-receive-wireup.run
+place: 5 44
+caption: pip-9-parallel-receive-wireup (subnet-engine/engine-console/cli/file-sync/docs/design/pip-
+card end
+card start
+target: cli/file-sync/docs/design/pip-9b-call-shape-audit.run
+place: 0 45
+caption: pip-9b-call-shape-audit (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9b-cal
+card end
+card start
+target: cli/file-sync/docs/design/pip-9b2-cfg-dispatch-sketch.run
+place: 1 45
+caption: pip-9b2-cfg-dispatch-sketch (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9b
+card end
+card start
+target: cli/file-sync/docs/design/pip-9g-bench-close-out.run
+place: 2 45
+caption: pip-9g-bench-close-out (subnet-engine/engine-console/cli/file-sync/docs/design/pip-9g-benc
+card end
+card start
+target: cli/file-sync/docs/design/pip-9h-worker-pool-tuning-close-out.run
+place: 3 45
+caption: pip-9h-worker-pool-tuning-close-out (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/pip-9hb-worker-pool-knobs-impl.run
+place: 4 45
+caption: pip-9hb-worker-pool-knobs-impl (subnet-engine/engine-console/cli/file-sync/docs/design/pip
+card end
+card start
+target: cli/file-sync/docs/design/pir-1-upstream-partial-interrupt-audit.run
+place: 5 45
+caption: pir-1-upstream-partial-interrupt-audit (subnet-engine/engine-console/cli/file-sync/docs/de
+card end
+card start
+target: cli/file-sync/docs/design/pir-4b-5b-receiver-cleanup-audit.run
+place: 0 46
+caption: pir-4b-5b-receiver-cleanup-audit (subnet-engine/engine-console/cli/file-sync/docs/design/p
+card end
+card start
+target: cli/file-sync/docs/design/platform-backend-unify.run
+place: 1 46
+caption: platform-backend-unify (subnet-engine/engine-console/cli/file-sync/docs/design/platform-ba
+card end
+card start
+target: cli/file-sync/docs/design/platform-tiers.run
+place: 2 46
+caption: platform-tiers (subnet-engine/engine-console/cli/file-sync/docs/design/platform-tiers.md)
+card end
+card start
+target: cli/file-sync/docs/design/protocol-capture-replay-harness.run
+place: 3 46
+caption: protocol-capture-replay-harness (subnet-engine/engine-console/cli/file-sync/docs/design/pr
+card end
+card start
+target: cli/file-sync/docs/design/protocol-fsm-reference.run
+place: 4 46
+caption: protocol-fsm-reference (subnet-engine/engine-console/cli/file-sync/docs/design/protocol-fs
+card end
+card start
+target: cli/file-sync/docs/design/protocol-fuzzing-harness.run
+place: 5 46
+caption: protocol-fuzzing-harness (subnet-engine/engine-console/cli/file-sync/docs/design/protocol-
+card end
+card start
+target: cli/file-sync/docs/design/protocol-wire-format.run
+place: 0 47
+caption: protocol-wire-format (subnet-engine/engine-console/cli/file-sync/docs/design/protocol-wire
+card end
+card start
+target: cli/file-sync/docs/design/quic-security-model.run
+place: 1 47
+caption: quic-security-model (subnet-engine/engine-console/cli/file-sync/docs/design/quic-security-
+card end
+card start
+target: cli/file-sync/docs/design/quic-transport-concurrency-model.run
+place: 2 47
+caption: quic-transport-concurrency-model (subnet-engine/engine-console/cli/file-sync/docs/design/q
+card end
+card start
+target: cli/file-sync/docs/design/quic-transport-integration.run
+place: 3 47
+caption: quic-transport-integration (subnet-engine/engine-console/cli/file-sync/docs/design/quic-tr
+card end
+card start
+target: cli/file-sync/docs/design/quic-transport-policy.run
+place: 4 47
+caption: quic-transport-policy (subnet-engine/engine-console/cli/file-sync/docs/design/quic-transpo
+card end
+card start
+target: cli/file-sync/docs/design/receiver-inc-recurse-conversion.run
+place: 5 47
+caption: receiver-inc-recurse-conversion (subnet-engine/engine-console/cli/file-sync/docs/design/re
+card end
+card start
+target: cli/file-sync/docs/design/receiver-tail-confinement-fail-open.run
+place: 0 48
+caption: receiver-tail-confinement-fail-open (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/receiver-tokio-implementation.run
+place: 1 48
+caption: receiver-tokio-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/rece
+card end
+card start
+target: cli/file-sync/docs/design/receiver-tokio-prototype.run
+place: 2 48
+caption: receiver-tokio-prototype (subnet-engine/engine-console/cli/file-sync/docs/design/receiver-
+card end
+card start
+target: cli/file-sync/docs/design/reflink-1-local-copy-dispatch-audit.run
+place: 3 48
+caption: reflink-1-local-copy-dispatch-audit (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/reflink-2-cow-detection-survey.run
+place: 4 48
+caption: reflink-2-cow-detection-survey (subnet-engine/engine-console/cli/file-sync/docs/design/ref
+card end
+card start
+target: cli/file-sync/docs/design/reflink-9-engine-dispatch-design.run
+place: 5 48
+caption: reflink-9-engine-dispatch-design (subnet-engine/engine-console/cli/file-sync/docs/design/r
+card end
+card start
+target: cli/file-sync/docs/design/reflink-acceleration.run
+place: 0 49
+caption: reflink-acceleration (subnet-engine/engine-console/cli/file-sync/docs/design/reflink-accel
+card end
+card start
+target: cli/file-sync/docs/design/reorderbuffer-metrics-and-bypass.run
+place: 1 49
+caption: reorderbuffer-metrics-and-bypass (subnet-engine/engine-console/cli/file-sync/docs/design/r
+card end
+card start
+target: cli/file-sync/docs/design/rjn-3-4-fanout-deferred-2026-05-21.run
+place: 2 49
+caption: rjn-3-4-fanout-deferred-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/rjn-4-closure-2026-05-21.run
+place: 3 49
+caption: rjn-4-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/rjn-4-clo
+card end
+card start
+target: cli/file-sync/docs/design/rob-7-adaptive-reorder-ring.run
+place: 4 49
+caption: rob-7-adaptive-reorder-ring (subnet-engine/engine-console/cli/file-sync/docs/design/rob-7-
+card end
+card start
+target: cli/file-sync/docs/design/rp28-a-pre30-code-paths-inventory.run
+place: 5 49
+caption: rp28-a-pre30-code-paths-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/rp28-c-a-rsync-2-6-9-push-fixtures.run
+place: 0 50
+caption: rp28-c-a-rsync-2-6-9-push-fixtures (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/rp28-cb-push-interop-wiring.run
+place: 1 50
+caption: rp28-cb-push-interop-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/rp28-c
+card end
+card start
+target: cli/file-sync/docs/design/rp28-e-1-daemon-2-6-9-client-harness.run
+place: 2 50
+caption: rp28-e-1-daemon-2-6-9-client-harness (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/rp28-f-1-client-2-6-9-daemon-harness.run
+place: 3 50
+caption: rp28-f-1-client-2-6-9-daemon-harness (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/rp28-k-1-protocol-drop-vs-keep-decision.run
+place: 4 50
+caption: rp28-k-1-protocol-drop-vs-keep-decision (subnet-engine/engine-console/cli/file-sync/docs/d
+card end
+card start
+target: cli/file-sync/docs/design/rp28-k-2-execution-record.run
+place: 5 50
+caption: rp28-k-2-execution-record (subnet-engine/engine-console/cli/file-sync/docs/design/rp28-k-2
+card end
+card start
+target: cli/file-sync/docs/design/rss-12a-ci-rss-regression-workflow.run
+place: 0 51
+caption: rss-12a-ci-rss-regression-workflow (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/rss-12b-ci-rss-required-check.run
+place: 1 51
+caption: rss-12b-ci-rss-required-check (subnet-engine/engine-console/cli/file-sync/docs/design/rss-
+card end
+card start
+target: cli/file-sync/docs/design/rss-12c-rss-alert-notification-config.run
+place: 2 51
+caption: rss-12c-rss-alert-notification-config (subnet-engine/engine-console/cli/file-sync/docs/des
+card end
+card start
+target: cli/file-sync/docs/design/rss-4-arena-allocator-eval.run
+place: 3 51
+caption: rss-4-arena-allocator-eval (subnet-engine/engine-console/cli/file-sync/docs/design/rss-4-a
+card end
+card start
+target: cli/file-sync/docs/design/rss-flist-segmentation.run
+place: 4 51
+caption: rss-flist-segmentation (subnet-engine/engine-console/cli/file-sync/docs/design/rss-flist-s
+card end
+card start
+target: cli/file-sync/docs/design/russh-11-async-native-impl.run
+place: 5 51
+caption: russh-11-async-native-impl (subnet-engine/engine-console/cli/file-sync/docs/design/russh-1
+card end
+card start
+target: cli/file-sync/docs/design/russh-async-native-back-compat-shim.run
+place: 0 52
+caption: russh-async-native-back-compat-shim (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/russh-async-native-migration-plan.run
+place: 1 52
+caption: russh-async-native-migration-plan (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/russh-async-native-path.run
+place: 2 52
+caption: russh-async-native-path (subnet-engine/engine-console/cli/file-sync/docs/design/russh-asyn
+card end
+card start
+target: cli/file-sync/docs/design/russh-spawn-blocking-decision.run
+place: 3 52
+caption: russh-spawn-blocking-decision (subnet-engine/engine-console/cli/file-sync/docs/design/russ
+card end
+card start
+target: cli/file-sync/docs/design/rust-2024-msrv-plan.run
+place: 4 52
+caption: rust-2024-msrv-plan (subnet-engine/engine-console/cli/file-sync/docs/design/rust-2024-msrv
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-at-syscalls-refold-2026-05-21.run
+place: 5 52
+caption: sec-1-at-syscalls-refold-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-b-dirfd-carrier.run
+place: 0 53
+caption: sec-1-b-dirfd-carrier (subnet-engine/engine-console/cli/file-sync/docs/design/sec-1-b-dirf
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-completion-summary-2026-05-22.run
+place: 1 53
+caption: sec-1-completion-summary-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-h-mknodat-deferral-2026-05-21.run
+place: 2 53
+caption: sec-1-h-mknodat-deferral-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-i-receiver-wiring-deferral-2026-05-22.run
+place: 3 53
+caption: sec-1-i-receiver-wiring-deferral-2026-05-22 (subnet-engine/engine-console/cli/file-sync/do
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-p-landlock-defense-in-depth-2026-05-22.run
+place: 4 53
+caption: sec-1-p-landlock-defense-in-depth-2026-05-22 (subnet-engine/engine-console/cli/file-sync/d
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-q-delete-emitter-sandbox-2026-05-22.run
+place: 5 53
+caption: sec-1-q-delete-emitter-sandbox-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-q2-receiver-deletion-sandbox-2026-05-22.run
+place: 0 54
+caption: sec-1-q2-receiver-deletion-sandbox-2026-05-22 (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-r-temp-file-sandbox-2026-05-22.run
+place: 1 54
+caption: sec-1-r-temp-file-sandbox-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/sec-1-s-recursive-unlinkat-helper-2026-05-22.run
+place: 2 54
+caption: sec-1-s-recursive-unlinkat-helper-2026-05-22 (subnet-engine/engine-console/cli/file-sync/d
+card end
+card start
+target: cli/file-sync/docs/design/sec-mk-b-mknodat-sandbox-impl.run
+place: 3 54
+caption: sec-mk-b-mknodat-sandbox-impl (subnet-engine/engine-console/cli/file-sync/docs/design/sec-
+card end
+card start
+target: cli/file-sync/docs/design/sec-mk-c-mkfifoat-sandbox-impl.run
+place: 4 54
+caption: sec-mk-c-mkfifoat-sandbox-impl (subnet-engine/engine-console/cli/file-sync/docs/design/sec
+card end
+card start
+target: cli/file-sync/docs/design/sec-mk-d-receiver-mknodat-wiring.run
+place: 5 54
+caption: sec-mk-d-receiver-mknodat-wiring (subnet-engine/engine-console/cli/file-sync/docs/design/s
+card end
+card start
+target: cli/file-sync/docs/design/sec-mk-e-mknod-regression-test.run
+place: 0 55
+caption: sec-mk-e-mknod-regression-test (subnet-engine/engine-console/cli/file-sync/docs/design/sec
+card end
+card start
+target: cli/file-sync/docs/design/sec-mk-f-mkfifo-regression-test.run
+place: 1 55
+caption: sec-mk-f-mkfifo-regression-test (subnet-engine/engine-console/cli/file-sync/docs/design/se
+card end
+card start
+target: cli/file-sync/docs/design/sec-mk-g-device-fifo-interop-test.run
+place: 2 55
+caption: sec-mk-g-device-fifo-interop-test (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/sec-mk-h-security-status-update.run
+place: 3 55
+caption: sec-mk-h-security-status-update (subnet-engine/engine-console/cli/file-sync/docs/design/se
+card end
+card start
+target: cli/file-sync/docs/design/send-zc-5-15-lts-bench.run
+place: 4 55
+caption: send-zc-5-15-lts-bench (subnet-engine/engine-console/cli/file-sync/docs/design/send-zc-5-1
+card end
+card start
+target: cli/file-sync/docs/design/send-zc-decision-revisit.run
+place: 5 55
+caption: send-zc-decision-revisit (subnet-engine/engine-console/cli/file-sync/docs/design/send-zc-d
+card end
+card start
+target: cli/file-sync/docs/design/send-zc-default-on-flip.run
+place: 0 56
+caption: send-zc-default-on-flip (subnet-engine/engine-console/cli/file-sync/docs/design/send-zc-de
+card end
+card start
+target: cli/file-sync/docs/design/sender-tokio-implementation.run
+place: 1 56
+caption: sender-tokio-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/sender
+card end
+card start
+target: cli/file-sync/docs/design/sender-tokio-prototype.run
+place: 2 56
+caption: sender-tokio-prototype (subnet-engine/engine-console/cli/file-sync/docs/design/sender-toki
+card end
+card start
+target: cli/file-sync/docs/design/shared-io-uring-instance.run
+place: 3 56
+caption: shared-io-uring-instance (subnet-engine/engine-console/cli/file-sync/docs/design/shared-io
+card end
+card start
+target: cli/file-sync/docs/design/shared-ring-removal-guard.run
+place: 4 56
+caption: shared-ring-removal-guard (subnet-engine/engine-console/cli/file-sync/docs/design/shared-r
+card end
+card start
+target: cli/file-sync/docs/design/shared-ring-removal-plan.run
+place: 5 56
+caption: shared-ring-removal-plan (subnet-engine/engine-console/cli/file-sync/docs/design/shared-ri
+card end
+card start
+target: cli/file-sync/docs/design/socketpair-stderr-channel.run
+place: 0 57
+caption: socketpair-stderr-channel (subnet-engine/engine-console/cli/file-sync/docs/design/socketpa
+card end
+card start
+target: cli/file-sync/docs/design/spawn-blocking-bridge.run
+place: 1 57
+caption: spawn-blocking-bridge (subnet-engine/engine-console/cli/file-sync/docs/design/spawn-blocki
+card end
+card start
+target: cli/file-sync/docs/design/spl-38-parallel-apply-split.run
+place: 2 57
+caption: spl-38-parallel-apply-split (subnet-engine/engine-console/cli/file-sync/docs/design/spl-38
+card end
+card start
+target: cli/file-sync/docs/design/spl-39-types-split-audit.run
+place: 3 57
+caption: spl-39-types-split-audit (subnet-engine/engine-console/cli/file-sync/docs/design/spl-39-ty
+card end
+card start
+target: cli/file-sync/docs/design/splice-vmsplice-zero-copy.run
+place: 4 57
+caption: splice-vmsplice-zero-copy (subnet-engine/engine-console/cli/file-sync/docs/design/splice-v
+card end
+card start
+target: cli/file-sync/docs/design/spsc-vs-mpsc-workqueue-bench.run
+place: 5 57
+caption: spsc-vs-mpsc-workqueue-bench (subnet-engine/engine-console/cli/file-sync/docs/design/spsc-
+card end
+card start
+target: cli/file-sync/docs/design/sqm-1c-workaround-spec.run
+place: 0 58
+caption: sqm-1c-workaround-spec (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-1c-work
+card end
+card start
+target: cli/file-sync/docs/design/sqm-2a-workaround-scoring.run
+place: 1 58
+caption: sqm-2a-workaround-scoring (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-2a-w
+card end
+card start
+target: cli/file-sync/docs/design/sqm-2b-implementation-design.run
+place: 2 58
+caption: sqm-2b-implementation-design (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-2
+card end
+card start
+target: cli/file-sync/docs/design/sqm-series-closeout.run
+place: 3 58
+caption: sqm-series-closeout (subnet-engine/engine-console/cli/file-sync/docs/design/sqm-series-clo
+card end
+card start
+target: cli/file-sync/docs/design/sqpoll-capability-error-message.run
+place: 4 58
+caption: sqpoll-capability-error-message (subnet-engine/engine-console/cli/file-sync/docs/design/sq
+card end
+card start
+target: cli/file-sync/docs/design/sqpoll-fallback-integration-test.run
+place: 5 58
+caption: sqpoll-fallback-integration-test (subnet-engine/engine-console/cli/file-sync/docs/design/s
+card end
+card start
+target: cli/file-sync/docs/design/sqpoll-mmap-race-symptoms.run
+place: 0 59
+caption: sqpoll-mmap-race-symptoms (subnet-engine/engine-console/cli/file-sync/docs/design/sqpoll-m
+card end
+card start
+target: cli/file-sync/docs/design/sqpoll-nvme-rebench.run
+place: 1 59
+caption: sqpoll-nvme-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/sqpoll-nvme-re
+card end
+card start
+target: cli/file-sync/docs/design/sqpoll-rootless-container-detection.run
+place: 2 59
+caption: sqpoll-rootless-container-detection (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/sqpoll-rootless-container-testing.run
+place: 3 59
+caption: sqpoll-rootless-container-testing (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/ssc-4a-match-conditions.run
+place: 4 59
+caption: ssc-4a-match-conditions (subnet-engine/engine-console/cli/file-sync/docs/design/ssc-4a-mat
+card end
+card start
+target: cli/file-sync/docs/design/ssc-5-host-pattern-audit.run
+place: 5 59
+caption: ssc-5-host-pattern-audit (subnet-engine/engine-console/cli/file-sync/docs/design/ssc-5-hos
+card end
+card start
+target: cli/file-sync/docs/design/ssh-async-default-linux.run
+place: 0 60
+caption: ssh-async-default-linux (subnet-engine/engine-console/cli/file-sync/docs/design/ssh-async-
+card end
+card start
+target: cli/file-sync/docs/design/ssh-config-parser-evaluation.run
+place: 1 60
+caption: ssh-config-parser-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/ssh-c
+card end
+card start
+target: cli/file-sync/docs/design/ssh-decouple-delta-from-socket-read.run
+place: 2 60
+caption: ssh-decouple-delta-from-socket-read (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/ssh-explicit-backpressure-controls.run
+place: 3 60
+caption: ssh-explicit-backpressure-controls (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/ssh-transport-async-io-eval.run
+place: 4 60
+caption: ssh-transport-async-io-eval (subnet-engine/engine-console/cli/file-sync/docs/design/ssh-tr
+card end
+card start
+target: cli/file-sync/docs/design/streaming-reorder-buffer.run
+place: 5 60
+caption: streaming-reorder-buffer (subnet-engine/engine-console/cli/file-sync/docs/design/streaming
+card end
+card start
+target: cli/file-sync/docs/design/structural-constant-measurement-gate.run
+place: 0 61
+caption: structural-constant-measurement-gate (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/stx-9-checksum-syscall-rebench.run
+place: 1 61
+caption: stx-9-checksum-syscall-rebench (subnet-engine/engine-console/cli/file-sync/docs/design/stx
+card end
+card start
+target: cli/file-sync/docs/design/sve-rolling-checksum-aarch64.run
+place: 2 61
+caption: sve-rolling-checksum-aarch64 (subnet-engine/engine-console/cli/file-sync/docs/design/sve-r
+card end
+card start
+target: cli/file-sync/docs/design/sync-async-wire-parity-test.run
+place: 3 61
+caption: sync-async-wire-parity-test (subnet-engine/engine-console/cli/file-sync/docs/design/sync-a
+card end
+card start
+target: cli/file-sync/docs/design/szc-a-send-zc-bench-workload.run
+place: 4 61
+caption: szc-a-send-zc-bench-workload (subnet-engine/engine-console/cli/file-sync/docs/design/szc-a
+card end
+card start
+target: cli/file-sync/docs/design/szc-b-send-zc-10gb-bench.run
+place: 5 61
+caption: szc-b-send-zc-10gb-bench (subnet-engine/engine-console/cli/file-sync/docs/design/szc-b-sen
+card end
+card start
+target: cli/file-sync/docs/design/szc-d-send-zc-concurrent-bench.run
+place: 0 62
+caption: szc-d-send-zc-concurrent-bench (subnet-engine/engine-console/cli/file-sync/docs/design/szc
+card end
+card start
+target: cli/file-sync/docs/design/szc-e-send-zc-kernel-correctness.run
+place: 1 62
+caption: szc-e-send-zc-kernel-correctness (subnet-engine/engine-console/cli/file-sync/docs/design/s
+card end
+card start
+target: cli/file-sync/docs/design/token-bucket-throughput-feedback.run
+place: 2 62
+caption: token-bucket-throughput-feedback (subnet-engine/engine-console/cli/file-sync/docs/design/t
+card end
+card start
+target: cli/file-sync/docs/design/token-loop-async-implementation.run
+place: 3 62
+caption: token-loop-async-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/to
+card end
+card start
+target: cli/file-sync/docs/design/token-loop-async-migration.run
+place: 4 62
+caption: token-loop-async-migration (subnet-engine/engine-console/cli/file-sync/docs/design/token-l
+card end
+card start
+target: cli/file-sync/docs/design/tokio-spawn-blocking-rayon.run
+place: 5 62
+caption: tokio-spawn-blocking-rayon (subnet-engine/engine-console/cli/file-sync/docs/design/tokio-s
+card end
+card start
+target: cli/file-sync/docs/design/transfer-pipeline-fsm.run
+place: 0 63
+caption: transfer-pipeline-fsm (subnet-engine/engine-console/cli/file-sync/docs/design/transfer-pip
+card end
+card start
+target: cli/file-sync/docs/design/transmitfile-non-iocp-test-plan.run
+place: 1 63
+caption: transmitfile-non-iocp-test-plan (subnet-engine/engine-console/cli/file-sync/docs/design/tr
+card end
+card start
+target: cli/file-sync/docs/design/type-state-protocol-phases.run
+place: 2 63
+caption: type-state-protocol-phases (subnet-engine/engine-console/cli/file-sync/docs/design/type-st
+card end
+card start
+target: cli/file-sync/docs/design/typestate-protocol-negotiation.run
+place: 3 63
+caption: typestate-protocol-negotiation (subnet-engine/engine-console/cli/file-sync/docs/design/typ
+card end
+card start
+target: cli/file-sync/docs/design/upstream-filter-rule-text-provenance.run
+place: 4 63
+caption: upstream-filter-rule-text-provenance (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/upstream-match-token-reference.run
+place: 5 63
+caption: upstream-match-token-reference (subnet-engine/engine-console/cli/file-sync/docs/design/ups
+card end
+card start
+target: cli/file-sync/docs/design/upstream-path-confinement-model.run
+place: 0 64
+caption: upstream-path-confinement-model (subnet-engine/engine-console/cli/file-sync/docs/design/up
+card end
+card start
+target: cli/file-sync/docs/design/upstream-rrsync-model.run
+place: 1 64
+caption: upstream-rrsync-model (subnet-engine/engine-console/cli/file-sync/docs/design/upstream-rrs
+card end
+card start
+target: cli/file-sync/docs/design/uts-dd-fix-plan.run
+place: 2 64
+caption: uts-dd-fix-plan (subnet-engine/engine-console/cli/file-sync/docs/design/uts-dd-fix-plan.md
+card end
+card start
+target: cli/file-sync/docs/design/uts-it-flist-walk-audit.run
+place: 3 64
+caption: uts-it-flist-walk-audit (subnet-engine/engine-console/cli/file-sync/docs/design/uts-it-fli
+card end
+card start
+target: cli/file-sync/docs/design/uts-nextest-edge-a-inventory.run
+place: 4 64
+caption: uts-nextest-edge-a-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/uts-n
+card end
+card start
+target: cli/file-sync/docs/design/uts-nextest-edge-b-test-harness.run
+place: 5 64
+caption: uts-nextest-edge-b-test-harness (subnet-engine/engine-console/cli/file-sync/docs/design/ut
+card end
+card start
+target: cli/file-sync/docs/design/uts-v3-a-goodbye-flush-audit.run
+place: 0 65
+caption: uts-v3-a-goodbye-flush-audit (subnet-engine/engine-console/cli/file-sync/docs/design/uts-v
+card end
+card start
+target: cli/file-sync/docs/design/uts-v3-b-exclude-lsh-deep-audit.run
+place: 1 65
+caption: uts-v3-b-exclude-lsh-deep-audit (subnet-engine/engine-console/cli/file-sync/docs/design/ut
+card end
+card start
+target: cli/file-sync/docs/design/uts-v3-c-reverse-daemon-delta-audit.run
+place: 2 65
+caption: uts-v3-c-reverse-daemon-delta-audit (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/uts-v3-d-files-from-hang-audit.run
+place: 3 65
+caption: uts-v3-d-files-from-hang-audit (subnet-engine/engine-console/cli/file-sync/docs/design/uts
+card end
+card start
+target: cli/file-sync/docs/design/v061-daemon-push-increcurse-disable.run
+place: 4 65
+caption: v061-daemon-push-increcurse-disable (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/validate-stateful-claims-enforcement.run
+place: 5 65
+caption: validate-stateful-claims-enforcement (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/validate-stateful-claims.run
+place: 0 66
+caption: validate-stateful-claims (subnet-engine/engine-console/cli/file-sync/docs/design/validate-
+card end
+card start
+target: cli/file-sync/docs/design/wdf-differential-fuzzing.run
+place: 1 66
+caption: wdf-differential-fuzzing (subnet-engine/engine-console/cli/file-sync/docs/design/wdf-diffe
+card end
+card start
+target: cli/file-sync/docs/design/win-p-3-vmsplice-equivalent.run
+place: 2 66
+caption: win-p-3-vmsplice-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-
+card end
+card start
+target: cli/file-sync/docs/design/win-p-4-landlock-equivalent.run
+place: 3 66
+caption: win-p-4-landlock-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-
+card end
+card start
+target: cli/file-sync/docs/design/win-p-6-windows-stub-decision-matrix.run
+place: 4 66
+caption: win-p-6-windows-stub-decision-matrix (subnet-engine/engine-console/cli/file-sync/docs/desi
+card end
+card start
+target: cli/file-sync/docs/design/win-p-landlock-audit.run
+place: 5 66
+caption: win-p-landlock-audit (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-landloc
+card end
+card start
+target: cli/file-sync/docs/design/win-p-sqpoll-audit.run
+place: 0 67
+caption: win-p-sqpoll-audit (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-sqpoll-au
+card end
+card start
+target: cli/file-sync/docs/design/win-p-vmsplice-audit.run
+place: 1 67
+caption: win-p-vmsplice-audit (subnet-engine/engine-console/cli/file-sync/docs/design/win-p-vmsplic
+card end
+card start
+target: cli/file-sync/docs/design/win-s2-sendfile-transmitfile-audit.run
+place: 2 67
+caption: win-s2-sendfile-transmitfile-audit (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/win-s8-windows-stub-priority-matrix.run
+place: 3 67
+caption: win-s8-windows-stub-priority-matrix (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/wind-1-device-file-audit.run
+place: 4 67
+caption: wind-1-device-file-audit (subnet-engine/engine-console/cli/file-sync/docs/design/wind-1-de
+card end
+card start
+target: cli/file-sync/docs/design/windows-acl-xattr-ci-matrix.run
+place: 5 67
+caption: windows-acl-xattr-ci-matrix (subnet-engine/engine-console/cli/file-sync/docs/design/window
+card end
+card start
+target: cli/file-sync/docs/design/windows-ads-strategy.run
+place: 0 68
+caption: windows-ads-strategy (subnet-engine/engine-console/cli/file-sync/docs/design/windows-ads-s
+card end
+card start
+target: cli/file-sync/docs/design/windows-copy-file-range-equivalent.run
+place: 1 68
+caption: windows-copy-file-range-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design
+card end
+card start
+target: cli/file-sync/docs/design/windows-copyfileex-impl.run
+place: 2 68
+caption: windows-copyfileex-impl (subnet-engine/engine-console/cli/file-sync/docs/design/windows-co
+card end
+card start
+target: cli/file-sync/docs/design/windows-copyfileex-platform-copy.run
+place: 3 68
+caption: windows-copyfileex-platform-copy (subnet-engine/engine-console/cli/file-sync/docs/design/w
+card end
+card start
+target: cli/file-sync/docs/design/windows-copyfileex-status.run
+place: 4 68
+caption: windows-copyfileex-status (subnet-engine/engine-console/cli/file-sync/docs/design/windows-
+card end
+card start
+target: cli/file-sync/docs/design/windows-device-file-strategy.run
+place: 5 68
+caption: windows-device-file-strategy (subnet-engine/engine-console/cli/file-sync/docs/design/windo
+card end
+card start
+target: cli/file-sync/docs/design/windows-fsctl-set-zero-data.run
+place: 0 69
+caption: windows-fsctl-set-zero-data (subnet-engine/engine-console/cli/file-sync/docs/design/window
+card end
+card start
+target: cli/file-sync/docs/design/windows-gnu-vs-msvc-evaluation.run
+place: 1 69
+caption: windows-gnu-vs-msvc-evaluation (subnet-engine/engine-console/cli/file-sync/docs/design/win
+card end
+card start
+target: cli/file-sync/docs/design/windows-landlock-equivalent.run
+place: 2 69
+caption: windows-landlock-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/window
+card end
+card start
+target: cli/file-sync/docs/design/windows-ntfs-acl-support.run
+place: 3 69
+caption: windows-ntfs-acl-support (subnet-engine/engine-console/cli/file-sync/docs/design/windows-n
+card end
+card start
+target: cli/file-sync/docs/design/windows-refs-reflink.run
+place: 4 69
+caption: windows-refs-reflink (subnet-engine/engine-console/cli/file-sync/docs/design/windows-refs-
+card end
+card start
+target: cli/file-sync/docs/design/windows-reparse-data-buffer.run
+place: 5 69
+caption: windows-reparse-data-buffer (subnet-engine/engine-console/cli/file-sync/docs/design/window
+card end
+card start
+target: cli/file-sync/docs/design/windows-splice-vmsplice-equivalents.run
+place: 0 70
+caption: windows-splice-vmsplice-equivalents (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/windows-target-evaluation-1636.run
+place: 1 70
+caption: windows-target-evaluation-1636 (subnet-engine/engine-console/cli/file-sync/docs/design/win
+card end
+card start
+target: cli/file-sync/docs/design/windows-transmitfile-zerocopy.run
+place: 2 70
+caption: windows-transmitfile-zerocopy (subnet-engine/engine-console/cli/file-sync/docs/design/wind
+card end
+card start
+target: cli/file-sync/docs/design/windows-transmitfile.run
+place: 3 70
+caption: windows-transmitfile (subnet-engine/engine-console/cli/file-sync/docs/design/windows-trans
+card end
+card start
+target: cli/file-sync/docs/design/wire-format-differential-fuzzer.run
+place: 4 70
+caption: wire-format-differential-fuzzer (subnet-engine/engine-console/cli/file-sync/docs/design/wi
+card end
+card start
+target: cli/file-sync/docs/design/workqueue-parallel-enum-shelved.run
+place: 5 70
+caption: workqueue-parallel-enum-shelved (subnet-engine/engine-console/cli/file-sync/docs/design/wo
+card end
+card start
+target: cli/file-sync/docs/design/wpc-3-ads-implementation.run
+place: 0 71
+caption: wpc-3-ads-implementation (subnet-engine/engine-console/cli/file-sync/docs/design/wpc-3-ads
+card end
+card start
+target: cli/file-sync/docs/design/wpc-4-ads-roundtrip-test.run
+place: 1 71
+caption: wpc-4-ads-roundtrip-test (subnet-engine/engine-console/cli/file-sync/docs/design/wpc-4-ads
+card end
+card start
+target: cli/file-sync/docs/design/wpc-6-long-path-regression-test.run
+place: 2 71
+caption: wpc-6-long-path-regression-test (subnet-engine/engine-console/cli/file-sync/docs/design/wp
+card end
+card start
+target: cli/file-sync/docs/design/wpc-8-reparse-point-classifier.run
+place: 3 71
+caption: wpc-8-reparse-point-classifier (subnet-engine/engine-console/cli/file-sync/docs/design/wpc
+card end
+card start
+target: cli/file-sync/docs/design/wpc-9-reparse-point-regression-test.run
+place: 4 71
+caption: wpc-9-reparse-point-regression-test (subnet-engine/engine-console/cli/file-sync/docs/desig
+card end
+card start
+target: cli/file-sync/docs/design/wpg-1-closure-2026-05-21.run
+place: 5 71
+caption: wpg-1-closure-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/design/wpg-1-clo
+card end
+card start
+target: cli/file-sync/docs/design/wpg-10-iocp-linked-timeout-shim.run
+place: 0 72
+caption: wpg-10-iocp-linked-timeout-shim (subnet-engine/engine-console/cli/file-sync/docs/design/wp
+card end
+card start
+target: cli/file-sync/docs/design/wpg-7-iouring-opcode-inventory.run
+place: 1 72
+caption: wpg-7-iouring-opcode-inventory (subnet-engine/engine-console/cli/file-sync/docs/design/wpg
+card end
+card start
+target: cli/file-sync/docs/design/wpg-7b-iouring-iocp-mapping.run
+place: 2 72
+caption: wpg-7b-iouring-iocp-mapping (subnet-engine/engine-console/cli/file-sync/docs/design/wpg-7b
+card end
+card start
+target: cli/file-sync/docs/design/wpg-7c-iocp-gap-list.run
+place: 3 72
+caption: wpg-7c-iocp-gap-list (subnet-engine/engine-console/cli/file-sync/docs/design/wpg-7c-iocp-g
+card end
+card start
+target: cli/file-sync/docs/design/wpg-8-send-zc-windows-equivalent.run
+place: 4 72
+caption: wpg-8-send-zc-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/design/w
+card end
+card start
+target: cli/file-sync/docs/design/wpg-9-registered-buffer-windows-equivalent.run
+place: 5 72
+caption: wpg-9-registered-buffer-windows-equivalent (subnet-engine/engine-console/cli/file-sync/doc
+card end
+card start
+target: cli/file-sync/docs/design/xap-11-per-direction-gap-tasks.run
+place: 0 73
+caption: xap-11-per-direction-gap-tasks (subnet-engine/engine-console/cli/file-sync/docs/design/xap
+card end
+card start
+target: cli/file-sync/docs/design/xpl-2-kqueue-audit.run
+place: 1 73
+caption: xpl-2-kqueue-audit (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-2-kqueue-au
+card end
+card start
+target: cli/file-sync/docs/design/xpl-3-transfer-crate-audit.run
+place: 2 73
+caption: xpl-3-transfer-crate-audit (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-3-t
+card end
+card start
+target: cli/file-sync/docs/design/xpl-4-ci-flakiness-tracking.run
+place: 3 73
+caption: xpl-4-ci-flakiness-tracking (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-4-
+card end
+card start
+target: cli/file-sync/docs/design/xpl-5-checksums-simd-audit.run
+place: 4 73
+caption: xpl-5-checksums-simd-audit (subnet-engine/engine-console/cli/file-sync/docs/design/xpl-5-c
+card end
+card start
+target: cli/file-sync/docs/design/zero-copy-chain-of-responsibility.run
+place: 5 73
+caption: zero-copy-chain-of-responsibility (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/zero-copy-cli-semantics-update.run
+place: 0 74
+caption: zero-copy-cli-semantics-update (subnet-engine/engine-console/cli/file-sync/docs/design/zer
+card end
+card start
+target: cli/file-sync/docs/design/zlib-codec-invariants.run
+place: 1 74
+caption: zlib-codec-invariants (subnet-engine/engine-console/cli/file-sync/docs/design/zlib-codec-i
+card end
+card start
+target: cli/file-sync/docs/design/zstd-batch-compatible-compression.run
+place: 2 74
+caption: zstd-batch-compatible-compression (subnet-engine/engine-console/cli/file-sync/docs/design/
+card end
+card start
+target: cli/file-sync/docs/design/zsync-bithash.run
+place: 3 74
+caption: zsync-bithash (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-bithash.md)
+card end
+card start
+target: cli/file-sync/docs/design/zsync-changelog-doc.run
+place: 4 74
+caption: zsync-changelog-doc (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-changelo
+card end
+card start
+target: cli/file-sync/docs/design/zsync-hash-layout-decision.run
+place: 5 74
+caption: zsync-hash-layout-decision (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-h
+card end
+card start
+target: cli/file-sync/docs/design/zsync-inspired-matching.run
+place: 0 75
+caption: zsync-inspired-matching (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-insp
+card end
+card start
+target: cli/file-sync/docs/design/zsync-prune.run
+place: 1 75
+caption: zsync-prune (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-prune.md)
+card end
+card start
+target: cli/file-sync/docs/design/zsync-seq-match.run
+place: 2 75
+caption: zsync-seq-match (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-seq-match.md
+card end
+card start
+target: cli/file-sync/docs/design/zsync-shifted-insertion-test.run
+place: 3 75
+caption: zsync-shifted-insertion-test (subnet-engine/engine-console/cli/file-sync/docs/design/zsync
+card end
+card start
+target: cli/file-sync/docs/design/zsync-sparse-match-test.run
+place: 4 75
+caption: zsync-sparse-match-test (subnet-engine/engine-console/cli/file-sync/docs/design/zsync-spar
+card end
+layout end

@@ -13,3 +13,43 @@ tree_line.run - converted from tree_line.rs
 tree_line_type.run - converted from tree_line_type.rs
 tree_options.run - converted from tree_options.rs
 list end
+
+layout start
+name: map-src-file-tree-tree
+caption: tree
+card start
+target: src/file_tree/tree/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/tree
+card end
+card start
+target: src/file_tree/tree/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/file_tree/tree/mod.rs)
+card end
+card start
+target: src/file_tree/tree/sort.run
+place: 2 0
+caption: sort (subnet-engine/engine-console/src/file_tree/tree/sort.rs)
+card end
+card start
+target: src/file_tree/tree/tree.run
+place: 3 0
+caption: tree (subnet-engine/engine-console/src/file_tree/tree/tree.rs)
+card end
+card start
+target: src/file_tree/tree/tree_line.run
+place: 4 0
+caption: tree line (subnet-engine/engine-console/src/file_tree/tree/tree_line.rs)
+card end
+card start
+target: src/file_tree/tree/tree_line_type.run
+place: 5 0
+caption: tree line type (subnet-engine/engine-console/src/file_tree/tree/tree_line_type.rs)
+card end
+card start
+target: src/file_tree/tree/tree_options.run
+place: 0 1
+caption: tree options (subnet-engine/engine-console/src/file_tree/tree/tree_options.rs)
+card end
+layout end

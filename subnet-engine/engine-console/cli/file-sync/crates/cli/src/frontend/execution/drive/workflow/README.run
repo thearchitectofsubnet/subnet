@@ -11,3 +11,33 @@ operands.run - converted from operands.rs
 preflight.run - converted from preflight.rs
 run.run - converted from run.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-execution-drive-workflow
+caption: workflow
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/workflow/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/workflow/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/wo
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/workflow/operands.run
+place: 2 0
+caption: operands (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/dri
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/workflow/preflight.run
+place: 3 0
+caption: preflight (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/dr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/workflow/run.run
+place: 4 0
+caption: run (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/wo
+card end
+layout end

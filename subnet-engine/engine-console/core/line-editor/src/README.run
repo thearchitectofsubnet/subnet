@@ -17,3 +17,63 @@ result.run - converted from result.rs
 roles.run - converted from roles.rs
 status_line.run - converted from status_line.rs
 list end
+
+layout start
+name: map-core-line-editor-src
+caption: src
+card start
+target: core/line-editor/src/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src
+card end
+card start
+target: core/line-editor/src/auto_pairs.run
+place: 1 0
+caption: auto pairs (subnet-engine/engine-console/core/line-editor/src/auto_pairs.rs)
+card end
+card start
+target: core/line-editor/src/engine.run
+place: 2 0
+caption: engine (subnet-engine/engine-console/core/line-editor/src/engine.rs)
+card end
+card start
+target: core/line-editor/src/enums.run
+place: 3 0
+caption: enums (subnet-engine/engine-console/core/line-editor/src/enums.rs)
+card end
+card start
+target: core/line-editor/src/external_printer.run
+place: 4 0
+caption: external printer (subnet-engine/engine-console/core/line-editor/src/external_printer.rs)
+card end
+card start
+target: core/line-editor/src/lib.run
+place: 5 0
+caption: lib (subnet-engine/engine-console/core/line-editor/src/lib.rs)
+card end
+card start
+target: core/line-editor/src/paste_burst_hook.run
+place: 0 1
+caption: paste burst hook (subnet-engine/engine-console/core/line-editor/src/paste_burst_hook.rs)
+card end
+card start
+target: core/line-editor/src/paste_interceptor.run
+place: 1 1
+caption: paste interceptor (subnet-engine/engine-console/core/line-editor/src/paste_interceptor.rs)
+card end
+card start
+target: core/line-editor/src/result.run
+place: 2 1
+caption: result (subnet-engine/engine-console/core/line-editor/src/result.rs)
+card end
+card start
+target: core/line-editor/src/roles.run
+place: 3 1
+caption: roles (subnet-engine/engine-console/core/line-editor/src/roles.rs)
+card end
+card start
+target: core/line-editor/src/status_line.run
+place: 4 1
+caption: status line (subnet-engine/engine-console/core/line-editor/src/status_line.rs)
+card end
+layout end

@@ -27,3 +27,113 @@ verb_invocation.run - converted from verb_invocation.rs
 verb_store.run - converted from verb_store.rs
 write.run - converted from write.rs
 list end
+
+layout start
+name: map-src-file-tree-verb
+caption: verb
+card start
+target: src/file_tree/verb/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/verb
+card end
+card start
+target: src/file_tree/verb/arg_def.run
+place: 1 0
+caption: arg def (subnet-engine/engine-console/src/file_tree/verb/arg_def.rs)
+card end
+card start
+target: src/file_tree/verb/exec_pattern.run
+place: 2 0
+caption: exec pattern (subnet-engine/engine-console/src/file_tree/verb/exec_pattern.rs)
+card end
+card start
+target: src/file_tree/verb/execution_builder.run
+place: 3 0
+caption: execution builder (subnet-engine/engine-console/src/file_tree/verb/execution_builder.rs)
+card end
+card start
+target: src/file_tree/verb/external_execution.run
+place: 4 0
+caption: external execution (subnet-engine/engine-console/src/file_tree/verb/external_execution.rs)
+card end
+card start
+target: src/file_tree/verb/external_execution_mode.run
+place: 5 0
+caption: external execution mode (subnet-engine/engine-console/src/file_tree/verb/external_executio
+card end
+card start
+target: src/file_tree/verb/file_type_condition.run
+place: 0 1
+caption: file type condition (subnet-engine/engine-console/src/file_tree/verb/file_type_condition.r
+card end
+card start
+target: src/file_tree/verb/internal.run
+place: 1 1
+caption: internal (subnet-engine/engine-console/src/file_tree/verb/internal.rs)
+card end
+card start
+target: src/file_tree/verb/internal_execution.run
+place: 2 1
+caption: internal execution (subnet-engine/engine-console/src/file_tree/verb/internal_execution.rs)
+card end
+card start
+target: src/file_tree/verb/internal_focus.run
+place: 3 1
+caption: internal focus (subnet-engine/engine-console/src/file_tree/verb/internal_focus.rs)
+card end
+card start
+target: src/file_tree/verb/internal_path.run
+place: 4 1
+caption: internal path (subnet-engine/engine-console/src/file_tree/verb/internal_path.rs)
+card end
+card start
+target: src/file_tree/verb/internal_select.run
+place: 5 1
+caption: internal select (subnet-engine/engine-console/src/file_tree/verb/internal_select.rs)
+card end
+card start
+target: src/file_tree/verb/invocation_parser.run
+place: 0 2
+caption: invocation parser (subnet-engine/engine-console/src/file_tree/verb/invocation_parser.rs)
+card end
+card start
+target: src/file_tree/verb/mod.run
+place: 1 2
+caption: mod (subnet-engine/engine-console/src/file_tree/verb/mod.rs)
+card end
+card start
+target: src/file_tree/verb/sequence_execution.run
+place: 2 2
+caption: sequence execution (subnet-engine/engine-console/src/file_tree/verb/sequence_execution.rs)
+card end
+card start
+target: src/file_tree/verb/verb.run
+place: 3 2
+caption: verb (subnet-engine/engine-console/src/file_tree/verb/verb.rs)
+card end
+card start
+target: src/file_tree/verb/verb_description.run
+place: 4 2
+caption: verb description (subnet-engine/engine-console/src/file_tree/verb/verb_description.rs)
+card end
+card start
+target: src/file_tree/verb/verb_execution.run
+place: 5 2
+caption: verb execution (subnet-engine/engine-console/src/file_tree/verb/verb_execution.rs)
+card end
+card start
+target: src/file_tree/verb/verb_invocation.run
+place: 0 3
+caption: verb invocation (subnet-engine/engine-console/src/file_tree/verb/verb_invocation.rs)
+card end
+card start
+target: src/file_tree/verb/verb_store.run
+place: 1 3
+caption: verb store (subnet-engine/engine-console/src/file_tree/verb/verb_store.rs)
+card end
+card start
+target: src/file_tree/verb/write.run
+place: 2 3
+caption: write (subnet-engine/engine-console/src/file_tree/verb/write.rs)
+card end
+layout end

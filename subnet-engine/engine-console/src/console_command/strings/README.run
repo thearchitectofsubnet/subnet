@@ -14,3 +14,48 @@ guess_width.run - converted from guess_width.rs
 mod.run - converted from mod.rs
 parse.run - converted from parse.rs
 list end
+
+layout start
+name: map-src-console-command-strings
+caption: strings
+card start
+target: src/console_command/strings/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings
+card end
+card start
+target: src/console_command/strings/char_.run
+place: 1 0
+caption: char (subnet-engine/engine-console/src/console_command/strings/char_.rs)
+card end
+card start
+target: src/console_command/strings/detect.run
+place: 2 0
+caption: detect (subnet-engine/engine-console/src/console_command/strings/detect.rs)
+card end
+card start
+target: src/console_command/strings/detect_columns.run
+place: 3 0
+caption: detect columns (subnet-engine/engine-console/src/console_command/strings/detect_columns.rs
+card end
+card start
+target: src/console_command/strings/detect_type.run
+place: 4 0
+caption: detect type (subnet-engine/engine-console/src/console_command/strings/detect_type.rs)
+card end
+card start
+target: src/console_command/strings/guess_width.run
+place: 5 0
+caption: guess width (subnet-engine/engine-console/src/console_command/strings/guess_width.rs)
+card end
+card start
+target: src/console_command/strings/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_command/strings/mod.rs)
+card end
+card start
+target: src/console_command/strings/parse.run
+place: 1 1
+caption: parse (subnet-engine/engine-console/src/console_command/strings/parse.rs)
+card end
+layout end

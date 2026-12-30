@@ -11,3 +11,33 @@ parts.run - converted from parts.rs
 protocol.run - converted from protocol.rs
 stream.run - converted from stream.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-session-handshake-session
+caption: session
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake/sess
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/parts.run
+place: 2 0
+caption: parts (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake/se
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/protocol.run
+place: 3 0
+caption: protocol (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/stream.run
+place: 4 0
+caption: stream (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake/s
+card end
+layout end

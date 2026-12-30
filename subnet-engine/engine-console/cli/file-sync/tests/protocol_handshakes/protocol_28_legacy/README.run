@@ -125,3 +125,23 @@ paragraph start
 - `OLDEST_SUPPORTED_PROTOCOL = 28` in `crates/protocol/src/version/constants.rs`
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-tests-protocol-handshakes-protocol-28-legacy
+caption: protocol_28_legacy
+card start
+target: cli/file-sync/tests/protocol_handshakes/protocol_28_legacy/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/protocol_28_l
+card end
+card start
+target: cli/file-sync/tests/protocol_handshakes/protocol_28_legacy/client_greeting.run
+place: 1 0
+caption: client_greeting (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/prot
+card end
+card start
+target: cli/file-sync/tests/protocol_handshakes/protocol_28_legacy/server_response.run
+place: 2 0
+caption: server_response (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/prot
+card end
+layout end

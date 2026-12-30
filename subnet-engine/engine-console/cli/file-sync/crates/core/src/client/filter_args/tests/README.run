@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 parse_filter.run - converted from parse_filter.rs
 process.run - converted from process.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-filter-args-tests
+caption: tests
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/apply.run
+place: 1 0
+caption: apply (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/tests
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/filter_str.run
+place: 2 0
+caption: filter str (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/load.run
+place: 3 0
+caption: load (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/tests/
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/merge_directive.run
+place: 4 0
+caption: merge directive (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/tests/m
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/parse_filter.run
+place: 0 1
+caption: parse filter (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_arg
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/tests/process.run
+place: 1 1
+caption: process (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/tes
+card end
+layout end

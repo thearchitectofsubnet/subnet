@@ -95,3 +95,13 @@ paragraph start
 - **Windows**: CopyFileExW, IOCP, ReFS reflink, TransmitFile
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-fast-io
+caption: fast_io
+card start
+target: cli/file-sync/crates/fast_io/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/fast_io/README.md)
+card end
+layout end

@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/dev
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+buffer-pool-test-isolation.run - buffer-pool-test-isolation (subnet-engine/engine-console/cli/file-sync/docs/dev/buffer-poo
+list end
+layout start
+name: map-cli-file-sync-docs-dev
+caption: dev
+card start
+target: cli/file-sync/docs/dev/buffer-pool-test-isolation.run
+place: 0 0
+caption: buffer-pool-test-isolation (subnet-engine/engine-console/cli/file-sync/docs/dev/buffer-poo
+card end
+layout end

@@ -21,3 +21,83 @@ starts_with.run - converted from starts_with.rs
 stats.run - converted from stats.rs
 substring.run - converted from substring.rs
 list end
+
+layout start
+name: map-src-console-command-strings-str
+caption: str_
+card start
+target: src/console_command/strings/str_/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/str_
+card end
+card start
+target: src/console_command/strings/str_/contains.run
+place: 1 0
+caption: contains (subnet-engine/engine-console/src/console_command/strings/str_/contains.rs)
+card end
+card start
+target: src/console_command/strings/str_/distance.run
+place: 2 0
+caption: distance (subnet-engine/engine-console/src/console_command/strings/str_/distance.rs)
+card end
+card start
+target: src/console_command/strings/str_/ends_with.run
+place: 3 0
+caption: ends with (subnet-engine/engine-console/src/console_command/strings/str_/ends_with.rs)
+card end
+card start
+target: src/console_command/strings/str_/escape_regex.run
+place: 4 0
+caption: escape regex (subnet-engine/engine-console/src/console_command/strings/str_/escape_regex.r
+card end
+card start
+target: src/console_command/strings/str_/expand.run
+place: 5 0
+caption: expand (subnet-engine/engine-console/src/console_command/strings/str_/expand.rs)
+card end
+card start
+target: src/console_command/strings/str_/index_of.run
+place: 0 1
+caption: index of (subnet-engine/engine-console/src/console_command/strings/str_/index_of.rs)
+card end
+card start
+target: src/console_command/strings/str_/join.run
+place: 1 1
+caption: join (subnet-engine/engine-console/src/console_command/strings/str_/join.rs)
+card end
+card start
+target: src/console_command/strings/str_/length.run
+place: 2 1
+caption: length (subnet-engine/engine-console/src/console_command/strings/str_/length.rs)
+card end
+card start
+target: src/console_command/strings/str_/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/src/console_command/strings/str_/mod.rs)
+card end
+card start
+target: src/console_command/strings/str_/replace.run
+place: 4 1
+caption: replace (subnet-engine/engine-console/src/console_command/strings/str_/replace.rs)
+card end
+card start
+target: src/console_command/strings/str_/reverse.run
+place: 5 1
+caption: reverse (subnet-engine/engine-console/src/console_command/strings/str_/reverse.rs)
+card end
+card start
+target: src/console_command/strings/str_/starts_with.run
+place: 0 2
+caption: starts with (subnet-engine/engine-console/src/console_command/strings/str_/starts_with.rs)
+card end
+card start
+target: src/console_command/strings/str_/stats.run
+place: 1 2
+caption: stats (subnet-engine/engine-console/src/console_command/strings/str_/stats.rs)
+card end
+card start
+target: src/console_command/strings/str_/substring.run
+place: 2 2
+caption: substring (subnet-engine/engine-console/src/console_command/strings/str_/substring.rs)
+card end
+layout end

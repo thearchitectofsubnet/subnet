@@ -8,3 +8,18 @@ paragraph end
 list start
 duration.run - converted from duration.rs
 list end
+
+layout start
+name: map-src-shell-history-command-client-search
+caption: search
+card start
+target: src/shell_history/command/client/search/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history/command/client/
+card end
+card start
+target: src/shell_history/command/client/search/duration.run
+place: 1 0
+caption: duration (subnet-engine/engine-console/src/shell_history/command/client/search/duration.rs
+card end
+layout end

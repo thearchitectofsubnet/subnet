@@ -12,3 +12,38 @@ tracker.run - converted from tracker.rs
 unix.run - converted from unix.rs
 windows.run - converted from windows.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-hard-links
+caption: hard_links
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/cohort.run
+place: 1 0
+caption: cohort (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_links
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_links/mo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tracker.run
+place: 3 0
+caption: tracker (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_link
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/unix.run
+place: 4 0
+caption: unix (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_links/u
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/windows.run
+place: 5 0
+caption: windows (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_link
+card end
+layout end

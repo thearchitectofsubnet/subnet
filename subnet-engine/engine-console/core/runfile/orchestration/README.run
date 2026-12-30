@@ -13,3 +13,43 @@ session.run - converted from session.rs
 state.run - converted from state.rs
 task.run - converted from task.rs
 list end
+
+layout start
+name: map-core-runfile-orchestration
+caption: orchestration
+card start
+target: core/runfile/orchestration/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/orchestration
+card end
+card start
+target: core/runfile/orchestration/agent.run
+place: 1 0
+caption: agent (subnet-engine/engine-console/core/runfile/orchestration/agent.rs)
+card end
+card start
+target: core/runfile/orchestration/document.run
+place: 2 0
+caption: document (subnet-engine/engine-console/core/runfile/orchestration/document.rs)
+card end
+card start
+target: core/runfile/orchestration/field.run
+place: 3 0
+caption: field (subnet-engine/engine-console/core/runfile/orchestration/field.rs)
+card end
+card start
+target: core/runfile/orchestration/session.run
+place: 4 0
+caption: session (subnet-engine/engine-console/core/runfile/orchestration/session.rs)
+card end
+card start
+target: core/runfile/orchestration/state.run
+place: 5 0
+caption: state (subnet-engine/engine-console/core/runfile/orchestration/state.rs)
+card end
+card start
+target: core/runfile/orchestration/task.run
+place: 0 1
+caption: task (subnet-engine/engine-console/core/runfile/orchestration/task.rs)
+card end
+layout end

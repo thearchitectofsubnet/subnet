@@ -20,3 +20,78 @@ theme.run - converted from theme.rs
 toast.run - converted from toast.rs
 zoom.run - converted from zoom.rs
 list end
+
+layout start
+name: map-src-rss-reader-ui
+caption: ui
+card start
+target: src/rss_reader/ui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/rss_reader/ui
+card end
+card start
+target: src/rss_reader/ui/changelog.run
+place: 1 0
+caption: changelog (subnet-engine/engine-console/src/rss_reader/ui/changelog.rs)
+card end
+card start
+target: src/rss_reader/ui/chrome.run
+place: 2 0
+caption: chrome (subnet-engine/engine-console/src/rss_reader/ui/chrome.rs)
+card end
+card start
+target: src/rss_reader/ui/feed_editor.run
+place: 3 0
+caption: feed editor (subnet-engine/engine-console/src/rss_reader/ui/feed_editor.rs)
+card end
+card start
+target: src/rss_reader/ui/help.run
+place: 4 0
+caption: help (subnet-engine/engine-console/src/rss_reader/ui/help.rs)
+card end
+card start
+target: src/rss_reader/ui/link_hints.run
+place: 5 0
+caption: link hints (subnet-engine/engine-console/src/rss_reader/ui/link_hints.rs)
+card end
+card start
+target: src/rss_reader/ui/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/rss_reader/ui/mod.rs)
+card end
+card start
+target: src/rss_reader/ui/popups.run
+place: 1 1
+caption: popups (subnet-engine/engine-console/src/rss_reader/ui/popups.rs)
+card end
+card start
+target: src/rss_reader/ui/saved_category_editor.run
+place: 2 1
+caption: saved category editor (subnet-engine/engine-console/src/rss_reader/ui/saved_category_edito
+card end
+card start
+target: src/rss_reader/ui/selection.run
+place: 3 1
+caption: selection (subnet-engine/engine-console/src/rss_reader/ui/selection.rs)
+card end
+card start
+target: src/rss_reader/ui/settings.run
+place: 4 1
+caption: settings (subnet-engine/engine-console/src/rss_reader/ui/settings.rs)
+card end
+card start
+target: src/rss_reader/ui/theme.run
+place: 5 1
+caption: theme (subnet-engine/engine-console/src/rss_reader/ui/theme.rs)
+card end
+card start
+target: src/rss_reader/ui/toast.run
+place: 0 2
+caption: toast (subnet-engine/engine-console/src/rss_reader/ui/toast.rs)
+card end
+card start
+target: src/rss_reader/ui/zoom.run
+place: 1 2
+caption: zoom (subnet-engine/engine-console/src/rss_reader/ui/zoom.rs)
+card end
+layout end

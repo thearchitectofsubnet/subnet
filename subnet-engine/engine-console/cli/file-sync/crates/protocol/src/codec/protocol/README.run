@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 modern.run - converted from modern.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-codec-protocol
+caption: protocol
+card start
+target: cli/file-sync/crates/protocol/src/codec/protocol/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/protocol/dispatch.run
+place: 1 0
+caption: dispatch (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/protocol/di
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/protocol/legacy.run
+place: 2 0
+caption: legacy (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/protocol/lega
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/protocol/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/protocol/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/protocol/modern.run
+place: 4 0
+caption: modern (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/protocol/mode
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/protocol/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/protocol/tests
+card end
+layout end

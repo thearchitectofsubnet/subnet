@@ -10,3 +10,28 @@ lib.run - converted from lib.sh
 resolve-zig.run - converted from resolve-zig.sh
 rustc-with-zig.run - converted from rustc-with-zig.sh
 list end
+
+layout start
+name: map-cli-file-sync-tools-cross
+caption: cross
+card start
+target: cli/file-sync/tools/cross/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/cross
+card end
+card start
+target: cli/file-sync/tools/cross/lib.run
+place: 1 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/tools/cross/lib.sh)
+card end
+card start
+target: cli/file-sync/tools/cross/resolve-zig.run
+place: 2 0
+caption: resolve zig (subnet-engine/engine-console/cli/file-sync/tools/cross/resolve-zig.sh)
+card end
+card start
+target: cli/file-sync/tools/cross/rustc-with-zig.run
+place: 3 0
+caption: rustc with zig (subnet-engine/engine-console/cli/file-sync/tools/cross/rustc-with-zig.sh)
+card end
+layout end

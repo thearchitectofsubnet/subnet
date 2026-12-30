@@ -10,3 +10,28 @@ impl_native_tls.run - converted from impl_native_tls.rs
 impl_rustls.run - converted from impl_rustls.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-network-tls
+caption: tls
+card start
+target: src/console_command/network/tls/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/network/tls
+card end
+card start
+target: src/console_command/network/tls/impl_native_tls.run
+place: 1 0
+caption: impl native tls (subnet-engine/engine-console/src/console_command/network/tls/impl_native_
+card end
+card start
+target: src/console_command/network/tls/impl_rustls.run
+place: 2 0
+caption: impl rustls (subnet-engine/engine-console/src/console_command/network/tls/impl_rustls.rs)
+card end
+card start
+target: src/console_command/network/tls/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/network/tls/mod.rs)
+card end
+layout end

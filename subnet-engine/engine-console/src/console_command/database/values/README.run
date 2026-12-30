@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 sqlite.run - converted from sqlite.rs
 list end
+
+layout start
+name: map-src-console-command-database-values
+caption: values
+card start
+target: src/console_command/database/values/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/database/valu
+card end
+card start
+target: src/console_command/database/values/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_command/database/values/mod.rs)
+card end
+card start
+target: src/console_command/database/values/sqlite.run
+place: 2 0
+caption: sqlite (subnet-engine/engine-console/src/console_command/database/values/sqlite.rs)
+card end
+layout end

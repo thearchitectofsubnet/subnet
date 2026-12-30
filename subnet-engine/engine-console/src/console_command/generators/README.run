@@ -13,3 +13,43 @@ seq.run - converted from seq.rs
 seq_char.run - converted from seq_char.rs
 seq_date.run - converted from seq_date.rs
 list end
+
+layout start
+name: map-src-console-command-generators
+caption: generators
+card start
+target: src/console_command/generators/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/generators
+card end
+card start
+target: src/console_command/generators/cal.run
+place: 1 0
+caption: cal (subnet-engine/engine-console/src/console_command/generators/cal.rs)
+card end
+card start
+target: src/console_command/generators/generate.run
+place: 2 0
+caption: generate (subnet-engine/engine-console/src/console_command/generators/generate.rs)
+card end
+card start
+target: src/console_command/generators/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/generators/mod.rs)
+card end
+card start
+target: src/console_command/generators/seq.run
+place: 4 0
+caption: seq (subnet-engine/engine-console/src/console_command/generators/seq.rs)
+card end
+card start
+target: src/console_command/generators/seq_char.run
+place: 5 0
+caption: seq char (subnet-engine/engine-console/src/console_command/generators/seq_char.rs)
+card end
+card start
+target: src/console_command/generators/seq_date.run
+place: 0 1
+caption: seq date (subnet-engine/engine-console/src/console_command/generators/seq_date.rs)
+card end
+layout end

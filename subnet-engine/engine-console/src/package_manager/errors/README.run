@@ -10,3 +10,28 @@ error-type.run - converted from error-type.rs
 git-id.run - converted from git-id.rs
 package-name.run - converted from package-name.rs
 list end
+
+layout start
+name: map-src-package-manager-errors
+caption: errors
+card start
+target: src/package_manager/errors/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/errors
+card end
+card start
+target: src/package_manager/errors/error-type.run
+place: 1 0
+caption: error-type (subnet-engine/engine-console/src/package_manager/errors/error-type.rs)
+card end
+card start
+target: src/package_manager/errors/git-id.run
+place: 2 0
+caption: git-id (subnet-engine/engine-console/src/package_manager/errors/git-id.rs)
+card end
+card start
+target: src/package_manager/errors/package-name.run
+place: 3 0
+caption: package-name (subnet-engine/engine-console/src/package_manager/errors/package-name.rs)
+card end
+layout end

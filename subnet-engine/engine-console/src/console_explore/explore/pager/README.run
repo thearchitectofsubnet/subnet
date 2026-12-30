@@ -13,3 +13,43 @@ report.run - converted from report.rs
 status_bar.run - converted from status_bar.rs
 title_bar.run - converted from title_bar.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-pager
+caption: pager
+card start
+target: src/console_explore/explore/pager/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/pager
+card end
+card start
+target: src/console_explore/explore/pager/command_bar.run
+place: 1 0
+caption: command bar (subnet-engine/engine-console/src/console_explore/explore/pager/command_bar.rs
+card end
+card start
+target: src/console_explore/explore/pager/events.run
+place: 2 0
+caption: events (subnet-engine/engine-console/src/console_explore/explore/pager/events.rs)
+card end
+card start
+target: src/console_explore/explore/pager/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/pager/mod.rs)
+card end
+card start
+target: src/console_explore/explore/pager/report.run
+place: 4 0
+caption: report (subnet-engine/engine-console/src/console_explore/explore/pager/report.rs)
+card end
+card start
+target: src/console_explore/explore/pager/status_bar.run
+place: 5 0
+caption: status bar (subnet-engine/engine-console/src/console_explore/explore/pager/status_bar.rs)
+card end
+card start
+target: src/console_explore/explore/pager/title_bar.run
+place: 0 1
+caption: title bar (subnet-engine/engine-console/src/console_explore/explore/pager/title_bar.rs)
+card end
+layout end

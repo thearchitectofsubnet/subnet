@@ -15,3 +15,53 @@ mod.run - converted from mod.rs
 rebase.run - converted from rebase.rs
 status.run - converted from status.rs
 list end
+
+layout start
+name: map-src-git-history-git
+caption: git
+card start
+target: src/git/history/git/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/history/git
+card end
+card start
+target: src/git/history/git/actions.run
+place: 1 0
+caption: actions (subnet-engine/engine-console/src/git/history/git/actions.rs)
+card end
+card start
+target: src/git/history/git/blame.run
+place: 2 0
+caption: blame (subnet-engine/engine-console/src/git/history/git/blame.rs)
+card end
+card start
+target: src/git/history/git/cache.run
+place: 3 0
+caption: cache (subnet-engine/engine-console/src/git/history/git/cache.rs)
+card end
+card start
+target: src/git/history/git/conflict.run
+place: 4 0
+caption: conflict (subnet-engine/engine-console/src/git/history/git/conflict.rs)
+card end
+card start
+target: src/git/history/git/diff.run
+place: 5 0
+caption: diff (subnet-engine/engine-console/src/git/history/git/diff.rs)
+card end
+card start
+target: src/git/history/git/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/git/history/git/mod.rs)
+card end
+card start
+target: src/git/history/git/rebase.run
+place: 1 1
+caption: rebase (subnet-engine/engine-console/src/git/history/git/rebase.rs)
+card end
+card start
+target: src/git/history/git/status.run
+place: 2 1
+caption: status (subnet-engine/engine-console/src/git/history/git/status.rs)
+card end
+layout end

@@ -11,3 +11,33 @@ pool.run - converted from pool.rs
 tests.run - converted from tests.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-connection-pool
+caption: connection_pool
+card start
+target: cli/file-sync/crates/daemon/src/daemon/connection_pool/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/connection_pool/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/connection_pool/m
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/connection_pool/pool.run
+place: 2 0
+caption: pool (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/connection_pool/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/connection_pool/tests.run
+place: 3 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/connection_pool
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/connection_pool/types.run
+place: 4 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/connection_pool
+card end
+layout end

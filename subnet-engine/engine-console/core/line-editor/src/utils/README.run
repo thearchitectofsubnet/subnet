@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 query.run - converted from query.rs
 text_manipulation.run - converted from text_manipulation.rs
 list end
+
+layout start
+name: map-core-line-editor-src-utils
+caption: utils
+card start
+target: core/line-editor/src/utils/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/utils
+card end
+card start
+target: core/line-editor/src/utils/environment.run
+place: 1 0
+caption: environment (subnet-engine/engine-console/core/line-editor/src/utils/environment.rs)
+card end
+card start
+target: core/line-editor/src/utils/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/utils/mod.rs)
+card end
+card start
+target: core/line-editor/src/utils/query.run
+place: 3 0
+caption: query (subnet-engine/engine-console/core/line-editor/src/utils/query.rs)
+card end
+card start
+target: core/line-editor/src/utils/text_manipulation.run
+place: 4 0
+caption: text manipulation (subnet-engine/engine-console/core/line-editor/src/utils/text_manipulati
+card end
+layout end

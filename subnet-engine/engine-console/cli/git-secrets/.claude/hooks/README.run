@@ -8,3 +8,18 @@ paragraph end
 list start
 deny-secrets.run - converted from deny-secrets.py
 list end
+
+layout start
+name: map-cli-git-secrets-claude-hooks
+caption: hooks
+card start
+target: cli/git-secrets/.claude/hooks/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/.claude/hooks
+card end
+card start
+target: cli/git-secrets/.claude/hooks/deny-secrets.run
+place: 1 0
+caption: deny secrets (subnet-engine/engine-console/cli/git-secrets/.claude/hooks/deny-secrets.py)
+card end
+layout end

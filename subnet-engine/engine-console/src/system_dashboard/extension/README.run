@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 template.run - converted from template.rs
 wasm.run - converted from wasm.rs
 list end
+
+layout start
+name: map-src-system-dashboard-extension
+caption: extension
+card start
+target: src/system_dashboard/extension/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/system_dashboard/extension
+card end
+card start
+target: src/system_dashboard/extension/host_api.run
+place: 1 0
+caption: host api (subnet-engine/engine-console/src/system_dashboard/extension/host_api.rs)
+card end
+card start
+target: src/system_dashboard/extension/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/system_dashboard/extension/mod.rs)
+card end
+card start
+target: src/system_dashboard/extension/template.run
+place: 3 0
+caption: template (subnet-engine/engine-console/src/system_dashboard/extension/template.rs)
+card end
+card start
+target: src/system_dashboard/extension/wasm.run
+place: 4 0
+caption: wasm (subnet-engine/engine-console/src/system_dashboard/extension/wasm.rs)
+card end
+layout end

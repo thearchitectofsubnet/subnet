@@ -12,3 +12,38 @@ concurrent.run - converted from concurrent.rs
 convergence.run - converted from convergence.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-concurrent-delta-work-queue-limiter-tests
+caption: tests
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/c
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/tests/aimd.run
+place: 1 0
+caption: aimd (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_q
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/tests/basic.run
+place: 2 0
+caption: basic (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/tests/concurrent.run
+place: 3 0
+caption: concurrent (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/tests/convergence.run
+place: 4 0
+caption: convergence (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/limiter/tests/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_qu
+card end
+layout end

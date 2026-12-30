@@ -14,3 +14,48 @@ dir_metadata.run - converted from dir_metadata.rs
 entry.run - converted from entry.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-directory-recursive
+caption: recursive
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/batch.run
+place: 1 0
+caption: batch (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/di
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/checksum.run
+place: 2 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/deletion.run
+place: 3 0
+caption: deletion (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/destination.run
+place: 4 0
+caption: destination (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/execu
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/dir_metadata.run
+place: 5 0
+caption: dir metadata (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/exec
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/entry.run
+place: 0 1
+caption: entry (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/di
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/recursive/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/dire
+card end
+layout end

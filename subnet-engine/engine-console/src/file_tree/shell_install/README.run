@@ -14,3 +14,48 @@ powershell.run - converted from powershell.rs
 state.run - converted from state.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-src-file-tree-shell-install
+caption: shell_install
+card start
+target: src/file_tree/shell_install/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/shell_install
+card end
+card start
+target: src/file_tree/shell_install/bash.run
+place: 1 0
+caption: bash (subnet-engine/engine-console/src/file_tree/shell_install/bash.rs)
+card end
+card start
+target: src/file_tree/shell_install/fish.run
+place: 2 0
+caption: fish (subnet-engine/engine-console/src/file_tree/shell_install/fish.rs)
+card end
+card start
+target: src/file_tree/shell_install/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/shell_install/mod.rs)
+card end
+card start
+target: src/file_tree/shell_install/nushell.run
+place: 4 0
+caption: nushell (subnet-engine/engine-console/src/file_tree/shell_install/nushell.rs)
+card end
+card start
+target: src/file_tree/shell_install/powershell.run
+place: 5 0
+caption: powershell (subnet-engine/engine-console/src/file_tree/shell_install/powershell.rs)
+card end
+card start
+target: src/file_tree/shell_install/state.run
+place: 0 1
+caption: state (subnet-engine/engine-console/src/file_tree/shell_install/state.rs)
+card end
+card start
+target: src/file_tree/shell_install/util.run
+place: 1 1
+caption: util (subnet-engine/engine-console/src/file_tree/shell_install/util.rs)
+card end
+layout end

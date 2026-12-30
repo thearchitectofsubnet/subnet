@@ -17,3 +17,63 @@ tree.run - converted from tree.rs
 tui.run - converted from tui.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-config
+caption: explore_config
+card start
+target: src/console_explore/explore_config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore_confi
+card end
+card start
+target: src/console_explore/explore_config/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/src/console_explore/explore_config/app.rs)
+card end
+card start
+target: src/console_explore/explore_config/command.run
+place: 2 0
+caption: command (subnet-engine/engine-console/src/console_explore/explore_config/command.rs)
+card end
+card start
+target: src/console_explore/explore_config/conversion.run
+place: 3 0
+caption: conversion (subnet-engine/engine-console/src/console_explore/explore_config/conversion.rs)
+card end
+card start
+target: src/console_explore/explore_config/example_data.run
+place: 4 0
+caption: example data (subnet-engine/engine-console/src/console_explore/explore_config/example_data
+card end
+card start
+target: src/console_explore/explore_config/input.run
+place: 5 0
+caption: input (subnet-engine/engine-console/src/console_explore/explore_config/input.rs)
+card end
+card start
+target: src/console_explore/explore_config/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_explore/explore_config/mod.rs)
+card end
+card start
+target: src/console_explore/explore_config/syntax_highlight.run
+place: 1 1
+caption: syntax highlight (subnet-engine/engine-console/src/console_explore/explore_config/syntax_h
+card end
+card start
+target: src/console_explore/explore_config/tree.run
+place: 2 1
+caption: tree (subnet-engine/engine-console/src/console_explore/explore_config/tree.rs)
+card end
+card start
+target: src/console_explore/explore_config/tui.run
+place: 3 1
+caption: tui (subnet-engine/engine-console/src/console_explore/explore_config/tui.rs)
+card end
+card start
+target: src/console_explore/explore_config/types.run
+place: 4 1
+caption: types (subnet-engine/engine-console/src/console_explore/explore_config/types.rs)
+card end
+layout end

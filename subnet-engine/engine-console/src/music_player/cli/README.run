@@ -11,3 +11,33 @@ archive_progress.run - converted from archive_progress.rs
 mcp.run - converted from mcp.rs
 plugins.run - converted from plugins.rs
 list end
+
+layout start
+name: map-src-music-player-cli
+caption: cli
+card start
+target: src/music_player/cli/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/cli
+card end
+card start
+target: src/music_player/cli/api_address.run
+place: 1 0
+caption: api address (subnet-engine/engine-console/src/music_player/cli/api_address.rs)
+card end
+card start
+target: src/music_player/cli/archive_progress.run
+place: 2 0
+caption: archive progress (subnet-engine/engine-console/src/music_player/cli/archive_progress.rs)
+card end
+card start
+target: src/music_player/cli/mcp.run
+place: 3 0
+caption: mcp (subnet-engine/engine-console/src/music_player/cli/mcp.rs)
+card end
+card start
+target: src/music_player/cli/plugins.run
+place: 4 0
+caption: plugins (subnet-engine/engine-console/src/music_player/cli/plugins.rs)
+card end
+layout end

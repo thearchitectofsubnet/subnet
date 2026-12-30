@@ -14,3 +14,48 @@ db_row.run - converted from db_row.rs
 db_table.run - converted from db_table.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-database-values-definitions
+caption: definitions
+card start
+target: src/console_command/database/values/definitions/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/database/valu
+card end
+card start
+target: src/console_command/database/values/definitions/db_column.run
+place: 1 0
+caption: db column (subnet-engine/engine-console/src/console_command/database/values/definitions/db
+card end
+card start
+target: src/console_command/database/values/definitions/db_constraint.run
+place: 2 0
+caption: db constraint (subnet-engine/engine-console/src/console_command/database/values/definition
+card end
+card start
+target: src/console_command/database/values/definitions/db_foreignkey.run
+place: 3 0
+caption: db foreignkey (subnet-engine/engine-console/src/console_command/database/values/definition
+card end
+card start
+target: src/console_command/database/values/definitions/db_index.run
+place: 4 0
+caption: db index (subnet-engine/engine-console/src/console_command/database/values/definitions/db_
+card end
+card start
+target: src/console_command/database/values/definitions/db_row.run
+place: 5 0
+caption: db row (subnet-engine/engine-console/src/console_command/database/values/definitions/db_ro
+card end
+card start
+target: src/console_command/database/values/definitions/db_table.run
+place: 0 1
+caption: db table (subnet-engine/engine-console/src/console_command/database/values/definitions/db_
+card end
+card start
+target: src/console_command/database/values/definitions/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/console_command/database/values/definitions/mod.rs)
+card end
+layout end

@@ -1,0 +1,61 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+build.run - Build script (subnet-engine/engine-console/build.rs)
+one-binary-plan.run - one-binary-plan
+shared-libraries-plan.run - shared-libraries-plan
+three-dirs-plan.run - three-dirs-plan
+todo.run - RUN SHELL TODO
+tui-plan.run - tui-plan
+unified-tui-plan.run - unified-tui-plan
+upstream-version.run - upstream-version (subnet/subnet-engine/engine-console/upstream-version.txt)
+list end
+layout start
+name: map-root
+caption: engine-console
+card start
+target: build.run
+place: 0 0
+caption: Build script (subnet-engine/engine-console/build.rs)
+card end
+card start
+target: one-binary-plan.run
+place: 1 0
+caption: one-binary-plan
+card end
+card start
+target: shared-libraries-plan.run
+place: 2 0
+caption: shared-libraries-plan
+card end
+card start
+target: three-dirs-plan.run
+place: 3 0
+caption: three-dirs-plan
+card end
+card start
+target: todo.run
+place: 4 0
+caption: RUN SHELL TODO
+card end
+card start
+target: tui-plan.run
+place: 5 0
+caption: tui-plan
+card end
+card start
+target: unified-tui-plan.run
+place: 0 1
+caption: unified-tui-plan
+card end
+card start
+target: upstream-version.run
+place: 1 1
+caption: upstream-version (subnet/subnet-engine/engine-console/upstream-version.txt)
+card end
+layout end

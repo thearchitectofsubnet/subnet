@@ -12,3 +12,38 @@ gh.run - converted from gh.py
 pr_status.run - converted from pr_status.py
 watch_checks.run - converted from watch_checks.py
 list end
+
+layout start
+name: map-cli-file-sync-tools-ci-diag
+caption: ci_diag
+card start
+target: cli/file-sync/tools/ci_diag/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/ci_diag
+card end
+card start
+target: cli/file-sync/tools/ci_diag/branch_conflicts.run
+place: 1 0
+caption: branch conflicts (subnet-engine/engine-console/cli/file-sync/tools/ci_diag/branch_conflict
+card end
+card start
+target: cli/file-sync/tools/ci_diag/failure_lines.run
+place: 2 0
+caption: failure lines (subnet-engine/engine-console/cli/file-sync/tools/ci_diag/failure_lines.py)
+card end
+card start
+target: cli/file-sync/tools/ci_diag/gh.run
+place: 3 0
+caption: gh (subnet-engine/engine-console/cli/file-sync/tools/ci_diag/gh.py)
+card end
+card start
+target: cli/file-sync/tools/ci_diag/pr_status.run
+place: 4 0
+caption: pr status (subnet-engine/engine-console/cli/file-sync/tools/ci_diag/pr_status.py)
+card end
+card start
+target: cli/file-sync/tools/ci_diag/watch_checks.run
+place: 5 0
+caption: watch checks (subnet-engine/engine-console/cli/file-sync/tools/ci_diag/watch_checks.py)
+card end
+layout end

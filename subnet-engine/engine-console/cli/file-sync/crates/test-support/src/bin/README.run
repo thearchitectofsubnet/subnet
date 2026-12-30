@@ -17,3 +17,63 @@ stall-rsh.run - converted from stall-rsh.rs
 tmp-runner.run - converted from tmp-runner.rs
 transcript-ab.run - converted from transcript-ab.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-test-support-src-bin
+caption: bin
+card start
+target: cli/file-sync/crates/test-support/src/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/test-support
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/capture-rsh.run
+place: 1 0
+caption: capture-rsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/captur
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/lsh-stub.run
+place: 2 0
+caption: lsh-stub (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/lsh-stub.
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/order-rsh.run
+place: 3 0
+caption: order-rsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/order-rs
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/rewrite-rsh.run
+place: 4 0
+caption: rewrite-rsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/rewrit
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/signal-rsh.run
+place: 5 0
+caption: signal-rsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/signal-
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/sigterm-flag-stub.run
+place: 0 1
+caption: sigterm-flag-stub (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/small-buffer-rsh.run
+place: 1 1
+caption: small-buffer-rsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/s
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/stall-rsh.run
+place: 2 1
+caption: stall-rsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/stall-rs
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/tmp-runner.run
+place: 3 1
+caption: tmp-runner (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/tmp-run
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin/transcript-ab.run
+place: 4 1
+caption: transcript-ab (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin/tran
+card end
+layout end

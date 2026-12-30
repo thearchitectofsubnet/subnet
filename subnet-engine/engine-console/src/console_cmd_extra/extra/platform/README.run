@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-cmd-extra-extra-platform
+caption: platform
+card start
+target: src/console_cmd_extra/extra/platform/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/platf
+card end
+card start
+target: src/console_cmd_extra/extra/platform/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_extra/extra/platform/mod.rs)
+card end
+layout end

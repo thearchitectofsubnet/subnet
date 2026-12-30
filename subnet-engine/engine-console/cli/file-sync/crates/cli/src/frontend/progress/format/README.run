@@ -14,3 +14,48 @@ rate.run - converted from rate.rs
 remaining.run - converted from remaining.rs
 size.run - converted from size.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-progress-format
+caption: format
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/event.run
+place: 1 0
+caption: event (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/format/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/list.run
+place: 2 0
+caption: list (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/format/l
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/format/mo
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/progress.run
+place: 4 0
+caption: progress (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/form
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/rate.run
+place: 5 0
+caption: rate (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/format/r
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/remaining.run
+place: 0 1
+caption: remaining (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/for
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/format/size.run
+place: 1 1
+caption: size (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/format/s
+card end
+layout end

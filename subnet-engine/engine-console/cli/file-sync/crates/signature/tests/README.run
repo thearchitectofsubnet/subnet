@@ -11,3 +11,33 @@ integration_tests.run - converted from integration_tests.rs
 large_file_handling.run - converted from large_file_handling.rs
 parallel_tests.run - converted from parallel_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-signature-tests
+caption: tests
+card start
+target: cli/file-sync/crates/signature/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/signature/te
+card end
+card start
+target: cli/file-sync/crates/signature/tests/block_size_tests.run
+place: 1 0
+caption: block size tests (subnet-engine/engine-console/cli/file-sync/crates/signature/tests/block_
+card end
+card start
+target: cli/file-sync/crates/signature/tests/integration_tests.run
+place: 2 0
+caption: integration tests (subnet-engine/engine-console/cli/file-sync/crates/signature/tests/integ
+card end
+card start
+target: cli/file-sync/crates/signature/tests/large_file_handling.run
+place: 3 0
+caption: large file handling (subnet-engine/engine-console/cli/file-sync/crates/signature/tests/lar
+card end
+card start
+target: cli/file-sync/crates/signature/tests/parallel_tests.run
+place: 4 0
+caption: parallel tests (subnet-engine/engine-console/cli/file-sync/crates/signature/tests/parallel
+card end
+layout end

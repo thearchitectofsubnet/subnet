@@ -28,3 +28,108 @@ tuicrignore.run - converted from tuicrignore.rs
 update.run - converted from update.rs
 word_diff.run - converted from word_diff.rs
 list end
+
+layout start
+name: map-src-code-review
+caption: code_review
+card start
+target: src/code_review/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/src
+card end
+card start
+target: src/code_review/cli.run
+place: 1 0
+caption: cli (subnet-engine/engine-console/src/code_review/cli.rs)
+card end
+card start
+target: src/code_review/comment_vim.run
+place: 2 0
+caption: comment vim (subnet-engine/engine-console/src/code_review/comment_vim.rs)
+card end
+card start
+target: src/code_review/editor.run
+place: 3 0
+caption: editor (subnet-engine/engine-console/src/code_review/editor.rs)
+card end
+card start
+target: src/code_review/error.run
+place: 4 0
+caption: error (subnet-engine/engine-console/src/code_review/error.rs)
+card end
+card start
+target: src/code_review/generated.run
+place: 5 0
+caption: generated (subnet-engine/engine-console/src/code_review/generated.rs)
+card end
+card start
+target: src/code_review/handler.run
+place: 0 1
+caption: handler (subnet-engine/engine-console/src/code_review/handler.rs)
+card end
+card start
+target: src/code_review/hash.run
+place: 1 1
+caption: hash (subnet-engine/engine-console/src/code_review/hash.rs)
+card end
+card start
+target: src/code_review/process.run
+place: 2 1
+caption: process (subnet-engine/engine-console/src/code_review/process.rs)
+card end
+card start
+target: src/code_review/profile.run
+place: 3 1
+caption: profile (subnet-engine/engine-console/src/code_review/profile.rs)
+card end
+card start
+target: src/code_review/resume.run
+place: 4 1
+caption: resume (subnet-engine/engine-console/src/code_review/resume.rs)
+card end
+card start
+target: src/code_review/review_cli.run
+place: 5 1
+caption: review cli (subnet-engine/engine-console/src/code_review/review_cli.rs)
+card end
+card start
+target: src/code_review/review_store.run
+place: 0 2
+caption: review store (subnet-engine/engine-console/src/code_review/review_store.rs)
+card end
+card start
+target: src/code_review/skill.run
+place: 1 2
+caption: skill (subnet-engine/engine-console/src/code_review/skill.rs)
+card end
+card start
+target: src/code_review/slug.run
+place: 2 2
+caption: slug (subnet-engine/engine-console/src/code_review/slug.rs)
+card end
+card start
+target: src/code_review/terminal_state.run
+place: 3 2
+caption: terminal state (subnet-engine/engine-console/src/code_review/terminal_state.rs)
+card end
+card start
+target: src/code_review/text_edit.run
+place: 4 2
+caption: text edit (subnet-engine/engine-console/src/code_review/text_edit.rs)
+card end
+card start
+target: src/code_review/tuicrignore.run
+place: 5 2
+caption: tuicrignore (subnet-engine/engine-console/src/code_review/tuicrignore.rs)
+card end
+card start
+target: src/code_review/update.run
+place: 0 3
+caption: update (subnet-engine/engine-console/src/code_review/update.rs)
+card end
+card start
+target: src/code_review/word_diff.run
+place: 1 3
+caption: word diff (subnet-engine/engine-console/src/code_review/word_diff.rs)
+card end
+layout end

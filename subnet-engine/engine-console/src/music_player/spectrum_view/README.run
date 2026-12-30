@@ -17,3 +17,63 @@ squares.run - converted from squares.rs
 stereo.run - converted from stereo.rs
 trail.run - converted from trail.rs
 list end
+
+layout start
+name: map-src-music-player-spectrum-view
+caption: spectrum_view
+card start
+target: src/music_player/spectrum_view/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/spectrum_view
+card end
+card start
+target: src/music_player/spectrum_view/axis.run
+place: 1 0
+caption: axis (subnet-engine/engine-console/src/music_player/spectrum_view/axis.rs)
+card end
+card start
+target: src/music_player/spectrum_view/braille.run
+place: 2 0
+caption: braille (subnet-engine/engine-console/src/music_player/spectrum_view/braille.rs)
+card end
+card start
+target: src/music_player/spectrum_view/fire.run
+place: 3 0
+caption: fire (subnet-engine/engine-console/src/music_player/spectrum_view/fire.rs)
+card end
+card start
+target: src/music_player/spectrum_view/radial.run
+place: 4 0
+caption: radial (subnet-engine/engine-console/src/music_player/spectrum_view/radial.rs)
+card end
+card start
+target: src/music_player/spectrum_view/ridge.run
+place: 5 0
+caption: ridge (subnet-engine/engine-console/src/music_player/spectrum_view/ridge.rs)
+card end
+card start
+target: src/music_player/spectrum_view/smooth.run
+place: 0 1
+caption: smooth (subnet-engine/engine-console/src/music_player/spectrum_view/smooth.rs)
+card end
+card start
+target: src/music_player/spectrum_view/sparks.run
+place: 1 1
+caption: sparks (subnet-engine/engine-console/src/music_player/spectrum_view/sparks.rs)
+card end
+card start
+target: src/music_player/spectrum_view/squares.run
+place: 2 1
+caption: squares (subnet-engine/engine-console/src/music_player/spectrum_view/squares.rs)
+card end
+card start
+target: src/music_player/spectrum_view/stereo.run
+place: 3 1
+caption: stereo (subnet-engine/engine-console/src/music_player/spectrum_view/stereo.rs)
+card end
+card start
+target: src/music_player/spectrum_view/trail.run
+place: 4 1
+caption: trail (subnet-engine/engine-console/src/music_player/spectrum_view/trail.rs)
+card end
+layout end

@@ -21,3 +21,83 @@ stats.run - converted from stats.rs
 store.run - converted from store.rs
 sync.run - converted from sync.rs
 list end
+
+layout start
+name: map-src-shell-history-command-client
+caption: client
+card start
+target: src/shell_history/command/client/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history/command/client
+card end
+card start
+target: src/shell_history/command/client/account.run
+place: 1 0
+caption: account (subnet-engine/engine-console/src/shell_history/command/client/account.rs)
+card end
+card start
+target: src/shell_history/command/client/config.run
+place: 2 0
+caption: config (subnet-engine/engine-console/src/shell_history/command/client/config.rs)
+card end
+card start
+target: src/shell_history/command/client/default_config.run
+place: 3 0
+caption: default config (subnet-engine/engine-console/src/shell_history/command/client/default_conf
+card end
+card start
+target: src/shell_history/command/client/doctor.run
+place: 4 0
+caption: doctor (subnet-engine/engine-console/src/shell_history/command/client/doctor.rs)
+card end
+card start
+target: src/shell_history/command/client/ensure.run
+place: 5 0
+caption: ensure (subnet-engine/engine-console/src/shell_history/command/client/ensure.rs)
+card end
+card start
+target: src/shell_history/command/client/history.run
+place: 0 1
+caption: history (subnet-engine/engine-console/src/shell_history/command/client/history.rs)
+card end
+card start
+target: src/shell_history/command/client/import.run
+place: 1 1
+caption: import (subnet-engine/engine-console/src/shell_history/command/client/import.rs)
+card end
+card start
+target: src/shell_history/command/client/info.run
+place: 2 1
+caption: info (subnet-engine/engine-console/src/shell_history/command/client/info.rs)
+card end
+card start
+target: src/shell_history/command/client/init.run
+place: 3 1
+caption: init (subnet-engine/engine-console/src/shell_history/command/client/init.rs)
+card end
+card start
+target: src/shell_history/command/client/search.run
+place: 4 1
+caption: search (subnet-engine/engine-console/src/shell_history/command/client/search.rs)
+card end
+card start
+target: src/shell_history/command/client/server.run
+place: 5 1
+caption: server (subnet-engine/engine-console/src/shell_history/command/client/server.rs)
+card end
+card start
+target: src/shell_history/command/client/stats.run
+place: 0 2
+caption: stats (subnet-engine/engine-console/src/shell_history/command/client/stats.rs)
+card end
+card start
+target: src/shell_history/command/client/store.run
+place: 1 2
+caption: store (subnet-engine/engine-console/src/shell_history/command/client/store.rs)
+card end
+card start
+target: src/shell_history/command/client/sync.run
+place: 2 2
+caption: sync (subnet-engine/engine-console/src/shell_history/command/client/sync.rs)
+card end
+layout end

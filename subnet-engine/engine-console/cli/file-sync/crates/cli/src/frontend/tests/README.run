@@ -170,3 +170,828 @@ verbose.run - converted from verbose.rs
 version.run - converted from version.rs
 xattrs.run - converted from xattrs.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-tests
+caption: tests
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/acls.run
+place: 1 0
+caption: acls (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/acls.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/archive.run
+place: 2 0
+caption: archive (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/archive.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/backup.run
+place: 3 0
+caption: backup (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/backup.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/bind.run
+place: 4 0
+caption: bind (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/bind.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/bwlimit.run
+place: 5 0
+caption: bwlimit (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/bwlimit.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/checksum.run
+place: 0 1
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/checksu
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/chown.run
+place: 1 1
+caption: chown (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/chown.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/clap.run
+place: 2 1
+caption: clap (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/clap.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/collect.run
+place: 3 1
+caption: collect (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/collect.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/combined.run
+place: 4 1
+caption: combined (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/combine
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/common.run
+place: 5 1
+caption: common (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/common.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/compress_level_upstream.run
+place: 0 2
+caption: compress level upstream (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronten
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/compression.run
+place: 1 2
+caption: compression (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/comp
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/connect.run
+place: 2 2
+caption: connect (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/connect.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/daemon.run
+place: 3 2
+caption: daemon (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/daemon.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/delete.run
+place: 4 2
+caption: delete (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/delete.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/dry_run.run
+place: 5 2
+caption: dry run (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/dry_run.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/empty_flist_transfer.run
+place: 0 3
+caption: empty flist transfer (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/t
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/error_recovery.run
+place: 1 3
+caption: error recovery (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/e
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/error_recovery_integration.run
+place: 2 3
+caption: error recovery integration (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/exclude_lsh_matrix.run
+place: 3 3
+caption: exclude lsh matrix (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tes
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/exit_code_fidelity_tests.run
+place: 4 3
+caption: exit code fidelity tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronte
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/files_from.run
+place: 5 3
+caption: files from (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/files
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/filter_behavior_comprehensive.run
+place: 0 4
+caption: filter behavior comprehensive (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/format.run
+place: 1 4
+caption: format (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/format.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/h.run
+place: 2 4
+caption: h (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/h.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/help.run
+place: 3 4
+caption: help (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/help.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/human_readable_format.run
+place: 4 4
+caption: human readable format (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/iconv.run
+place: 5 4
+caption: iconv (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/iconv.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/info_debug.run
+place: 0 5
+caption: info debug (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/info_
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/invalid.run
+place: 1 5
+caption: invalid (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/invalid.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/itemize_format_upstream.run
+place: 2 5
+caption: itemize format upstream (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronten
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/list_only.run
+place: 3 5
+caption: list only (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/list_o
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/log_file.run
+place: 4 5
+caption: log file (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/log_fil
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/long.run
+place: 5 5
+caption: long (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/long.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/mod.run
+place: 0 6
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/module.run
+place: 1 6
+caption: module (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/module.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/non.run
+place: 2 6
+caption: non (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/non.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/operands.run
+place: 3 6
+caption: operands (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/operand
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/outbuf.run
+place: 4 6
+caption: outbuf (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/outbuf.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/output_parity.run
+place: 5 6
+caption: output parity (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/ou
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_allows.run
+place: 0 7
+caption: parse args allows (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/test
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_captures.run
+place: 1 7
+caption: parse args captures (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/te
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_collects.run
+place: 2 7
+caption: parse args collects (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/te
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_compress.run
+place: 3 7
+caption: parse args compress (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/te
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_no.run
+place: 4 7
+caption: parse args no (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/pa
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_reads.run
+place: 5 7
+caption: parse args reads (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_append.run
+place: 0 8
+caption: parse args recognises append (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_apple_double.run
+place: 1 8
+caption: parse args recognises apple double (subnet-engine/engine-console/cli/file-sync/crates/cli/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_archive.run
+place: 2 8
+caption: parse args recognises archive (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_batch.run
+place: 3 8
+caption: parse args recognises batch (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_block_size.run
+place: 4 8
+caption: parse args recognises block size (subnet-engine/engine-console/cli/file-sync/crates/cli/sr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_blocking.run
+place: 5 8
+caption: parse args recognises blocking (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_checksum.run
+place: 0 9
+caption: parse args recognises checksum (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_chown.run
+place: 1 9
+caption: parse args recognises chown (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_compress.run
+place: 2 9
+caption: parse args recognises compress (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_copy.run
+place: 3 9
+caption: parse args recognises copy (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_cvs.run
+place: 4 9
+caption: parse args recognises cvs (subnet-engine/engine-console/cli/file-sync/crates/cli/src/front
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_delay.run
+place: 5 9
+caption: parse args recognises delay (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_devices.run
+place: 0 10
+caption: parse args recognises devices (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_executability.run
+place: 1 10
+caption: parse args recognises executability (subnet-engine/engine-console/cli/file-sync/crates/cli
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_existing.run
+place: 2 10
+caption: parse args recognises existing (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_force.run
+place: 3 10
+caption: parse args recognises force (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_fsync.run
+place: 4 10
+caption: parse args recognises fsync (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_fuzzy.run
+place: 5 10
+caption: parse args recognises fuzzy (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_group.run
+place: 0 11
+caption: parse args recognises group (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_hard.run
+place: 1 11
+caption: parse args recognises hard (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_human.run
+place: 2 11
+caption: parse args recognises human (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_iconv.run
+place: 3 11
+caption: parse args recognises iconv (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_ignore_times.run
+place: 4 11
+caption: parse args recognises ignore times (subnet-engine/engine-console/cli/file-sync/crates/cli/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_implied.run
+place: 5 11
+caption: parse args recognises implied (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_inplace.run
+place: 0 12
+caption: parse args recognises inplace (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_itemize.run
+place: 1 12
+caption: parse args recognises itemize (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_keep.run
+place: 2 12
+caption: parse args recognises keep (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_list.run
+place: 3 12
+caption: parse args recognises list (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_log.run
+place: 4 12
+caption: parse args recognises log (subnet-engine/engine-console/cli/file-sync/crates/cli/src/front
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_mkpath.run
+place: 5 12
+caption: parse args recognises mkpath (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_modify.run
+place: 0 13
+caption: parse args recognises modify (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_msgs2stderr.run
+place: 1 13
+caption: parse args recognises msgs2stderr (subnet-engine/engine-console/cli/file-sync/crates/cli/s
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_no.run
+place: 2 13
+caption: parse args recognises no (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronte
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_numeric.run
+place: 3 13
+caption: parse args recognises numeric (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_one.run
+place: 4 13
+caption: parse args recognises one (subnet-engine/engine-console/cli/file-sync/crates/cli/src/front
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_outbuf.run
+place: 5 13
+caption: parse args recognises outbuf (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_owner.run
+place: 0 14
+caption: parse args recognises owner (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_partial.run
+place: 1 14
+caption: parse args recognises partial (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_password.run
+place: 2 14
+caption: parse args recognises password (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_perms.run
+place: 3 14
+caption: parse args recognises perms (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_port.run
+place: 4 14
+caption: parse args recognises port (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_preallocate.run
+place: 5 14
+caption: parse args recognises preallocate (subnet-engine/engine-console/cli/file-sync/crates/cli/s
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_prune.run
+place: 0 15
+caption: parse args recognises prune (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_quic.run
+place: 1 15
+caption: parse args recognises quic (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_recursive.run
+place: 2 15
+caption: parse args recognises recursive (subnet-engine/engine-console/cli/file-sync/crates/cli/src
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_relative.run
+place: 3 15
+caption: parse args recognises relative (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_remove.run
+place: 4 15
+caption: parse args recognises remove (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_safe.run
+place: 5 15
+caption: parse args recognises safe (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_sockopts.run
+place: 0 16
+caption: parse args recognises sockopts (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_sparse.run
+place: 1 16
+caption: parse args recognises sparse (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_specials.run
+place: 2 16
+caption: parse args recognises specials (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_stats.run
+place: 3 16
+caption: parse args recognises stats (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_stop.run
+place: 4 16
+caption: parse args recognises stop (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_super.run
+place: 5 16
+caption: parse args recognises super (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_temp.run
+place: 0 17
+caption: parse args recognises temp (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_update.run
+place: 1 17
+caption: parse args recognises update (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_recognises_whole.run
+place: 2 17
+caption: parse args recognises whole (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_records.run
+place: 3 17
+caption: parse args records (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tes
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_rejects.run
+place: 4 17
+caption: parse args rejects (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tes
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_resets.run
+place: 5 17
+caption: parse args resets (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/test
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_respects.run
+place: 0 18
+caption: parse args respects (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/te
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_args_sets.run
+place: 1 18
+caption: parse args sets (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_checksum.run
+place: 2 18
+caption: parse checksum (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/p
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_compress.run
+place: 3 18
+caption: parse compress (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/p
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_max.run
+place: 4 18
+caption: parse max (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse_
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_max_alloc.run
+place: 5 18
+caption: parse max alloc (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_modify.run
+place: 0 19
+caption: parse modify (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/par
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/parse_size.run
+place: 1 19
+caption: parse size (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/parse
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/password.run
+place: 2 19
+caption: password (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/passwor
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/progress.run
+place: 3 19
+caption: progress (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/progres
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/progress2_format_parity.run
+place: 4 19
+caption: progress2 format parity (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronten
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/progress_format_upstream.run
+place: 5 19
+caption: progress format upstream (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronte
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/progress_live.run
+place: 0 20
+caption: progress live (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/pr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/progress_render.run
+place: 1 20
+caption: progress render (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/protocol.run
+place: 2 20
+caption: protocol (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/protoco
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/remote.run
+place: 3 20
+caption: remote (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/remote.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/rsync.run
+place: 4 20
+caption: rsync (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/rsync.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/run.run
+place: 5 20
+caption: run (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/run.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/short.run
+place: 0 21
+caption: short (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/short.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/size.run
+place: 1 21
+caption: size (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/size.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/stats.run
+place: 2 21
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/stats.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/stderr_lines.run
+place: 3 21
+caption: stderr lines (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/std
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/stop.run
+place: 4 21
+caption: stop (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/stop.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/timeout.run
+place: 5 21
+caption: timeout (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/timeout.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/tracing_integration.run
+place: 0 22
+caption: tracing integration (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/te
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_copies.run
+place: 1 22
+caption: transfer request copies (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronten
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_reports.run
+place: 2 22
+caption: transfer request reports (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronte
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_skips_directories_without_recursion.run
+place: 3 22
+caption: transfer request skips directories without recursion (subnet-engine/engine-console/cli/fil
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_apple_double.run
+place: 4 22
+caption: transfer request with apple double (subnet-engine/engine-console/cli/file-sync/crates/cli/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_archive.run
+place: 5 22
+caption: transfer request with archive (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_bwlimit.run
+place: 0 23
+caption: transfer request with bwlimit (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_cvs.run
+place: 1 23
+caption: transfer request with cvs (subnet-engine/engine-console/cli/file-sync/crates/cli/src/front
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_delete.run
+place: 2 23
+caption: transfer request with delete (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_duplicates.run
+place: 3 23
+caption: transfer request with duplicates (subnet-engine/engine-console/cli/file-sync/crates/cli/sr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_exclude.run
+place: 4 23
+caption: transfer request with exclude (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_executability.run
+place: 5 23
+caption: transfer request with executability (subnet-engine/engine-console/cli/file-sync/crates/cli
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_files.run
+place: 0 24
+caption: transfer request with files (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_files_from.run
+place: 1 24
+caption: transfer request with files from (subnet-engine/engine-console/cli/file-sync/crates/cli/sr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_filter.run
+place: 2 24
+caption: transfer request with filter (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_from0.run
+place: 3 24
+caption: transfer request with from0 (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_ignore.run
+place: 4 24
+caption: transfer request with ignore (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_ignore_times.run
+place: 5 24
+caption: transfer request with ignore times (subnet-engine/engine-console/cli/file-sync/crates/cli/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_include.run
+place: 0 25
+caption: transfer request with include (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_itemize.run
+place: 1 25
+caption: transfer request with itemize (subnet-engine/engine-console/cli/file-sync/crates/cli/src/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_no.run
+place: 2 25
+caption: transfer request with no (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fronte
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_omit.run
+place: 3 25
+caption: transfer request with omit (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_out.run
+place: 4 25
+caption: transfer request with out (subnet-engine/engine-console/cli/file-sync/crates/cli/src/front
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_owner.run
+place: 5 25
+caption: transfer request with owner (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_perms.run
+place: 0 26
+caption: transfer request with perms (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_relative.run
+place: 1 26
+caption: transfer request with relative (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_remove.run
+place: 2 26
+caption: transfer request with remove (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_sparse.run
+place: 3 26
+caption: transfer request with sparse (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fr
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/transfer_request_with_times.run
+place: 4 26
+caption: transfer request with times (subnet-engine/engine-console/cli/file-sync/crates/cli/src/fro
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/verbose.run
+place: 5 26
+caption: verbose (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/verbose.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/version.run
+place: 0 27
+caption: version (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/version.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/xattrs.run
+place: 1 27
+caption: xattrs (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/xattrs.rs
+card end
+layout end

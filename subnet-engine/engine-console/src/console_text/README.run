@@ -9,3 +9,23 @@ list start
 lib.run - module root, re-exports the public pure functions
 text.run - pure text fitting implementation (text.rs)
 list end
+
+layout start
+name: map-src-console-text
+caption: console_text
+card start
+target: src/console_text/README.run
+place: 0 0
+caption: console_text (src/console_text/README.run)
+card end
+card start
+target: src/console_text/lib.run
+place: 1 0
+caption: Lib (console_text/lib) (src/console_text/lib.run)
+card end
+card start
+target: src/console_text/text.run
+place: 2 0
+caption: Text (console_text/text) (src/console_text/text.run)
+card end
+layout end

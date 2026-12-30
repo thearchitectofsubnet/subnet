@@ -17,3 +17,63 @@ hook.run - converted from hook.rs
 lib.run - converted from lib.rs
 shadow.run - converted from shadow.rs
 list end
+
+layout start
+name: map-cli-console-patches-shadow-rs-src
+caption: src
+card start
+target: cli/console/patches/shadow-rs/src/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/patches/shadow-rs/src
+card end
+card start
+target: cli/console/patches/shadow-rs/src/build.run
+place: 1 0
+caption: build (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/build.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/ci.run
+place: 2 0
+caption: ci (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/ci.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/date_time.run
+place: 3 0
+caption: date time (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/date_time.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/env.run
+place: 4 0
+caption: env (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/env.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/err.run
+place: 5 0
+caption: err (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/err.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/gen_const.run
+place: 0 1
+caption: gen const (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/gen_const.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/git.run
+place: 1 1
+caption: git (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/git.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/hook.run
+place: 2 1
+caption: hook (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/hook.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/lib.run
+place: 3 1
+caption: lib (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/lib.rs)
+card end
+card start
+target: cli/console/patches/shadow-rs/src/shadow.run
+place: 4 1
+caption: shadow (subnet-engine/engine-console/cli/console/patches/shadow-rs/src/shadow.rs)
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 fuzz_filter_chain.run - converted from fuzz_filter_chain.rs
 fuzz_filter_parse.run - converted from fuzz_filter_parse.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-filters-fuzz-fuzz-targets
+caption: fuzz_targets
+card start
+target: cli/file-sync/crates/filters/fuzz/fuzz_targets/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz
+card end
+card start
+target: cli/file-sync/crates/filters/fuzz/fuzz_targets/fuzz_filter_chain.run
+place: 1 0
+caption: fuzz filter chain (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/fuzz_tar
+card end
+card start
+target: cli/file-sync/crates/filters/fuzz/fuzz_targets/fuzz_filter_parse.run
+place: 2 0
+caption: fuzz filter parse (subnet-engine/engine-console/cli/file-sync/crates/filters/fuzz/fuzz_tar
+card end
+layout end

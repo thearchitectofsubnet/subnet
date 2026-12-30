@@ -148,3 +148,13 @@ The crate re-exports `core::server::ServerConfig`, `ServerRole`, `ServerStats`,
 and related types for convenient server embedding.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-embedding
+caption: embedding
+card start
+target: cli/file-sync/crates/embedding/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/embedding/README.md)
+card end
+layout end

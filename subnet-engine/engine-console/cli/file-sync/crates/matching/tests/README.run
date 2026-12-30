@@ -27,3 +27,113 @@ short_final_block_match.run - converted from short_final_block_match.rs
 sparse_match_fixture.run - converted from sparse_match_fixture.rs
 zsync_wire_parity.run - converted from zsync_wire_parity.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-matching-tests
+caption: tests
+card start
+target: cli/file-sync/crates/matching/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/tes
+card end
+card start
+target: cli/file-sync/crates/matching/tests/block_matching_accuracy.run
+place: 1 0
+caption: block matching accuracy (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/
+card end
+card start
+target: cli/file-sync/crates/matching/tests/collision_skip_eof.run
+place: 2 0
+caption: collision skip eof (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/colli
+card end
+card start
+target: cli/file-sync/crates/matching/tests/consecutive_match_bound.run
+place: 3 0
+caption: consecutive match bound (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/
+card end
+card start
+target: cli/file-sync/crates/matching/tests/consecutive_match_successor.run
+place: 4 0
+caption: consecutive match successor (subnet-engine/engine-console/cli/file-sync/crates/matching/te
+card end
+card start
+target: cli/file-sync/crates/matching/tests/debug_hash_emissions.run
+place: 5 0
+caption: debug hash emissions (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/deb
+card end
+card start
+target: cli/file-sync/crates/matching/tests/deltasum_emissions.run
+place: 0 1
+caption: deltasum emissions (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/delta
+card end
+card start
+target: cli/file-sync/crates/matching/tests/fuzzy_level_tests.run
+place: 1 1
+caption: fuzzy level tests (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/fuzzy_
+card end
+card start
+target: cli/file-sync/crates/matching/tests/integration_tests.run
+place: 2 1
+caption: integration tests (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/integr
+card end
+card start
+target: cli/file-sync/crates/matching/tests/parallel_delta_bithash_order_neutral.run
+place: 3 1
+caption: parallel delta bithash order neutral (subnet-engine/engine-console/cli/file-sync/crates/ma
+card end
+card start
+target: cli/file-sync/crates/matching/tests/parallel_delta_stripe_invariance.run
+place: 4 1
+caption: parallel delta stripe invariance (subnet-engine/engine-console/cli/file-sync/crates/matchi
+card end
+card start
+target: cli/file-sync/crates/matching/tests/parallel_delta_wire_parity.run
+place: 5 1
+caption: parallel delta wire parity (subnet-engine/engine-console/cli/file-sync/crates/matching/tes
+card end
+card start
+target: cli/file-sync/crates/matching/tests/parallel_inplace_bailout.run
+place: 0 2
+caption: parallel inplace bailout (subnet-engine/engine-console/cli/file-sync/crates/matching/tests
+card end
+card start
+target: cli/file-sync/crates/matching/tests/repeated_basis_block.run
+place: 1 2
+caption: repeated basis block (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/rep
+card end
+card start
+target: cli/file-sync/crates/matching/tests/rsum_collision_fixture.run
+place: 2 2
+caption: rsum collision fixture (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/r
+card end
+card start
+target: cli/file-sync/crates/matching/tests/seq_match_golden.run
+place: 3 2
+caption: seq match golden (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/seq_mat
+card end
+card start
+target: cli/file-sync/crates/matching/tests/shifted_insertion_fixture.run
+place: 4 2
+caption: shifted insertion fixture (subnet-engine/engine-console/cli/file-sync/crates/matching/test
+card end
+card start
+target: cli/file-sync/crates/matching/tests/short_final_block_boundaries.run
+place: 5 2
+caption: short final block boundaries (subnet-engine/engine-console/cli/file-sync/crates/matching/t
+card end
+card start
+target: cli/file-sync/crates/matching/tests/short_final_block_match.run
+place: 0 3
+caption: short final block match (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/
+card end
+card start
+target: cli/file-sync/crates/matching/tests/sparse_match_fixture.run
+place: 1 3
+caption: sparse match fixture (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/spa
+card end
+card start
+target: cli/file-sync/crates/matching/tests/zsync_wire_parity.run
+place: 2 3
+caption: zsync wire parity (subnet-engine/engine-console/cli/file-sync/crates/matching/tests/zsync_
+card end
+layout end

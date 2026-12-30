@@ -11,3 +11,33 @@ progress_bar.run - converted from progress_bar.rs
 roles.run - converted from roles.rs
 sort_utils.run - converted from sort_utils.rs
 list end
+
+layout start
+name: map-src-console-command
+caption: console_command
+card start
+target: src/console_command/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command
+card end
+card start
+target: src/console_command/default_context.run
+place: 1 0
+caption: default context (subnet-engine/engine-console/src/console_command/default_context.rs)
+card end
+card start
+target: src/console_command/progress_bar.run
+place: 2 0
+caption: progress bar (subnet-engine/engine-console/src/console_command/progress_bar.rs)
+card end
+card start
+target: src/console_command/roles.run
+place: 3 0
+caption: roles (subnet-engine/engine-console/src/console_command/roles.rs)
+card end
+card start
+target: src/console_command/sort_utils.run
+place: 4 0
+caption: sort utils (subnet-engine/engine-console/src/console_command/sort_utils.rs)
+card end
+layout end

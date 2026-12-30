@@ -14,3 +14,48 @@ freshrss.run - converted from freshrss.rs
 link_hints.run - converted from link_hints.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-rss-reader-state
+caption: state
+card start
+target: src/rss_reader/state/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/rss_reader/state
+card end
+card start
+target: src/rss_reader/state/add_feed.run
+place: 1 0
+caption: add feed (subnet-engine/engine-console/src/rss_reader/state/add_feed.rs)
+card end
+card start
+target: src/rss_reader/state/category_picker.run
+place: 2 0
+caption: category picker (subnet-engine/engine-console/src/rss_reader/state/category_picker.rs)
+card end
+card start
+target: src/rss_reader/state/feed_editor.run
+place: 3 0
+caption: feed editor (subnet-engine/engine-console/src/rss_reader/state/feed_editor.rs)
+card end
+card start
+target: src/rss_reader/state/file_prompt.run
+place: 4 0
+caption: file prompt (subnet-engine/engine-console/src/rss_reader/state/file_prompt.rs)
+card end
+card start
+target: src/rss_reader/state/freshrss.run
+place: 5 0
+caption: freshrss (subnet-engine/engine-console/src/rss_reader/state/freshrss.rs)
+card end
+card start
+target: src/rss_reader/state/link_hints.run
+place: 0 1
+caption: link hints (subnet-engine/engine-console/src/rss_reader/state/link_hints.rs)
+card end
+card start
+target: src/rss_reader/state/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/rss_reader/state/mod.rs)
+card end
+layout end

@@ -24,3 +24,98 @@ review_threads.run - converted from review_threads.rs
 tabs.run - converted from tabs.rs
 terminal_inspector.run - converted from terminal_inspector.rs
 list end
+
+layout start
+name: map-src-git-forge-ui
+caption: ui
+card start
+target: src/git/forge/ui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/ui
+card end
+card start
+target: src/git/forge/ui/cards.run
+place: 1 0
+caption: cards (subnet-engine/engine-console/src/git/forge/ui/cards.rs)
+card end
+card start
+target: src/git/forge/ui/compaction.run
+place: 2 0
+caption: compaction (subnet-engine/engine-console/src/git/forge/ui/compaction.rs)
+card end
+card start
+target: src/git/forge/ui/dashboard.run
+place: 3 0
+caption: dashboard (subnet-engine/engine-console/src/git/forge/ui/dashboard.rs)
+card end
+card start
+target: src/git/forge/ui/diff.run
+place: 4 0
+caption: diff (subnet-engine/engine-console/src/git/forge/ui/diff.rs)
+card end
+card start
+target: src/git/forge/ui/form.run
+place: 5 0
+caption: form (subnet-engine/engine-console/src/git/forge/ui/form.rs)
+card end
+card start
+target: src/git/forge/ui/helpers.run
+place: 0 1
+caption: helpers (subnet-engine/engine-console/src/git/forge/ui/helpers.rs)
+card end
+card start
+target: src/git/forge/ui/inspector.run
+place: 1 1
+caption: inspector (subnet-engine/engine-console/src/git/forge/ui/inspector.rs)
+card end
+card start
+target: src/git/forge/ui/job_trace.run
+place: 2 1
+caption: job trace (subnet-engine/engine-console/src/git/forge/ui/job_trace.rs)
+card end
+card start
+target: src/git/forge/ui/layout.run
+place: 3 1
+caption: layout (subnet-engine/engine-console/src/git/forge/ui/layout.rs)
+card end
+card start
+target: src/git/forge/ui/mod.run
+place: 4 1
+caption: mod (subnet-engine/engine-console/src/git/forge/ui/mod.rs)
+card end
+card start
+target: src/git/forge/ui/modal.run
+place: 5 1
+caption: modal (subnet-engine/engine-console/src/git/forge/ui/modal.rs)
+card end
+card start
+target: src/git/forge/ui/overlays.run
+place: 0 2
+caption: overlays (subnet-engine/engine-console/src/git/forge/ui/overlays.rs)
+card end
+card start
+target: src/git/forge/ui/render_ctx.run
+place: 1 2
+caption: render ctx (subnet-engine/engine-console/src/git/forge/ui/render_ctx.rs)
+card end
+card start
+target: src/git/forge/ui/review_submit.run
+place: 2 2
+caption: review submit (subnet-engine/engine-console/src/git/forge/ui/review_submit.rs)
+card end
+card start
+target: src/git/forge/ui/review_threads.run
+place: 3 2
+caption: review threads (subnet-engine/engine-console/src/git/forge/ui/review_threads.rs)
+card end
+card start
+target: src/git/forge/ui/tabs.run
+place: 4 2
+caption: tabs (subnet-engine/engine-console/src/git/forge/ui/tabs.rs)
+card end
+card start
+target: src/git/forge/ui/terminal_inspector.run
+place: 5 2
+caption: terminal inspector (subnet-engine/engine-console/src/git/forge/ui/terminal_inspector.rs)
+card end
+layout end

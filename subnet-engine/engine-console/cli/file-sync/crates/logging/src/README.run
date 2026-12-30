@@ -26,3 +26,108 @@ tracing_macros.run - converted from tracing_macros.rs
 upstream_text.run - converted from upstream_text.rs
 verify_failure.run - converted from verify_failure.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-logging-src
+caption: src
+card start
+target: cli/file-sync/crates/logging/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/logging/src
+card end
+card start
+target: cli/file-sync/crates/logging/src/change_dir.run
+place: 1 0
+caption: change dir (subnet-engine/engine-console/cli/file-sync/crates/logging/src/change_dir.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/config.run
+place: 2 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/logging/src/config.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/context.run
+place: 3 0
+caption: context (subnet-engine/engine-console/cli/file-sync/crates/logging/src/context.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/cygwin_errno.run
+place: 4 0
+caption: cygwin errno (subnet-engine/engine-console/cli/file-sync/crates/logging/src/cygwin_errno.r
+card end
+card start
+target: cli/file-sync/crates/logging/src/errno_text.run
+place: 5 0
+caption: errno text (subnet-engine/engine-console/cli/file-sync/crates/logging/src/errno_text.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/error_format.run
+place: 0 1
+caption: error format (subnet-engine/engine-console/cli/file-sync/crates/logging/src/error_format.r
+card end
+card start
+target: cli/file-sync/crates/logging/src/escape.run
+place: 1 1
+caption: escape (subnet-engine/engine-console/cli/file-sync/crates/logging/src/escape.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/full_fname.run
+place: 2 1
+caption: full fname (subnet-engine/engine-console/cli/file-sync/crates/logging/src/full_fname.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/lib.run
+place: 3 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/logging/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/log_code.run
+place: 4 1
+caption: log code (subnet-engine/engine-console/cli/file-sync/crates/logging/src/log_code.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/macros.run
+place: 5 1
+caption: macros (subnet-engine/engine-console/cli/file-sync/crates/logging/src/macros.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/phase_timer.run
+place: 0 2
+caption: phase timer (subnet-engine/engine-console/cli/file-sync/crates/logging/src/phase_timer.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/sequence.run
+place: 1 2
+caption: sequence (subnet-engine/engine-console/cli/file-sync/crates/logging/src/sequence.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/stream.run
+place: 2 2
+caption: stream (subnet-engine/engine-console/cli/file-sync/crates/logging/src/stream.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/src/tracing_bridge.run
+place: 3 2
+caption: tracing bridge (subnet-engine/engine-console/cli/file-sync/crates/logging/src/tracing_brid
+card end
+card start
+target: cli/file-sync/crates/logging/src/tracing_bridge_tests.run
+place: 4 2
+caption: tracing bridge tests (subnet-engine/engine-console/cli/file-sync/crates/logging/src/tracin
+card end
+card start
+target: cli/file-sync/crates/logging/src/tracing_macros.run
+place: 5 2
+caption: tracing macros (subnet-engine/engine-console/cli/file-sync/crates/logging/src/tracing_macr
+card end
+card start
+target: cli/file-sync/crates/logging/src/upstream_text.run
+place: 0 3
+caption: upstream text (subnet-engine/engine-console/cli/file-sync/crates/logging/src/upstream_text
+card end
+card start
+target: cli/file-sync/crates/logging/src/verify_failure.run
+place: 1 3
+caption: verify failure (subnet-engine/engine-console/cli/file-sync/crates/logging/src/verify_failu
+card end
+layout end

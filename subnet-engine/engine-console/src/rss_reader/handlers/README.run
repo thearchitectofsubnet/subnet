@@ -18,3 +18,68 @@ mouse.run - converted from mouse.rs
 saved_category_editor.run - converted from saved_category_editor.rs
 settings.run - converted from settings.rs
 list end
+
+layout start
+name: map-src-rss-reader-handlers
+caption: handlers
+card start
+target: src/rss_reader/handlers/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/rss_reader/handlers
+card end
+card start
+target: src/rss_reader/handlers/article.run
+place: 1 0
+caption: article (subnet-engine/engine-console/src/rss_reader/handlers/article.rs)
+card end
+card start
+target: src/rss_reader/handlers/category_picker.run
+place: 2 0
+caption: category picker (subnet-engine/engine-console/src/rss_reader/handlers/category_picker.rs)
+card end
+card start
+target: src/rss_reader/handlers/changelog.run
+place: 3 0
+caption: changelog (subnet-engine/engine-console/src/rss_reader/handlers/changelog.rs)
+card end
+card start
+target: src/rss_reader/handlers/feed_editor.run
+place: 4 0
+caption: feed editor (subnet-engine/engine-console/src/rss_reader/handlers/feed_editor.rs)
+card end
+card start
+target: src/rss_reader/handlers/feed_list.run
+place: 5 0
+caption: feed list (subnet-engine/engine-console/src/rss_reader/handlers/feed_list.rs)
+card end
+card start
+target: src/rss_reader/handlers/freshrss.run
+place: 0 1
+caption: freshrss (subnet-engine/engine-console/src/rss_reader/handlers/freshrss.rs)
+card end
+card start
+target: src/rss_reader/handlers/link_hints.run
+place: 1 1
+caption: link hints (subnet-engine/engine-console/src/rss_reader/handlers/link_hints.rs)
+card end
+card start
+target: src/rss_reader/handlers/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/src/rss_reader/handlers/mod.rs)
+card end
+card start
+target: src/rss_reader/handlers/mouse.run
+place: 3 1
+caption: mouse (subnet-engine/engine-console/src/rss_reader/handlers/mouse.rs)
+card end
+card start
+target: src/rss_reader/handlers/saved_category_editor.run
+place: 4 1
+caption: saved category editor (subnet-engine/engine-console/src/rss_reader/handlers/saved_category
+card end
+card start
+target: src/rss_reader/handlers/settings.run
+place: 5 1
+caption: settings (subnet-engine/engine-console/src/rss_reader/handlers/settings.rs)
+card end
+layout end

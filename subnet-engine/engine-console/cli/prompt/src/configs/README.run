@@ -120,3 +120,578 @@ vcsh.run - converted from vcsh.rs
 xmake.run - converted from xmake.rs
 zig.run - converted from zig.rs
 list end
+
+layout start
+name: map-cli-prompt-src-configs
+caption: configs
+card start
+target: cli/prompt/src/configs/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/src/configs
+card end
+card start
+target: cli/prompt/src/configs/aws.run
+place: 1 0
+caption: aws (subnet-engine/engine-console/cli/prompt/src/configs/aws.rs)
+card end
+card start
+target: cli/prompt/src/configs/azure.run
+place: 2 0
+caption: azure (subnet-engine/engine-console/cli/prompt/src/configs/azure.rs)
+card end
+card start
+target: cli/prompt/src/configs/battery.run
+place: 3 0
+caption: battery (subnet-engine/engine-console/cli/prompt/src/configs/battery.rs)
+card end
+card start
+target: cli/prompt/src/configs/buf.run
+place: 4 0
+caption: buf (subnet-engine/engine-console/cli/prompt/src/configs/buf.rs)
+card end
+card start
+target: cli/prompt/src/configs/bun.run
+place: 5 0
+caption: bun (subnet-engine/engine-console/cli/prompt/src/configs/bun.rs)
+card end
+card start
+target: cli/prompt/src/configs/c.run
+place: 0 1
+caption: c (subnet-engine/engine-console/cli/prompt/src/configs/c.rs)
+card end
+card start
+target: cli/prompt/src/configs/cc.run
+place: 1 1
+caption: cc (subnet-engine/engine-console/cli/prompt/src/configs/cc.rs)
+card end
+card start
+target: cli/prompt/src/configs/character.run
+place: 2 1
+caption: character (subnet-engine/engine-console/cli/prompt/src/configs/character.rs)
+card end
+card start
+target: cli/prompt/src/configs/claude_context.run
+place: 3 1
+caption: claude context (subnet-engine/engine-console/cli/prompt/src/configs/claude_context.rs)
+card end
+card start
+target: cli/prompt/src/configs/claude_cost.run
+place: 4 1
+caption: claude cost (subnet-engine/engine-console/cli/prompt/src/configs/claude_cost.rs)
+card end
+card start
+target: cli/prompt/src/configs/claude_model.run
+place: 5 1
+caption: claude model (subnet-engine/engine-console/cli/prompt/src/configs/claude_model.rs)
+card end
+card start
+target: cli/prompt/src/configs/cmake.run
+place: 0 2
+caption: cmake (subnet-engine/engine-console/cli/prompt/src/configs/cmake.rs)
+card end
+card start
+target: cli/prompt/src/configs/cmd_duration.run
+place: 1 2
+caption: cmd duration (subnet-engine/engine-console/cli/prompt/src/configs/cmd_duration.rs)
+card end
+card start
+target: cli/prompt/src/configs/cobol.run
+place: 2 2
+caption: cobol (subnet-engine/engine-console/cli/prompt/src/configs/cobol.rs)
+card end
+card start
+target: cli/prompt/src/configs/conda.run
+place: 3 2
+caption: conda (subnet-engine/engine-console/cli/prompt/src/configs/conda.rs)
+card end
+card start
+target: cli/prompt/src/configs/container.run
+place: 4 2
+caption: container (subnet-engine/engine-console/cli/prompt/src/configs/container.rs)
+card end
+card start
+target: cli/prompt/src/configs/cpp.run
+place: 5 2
+caption: cpp (subnet-engine/engine-console/cli/prompt/src/configs/cpp.rs)
+card end
+card start
+target: cli/prompt/src/configs/crystal.run
+place: 0 3
+caption: crystal (subnet-engine/engine-console/cli/prompt/src/configs/crystal.rs)
+card end
+card start
+target: cli/prompt/src/configs/custom.run
+place: 1 3
+caption: custom (subnet-engine/engine-console/cli/prompt/src/configs/custom.rs)
+card end
+card start
+target: cli/prompt/src/configs/daml.run
+place: 2 3
+caption: daml (subnet-engine/engine-console/cli/prompt/src/configs/daml.rs)
+card end
+card start
+target: cli/prompt/src/configs/dart.run
+place: 3 3
+caption: dart (subnet-engine/engine-console/cli/prompt/src/configs/dart.rs)
+card end
+card start
+target: cli/prompt/src/configs/deno.run
+place: 4 3
+caption: deno (subnet-engine/engine-console/cli/prompt/src/configs/deno.rs)
+card end
+card start
+target: cli/prompt/src/configs/directory.run
+place: 5 3
+caption: directory (subnet-engine/engine-console/cli/prompt/src/configs/directory.rs)
+card end
+card start
+target: cli/prompt/src/configs/direnv.run
+place: 0 4
+caption: direnv (subnet-engine/engine-console/cli/prompt/src/configs/direnv.rs)
+card end
+card start
+target: cli/prompt/src/configs/docker_context.run
+place: 1 4
+caption: docker context (subnet-engine/engine-console/cli/prompt/src/configs/docker_context.rs)
+card end
+card start
+target: cli/prompt/src/configs/dotnet.run
+place: 2 4
+caption: dotnet (subnet-engine/engine-console/cli/prompt/src/configs/dotnet.rs)
+card end
+card start
+target: cli/prompt/src/configs/elixir.run
+place: 3 4
+caption: elixir (subnet-engine/engine-console/cli/prompt/src/configs/elixir.rs)
+card end
+card start
+target: cli/prompt/src/configs/elm.run
+place: 4 4
+caption: elm (subnet-engine/engine-console/cli/prompt/src/configs/elm.rs)
+card end
+card start
+target: cli/prompt/src/configs/env_var.run
+place: 5 4
+caption: env var (subnet-engine/engine-console/cli/prompt/src/configs/env_var.rs)
+card end
+card start
+target: cli/prompt/src/configs/erlang.run
+place: 0 5
+caption: erlang (subnet-engine/engine-console/cli/prompt/src/configs/erlang.rs)
+card end
+card start
+target: cli/prompt/src/configs/fennel.run
+place: 1 5
+caption: fennel (subnet-engine/engine-console/cli/prompt/src/configs/fennel.rs)
+card end
+card start
+target: cli/prompt/src/configs/fill.run
+place: 2 5
+caption: fill (subnet-engine/engine-console/cli/prompt/src/configs/fill.rs)
+card end
+card start
+target: cli/prompt/src/configs/fortran.run
+place: 3 5
+caption: fortran (subnet-engine/engine-console/cli/prompt/src/configs/fortran.rs)
+card end
+card start
+target: cli/prompt/src/configs/fossil_branch.run
+place: 4 5
+caption: fossil branch (subnet-engine/engine-console/cli/prompt/src/configs/fossil_branch.rs)
+card end
+card start
+target: cli/prompt/src/configs/fossil_metrics.run
+place: 5 5
+caption: fossil metrics (subnet-engine/engine-console/cli/prompt/src/configs/fossil_metrics.rs)
+card end
+card start
+target: cli/prompt/src/configs/gcloud.run
+place: 0 6
+caption: gcloud (subnet-engine/engine-console/cli/prompt/src/configs/gcloud.rs)
+card end
+card start
+target: cli/prompt/src/configs/git_branch.run
+place: 1 6
+caption: git branch (subnet-engine/engine-console/cli/prompt/src/configs/git_branch.rs)
+card end
+card start
+target: cli/prompt/src/configs/git_commit.run
+place: 2 6
+caption: git commit (subnet-engine/engine-console/cli/prompt/src/configs/git_commit.rs)
+card end
+card start
+target: cli/prompt/src/configs/git_metrics.run
+place: 3 6
+caption: git metrics (subnet-engine/engine-console/cli/prompt/src/configs/git_metrics.rs)
+card end
+card start
+target: cli/prompt/src/configs/git_state.run
+place: 4 6
+caption: git state (subnet-engine/engine-console/cli/prompt/src/configs/git_state.rs)
+card end
+card start
+target: cli/prompt/src/configs/git_status.run
+place: 5 6
+caption: git status (subnet-engine/engine-console/cli/prompt/src/configs/git_status.rs)
+card end
+card start
+target: cli/prompt/src/configs/gleam.run
+place: 0 7
+caption: gleam (subnet-engine/engine-console/cli/prompt/src/configs/gleam.rs)
+card end
+card start
+target: cli/prompt/src/configs/go.run
+place: 1 7
+caption: go (subnet-engine/engine-console/cli/prompt/src/configs/go.rs)
+card end
+card start
+target: cli/prompt/src/configs/gradle.run
+place: 2 7
+caption: gradle (subnet-engine/engine-console/cli/prompt/src/configs/gradle.rs)
+card end
+card start
+target: cli/prompt/src/configs/guix_shell.run
+place: 3 7
+caption: guix shell (subnet-engine/engine-console/cli/prompt/src/configs/guix_shell.rs)
+card end
+card start
+target: cli/prompt/src/configs/haskell.run
+place: 4 7
+caption: haskell (subnet-engine/engine-console/cli/prompt/src/configs/haskell.rs)
+card end
+card start
+target: cli/prompt/src/configs/haxe.run
+place: 5 7
+caption: haxe (subnet-engine/engine-console/cli/prompt/src/configs/haxe.rs)
+card end
+card start
+target: cli/prompt/src/configs/helm.run
+place: 0 8
+caption: helm (subnet-engine/engine-console/cli/prompt/src/configs/helm.rs)
+card end
+card start
+target: cli/prompt/src/configs/hg_branch.run
+place: 1 8
+caption: hg branch (subnet-engine/engine-console/cli/prompt/src/configs/hg_branch.rs)
+card end
+card start
+target: cli/prompt/src/configs/hg_state.run
+place: 2 8
+caption: hg state (subnet-engine/engine-console/cli/prompt/src/configs/hg_state.rs)
+card end
+card start
+target: cli/prompt/src/configs/hostname.run
+place: 3 8
+caption: hostname (subnet-engine/engine-console/cli/prompt/src/configs/hostname.rs)
+card end
+card start
+target: cli/prompt/src/configs/java.run
+place: 4 8
+caption: java (subnet-engine/engine-console/cli/prompt/src/configs/java.rs)
+card end
+card start
+target: cli/prompt/src/configs/jj_bookmark.run
+place: 5 8
+caption: jj bookmark (subnet-engine/engine-console/cli/prompt/src/configs/jj_bookmark.rs)
+card end
+card start
+target: cli/prompt/src/configs/jj_change.run
+place: 0 9
+caption: jj change (subnet-engine/engine-console/cli/prompt/src/configs/jj_change.rs)
+card end
+card start
+target: cli/prompt/src/configs/jj_metrics.run
+place: 1 9
+caption: jj metrics (subnet-engine/engine-console/cli/prompt/src/configs/jj_metrics.rs)
+card end
+card start
+target: cli/prompt/src/configs/jj_status.run
+place: 2 9
+caption: jj status (subnet-engine/engine-console/cli/prompt/src/configs/jj_status.rs)
+card end
+card start
+target: cli/prompt/src/configs/jobs.run
+place: 3 9
+caption: jobs (subnet-engine/engine-console/cli/prompt/src/configs/jobs.rs)
+card end
+card start
+target: cli/prompt/src/configs/julia.run
+place: 4 9
+caption: julia (subnet-engine/engine-console/cli/prompt/src/configs/julia.rs)
+card end
+card start
+target: cli/prompt/src/configs/kotlin.run
+place: 5 9
+caption: kotlin (subnet-engine/engine-console/cli/prompt/src/configs/kotlin.rs)
+card end
+card start
+target: cli/prompt/src/configs/kubernetes.run
+place: 0 10
+caption: kubernetes (subnet-engine/engine-console/cli/prompt/src/configs/kubernetes.rs)
+card end
+card start
+target: cli/prompt/src/configs/line_break.run
+place: 1 10
+caption: line break (subnet-engine/engine-console/cli/prompt/src/configs/line_break.rs)
+card end
+card start
+target: cli/prompt/src/configs/localip.run
+place: 2 10
+caption: localip (subnet-engine/engine-console/cli/prompt/src/configs/localip.rs)
+card end
+card start
+target: cli/prompt/src/configs/lua.run
+place: 3 10
+caption: lua (subnet-engine/engine-console/cli/prompt/src/configs/lua.rs)
+card end
+card start
+target: cli/prompt/src/configs/maven.run
+place: 4 10
+caption: maven (subnet-engine/engine-console/cli/prompt/src/configs/maven.rs)
+card end
+card start
+target: cli/prompt/src/configs/memory_usage.run
+place: 5 10
+caption: memory usage (subnet-engine/engine-console/cli/prompt/src/configs/memory_usage.rs)
+card end
+card start
+target: cli/prompt/src/configs/meson.run
+place: 0 11
+caption: meson (subnet-engine/engine-console/cli/prompt/src/configs/meson.rs)
+card end
+card start
+target: cli/prompt/src/configs/mise.run
+place: 1 11
+caption: mise (subnet-engine/engine-console/cli/prompt/src/configs/mise.rs)
+card end
+card start
+target: cli/prompt/src/configs/mod.run
+place: 2 11
+caption: mod (subnet-engine/engine-console/cli/prompt/src/configs/mod.rs)
+card end
+card start
+target: cli/prompt/src/configs/mojo.run
+place: 3 11
+caption: mojo (subnet-engine/engine-console/cli/prompt/src/configs/mojo.rs)
+card end
+card start
+target: cli/prompt/src/configs/nats.run
+place: 4 11
+caption: nats (subnet-engine/engine-console/cli/prompt/src/configs/nats.rs)
+card end
+card start
+target: cli/prompt/src/configs/netns.run
+place: 5 11
+caption: netns (subnet-engine/engine-console/cli/prompt/src/configs/netns.rs)
+card end
+card start
+target: cli/prompt/src/configs/nim.run
+place: 0 12
+caption: nim (subnet-engine/engine-console/cli/prompt/src/configs/nim.rs)
+card end
+card start
+target: cli/prompt/src/configs/nix_shell.run
+place: 1 12
+caption: nix shell (subnet-engine/engine-console/cli/prompt/src/configs/nix_shell.rs)
+card end
+card start
+target: cli/prompt/src/configs/nodejs.run
+place: 2 12
+caption: nodejs (subnet-engine/engine-console/cli/prompt/src/configs/nodejs.rs)
+card end
+card start
+target: cli/prompt/src/configs/ocaml.run
+place: 3 12
+caption: ocaml (subnet-engine/engine-console/cli/prompt/src/configs/ocaml.rs)
+card end
+card start
+target: cli/prompt/src/configs/odin.run
+place: 4 12
+caption: odin (subnet-engine/engine-console/cli/prompt/src/configs/odin.rs)
+card end
+card start
+target: cli/prompt/src/configs/opa.run
+place: 5 12
+caption: opa (subnet-engine/engine-console/cli/prompt/src/configs/opa.rs)
+card end
+card start
+target: cli/prompt/src/configs/openstack.run
+place: 0 13
+caption: openstack (subnet-engine/engine-console/cli/prompt/src/configs/openstack.rs)
+card end
+card start
+target: cli/prompt/src/configs/os.run
+place: 1 13
+caption: os (subnet-engine/engine-console/cli/prompt/src/configs/os.rs)
+card end
+card start
+target: cli/prompt/src/configs/package.run
+place: 2 13
+caption: package (subnet-engine/engine-console/cli/prompt/src/configs/package.rs)
+card end
+card start
+target: cli/prompt/src/configs/perl.run
+place: 3 13
+caption: perl (subnet-engine/engine-console/cli/prompt/src/configs/perl.rs)
+card end
+card start
+target: cli/prompt/src/configs/php.run
+place: 4 13
+caption: php (subnet-engine/engine-console/cli/prompt/src/configs/php.rs)
+card end
+card start
+target: cli/prompt/src/configs/pijul_channel.run
+place: 5 13
+caption: pijul channel (subnet-engine/engine-console/cli/prompt/src/configs/pijul_channel.rs)
+card end
+card start
+target: cli/prompt/src/configs/pixi.run
+place: 0 14
+caption: pixi (subnet-engine/engine-console/cli/prompt/src/configs/pixi.rs)
+card end
+card start
+target: cli/prompt/src/configs/pulumi.run
+place: 1 14
+caption: pulumi (subnet-engine/engine-console/cli/prompt/src/configs/pulumi.rs)
+card end
+card start
+target: cli/prompt/src/configs/purescript.run
+place: 2 14
+caption: purescript (subnet-engine/engine-console/cli/prompt/src/configs/purescript.rs)
+card end
+card start
+target: cli/prompt/src/configs/python.run
+place: 3 14
+caption: python (subnet-engine/engine-console/cli/prompt/src/configs/python.rs)
+card end
+card start
+target: cli/prompt/src/configs/quarto.run
+place: 4 14
+caption: quarto (subnet-engine/engine-console/cli/prompt/src/configs/quarto.rs)
+card end
+card start
+target: cli/prompt/src/configs/raku.run
+place: 5 14
+caption: raku (subnet-engine/engine-console/cli/prompt/src/configs/raku.rs)
+card end
+card start
+target: cli/prompt/src/configs/red.run
+place: 0 15
+caption: red (subnet-engine/engine-console/cli/prompt/src/configs/red.rs)
+card end
+card start
+target: cli/prompt/src/configs/rlang.run
+place: 1 15
+caption: rlang (subnet-engine/engine-console/cli/prompt/src/configs/rlang.rs)
+card end
+card start
+target: cli/prompt/src/configs/ruby.run
+place: 2 15
+caption: ruby (subnet-engine/engine-console/cli/prompt/src/configs/ruby.rs)
+card end
+card start
+target: cli/prompt/src/configs/rust.run
+place: 3 15
+caption: rust (subnet-engine/engine-console/cli/prompt/src/configs/rust.rs)
+card end
+card start
+target: cli/prompt/src/configs/scala.run
+place: 4 15
+caption: scala (subnet-engine/engine-console/cli/prompt/src/configs/scala.rs)
+card end
+card start
+target: cli/prompt/src/configs/shell.run
+place: 5 15
+caption: shell (subnet-engine/engine-console/cli/prompt/src/configs/shell.rs)
+card end
+card start
+target: cli/prompt/src/configs/shlvl.run
+place: 0 16
+caption: shlvl (subnet-engine/engine-console/cli/prompt/src/configs/shlvl.rs)
+card end
+card start
+target: cli/prompt/src/configs/singularity.run
+place: 1 16
+caption: singularity (subnet-engine/engine-console/cli/prompt/src/configs/singularity.rs)
+card end
+card start
+target: cli/prompt/src/configs/solidity.run
+place: 2 16
+caption: solidity (subnet-engine/engine-console/cli/prompt/src/configs/solidity.rs)
+card end
+card start
+target: cli/prompt/src/configs/spack.run
+place: 3 16
+caption: spack (subnet-engine/engine-console/cli/prompt/src/configs/spack.rs)
+card end
+card start
+target: cli/prompt/src/configs/starship_root.run
+place: 4 16
+caption: starship root (subnet-engine/engine-console/cli/prompt/src/configs/starship_root.rs)
+card end
+card start
+target: cli/prompt/src/configs/status.run
+place: 5 16
+caption: status (subnet-engine/engine-console/cli/prompt/src/configs/status.rs)
+card end
+card start
+target: cli/prompt/src/configs/sudo.run
+place: 0 17
+caption: sudo (subnet-engine/engine-console/cli/prompt/src/configs/sudo.rs)
+card end
+card start
+target: cli/prompt/src/configs/swift.run
+place: 1 17
+caption: swift (subnet-engine/engine-console/cli/prompt/src/configs/swift.rs)
+card end
+card start
+target: cli/prompt/src/configs/terraform.run
+place: 2 17
+caption: terraform (subnet-engine/engine-console/cli/prompt/src/configs/terraform.rs)
+card end
+card start
+target: cli/prompt/src/configs/time.run
+place: 3 17
+caption: time (subnet-engine/engine-console/cli/prompt/src/configs/time.rs)
+card end
+card start
+target: cli/prompt/src/configs/typst.run
+place: 4 17
+caption: typst (subnet-engine/engine-console/cli/prompt/src/configs/typst.rs)
+card end
+card start
+target: cli/prompt/src/configs/username.run
+place: 5 17
+caption: username (subnet-engine/engine-console/cli/prompt/src/configs/username.rs)
+card end
+card start
+target: cli/prompt/src/configs/v.run
+place: 0 18
+caption: v (subnet-engine/engine-console/cli/prompt/src/configs/v.rs)
+card end
+card start
+target: cli/prompt/src/configs/vagrant.run
+place: 1 18
+caption: vagrant (subnet-engine/engine-console/cli/prompt/src/configs/vagrant.rs)
+card end
+card start
+target: cli/prompt/src/configs/vcs.run
+place: 2 18
+caption: vcs (subnet-engine/engine-console/cli/prompt/src/configs/vcs.rs)
+card end
+card start
+target: cli/prompt/src/configs/vcsh.run
+place: 3 18
+caption: vcsh (subnet-engine/engine-console/cli/prompt/src/configs/vcsh.rs)
+card end
+card start
+target: cli/prompt/src/configs/xmake.run
+place: 4 18
+caption: xmake (subnet-engine/engine-console/cli/prompt/src/configs/xmake.rs)
+card end
+card start
+target: cli/prompt/src/configs/zig.run
+place: 5 18
+caption: zig (subnet-engine/engine-console/cli/prompt/src/configs/zig.rs)
+card end
+layout end

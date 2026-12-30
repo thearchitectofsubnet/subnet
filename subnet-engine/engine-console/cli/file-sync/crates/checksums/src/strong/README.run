@@ -15,3 +15,53 @@ sha256.run - converted from sha256.rs
 sha512.run - converted from sha512.rs
 xxhash.run - converted from xxhash.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src-strong
+caption: strong
+card start
+target: cli/file-sync/crates/checksums/src/strong/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/md4.run
+place: 1 0
+caption: md4 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/md4.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/md5.run
+place: 2 0
+caption: md5 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/md5.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/openssl_support.run
+place: 4 0
+caption: openssl support (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/op
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/sha1.run
+place: 5 0
+caption: sha1 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/sha1.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/sha256.run
+place: 0 1
+caption: sha256 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/sha256.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/sha512.run
+place: 1 1
+caption: sha512 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/sha512.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/strong/xxhash.run
+place: 2 1
+caption: xxhash (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/strong/xxhash.rs)
+card end
+layout end

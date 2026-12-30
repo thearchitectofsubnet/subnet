@@ -9,3 +9,23 @@ list start
 pretty_hex.run - converted from pretty_hex.rs
 roles.run - converted from roles.rs
 list end
+
+layout start
+name: map-src-console-pretty-hex
+caption: console_pretty_hex
+card start
+target: src/console_pretty_hex/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_pretty_hex
+card end
+card start
+target: src/console_pretty_hex/pretty_hex.run
+place: 1 0
+caption: pretty hex (subnet-engine/engine-console/src/console_pretty_hex/pretty_hex.rs)
+card end
+card start
+target: src/console_pretty_hex/roles.run
+place: 2 0
+caption: roles (subnet-engine/engine-console/src/console_pretty_hex/roles.rs)
+card end
+layout end

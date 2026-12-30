@@ -15,3 +15,53 @@ release.run - converted from release.rs
 sbom.run - converted from sbom.rs
 test.run - converted from test.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-task-tasks
+caption: tasks
+card start
+target: cli/file-sync/xtask/src/task/tasks/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/task/task
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/common.run
+place: 1 0
+caption: common (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/common.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/docs.run
+place: 2 0
+caption: docs (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/docs.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/package.run
+place: 4 0
+caption: package (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/package.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/preflight.run
+place: 5 0
+caption: preflight (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/preflight.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/release.run
+place: 0 1
+caption: release (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/release.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/sbom.run
+place: 1 1
+caption: sbom (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/sbom.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/tasks/test.run
+place: 2 1
+caption: test (subnet-engine/engine-console/cli/file-sync/xtask/src/task/tasks/test.rs)
+card end
+layout end

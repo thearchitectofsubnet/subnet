@@ -10,3 +10,28 @@ json.run - converted from json.rs
 mod.run - converted from mod.rs
 msgpack.run - converted from msgpack.rs
 list end
+
+layout start
+name: map-src-console-plugin-core-serializers
+caption: serializers
+card start
+target: src/console_plugin_core/serializers/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin_core/serialize
+card end
+card start
+target: src/console_plugin_core/serializers/json.run
+place: 1 0
+caption: json (subnet-engine/engine-console/src/console_plugin_core/serializers/json.rs)
+card end
+card start
+target: src/console_plugin_core/serializers/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_plugin_core/serializers/mod.rs)
+card end
+card start
+target: src/console_plugin_core/serializers/msgpack.run
+place: 3 0
+caption: msgpack (subnet-engine/engine-console/src/console_plugin_core/serializers/msgpack.rs)
+card end
+layout end

@@ -11,3 +11,33 @@ term_.run - converted from term_.rs
 term_query.run - converted from term_query.rs
 term_size.run - converted from term_size.rs
 list end
+
+layout start
+name: map-src-console-command-platform-term
+caption: term
+card start
+target: src/console_command/platform/term/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/platform/term
+card end
+card start
+target: src/console_command/platform/term/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_command/platform/term/mod.rs)
+card end
+card start
+target: src/console_command/platform/term/term_.run
+place: 2 0
+caption: term (subnet-engine/engine-console/src/console_command/platform/term/term_.rs)
+card end
+card start
+target: src/console_command/platform/term/term_query.run
+place: 3 0
+caption: term query (subnet-engine/engine-console/src/console_command/platform/term/term_query.rs)
+card end
+card start
+target: src/console_command/platform/term/term_size.run
+place: 4 0
+caption: term size (subnet-engine/engine-console/src/console_command/platform/term/term_size.rs)
+card end
+layout end

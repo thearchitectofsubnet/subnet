@@ -9,3 +9,23 @@ list start
 schema.run - converted from schema.rs
 writer.run - converted from writer.rs
 list end
+
+layout start
+name: map-src-git-forge-utils-cache
+caption: cache
+card start
+target: src/git/forge/utils/cache/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/utils/cache
+card end
+card start
+target: src/git/forge/utils/cache/schema.run
+place: 1 0
+caption: schema (subnet-engine/engine-console/src/git/forge/utils/cache/schema.rs)
+card end
+card start
+target: src/git/forge/utils/cache/writer.run
+place: 2 0
+caption: writer (subnet-engine/engine-console/src/git/forge/utils/cache/writer.rs)
+card end
+layout end

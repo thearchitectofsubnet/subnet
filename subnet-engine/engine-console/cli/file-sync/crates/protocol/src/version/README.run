@@ -15,3 +15,53 @@ recognized.run - converted from recognized.rs
 select.run - converted from select.rs
 sub_protocol.run - converted from sub_protocol.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-version
+caption: version
+card start
+target: cli/file-sync/crates/protocol/src/version/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/advertisement.run
+place: 1 0
+caption: advertisement (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/adve
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/constants.run
+place: 2 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/constant
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/iter.run
+place: 3 0
+caption: iter (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/iter.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/parse.run
+place: 5 0
+caption: parse (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/parse.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/recognized.run
+place: 0 1
+caption: recognized (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/recogni
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/select.run
+place: 1 1
+caption: select (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/select.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/sub_protocol.run
+place: 2 1
+caption: sub protocol (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/sub_p
+card end
+layout end

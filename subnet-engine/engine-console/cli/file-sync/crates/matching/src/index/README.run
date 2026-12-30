@@ -21,3 +21,83 @@ trace.run - converted from trace.rs
 upstream_hash.run - converted from upstream_hash.rs
 upstream_hash_tests.run - converted from upstream_hash_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-matching-src-index
+caption: index
+card start
+target: cli/file-sync/crates/matching/src/index/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/src
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/bithash.run
+place: 1 0
+caption: bithash (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/bithash.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/bithash_tests.run
+place: 2 0
+caption: bithash tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/bithas
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/builder.run
+place: 3 0
+caption: builder (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/builder.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/chain_bound_tests.run
+place: 4 0
+caption: chain bound tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/ch
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/compact_key_tests.run
+place: 5 0
+caption: compact key tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/co
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/compact_lookup.run
+place: 0 1
+caption: compact lookup (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/compa
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/inplace_alignment_tests.run
+place: 1 1
+caption: inplace alignment tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/in
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/seq_match_tests.run
+place: 3 1
+caption: seq match tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/seq_
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/sparse_match_tests.run
+place: 4 1
+caption: sparse match tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/s
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/tests.run
+place: 5 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/trace.run
+place: 0 2
+caption: trace (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/trace.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/upstream_hash.run
+place: 1 2
+caption: upstream hash (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/upstre
+card end
+card start
+target: cli/file-sync/crates/matching/src/index/upstream_hash_tests.run
+place: 2 2
+caption: upstream hash tests (subnet-engine/engine-console/cli/file-sync/crates/matching/src/index/
+card end
+layout end

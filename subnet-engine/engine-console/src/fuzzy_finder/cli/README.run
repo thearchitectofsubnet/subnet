@@ -9,3 +9,23 @@ list start
 args.run - converted from args.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder-cli
+caption: cli
+card start
+target: src/fuzzy_finder/cli/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder/cli
+card end
+card start
+target: src/fuzzy_finder/cli/args.run
+place: 1 0
+caption: args (subnet-engine/engine-console/src/fuzzy_finder/cli/args.rs)
+card end
+card start
+target: src/fuzzy_finder/cli/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/fuzzy_finder/cli/mod.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 transfer.run - converted from transfer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-stats
+caption: stats
+card start
+target: cli/file-sync/crates/protocol/src/stats/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/stats/created.run
+place: 1 0
+caption: created (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/stats/created.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/stats/delete.run
+place: 2 0
+caption: delete (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/stats/delete.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/stats/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/stats/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/stats/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/stats/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/stats/transfer.run
+place: 5 0
+caption: transfer (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/stats/transfer.rs
+card end
+layout end

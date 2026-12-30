@@ -9,3 +9,23 @@ list start
 body.run - converted from body.rs
 range.run - converted from range.rs
 list end
+
+layout start
+name: map-src-music-player-daemon-api
+caption: api
+card start
+target: src/music_player/daemon/api/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/daemon/api
+card end
+card start
+target: src/music_player/daemon/api/body.run
+place: 1 0
+caption: body (subnet-engine/engine-console/src/music_player/daemon/api/body.rs)
+card end
+card start
+target: src/music_player/daemon/api/range.run
+place: 2 0
+caption: range (subnet-engine/engine-console/src/music_player/daemon/api/range.rs)
+card end
+layout end

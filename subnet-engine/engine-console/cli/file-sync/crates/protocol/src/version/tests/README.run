@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 property.run - converted from property.rs
 selection.run - converted from selection.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-version-tests
+caption: tests
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/advertisement.run
+place: 1 0
+caption: advertisement (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/test
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/common.run
+place: 2 0
+caption: common (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/commo
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/property.run
+place: 4 0
+caption: property (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/pro
+card end
+card start
+target: cli/file-sync/crates/protocol/src/version/tests/selection.run
+place: 5 0
+caption: selection (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/version/tests/se
+card end
+layout end

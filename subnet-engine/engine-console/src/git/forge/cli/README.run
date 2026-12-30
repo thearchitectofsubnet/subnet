@@ -8,3 +8,18 @@ paragraph end
 list start
 review.run - converted from review.rs
 list end
+
+layout start
+name: map-src-git-forge-cli
+caption: cli
+card start
+target: src/git/forge/cli/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/cli
+card end
+card start
+target: src/git/forge/cli/review.run
+place: 1 0
+caption: review (subnet-engine/engine-console/src/git/forge/cli/review.rs)
+card end
+layout end

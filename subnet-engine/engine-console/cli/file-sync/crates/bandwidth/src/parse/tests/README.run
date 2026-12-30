@@ -13,3 +13,43 @@ limit.run - converted from limit.rs
 mod.run - converted from mod.rs
 parser_edge_cases.run - converted from parser_edge_cases.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-bandwidth-src-parse-tests
+caption: tests
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/bandwidth/sr
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/tests/argument.run
+place: 1 0
+caption: argument (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/parse/tests/argu
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/tests/comprehensive_parsing.run
+place: 2 0
+caption: comprehensive parsing (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/par
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/tests/edge_cases.run
+place: 3 0
+caption: edge cases (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/parse/tests/ed
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/tests/limit.run
+place: 4 0
+caption: limit (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/parse/tests/limit.r
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/tests/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/parse/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/tests/parser_edge_cases.run
+place: 0 1
+caption: parser edge cases (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/parse/t
+card end
+layout end

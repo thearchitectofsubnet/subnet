@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/test-plans
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+iouring-mmap-memory-pressure.run - iouring-mmap-memory-pressure (subnet-engine/engine-console/cli/file-sync/docs/test-plans/i
+list end
+layout start
+name: map-cli-file-sync-docs-test-plans
+caption: test-plans
+card start
+target: cli/file-sync/docs/test-plans/iouring-mmap-memory-pressure.run
+place: 0 0
+caption: iouring-mmap-memory-pressure (subnet-engine/engine-console/cli/file-sync/docs/test-plans/i
+card end
+layout end

@@ -11,3 +11,33 @@ metadata.run - converted from metadata.rs
 mod.run - converted from mod.rs
 secluded_args.run - converted from secluded_args.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-version
+caption: version
+card start
+target: cli/file-sync/crates/core/src/version/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/ver
+card end
+card start
+target: cli/file-sync/crates/core/src/version/constants.run
+place: 1 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/constants.rs
+card end
+card start
+target: cli/file-sync/crates/core/src/version/metadata.run
+place: 2 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/metadata.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/version/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/version/secluded_args.run
+place: 4 0
+caption: secluded args (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/secluded
+card end
+layout end

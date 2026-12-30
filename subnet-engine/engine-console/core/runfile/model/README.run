@@ -16,3 +16,58 @@ progress.run - converted from progress.rs
 properties.run - converted from properties.rs
 references.run - converted from references.rs
 list end
+
+layout start
+name: map-core-runfile-model
+caption: model
+card start
+target: core/runfile/model/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/model
+card end
+card start
+target: core/runfile/model/addressing.run
+place: 1 0
+caption: addressing (subnet-engine/engine-console/core/runfile/model/addressing.rs)
+card end
+card start
+target: core/runfile/model/nested-items.run
+place: 2 0
+caption: nested-items (subnet-engine/engine-console/core/runfile/model/nested-items.rs)
+card end
+card start
+target: core/runfile/model/nodes.run
+place: 3 0
+caption: nodes (subnet-engine/engine-console/core/runfile/model/nodes.rs)
+card end
+card start
+target: core/runfile/model/numbering.run
+place: 4 0
+caption: numbering (subnet-engine/engine-console/core/runfile/model/numbering.rs)
+card end
+card start
+target: core/runfile/model/orchestration.run
+place: 5 0
+caption: orchestration (subnet-engine/engine-console/core/runfile/model/orchestration.rs)
+card end
+card start
+target: core/runfile/model/outline.run
+place: 0 1
+caption: outline (subnet-engine/engine-console/core/runfile/model/outline.rs)
+card end
+card start
+target: core/runfile/model/progress.run
+place: 1 1
+caption: progress (subnet-engine/engine-console/core/runfile/model/progress.rs)
+card end
+card start
+target: core/runfile/model/properties.run
+place: 2 1
+caption: properties (subnet-engine/engine-console/core/runfile/model/properties.rs)
+card end
+card start
+target: core/runfile/model/references.run
+place: 3 1
+caption: references (subnet-engine/engine-console/core/runfile/model/references.rs)
+card end
+layout end

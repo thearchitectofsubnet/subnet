@@ -65,3 +65,303 @@ write_batch_upstream_read_batch_itemize.run - converted from write_batch_upstrea
 write_batch_upstream_read_batch_metaonly.run - converted from write_batch_upstream_read_batch_metaonly.rs
 write_batch_upstream_read_batch_nonfile.run - converted from write_batch_upstream_read_batch_nonfile.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-tests
+caption: tests
+card start
+target: cli/file-sync/crates/engine/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/arc_drain_panic_recovery.run
+place: 1 0
+caption: arc drain panic recovery (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/a
+card end
+card start
+target: cli/file-sync/crates/engine/tests/atomic_rename.run
+place: 2 0
+caption: atomic rename (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/atomic_renam
+card end
+card start
+target: cli/file-sync/crates/engine/tests/batch_id_lists_inc_recurse.run
+place: 3 0
+caption: batch id lists inc recurse (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/created_dir_root_stats.run
+place: 4 0
+caption: created dir root stats (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/cre
+card end
+card start
+target: cli/file-sync/crates/engine/tests/debug_backup_emissions.run
+place: 5 0
+caption: debug backup emissions (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/deb
+card end
+card start
+target: cli/file-sync/crates/engine/tests/delete_determinism_property.run
+place: 0 1
+caption: delete determinism property (subnet-engine/engine-console/cli/file-sync/crates/engine/test
+card end
+card start
+target: cli/file-sync/crates/engine/tests/delete_emitter_timing_modes.run
+place: 1 1
+caption: delete emitter timing modes (subnet-engine/engine-console/cli/file-sync/crates/engine/test
+card end
+card start
+target: cli/file-sync/crates/engine/tests/delete_poison_recovery.run
+place: 2 1
+caption: delete poison recovery (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/del
+card end
+card start
+target: cli/file-sync/crates/engine/tests/delta_reconstruction_tests.run
+place: 3 1
+caption: delta reconstruction tests (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/fake_super_local_copy_xattr.run
+place: 4 1
+caption: fake super local copy xattr (subnet-engine/engine-console/cli/file-sync/crates/engine/test
+card end
+card start
+target: cli/file-sync/crates/engine/tests/fake_super_pull_destination.run
+place: 5 1
+caption: fake super pull destination (subnet-engine/engine-console/cli/file-sync/crates/engine/test
+card end
+card start
+target: cli/file-sync/crates/engine/tests/fake_super_recorded_stat_parity.run
+place: 0 2
+caption: fake super recorded stat parity (subnet-engine/engine-console/cli/file-sync/crates/engine/
+card end
+card start
+target: cli/file-sync/crates/engine/tests/fake_super_symlink_placeholder.run
+place: 1 2
+caption: fake super symlink placeholder (subnet-engine/engine-console/cli/file-sync/crates/engine/t
+card end
+card start
+target: cli/file-sync/crates/engine/tests/filter_modifiers_interop.run
+place: 2 2
+caption: filter modifiers interop (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/f
+card end
+card start
+target: cli/file-sync/crates/engine/tests/fuzzy_local_copy.run
+place: 3 2
+caption: fuzzy local copy (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/fuzzy_loc
+card end
+card start
+target: cli/file-sync/crates/engine/tests/iconv_filter_rules.run
+place: 4 2
+caption: iconv filter rules (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/iconv_f
+card end
+card start
+target: cli/file-sync/crates/engine/tests/iconv_local_copy.run
+place: 5 2
+caption: iconv local copy (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/iconv_loc
+card end
+card start
+target: cli/file-sync/crates/engine/tests/iconv_skip_unconvertible_operand.run
+place: 0 3
+caption: iconv skip unconvertible operand (subnet-engine/engine-console/cli/file-sync/crates/engine
+card end
+card start
+target: cli/file-sync/crates/engine/tests/incremental_flist.run
+place: 1 3
+caption: incremental flist (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/incremen
+card end
+card start
+target: cli/file-sync/crates/engine/tests/large_file_handling.run
+place: 2 3
+caption: large file handling (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/large_
+card end
+card start
+target: cli/file-sync/crates/engine/tests/local_copy_preexisting_special_no_open.run
+place: 3 3
+caption: local copy preexisting special no open (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/engine/tests/macos_clonefile_resource_fork.run
+place: 4 3
+caption: macos clonefile resource fork (subnet-engine/engine-console/cli/file-sync/crates/engine/te
+card end
+card start
+target: cli/file-sync/crates/engine/tests/multi_producer_work_queue.run
+place: 5 3
+caption: multi producer work queue (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/
+card end
+card start
+target: cli/file-sync/crates/engine/tests/multi_source_operand_order.run
+place: 0 4
+caption: multi source operand order (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/o_tmpfile_write_path.run
+place: 1 4
+caption: o tmpfile write path (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/o_tmp
+card end
+card start
+target: cli/file-sync/crates/engine/tests/only_write_batch_hard_links.run
+place: 2 4
+caption: only write batch hard links (subnet-engine/engine-console/cli/file-sync/crates/engine/test
+card end
+card start
+target: cli/file-sync/crates/engine/tests/only_write_batch_round_trip.run
+place: 3 4
+caption: only write batch round trip (subnet-engine/engine-console/cli/file-sync/crates/engine/test
+card end
+card start
+target: cli/file-sync/crates/engine/tests/only_write_batch_skips_destination.run
+place: 4 4
+caption: only write batch skips destination (subnet-engine/engine-console/cli/file-sync/crates/engi
+card end
+card start
+target: cli/file-sync/crates/engine/tests/operand_notice_order.run
+place: 5 4
+caption: operand notice order (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/opera
+card end
+card start
+target: cli/file-sync/crates/engine/tests/parentdir_operand_is_a_dotdir.run
+place: 0 5
+caption: parentdir operand is a dotdir (subnet-engine/engine-console/cli/file-sync/crates/engine/te
+card end
+card start
+target: cli/file-sync/crates/engine/tests/partial_dir_local_copy.run
+place: 1 5
+caption: partial dir local copy (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/par
+card end
+card start
+target: cli/file-sync/crates/engine/tests/per_dir_merge_traversal.run
+place: 2 5
+caption: per dir merge traversal (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/pe
+card end
+card start
+target: cli/file-sync/crates/engine/tests/platform_copy_dispatch.run
+place: 3 5
+caption: platform copy dispatch (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/pla
+card end
+card start
+target: cli/file-sync/crates/engine/tests/read_batch_upstream_append.run
+place: 4 5
+caption: read batch upstream append (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/reflink_clone_file_range_concurrent.run
+place: 5 5
+caption: reflink clone file range concurrent (subnet-engine/engine-console/cli/file-sync/crates/eng
+card end
+card start
+target: cli/file-sync/crates/engine/tests/reflink_ficlone_concurrent.run
+place: 0 6
+caption: reflink ficlone concurrent (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/reflink_ficlone_executor.run
+place: 1 6
+caption: reflink ficlone executor (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/r
+card end
+card start
+target: cli/file-sync/crates/engine/tests/relative_dot_dir_transfer_root.run
+place: 2 6
+caption: relative dot dir transfer root (subnet-engine/engine-console/cli/file-sync/crates/engine/t
+card end
+card start
+target: cli/file-sync/crates/engine/tests/relative_dotdir_operand_link_stat.run
+place: 3 6
+caption: relative dotdir operand link stat (subnet-engine/engine-console/cli/file-sync/crates/engin
+card end
+card start
+target: cli/file-sync/crates/engine/tests/relative_implied_parent_records.run
+place: 4 6
+caption: relative implied parent records (subnet-engine/engine-console/cli/file-sync/crates/engine/
+card end
+card start
+target: cli/file-sync/crates/engine/tests/relative_intermediate_dir_mtime.run
+place: 5 6
+caption: relative intermediate dir mtime (subnet-engine/engine-console/cli/file-sync/crates/engine/
+card end
+card start
+target: cli/file-sync/crates/engine/tests/relative_overlapping_operands_dedup.run
+place: 0 7
+caption: relative overlapping operands dedup (subnet-engine/engine-console/cli/file-sync/crates/eng
+card end
+card start
+target: cli/file-sync/crates/engine/tests/single_byte_transfer_tests.run
+place: 1 7
+caption: single byte transfer tests (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/size_limit_boundary.run
+place: 2 7
+caption: size limit boundary (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/size_l
+card end
+card start
+target: cli/file-sync/crates/engine/tests/throughput_rope.run
+place: 3 7
+caption: throughput rope (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/throughput
+card end
+card start
+target: cli/file-sync/crates/engine/tests/upstream_compat_fake_super.run
+place: 4 7
+caption: upstream compat fake super (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/verbose_local_copy_no_debug_leak.run
+place: 5 7
+caption: verbose local copy no debug leak (subnet-engine/engine-console/cli/file-sync/crates/engine
+card end
+card start
+target: cli/file-sync/crates/engine/tests/wincopy_ads_xattr.run
+place: 0 8
+caption: wincopy ads xattr (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/wincopy_
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_append_tail.run
+place: 1 8
+caption: write batch append tail (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/wr
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_compression.run
+place: 2 8
+caption: write batch compression (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/wr
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_delta_sum_head.run
+place: 3 8
+caption: write batch delta sum head (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_metaonly_nonfile_iflags.run
+place: 4 8
+caption: write batch metaonly nonfile iflags (subnet-engine/engine-console/cli/file-sync/crates/eng
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_new_file_iflags.run
+place: 5 8
+caption: write batch new file iflags (subnet-engine/engine-console/cli/file-sync/crates/engine/test
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_nonfile_iflags.run
+place: 0 9
+caption: write batch nonfile iflags (subnet-engine/engine-console/cli/file-sync/crates/engine/tests
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_single_read.run
+place: 1 9
+caption: write batch single read (subnet-engine/engine-console/cli/file-sync/crates/engine/tests/wr
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_upstream_read_batch_itemize.run
+place: 2 9
+caption: write batch upstream read batch itemize (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_upstream_read_batch_metaonly.run
+place: 3 9
+caption: write batch upstream read batch metaonly (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/engine/tests/write_batch_upstream_read_batch_nonfile.run
+place: 4 9
+caption: write batch upstream read batch nonfile (subnet-engine/engine-console/cli/file-sync/crates
+card end
+layout end

@@ -31,3 +31,133 @@ umask.run - converted from umask.rs
 upstream_compat.run - converted from upstream_compat.rs
 wire_records.run - converted from wire_records.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-test-support-src
+caption: src
+card start
+target: cli/file-sync/crates/test-support/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/test-support
+card end
+card start
+target: cli/file-sync/crates/test-support/src/bin_path.run
+place: 1 0
+caption: bin path (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/bin_path.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/capabilities.run
+place: 2 0
+caption: capabilities (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/capabilit
+card end
+card start
+target: cli/file-sync/crates/test-support/src/clean_fname.run
+place: 3 0
+caption: clean fname (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/clean_fnam
+card end
+card start
+target: cli/file-sync/crates/test-support/src/cli.run
+place: 4 0
+caption: cli (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/cli.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/deadline.run
+place: 5 0
+caption: deadline (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/deadline.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/dir_diff.run
+place: 0 1
+caption: dir diff (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/dir_diff.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/file_times.run
+place: 1 1
+caption: file times (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/file_times.
+card end
+card start
+target: cli/file-sync/crates/test-support/src/forked_server.run
+place: 2 1
+caption: forked server (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/forked_s
+card end
+card start
+target: cli/file-sync/crates/test-support/src/hang_report.run
+place: 3 1
+caption: hang report (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/hang_repor
+card end
+card start
+target: cli/file-sync/crates/test-support/src/inetd_server.run
+place: 4 1
+caption: inetd server (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/inetd_ser
+card end
+card start
+target: cli/file-sync/crates/test-support/src/lib.run
+place: 5 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/log_lines.run
+place: 0 2
+caption: log lines (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/log_lines.rs
+card end
+card start
+target: cli/file-sync/crates/test-support/src/lsh.run
+place: 1 2
+caption: lsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/lsh.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/oc_daemon.run
+place: 2 2
+caption: oc daemon (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/oc_daemon.rs
+card end
+card start
+target: cli/file-sync/crates/test-support/src/quic_cert.run
+place: 3 2
+caption: quic cert (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/quic_cert.rs
+card end
+card start
+target: cli/file-sync/crates/test-support/src/reap.run
+place: 4 2
+caption: reap (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/reap.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/skip.run
+place: 5 2
+caption: skip (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/skip.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/syscall_trace.run
+place: 0 3
+caption: syscall trace (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/syscall_
+card end
+card start
+target: cli/file-sync/crates/test-support/src/tmp_runner.run
+place: 1 3
+caption: tmp runner (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/tmp_runner.
+card end
+card start
+target: cli/file-sync/crates/test-support/src/transcript.run
+place: 2 3
+caption: transcript (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/transcript.
+card end
+card start
+target: cli/file-sync/crates/test-support/src/transcript_cells.run
+place: 3 3
+caption: transcript cells (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/trans
+card end
+card start
+target: cli/file-sync/crates/test-support/src/umask.run
+place: 4 3
+caption: umask (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/umask.rs)
+card end
+card start
+target: cli/file-sync/crates/test-support/src/upstream_compat.run
+place: 5 3
+caption: upstream compat (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/upstre
+card end
+card start
+target: cli/file-sync/crates/test-support/src/wire_records.run
+place: 0 4
+caption: wire records (subnet-engine/engine-console/cli/file-sync/crates/test-support/src/wire_reco
+card end
+layout end

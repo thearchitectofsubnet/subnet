@@ -10,3 +10,28 @@ font.run - converted from font.rs
 icon_plugin.run - converted from icon_plugin.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-file-tree-icon
+caption: icon
+card start
+target: src/file_tree/icon/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/icon
+card end
+card start
+target: src/file_tree/icon/font.run
+place: 1 0
+caption: font (subnet-engine/engine-console/src/file_tree/icon/font.rs)
+card end
+card start
+target: src/file_tree/icon/icon_plugin.run
+place: 2 0
+caption: icon plugin (subnet-engine/engine-console/src/file_tree/icon/icon_plugin.rs)
+card end
+card start
+target: src/file_tree/icon/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/icon/mod.rs)
+card end
+layout end

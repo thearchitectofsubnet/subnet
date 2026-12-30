@@ -25,3 +25,103 @@ picker.run - converted from picker.rs
 render.run - converted from render.rs
 tui.run - converted from tui.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder
+caption: fuzzy_finder
+card start
+target: src/fuzzy_finder/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder
+card end
+card start
+target: src/fuzzy_finder/action.run
+place: 1 0
+caption: action (subnet-engine/engine-console/src/fuzzy_finder/action.rs)
+card end
+card start
+target: src/fuzzy_finder/app.run
+place: 2 0
+caption: app (subnet-engine/engine-console/src/fuzzy_finder/app.rs)
+card end
+card start
+target: src/fuzzy_finder/cable.run
+place: 3 0
+caption: cable (subnet-engine/engine-console/src/fuzzy_finder/cable.rs)
+card end
+card start
+target: src/fuzzy_finder/cli_main.run
+place: 4 0
+caption: cli main (subnet-engine/engine-console/src/fuzzy_finder/cli_main.rs)
+card end
+card start
+target: src/fuzzy_finder/draw.run
+place: 5 0
+caption: draw (subnet-engine/engine-console/src/fuzzy_finder/draw.rs)
+card end
+card start
+target: src/fuzzy_finder/errors.run
+place: 0 1
+caption: errors (subnet-engine/engine-console/src/fuzzy_finder/errors.rs)
+card end
+card start
+target: src/fuzzy_finder/event.run
+place: 1 1
+caption: event (subnet-engine/engine-console/src/fuzzy_finder/event.rs)
+card end
+card start
+target: src/fuzzy_finder/frecency.run
+place: 2 1
+caption: frecency (subnet-engine/engine-console/src/fuzzy_finder/frecency.rs)
+card end
+card start
+target: src/fuzzy_finder/fzf_tui.run
+place: 3 1
+caption: fzf tui (subnet-engine/engine-console/src/fuzzy_finder/fzf_tui.rs)
+card end
+card start
+target: src/fuzzy_finder/gh.run
+place: 4 1
+caption: gh (subnet-engine/engine-console/src/fuzzy_finder/gh.rs)
+card end
+card start
+target: src/fuzzy_finder/history.run
+place: 5 1
+caption: history (subnet-engine/engine-console/src/fuzzy_finder/history.rs)
+card end
+card start
+target: src/fuzzy_finder/input.run
+place: 0 2
+caption: input (subnet-engine/engine-console/src/fuzzy_finder/input.rs)
+card end
+card start
+target: src/fuzzy_finder/keymap.run
+place: 1 2
+caption: keymap (subnet-engine/engine-console/src/fuzzy_finder/keymap.rs)
+card end
+card start
+target: src/fuzzy_finder/logging.run
+place: 2 2
+caption: logging (subnet-engine/engine-console/src/fuzzy_finder/logging.rs)
+card end
+card start
+target: src/fuzzy_finder/mouse.run
+place: 3 2
+caption: mouse (subnet-engine/engine-console/src/fuzzy_finder/mouse.rs)
+card end
+card start
+target: src/fuzzy_finder/picker.run
+place: 4 2
+caption: picker (subnet-engine/engine-console/src/fuzzy_finder/picker.rs)
+card end
+card start
+target: src/fuzzy_finder/render.run
+place: 5 2
+caption: render (subnet-engine/engine-console/src/fuzzy_finder/render.rs)
+card end
+card start
+target: src/fuzzy_finder/tui.run
+place: 0 3
+caption: tui (subnet-engine/engine-console/src/fuzzy_finder/tui.rs)
+card end
+layout end

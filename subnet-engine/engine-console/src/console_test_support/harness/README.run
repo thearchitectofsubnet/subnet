@@ -12,3 +12,38 @@ group.run - converted from group.rs
 mod.run - converted from mod.rs
 test.run - converted from test.rs
 list end
+
+layout start
+name: map-src-console-test-support-harness
+caption: harness
+card start
+target: src/console_test_support/harness/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_test_support/harness
+card end
+card start
+target: src/console_test_support/harness/args.run
+place: 1 0
+caption: args (subnet-engine/engine-console/src/console_test_support/harness/args.rs)
+card end
+card start
+target: src/console_test_support/harness/deps.run
+place: 2 0
+caption: deps (subnet-engine/engine-console/src/console_test_support/harness/deps.rs)
+card end
+card start
+target: src/console_test_support/harness/group.run
+place: 3 0
+caption: group (subnet-engine/engine-console/src/console_test_support/harness/group.rs)
+card end
+card start
+target: src/console_test_support/harness/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/console_test_support/harness/mod.rs)
+card end
+card start
+target: src/console_test_support/harness/test.run
+place: 5 0
+caption: test (subnet-engine/engine-console/src/console_test_support/harness/test.rs)
+card end
+layout end

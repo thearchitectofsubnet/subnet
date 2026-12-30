@@ -17,3 +17,63 @@ selector.run - converted from selector.rs
 submit.run - converted from submit.rs
 traits.run - converted from traits.rs
 list end
+
+layout start
+name: map-src-code-review-forge
+caption: forge
+card start
+target: src/code_review/forge/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/forge
+card end
+card start
+target: src/code_review/forge/canonical.run
+place: 1 0
+caption: canonical (subnet-engine/engine-console/src/code_review/forge/canonical.rs)
+card end
+card start
+target: src/code_review/forge/context.run
+place: 2 0
+caption: context (subnet-engine/engine-console/src/code_review/forge/context.rs)
+card end
+card start
+target: src/code_review/forge/local_git.run
+place: 3 0
+caption: local git (subnet-engine/engine-console/src/code_review/forge/local_git.rs)
+card end
+card start
+target: src/code_review/forge/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/code_review/forge/mod.rs)
+card end
+card start
+target: src/code_review/forge/pr_open.run
+place: 5 0
+caption: pr open (subnet-engine/engine-console/src/code_review/forge/pr_open.rs)
+card end
+card start
+target: src/code_review/forge/remote_comments.run
+place: 0 1
+caption: remote comments (subnet-engine/engine-console/src/code_review/forge/remote_comments.rs)
+card end
+card start
+target: src/code_review/forge/remote_url.run
+place: 1 1
+caption: remote url (subnet-engine/engine-console/src/code_review/forge/remote_url.rs)
+card end
+card start
+target: src/code_review/forge/selector.run
+place: 2 1
+caption: selector (subnet-engine/engine-console/src/code_review/forge/selector.rs)
+card end
+card start
+target: src/code_review/forge/submit.run
+place: 3 1
+caption: submit (subnet-engine/engine-console/src/code_review/forge/submit.rs)
+card end
+card start
+target: src/code_review/forge/traits.run
+place: 4 1
+caption: traits (subnet-engine/engine-console/src/code_review/forge/traits.rs)
+card end
+layout end

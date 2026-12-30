@@ -10,3 +10,28 @@ fill.run - converted from fill.rs
 mod.run - converted from mod.rs
 split_cell_path.run - converted from split_cell_path.rs
 list end
+
+layout start
+name: map-src-console-command-conversions
+caption: conversions
+card start
+target: src/console_command/conversions/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/conversions
+card end
+card start
+target: src/console_command/conversions/fill.run
+place: 1 0
+caption: fill (subnet-engine/engine-console/src/console_command/conversions/fill.rs)
+card end
+card start
+target: src/console_command/conversions/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/conversions/mod.rs)
+card end
+card start
+target: src/console_command/conversions/split_cell_path.run
+place: 3 0
+caption: split cell path (subnet-engine/engine-console/src/console_command/conversions/split_cell_p
+card end
+layout end

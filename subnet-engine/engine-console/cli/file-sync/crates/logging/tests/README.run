@@ -18,3 +18,68 @@ verbose_modes.run - converted from verbose_modes.rs
 verbosity_level_mapping.run - converted from verbosity_level_mapping.rs
 warn_log_reaches_stderr.run - converted from warn_log_reaches_stderr.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-logging-tests
+caption: tests
+card start
+target: cli/file-sync/crates/logging/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/logging/test
+card end
+card start
+target: cli/file-sync/crates/logging/tests/debug_flag_parsing.run
+place: 1 0
+caption: debug flag parsing (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/debug_
+card end
+card start
+target: cli/file-sync/crates/logging/tests/debug_log_behavior.run
+place: 2 0
+caption: debug log behavior (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/debug_
+card end
+card start
+target: cli/file-sync/crates/logging/tests/edge_cases.run
+place: 3 0
+caption: edge cases (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/edge_cases.rs)
+card end
+card start
+target: cli/file-sync/crates/logging/tests/info_flag_parsing.run
+place: 4 0
+caption: info flag parsing (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/info_fl
+card end
+card start
+target: cli/file-sync/crates/logging/tests/info_log_formatting.run
+place: 5 0
+caption: info log formatting (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/info_
+card end
+card start
+target: cli/file-sync/crates/logging/tests/log_level_filtering.run
+place: 0 1
+caption: log level filtering (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/log_l
+card end
+card start
+target: cli/file-sync/crates/logging/tests/verbose_level_1_output.run
+place: 1 1
+caption: verbose level 1 output (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/ve
+card end
+card start
+target: cli/file-sync/crates/logging/tests/verbose_level_2_output.run
+place: 2 1
+caption: verbose level 2 output (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/ve
+card end
+card start
+target: cli/file-sync/crates/logging/tests/verbose_modes.run
+place: 3 1
+caption: verbose modes (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/verbose_mod
+card end
+card start
+target: cli/file-sync/crates/logging/tests/verbosity_level_mapping.run
+place: 4 1
+caption: verbosity level mapping (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/v
+card end
+card start
+target: cli/file-sync/crates/logging/tests/warn_log_reaches_stderr.run
+place: 5 1
+caption: warn log reaches stderr (subnet-engine/engine-console/cli/file-sync/crates/logging/tests/w
+card end
+layout end

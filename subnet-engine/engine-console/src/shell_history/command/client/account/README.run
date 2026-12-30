@@ -13,3 +13,43 @@ login.run - converted from login.rs
 logout.run - converted from logout.rs
 register.run - converted from register.rs
 list end
+
+layout start
+name: map-src-shell-history-command-client-account
+caption: account
+card start
+target: src/shell_history/command/client/account/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history/command/client/
+card end
+card start
+target: src/shell_history/command/client/account/change_password.run
+place: 1 0
+caption: change password (subnet-engine/engine-console/src/shell_history/command/client/account/cha
+card end
+card start
+target: src/shell_history/command/client/account/delete.run
+place: 2 0
+caption: delete (subnet-engine/engine-console/src/shell_history/command/client/account/delete.rs)
+card end
+card start
+target: src/shell_history/command/client/account/link.run
+place: 3 0
+caption: link (subnet-engine/engine-console/src/shell_history/command/client/account/link.rs)
+card end
+card start
+target: src/shell_history/command/client/account/login.run
+place: 4 0
+caption: login (subnet-engine/engine-console/src/shell_history/command/client/account/login.rs)
+card end
+card start
+target: src/shell_history/command/client/account/logout.run
+place: 5 0
+caption: logout (subnet-engine/engine-console/src/shell_history/command/client/account/logout.rs)
+card end
+card start
+target: src/shell_history/command/client/account/register.run
+place: 0 1
+caption: register (subnet-engine/engine-console/src/shell_history/command/client/account/register.r
+card end
+layout end

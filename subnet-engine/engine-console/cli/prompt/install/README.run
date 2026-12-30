@@ -8,3 +8,18 @@ paragraph end
 list start
 install.run - converted from install.sh
 list end
+
+layout start
+name: map-cli-prompt-install
+caption: install
+card start
+target: cli/prompt/install/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/install
+card end
+card start
+target: cli/prompt/install/install.run
+place: 1 0
+caption: install (subnet-engine/engine-console/cli/prompt/install/install.sh)
+card end
+layout end

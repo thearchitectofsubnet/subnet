@@ -57,3 +57,263 @@ verify_redo.run - converted from verify_redo.rs
 whole_file.run - converted from whole_file.rs
 xattr.run - converted from xattr.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands-validate-checks
+caption: checks
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/acl_xattr.run
+place: 1 0
+caption: acl xattr (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/a
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/adhoc_flags.run
+place: 2 0
+caption: adhoc flags (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/append_inplace.run
+place: 3 0
+caption: append inplace (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/che
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/atimes.run
+place: 4 0
+caption: atimes (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/atim
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/backup.run
+place: 5 0
+caption: backup (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/back
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/banner.run
+place: 0 1
+caption: banner (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/bann
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/capability_string.run
+place: 1 1
+caption: capability string (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/checksum.run
+place: 2 1
+caption: checksum (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/ch
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/chmod.run
+place: 3 1
+caption: chmod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/chmod
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/chown.run
+place: 4 1
+caption: chown (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/chown
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/compare_dest.run
+place: 5 1
+caption: compare dest (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/check
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/compress.run
+place: 0 2
+caption: compress (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/co
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/crtimes.run
+place: 1 2
+caption: crtimes (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/crt
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/cvs_exclude.run
+place: 2 2
+caption: cvs exclude (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/delete.run
+place: 3 2
+caption: delete (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/dele
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/devices.run
+place: 4 2
+caption: devices (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/dev
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/dirs.run
+place: 5 2
+caption: dirs (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/dirs.r
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/dry_run.run
+place: 0 3
+caption: dry run (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/dry
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/duplicates.run
+place: 1 3
+caption: duplicates (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/executability.run
+place: 2 3
+caption: executability (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/chec
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/files_from.run
+place: 3 3
+caption: files from (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/filters.run
+place: 4 3
+caption: filters (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/fil
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/fuzzy.run
+place: 5 3
+caption: fuzzy (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/fuzzy
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/hard_links.run
+place: 0 4
+caption: hard links (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/itemize.run
+place: 1 4
+caption: itemize (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/ite
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/link_dest.run
+place: 2 4
+caption: link dest (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/l
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/metadata.run
+place: 3 4
+caption: metadata (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/me
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/mkpath.run
+place: 4 4
+caption: mkpath (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/mkpa
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/mod.run
+place: 5 4
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/modify_window.run
+place: 0 5
+caption: modify window (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/chec
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/one_file_system.run
+place: 1 5
+caption: one file system (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/ch
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/out_format.run
+place: 2 5
+caption: out format (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/progress.run
+place: 3 5
+caption: progress (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/pr
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/protected_regular.run
+place: 4 5
+caption: protected regular (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/prune_empty_dirs.run
+place: 5 5
+caption: prune empty dirs (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/c
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/relative.run
+place: 0 6
+caption: relative (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/re
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/remove_source_files.run
+place: 1 6
+caption: remove source files (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validat
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/rsync_path.run
+place: 2 6
+caption: rsync path (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/safe_links.run
+place: 3 6
+caption: safe links (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/sparse.run
+place: 4 6
+caption: sparse (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/spar
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/special_bits.run
+place: 5 6
+caption: special bits (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/check
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/stats.run
+place: 0 7
+caption: stats (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/stats
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/symlinks.run
+place: 1 7
+caption: symlinks (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/sy
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/total_size.run
+place: 2 7
+caption: total size (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/transfer_conditions.run
+place: 3 7
+caption: transfer conditions (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validat
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/trimslash.run
+place: 4 7
+caption: trimslash (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/t
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/verbosity.run
+place: 5 7
+caption: verbosity (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/v
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/verify_redo.run
+place: 0 8
+caption: verify redo (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/whole_file.run
+place: 1 8
+caption: whole file (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/checks/xattr.run
+place: 2 8
+caption: xattr (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/checks/xattr
+card end
+layout end

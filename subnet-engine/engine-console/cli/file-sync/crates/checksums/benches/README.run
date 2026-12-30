@@ -14,3 +14,48 @@ md4_multibuffer_benchmark.run - converted from md4_multibuffer_benchmark.rs
 md5_multibuffer_benchmark.run - converted from md5_multibuffer_benchmark.rs
 pipelined_benchmark.run - converted from pipelined_benchmark.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-benches
+caption: benches
+card start
+target: cli/file-sync/crates/checksums/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/be
+card end
+card start
+target: cli/file-sync/crates/checksums/benches/bandwidth_constrained.run
+place: 1 0
+caption: bandwidth constrained (subnet-engine/engine-console/cli/file-sync/crates/checksums/benches
+card end
+card start
+target: cli/file-sync/crates/checksums/benches/checksum_mode_benchmark.run
+place: 2 0
+caption: checksum mode benchmark (subnet-engine/engine-console/cli/file-sync/crates/checksums/bench
+card end
+card start
+target: cli/file-sync/crates/checksums/benches/checksums_benchmark.run
+place: 3 0
+caption: checksums benchmark (subnet-engine/engine-console/cli/file-sync/crates/checksums/benches/c
+card end
+card start
+target: cli/file-sync/crates/checksums/benches/framing_overhead_benchmark.run
+place: 4 0
+caption: framing overhead benchmark (subnet-engine/engine-console/cli/file-sync/crates/checksums/be
+card end
+card start
+target: cli/file-sync/crates/checksums/benches/md4_multibuffer_benchmark.run
+place: 5 0
+caption: md4 multibuffer benchmark (subnet-engine/engine-console/cli/file-sync/crates/checksums/ben
+card end
+card start
+target: cli/file-sync/crates/checksums/benches/md5_multibuffer_benchmark.run
+place: 0 1
+caption: md5 multibuffer benchmark (subnet-engine/engine-console/cli/file-sync/crates/checksums/ben
+card end
+card start
+target: cli/file-sync/crates/checksums/benches/pipelined_benchmark.run
+place: 1 1
+caption: pipelined benchmark (subnet-engine/engine-console/cli/file-sync/crates/checksums/benches/p
+card end
+layout end

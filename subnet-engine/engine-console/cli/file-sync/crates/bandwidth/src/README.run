@@ -12,3 +12,38 @@ parse.run - converted from parse.rs
 size_arg.run - converted from size_arg.rs
 throttle.run - converted from throttle.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-bandwidth-src
+caption: src
+card start
+target: cli/file-sync/crates/bandwidth/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/bandwidth/sr
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/async_limiter.run
+place: 1 0
+caption: async limiter (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/async_limit
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse.run
+place: 3 0
+caption: parse (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/parse.rs)
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/size_arg.run
+place: 4 0
+caption: size arg (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/size_arg.rs)
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/throttle.run
+place: 5 0
+caption: throttle (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/throttle.rs)
+card end
+layout end

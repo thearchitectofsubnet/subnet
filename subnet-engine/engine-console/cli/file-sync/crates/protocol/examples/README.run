@@ -9,3 +9,23 @@ list start
 generate_golden_handshakes.run - converted from generate_golden_handshakes.rs
 mplex_usage.run - converted from mplex_usage.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-examples
+caption: examples
+card start
+target: cli/file-sync/crates/protocol/examples/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/exa
+card end
+card start
+target: cli/file-sync/crates/protocol/examples/generate_golden_handshakes.run
+place: 1 0
+caption: generate golden handshakes (subnet-engine/engine-console/cli/file-sync/crates/protocol/exa
+card end
+card start
+target: cli/file-sync/crates/protocol/examples/mplex_usage.run
+place: 2 0
+caption: mplex usage (subnet-engine/engine-console/cli/file-sync/crates/protocol/examples/mplex_usa
+card end
+layout end

@@ -127,3 +127,13 @@ All parsing functions should:
 - Validate all indices and sizes before use
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-protocol-fuzz
+caption: fuzz
+card start
+target: cli/file-sync/crates/protocol/fuzz/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/README.md)
+card end
+layout end

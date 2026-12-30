@@ -12,3 +12,38 @@ flags.run - converted from flags.rs
 mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-wire-file-entry
+caption: file_entry
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry/constants.run
+place: 1 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry/encode.run
+place: 2 0
+caption: encode (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry/enc
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry/flags.run
+place: 3 0
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry/flag
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry/mod.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry/test
+card end
+layout end

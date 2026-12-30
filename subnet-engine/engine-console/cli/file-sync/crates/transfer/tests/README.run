@@ -131,3 +131,633 @@ verify_redo_recovers_network_paths.run - converted from verify_redo_recovers_net
 wire_format_generator.run - converted from wire_format_generator.rs
 write_devices_device_destination.run - converted from write_devices_device_destination.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-tests
+caption: tests
+card start
+target: cli/file-sync/crates/transfer/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/acl_negotiation_missing_remote.run
+place: 1 0
+caption: acl negotiation missing remote (subnet-engine/engine-console/cli/file-sync/crates/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/alt_dest_stat_failure_order.run
+place: 2 0
+caption: alt dest stat failure order (subnet-engine/engine-console/cli/file-sync/crates/transfer/te
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/buffer_pool_cross_crate.run
+place: 3 0
+caption: buffer pool cross crate (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/collision_skip_eof_parity.run
+place: 4 0
+caption: collision skip eof parity (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/compression_desync_exit.run
+place: 5 0
+caption: compression desync exit (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/copy_dirlinks_flist.run
+place: 0 1
+caption: copy dirlinks flist (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/copy
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_backup_dir_file_shaped_dest.run
+place: 1 1
+caption: daemon backup dir file shaped dest (subnet-engine/engine-console/cli/file-sync/crates/tran
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_backup_dir_symlink_confinement.run
+place: 2 1
+caption: daemon backup dir symlink confinement (subnet-engine/engine-console/cli/file-sync/crates/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_dest_mode_parity.run
+place: 3 1
+caption: daemon dest mode parity (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_dir_merge_filter.run
+place: 4 1
+caption: daemon dir merge filter (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_files_from_symlink_confinement.run
+place: 5 1
+caption: daemon files from symlink confinement (subnet-engine/engine-console/cli/file-sync/crates/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_inplace_backup_dir_confinement.run
+place: 0 2
+caption: daemon inplace backup dir confinement (subnet-engine/engine-console/cli/file-sync/crates/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_pull_dotdir_operand_marker.run
+place: 1 2
+caption: daemon pull dotdir operand marker (subnet-engine/engine-console/cli/file-sync/crates/trans
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_pull_relative_names_are_module_relative.run
+place: 2 2
+caption: daemon pull relative names are module relative (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_pull_request_phase_done.run
+place: 3 2
+caption: daemon pull request phase done (subnet-engine/engine-console/cli/file-sync/crates/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_pull_symlinked_dest_root.run
+place: 4 2
+caption: daemon pull symlinked dest root (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_pull_unexpected_close_byte_count.run
+place: 5 2
+caption: daemon pull unexpected close byte count (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_push_refused_file_reports_error.run
+place: 0 3
+caption: daemon push refused file reports error (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_relative_implied_parent_confinement.run
+place: 1 3
+caption: daemon relative implied parent confinement (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_sparse_delta_offsets.run
+place: 2 3
+caption: daemon sparse delta offsets (subnet-engine/engine-console/cli/file-sync/crates/transfer/te
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_total_transferred_size_stats.run
+place: 3 3
+caption: daemon total transferred size stats (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/daemon_unopened_partial_basis.run
+place: 4 3
+caption: daemon unopened partial basis (subnet-engine/engine-console/cli/file-sync/crates/transfer/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/debug_flist_emissions.run
+place: 5 3
+caption: debug flist emissions (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/de
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/delay_updates_daemon_pull.run
+place: 0 4
+caption: delay updates daemon pull (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/delete_files_from_root_scope.run
+place: 1 4
+caption: delete files from root scope (subnet-engine/engine-console/cli/file-sync/crates/transfer/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/delete_missing_args_files_from.run
+place: 2 4
+caption: delete missing args files from (subnet-engine/engine-console/cli/file-sync/crates/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/delete_sandbox_swap.run
+place: 3 4
+caption: delete sandbox swap (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/dele
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/delta_applicator_equivalence.run
+place: 4 4
+caption: delta applicator equivalence (subnet-engine/engine-console/cli/file-sync/crates/transfer/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/dir_sandbox_carrier.run
+place: 5 4
+caption: dir sandbox carrier (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/dir_
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/dir_sandbox_fd_exhaustion.run
+place: 0 5
+caption: dir sandbox fd exhaustion (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/dry_run_delete_keeps_extraneous.run
+place: 1 5
+caption: dry run delete keeps extraneous (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/empty_file_handling.run
+place: 2 5
+caption: empty file handling (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/empt
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/exclude_lsh_cvs_wire_expansion.run
+place: 3 5
+caption: exclude lsh cvs wire expansion (subnet-engine/engine-console/cli/file-sync/crates/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/exclude_lsh_delete_during.run
+place: 4 5
+caption: exclude lsh delete during (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/failed_directory_skip.run
+place: 5 5
+caption: failed directory skip (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/fa
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/files_from_lsh_repeated.run
+place: 0 6
+caption: files from lsh repeated (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/flist_wire_refusals_exit_code.run
+place: 1 6
+caption: flist wire refusals exit code (subnet-engine/engine-console/cli/file-sync/crates/transfer/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/fstatat_swap_resistance.run
+place: 2 6
+caption: fstatat swap resistance (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/fuzzy_level2_basis_search.run
+place: 3 6
+caption: fuzzy level2 basis search (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inc_recurse_pull_delete_excluded.run
+place: 4 6
+caption: inc recurse pull delete excluded (subnet-engine/engine-console/cli/file-sync/crates/transf
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inc_recurse_pull_dir_times.run
+place: 5 6
+caption: inc recurse pull dir times (subnet-engine/engine-console/cli/file-sync/crates/transfer/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inc_recurse_pull_existing_skips_missing_dirs.run
+place: 0 7
+caption: inc recurse pull existing skips missing dirs (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inc_recurse_pull_scale_shapes.run
+place: 1 7
+caption: inc recurse pull scale shapes (subnet-engine/engine-console/cli/file-sync/crates/transfer/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inc_recurse_pull_stats_counts_every_sub_list.run
+place: 2 7
+caption: inc recurse pull stats counts every sub list (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inc_recurse_receiver_loopback.run
+place: 3 7
+caption: inc recurse receiver loopback (subnet-engine/engine-console/cli/file-sync/crates/transfer/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inc_recurse_receiver_special_nodes.run
+place: 4 7
+caption: inc recurse receiver special nodes (subnet-engine/engine-console/cli/file-sync/crates/tran
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/incremental_transfer.run
+place: 5 7
+caption: incremental transfer (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/inc
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/inplace_match_rules_parity.run
+place: 0 8
+caption: inplace match rules parity (subnet-engine/engine-console/cli/file-sync/crates/transfer/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/itemize_fidelity_golden.run
+place: 1 8
+caption: itemize fidelity golden (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/keep_dirlinks_escape.run
+place: 2 8
+caption: keep dirlinks escape (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/kee
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/late_delete_after_send_io_error.run
+place: 3 8
+caption: late delete after send io error (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/memory_usage.run
+place: 4 8
+caption: memory usage (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/memory_usag
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/msg_no_send_unsendable_file.run
+place: 5 8
+caption: msg no send unsendable file (subnet-engine/engine-console/cli/file-sync/crates/transfer/te
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/no_implied_dirs_receiver.run
+place: 0 9
+caption: no implied dirs receiver (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/nxt_4_reverse_daemon_delta.run
+place: 1 9
+caption: nxt 4 reverse daemon delta (subnet-engine/engine-console/cli/file-sync/crates/transfer/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/nxt_7_sender_flist_symlink_leak.run
+place: 2 9
+caption: nxt 7 sender flist symlink leak (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/old_dirs_depth_limit.run
+place: 3 9
+caption: old dirs depth limit (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/old
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/one_file_system_delete_boundary.run
+place: 4 9
+caption: one file system delete boundary (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/one_inplace_partial_dir.run
+place: 5 9
+caption: one inplace partial dir (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/permission_error_categorization.run
+place: 0 10
+caption: permission error categorization (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/proto30_files_from_unframed_pull.run
+place: 1 10
+caption: proto30 files from unframed pull (subnet-engine/engine-console/cli/file-sync/crates/transf
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/protocol_refusal_layout.run
+place: 2 10
+caption: protocol refusal layout (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/pull_itemized_delete_prints_locally.run
+place: 3 10
+caption: pull itemized delete prints locally (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/push_io_error_delete_notice_reaches_client.run
+place: 4 10
+caption: push io error delete notice reaches client (subnet-engine/engine-console/cli/file-sync/cra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/push_list_only_reaches_client.run
+place: 5 10
+caption: push list only reaches client (subnet-engine/engine-console/cli/file-sync/crates/transfer/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/quic_certificate_validation_matrix.run
+place: 0 11
+caption: quic certificate validation matrix (subnet-engine/engine-console/cli/file-sync/crates/tran
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/quic_daemon_identity_mismatch_fails_startup.run
+place: 1 11
+caption: quic daemon identity mismatch fails startup (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/quic_daemon_parent_stays_single_threaded.run
+place: 2 11
+caption: quic daemon parent stays single threaded (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/quic_daemon_retry.run
+place: 3 11
+caption: quic daemon retry (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/quic_d
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/quic_tcp_differential_oracle.run
+place: 4 11
+caption: quic tcp differential oracle (subnet-engine/engine-console/cli/file-sync/crates/transfer/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/redo_backup_rsh_pull.run
+place: 5 11
+caption: redo backup rsh pull (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/red
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/reflink_range_delta_apply.run
+place: 0 12
+caption: reflink range delta apply (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/remove_source_files_inc_recurse.run
+place: 1 12
+caption: remove source files inc recurse (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/remove_source_files_local_copy.run
+place: 2 12
+caption: remove source files local copy (subnet-engine/engine-console/cli/file-sync/crates/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/rsh_server_sender_copy_unsafe_links.run
+place: 3 12
+caption: rsh server sender copy unsafe links (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/rsh_server_sender_pinned_source_root.run
+place: 4 12
+caption: rsh server sender pinned source root (subnet-engine/engine-console/cli/file-sync/crates/tr
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/sec_1_m_symlink_swap_attack.run
+place: 5 12
+caption: sec 1 m symlink swap attack (subnet-engine/engine-console/cli/file-sync/crates/transfer/te
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/sec_1_n_legitimate_symlinks_interop.run
+place: 0 13
+caption: sec 1 n legitimate symlinks interop (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/secure_walk_depth_ceiling.run
+place: 1 13
+caption: secure walk depth ceiling (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/sender_delta_single_open.run
+place: 2 13
+caption: sender delta single open (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/server_framed_fatal_report.run
+place: 3 13
+caption: server framed fatal report (subnet-engine/engine-console/cli/file-sync/crates/transfer/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/server_recv_inc_recurse_entry_rows.run
+place: 4 13
+caption: server recv inc recurse entry rows (subnet-engine/engine-console/cli/file-sync/crates/tran
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/server_recv_inc_recurse_hardlinks.run
+place: 5 13
+caption: server recv inc recurse hardlinks (subnet-engine/engine-console/cli/file-sync/crates/trans
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/sparse_write_state.run
+place: 0 14
+caption: sparse write state (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/spars
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/strict_basis_forged_partial_dir.run
+place: 1 14
+caption: strict basis forged partial dir (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/symlink_preservation.run
+place: 2 14
+caption: symlink preservation (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/sym
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/temp_dir_cross_device_commit.run
+place: 3 14
+caption: temp dir cross device commit (subnet-engine/engine-console/cli/file-sync/crates/transfer/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/unlinkat_swap_resistance.run
+place: 4 14
+caption: unlinkat swap resistance (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/unopenable_destination_basis.run
+place: 5 14
+caption: unopenable destination basis (subnet-engine/engine-console/cli/file-sync/crates/transfer/t
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/upstream_compat_daemon_gzip_goodbye.run
+place: 0 15
+caption: upstream compat daemon gzip goodbye (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/upstream_compat_no_send_out_of_order.run
+place: 1 15
+caption: upstream compat no send out of order (subnet-engine/engine-console/cli/file-sync/crates/tr
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/upstream_long_options_vendored.run
+place: 2 15
+caption: upstream long options vendored (subnet-engine/engine-console/cli/file-sync/crates/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_12_reopen_altdest_server_mkdir.run
+place: 3 15
+caption: uts 12 reopen altdest server mkdir (subnet-engine/engine-console/cli/file-sync/crates/tran
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_15_e_daemon_pull_write_batch.run
+place: 4 15
+caption: uts 15 e daemon pull write batch (subnet-engine/engine-console/cli/file-sync/crates/transf
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_18_compress_zlib_insert_buffered_window.run
+place: 5 15
+caption: uts 18 compress zlib insert buffered window (subnet-engine/engine-console/cli/file-sync/cr
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_2_dest_root_mkdir.run
+place: 0 16
+caption: uts 2 dest root mkdir (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/ut
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_2_efg_ssh_alt_dest_verification.run
+place: 1 16
+caption: uts 2 efg ssh alt dest verification (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_atimes_preserve.run
+place: 2 16
+caption: uts atimes preserve (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/uts_
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_backup_suffix_and_dir.run
+place: 3 16
+caption: uts backup suffix and dir (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_chmod_option.run
+place: 4 16
+caption: uts chmod option (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/uts_chm
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_clean_fname_underflow.run
+place: 5 16
+caption: uts clean fname underflow (subnet-engine/engine-console/cli/file-sync/crates/transfer/test
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_dd_symlink_dirlink_basis_topologies.run
+place: 0 17
+caption: uts dd symlink dirlink basis topologies (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_delay_updates_atomic.run
+place: 1 17
+caption: uts delay updates atomic (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_duplicate_source_names_copied_once.run
+place: 2 17
+caption: uts duplicate source names copied once (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_executability_flag_transfer.run
+place: 3 17
+caption: uts executability flag transfer (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_files_from_ssh_push_relative.run
+place: 4 17
+caption: uts files from ssh push relative (subnet-engine/engine-console/cli/file-sync/crates/transf
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_fuzzy_local_basis_reuse.run
+place: 5 17
+caption: uts fuzzy local basis reuse (subnet-engine/engine-console/cli/file-sync/crates/transfer/te
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_inplace_backup.run
+place: 0 18
+caption: uts inplace backup (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/uts_i
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_missing_args.run
+place: 1 18
+caption: uts missing args (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/uts_mis
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_mkpath_create_dest_path.run
+place: 2 18
+caption: uts mkpath create dest path (subnet-engine/engine-console/cli/file-sync/crates/transfer/te
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_multi_source_merge.run
+place: 3 18
+caption: uts multi source merge (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/u
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_nextest_chdir_symlink_race.run
+place: 4 18
+caption: uts nextest chdir symlink race (subnet-engine/engine-console/cli/file-sync/crates/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_nextest_daemon_delete_stats.run
+place: 5 18
+caption: uts nextest daemon delete stats (subnet-engine/engine-console/cli/file-sync/crates/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_nextest_daemon_gzip_zz.run
+place: 0 19
+caption: uts nextest daemon gzip zz (subnet-engine/engine-console/cli/file-sync/crates/transfer/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_nextest_hardlinks_inc_recurse.run
+place: 1 19
+caption: uts nextest hardlinks inc recurse (subnet-engine/engine-console/cli/file-sync/crates/trans
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_parentdir_operand_is_a_dotdir.run
+place: 2 19
+caption: uts parentdir operand is a dotdir (subnet-engine/engine-console/cli/file-sync/crates/trans
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_relative_dotdir_empty_remainder.run
+place: 3 19
+caption: uts relative dotdir empty remainder (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_relative_slash_ending_operand_name.run
+place: 4 19
+caption: uts relative slash ending operand name (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_symlink_ignore_no_links_flag.run
+place: 5 19
+caption: uts symlink ignore no links flag (subnet-engine/engine-console/cli/file-sync/crates/transf
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_trimslash_source_arg.run
+place: 0 20
+caption: uts trimslash source arg (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/uts_v3_a_drain_barrier.run
+place: 1 20
+caption: uts v3 a drain barrier (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/u
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/verify_redo_recovers_network_paths.run
+place: 2 20
+caption: verify redo recovers network paths (subnet-engine/engine-console/cli/file-sync/crates/tran
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/wire_format_generator.run
+place: 3 20
+caption: wire format generator (subnet-engine/engine-console/cli/file-sync/crates/transfer/tests/wi
+card end
+card start
+target: cli/file-sync/crates/transfer/tests/write_devices_device_destination.run
+place: 4 20
+caption: write devices device destination (subnet-engine/engine-console/cli/file-sync/crates/transf
+card end
+layout end

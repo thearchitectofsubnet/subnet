@@ -22,3 +22,88 @@ stdin.run - converted from stdin.rs
 strings.run - converted from strings.rs
 threads.run - converted from threads.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder-utils
+caption: utils
+card start
+target: src/fuzzy_finder/utils/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder/utils
+card end
+card start
+target: src/fuzzy_finder/utils/cache.run
+place: 1 0
+caption: cache (subnet-engine/engine-console/src/fuzzy_finder/utils/cache.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/clipboard.run
+place: 2 0
+caption: clipboard (subnet-engine/engine-console/src/fuzzy_finder/utils/clipboard.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/command.run
+place: 3 0
+caption: command (subnet-engine/engine-console/src/fuzzy_finder/utils/command.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/files.run
+place: 4 0
+caption: files (subnet-engine/engine-console/src/fuzzy_finder/utils/files.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/hashmaps.run
+place: 5 0
+caption: hashmaps (subnet-engine/engine-console/src/fuzzy_finder/utils/hashmaps.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/indices.run
+place: 0 1
+caption: indices (subnet-engine/engine-console/src/fuzzy_finder/utils/indices.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/input.run
+place: 1 1
+caption: input (subnet-engine/engine-console/src/fuzzy_finder/utils/input.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/metadata.run
+place: 2 1
+caption: metadata (subnet-engine/engine-console/src/fuzzy_finder/utils/metadata.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/src/fuzzy_finder/utils/mod.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/paths.run
+place: 4 1
+caption: paths (subnet-engine/engine-console/src/fuzzy_finder/utils/paths.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/rocell.run
+place: 5 1
+caption: rocell (subnet-engine/engine-console/src/fuzzy_finder/utils/rocell.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/shell.run
+place: 0 2
+caption: shell (subnet-engine/engine-console/src/fuzzy_finder/utils/shell.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/stdin.run
+place: 1 2
+caption: stdin (subnet-engine/engine-console/src/fuzzy_finder/utils/stdin.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/strings.run
+place: 2 2
+caption: strings (subnet-engine/engine-console/src/fuzzy_finder/utils/strings.rs)
+card end
+card start
+target: src/fuzzy_finder/utils/threads.run
+place: 3 2
+caption: threads (subnet-engine/engine-console/src/fuzzy_finder/utils/threads.rs)
+card end
+layout end

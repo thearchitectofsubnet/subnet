@@ -14,3 +14,48 @@ git.run - converted from git.rs
 mod.run - converted from mod.rs
 test_env.run - converted from test_env.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-util
+caption: util
+card start
+target: cli/file-sync/xtask/src/util/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/util
+card end
+card start
+target: cli/file-sync/xtask/src/util/cargo.run
+place: 1 0
+caption: cargo (subnet-engine/engine-console/cli/file-sync/xtask/src/util/cargo.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/util/commands.run
+place: 2 0
+caption: commands (subnet-engine/engine-console/cli/file-sync/xtask/src/util/commands.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/util/env.run
+place: 3 0
+caption: env (subnet-engine/engine-console/cli/file-sync/xtask/src/util/env.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/util/filesystem.run
+place: 4 0
+caption: filesystem (subnet-engine/engine-console/cli/file-sync/xtask/src/util/filesystem.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/util/git.run
+place: 5 0
+caption: git (subnet-engine/engine-console/cli/file-sync/xtask/src/util/git.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/util/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/util/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/util/test_env.run
+place: 1 1
+caption: test env (subnet-engine/engine-console/cli/file-sync/xtask/src/util/test_env.rs)
+card end
+layout end

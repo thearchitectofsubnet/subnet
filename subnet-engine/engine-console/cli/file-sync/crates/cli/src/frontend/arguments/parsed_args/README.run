@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-arguments-parsed-args
+caption: parsed_args
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parsed_args/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parsed_args/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parsed_a
+card end
+layout end

@@ -23,3 +23,93 @@ util.run - converted from util.rs
 utouch.run - converted from utouch.rs
 watch.run - converted from watch.rs
 list end
+
+layout start
+name: map-src-console-command-filesystem
+caption: filesystem
+card start
+target: src/console_command/filesystem/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/filesystem
+card end
+card start
+target: src/console_command/filesystem/cd.run
+place: 1 0
+caption: cd (subnet-engine/engine-console/src/console_command/filesystem/cd.rs)
+card end
+card start
+target: src/console_command/filesystem/du.run
+place: 2 0
+caption: du (subnet-engine/engine-console/src/console_command/filesystem/du.rs)
+card end
+card start
+target: src/console_command/filesystem/glob.run
+place: 3 0
+caption: glob (subnet-engine/engine-console/src/console_command/filesystem/glob.rs)
+card end
+card start
+target: src/console_command/filesystem/ls.run
+place: 4 0
+caption: ls (subnet-engine/engine-console/src/console_command/filesystem/ls.rs)
+card end
+card start
+target: src/console_command/filesystem/mktemp.run
+place: 5 0
+caption: mktemp (subnet-engine/engine-console/src/console_command/filesystem/mktemp.rs)
+card end
+card start
+target: src/console_command/filesystem/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_command/filesystem/mod.rs)
+card end
+card start
+target: src/console_command/filesystem/open.run
+place: 1 1
+caption: open (subnet-engine/engine-console/src/console_command/filesystem/open.rs)
+card end
+card start
+target: src/console_command/filesystem/rm.run
+place: 2 1
+caption: rm (subnet-engine/engine-console/src/console_command/filesystem/rm.rs)
+card end
+card start
+target: src/console_command/filesystem/save.run
+place: 3 1
+caption: save (subnet-engine/engine-console/src/console_command/filesystem/save.rs)
+card end
+card start
+target: src/console_command/filesystem/start.run
+place: 4 1
+caption: start (subnet-engine/engine-console/src/console_command/filesystem/start.rs)
+card end
+card start
+target: src/console_command/filesystem/ucp.run
+place: 5 1
+caption: ucp (subnet-engine/engine-console/src/console_command/filesystem/ucp.rs)
+card end
+card start
+target: src/console_command/filesystem/umkdir.run
+place: 0 2
+caption: umkdir (subnet-engine/engine-console/src/console_command/filesystem/umkdir.rs)
+card end
+card start
+target: src/console_command/filesystem/umv.run
+place: 1 2
+caption: umv (subnet-engine/engine-console/src/console_command/filesystem/umv.rs)
+card end
+card start
+target: src/console_command/filesystem/util.run
+place: 2 2
+caption: util (subnet-engine/engine-console/src/console_command/filesystem/util.rs)
+card end
+card start
+target: src/console_command/filesystem/utouch.run
+place: 3 2
+caption: utouch (subnet-engine/engine-console/src/console_command/filesystem/utouch.rs)
+card end
+card start
+target: src/console_command/filesystem/watch.run
+place: 4 2
+caption: watch (subnet-engine/engine-console/src/console_command/filesystem/watch.rs)
+card end
+layout end

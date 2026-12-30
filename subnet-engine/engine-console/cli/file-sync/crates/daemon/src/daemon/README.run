@@ -14,3 +14,48 @@ operator_file.run - converted from operator_file.rs
 peer_address.run - converted from peer_address.rs
 session_registry.run - converted from session_registry.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon
+caption: daemon
+card start
+target: cli/file-sync/crates/daemon/src/daemon/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/at_error.run
+place: 1 0
+caption: at error (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/at_error.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/concurrent_tests.run
+place: 2 0
+caption: concurrent tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/conc
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/handshake_deadline.run
+place: 3 0
+caption: handshake deadline (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/ha
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/help.run
+place: 4 0
+caption: help (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/help.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/operator_file.run
+place: 5 0
+caption: operator file (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/operato
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/peer_address.run
+place: 0 1
+caption: peer address (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/peer_add
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/session_registry.run
+place: 1 1
+caption: session registry (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sess
+card end
+layout end

@@ -13,3 +13,43 @@ parallel_stat_collector_contention.run - converted from parallel_stat_collector_
 sync_channel_overhead.run - converted from sync_channel_overhead.rs
 token_buffer_benchmark.run - converted from token_buffer_benchmark.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-benches
+caption: benches
+card start
+target: cli/file-sync/crates/transfer/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/ben
+card end
+card start
+target: cli/file-sync/crates/transfer/benches/isi_g_sender_inc_recurse_start_time.run
+place: 1 0
+caption: isi g sender inc recurse start time (subnet-engine/engine-console/cli/file-sync/crates/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/benches/map_file_benchmark.run
+place: 2 0
+caption: map file benchmark (subnet-engine/engine-console/cli/file-sync/crates/transfer/benches/map
+card end
+card start
+target: cli/file-sync/crates/transfer/benches/par_bridge_vs_deque.run
+place: 3 0
+caption: par bridge vs deque (subnet-engine/engine-console/cli/file-sync/crates/transfer/benches/pa
+card end
+card start
+target: cli/file-sync/crates/transfer/benches/parallel_stat_collector_contention.run
+place: 4 0
+caption: parallel stat collector contention (subnet-engine/engine-console/cli/file-sync/crates/tran
+card end
+card start
+target: cli/file-sync/crates/transfer/benches/sync_channel_overhead.run
+place: 5 0
+caption: sync channel overhead (subnet-engine/engine-console/cli/file-sync/crates/transfer/benches/
+card end
+card start
+target: cli/file-sync/crates/transfer/benches/token_buffer_benchmark.run
+place: 0 1
+caption: token buffer benchmark (subnet-engine/engine-console/cli/file-sync/crates/transfer/benches
+card end
+layout end

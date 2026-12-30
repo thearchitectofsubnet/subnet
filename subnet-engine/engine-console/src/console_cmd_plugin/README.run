@@ -9,3 +9,23 @@ list start
 default_context.run - converted from default_context.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-src-console-cmd-plugin
+caption: console_cmd_plugin
+card start
+target: src/console_cmd_plugin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_plugin
+card end
+card start
+target: src/console_cmd_plugin/default_context.run
+place: 1 0
+caption: default context (subnet-engine/engine-console/src/console_cmd_plugin/default_context.rs)
+card end
+card start
+target: src/console_cmd_plugin/util.run
+place: 2 0
+caption: util (subnet-engine/engine-console/src/console_cmd_plugin/util.rs)
+card end
+layout end

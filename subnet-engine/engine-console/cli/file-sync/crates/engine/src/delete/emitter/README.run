@@ -11,3 +11,33 @@ fs.run - converted from fs.rs
 mod.run - converted from mod.rs
 policy.run - converted from policy.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-delete-emitter
+caption: emitter
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/d
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/cohort.run
+place: 1 0
+caption: cohort (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/cohort
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/fs.run
+place: 2 0
+caption: fs (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/fs.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/policy.run
+place: 4 0
+caption: policy (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/policy
+card end
+layout end

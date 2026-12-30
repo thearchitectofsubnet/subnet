@@ -8,3 +8,18 @@ paragraph end
 list start
 security.run - converted from security.rs
 list end
+
+layout start
+name: map-src-package-manager-security
+caption: security
+card start
+target: src/package_manager/security/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/security
+card end
+card start
+target: src/package_manager/security/security.run
+place: 1 0
+caption: security (subnet-engine/engine-console/src/package_manager/security/security.rs)
+card end
+layout end

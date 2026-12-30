@@ -10,3 +10,28 @@ conclusion.run - converted from conclusion.html
 license.run - converted from license.html
 welcome.run - converted from welcome.html
 list end
+
+layout start
+name: map-cli-prompt-install-macos-packages-pkg-resources-english-lproj
+caption: English.lproj
+card start
+target: cli/prompt/install/macos_packages/pkg_resources/English.lproj/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/install/macos_packages
+card end
+card start
+target: cli/prompt/install/macos_packages/pkg_resources/English.lproj/conclusion.run
+place: 1 0
+caption: conclusion (subnet-engine/engine-console/cli/prompt/install/macos_packages/pkg_resources/E
+card end
+card start
+target: cli/prompt/install/macos_packages/pkg_resources/English.lproj/license.run
+place: 2 0
+caption: license (subnet-engine/engine-console/cli/prompt/install/macos_packages/pkg_resources/Engl
+card end
+card start
+target: cli/prompt/install/macos_packages/pkg_resources/English.lproj/welcome.run
+place: 3 0
+caption: welcome (subnet-engine/engine-console/cli/prompt/install/macos_packages/pkg_resources/Engl
+card end
+layout end

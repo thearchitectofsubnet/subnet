@@ -10,3 +10,28 @@ default_context.run - converted from default_context.rs
 roles.run - converted from roles.rs
 style.run - converted from style.rs
 list end
+
+layout start
+name: map-src-console-explore
+caption: console_explore
+card start
+target: src/console_explore/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore
+card end
+card start
+target: src/console_explore/default_context.run
+place: 1 0
+caption: default context (subnet-engine/engine-console/src/console_explore/default_context.rs)
+card end
+card start
+target: src/console_explore/roles.run
+place: 2 0
+caption: roles (subnet-engine/engine-console/src/console_explore/roles.rs)
+card end
+card start
+target: src/console_explore/style.run
+place: 3 0
+caption: style (subnet-engine/engine-console/src/console_explore/style.rs)
+card end
+layout end

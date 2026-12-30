@@ -10,3 +10,28 @@ hashable_value.run - converted from hashable_value.rs
 histogram.run - converted from histogram.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-charting
+caption: charting
+card start
+target: src/console_command/charting/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/charting
+card end
+card start
+target: src/console_command/charting/hashable_value.run
+place: 1 0
+caption: hashable value (subnet-engine/engine-console/src/console_command/charting/hashable_value.r
+card end
+card start
+target: src/console_command/charting/histogram.run
+place: 2 0
+caption: histogram (subnet-engine/engine-console/src/console_command/charting/histogram.rs)
+card end
+card start
+target: src/console_command/charting/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/charting/mod.rs)
+card end
+layout end

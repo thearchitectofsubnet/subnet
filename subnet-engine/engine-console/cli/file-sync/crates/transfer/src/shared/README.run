@@ -11,3 +11,33 @@ deadline.run - converted from deadline.rs
 interrupt.run - converted from interrupt.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-shared
+caption: shared
+card start
+target: cli/file-sync/crates/transfer/src/shared/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/shared/checksum.run
+place: 1 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/shared/checksum.r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/shared/deadline.run
+place: 2 0
+caption: deadline (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/shared/deadline.r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/shared/interrupt.run
+place: 3 0
+caption: interrupt (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/shared/interrupt
+card end
+card start
+target: cli/file-sync/crates/transfer/src/shared/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/shared/mod.rs)
+card end
+layout end

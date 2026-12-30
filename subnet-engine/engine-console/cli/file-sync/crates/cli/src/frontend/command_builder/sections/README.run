@@ -10,3 +10,28 @@ connection_and_logging_options.run - converted from connection_and_logging_optio
 mod.run - converted from mod.rs
 transfer_behavior_options.run - converted from transfer_behavior_options.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-command-builder-sections
+caption: sections
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/connection_and_logging_options.run
+place: 1 0
+caption: connection and logging options (subnet-engine/engine-console/cli/file-sync/crates/cli/src/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/se
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/sections/transfer_behavior_options.run
+place: 3 0
+caption: transfer behavior options (subnet-engine/engine-console/cli/file-sync/crates/cli/src/front
+card end
+layout end

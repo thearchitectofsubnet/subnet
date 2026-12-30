@@ -619,7 +619,7 @@ mod tests {
 
     #[test]
     fn should_document_every_action_in_the_config_reference() {
-        let docs = include_str!("../../docs/CONFIG.md");
+        let docs = include_str!("../../docs/CONFIG.run");
         let rows: Vec<Vec<&str>> = docs
             .lines()
             .map(|line| line.split('|').map(str::trim).collect())
@@ -630,7 +630,7 @@ mod tests {
             let row = ["", &name, spec.help, &commands.join(", "), ""];
             assert!(
                 rows.iter().any(|cells| cells.as_slice() == row),
-                "docs/CONFIG.md is missing the row {row:?}"
+                "docs/CONFIG.run is missing the row {row:?}"
             );
         }
     }

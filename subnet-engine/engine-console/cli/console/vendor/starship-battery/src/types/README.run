@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 state.run - converted from state.rs
 technology.run - converted from technology.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-types
+caption: types
+card start
+target: cli/console/vendor/starship-battery/src/types/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/types
+card end
+card start
+target: cli/console/vendor/starship-battery/src/types/battery.run
+place: 1 0
+caption: battery (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/types/batter
+card end
+card start
+target: cli/console/vendor/starship-battery/src/types/iterator.run
+place: 2 0
+caption: iterator (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/types/itera
+card end
+card start
+target: cli/console/vendor/starship-battery/src/types/manager.run
+place: 3 0
+caption: manager (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/types/manage
+card end
+card start
+target: cli/console/vendor/starship-battery/src/types/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/types/mod.rs)
+card end
+card start
+target: cli/console/vendor/starship-battery/src/types/state.run
+place: 5 0
+caption: state (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/types/state.rs
+card end
+card start
+target: cli/console/vendor/starship-battery/src/types/technology.run
+place: 0 1
+caption: technology (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/types/tec
+card end
+layout end

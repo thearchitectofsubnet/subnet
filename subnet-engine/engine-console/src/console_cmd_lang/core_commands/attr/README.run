@@ -16,3 +16,58 @@ mod.run - converted from mod.rs
 search_terms.run - converted from search_terms.rs
 structured.run - converted from structured.rs
 list end
+
+layout start
+name: map-src-console-cmd-lang-core-commands-attr
+caption: attr
+card start
+target: src/console_cmd_lang/core_commands/attr/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_lang/core_command
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/attr_.run
+place: 1 0
+caption: attr (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/attr_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/category.run
+place: 2 0
+caption: category (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/category.rs
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/complete.run
+place: 3 0
+caption: complete (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/complete.rs
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/deprecated.run
+place: 4 0
+caption: deprecated (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/deprecate
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/example.run
+place: 5 0
+caption: example (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/example.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/interactive.run
+place: 0 1
+caption: interactive (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/interact
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/mod.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/search_terms.run
+place: 2 1
+caption: search terms (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/search_
+card end
+card start
+target: src/console_cmd_lang/core_commands/attr/structured.run
+place: 3 1
+caption: structured (subnet-engine/engine-console/src/console_cmd_lang/core_commands/attr/structure
+card end
+layout end

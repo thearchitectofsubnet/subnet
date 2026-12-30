@@ -9,3 +9,23 @@ list start
 gates.run - converted from gates.py
 mutate.run - converted from mutate.py
 list end
+
+layout start
+name: map-cli-file-sync-tools-dev
+caption: dev
+card start
+target: cli/file-sync/tools/dev/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/dev
+card end
+card start
+target: cli/file-sync/tools/dev/gates.run
+place: 1 0
+caption: gates (subnet-engine/engine-console/cli/file-sync/tools/dev/gates.py)
+card end
+card start
+target: cli/file-sync/tools/dev/mutate.run
+place: 2 0
+caption: mutate (subnet-engine/engine-console/cli/file-sync/tools/dev/mutate.py)
+card end
+layout end

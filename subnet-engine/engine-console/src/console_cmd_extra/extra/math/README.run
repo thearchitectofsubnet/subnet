@@ -22,3 +22,88 @@ sinh.run - converted from sinh.rs
 tan.run - converted from tan.rs
 tanh.run - converted from tanh.rs
 list end
+
+layout start
+name: map-src-console-cmd-extra-extra-math
+caption: math
+card start
+target: src/console_cmd_extra/extra/math/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/math
+card end
+card start
+target: src/console_cmd_extra/extra/math/arccos.run
+place: 1 0
+caption: arccos (subnet-engine/engine-console/src/console_cmd_extra/extra/math/arccos.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/arccosh.run
+place: 2 0
+caption: arccosh (subnet-engine/engine-console/src/console_cmd_extra/extra/math/arccosh.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/arcsin.run
+place: 3 0
+caption: arcsin (subnet-engine/engine-console/src/console_cmd_extra/extra/math/arcsin.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/arcsinh.run
+place: 4 0
+caption: arcsinh (subnet-engine/engine-console/src/console_cmd_extra/extra/math/arcsinh.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/arctan.run
+place: 5 0
+caption: arctan (subnet-engine/engine-console/src/console_cmd_extra/extra/math/arctan.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/arctanh.run
+place: 0 1
+caption: arctanh (subnet-engine/engine-console/src/console_cmd_extra/extra/math/arctanh.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/cos.run
+place: 1 1
+caption: cos (subnet-engine/engine-console/src/console_cmd_extra/extra/math/cos.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/cosh.run
+place: 2 1
+caption: cosh (subnet-engine/engine-console/src/console_cmd_extra/extra/math/cosh.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/exp.run
+place: 3 1
+caption: exp (subnet-engine/engine-console/src/console_cmd_extra/extra/math/exp.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/ln.run
+place: 4 1
+caption: ln (subnet-engine/engine-console/src/console_cmd_extra/extra/math/ln.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/mod.run
+place: 5 1
+caption: mod (subnet-engine/engine-console/src/console_cmd_extra/extra/math/mod.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/sin.run
+place: 0 2
+caption: sin (subnet-engine/engine-console/src/console_cmd_extra/extra/math/sin.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/sinh.run
+place: 1 2
+caption: sinh (subnet-engine/engine-console/src/console_cmd_extra/extra/math/sinh.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/tan.run
+place: 2 2
+caption: tan (subnet-engine/engine-console/src/console_cmd_extra/extra/math/tan.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/math/tanh.run
+place: 3 2
+caption: tanh (subnet-engine/engine-console/src/console_cmd_extra/extra/math/tanh.rs)
+card end
+layout end

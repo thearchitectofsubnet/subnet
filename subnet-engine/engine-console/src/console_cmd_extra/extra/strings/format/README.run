@@ -11,3 +11,33 @@ command.run - converted from command.rs
 mod.run - converted from mod.rs
 number.run - converted from number.rs
 list end
+
+layout start
+name: map-src-console-cmd-extra-extra-strings-format
+caption: format
+card start
+target: src/console_cmd_extra/extra/strings/format/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/strin
+card end
+card start
+target: src/console_cmd_extra/extra/strings/format/bits.run
+place: 1 0
+caption: bits (subnet-engine/engine-console/src/console_cmd_extra/extra/strings/format/bits.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/strings/format/command.run
+place: 2 0
+caption: command (subnet-engine/engine-console/src/console_cmd_extra/extra/strings/format/command.r
+card end
+card start
+target: src/console_cmd_extra/extra/strings/format/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_extra/extra/strings/format/mod.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/strings/format/number.run
+place: 4 0
+caption: number (subnet-engine/engine-console/src/console_cmd_extra/extra/strings/format/number.rs)
+card end
+layout end

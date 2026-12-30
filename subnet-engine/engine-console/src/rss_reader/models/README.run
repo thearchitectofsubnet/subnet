@@ -17,3 +17,63 @@ text_input.run - converted from text_input.rs
 toast.run - converted from toast.rs
 tree.run - converted from tree.rs
 list end
+
+layout start
+name: map-src-rss-reader-models
+caption: models
+card start
+target: src/rss_reader/models/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/rss_reader/models
+card end
+card start
+target: src/rss_reader/models/core_types.run
+place: 1 0
+caption: core types (subnet-engine/engine-console/src/rss_reader/models/core_types.rs)
+card end
+card start
+target: src/rss_reader/models/events.run
+place: 2 0
+caption: events (subnet-engine/engine-console/src/rss_reader/models/events.rs)
+card end
+card start
+target: src/rss_reader/models/feed.run
+place: 3 0
+caption: feed (subnet-engine/engine-console/src/rss_reader/models/feed.rs)
+card end
+card start
+target: src/rss_reader/models/hit.run
+place: 4 0
+caption: hit (subnet-engine/engine-console/src/rss_reader/models/hit.rs)
+card end
+card start
+target: src/rss_reader/models/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/rss_reader/models/mod.rs)
+card end
+card start
+target: src/rss_reader/models/navigation.run
+place: 0 1
+caption: navigation (subnet-engine/engine-console/src/rss_reader/models/navigation.rs)
+card end
+card start
+target: src/rss_reader/models/scroll.run
+place: 1 1
+caption: scroll (subnet-engine/engine-console/src/rss_reader/models/scroll.rs)
+card end
+card start
+target: src/rss_reader/models/text_input.run
+place: 2 1
+caption: text input (subnet-engine/engine-console/src/rss_reader/models/text_input.rs)
+card end
+card start
+target: src/rss_reader/models/toast.run
+place: 3 1
+caption: toast (subnet-engine/engine-console/src/rss_reader/models/toast.rs)
+card end
+card start
+target: src/rss_reader/models/tree.run
+place: 4 1
+caption: tree (subnet-engine/engine-console/src/rss_reader/models/tree.rs)
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 - lib.run - module declaration and re-exports (file: lib.rs)
 - config_file.run - atomic write (temp+fsync+rename), owner-only mode, no-clobber variant, typed JSON load/save with defaults (file: config_file.rs)
 list end
+
+layout start
+name: map-src-console-config-file
+caption: console_config_file
+card start
+target: src/console_config_file/README.run
+place: 0 0
+caption: console_config_file (directory map)
+card end
+card start
+target: src/console_config_file/config_file.run
+place: 1 0
+caption: config_file (subnet-engine/engine-console/src/console_config_file/config_file.rs)
+card end
+card start
+target: src/console_config_file/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/src/console_config_file/lib.rs)
+card end
+layout end

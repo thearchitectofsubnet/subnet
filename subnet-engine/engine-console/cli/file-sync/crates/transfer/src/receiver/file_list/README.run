@@ -18,3 +18,68 @@ receive.run - converted from receive.rs
 sanitize.run - converted from sanitize.rs
 window.run - converted from window.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-receiver-file-list
+caption: file_list
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/dir_flist.run
+place: 1 0
+caption: dir flist (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_li
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/filter_recheck.run
+place: 2 0
+caption: filter recheck (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/fi
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/hardlinks.run
+place: 3 0
+caption: hardlinks (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_li
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/id_lists.run
+place: 4 0
+caption: id lists (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_lis
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_list/mod
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/on_demand.run
+place: 0 1
+caption: on demand (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_li
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/parent_check.run
+place: 1 1
+caption: parent check (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/prune.run
+place: 2 1
+caption: prune (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_list/p
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/receive.run
+place: 3 1
+caption: receive (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_list
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/sanitize.run
+place: 4 1
+caption: sanitize (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_lis
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/file_list/window.run
+place: 5 1
+caption: window (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/file_list/
+card end
+layout end

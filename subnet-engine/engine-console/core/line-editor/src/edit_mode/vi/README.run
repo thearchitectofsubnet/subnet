@@ -12,3 +12,38 @@ motion.run - converted from motion.rs
 parser.run - converted from parser.rs
 vi_keybindings.run - converted from vi_keybindings.rs
 list end
+
+layout start
+name: map-core-line-editor-src-edit-mode-vi
+caption: vi
+card start
+target: core/line-editor/src/edit_mode/vi/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/edit_mode/vi
+card end
+card start
+target: core/line-editor/src/edit_mode/vi/command.run
+place: 1 0
+caption: command (subnet-engine/engine-console/core/line-editor/src/edit_mode/vi/command.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/vi/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/edit_mode/vi/mod.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/vi/motion.run
+place: 3 0
+caption: motion (subnet-engine/engine-console/core/line-editor/src/edit_mode/vi/motion.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/vi/parser.run
+place: 4 0
+caption: parser (subnet-engine/engine-console/core/line-editor/src/edit_mode/vi/parser.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/vi/vi_keybindings.run
+place: 5 0
+caption: vi keybindings (subnet-engine/engine-console/core/line-editor/src/edit_mode/vi/vi_keybindi
+card end
+layout end

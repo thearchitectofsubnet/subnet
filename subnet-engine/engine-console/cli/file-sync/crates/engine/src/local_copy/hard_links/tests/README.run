@@ -16,3 +16,58 @@ preservation_tests.run - converted from preservation_tests.rs
 scale_tests.run - converted from scale_tests.rs
 tracker_tests.run - converted from tracker_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-hard-links-tests
+caption: tests
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/apply_tracker_tests.run
+place: 1 0
+caption: apply tracker tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/cross_device_tests.run
+place: 2 0
+caption: cross device tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/detection_tests.run
+place: 3 0
+caption: detection tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/h
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/device_inode_tests.run
+place: 4 0
+caption: device inode tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/hard_link_dispatch_tests.run
+place: 5 0
+caption: hard link dispatch tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loc
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_links/te
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/preservation_tests.run
+place: 1 1
+caption: preservation tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/scale_tests.run
+place: 2 1
+caption: scale tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/hard_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/hard_links/tests/tracker_tests.run
+place: 3 1
+caption: tracker tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/har
+card end
+layout end

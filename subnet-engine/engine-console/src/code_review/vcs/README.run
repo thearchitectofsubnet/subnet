@@ -16,3 +16,58 @@ stdin.run - converted from stdin.rs
 traits.run - converted from traits.rs
 whitespace.run - converted from whitespace.rs
 list end
+
+layout start
+name: map-src-code-review-vcs
+caption: vcs
+card start
+target: src/code_review/vcs/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/vcs
+card end
+card start
+target: src/code_review/vcs/diff_parser.run
+place: 1 0
+caption: diff parser (subnet-engine/engine-console/src/code_review/vcs/diff_parser.rs)
+card end
+card start
+target: src/code_review/vcs/file.run
+place: 2 0
+caption: file (subnet-engine/engine-console/src/code_review/vcs/file.rs)
+card end
+card start
+target: src/code_review/vcs/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/code_review/vcs/mod.rs)
+card end
+card start
+target: src/code_review/vcs/pr_noop.run
+place: 4 0
+caption: pr noop (subnet-engine/engine-console/src/code_review/vcs/pr_noop.rs)
+card end
+card start
+target: src/code_review/vcs/pristine.run
+place: 5 0
+caption: pristine (subnet-engine/engine-console/src/code_review/vcs/pristine.rs)
+card end
+card start
+target: src/code_review/vcs/stage_marks.run
+place: 0 1
+caption: stage marks (subnet-engine/engine-console/src/code_review/vcs/stage_marks.rs)
+card end
+card start
+target: src/code_review/vcs/stdin.run
+place: 1 1
+caption: stdin (subnet-engine/engine-console/src/code_review/vcs/stdin.rs)
+card end
+card start
+target: src/code_review/vcs/traits.run
+place: 2 1
+caption: traits (subnet-engine/engine-console/src/code_review/vcs/traits.rs)
+card end
+card start
+target: src/code_review/vcs/whitespace.run
+place: 3 1
+caption: whitespace (subnet-engine/engine-console/src/code_review/vcs/whitespace.rs)
+card end
+layout end

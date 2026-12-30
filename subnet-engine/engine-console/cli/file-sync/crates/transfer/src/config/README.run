@@ -12,3 +12,38 @@ error.run - converted from error.rs
 mod.run - converted from mod.rs
 served_root.run - converted from served_root.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-config
+caption: config
+card start
+target: cli/file-sync/crates/transfer/src/config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/config/builder.run
+place: 1 0
+caption: builder (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/config/builder.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/config/builder_tests.run
+place: 2 0
+caption: builder tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/config/build
+card end
+card start
+target: cli/file-sync/crates/transfer/src/config/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/config/error.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/config/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/config/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/config/served_root.run
+place: 5 0
+caption: served root (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/config/served_
+card end
+layout end

@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 power_source.run - converted from power_source.rs
 wrappers.run - converted from wrappers.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-darwin-iokit
+caption: iokit
+card start
+target: cli/console/vendor/starship-battery/src/platform/darwin/iokit/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/darwin/iokit/errors.run
+place: 1 0
+caption: errors (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/darw
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/darwin/iokit/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/darwin/
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/darwin/iokit/power_source.run
+place: 3 0
+caption: power source (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfor
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/darwin/iokit/wrappers.run
+place: 4 0
+caption: wrappers (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/da
+card end
+layout end

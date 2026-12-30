@@ -9,3 +9,23 @@ list start
 app_bundle.run - converted from app_bundle.rs
 macos.run - converted from macos.rs
 list end
+
+layout start
+name: map-src-music-player-media-controls
+caption: media_controls
+card start
+target: src/music_player/media_controls/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/media_controls
+card end
+card start
+target: src/music_player/media_controls/app_bundle.run
+place: 1 0
+caption: app bundle (subnet-engine/engine-console/src/music_player/media_controls/app_bundle.rs)
+card end
+card start
+target: src/music_player/media_controls/macos.run
+place: 2 0
+caption: macos (subnet-engine/engine-console/src/music_player/media_controls/macos.rs)
+card end
+layout end

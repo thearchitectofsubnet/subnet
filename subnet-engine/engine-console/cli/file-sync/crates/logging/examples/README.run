@@ -8,3 +8,18 @@ paragraph end
 list start
 tracing_demo.run - converted from tracing_demo.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-logging-examples
+caption: examples
+card start
+target: cli/file-sync/crates/logging/examples/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/logging/exam
+card end
+card start
+target: cli/file-sync/crates/logging/examples/tracing_demo.run
+place: 1 0
+caption: tracing demo (subnet-engine/engine-console/cli/file-sync/crates/logging/examples/tracing_d
+card end
+layout end

@@ -15,3 +15,53 @@ selector.run - converted from selector.rs
 tests.run - converted from tests.rs
 traits.run - converted from traits.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-compress-src-strategy
+caption: strategy
+card start
+target: cli/file-sync/crates/compress/src/strategy/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/compress/src
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/adaptive_level.run
+place: 1 0
+caption: adaptive level (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/ad
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/impls.run
+place: 2 0
+caption: impls (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/impls.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/kind.run
+place: 3 0
+caption: kind (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/kind.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/profile.run
+place: 5 0
+caption: profile (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/profile.r
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/selector.run
+place: 0 1
+caption: selector (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/selector
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/tests.run
+place: 1 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/traits.run
+place: 2 1
+caption: traits (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/traits.rs)
+card end
+layout end

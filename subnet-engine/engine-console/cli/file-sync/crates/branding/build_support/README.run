@@ -8,3 +8,18 @@ paragraph end
 list start
 workspace_root.run - converted from workspace_root.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-branding-build-support
+caption: build_support
+card start
+target: cli/file-sync/crates/branding/build_support/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/branding/bui
+card end
+card start
+target: cli/file-sync/crates/branding/build_support/workspace_root.run
+place: 1 0
+caption: workspace root (subnet-engine/engine-console/cli/file-sync/crates/branding/build_support/w
+card end
+layout end

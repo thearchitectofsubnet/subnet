@@ -15,3 +15,53 @@ setters.run - converted from setters.rs
 tests.run - converted from tests.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-runtime-options
+caption: runtime_options
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/accessors.run
+place: 1 0
+caption: accessors (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_opt
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/config.run
+place: 2 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_option
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/parsing.run
+place: 3 0
+caption: parsing (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_optio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/quic_identity.run
+place: 4 0
+caption: quic identity (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/resolve.run
+place: 5 0
+caption: resolve (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_optio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/setters.run
+place: 0 1
+caption: setters (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_optio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/tests.run
+place: 1 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_options
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/runtime_options/types.run
+place: 2 1
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/runtime_options
+card end
+layout end

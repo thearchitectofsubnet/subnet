@@ -10,3 +10,28 @@ base.run - converted from base.rs
 default.run - converted from default.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-core-line-editor-src-prompt
+caption: prompt
+card start
+target: core/line-editor/src/prompt/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/prompt
+card end
+card start
+target: core/line-editor/src/prompt/base.run
+place: 1 0
+caption: base (subnet-engine/engine-console/core/line-editor/src/prompt/base.rs)
+card end
+card start
+target: core/line-editor/src/prompt/default.run
+place: 2 0
+caption: default (subnet-engine/engine-console/core/line-editor/src/prompt/default.rs)
+card end
+card start
+target: core/line-editor/src/prompt/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/prompt/mod.rs)
+card end
+layout end

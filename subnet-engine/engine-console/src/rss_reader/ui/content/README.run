@@ -17,3 +17,63 @@ saved_sidebar.run - converted from saved_sidebar.rs
 sidebar.run - converted from sidebar.rs
 utils.run - converted from utils.rs
 list end
+
+layout start
+name: map-src-rss-reader-ui-content
+caption: content
+card start
+target: src/rss_reader/ui/content/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/rss_reader/ui/content
+card end
+card start
+target: src/rss_reader/ui/content/article_detail.run
+place: 1 0
+caption: article detail (subnet-engine/engine-console/src/rss_reader/ui/content/article_detail.rs)
+card end
+card start
+target: src/rss_reader/ui/content/article_list.run
+place: 2 0
+caption: article list (subnet-engine/engine-console/src/rss_reader/ui/content/article_list.rs)
+card end
+card start
+target: src/rss_reader/ui/content/category_view.run
+place: 3 0
+caption: category view (subnet-engine/engine-console/src/rss_reader/ui/content/category_view.rs)
+card end
+card start
+target: src/rss_reader/ui/content/footer.run
+place: 4 0
+caption: footer (subnet-engine/engine-console/src/rss_reader/ui/content/footer.rs)
+card end
+card start
+target: src/rss_reader/ui/content/helpers.run
+place: 5 0
+caption: helpers (subnet-engine/engine-console/src/rss_reader/ui/content/helpers.rs)
+card end
+card start
+target: src/rss_reader/ui/content/layouts.run
+place: 0 1
+caption: layouts (subnet-engine/engine-console/src/rss_reader/ui/content/layouts.rs)
+card end
+card start
+target: src/rss_reader/ui/content/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/rss_reader/ui/content/mod.rs)
+card end
+card start
+target: src/rss_reader/ui/content/saved_sidebar.run
+place: 2 1
+caption: saved sidebar (subnet-engine/engine-console/src/rss_reader/ui/content/saved_sidebar.rs)
+card end
+card start
+target: src/rss_reader/ui/content/sidebar.run
+place: 3 1
+caption: sidebar (subnet-engine/engine-console/src/rss_reader/ui/content/sidebar.rs)
+card end
+card start
+target: src/rss_reader/ui/content/utils.run
+place: 4 1
+caption: utils (subnet-engine/engine-console/src/rss_reader/ui/content/utils.rs)
+card end
+layout end

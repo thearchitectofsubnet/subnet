@@ -10,3 +10,28 @@ api.run - converted from api.rs
 mod.run - converted from mod.rs
 models.run - converted from models.rs
 list end
+
+layout start
+name: map-src-code-review-forge-gerrit
+caption: gerrit
+card start
+target: src/code_review/forge/gerrit/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/forge/gerrit
+card end
+card start
+target: src/code_review/forge/gerrit/api.run
+place: 1 0
+caption: api (subnet-engine/engine-console/src/code_review/forge/gerrit/api.rs)
+card end
+card start
+target: src/code_review/forge/gerrit/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/code_review/forge/gerrit/mod.rs)
+card end
+card start
+target: src/code_review/forge/gerrit/models.run
+place: 3 0
+caption: models (subnet-engine/engine-console/src/code_review/forge/gerrit/models.rs)
+card end
+layout end

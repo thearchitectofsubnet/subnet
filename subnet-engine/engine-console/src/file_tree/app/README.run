@@ -23,3 +23,93 @@ standard_status.run - converted from standard_status.rs
 state_type.run - converted from state_type.rs
 status.run - converted from status.rs
 list end
+
+layout start
+name: map-src-file-tree-app
+caption: app
+card start
+target: src/file_tree/app/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/app
+card end
+card start
+target: src/file_tree/app/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/src/file_tree/app/app.rs)
+card end
+card start
+target: src/file_tree/app/app_context.run
+place: 2 0
+caption: app context (subnet-engine/engine-console/src/file_tree/app/app_context.rs)
+card end
+card start
+target: src/file_tree/app/app_state.run
+place: 3 0
+caption: app state (subnet-engine/engine-console/src/file_tree/app/app_state.rs)
+card end
+card start
+target: src/file_tree/app/cmd_context.run
+place: 4 0
+caption: cmd context (subnet-engine/engine-console/src/file_tree/app/cmd_context.rs)
+card end
+card start
+target: src/file_tree/app/cmd_result.run
+place: 5 0
+caption: cmd result (subnet-engine/engine-console/src/file_tree/app/cmd_result.rs)
+card end
+card start
+target: src/file_tree/app/display_context.run
+place: 0 1
+caption: display context (subnet-engine/engine-console/src/file_tree/app/display_context.rs)
+card end
+card start
+target: src/file_tree/app/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/file_tree/app/mod.rs)
+card end
+card start
+target: src/file_tree/app/mode.run
+place: 2 1
+caption: mode (subnet-engine/engine-console/src/file_tree/app/mode.rs)
+card end
+card start
+target: src/file_tree/app/panel.run
+place: 3 1
+caption: panel (subnet-engine/engine-console/src/file_tree/app/panel.rs)
+card end
+card start
+target: src/file_tree/app/panel_id.run
+place: 4 1
+caption: panel id (subnet-engine/engine-console/src/file_tree/app/panel_id.rs)
+card end
+card start
+target: src/file_tree/app/panel_purpose.run
+place: 5 1
+caption: panel purpose (subnet-engine/engine-console/src/file_tree/app/panel_purpose.rs)
+card end
+card start
+target: src/file_tree/app/panel_state.run
+place: 0 2
+caption: panel state (subnet-engine/engine-console/src/file_tree/app/panel_state.rs)
+card end
+card start
+target: src/file_tree/app/selection.run
+place: 1 2
+caption: selection (subnet-engine/engine-console/src/file_tree/app/selection.rs)
+card end
+card start
+target: src/file_tree/app/standard_status.run
+place: 2 2
+caption: standard status (subnet-engine/engine-console/src/file_tree/app/standard_status.rs)
+card end
+card start
+target: src/file_tree/app/state_type.run
+place: 3 2
+caption: state type (subnet-engine/engine-console/src/file_tree/app/state_type.rs)
+card end
+card start
+target: src/file_tree/app/status.run
+place: 4 2
+caption: status (subnet-engine/engine-console/src/file_tree/app/status.rs)
+card end
+layout end

@@ -13,3 +13,43 @@ pattern.run - converted from pattern.rs
 rule.run - converted from rule.rs
 xattr.run - converted from xattr.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-filters-src-compiled
+caption: compiled
+card start
+target: cli/file-sync/crates/filters/src/compiled/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/filters/src/
+card end
+card start
+target: cli/file-sync/crates/filters/src/compiled/clear.run
+place: 1 0
+caption: clear (subnet-engine/engine-console/cli/file-sync/crates/filters/src/compiled/clear.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/compiled/matcher.run
+place: 2 0
+caption: matcher (subnet-engine/engine-console/cli/file-sync/crates/filters/src/compiled/matcher.rs
+card end
+card start
+target: cli/file-sync/crates/filters/src/compiled/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/filters/src/compiled/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/compiled/pattern.run
+place: 4 0
+caption: pattern (subnet-engine/engine-console/cli/file-sync/crates/filters/src/compiled/pattern.rs
+card end
+card start
+target: cli/file-sync/crates/filters/src/compiled/rule.run
+place: 5 0
+caption: rule (subnet-engine/engine-console/cli/file-sync/crates/filters/src/compiled/rule.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/compiled/xattr.run
+place: 0 1
+caption: xattr (subnet-engine/engine-console/cli/file-sync/crates/filters/src/compiled/xattr.rs)
+card end
+layout end

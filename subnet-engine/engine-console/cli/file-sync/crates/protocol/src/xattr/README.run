@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 prefix.run - converted from prefix.rs
 scope.run - converted from scope.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-xattr
+caption: xattr
+card start
+target: cli/file-sync/crates/protocol/src/xattr/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/xattr/cache.run
+place: 1 0
+caption: cache (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/xattr/cache.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/xattr/diff.run
+place: 2 0
+caption: diff (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/xattr/diff.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/xattr/entry.run
+place: 3 0
+caption: entry (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/xattr/entry.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/xattr/list.run
+place: 4 0
+caption: list (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/xattr/list.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/xattr/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/xattr/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/xattr/prefix.run
+place: 0 1
+caption: prefix (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/xattr/prefix.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/xattr/scope.run
+place: 1 1
+caption: scope (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/xattr/scope.rs)
+card end
+layout end

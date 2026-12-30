@@ -100,3 +100,13 @@ Path context is attached to I/O errors via an extension trait so diagnostics
 always include the affected file path.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-core
+caption: core
+card start
+target: cli/file-sync/crates/core/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/core/README.md)
+card end
+layout end

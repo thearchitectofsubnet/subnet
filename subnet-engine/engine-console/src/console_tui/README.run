@@ -21,3 +21,83 @@ theme.run - converted from theme.rs
 tree.run - converted from tree.rs
 widget.run - converted from widget.rs
 list end
+
+layout start
+name: map-src-console-tui
+caption: console_tui
+card start
+target: src/console_tui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_tui
+card end
+card start
+target: src/console_tui/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/src/console_tui/app.rs)
+card end
+card start
+target: src/console_tui/default_context.run
+place: 2 0
+caption: default context (subnet-engine/engine-console/src/console_tui/default_context.rs)
+card end
+card start
+target: src/console_tui/filter.run
+place: 3 0
+caption: filter (subnet-engine/engine-console/src/console_tui/filter.rs)
+card end
+card start
+target: src/console_tui/hooks.run
+place: 4 0
+caption: hooks (subnet-engine/engine-console/src/console_tui/hooks.rs)
+card end
+card start
+target: src/console_tui/keys.run
+place: 5 0
+caption: keys (subnet-engine/engine-console/src/console_tui/keys.rs)
+card end
+card start
+target: src/console_tui/layout.run
+place: 0 1
+caption: layout (subnet-engine/engine-console/src/console_tui/layout.rs)
+card end
+card start
+target: src/console_tui/render.run
+place: 1 1
+caption: render (subnet-engine/engine-console/src/console_tui/render.rs)
+card end
+card start
+target: src/console_tui/roles.run
+place: 2 1
+caption: roles (subnet-engine/engine-console/src/console_tui/roles.rs)
+card end
+card start
+target: src/console_tui/runtime.run
+place: 3 1
+caption: runtime (subnet-engine/engine-console/src/console_tui/runtime.rs)
+card end
+card start
+target: src/console_tui/session.run
+place: 4 1
+caption: session (subnet-engine/engine-console/src/console_tui/session.rs)
+card end
+card start
+target: src/console_tui/stream.run
+place: 5 1
+caption: stream (subnet-engine/engine-console/src/console_tui/stream.rs)
+card end
+card start
+target: src/console_tui/theme.run
+place: 0 2
+caption: theme (subnet-engine/engine-console/src/console_tui/theme.rs)
+card end
+card start
+target: src/console_tui/tree.run
+place: 1 2
+caption: tree (subnet-engine/engine-console/src/console_tui/tree.rs)
+card end
+card start
+target: src/console_tui/widget.run
+place: 2 2
+caption: widget (subnet-engine/engine-console/src/console_tui/widget.rs)
+card end
+layout end

@@ -57,8 +57,7 @@ title start
 Order of work
 title end
 steps start
-6. All-files-to-.run conversion.
-7. AI mode very last (owner order): ai/ is filled (the AI client moved in from console_ai_client, plus the AI-mode integration), and AI mode is wired into every hosted screen through the host, so it lands on the finished screens instead of being redone as they change. The vendored ai-agent tree stays outside engine-console, untouched.
+6. AI mode very last (owner order): ai/ is filled (the AI client moved in from console_ai_client, plus the AI-mode integration), and AI mode is wired into every hosted screen through the host, so it lands on the finished screens instead of being redone as they change. The vendored ai-agent tree stays outside engine-console, untouched.
 steps end
 chapter end
 
@@ -87,13 +86,9 @@ The .run page is the sole source for human-readable content; builds, tests, pack
 
 Every directory containing .run pages has a sibling README.run that serves as both its introduction and mind-map layout. The README places every .run file with a target, map position and description; nested directories are laid out with boxes targeting their named layouts. runfile new creates a missing directory README and asks where to place the page. runfile index errors before replacing the index when a README, named layout, page placement, title or description is missing. README.run remains hand-editable for richer maps.
 paragraph end
-steps start
-1. Close the legacy-document dependency graph: inventory every .md, .txt, .rst and similar document plus all source, build, test, package and runtime references to it. Move its content into typed .run blocks and migrate each consumer to Runfile or package-manager-generated compatibility output; preserve prompt text, fixtures and embedded crate documentation as content, not as paths to checked-in legacy files. Keep each page's title and description available to its directory README map.
-2. Machine formats (toml, json) stay as data files, named from their .run index page.
-3. Code becomes .run pages: each module is explained in code blocks inside its package .run (name:/file: on blocks, <<name>> links between blocks); the .run file is the only source kept in the tree, and tangling to native files happens only on demand as generated artifacts, never as kept sources.
-4. Prove independence from legacy document files: no checked-in .md, .txt, .rst or equivalent docs remain; source/build/test/package/runtime scans find no dependency on their paths. Build, test, package and run affected consumers using only .run sources, including README metadata, embedded docs, prompts and text fixtures. Any compatibility files are generated from .run and discarded from isolated work directories.
-5. Mind map: every populated directory has a README.run layout with a placed, described card for each .run file and boxes for nested maps; runfile index refuses incomplete maps before replacing index.db. The HTTP door serves tui/web-ui (index.html, loader.js, bridge.wasm) together with index.db, theme and files, and the browser draws the full project mind map - every file in console a node, links between them. Done when opening the website shows the entire project in the mind map.
-steps end
+list start
+- Remaining by the machine-format and vendored-tree rules above: test-fixture .txt files are data named by their test code, and vendored trees (core/git, external, kanidm book) stay untouched. No first-party document in .md/.txt/.rst remains in engine-console.
+list end
 chapter end
 
 chapter start

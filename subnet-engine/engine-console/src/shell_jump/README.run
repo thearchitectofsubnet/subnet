@@ -13,3 +13,43 @@ import.run - converted from import.rs
 shell.run - converted from shell.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-src-shell-jump
+caption: shell_jump
+card start
+target: src/shell_jump/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_jump
+card end
+card start
+target: src/shell_jump/config.run
+place: 1 0
+caption: config (subnet-engine/engine-console/src/shell_jump/config.rs)
+card end
+card start
+target: src/shell_jump/directory_jump.run
+place: 2 0
+caption: directory jump (subnet-engine/engine-console/src/shell_jump/directory_jump.rs)
+card end
+card start
+target: src/shell_jump/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/src/shell_jump/error.rs)
+card end
+card start
+target: src/shell_jump/import.run
+place: 4 0
+caption: import (subnet-engine/engine-console/src/shell_jump/import.rs)
+card end
+card start
+target: src/shell_jump/shell.run
+place: 5 0
+caption: shell (subnet-engine/engine-console/src/shell_jump/shell.rs)
+card end
+card start
+target: src/shell_jump/util.run
+place: 0 1
+caption: util (subnet-engine/engine-console/src/shell_jump/util.rs)
+card end
+layout end

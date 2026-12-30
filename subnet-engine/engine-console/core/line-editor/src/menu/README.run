@@ -13,3 +13,43 @@ list_menu.run - converted from list_menu.rs
 menu_functions.run - converted from menu_functions.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-core-line-editor-src-menu
+caption: menu
+card start
+target: core/line-editor/src/menu/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/menu
+card end
+card start
+target: core/line-editor/src/menu/columnar_menu.run
+place: 1 0
+caption: columnar menu (subnet-engine/engine-console/core/line-editor/src/menu/columnar_menu.rs)
+card end
+card start
+target: core/line-editor/src/menu/description_menu.run
+place: 2 0
+caption: description menu (subnet-engine/engine-console/core/line-editor/src/menu/description_menu.
+card end
+card start
+target: core/line-editor/src/menu/ide_menu.run
+place: 3 0
+caption: ide menu (subnet-engine/engine-console/core/line-editor/src/menu/ide_menu.rs)
+card end
+card start
+target: core/line-editor/src/menu/list_menu.run
+place: 4 0
+caption: list menu (subnet-engine/engine-console/core/line-editor/src/menu/list_menu.rs)
+card end
+card start
+target: core/line-editor/src/menu/menu_functions.run
+place: 5 0
+caption: menu functions (subnet-engine/engine-console/core/line-editor/src/menu/menu_functions.rs)
+card end
+card start
+target: core/line-editor/src/menu/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/core/line-editor/src/menu/mod.rs)
+card end
+layout end

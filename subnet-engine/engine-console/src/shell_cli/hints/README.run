@@ -9,3 +9,23 @@ list start
 external_hinter.run - converted from external_hinter.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-shell-cli-hints
+caption: hints
+card start
+target: src/shell_cli/hints/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_cli/hints
+card end
+card start
+target: src/shell_cli/hints/external_hinter.run
+place: 1 0
+caption: external hinter (subnet-engine/engine-console/src/shell_cli/hints/external_hinter.rs)
+card end
+card start
+target: src/shell_cli/hints/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/shell_cli/hints/mod.rs)
+card end
+layout end

@@ -71,3 +71,13 @@ See the crate documentation for more examples covering option parsing and
 error handling.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-cli
+caption: cli
+card start
+target: cli/file-sync/crates/cli/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/cli/README.md)
+card end
+layout end

@@ -14,3 +14,48 @@ private_fs.run - converted from private_fs.rs
 ui.run - converted from ui.rs
 update.run - converted from update.rs
 list end
+
+layout start
+name: map-src-git-forge-utils
+caption: utils
+card start
+target: src/git/forge/utils/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/utils
+card end
+card start
+target: src/git/forge/utils/cache.run
+place: 1 0
+caption: cache (subnet-engine/engine-console/src/git/forge/utils/cache.rs)
+card end
+card start
+target: src/git/forge/utils/format.run
+place: 2 0
+caption: format (subnet-engine/engine-console/src/git/forge/utils/format.rs)
+card end
+card start
+target: src/git/forge/utils/markdown.run
+place: 3 0
+caption: markdown (subnet-engine/engine-console/src/git/forge/utils/markdown.rs)
+card end
+card start
+target: src/git/forge/utils/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/git/forge/utils/mod.rs)
+card end
+card start
+target: src/git/forge/utils/private_fs.run
+place: 5 0
+caption: private fs (subnet-engine/engine-console/src/git/forge/utils/private_fs.rs)
+card end
+card start
+target: src/git/forge/utils/ui.run
+place: 0 1
+caption: ui (subnet-engine/engine-console/src/git/forge/utils/ui.rs)
+card end
+card start
+target: src/git/forge/utils/update.run
+place: 1 1
+caption: update (subnet-engine/engine-console/src/git/forge/utils/update.rs)
+card end
+layout end

@@ -35,3 +35,153 @@ splash_bar.run - converted from splash_bar.rs
 status_bar.run - converted from status_bar.rs
 theme.run - converted from theme.rs
 list end
+
+layout start
+name: map-src-console-screen
+caption: console_screen
+card start
+target: src/console_screen/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_screen
+card end
+card start
+target: src/console_screen/ai.run
+place: 1 0
+caption: ai (subnet-engine/engine-console/src/console_screen/ai.rs)
+card end
+card start
+target: src/console_screen/app.run
+place: 2 0
+caption: app (subnet-engine/engine-console/src/console_screen/app.rs)
+card end
+card start
+target: src/console_screen/bar_model.run
+place: 3 0
+caption: bar model (subnet-engine/engine-console/src/console_screen/bar_model.rs)
+card end
+card start
+target: src/console_screen/bar_view.run
+place: 4 0
+caption: bar view (subnet-engine/engine-console/src/console_screen/bar_view.rs)
+card end
+card start
+target: src/console_screen/box_actions.run
+place: 5 0
+caption: box actions (subnet-engine/engine-console/src/console_screen/box_actions.rs)
+card end
+card start
+target: src/console_screen/box_frame.run
+place: 0 1
+caption: box frame (subnet-engine/engine-console/src/console_screen/box_frame.rs)
+card end
+card start
+target: src/console_screen/box_stats.run
+place: 1 1
+caption: box stats (subnet-engine/engine-console/src/console_screen/box_stats.rs)
+card end
+card start
+target: src/console_screen/cli_main.run
+place: 2 1
+caption: cli main (subnet-engine/engine-console/src/console_screen/cli_main.rs)
+card end
+card start
+target: src/console_screen/clipboard_copy.run
+place: 3 1
+caption: clipboard copy (subnet-engine/engine-console/src/console_screen/clipboard_copy.rs)
+card end
+card start
+target: src/console_screen/command_runner.run
+place: 4 1
+caption: command runner (subnet-engine/engine-console/src/console_screen/command_runner.rs)
+card end
+card start
+target: src/console_screen/completion.run
+place: 5 1
+caption: completion (subnet-engine/engine-console/src/console_screen/completion.rs)
+card end
+card start
+target: src/console_screen/context_bar.run
+place: 0 2
+caption: context bar (subnet-engine/engine-console/src/console_screen/context_bar.rs)
+card end
+card start
+target: src/console_screen/history_view.run
+place: 1 2
+caption: history view (subnet-engine/engine-console/src/console_screen/history_view.rs)
+card end
+card start
+target: src/console_screen/input_layout.run
+place: 2 2
+caption: input layout (subnet-engine/engine-console/src/console_screen/input_layout.rs)
+card end
+card start
+target: src/console_screen/input_state.run
+place: 3 2
+caption: input state (subnet-engine/engine-console/src/console_screen/input_state.rs)
+card end
+card start
+target: src/console_screen/keymap.run
+place: 4 2
+caption: keymap (subnet-engine/engine-console/src/console_screen/keymap.rs)
+card end
+card start
+target: src/console_screen/layers.run
+place: 5 2
+caption: layers (subnet-engine/engine-console/src/console_screen/layers.rs)
+card end
+card start
+target: src/console_screen/menu.run
+place: 0 3
+caption: menu (subnet-engine/engine-console/src/console_screen/menu.rs)
+card end
+card start
+target: src/console_screen/menu_float.run
+place: 1 3
+caption: menu float (subnet-engine/engine-console/src/console_screen/menu_float.rs)
+card end
+card start
+target: src/console_screen/menu_shell.run
+place: 2 3
+caption: menu shell (subnet-engine/engine-console/src/console_screen/menu_shell.rs)
+card end
+card start
+target: src/console_screen/mouse.run
+place: 3 3
+caption: mouse (subnet-engine/engine-console/src/console_screen/mouse.rs)
+card end
+card start
+target: src/console_screen/notify.run
+place: 4 3
+caption: notify (subnet-engine/engine-console/src/console_screen/notify.rs)
+card end
+card start
+target: src/console_screen/pair_screen.run
+place: 5 3
+caption: pair screen (subnet-engine/engine-console/src/console_screen/pair_screen.rs)
+card end
+card start
+target: src/console_screen/profiles.run
+place: 0 4
+caption: profiles (subnet-engine/engine-console/src/console_screen/profiles.rs)
+card end
+card start
+target: src/console_screen/screen_draw.run
+place: 1 4
+caption: screen draw (subnet-engine/engine-console/src/console_screen/screen_draw.rs)
+card end
+card start
+target: src/console_screen/splash_bar.run
+place: 2 4
+caption: splash bar (subnet-engine/engine-console/src/console_screen/splash_bar.rs)
+card end
+card start
+target: src/console_screen/status_bar.run
+place: 3 4
+caption: status bar (subnet-engine/engine-console/src/console_screen/status_bar.rs)
+card end
+card start
+target: src/console_screen/theme.run
+place: 4 4
+caption: theme (subnet-engine/engine-console/src/console_screen/theme.rs)
+card end
+layout end

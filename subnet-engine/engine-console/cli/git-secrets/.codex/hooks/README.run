@@ -8,3 +8,18 @@ paragraph end
 list start
 deny-aiusec.run - converted from deny-aiusec.py
 list end
+
+layout start
+name: map-cli-git-secrets-codex-hooks
+caption: hooks
+card start
+target: cli/git-secrets/.codex/hooks/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/.codex/hooks
+card end
+card start
+target: cli/git-secrets/.codex/hooks/deny-aiusec.run
+place: 1 0
+caption: deny aiusec (subnet-engine/engine-console/cli/git-secrets/.codex/hooks/deny-aiusec.py)
+card end
+layout end

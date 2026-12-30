@@ -21,3 +21,83 @@ reverse.run - converted from reverse.rs
 split.run - converted from split.rs
 starts_with.run - converted from starts_with.rs
 list end
+
+layout start
+name: map-src-console-command-bytes
+caption: bytes
+card start
+target: src/console_command/bytes/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/bytes
+card end
+card start
+target: src/console_command/bytes/add.run
+place: 1 0
+caption: add (subnet-engine/engine-console/src/console_command/bytes/add.rs)
+card end
+card start
+target: src/console_command/bytes/at.run
+place: 2 0
+caption: at (subnet-engine/engine-console/src/console_command/bytes/at.rs)
+card end
+card start
+target: src/console_command/bytes/build_.run
+place: 3 0
+caption: build (subnet-engine/engine-console/src/console_command/bytes/build_.rs)
+card end
+card start
+target: src/console_command/bytes/bytes_.run
+place: 4 0
+caption: bytes (subnet-engine/engine-console/src/console_command/bytes/bytes_.rs)
+card end
+card start
+target: src/console_command/bytes/collect.run
+place: 5 0
+caption: collect (subnet-engine/engine-console/src/console_command/bytes/collect.rs)
+card end
+card start
+target: src/console_command/bytes/ends_with.run
+place: 0 1
+caption: ends with (subnet-engine/engine-console/src/console_command/bytes/ends_with.rs)
+card end
+card start
+target: src/console_command/bytes/index_of.run
+place: 1 1
+caption: index of (subnet-engine/engine-console/src/console_command/bytes/index_of.rs)
+card end
+card start
+target: src/console_command/bytes/length.run
+place: 2 1
+caption: length (subnet-engine/engine-console/src/console_command/bytes/length.rs)
+card end
+card start
+target: src/console_command/bytes/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/src/console_command/bytes/mod.rs)
+card end
+card start
+target: src/console_command/bytes/remove.run
+place: 4 1
+caption: remove (subnet-engine/engine-console/src/console_command/bytes/remove.rs)
+card end
+card start
+target: src/console_command/bytes/replace.run
+place: 5 1
+caption: replace (subnet-engine/engine-console/src/console_command/bytes/replace.rs)
+card end
+card start
+target: src/console_command/bytes/reverse.run
+place: 0 2
+caption: reverse (subnet-engine/engine-console/src/console_command/bytes/reverse.rs)
+card end
+card start
+target: src/console_command/bytes/split.run
+place: 1 2
+caption: split (subnet-engine/engine-console/src/console_command/bytes/split.rs)
+card end
+card start
+target: src/console_command/bytes/starts_with.run
+place: 2 2
+caption: starts with (subnet-engine/engine-console/src/console_command/bytes/starts_with.rs)
+card end
+layout end

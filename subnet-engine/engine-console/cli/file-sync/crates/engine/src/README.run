@@ -15,3 +15,53 @@ lib.run - converted from lib.rs
 operand.run - converted from operand.rs
 write_strategy.run - converted from write_strategy.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src
+caption: src
+card start
+target: cli/file-sync/crates/engine/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src
+card end
+card start
+target: cli/file-sync/crates/engine/src/append_gate.run
+place: 1 0
+caption: append gate (subnet-engine/engine-console/cli/file-sync/crates/engine/src/append_gate.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/block_touch.run
+place: 2 0
+caption: block touch (subnet-engine/engine-console/cli/file-sync/crates/engine/src/block_touch.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/commit_failure.run
+place: 3 0
+caption: commit failure (subnet-engine/engine-console/cli/file-sync/crates/engine/src/commit_failur
+card end
+card start
+target: cli/file-sync/crates/engine/src/error.run
+place: 4 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/engine/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/existence_gate.run
+place: 5 0
+caption: existence gate (subnet-engine/engine-console/cli/file-sync/crates/engine/src/existence_gat
+card end
+card start
+target: cli/file-sync/crates/engine/src/lib.run
+place: 0 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/engine/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/operand.run
+place: 1 1
+caption: operand (subnet-engine/engine-console/cli/file-sync/crates/engine/src/operand.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/write_strategy.run
+place: 2 1
+caption: write strategy (subnet-engine/engine-console/cli/file-sync/crates/engine/src/write_strateg
+card end
+layout end

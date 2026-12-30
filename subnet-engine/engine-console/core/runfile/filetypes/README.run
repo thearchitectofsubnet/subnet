@@ -10,3 +10,28 @@ filetypes.run - converted from filetypes.rs
 make-live.run - converted from make-live.rs
 type.run - converted from type.rs
 list end
+
+layout start
+name: map-core-runfile-filetypes
+caption: filetypes
+card start
+target: core/runfile/filetypes/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/filetypes
+card end
+card start
+target: core/runfile/filetypes/filetypes.run
+place: 1 0
+caption: filetypes (subnet-engine/engine-console/core/runfile/filetypes/filetypes.rs)
+card end
+card start
+target: core/runfile/filetypes/make-live.run
+place: 2 0
+caption: make-live (subnet-engine/engine-console/core/runfile/filetypes/make-live.rs)
+card end
+card start
+target: core/runfile/filetypes/type.run
+place: 3 0
+caption: type (subnet-engine/engine-console/core/runfile/filetypes/type.rs)
+card end
+layout end

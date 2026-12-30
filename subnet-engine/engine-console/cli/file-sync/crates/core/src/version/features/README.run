@@ -13,3 +13,43 @@ iter.run - converted from iter.rs
 mod.run - converted from mod.rs
 static_set.run - converted from static_set.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-version-features
+caption: features
+card start
+target: cli/file-sync/crates/core/src/version/features/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/ver
+card end
+card start
+target: cli/file-sync/crates/core/src/version/features/bitmap.run
+place: 1 0
+caption: bitmap (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/features/bitmap
+card end
+card start
+target: cli/file-sync/crates/core/src/version/features/compiled.run
+place: 2 0
+caption: compiled (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/features/comp
+card end
+card start
+target: cli/file-sync/crates/core/src/version/features/display.run
+place: 3 0
+caption: display (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/features/displ
+card end
+card start
+target: cli/file-sync/crates/core/src/version/features/iter.run
+place: 4 0
+caption: iter (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/features/iter.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/version/features/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/features/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/version/features/static_set.run
+place: 0 1
+caption: static set (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/features/st
+card end
+layout end

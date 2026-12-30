@@ -11,3 +11,33 @@ take_buffered.run - converted from take_buffered.rs
 take_prefix.run - converted from take_prefix.rs
 take_remainder.run - converted from take_remainder.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-negotiation-sniffer-drain
+caption: drain
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/drain/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/drain/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sniffer/dr
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/drain/take_buffered.run
+place: 2 0
+caption: take buffered (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/drain/take_prefix.run
+place: 3 0
+caption: take prefix (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/sn
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/sniffer/drain/take_remainder.run
+place: 4 0
+caption: take remainder (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation
+card end
+layout end

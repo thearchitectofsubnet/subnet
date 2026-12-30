@@ -13,3 +13,43 @@ trange.run - converted from trange.rs
 tstring.run - converted from tstring.rs
 tty_view.run - converted from tty_view.rs
 list end
+
+layout start
+name: map-src-file-tree-tty
+caption: tty
+card start
+target: src/file_tree/tty/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/tty
+card end
+card start
+target: src/file_tree/tty/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/file_tree/tty/mod.rs)
+card end
+card start
+target: src/file_tree/tty/tline.run
+place: 2 0
+caption: tline (subnet-engine/engine-console/src/file_tree/tty/tline.rs)
+card end
+card start
+target: src/file_tree/tty/tline_builder.run
+place: 3 0
+caption: tline builder (subnet-engine/engine-console/src/file_tree/tty/tline_builder.rs)
+card end
+card start
+target: src/file_tree/tty/trange.run
+place: 4 0
+caption: trange (subnet-engine/engine-console/src/file_tree/tty/trange.rs)
+card end
+card start
+target: src/file_tree/tty/tstring.run
+place: 5 0
+caption: tstring (subnet-engine/engine-console/src/file_tree/tty/tstring.rs)
+card end
+card start
+target: src/file_tree/tty/tty_view.run
+place: 0 1
+caption: tty view (subnet-engine/engine-console/src/file_tree/tty/tty_view.rs)
+card end
+layout end

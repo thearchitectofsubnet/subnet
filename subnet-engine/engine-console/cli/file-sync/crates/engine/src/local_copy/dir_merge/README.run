@@ -10,3 +10,28 @@ load.run - converted from load.rs
 mod.run - converted from mod.rs
 registry.run - converted from registry.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-dir-merge
+caption: dir_merge
+card start
+target: cli/file-sync/crates/engine/src/local_copy/dir_merge/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/dir_merge/load.run
+place: 1 0
+caption: load (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/dir_merge/lo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/dir_merge/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/dir_merge/mod
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/dir_merge/registry.run
+place: 3 0
+caption: registry (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/dir_merg
+card end
+layout end

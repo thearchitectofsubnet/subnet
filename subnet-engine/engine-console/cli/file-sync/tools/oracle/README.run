@@ -8,3 +8,18 @@ paragraph end
 list start
 wire_tap.run - converted from wire_tap.py
 list end
+
+layout start
+name: map-cli-file-sync-tools-oracle
+caption: oracle
+card start
+target: cli/file-sync/tools/oracle/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/oracle
+card end
+card start
+target: cli/file-sync/tools/oracle/wire_tap.run
+place: 1 0
+caption: wire tap (subnet-engine/engine-console/cli/file-sync/tools/oracle/wire_tap.py)
+card end
+layout end

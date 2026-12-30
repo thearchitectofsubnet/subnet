@@ -9,3 +9,23 @@ list start
 address.run - converted from address.rs
 values.run - converted from values.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-ssh-embedded-ssh-config
+caption: ssh_config
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/ssh_config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/ssh_config/address.run
+place: 1 0
+caption: address (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/ssh_c
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/ssh/embedded/ssh_config/values.run
+place: 2 0
+caption: values (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/ssh/embedded/ssh_co
+card end
+layout end

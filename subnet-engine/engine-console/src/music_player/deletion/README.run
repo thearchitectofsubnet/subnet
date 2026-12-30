@@ -8,3 +8,18 @@ paragraph end
 list start
 trash.run - converted from trash.rs
 list end
+
+layout start
+name: map-src-music-player-deletion
+caption: deletion
+card start
+target: src/music_player/deletion/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/deletion
+card end
+card start
+target: src/music_player/deletion/trash.run
+place: 1 0
+caption: trash (subnet-engine/engine-console/src/music_player/deletion/trash.rs)
+card end
+layout end

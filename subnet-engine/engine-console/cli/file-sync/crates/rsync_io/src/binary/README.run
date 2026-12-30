@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 negotiate.run - converted from negotiate.rs
 parts.run - converted from parts.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-binary
+caption: binary
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/handshake.run
+place: 1 0
+caption: handshake (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/handshake
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/negotiate.run
+place: 3 0
+caption: negotiate (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/negotiate
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/parts.run
+place: 4 0
+caption: parts (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/parts.rs)
+card end
+layout end

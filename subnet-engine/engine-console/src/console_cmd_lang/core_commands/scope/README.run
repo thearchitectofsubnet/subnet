@@ -15,3 +15,53 @@ mod.run - converted from mod.rs
 modules.run - converted from modules.rs
 variables.run - converted from variables.rs
 list end
+
+layout start
+name: map-src-console-cmd-lang-core-commands-scope
+caption: scope
+card start
+target: src/console_cmd_lang/core_commands/scope/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_lang/core_command
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/aliases.run
+place: 1 0
+caption: aliases (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/aliases.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/command.run
+place: 2 0
+caption: command (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/command.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/commands.run
+place: 3 0
+caption: commands (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/commands.r
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/engine_stats.run
+place: 4 0
+caption: engine stats (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/engine
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/externs.run
+place: 5 0
+caption: externs (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/externs.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/mod.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/modules.run
+place: 1 1
+caption: modules (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/modules.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/scope/variables.run
+place: 2 1
+caption: variables (subnet-engine/engine-console/src/console_cmd_lang/core_commands/scope/variables
+card end
+layout end

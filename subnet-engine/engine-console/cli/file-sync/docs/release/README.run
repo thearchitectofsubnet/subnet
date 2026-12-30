@@ -1,0 +1,31 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/release
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+rp28-e-outcome.run - rp28-e-outcome (subnet-engine/engine-console/cli/file-sync/docs/release/rp28-e-outcome.md)
+rp28-f-outcome.run - rp28-f-outcome (subnet-engine/engine-console/cli/file-sync/docs/release/rp28-f-outcome.md)
+v0.6.3-sprint-summary.run - v0.6.3-sprint-summary (subnet-engine/engine-console/cli/file-sync/docs/release/v0.6.3-spri
+list end
+layout start
+name: map-cli-file-sync-docs-release
+caption: release
+card start
+target: cli/file-sync/docs/release/rp28-e-outcome.run
+place: 0 0
+caption: rp28-e-outcome (subnet-engine/engine-console/cli/file-sync/docs/release/rp28-e-outcome.md)
+card end
+card start
+target: cli/file-sync/docs/release/rp28-f-outcome.run
+place: 1 0
+caption: rp28-f-outcome (subnet-engine/engine-console/cli/file-sync/docs/release/rp28-f-outcome.md)
+card end
+card start
+target: cli/file-sync/docs/release/v0.6.3-sprint-summary.run
+place: 2 0
+caption: v0.6.3-sprint-summary (subnet-engine/engine-console/cli/file-sync/docs/release/v0.6.3-spri
+card end
+layout end

@@ -13,3 +13,43 @@ shell_integration.run - converted from shell_integration.rs
 themes.run - converted from themes.rs
 ui.run - converted from ui.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder-config
+caption: config
+card start
+target: src/fuzzy_finder/config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder/config
+card end
+card start
+target: src/fuzzy_finder/config/keybindings.run
+place: 1 0
+caption: keybindings (subnet-engine/engine-console/src/fuzzy_finder/config/keybindings.rs)
+card end
+card start
+target: src/fuzzy_finder/config/layers.run
+place: 2 0
+caption: layers (subnet-engine/engine-console/src/fuzzy_finder/config/layers.rs)
+card end
+card start
+target: src/fuzzy_finder/config/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/fuzzy_finder/config/mod.rs)
+card end
+card start
+target: src/fuzzy_finder/config/shell_integration.run
+place: 4 0
+caption: shell integration (subnet-engine/engine-console/src/fuzzy_finder/config/shell_integration.
+card end
+card start
+target: src/fuzzy_finder/config/themes.run
+place: 5 0
+caption: themes (subnet-engine/engine-console/src/fuzzy_finder/config/themes.rs)
+card end
+card start
+target: src/fuzzy_finder/config/ui.run
+place: 0 1
+caption: ui (subnet-engine/engine-console/src/fuzzy_finder/config/ui.rs)
+card end
+layout end

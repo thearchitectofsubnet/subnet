@@ -17,3 +17,63 @@ mod.run - converted from mod.rs
 multi_producer.run - converted from multi_producer.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-concurrent-delta-work-queue
+caption: work_queue
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/c
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/adaptive_semaphore.run
+place: 1 0
+caption: adaptive semaphore (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurren
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/bounded.run
+place: 2 0
+caption: bounded (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/wor
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/capacity.run
+place: 3 0
+caption: capacity (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/wo
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/capacity_source.run
+place: 4 0
+caption: capacity source (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_d
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/controller.run
+place: 5 0
+caption: controller (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/drain.run
+place: 0 1
+caption: drain (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/iter.run
+place: 1 1
+caption: iter (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_q
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_qu
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/multi_producer.run
+place: 3 1
+caption: multi producer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_de
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/work_queue/tests.run
+place: 4 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/work_
+card end
+layout end

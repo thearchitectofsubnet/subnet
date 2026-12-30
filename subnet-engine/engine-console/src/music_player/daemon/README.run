@@ -12,3 +12,38 @@ covers.run - converted from covers.rs
 imports.run - converted from imports.rs
 loudness.run - converted from loudness.rs
 list end
+
+layout start
+name: map-src-music-player-daemon
+caption: daemon
+card start
+target: src/music_player/daemon/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/daemon
+card end
+card start
+target: src/music_player/daemon/api.run
+place: 1 0
+caption: api (subnet-engine/engine-console/src/music_player/daemon/api.rs)
+card end
+card start
+target: src/music_player/daemon/archive.run
+place: 2 0
+caption: archive (subnet-engine/engine-console/src/music_player/daemon/archive.rs)
+card end
+card start
+target: src/music_player/daemon/covers.run
+place: 3 0
+caption: covers (subnet-engine/engine-console/src/music_player/daemon/covers.rs)
+card end
+card start
+target: src/music_player/daemon/imports.run
+place: 4 0
+caption: imports (subnet-engine/engine-console/src/music_player/daemon/imports.rs)
+card end
+card start
+target: src/music_player/daemon/loudness.run
+place: 5 0
+caption: loudness (subnet-engine/engine-console/src/music_player/daemon/loudness.rs)
+card end
+layout end

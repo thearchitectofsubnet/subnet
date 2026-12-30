@@ -17,3 +17,63 @@ roles.run - converted from roles.rs
 status_mad_skin.run - converted from status_mad_skin.rs
 style_map.run - converted from style_map.rs
 list end
+
+layout start
+name: map-src-file-tree-skin
+caption: skin
+card start
+target: src/file_tree/skin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/skin
+card end
+card start
+target: src/file_tree/skin/app_skin.run
+place: 1 0
+caption: app skin (subnet-engine/engine-console/src/file_tree/skin/app_skin.rs)
+card end
+card start
+target: src/file_tree/skin/cli_mad_skin.run
+place: 2 0
+caption: cli mad skin (subnet-engine/engine-console/src/file_tree/skin/cli_mad_skin.rs)
+card end
+card start
+target: src/file_tree/skin/ext_colors.run
+place: 3 0
+caption: ext colors (subnet-engine/engine-console/src/file_tree/skin/ext_colors.rs)
+card end
+card start
+target: src/file_tree/skin/help_mad_skin.run
+place: 4 0
+caption: help mad skin (subnet-engine/engine-console/src/file_tree/skin/help_mad_skin.rs)
+card end
+card start
+target: src/file_tree/skin/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/file_tree/skin/mod.rs)
+card end
+card start
+target: src/file_tree/skin/panel_skin.run
+place: 0 1
+caption: panel skin (subnet-engine/engine-console/src/file_tree/skin/panel_skin.rs)
+card end
+card start
+target: src/file_tree/skin/purpose_mad_skin.run
+place: 1 1
+caption: purpose mad skin (subnet-engine/engine-console/src/file_tree/skin/purpose_mad_skin.rs)
+card end
+card start
+target: src/file_tree/skin/roles.run
+place: 2 1
+caption: roles (subnet-engine/engine-console/src/file_tree/skin/roles.rs)
+card end
+card start
+target: src/file_tree/skin/status_mad_skin.run
+place: 3 1
+caption: status mad skin (subnet-engine/engine-console/src/file_tree/skin/status_mad_skin.rs)
+card end
+card start
+target: src/file_tree/skin/style_map.run
+place: 4 1
+caption: style map (subnet-engine/engine-console/src/file_tree/skin/style_map.rs)
+card end
+layout end

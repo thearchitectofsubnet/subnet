@@ -13,3 +13,43 @@ rm.run - converted from rm.rs
 stop.run - converted from stop.rs
 use_.run - converted from use_.rs
 list end
+
+layout start
+name: map-src-console-cmd-plugin-commands-plugin
+caption: plugin
+card start
+target: src/console_cmd_plugin/commands/plugin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_plugin/commands/p
+card end
+card start
+target: src/console_cmd_plugin/commands/plugin/add.run
+place: 1 0
+caption: add (subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/add.rs)
+card end
+card start
+target: src/console_cmd_plugin/commands/plugin/list.run
+place: 2 0
+caption: list (subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/list.rs)
+card end
+card start
+target: src/console_cmd_plugin/commands/plugin/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/mod.rs)
+card end
+card start
+target: src/console_cmd_plugin/commands/plugin/rm.run
+place: 4 0
+caption: rm (subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/rm.rs)
+card end
+card start
+target: src/console_cmd_plugin/commands/plugin/stop.run
+place: 5 0
+caption: stop (subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/stop.rs)
+card end
+card start
+target: src/console_cmd_plugin/commands/plugin/use_.run
+place: 0 1
+caption: use (subnet-engine/engine-console/src/console_cmd_plugin/commands/plugin/use_.rs)
+card end
+layout end

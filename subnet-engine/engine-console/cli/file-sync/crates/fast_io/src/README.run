@@ -97,3 +97,463 @@ xattr.run - converted from xattr.rs
 xattr_macos.run - converted from xattr_macos.rs
 zero_detect.run - converted from zero_detect.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src
+caption: src
+card start
+target: cli/file-sync/crates/fast_io/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/acl_fd.run
+place: 1 0
+caption: acl fd (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/acl_fd.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/alternate_streams.run
+place: 2 0
+caption: alternate streams (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/alternate
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/cached_sort.run
+place: 3 0
+caption: cached sort (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/cached_sort.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/checked_close.run
+place: 4 0
+caption: checked close (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/checked_close
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/clone_file_range.run
+place: 5 0
+caption: clone file range (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/clone_file
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/commit_failure.run
+place: 0 1
+caption: commit failure (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/commit_failu
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/confined_fallback.run
+place: 1 1
+caption: confined fallback (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/confined_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/confined_open.run
+place: 2 1
+caption: confined open (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/confined_open
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/confined_readdir.run
+place: 3 1
+caption: confined readdir (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/confined_r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/confinement.run
+place: 4 1
+caption: confinement (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/confinement.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/container.run
+place: 5 1
+caption: container (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/container.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/copy_basis_range.run
+place: 0 2
+caption: copy basis range (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/copy_basis
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/copy_file_ex.run
+place: 1 2
+caption: copy file ex (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/copy_file_ex.r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/copy_file_range.run
+place: 2 2
+caption: copy file range (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/copy_file_r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/destination_at.run
+place: 3 2
+caption: destination at (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/destination_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/device_size.run
+place: 4 2
+caption: device size (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/device_size.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dontcache_writer.run
+place: 5 2
+caption: dontcache writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dontcache_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/entry_metadata.run
+place: 0 3
+caption: entry metadata (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/entry_metada
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/errno.run
+place: 1 3
+caption: errno (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/errno.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/ewma.run
+place: 2 3
+caption: ewma (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/ewma.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/file_times.run
+place: 3 3
+caption: file times (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/file_times.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/files_from_walk.run
+place: 4 3
+caption: files from walk (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/files_from_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/guard_page.run
+place: 5 3
+caption: guard page (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/guard_page.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/heap_stats.run
+place: 0 4
+caption: heap stats (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/heap_stats.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/held_dir.run
+place: 1 4
+caption: held dir (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/held_dir.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/inplace_open.run
+place: 2 4
+caption: inplace open (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/inplace_open.r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_common.run
+place: 3 4
+caption: io uring common (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_co
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_depth.run
+place: 4 4
+caption: io uring depth (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_dep
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_ops.run
+place: 5 4
+caption: io uring ops (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_ops.r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/kernel_version.run
+place: 0 5
+caption: kernel version (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/kernel_versi
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/kqueue_stub.run
+place: 1 5
+caption: kqueue stub (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/kqueue_stub.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/landlock.run
+place: 2 5
+caption: landlock (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/landlock.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/landlock_stub.run
+place: 3 5
+caption: landlock stub (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/landlock_stub
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/lib.run
+place: 4 5
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/libc_calls.run
+place: 5 5
+caption: libc calls (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/libc_calls.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/linux_capabilities.run
+place: 0 6
+caption: linux capabilities (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/linux_ca
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/lsm.run
+place: 1 6
+caption: lsm (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/lsm.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/macos_io.run
+place: 2 6
+caption: macos io (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/macos_io.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/mmap_reader.run
+place: 3 6
+caption: mmap reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/mmap_reader.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/mmap_reader_stub.run
+place: 4 6
+caption: mmap reader stub (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/mmap_reade
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/net_reader.run
+place: 5 6
+caption: net reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/net_reader.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/nofollow_open.run
+place: 0 7
+caption: nofollow open (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/nofollow_open
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/open_flags.run
+place: 1 7
+caption: open flags (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/open_flags.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/owner_walk.run
+place: 2 7
+caption: owner walk (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/owner_walk.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/page_aligned.run
+place: 3 7
+caption: page aligned (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/page_aligned.r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/parallel.run
+place: 4 7
+caption: parallel (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/parallel.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/path_limit.run
+place: 5 7
+caption: path limit (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/path_limit.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/path_node.run
+place: 0 8
+caption: path node (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/path_node.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/physical_memory.run
+place: 1 8
+caption: physical memory (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/physical_me
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/pinned_root.run
+place: 2 8
+caption: pinned root (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/pinned_root.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/policy.run
+place: 3 8
+caption: policy (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/policy.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/preallocate.run
+place: 4 8
+caption: preallocate (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/preallocate.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/punch_hole.run
+place: 5 8
+caption: punch hole (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/punch_hole.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/range_lock.run
+place: 0 9
+caption: range lock (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/range_lock.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/readiness.run
+place: 1 9
+caption: readiness (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/readiness.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/readonly_inplace.run
+place: 2 9
+caption: readonly inplace (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/readonly_i
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/refs_detect.run
+place: 3 9
+caption: refs detect (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/refs_detect.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/refusal_errno.run
+place: 4 9
+caption: refusal errno (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/refusal_errno
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/reparse_point.run
+place: 5 9
+caption: reparse point (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/reparse_point
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/same_fs.run
+place: 0 10
+caption: same fs (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/same_fs.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/secure_dir.run
+place: 1 10
+caption: secure dir (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/secure_dir.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/security_descriptor.run
+place: 2 10
+caption: security descriptor (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/securit
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/send_zc_stats.run
+place: 3 10
+caption: send zc stats (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/send_zc_stats
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/sendfile_macos.run
+place: 4 10
+caption: sendfile macos (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/sendfile_mac
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/socket_options.run
+place: 5 10
+caption: socket options (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/socket_optio
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/source_prefetch.run
+place: 0 11
+caption: source prefetch (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/source_pref
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/source_roots.run
+place: 1 11
+caption: source roots (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/source_roots.r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/sparse_seek.run
+place: 2 11
+caption: sparse seek (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/sparse_seek.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/sqpoll_basis.run
+place: 3 11
+caption: sqpoll basis (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/sqpoll_basis.r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/status.run
+place: 4 11
+caption: status (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/status.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/statx.run
+place: 5 11
+caption: statx (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/statx.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/stdio_blocking.run
+place: 0 12
+caption: stdio blocking (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/stdio_blocki
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/stdio_shutdown.run
+place: 1 12
+caption: stdio shutdown (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/stdio_shutdo
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/syncfs.run
+place: 2 12
+caption: syncfs (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/syncfs.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/syscall_batch.run
+place: 3 12
+caption: syscall batch (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/syscall_batch
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/temp_file_strategy.run
+place: 4 12
+caption: temp file strategy (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/temp_fil
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/test_seams.run
+place: 5 12
+caption: test seams (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/test_seams.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/traits.run
+place: 0 13
+caption: traits (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/traits.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/transport.run
+place: 1 13
+caption: transport (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/transport.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/vmsplice_writer.run
+place: 2 13
+caption: vmsplice writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/vmsplice_wr
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/walk_depth.run
+place: 3 13
+caption: walk depth (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/walk_depth.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/win_atomic_commit.run
+place: 4 13
+caption: win atomic commit (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/win_atomi
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/win_path.run
+place: 5 13
+caption: win path (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/win_path.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/win_sparse.run
+place: 0 14
+caption: win sparse (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/win_sparse.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/win_symlink.run
+place: 1 14
+caption: win symlink (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/win_symlink.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/windows_chunked_reader.run
+place: 2 14
+caption: windows chunked reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/wind
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/windows_chunked_reader_stub.run
+place: 3 14
+caption: windows chunked reader stub (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/xattr.run
+place: 4 14
+caption: xattr (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/xattr.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/xattr_macos.run
+place: 5 14
+caption: xattr macos (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/xattr_macos.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/zero_detect.run
+place: 0 15
+caption: zero detect (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/zero_detect.rs)
+card end
+layout end

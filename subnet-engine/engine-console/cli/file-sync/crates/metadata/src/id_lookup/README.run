@@ -16,3 +16,58 @@ nss_stub.run - converted from nss_stub.rs
 nss_win.run - converted from nss_win.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-metadata-src-id-lookup
+caption: id_lookup
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/cache.run
+place: 1 0
+caption: cache (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/cache.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/converter.run
+place: 2 0
+caption: converter (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/conver
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/error.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/name_cache.run
+place: 5 0
+caption: name cache (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/name_
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/nss.run
+place: 0 1
+caption: nss (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/nss.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/nss_stub.run
+place: 1 1
+caption: nss stub (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/nss_stu
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/nss_win.run
+place: 2 1
+caption: nss win (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/nss_win.
+card end
+card start
+target: cli/file-sync/crates/metadata/src/id_lookup/tests.run
+place: 3 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/id_lookup/tests.rs)
+card end
+layout end

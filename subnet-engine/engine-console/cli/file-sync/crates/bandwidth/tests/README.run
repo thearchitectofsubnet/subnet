@@ -13,3 +13,43 @@ comprehensive_coverage.run - converted from comprehensive_coverage.rs
 limiter_property.run - converted from limiter_property.rs
 parse_whitespace.run - converted from parse_whitespace.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-bandwidth-tests
+caption: tests
+card start
+target: cli/file-sync/crates/bandwidth/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/bandwidth/te
+card end
+card start
+target: cli/file-sync/crates/bandwidth/tests/bwlimit_comprehensive.run
+place: 1 0
+caption: bwlimit comprehensive (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/tests/b
+card end
+card start
+target: cli/file-sync/crates/bandwidth/tests/bwlimit_rate_limiting.run
+place: 2 0
+caption: bwlimit rate limiting (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/tests/b
+card end
+card start
+target: cli/file-sync/crates/bandwidth/tests/bwlimit_scenarios.run
+place: 3 0
+caption: bwlimit scenarios (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/tests/bwlim
+card end
+card start
+target: cli/file-sync/crates/bandwidth/tests/comprehensive_coverage.run
+place: 4 0
+caption: comprehensive coverage (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/tests/
+card end
+card start
+target: cli/file-sync/crates/bandwidth/tests/limiter_property.run
+place: 5 0
+caption: limiter property (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/tests/limite
+card end
+card start
+target: cli/file-sync/crates/bandwidth/tests/parse_whitespace.run
+place: 0 1
+caption: parse whitespace (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/tests/parse_
+card end
+layout end

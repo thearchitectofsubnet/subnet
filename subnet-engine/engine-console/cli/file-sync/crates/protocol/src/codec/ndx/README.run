@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 state.run - converted from state.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-codec-ndx
+caption: ndx
+card start
+target: cli/file-sync/crates/protocol/src/codec/ndx/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/ndx/codec.run
+place: 1 0
+caption: codec (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/ndx/codec.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/ndx/constants.run
+place: 2 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/ndx/consta
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/ndx/goodbye.run
+place: 3 0
+caption: goodbye (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/ndx/goodbye.
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/ndx/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/ndx/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/ndx/state.run
+place: 5 0
+caption: state (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/ndx/state.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/ndx/tests.run
+place: 0 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/ndx/tests.rs)
+card end
+layout end

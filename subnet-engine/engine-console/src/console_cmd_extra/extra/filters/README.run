@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 rotate.run - converted from rotate.rs
 update_cells.run - converted from update_cells.rs
 list end
+
+layout start
+name: map-src-console-cmd-extra-extra-filters
+caption: filters
+card start
+target: src/console_cmd_extra/extra/filters/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/filte
+card end
+card start
+target: src/console_cmd_extra/extra/filters/each_while.run
+place: 1 0
+caption: each while (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/each_while.rs
+card end
+card start
+target: src/console_cmd_extra/extra/filters/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/mod.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/filters/rotate.run
+place: 3 0
+caption: rotate (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/rotate.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/filters/update_cells.run
+place: 4 0
+caption: update cells (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/update_cell
+card end
+layout end

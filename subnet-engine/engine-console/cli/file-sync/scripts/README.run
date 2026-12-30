@@ -56,3 +56,258 @@ windows_throughput_bench.run - converted from windows_throughput_bench.sh
 wire-equivalence-tcpdump.run - converted from wire-equivalence-tcpdump.sh
 zsync_bench_large_dataset.run - converted from zsync_bench_large_dataset.sh
 list end
+
+layout start
+name: map-cli-file-sync-scripts
+caption: scripts
+card start
+target: cli/file-sync/scripts/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/scripts
+card end
+card start
+target: cli/file-sync/scripts/COVERAGE_QUICK_REFERENCE.run
+place: 1 0
+caption: COVERAGE_QUICK_REFERENCE (subnet-engine/engine-console/cli/file-sync/scripts/COVERAGE_QUIC
+card end
+card start
+target: cli/file-sync/scripts/argwire-sweep.run
+place: 2 0
+caption: argwire sweep (subnet-engine/engine-console/cli/file-sync/scripts/argwire-sweep.sh)
+card end
+card start
+target: cli/file-sync/scripts/bench-compare.run
+place: 3 0
+caption: bench compare (subnet-engine/engine-console/cli/file-sync/scripts/bench-compare.sh)
+card end
+card start
+target: cli/file-sync/scripts/bench_all_versions.run
+place: 4 0
+caption: bench all versions (subnet-engine/engine-console/cli/file-sync/scripts/bench_all_versions.
+card end
+card start
+target: cli/file-sync/scripts/bench_wan_latency.run
+place: 5 0
+caption: bench wan latency (subnet-engine/engine-console/cli/file-sync/scripts/bench_wan_latency.sh
+card end
+card start
+target: cli/file-sync/scripts/bench_wan_segments.run
+place: 0 1
+caption: bench wan segments (subnet-engine/engine-console/cli/file-sync/scripts/bench_wan_segments.
+card end
+card start
+target: cli/file-sync/scripts/benchmark.run
+place: 1 1
+caption: benchmark (subnet-engine/engine-console/cli/file-sync/scripts/benchmark.sh)
+card end
+card start
+target: cli/file-sync/scripts/benchmark_100k.run
+place: 2 1
+caption: benchmark 100k (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_100k.sh)
+card end
+card start
+target: cli/file-sync/scripts/benchmark_1gb.run
+place: 3 1
+caption: benchmark 1gb (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_1gb.sh)
+card end
+card start
+target: cli/file-sync/scripts/benchmark_checksum_mode.run
+place: 4 1
+caption: benchmark checksum mode (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_chec
+card end
+card start
+target: cli/file-sync/scripts/benchmark_container.run
+place: 5 1
+caption: benchmark container (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_containe
+card end
+card start
+target: cli/file-sync/scripts/benchmark_daemon_cold_start.run
+place: 0 2
+caption: benchmark daemon cold start (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_
+card end
+card start
+target: cli/file-sync/scripts/benchmark_daemon_concurrency.run
+place: 1 2
+caption: benchmark daemon concurrency (subnet-engine/engine-console/cli/file-sync/scripts/benchmark
+card end
+card start
+target: cli/file-sync/scripts/benchmark_flist_memory.run
+place: 2 2
+caption: benchmark flist memory (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_flist
+card end
+card start
+target: cli/file-sync/scripts/benchmark_flist_memory_daemon.run
+place: 3 2
+caption: benchmark flist memory daemon (subnet-engine/engine-console/cli/file-sync/scripts/benchmar
+card end
+card start
+target: cli/file-sync/scripts/benchmark_hyperfine.run
+place: 4 2
+caption: benchmark hyperfine (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_hyperfin
+card end
+card start
+target: cli/file-sync/scripts/benchmark_io_optimizations.run
+place: 5 2
+caption: benchmark io optimizations (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_i
+card end
+card start
+target: cli/file-sync/scripts/benchmark_remote.run
+place: 0 3
+caption: benchmark remote (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_remote.sh)
+card end
+card start
+target: cli/file-sync/scripts/benchmark_rss_flist.run
+place: 1 3
+caption: benchmark rss flist (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_rss_flis
+card end
+card start
+target: cli/file-sync/scripts/benchmark_russh_concurrency.run
+place: 2 3
+caption: benchmark russh concurrency (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_
+card end
+card start
+target: cli/file-sync/scripts/benchmark_simple.run
+place: 3 3
+caption: benchmark simple (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_simple.sh)
+card end
+card start
+target: cli/file-sync/scripts/benchmark_startup.run
+place: 4 3
+caption: benchmark startup (subnet-engine/engine-console/cli/file-sync/scripts/benchmark_startup.sh
+card end
+card start
+target: cli/file-sync/scripts/coverage-README.run
+place: 5 3
+caption: coverage-README (subnet-engine/engine-console/cli/file-sync/scripts/coverage-README.md)
+card end
+card start
+target: cli/file-sync/scripts/coverage.run
+place: 0 4
+caption: coverage (subnet-engine/engine-console/cli/file-sync/scripts/coverage.sh)
+card end
+card start
+target: cli/file-sync/scripts/flamegraph_profile.run
+place: 1 4
+caption: flamegraph profile (subnet-engine/engine-console/cli/file-sync/scripts/flamegraph_profile.
+card end
+card start
+target: cli/file-sync/scripts/install-nextest.run
+place: 2 4
+caption: install nextest (subnet-engine/engine-console/cli/file-sync/scripts/install-nextest.sh)
+card end
+card start
+target: cli/file-sync/scripts/landlock_overhead_macro.run
+place: 3 4
+caption: landlock overhead macro (subnet-engine/engine-console/cli/file-sync/scripts/landlock_overh
+card end
+card start
+target: cli/file-sync/scripts/mdf_8_filter_diff_harness.run
+place: 4 4
+caption: mdf 8 filter diff harness (subnet-engine/engine-console/cli/file-sync/scripts/mdf_8_filter
+card end
+card start
+target: cli/file-sync/scripts/perf_gate.run
+place: 5 4
+caption: perf gate (subnet-engine/engine-console/cli/file-sync/scripts/perf_gate.py)
+card end
+card start
+target: cli/file-sync/scripts/profile_hotpaths.run
+place: 0 5
+caption: profile hotpaths (subnet-engine/engine-console/cli/file-sync/scripts/profile_hotpaths.sh)
+card end
+card start
+target: cli/file-sync/scripts/profile_local.run
+place: 1 5
+caption: profile local (subnet-engine/engine-console/cli/file-sync/scripts/profile_local.sh)
+card end
+card start
+target: cli/file-sync/scripts/profile_transfer.run
+place: 2 5
+caption: profile transfer (subnet-engine/engine-console/cli/file-sync/scripts/profile_transfer.sh)
+card end
+card start
+target: cli/file-sync/scripts/rp28_e_1_run.run
+place: 3 5
+caption: rp28 e 1 run (subnet-engine/engine-console/cli/file-sync/scripts/rp28_e_1_run.sh)
+card end
+card start
+target: cli/file-sync/scripts/rp28_e_1_setup.run
+place: 4 5
+caption: rp28 e 1 setup (subnet-engine/engine-console/cli/file-sync/scripts/rp28_e_1_setup.sh)
+card end
+card start
+target: cli/file-sync/scripts/rp28_f_1_run.run
+place: 5 5
+caption: rp28 f 1 run (subnet-engine/engine-console/cli/file-sync/scripts/rp28_f_1_run.sh)
+card end
+card start
+target: cli/file-sync/scripts/rp28_f_1_setup.run
+place: 0 6
+caption: rp28 f 1 setup (subnet-engine/engine-console/cli/file-sync/scripts/rp28_f_1_setup.sh)
+card end
+card start
+target: cli/file-sync/scripts/rss_gen_files.run
+place: 1 6
+caption: rss gen files (subnet-engine/engine-console/cli/file-sync/scripts/rss_gen_files.c)
+card end
+card start
+target: cli/file-sync/scripts/rss_measure.run
+place: 2 6
+caption: rss measure (subnet-engine/engine-console/cli/file-sync/scripts/rss_measure.sh)
+card end
+card start
+target: cli/file-sync/scripts/rsync-interop-client.run
+place: 3 6
+caption: rsync interop client (subnet-engine/engine-console/cli/file-sync/scripts/rsync-interop-cli
+card end
+card start
+target: cli/file-sync/scripts/rsync-interop-orchestrator.run
+place: 4 6
+caption: rsync interop orchestrator (subnet-engine/engine-console/cli/file-sync/scripts/rsync-inter
+card end
+card start
+target: cli/file-sync/scripts/rsync-interop-server.run
+place: 5 6
+caption: rsync interop server (subnet-engine/engine-console/cli/file-sync/scripts/rsync-interop-ser
+card end
+card start
+target: cli/file-sync/scripts/run_arch_benchmark.run
+place: 0 7
+caption: run arch benchmark (subnet-engine/engine-console/cli/file-sync/scripts/run_arch_benchmark.
+card end
+card start
+target: cli/file-sync/scripts/run_arch_benchmark_container.run
+place: 1 7
+caption: run arch benchmark container (subnet-engine/engine-console/cli/file-sync/scripts/run_arch_
+card end
+card start
+target: cli/file-sync/scripts/run_benchmark_inside.run
+place: 2 7
+caption: run benchmark inside (subnet-engine/engine-console/cli/file-sync/scripts/run_benchmark_ins
+card end
+card start
+target: cli/file-sync/scripts/run_full_benchmark.run
+place: 3 7
+caption: run full benchmark (subnet-engine/engine-console/cli/file-sync/scripts/run_full_benchmark.
+card end
+card start
+target: cli/file-sync/scripts/run_full_benchmark_container.run
+place: 4 7
+caption: run full benchmark container (subnet-engine/engine-console/cli/file-sync/scripts/run_full_
+card end
+card start
+target: cli/file-sync/scripts/windows_throughput_bench.run
+place: 5 7
+caption: windows throughput bench (subnet-engine/engine-console/cli/file-sync/scripts/windows_throu
+card end
+card start
+target: cli/file-sync/scripts/wire-equivalence-tcpdump.run
+place: 0 8
+caption: wire equivalence tcpdump (subnet-engine/engine-console/cli/file-sync/scripts/wire-equivale
+card end
+card start
+target: cli/file-sync/scripts/zsync_bench_large_dataset.run
+place: 1 8
+caption: zsync bench large dataset (subnet-engine/engine-console/cli/file-sync/scripts/zsync_bench_
+card end
+layout end

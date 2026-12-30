@@ -13,3 +13,43 @@ flist_rss_fixture.run - converted from flist_rss_fixture.rs
 flist_rss_regression.run - converted from flist_rss_regression.rs
 wire_protocol_bench.run - converted from wire_protocol_bench.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-benches
+caption: benches
+card start
+target: cli/file-sync/crates/protocol/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/ben
+card end
+card start
+target: cli/file-sync/crates/protocol/benches/delta_wire_benchmark.run
+place: 1 0
+caption: delta wire benchmark (subnet-engine/engine-console/cli/file-sync/crates/protocol/benches/d
+card end
+card start
+target: cli/file-sync/crates/protocol/benches/file_entry_memory.run
+place: 2 0
+caption: file entry memory (subnet-engine/engine-console/cli/file-sync/crates/protocol/benches/file
+card end
+card start
+target: cli/file-sync/crates/protocol/benches/flist_benchmark.run
+place: 3 0
+caption: flist benchmark (subnet-engine/engine-console/cli/file-sync/crates/protocol/benches/flist_
+card end
+card start
+target: cli/file-sync/crates/protocol/benches/flist_rss_fixture.run
+place: 4 0
+caption: flist rss fixture (subnet-engine/engine-console/cli/file-sync/crates/protocol/benches/flis
+card end
+card start
+target: cli/file-sync/crates/protocol/benches/flist_rss_regression.run
+place: 5 0
+caption: flist rss regression (subnet-engine/engine-console/cli/file-sync/crates/protocol/benches/f
+card end
+card start
+target: cli/file-sync/crates/protocol/benches/wire_protocol_bench.run
+place: 0 1
+caption: wire protocol bench (subnet-engine/engine-console/cli/file-sync/crates/protocol/benches/wi
+card end
+layout end

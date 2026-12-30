@@ -72,3 +72,18 @@ paragraph start
 [notify]: https://crates.io/crates/notify
 paragraph end
 
+
+layout start
+name: map-cli-console-patches-fff-notify-debouncer-full
+caption: fff-notify-debouncer-full
+card start
+target: cli/console/patches/fff-notify-debouncer-full/README.run
+place: 0 0
+caption: README (subnet/subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-full/
+card end
+card start
+target: cli/console/patches/fff-notify-debouncer-full/CHANGELOG.run
+place: 1 0
+caption: CHANGELOG (subnet/subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-fu
+card end
+layout end

@@ -25,3 +25,103 @@ transfer.run - converted from transfer.rs
 wire.run - converted from wire.rs
 xattr_exchange.run - converted from xattr_exchange.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-receiver
+caption: receiver
+card start
+target: cli/file-sync/crates/transfer/src/receiver/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/altdest_copy.run
+place: 1 0
+caption: altdest copy (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/altd
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/backup_dir.run
+place: 2 0
+caption: backup dir (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/backup
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/basis.run
+place: 3 0
+caption: basis (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/basis.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/context.run
+place: 4 0
+caption: context (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/context.r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/daemon_filter.run
+place: 5 0
+caption: daemon filter (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/dae
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/dest_root.run
+place: 0 1
+caption: dest root (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/dest_ro
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/existence.run
+place: 1 1
+caption: existence (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/existen
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/itemize.run
+place: 2 1
+caption: itemize (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/itemize.r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/list_line.run
+place: 3 1
+caption: list line (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/list_li
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/loopchk.run
+place: 4 1
+caption: loopchk (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/loopchk.r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/mod.run
+place: 5 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/ndx_stream.run
+place: 0 2
+caption: ndx stream (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/ndx_st
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/pipeline_setup.run
+place: 1 2
+caption: pipeline setup (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/pi
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/quick_check.run
+place: 2 2
+caption: quick check (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/quick
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/stats.run
+place: 3 2
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/stats.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer.run
+place: 4 2
+caption: transfer (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/wire.run
+place: 5 2
+caption: wire (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/wire.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/xattr_exchange.run
+place: 0 3
+caption: xattr exchange (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/xa
+card end
+layout end

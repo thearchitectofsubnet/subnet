@@ -23,3 +23,93 @@ reporting_side.run - converted from reporting_side.rs
 safe_arg.run - converted from safe_arg.rs
 version_exchange.run - converted from version_exchange.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-remote
+caption: remote
+card start
+target: cli/file-sync/crates/core/src/client/remote/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/async_ssh_transport.run
+place: 1 0
+caption: async ssh transport (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/rem
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/batch_support.run
+place: 2 0
+caption: batch support (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ba
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/embedded_ssh_transfer.run
+place: 3 0
+caption: embedded ssh transfer (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/r
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/files_from_forwarding.run
+place: 4 0
+caption: files from forwarding (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/r
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/flags.run
+place: 5 0
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/flags.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/hostspec.run
+place: 0 1
+caption: hostspec (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/hostspe
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/implied_source.run
+place: 1 1
+caption: implied source (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/i
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/itemize_sink.run
+place: 2 1
+caption: itemize sink (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ite
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/operand_split.run
+place: 4 1
+caption: operand split (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/op
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/operator_file.run
+place: 5 1
+caption: operator file (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/op
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/output_option.run
+place: 0 2
+caption: output option (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ou
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/pull_inc_recurse.run
+place: 1 2
+caption: pull inc recurse (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/reporting_side.run
+place: 2 2
+caption: reporting side (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/r
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/safe_arg.run
+place: 3 2
+caption: safe arg (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/safe_ar
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/version_exchange.run
+place: 4 2
+caption: version exchange (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote
+card end
+layout end

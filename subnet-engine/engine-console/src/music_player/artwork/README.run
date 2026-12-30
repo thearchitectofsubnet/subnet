@@ -8,3 +8,18 @@ paragraph end
 list start
 redetect.run - converted from redetect.rs
 list end
+
+layout start
+name: map-src-music-player-artwork
+caption: artwork
+card start
+target: src/music_player/artwork/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/artwork
+card end
+card start
+target: src/music_player/artwork/redetect.run
+place: 1 0
+caption: redetect (subnet-engine/engine-console/src/music_player/artwork/redetect.rs)
+card end
+layout end

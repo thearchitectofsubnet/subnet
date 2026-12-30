@@ -10,3 +10,28 @@ errors.run - converted from errors.rs
 mod.run - converted from mod.rs
 sniffer.run - converted from sniffer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-negotiation
+caption: negotiation
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/errors.run
+place: 1 0
+caption: errors (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/errors.
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/sniffer.run
+place: 3 0
+caption: sniffer (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/sniffe
+card end
+layout end

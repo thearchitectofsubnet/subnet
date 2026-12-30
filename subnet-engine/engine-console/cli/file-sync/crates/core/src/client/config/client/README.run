@@ -20,3 +20,78 @@ preservation.run - converted from preservation.rs
 selection.run - converted from selection.rs
 validation.run - converted from validation.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-config-client
+caption: client
+card start
+target: cli/file-sync/crates/core/src/client/config/client/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/arguments.run
+place: 1 0
+caption: arguments (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/deletion.run
+place: 2 0
+caption: deletion (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/filters.run
+place: 3 0
+caption: filters (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/f
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/metadata.run
+place: 4 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/mod.r
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/network.run
+place: 0 1
+caption: network (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/n
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/output.run
+place: 1 1
+caption: output (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/ou
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/partials.run
+place: 2 1
+caption: partials (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/paths.run
+place: 3 1
+caption: paths (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client/pat
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/performance.run
+place: 4 1
+caption: performance (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/clie
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/preservation.run
+place: 5 1
+caption: preservation (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/selection.run
+place: 0 2
+caption: selection (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/client
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/client/validation.run
+place: 1 2
+caption: validation (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/clien
+card end
+layout end

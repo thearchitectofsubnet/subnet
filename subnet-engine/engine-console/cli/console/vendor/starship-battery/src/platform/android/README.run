@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-android
+caption: android
+card start
+target: cli/console/vendor/starship-battery/src/platform/android/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/android/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/android
+card end
+layout end

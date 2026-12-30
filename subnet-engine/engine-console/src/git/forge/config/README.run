@@ -9,3 +9,23 @@ list start
 filter_presets.run - converted from filter_presets.rs
 layout.run - converted from layout.rs
 list end
+
+layout start
+name: map-src-git-forge-config
+caption: config
+card start
+target: src/git/forge/config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/config
+card end
+card start
+target: src/git/forge/config/filter_presets.run
+place: 1 0
+caption: filter presets (subnet-engine/engine-console/src/git/forge/config/filter_presets.rs)
+card end
+card start
+target: src/git/forge/config/layout.run
+place: 2 0
+caption: layout (subnet-engine/engine-console/src/git/forge/config/layout.rs)
+card end
+layout end

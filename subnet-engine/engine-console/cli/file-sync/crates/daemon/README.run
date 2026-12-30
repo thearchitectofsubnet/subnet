@@ -90,3 +90,23 @@ paragraph start
 - Windows: Win32 service primitives via `windows` crate
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-daemon
+caption: daemon
+card start
+target: cli/file-sync/crates/daemon/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/daemon/README.md)
+card end
+card start
+target: cli/file-sync/crates/daemon/DAEMON_TESTS_COMPLETE.run
+place: 1 0
+caption: DAEMON_TESTS_COMPLETE (subnet-engine/engine-console/cli/file-sync/crates/daemon/DAEMON_TES
+card end
+card start
+target: cli/file-sync/crates/daemon/DAEMON_TESTS_TODO.run
+place: 2 0
+caption: DAEMON_TESTS_TODO (subnet-engine/engine-console/cli/file-sync/crates/daemon/DAEMON_TESTS_T
+card end
+layout end

@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 wide_string.run - converted from wide_string.rs
 wrappers.run - converted from wrappers.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-windows-ffi
+caption: ffi
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/windows
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/wide_string.run
+place: 2 0
+caption: wide string (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/wrappers.run
+place: 3 0
+caption: wrappers (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/wi
+card end
+layout end

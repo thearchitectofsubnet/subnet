@@ -147,3 +147,13 @@ The `fuzz/` crate is intentionally not part of the root Cargo workspace.
 in the root `Cargo.toml`.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-fuzz
+caption: fuzz
+card start
+target: cli/file-sync/fuzz/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/fuzz/README.md)
+card end
+layout end

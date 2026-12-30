@@ -8,3 +8,18 @@ paragraph end
 list start
 install.run - converted from install.js
 list end
+
+layout start
+name: map-cli-git-secrets-npm
+caption: npm
+card start
+target: cli/git-secrets/npm/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/npm
+card end
+card start
+target: cli/git-secrets/npm/install.run
+place: 1 0
+caption: install (subnet-engine/engine-console/cli/git-secrets/npm/install.js)
+card end
+layout end

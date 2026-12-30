@@ -17,3 +17,63 @@ mcp.run - converted from mcp.rs
 mcp_install.run - converted from mcp_install.rs
 release.run - converted from release.rs
 list end
+
+layout start
+name: map-cli-forge-download-src
+caption: src
+card start
+target: cli/forge-download/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/src
+card end
+card start
+target: cli/forge-download/src/agent.run
+place: 1 0
+caption: agent (subnet-engine/engine-console/cli/forge-download/src/agent.rs)
+card end
+card start
+target: cli/forge-download/src/cli.run
+place: 2 0
+caption: cli (subnet-engine/engine-console/cli/forge-download/src/cli.rs)
+card end
+card start
+target: cli/forge-download/src/config.run
+place: 3 0
+caption: config (subnet-engine/engine-console/cli/forge-download/src/config.rs)
+card end
+card start
+target: cli/forge-download/src/download.run
+place: 4 0
+caption: download (subnet-engine/engine-console/cli/forge-download/src/download.rs)
+card end
+card start
+target: cli/forge-download/src/github.run
+place: 5 0
+caption: github (subnet-engine/engine-console/cli/forge-download/src/github.rs)
+card end
+card start
+target: cli/forge-download/src/lib.run
+place: 0 1
+caption: lib (subnet-engine/engine-console/cli/forge-download/src/lib.rs)
+card end
+card start
+target: cli/forge-download/src/main.run
+place: 1 1
+caption: main (subnet-engine/engine-console/cli/forge-download/src/main.rs)
+card end
+card start
+target: cli/forge-download/src/mcp.run
+place: 2 1
+caption: mcp (subnet-engine/engine-console/cli/forge-download/src/mcp.rs)
+card end
+card start
+target: cli/forge-download/src/mcp_install.run
+place: 3 1
+caption: mcp install (subnet-engine/engine-console/cli/forge-download/src/mcp_install.rs)
+card end
+card start
+target: cli/forge-download/src/release.run
+place: 4 1
+caption: release (subnet-engine/engine-console/cli/forge-download/src/release.rs)
+card end
+layout end

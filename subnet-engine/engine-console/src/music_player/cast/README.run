@@ -12,3 +12,38 @@ ogg.run - converted from ogg.rs
 source.run - converted from source.rs
 tap.run - converted from tap.rs
 list end
+
+layout start
+name: map-src-music-player-cast
+caption: cast
+card start
+target: src/music_player/cast/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/cast
+card end
+card start
+target: src/music_player/cast/codec.run
+place: 1 0
+caption: codec (subnet-engine/engine-console/src/music_player/cast/codec.rs)
+card end
+card start
+target: src/music_player/cast/http.run
+place: 2 0
+caption: http (subnet-engine/engine-console/src/music_player/cast/http.rs)
+card end
+card start
+target: src/music_player/cast/ogg.run
+place: 3 0
+caption: ogg (subnet-engine/engine-console/src/music_player/cast/ogg.rs)
+card end
+card start
+target: src/music_player/cast/source.run
+place: 4 0
+caption: source (subnet-engine/engine-console/src/music_player/cast/source.rs)
+card end
+card start
+target: src/music_player/cast/tap.run
+place: 5 0
+caption: tap (subnet-engine/engine-console/src/music_player/cast/tap.rs)
+card end
+layout end

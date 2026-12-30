@@ -15,3 +15,53 @@ request.run - converted from request.rs
 tests.run - converted from tests.rs
 transfer.run - converted from transfer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-module-access
+caption: module_access
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/argv_filters.run
+place: 1 0
+caption: argv filters (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/authentication.run
+place: 2 0
+caption: authentication (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args.run
+place: 3 0
+caption: client args (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/helpers.run
+place: 4 0
+caption: helpers (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modu
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/listing.run
+place: 5 0
+caption: listing (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modu
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/request.run
+place: 0 1
+caption: request (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modu
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/tests.run
+place: 1 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/module
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer.run
+place: 2 1
+caption: transfer (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/mod
+card end
+layout end

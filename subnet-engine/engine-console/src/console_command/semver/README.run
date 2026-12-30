@@ -13,3 +13,43 @@ range.run - converted from range.rs
 semver_.run - converted from semver_.rs
 value.run - converted from value.rs
 list end
+
+layout start
+name: map-src-console-command-semver
+caption: semver
+card start
+target: src/console_command/semver/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/semver
+card end
+card start
+target: src/console_command/semver/bump.run
+place: 1 0
+caption: bump (subnet-engine/engine-console/src/console_command/semver/bump.rs)
+card end
+card start
+target: src/console_command/semver/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/semver/mod.rs)
+card end
+card start
+target: src/console_command/semver/parse.run
+place: 3 0
+caption: parse (subnet-engine/engine-console/src/console_command/semver/parse.rs)
+card end
+card start
+target: src/console_command/semver/range.run
+place: 4 0
+caption: range (subnet-engine/engine-console/src/console_command/semver/range.rs)
+card end
+card start
+target: src/console_command/semver/semver_.run
+place: 5 0
+caption: semver (subnet-engine/engine-console/src/console_command/semver/semver_.rs)
+card end
+card start
+target: src/console_command/semver/value.run
+place: 0 1
+caption: value (subnet-engine/engine-console/src/console_command/semver/value.rs)
+card end
+layout end

@@ -640,3 +640,38 @@ Thanks to **Pieter** for his heroic patience in enduring months of my rsync comm
 Thanks to **Elad** for his endless patience hearing rsync protocol commentary as I'm introduced to it.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync
+caption: file-sync
+card start
+target: cli/file-sync/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/README.md)
+card end
+card start
+target: cli/file-sync/CHANGELOG.run
+place: 1 0
+caption: CHANGELOG (subnet-engine/engine-console/cli/file-sync/CHANGELOG.md)
+card end
+card start
+target: cli/file-sync/CODE_OF_CONDUCT.run
+place: 2 0
+caption: CODE_OF_CONDUCT (subnet-engine/engine-console/cli/file-sync/CODE_OF_CONDUCT.md)
+card end
+card start
+target: cli/file-sync/CONTRIBUTING.run
+place: 3 0
+caption: CONTRIBUTING (subnet-engine/engine-console/cli/file-sync/CONTRIBUTING.md)
+card end
+card start
+target: cli/file-sync/SECURITY.run
+place: 4 0
+caption: SECURITY (subnet-engine/engine-console/cli/file-sync/SECURITY.md)
+card end
+card start
+target: cli/file-sync/SUPPORT.run
+place: 5 0
+caption: SUPPORT (subnet-engine/engine-console/cli/file-sync/SUPPORT.md)
+card end
+layout end

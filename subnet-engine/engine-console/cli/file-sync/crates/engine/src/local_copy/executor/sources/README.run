@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 orchestration.run - converted from orchestration.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-sources
+caption: sources
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/destination.run
+place: 1 0
+caption: destination (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/execu
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/file_total.run
+place: 2 0
+caption: file total (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/execut
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/handlers.run
+place: 3 0
+caption: handlers (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/metadata.run
+place: 4 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/sour
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/orchestration.run
+place: 0 1
+caption: orchestration (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/exe
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/sources/types.run
+place: 1 1
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/so
+card end
+layout end

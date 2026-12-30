@@ -19,3 +19,73 @@ simd_override.run - converted from simd_override.rs
 xxh3_128_tests.run - converted from xxh3_128_tests.rs
 xxh64_tests.run - converted from xxh64_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-tests
+caption: tests
+card start
+target: cli/file-sync/crates/checksums/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/te
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/checksum_variants_upstream_compat.run
+place: 1 0
+caption: checksum variants upstream compat (subnet-engine/engine-console/cli/file-sync/crates/check
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/comprehensive_tests.run
+place: 2 0
+caption: comprehensive tests (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/com
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/md4_protocol_compat.run
+place: 3 0
+caption: md4 protocol compat (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/md4
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/md4_tests.run
+place: 4 0
+caption: md4 tests (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/md4_tests.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/md5_tests.run
+place: 5 0
+caption: md5 tests (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/md5_tests.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/rolling_signed_byte_regression.run
+place: 0 1
+caption: rolling signed byte regression (subnet-engine/engine-console/cli/file-sync/crates/checksum
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/rolling_simd_parity.run
+place: 1 1
+caption: rolling simd parity (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/rol
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/rsync_rolling_compat.run
+place: 2 1
+caption: rsync rolling compat (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/rs
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/simd_audit_guard_page.run
+place: 3 1
+caption: simd audit guard page (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/s
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/simd_override.run
+place: 4 1
+caption: simd override (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/simd_over
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/xxh3_128_tests.run
+place: 5 1
+caption: xxh3 128 tests (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/xxh3_128
+card end
+card start
+target: cli/file-sync/crates/checksums/tests/xxh64_tests.run
+place: 0 2
+caption: xxh64 tests (subnet-engine/engine-console/cli/file-sync/crates/checksums/tests/xxh64_tests
+card end
+layout end

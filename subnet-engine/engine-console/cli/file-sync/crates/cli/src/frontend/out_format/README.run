@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 parser.run - converted from parser.rs
 tokens.run - converted from tokens.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-out-format
+caption: out_format
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/parser.run
+place: 2 0
+caption: parser (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/pars
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/tokens.run
+place: 3 0
+caption: tokens (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/toke
+card end
+layout end

@@ -11,3 +11,33 @@ external.run - converted from external.rs
 gen_completions.run - converted from gen_completions.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-shell-history-command
+caption: command
+card start
+target: src/shell_history/command/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history/command
+card end
+card start
+target: src/shell_history/command/client.run
+place: 1 0
+caption: client (subnet-engine/engine-console/src/shell_history/command/client.rs)
+card end
+card start
+target: src/shell_history/command/external.run
+place: 2 0
+caption: external (subnet-engine/engine-console/src/shell_history/command/external.rs)
+card end
+card start
+target: src/shell_history/command/gen_completions.run
+place: 3 0
+caption: gen completions (subnet-engine/engine-console/src/shell_history/command/gen_completions.rs
+card end
+card start
+target: src/shell_history/command/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/shell_history/command/mod.rs)
+card end
+layout end

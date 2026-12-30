@@ -20,3 +20,78 @@ systemd.run - converted from systemd.rs
 test_env.run - converted from test_env.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src
+caption: src
+card start
+target: cli/file-sync/crates/daemon/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src
+card end
+card start
+target: cli/file-sync/crates/daemon/src/async_listener.run
+place: 1 0
+caption: async listener (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/async_listene
+card end
+card start
+target: cli/file-sync/crates/daemon/src/auth.run
+place: 2 0
+caption: auth (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/auth.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/cli.run
+place: 3 0
+caption: cli (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/cli.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/config.run
+place: 4 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/config.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/connection_handoff.run
+place: 5 0
+caption: connection handoff (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/connectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon.run
+place: 0 1
+caption: daemon (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon_stream.run
+place: 1 1
+caption: daemon stream (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon_stream.
+card end
+card start
+target: cli/file-sync/crates/daemon/src/error.run
+place: 2 1
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/lib.run
+place: 3 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/posix_path.run
+place: 4 1
+caption: posix path (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/posix_path.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/systemd.run
+place: 5 1
+caption: systemd (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/systemd.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/test_env.run
+place: 0 2
+caption: test env (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/test_env.rs)
+card end
+card start
+target: cli/file-sync/crates/daemon/src/tests.run
+place: 1 2
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/tests.rs)
+card end
+layout end

@@ -24,3 +24,98 @@ platform_copy_gap.run - converted from platform_copy_gap.rs
 splice_pipe.run - converted from splice_pipe.rs
 szcc_send_zc_100k_iops.run - converted from szcc_send_zc_100k_iops.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-benches
+caption: benches
+card start
+target: cli/file-sync/crates/fast_io/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/benc
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/copy_basis_range_delta.run
+place: 1 0
+caption: copy basis range delta (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/io_optimizations.run
+place: 2 0
+caption: io optimizations (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/io_opt
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/iocp_vs_iouring_matched.run
+place: 3 0
+caption: iocp vs iouring matched (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/iocp_vs_stdio.run
+place: 4 0
+caption: iocp vs stdio (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/iocp_vs_s
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/iouring_high_file_count.run
+place: 5 0
+caption: iouring high file count (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/iouring_multi_gb_scale.run
+place: 0 1
+caption: iouring multi gb scale (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/iouring_per_file_vs_shared.run
+place: 1 1
+caption: iouring per file vs shared (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benc
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/iouring_sqpoll_vs_regular.run
+place: 2 1
+caption: iouring sqpoll vs regular (subnet-engine/engine-console/cli/file-sync/crates/fast_io/bench
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/ius_3_send_zc_vs_send.run
+place: 3 1
+caption: ius 3 send zc vs send (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/i
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/landlock_overhead.run
+place: 4 1
+caption: landlock overhead (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/landl
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/mmap_vs_read_fixed_basis.run
+place: 5 1
+caption: mmap vs read fixed basis (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benche
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/nvme_data_path.run
+place: 0 2
+caption: nvme data path (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/nvme_dat
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/nvme_data_path_production.run
+place: 1 2
+caption: nvme data path production (subnet-engine/engine-console/cli/file-sync/crates/fast_io/bench
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/platform_copy.run
+place: 2 2
+caption: platform copy (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/platform_
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/platform_copy_gap.run
+place: 3 2
+caption: platform copy gap (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/platf
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/splice_pipe.run
+place: 4 2
+caption: splice pipe (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/splice_pipe
+card end
+card start
+target: cli/file-sync/crates/fast_io/benches/szcc_send_zc_100k_iops.run
+place: 5 2
+caption: szcc send zc 100k iops (subnet-engine/engine-console/cli/file-sync/crates/fast_io/benches/
+card end
+layout end

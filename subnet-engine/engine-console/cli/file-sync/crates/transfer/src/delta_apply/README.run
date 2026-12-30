@@ -12,3 +12,38 @@ checksum.run - converted from checksum.rs
 mod.run - converted from mod.rs
 sparse.run - converted from sparse.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-delta-apply
+caption: delta_apply
+card start
+target: cli/file-sync/crates/transfer/src/delta_apply/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/delta_apply/applicator.run
+place: 1 0
+caption: applicator (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_apply/app
+card end
+card start
+target: cli/file-sync/crates/transfer/src/delta_apply/block.run
+place: 2 0
+caption: block (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_apply/block.rs
+card end
+card start
+target: cli/file-sync/crates/transfer/src/delta_apply/checksum.run
+place: 3 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_apply/check
+card end
+card start
+target: cli/file-sync/crates/transfer/src/delta_apply/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_apply/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/delta_apply/sparse.run
+place: 5 0
+caption: sparse (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_apply/sparse.
+card end
+layout end

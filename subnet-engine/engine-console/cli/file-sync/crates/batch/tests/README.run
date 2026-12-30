@@ -9,3 +9,23 @@ list start
 batch_arg_roundtrip.run - converted from batch_arg_roundtrip.rs
 batch_integration.run - converted from batch_integration.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-batch-tests
+caption: tests
+card start
+target: cli/file-sync/crates/batch/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/batch/tests
+card end
+card start
+target: cli/file-sync/crates/batch/tests/batch_arg_roundtrip.run
+place: 1 0
+caption: batch arg roundtrip (subnet-engine/engine-console/cli/file-sync/crates/batch/tests/batch_a
+card end
+card start
+target: cli/file-sync/crates/batch/tests/batch_integration.run
+place: 2 0
+caption: batch integration (subnet-engine/engine-console/cli/file-sync/crates/batch/tests/batch_int
+card end
+layout end

@@ -8,3 +8,18 @@ paragraph end
 list start
 ghg.run - converted from ghg.rs
 list end
+
+layout start
+name: map-cli-forge-download-src-bin
+caption: bin
+card start
+target: cli/forge-download/src/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/src/bin
+card end
+card start
+target: cli/forge-download/src/bin/ghg.run
+place: 1 0
+caption: ghg (subnet-engine/engine-console/cli/forge-download/src/bin/ghg.rs)
+card end
+layout end

@@ -70,3 +70,13 @@ paragraph start
 - `zlib-rs` - pure Rust zlib fallback (no C compiler required)
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-compress
+caption: compress
+card start
+target: cli/file-sync/crates/compress/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/compress/README.md)
+card end
+layout end

@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/tools/tests/data
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+release_assets_v0.6.4.run - release_assets_v0.6.4 (subnet-engine/engine-console/cli/file-sync/tools/tests/data/release
+list end
+layout start
+name: map-cli-file-sync-tools-tests-data
+caption: data
+card start
+target: cli/file-sync/tools/tests/data/release_assets_v0.6.4.run
+place: 0 0
+caption: release_assets_v0.6.4 (subnet-engine/engine-console/cli/file-sync/tools/tests/data/release
+card end
+layout end

@@ -17,3 +17,63 @@ platform.run - converted from platform.rs
 style.run - converted from style.rs
 ui.run - converted from ui.rs
 list end
+
+layout start
+name: map-server-profiles-cli-src
+caption: src
+card start
+target: server/profiles/cli/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/cli/src
+card end
+card start
+target: server/profiles/cli/src/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/server/profiles/cli/src/app.rs)
+card end
+card start
+target: server/profiles/cli/src/cli.run
+place: 2 0
+caption: cli (subnet-engine/engine-console/server/profiles/cli/src/cli.rs)
+card end
+card start
+target: server/profiles/cli/src/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/server/profiles/cli/src/error.rs)
+card end
+card start
+target: server/profiles/cli/src/lib.run
+place: 4 0
+caption: lib (subnet-engine/engine-console/server/profiles/cli/src/lib.rs)
+card end
+card start
+target: server/profiles/cli/src/main.run
+place: 5 0
+caption: main (subnet-engine/engine-console/server/profiles/cli/src/main.rs)
+card end
+card start
+target: server/profiles/cli/src/paths.run
+place: 0 1
+caption: paths (subnet-engine/engine-console/server/profiles/cli/src/paths.rs)
+card end
+card start
+target: server/profiles/cli/src/picker.run
+place: 1 1
+caption: picker (subnet-engine/engine-console/server/profiles/cli/src/picker.rs)
+card end
+card start
+target: server/profiles/cli/src/platform.run
+place: 2 1
+caption: platform (subnet-engine/engine-console/server/profiles/cli/src/platform.rs)
+card end
+card start
+target: server/profiles/cli/src/style.run
+place: 3 1
+caption: style (subnet-engine/engine-console/server/profiles/cli/src/style.rs)
+card end
+card start
+target: server/profiles/cli/src/ui.run
+place: 4 1
+caption: ui (subnet-engine/engine-console/server/profiles/cli/src/ui.rs)
+card end
+layout end

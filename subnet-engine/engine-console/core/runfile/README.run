@@ -10,3 +10,28 @@ lib.run - converted from lib.rs
 main.run - converted from main.rs
 tutorial.run - existing .run page
 list end
+
+layout start
+name: map-core-runfile
+caption: runfile
+card start
+target: core/runfile/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile
+card end
+card start
+target: core/runfile/lib.run
+place: 1 0
+caption: lib (subnet-engine/engine-console/core/runfile/lib.rs)
+card end
+card start
+target: core/runfile/main.run
+place: 2 0
+caption: main (subnet-engine/engine-console/core/runfile/main.rs)
+card end
+card start
+target: core/runfile/tutorial.run
+place: 3 0
+caption: The tutorial system
+card end
+layout end

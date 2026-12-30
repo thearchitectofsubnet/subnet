@@ -12,3 +12,38 @@ table-html.run - converted from table-html.rs
 table-latex.run - converted from table-latex.rs
 table.run - converted from table.rs
 list end
+
+layout start
+name: map-core-runfile-data
+caption: data
+card start
+target: core/runfile/data/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/data
+card end
+card start
+target: core/runfile/data/json.run
+place: 1 0
+caption: json (subnet-engine/engine-console/core/runfile/data/json.rs)
+card end
+card start
+target: core/runfile/data/run-text.run
+place: 2 0
+caption: run-text (subnet-engine/engine-console/core/runfile/data/run-text.rs)
+card end
+card start
+target: core/runfile/data/table-html.run
+place: 3 0
+caption: table-html (subnet-engine/engine-console/core/runfile/data/table-html.rs)
+card end
+card start
+target: core/runfile/data/table-latex.run
+place: 4 0
+caption: table-latex (subnet-engine/engine-console/core/runfile/data/table-latex.rs)
+card end
+card start
+target: core/runfile/data/table.run
+place: 5 0
+caption: table (subnet-engine/engine-console/core/runfile/data/table.rs)
+card end
+layout end

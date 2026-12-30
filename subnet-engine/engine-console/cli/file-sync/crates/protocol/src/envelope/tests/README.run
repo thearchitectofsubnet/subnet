@@ -13,3 +13,43 @@ message_code_comprehensive.run - converted from message_code_comprehensive.rs
 mod.run - converted from mod.rs
 properties.run - converted from properties.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-envelope-tests
+caption: tests
+card start
+target: cli/file-sync/crates/protocol/src/envelope/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/tests/codes.run
+place: 1 0
+caption: codes (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/tests/codes
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/tests/conversions.run
+place: 2 0
+caption: conversions (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/tests/header.run
+place: 3 0
+caption: header (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/tests/head
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/tests/message_code_comprehensive.run
+place: 4 0
+caption: message code comprehensive (subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/tests/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/tests/properties.run
+place: 0 1
+caption: properties (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/tests/
+card end
+layout end

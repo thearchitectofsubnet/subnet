@@ -14,3 +14,48 @@ tests.run - converted from tests.rs
 token.run - converted from token.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-wire-delta
+caption: delta
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/int_encoding.run
+place: 1 0
+caption: int encoding (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/delta/in
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/internal.run
+place: 2 0
+caption: internal (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/delta/intern
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/delta/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/sum_head.run
+place: 4 0
+caption: sum head (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/delta/sum_he
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/delta/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/token.run
+place: 0 1
+caption: token (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/delta/token.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/delta/types.run
+place: 1 1
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/delta/types.rs)
+card end
+layout end

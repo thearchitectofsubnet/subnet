@@ -61,3 +61,13 @@ paragraph start
   via the `platform` crate
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-logging-sink
+caption: logging-sink
+card start
+target: cli/file-sync/crates/logging-sink/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/README.md)
+card end
+layout end

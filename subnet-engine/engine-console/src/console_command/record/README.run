@@ -13,3 +13,43 @@ record_.run - converted from record_.rs
 walk.run - converted from walk.rs
 where_.run - converted from where_.rs
 list end
+
+layout start
+name: map-src-console-command-record
+caption: record
+card start
+target: src/console_command/record/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/record
+card end
+card start
+target: src/console_command/record/apply.run
+place: 1 0
+caption: apply (subnet-engine/engine-console/src/console_command/record/apply.rs)
+card end
+card start
+target: src/console_command/record/each.run
+place: 2 0
+caption: each (subnet-engine/engine-console/src/console_command/record/each.rs)
+card end
+card start
+target: src/console_command/record/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/record/mod.rs)
+card end
+card start
+target: src/console_command/record/record_.run
+place: 4 0
+caption: record (subnet-engine/engine-console/src/console_command/record/record_.rs)
+card end
+card start
+target: src/console_command/record/walk.run
+place: 5 0
+caption: walk (subnet-engine/engine-console/src/console_command/record/walk.rs)
+card end
+card start
+target: src/console_command/record/where_.run
+place: 0 1
+caption: where (subnet-engine/engine-console/src/console_command/record/where_.rs)
+card end
+layout end

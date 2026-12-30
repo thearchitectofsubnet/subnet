@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 out.run - converted from out.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-iobuf
+caption: iobuf
+card start
+target: cli/file-sync/crates/protocol/src/iobuf/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iobuf/input.run
+place: 1 0
+caption: input (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iobuf/input.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iobuf/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iobuf/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iobuf/out.run
+place: 3 0
+caption: out (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iobuf/out.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iobuf/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iobuf/tests.rs)
+card end
+layout end

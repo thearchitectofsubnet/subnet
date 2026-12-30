@@ -1,0 +1,25 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/source/docs
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+api.run - api (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/
+draft.run - draft (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-comple
+list end
+layout start
+name: map-cli-file-sync-tests-fixtures-filter-rules-mdf-7-complex-source-docs
+caption: docs
+card start
+target: cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/source/docs/api.run
+place: 0 0
+caption: api (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/
+card end
+card start
+target: cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/source/docs/draft.run
+place: 1 0
+caption: draft (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-comple
+card end
+layout end

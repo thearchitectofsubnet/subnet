@@ -8,3 +8,18 @@ paragraph end
 list start
 tap.run - converted from tap.rs
 list end
+
+layout start
+name: map-src-music-player-audio-radio
+caption: radio
+card start
+target: src/music_player/audio/radio/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/audio/radio
+card end
+card start
+target: src/music_player/audio/radio/tap.run
+place: 1 0
+caption: tap (subnet-engine/engine-console/src/music_player/audio/radio/tap.rs)
+card end
+layout end

@@ -18,3 +18,68 @@ state.run - converted from state.rs
 status.run - converted from status.rs
 watch.run - converted from watch.rs
 list end
+
+layout start
+name: map-src-console-command-filesystem-idx
+caption: idx
+card start
+target: src/console_command/filesystem/idx/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/filesystem/id
+card end
+card start
+target: src/console_command/filesystem/idx/dirs.run
+place: 1 0
+caption: dirs (subnet-engine/engine-console/src/console_command/filesystem/idx/dirs.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/drop.run
+place: 2 0
+caption: drop (subnet-engine/engine-console/src/console_command/filesystem/idx/drop.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/files.run
+place: 3 0
+caption: files (subnet-engine/engine-console/src/console_command/filesystem/idx/files.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/find.run
+place: 4 0
+caption: find (subnet-engine/engine-console/src/console_command/filesystem/idx/find.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/idx_.run
+place: 5 0
+caption: idx (subnet-engine/engine-console/src/console_command/filesystem/idx/idx_.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/init.run
+place: 0 1
+caption: init (subnet-engine/engine-console/src/console_command/filesystem/idx/init.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/console_command/filesystem/idx/mod.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/search.run
+place: 2 1
+caption: search (subnet-engine/engine-console/src/console_command/filesystem/idx/search.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/state.run
+place: 3 1
+caption: state (subnet-engine/engine-console/src/console_command/filesystem/idx/state.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/status.run
+place: 4 1
+caption: status (subnet-engine/engine-console/src/console_command/filesystem/idx/status.rs)
+card end
+card start
+target: src/console_command/filesystem/idx/watch.run
+place: 5 1
+caption: watch (subnet-engine/engine-console/src/console_command/filesystem/idx/watch.rs)
+card end
+layout end

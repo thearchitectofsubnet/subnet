@@ -15,3 +15,53 @@ review_summaries.run - converted from review_summaries.rs
 review_threads.run - converted from review_threads.rs
 submit.run - converted from submit.rs
 list end
+
+layout start
+name: map-src-code-review-forge-github
+caption: github
+card start
+target: src/code_review/forge/github/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/forge/github
+card end
+card start
+target: src/code_review/forge/github/gh.run
+place: 1 0
+caption: gh (subnet-engine/engine-console/src/code_review/forge/github/gh.rs)
+card end
+card start
+target: src/code_review/forge/github/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/code_review/forge/github/mod.rs)
+card end
+card start
+target: src/code_review/forge/github/models.run
+place: 3 0
+caption: models (subnet-engine/engine-console/src/code_review/forge/github/models.rs)
+card end
+card start
+target: src/code_review/forge/github/pr_info.run
+place: 4 0
+caption: pr info (subnet-engine/engine-console/src/code_review/forge/github/pr_info.rs)
+card end
+card start
+target: src/code_review/forge/github/review_metadata.run
+place: 5 0
+caption: review metadata (subnet-engine/engine-console/src/code_review/forge/github/review_metadata
+card end
+card start
+target: src/code_review/forge/github/review_summaries.run
+place: 0 1
+caption: review summaries (subnet-engine/engine-console/src/code_review/forge/github/review_summari
+card end
+card start
+target: src/code_review/forge/github/review_threads.run
+place: 1 1
+caption: review threads (subnet-engine/engine-console/src/code_review/forge/github/review_threads.r
+card end
+card start
+target: src/code_review/forge/github/submit.run
+place: 2 1
+caption: submit (subnet-engine/engine-console/src/code_review/forge/github/submit.rs)
+card end
+layout end

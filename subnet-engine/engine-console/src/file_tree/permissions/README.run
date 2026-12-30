@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 permissions_unix.run - converted from permissions_unix.rs
 list end
+
+layout start
+name: map-src-file-tree-permissions
+caption: permissions
+card start
+target: src/file_tree/permissions/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/permissions
+card end
+card start
+target: src/file_tree/permissions/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/file_tree/permissions/mod.rs)
+card end
+card start
+target: src/file_tree/permissions/permissions_unix.run
+place: 2 0
+caption: permissions unix (subnet-engine/engine-console/src/file_tree/permissions/permissions_unix.
+card end
+layout end

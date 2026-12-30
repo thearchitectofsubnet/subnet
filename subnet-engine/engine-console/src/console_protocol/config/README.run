@@ -31,3 +31,133 @@ shell_integration.run - converted from shell_integration.rs
 status_line.run - converted from status_line.rs
 table.run - converted from table.rs
 list end
+
+layout start
+name: map-src-console-protocol-config
+caption: config
+card start
+target: src/console_protocol/config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/config
+card end
+card start
+target: src/console_protocol/config/ansi_coloring.run
+place: 1 0
+caption: ansi coloring (subnet-engine/engine-console/src/console_protocol/config/ansi_coloring.rs)
+card end
+card start
+target: src/console_protocol/config/clip.run
+place: 2 0
+caption: clip (subnet-engine/engine-console/src/console_protocol/config/clip.rs)
+card end
+card start
+target: src/console_protocol/config/completions.run
+place: 3 0
+caption: completions (subnet-engine/engine-console/src/console_protocol/config/completions.rs)
+card end
+card start
+target: src/console_protocol/config/datetime_format.run
+place: 4 0
+caption: datetime format (subnet-engine/engine-console/src/console_protocol/config/datetime_format.
+card end
+card start
+target: src/console_protocol/config/defaults.run
+place: 5 0
+caption: defaults (subnet-engine/engine-console/src/console_protocol/config/defaults.rs)
+card end
+card start
+target: src/console_protocol/config/display_errors.run
+place: 0 1
+caption: display errors (subnet-engine/engine-console/src/console_protocol/config/display_errors.rs
+card end
+card start
+target: src/console_protocol/config/duration_max_unit.run
+place: 1 1
+caption: duration max unit (subnet-engine/engine-console/src/console_protocol/config/duration_max_u
+card end
+card start
+target: src/console_protocol/config/error.run
+place: 2 1
+caption: error (subnet-engine/engine-console/src/console_protocol/config/error.rs)
+card end
+card start
+target: src/console_protocol/config/filesize.run
+place: 3 1
+caption: filesize (subnet-engine/engine-console/src/console_protocol/config/filesize.rs)
+card end
+card start
+target: src/console_protocol/config/helper.run
+place: 4 1
+caption: helper (subnet-engine/engine-console/src/console_protocol/config/helper.rs)
+card end
+card start
+target: src/console_protocol/config/hinter.run
+place: 5 1
+caption: hinter (subnet-engine/engine-console/src/console_protocol/config/hinter.rs)
+card end
+card start
+target: src/console_protocol/config/history.run
+place: 0 2
+caption: history (subnet-engine/engine-console/src/console_protocol/config/history.rs)
+card end
+card start
+target: src/console_protocol/config/hooks.run
+place: 1 2
+caption: hooks (subnet-engine/engine-console/src/console_protocol/config/hooks.rs)
+card end
+card start
+target: src/console_protocol/config/key_spec.run
+place: 2 2
+caption: key spec (subnet-engine/engine-console/src/console_protocol/config/key_spec.rs)
+card end
+card start
+target: src/console_protocol/config/ls.run
+place: 3 2
+caption: ls (subnet-engine/engine-console/src/console_protocol/config/ls.rs)
+card end
+card start
+target: src/console_protocol/config/mod.run
+place: 4 2
+caption: mod (subnet-engine/engine-console/src/console_protocol/config/mod.rs)
+card end
+card start
+target: src/console_protocol/config/output.run
+place: 5 2
+caption: output (subnet-engine/engine-console/src/console_protocol/config/output.rs)
+card end
+card start
+target: src/console_protocol/config/plugin_gc.run
+place: 0 3
+caption: plugin gc (subnet-engine/engine-console/src/console_protocol/config/plugin_gc.rs)
+card end
+card start
+target: src/console_protocol/config/prelude.run
+place: 1 3
+caption: prelude (subnet-engine/engine-console/src/console_protocol/config/prelude.rs)
+card end
+card start
+target: src/console_protocol/config/reedline.run
+place: 2 3
+caption: reedline (subnet-engine/engine-console/src/console_protocol/config/reedline.rs)
+card end
+card start
+target: src/console_protocol/config/rm.run
+place: 3 3
+caption: rm (subnet-engine/engine-console/src/console_protocol/config/rm.rs)
+card end
+card start
+target: src/console_protocol/config/shell_integration.run
+place: 4 3
+caption: shell integration (subnet-engine/engine-console/src/console_protocol/config/shell_integrat
+card end
+card start
+target: src/console_protocol/config/status_line.run
+place: 5 3
+caption: status line (subnet-engine/engine-console/src/console_protocol/config/status_line.rs)
+card end
+card start
+target: src/console_protocol/config/table.run
+place: 0 4
+caption: table (subnet-engine/engine-console/src/console_protocol/config/table.rs)
+card end
+layout end

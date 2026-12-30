@@ -22,3 +22,88 @@ relay.run - converted from relay.rs
 repeat_bytes.run - converted from repeat_bytes.rs
 repeater.run - converted from repeater.rs
 list end
+
+layout start
+name: map-src-testbins-bin
+caption: bin
+card start
+target: src/testbins/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/testbins/bin
+card end
+card start
+target: src/testbins/bin/chop.run
+place: 1 0
+caption: chop (subnet-engine/engine-console/src/testbins/bin/chop.rs)
+card end
+card start
+target: src/testbins/bin/cococo.run
+place: 2 0
+caption: cococo (subnet-engine/engine-console/src/testbins/bin/cococo.rs)
+card end
+card start
+target: src/testbins/bin/echo_env.run
+place: 3 0
+caption: echo env (subnet-engine/engine-console/src/testbins/bin/echo_env.rs)
+card end
+card start
+target: src/testbins/bin/echo_env_mixed.run
+place: 4 0
+caption: echo env mixed (subnet-engine/engine-console/src/testbins/bin/echo_env_mixed.rs)
+card end
+card start
+target: src/testbins/bin/echo_env_stderr.run
+place: 5 0
+caption: echo env stderr (subnet-engine/engine-console/src/testbins/bin/echo_env_stderr.rs)
+card end
+card start
+target: src/testbins/bin/echo_env_stderr_fail.run
+place: 0 1
+caption: echo env stderr fail (subnet-engine/engine-console/src/testbins/bin/echo_env_stderr_fail.r
+card end
+card start
+target: src/testbins/bin/fail.run
+place: 1 1
+caption: fail (subnet-engine/engine-console/src/testbins/bin/fail.rs)
+card end
+card start
+target: src/testbins/bin/iecho.run
+place: 2 1
+caption: iecho (subnet-engine/engine-console/src/testbins/bin/iecho.rs)
+card end
+card start
+target: src/testbins/bin/input_bytes_length.run
+place: 3 1
+caption: input bytes length (subnet-engine/engine-console/src/testbins/bin/input_bytes_length.rs)
+card end
+card start
+target: src/testbins/bin/meow.run
+place: 4 1
+caption: meow (subnet-engine/engine-console/src/testbins/bin/meow.rs)
+card end
+card start
+target: src/testbins/bin/meowb.run
+place: 5 1
+caption: meowb (subnet-engine/engine-console/src/testbins/bin/meowb.rs)
+card end
+card start
+target: src/testbins/bin/nonu.run
+place: 0 2
+caption: nonu (subnet-engine/engine-console/src/testbins/bin/nonu.rs)
+card end
+card start
+target: src/testbins/bin/relay.run
+place: 1 2
+caption: relay (subnet-engine/engine-console/src/testbins/bin/relay.rs)
+card end
+card start
+target: src/testbins/bin/repeat_bytes.run
+place: 2 2
+caption: repeat bytes (subnet-engine/engine-console/src/testbins/bin/repeat_bytes.rs)
+card end
+card start
+target: src/testbins/bin/repeater.run
+place: 3 2
+caption: repeater (subnet-engine/engine-console/src/testbins/bin/repeater.rs)
+card end
+layout end

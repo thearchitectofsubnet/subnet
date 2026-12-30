@@ -1,0 +1,43 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+form_bulk_merge_60x24.run - form_bulk_merge_60x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/form
+form_bulk_merge_80x24.run - form_bulk_merge_80x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/form
+submit_dialog_merge_120x24.run - submit_dialog_merge_120x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots
+submit_dialog_merge_60x24.run - submit_dialog_merge_60x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/
+submit_dialog_merge_80x24.run - submit_dialog_merge_80x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/
+list end
+layout start
+name: map-src-git-forge-ui-snapshots
+caption: snapshots
+card start
+target: src/git/forge/ui/snapshots/form_bulk_merge_60x24.run
+place: 0 0
+caption: form_bulk_merge_60x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/form
+card end
+card start
+target: src/git/forge/ui/snapshots/form_bulk_merge_80x24.run
+place: 1 0
+caption: form_bulk_merge_80x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/form
+card end
+card start
+target: src/git/forge/ui/snapshots/submit_dialog_merge_120x24.run
+place: 2 0
+caption: submit_dialog_merge_120x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots
+card end
+card start
+target: src/git/forge/ui/snapshots/submit_dialog_merge_60x24.run
+place: 3 0
+caption: submit_dialog_merge_60x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/
+card end
+card start
+target: src/git/forge/ui/snapshots/submit_dialog_merge_80x24.run
+place: 4 0
+caption: submit_dialog_merge_80x24 (subnet/subnet-engine/engine-console/src/git/forge/ui/snapshots/
+card end
+layout end

@@ -20,3 +20,78 @@ syntax_highlight.run - converted from syntax_highlight.rs
 util.run - converted from util.rs
 validation.run - converted from validation.rs
 list end
+
+layout start
+name: map-src-shell-cli
+caption: shell_cli
+card start
+target: src/shell_cli/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_cli
+card end
+card start
+target: src/shell_cli/config_files.run
+place: 1 0
+caption: config files (subnet-engine/engine-console/src/shell_cli/config_files.rs)
+card end
+card start
+target: src/shell_cli/eval_cmds.run
+place: 2 0
+caption: eval cmds (subnet-engine/engine-console/src/shell_cli/eval_cmds.rs)
+card end
+card start
+target: src/shell_cli/eval_file.run
+place: 3 0
+caption: eval file (subnet-engine/engine-console/src/shell_cli/eval_file.rs)
+card end
+card start
+target: src/shell_cli/prompt.run
+place: 4 0
+caption: prompt (subnet-engine/engine-console/src/shell_cli/prompt.rs)
+card end
+card start
+target: src/shell_cli/prompt_update.run
+place: 5 0
+caption: prompt update (subnet-engine/engine-console/src/shell_cli/prompt_update.rs)
+card end
+card start
+target: src/shell_cli/reedline_config.run
+place: 0 1
+caption: reedline config (subnet-engine/engine-console/src/shell_cli/reedline_config.rs)
+card end
+card start
+target: src/shell_cli/repl.run
+place: 1 1
+caption: repl (subnet-engine/engine-console/src/shell_cli/repl.rs)
+card end
+card start
+target: src/shell_cli/signature_help.run
+place: 2 1
+caption: signature help (subnet-engine/engine-console/src/shell_cli/signature_help.rs)
+card end
+card start
+target: src/shell_cli/startup_context.run
+place: 3 1
+caption: startup context (subnet-engine/engine-console/src/shell_cli/startup_context.rs)
+card end
+card start
+target: src/shell_cli/status_line.run
+place: 4 1
+caption: status line (subnet-engine/engine-console/src/shell_cli/status_line.rs)
+card end
+card start
+target: src/shell_cli/syntax_highlight.run
+place: 5 1
+caption: syntax highlight (subnet-engine/engine-console/src/shell_cli/syntax_highlight.rs)
+card end
+card start
+target: src/shell_cli/util.run
+place: 0 2
+caption: util (subnet-engine/engine-console/src/shell_cli/util.rs)
+card end
+card start
+target: src/shell_cli/validation.run
+place: 1 2
+caption: validation (subnet-engine/engine-console/src/shell_cli/validation.rs)
+card end
+layout end

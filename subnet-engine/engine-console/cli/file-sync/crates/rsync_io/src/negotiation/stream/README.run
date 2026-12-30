@@ -12,3 +12,38 @@ legacy.run - converted from legacy.rs
 mod.run - converted from mod.rs
 traits.run - converted from traits.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-negotiation-stream
+caption: stream
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/stream/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/stream/base.run
+place: 1 0
+caption: base (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/stream/ba
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/stream/buffer_access.run
+place: 2 0
+caption: buffer access (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/stream/legacy.run
+place: 3 0
+caption: legacy (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/stream/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/stream/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/stream/mod
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/stream/traits.run
+place: 5 0
+caption: traits (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/stream/
+card end
+layout end

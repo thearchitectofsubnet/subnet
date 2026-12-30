@@ -8,3 +8,18 @@ paragraph end
 list start
 transfer_benchmark.run - converted from transfer_benchmark.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-benches
+caption: benches
+card start
+target: cli/file-sync/crates/core/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/benches
+card end
+card start
+target: cli/file-sync/crates/core/benches/transfer_benchmark.run
+place: 1 0
+caption: transfer benchmark (subnet-engine/engine-console/cli/file-sync/crates/core/benches/transfe
+card end
+layout end

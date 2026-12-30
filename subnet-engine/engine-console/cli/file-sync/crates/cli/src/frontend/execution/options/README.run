@@ -12,3 +12,38 @@ numeric.run - converted from numeric.rs
 protocol.run - converted from protocol.rs
 size.run - converted from size.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-execution-options
+caption: options
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/options/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/options/iconv.run
+place: 1 0
+caption: iconv (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/option
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/options/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/options/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/options/numeric.run
+place: 3 0
+caption: numeric (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/opti
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/options/protocol.run
+place: 4 0
+caption: protocol (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/opt
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/options/size.run
+place: 5 0
+caption: size (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/options
+card end
+layout end

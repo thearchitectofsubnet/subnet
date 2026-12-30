@@ -13,3 +13,43 @@ stats.run - converted from stats.rs
 tests.run - converted from tests.rs
 transfer.run - converted from transfer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-remote-daemon-transfer-orchestration
+caption: orchestration
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration/arguments.run
+place: 1 0
+caption: arguments (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon_trans
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration/server_config.run
+place: 3 0
+caption: server config (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/da
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration/stats.run
+place: 4 0
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon_tra
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon_tra
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/orchestration/transfer.run
+place: 0 1
+caption: transfer (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon_
+card end
+layout end

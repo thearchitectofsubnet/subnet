@@ -13,3 +13,43 @@ roll_left.run - converted from roll_left.rs
 roll_right.run - converted from roll_right.rs
 roll_up.run - converted from roll_up.rs
 list end
+
+layout start
+name: map-src-console-cmd-extra-extra-filters-roll
+caption: roll
+card start
+target: src/console_cmd_extra/extra/filters/roll/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/filte
+card end
+card start
+target: src/console_cmd_extra/extra/filters/roll/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/roll/mod.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/filters/roll/roll_.run
+place: 2 0
+caption: roll (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/roll/roll_.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/filters/roll/roll_down.run
+place: 3 0
+caption: roll down (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/roll/roll_down
+card end
+card start
+target: src/console_cmd_extra/extra/filters/roll/roll_left.run
+place: 4 0
+caption: roll left (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/roll/roll_left
+card end
+card start
+target: src/console_cmd_extra/extra/filters/roll/roll_right.run
+place: 5 0
+caption: roll right (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/roll/roll_rig
+card end
+card start
+target: src/console_cmd_extra/extra/filters/roll/roll_up.run
+place: 0 1
+caption: roll up (subnet-engine/engine-console/src/console_cmd_extra/extra/filters/roll/roll_up.rs)
+card end
+layout end

@@ -11,3 +11,33 @@ encode.run - converted from encode.rs
 encoding.run - converted from encoding.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-strings-encode-decode
+caption: encode_decode
+card start
+target: src/console_command/strings/encode_decode/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/encod
+card end
+card start
+target: src/console_command/strings/encode_decode/decode.run
+place: 1 0
+caption: decode (subnet-engine/engine-console/src/console_command/strings/encode_decode/decode.rs)
+card end
+card start
+target: src/console_command/strings/encode_decode/encode.run
+place: 2 0
+caption: encode (subnet-engine/engine-console/src/console_command/strings/encode_decode/encode.rs)
+card end
+card start
+target: src/console_command/strings/encode_decode/encoding.run
+place: 3 0
+caption: encoding (subnet-engine/engine-console/src/console_command/strings/encode_decode/encoding.
+card end
+card start
+target: src/console_command/strings/encode_decode/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/console_command/strings/encode_decode/mod.rs)
+card end
+layout end

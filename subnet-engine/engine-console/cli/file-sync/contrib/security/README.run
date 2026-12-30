@@ -187,3 +187,13 @@ paragraph start
 - Upstream rsync ships no AppArmor or SELinux templates of its own, so these files do not have a one-to-one counterpart in `target/interop/upstream-src/rsync-3.4.4/packaging/`. The `rsync_data_t` SELinux label referenced in `oc_rsyncd.te` is provided by the base `selinux-policy` package and is the same label upstream `rsync` uses.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-contrib-security
+caption: security
+card start
+target: cli/file-sync/contrib/security/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/contrib/security/README.md)
+card end
+layout end

@@ -11,3 +11,33 @@ skip_.run - converted from skip_.rs
 skip_until.run - converted from skip_until.rs
 skip_while.run - converted from skip_while.rs
 list end
+
+layout start
+name: map-src-console-command-filters-skip
+caption: skip
+card start
+target: src/console_command/filters/skip/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/filters/skip
+card end
+card start
+target: src/console_command/filters/skip/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_command/filters/skip/mod.rs)
+card end
+card start
+target: src/console_command/filters/skip/skip_.run
+place: 2 0
+caption: skip (subnet-engine/engine-console/src/console_command/filters/skip/skip_.rs)
+card end
+card start
+target: src/console_command/filters/skip/skip_until.run
+place: 3 0
+caption: skip until (subnet-engine/engine-console/src/console_command/filters/skip/skip_until.rs)
+card end
+card start
+target: src/console_command/filters/skip/skip_while.run
+place: 4 0
+caption: skip while (subnet-engine/engine-console/src/console_command/filters/skip/skip_while.rs)
+card end
+layout end

@@ -10,3 +10,28 @@ event-text.run - converted from event-text.rs
 narration.run - converted from narration.rs
 print-console.run - converted from print-console.rs
 list end
+
+layout start
+name: map-src-package-manager-narration
+caption: narration
+card start
+target: src/package_manager/narration/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/narration
+card end
+card start
+target: src/package_manager/narration/event-text.run
+place: 1 0
+caption: event-text (subnet-engine/engine-console/src/package_manager/narration/event-text.rs)
+card end
+card start
+target: src/package_manager/narration/narration.run
+place: 2 0
+caption: narration (subnet-engine/engine-console/src/package_manager/narration/narration.rs)
+card end
+card start
+target: src/package_manager/narration/print-console.run
+place: 3 0
+caption: print-console (subnet-engine/engine-console/src/package_manager/narration/print-console.rs
+card end
+layout end

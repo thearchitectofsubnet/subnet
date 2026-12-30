@@ -9,3 +9,23 @@ list start
 newblock-guide.run - converted from newblock-guide.sh
 preview-fit.run - converted from preview-fit.sh
 list end
+
+layout start
+name: map-core-runfile-tools-see
+caption: see
+card start
+target: core/runfile/tools/see/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/tools/see
+card end
+card start
+target: core/runfile/tools/see/newblock-guide.run
+place: 1 0
+caption: newblock guide (subnet-engine/engine-console/core/runfile/tools/see/newblock-guide.sh)
+card end
+card start
+target: core/runfile/tools/see/preview-fit.run
+place: 2 0
+caption: preview fit (subnet-engine/engine-console/core/runfile/tools/see/preview-fit.sh)
+card end
+layout end

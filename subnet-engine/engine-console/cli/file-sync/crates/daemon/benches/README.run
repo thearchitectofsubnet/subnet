@@ -8,3 +8,18 @@ paragraph end
 list start
 daemon_benchmark.run - converted from daemon_benchmark.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-benches
+caption: benches
+card start
+target: cli/file-sync/crates/daemon/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/bench
+card end
+card start
+target: cli/file-sync/crates/daemon/benches/daemon_benchmark.run
+place: 1 0
+caption: daemon benchmark (subnet-engine/engine-console/cli/file-sync/crates/daemon/benches/daemon_
+card end
+layout end

@@ -10,3 +10,28 @@ griddle.run - converted from griddle.rs
 mod.run - converted from mod.rs
 table.run - converted from table.rs
 list end
+
+layout start
+name: map-src-console-command-viewers
+caption: viewers
+card start
+target: src/console_command/viewers/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/viewers
+card end
+card start
+target: src/console_command/viewers/griddle.run
+place: 1 0
+caption: griddle (subnet-engine/engine-console/src/console_command/viewers/griddle.rs)
+card end
+card start
+target: src/console_command/viewers/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/viewers/mod.rs)
+card end
+card start
+target: src/console_command/viewers/table.run
+place: 3 0
+caption: table (subnet-engine/engine-console/src/console_command/viewers/table.rs)
+card end
+layout end

@@ -11,3 +11,33 @@ finish.run - converted from finish.rs
 setters.run - converted from setters.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-module-definition
+caption: module_definition
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_definition/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_definition/builder.run
+place: 1 0
+caption: builder (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modu
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_definition/finish.run
+place: 2 0
+caption: finish (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modul
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_definition/setters.run
+place: 3 0
+caption: setters (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modu
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_definition/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/module
+card end
+layout end

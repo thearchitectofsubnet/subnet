@@ -17,3 +17,48 @@ list end
 paragraph start
 One-TUI rule (owner order): run_hosted / run_hosted_on / run_hosted_async / run_hosted_async_loop in host.run is the only terminal loop in engine-console — hosted screens draw, tick and handle keys, the host owns the terminal (raw mode, alternate screen, stdin reader, shutdown), and F5 / `console tui reload [screen]` / the tui-reload pointer live-reload a screen in place through its checkpoint (settings and theme re-read, state survives; code changes still need a PM rebuild, then resume from checkpoint). Hosted today, each Checkpointable: dotfiles-manager (App), explore-config (App), explore-regex (HostedRegexExplorer), system-dashboard (App), cli-menu-installer (MenuPicker), pm-progress (ProgressScreen), the package-manager full app (PmAppScreen), fuzzy_finder (FuzzyScreen async; its event backends now call host poll_event/read_event), code-review (CodeReviewScreen on run_hosted_on, /dev/tty writer for --stdout), rss-reader (RssScreen async), music-player (MusicScreen on run_hosted_async — host owns init too, private try_init deleted), git-history (GitHistoryScreen on run_hosted_on), file-tree (FileTreeScreen on run_hosted_on, stderr writer kept), console_screen itself (ConsoleScreen on run_hosted: the former outer shell is now a hosted screen — tick runs notify/job/ai drains and run_alt passthrough, fullscreen external TUIs, directory jump and theme picker release the terminal via host_suspend; checkpoint carries composer text+tick, live jobs/history are processes and stay unserialized), and the console_tui script runtime (ScriptScreen on run_hosted_on: tick drains stream Readers in batches and runs the refresh hook, key/mouse/paste/resize forward into Session::handle_event; checkpoint is empty with no-op restore because script closures and streams are not serializable — a reload keeps the running session), and ssh-manager (SshManagerScreen on run_hosted: key dispatch in handle_key, transfer drain and forwards-manager refresh in tick; checkpoint is empty with no-op restore because the host database on disk is the state), and the settings screen (SettingsScreen in src/live_config.run wraps the existing style-engine App on run_hosted — draw/tick/keys delegate, checkpoint empty because the active-theme and settings files on disk are the state, on_settings_changed rebuilds the App; `console settings-ui` launches it, `console run-style` keeps the legacy standalone loop inside the style-engine crate). One documented keep inside ssh-manager: pick mode (stdout captured by the calling shell) keeps a bounded stderr/inline terminal flow because the host writes alternate-screen escapes to stdout; its keys still go through the host poll_event/read_event wrappers. Audit (2026-12-28 combine-all-TUIs pass): zero private terminal loops remain among first-party screens in src/ outside tui_core — bounded non-screen readers (fuzzy backends, keybindings_listen, console_command input/term_query/util one-shot key and terminal-reply reads) call the host poll_event/read_event wrappers and own no terminal. Final-sweep residuals honestly outside that sentence: core/line-editor bounded line input (poll/read around one prompt line, suspended-shell path), core/style-engine legacy run_tui loop (kept for `console run-style` and its standalone binary; the hosted path is settings-ui above), cli/forge-download async download UI loop (entered via `console forge-download`), explicit user-triggered watch commands (console_command filesystem watch / idx), and the vendored trees below. What remains outside this library, honestly: the vendored src/git tree (history/forge upstream copy with its own poll/read sites, do-not-touch vendored material, not console screens); a test-only pty reader (music-player replies tests, gated by env var); and EC/src/main.run, an orphan page that is not a declared module and never compiles. Zellij and Helix now live inside engine-console under external/terminal-multiplexer and external/helix-editor (moved from the old sibling dirs by git mv; .git deleted, .run-only source). Both are part of the console tree and one manifest, no separate PM packages remain: `console multiplexer` and `console editor` call their library entries directly, so enter_multiplexer launches this binary's 'multiplexer' subcommand with session 'console' running this binary in screen mode inside a pane, guarded by CONSOLE_IN_MULTIPLEXER/CONSOLE_PANE_PROGRAM against re-entry. Helix is the editor face entered from the console on space x (default theme recoloured to the monochrome style ramp, indent guides on, .run files recognised by name, with a tree-sitter-run grammar and box queries shipped, the owner style engine applied over every theme, and the old editor's Rust boxes UI ported into helix-term/src/ui/boxes/). The old engine-console/tui/ directory was deleted (owner order) — its last content, the glab-tui upstream pin, moved into the one upstream-version.run at the engine-console root together with the cli/fetch and cli/fetch-api pins from cli/.upstream/, and both pin dirs are deleted; the settings picker data lives in cli/settings-tui/, delivered by the console PM manifests. Now the shared split is src/console_data/ (terminal-free data behind every face) and src/tui/ (minimal box faces over tui_core::boxes), with tui_core as the one TUI library: Zellij is the default face of the shell (entered on launch), Helix is launched as the editor face, and the remaining external TUI packages stay as separate binaries until their faces replace them.
 paragraph end
+
+layout start
+name: map-src-tui-core
+caption: tui_core
+card start
+target: src/tui_core/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/tui_core
+card end
+card start
+target: src/tui_core/boxes.run
+place: 1 0
+caption: boxes (subnet-engine/engine-console/src/tui_core/boxes.rs)
+card end
+card start
+target: src/tui_core/geometry.run
+place: 2 0
+caption: geometry (subnet-engine/engine-console/src/tui_core/geometry.rs)
+card end
+card start
+target: src/tui_core/host.run
+place: 3 0
+caption: Host checkpoint protocol (subnet-engine/engine-console/src/tui_core/host.run)
+card end
+card start
+target: src/tui_core/render.run
+place: 4 0
+caption: Shared .run renderer (subnet-engine/engine-console/src/tui_core/render.rs)
+card end
+card start
+target: src/tui_core/text.run
+place: 5 0
+caption: Text (tui_core/text) (src/tui_core/text.run)
+card end
+card start
+target: src/tui_core/theme.run
+place: 0 1
+caption: Theme (subnet-engine/engine-console/src/tui_core/theme.run)
+card end
+card start
+target: src/tui_core/widgets.run
+place: 1 1
+caption: Widgets (subnet-engine/engine-console/src/tui_core/widgets.run)
+card end
+layout end

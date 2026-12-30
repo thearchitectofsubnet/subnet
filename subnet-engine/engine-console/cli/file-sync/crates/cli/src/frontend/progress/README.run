@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 mode.run - converted from mode.rs
 render.run - converted from render.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-progress
+caption: progress
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/diagnostic.run
+place: 1 0
+caption: diagnostic (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/di
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/heap_report.run
+place: 2 0
+caption: heap report (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/h
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/interleave.run
+place: 3 0
+caption: interleave (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/in
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/live.run
+place: 4 0
+caption: live (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/live.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/mode.run
+place: 0 1
+caption: mode (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/mode.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/progress/render.run
+place: 1 1
+caption: render (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/progress/render
+card end
+layout end

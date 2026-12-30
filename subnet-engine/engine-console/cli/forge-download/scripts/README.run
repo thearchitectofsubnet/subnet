@@ -8,3 +8,18 @@ paragraph end
 list start
 install.run - converted from install.js
 list end
+
+layout start
+name: map-cli-forge-download-scripts
+caption: scripts
+card start
+target: cli/forge-download/scripts/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/scripts
+card end
+card start
+target: cli/forge-download/scripts/install.run
+place: 1 0
+caption: install (subnet-engine/engine-console/cli/forge-download/scripts/install.js)
+card end
+layout end

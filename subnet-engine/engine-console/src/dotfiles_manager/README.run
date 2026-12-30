@@ -10,3 +10,28 @@ list start
 - lib.run - module root, run() entry
 - store.run - profiles + symlink farm + doctor + git ops engine
 list end
+
+layout start
+name: map-src-dotfiles-manager
+caption: dotfiles_manager
+card start
+target: src/dotfiles_manager/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/dotfiles_manager
+card end
+card start
+target: src/dotfiles_manager/app.run
+place: 1 0
+caption: Dotfiles Manager app (subnet-engine/engine-console/src/dotfiles_manager/app.run)
+card end
+card start
+target: src/dotfiles_manager/lib.run
+place: 2 0
+caption: Dotfiles Manager lib (subnet-engine/engine-console/src/dotfiles_manager/lib.run)
+card end
+card start
+target: src/dotfiles_manager/store.run
+place: 3 0
+caption: Dotfiles store (subnet-engine/engine-console/src/dotfiles_manager/store.run)
+card end
+layout end

@@ -8,3 +8,18 @@ paragraph end
 list start
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-legacy-lines
+caption: lines
+card start
+target: cli/file-sync/crates/protocol/src/legacy/lines/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/legacy/lines/tests.run
+place: 1 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/legacy/lines/tests.r
+card end
+layout end

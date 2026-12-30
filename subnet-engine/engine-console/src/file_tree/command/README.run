@@ -16,3 +16,58 @@ sel.run - converted from sel.rs
 sequence.run - converted from sequence.rs
 trigger_type.run - converted from trigger_type.rs
 list end
+
+layout start
+name: map-src-file-tree-command
+caption: command
+card start
+target: src/file_tree/command/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/command
+card end
+card start
+target: src/file_tree/command/command.run
+place: 1 0
+caption: command (subnet-engine/engine-console/src/file_tree/command/command.rs)
+card end
+card start
+target: src/file_tree/command/completion.run
+place: 2 0
+caption: completion (subnet-engine/engine-console/src/file_tree/command/completion.rs)
+card end
+card start
+target: src/file_tree/command/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/command/mod.rs)
+card end
+card start
+target: src/file_tree/command/panel_input.run
+place: 4 0
+caption: panel input (subnet-engine/engine-console/src/file_tree/command/panel_input.rs)
+card end
+card start
+target: src/file_tree/command/parts.run
+place: 5 0
+caption: parts (subnet-engine/engine-console/src/file_tree/command/parts.rs)
+card end
+card start
+target: src/file_tree/command/scroll.run
+place: 0 1
+caption: scroll (subnet-engine/engine-console/src/file_tree/command/scroll.rs)
+card end
+card start
+target: src/file_tree/command/sel.run
+place: 1 1
+caption: sel (subnet-engine/engine-console/src/file_tree/command/sel.rs)
+card end
+card start
+target: src/file_tree/command/sequence.run
+place: 2 1
+caption: sequence (subnet-engine/engine-console/src/file_tree/command/sequence.rs)
+card end
+card start
+target: src/file_tree/command/trigger_type.run
+place: 3 1
+caption: trigger type (subnet-engine/engine-console/src/file_tree/command/trigger_type.rs)
+card end
+layout end

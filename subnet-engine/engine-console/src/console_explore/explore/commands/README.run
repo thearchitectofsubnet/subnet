@@ -14,3 +14,48 @@ quit.run - converted from quit.rs
 table.run - converted from table.rs
 try.run - converted from try.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-commands
+caption: commands
+card start
+target: src/console_explore/explore/commands/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/comma
+card end
+card start
+target: src/console_explore/explore/commands/expand.run
+place: 1 0
+caption: expand (subnet-engine/engine-console/src/console_explore/explore/commands/expand.rs)
+card end
+card start
+target: src/console_explore/explore/commands/help.run
+place: 2 0
+caption: help (subnet-engine/engine-console/src/console_explore/explore/commands/help.rs)
+card end
+card start
+target: src/console_explore/explore/commands/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/commands/mod.rs)
+card end
+card start
+target: src/console_explore/explore/commands/nu.run
+place: 4 0
+caption: nu (subnet-engine/engine-console/src/console_explore/explore/commands/nu.rs)
+card end
+card start
+target: src/console_explore/explore/commands/quit.run
+place: 5 0
+caption: quit (subnet-engine/engine-console/src/console_explore/explore/commands/quit.rs)
+card end
+card start
+target: src/console_explore/explore/commands/table.run
+place: 0 1
+caption: table (subnet-engine/engine-console/src/console_explore/explore/commands/table.rs)
+card end
+card start
+target: src/console_explore/explore/commands/try.run
+place: 1 1
+caption: try (subnet-engine/engine-console/src/console_explore/explore/commands/try.rs)
+card end
+layout end

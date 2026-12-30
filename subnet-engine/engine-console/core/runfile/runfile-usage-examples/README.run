@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/runfile-usage-examples
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+run-business-future.run - title-a-i-u
+list end
+layout start
+name: map-core-runfile-runfile-usage-examples
+caption: runfile-usage-examples
+card start
+target: core/runfile/runfile-usage-examples/run-business-future.run
+place: 0 0
+caption: title-a-i-u
+card end
+layout end

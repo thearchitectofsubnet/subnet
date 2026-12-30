@@ -15,3 +15,53 @@ source-url-check.run - converted from source-url-check.rs
 store.run - converted from store.rs
 update.run - converted from update.rs
 list end
+
+layout start
+name: map-src-package-manager-store
+caption: store
+card start
+target: src/package_manager/store/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/store
+card end
+card start
+target: src/package_manager/store/content-address.run
+place: 1 0
+caption: content-address (subnet-engine/engine-console/src/package_manager/store/content-address.rs
+card end
+card start
+target: src/package_manager/store/local-source-pin.run
+place: 2 0
+caption: local-source-pin (subnet-engine/engine-console/src/package_manager/store/local-source-pin.
+card end
+card start
+target: src/package_manager/store/lockfile.run
+place: 3 0
+caption: lockfile (subnet-engine/engine-console/src/package_manager/store/lockfile.rs)
+card end
+card start
+target: src/package_manager/store/manifest.run
+place: 4 0
+caption: manifest (subnet-engine/engine-console/src/package_manager/store/manifest.rs)
+card end
+card start
+target: src/package_manager/store/query.run
+place: 5 0
+caption: query (subnet-engine/engine-console/src/package_manager/store/query.rs)
+card end
+card start
+target: src/package_manager/store/source-url-check.run
+place: 0 1
+caption: source-url-check (subnet-engine/engine-console/src/package_manager/store/source-url-check.
+card end
+card start
+target: src/package_manager/store/store.run
+place: 1 1
+caption: store (subnet-engine/engine-console/src/package_manager/store/store.rs)
+card end
+card start
+target: src/package_manager/store/update.run
+place: 2 1
+caption: update (subnet-engine/engine-console/src/package_manager/store/update.rs)
+card end
+layout end

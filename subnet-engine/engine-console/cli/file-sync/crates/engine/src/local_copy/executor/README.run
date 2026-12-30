@@ -14,3 +14,48 @@ obstacle.run - converted from obstacle.rs
 reference.run - converted from reference.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor
+caption: executor
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/cleanup.run
+place: 1 0
+caption: cleanup (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/create_failure.run
+place: 2 0
+caption: create failure (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/ex
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/iconv.run
+place: 3 0
+caption: iconv (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/ic
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/mod.
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/obstacle.run
+place: 5 0
+caption: obstacle (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/reference.run
+place: 0 1
+caption: reference (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/util.run
+place: 1 1
+caption: util (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/uti
+card end
+layout end

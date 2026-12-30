@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 test_util.run - converted from test_util.rs
 list end
+
+layout start
+name: map-src-console-plugin-core-interface
+caption: interface
+card start
+target: src/console_plugin_core/interface/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin_core/interface
+card end
+card start
+target: src/console_plugin_core/interface/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_plugin_core/interface/mod.rs)
+card end
+card start
+target: src/console_plugin_core/interface/test_util.run
+place: 2 0
+caption: test util (subnet-engine/engine-console/src/console_plugin_core/interface/test_util.rs)
+card end
+layout end

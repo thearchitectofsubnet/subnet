@@ -14,3 +14,48 @@ test_check_bin_build_coverage.run - converted from test_check_bin_build_coverage
 test_check_cargo_lockfile_sync.run - converted from test_check_cargo_lockfile_sync.sh
 test_check_locked_flags.run - converted from test_check_locked_flags.sh
 list end
+
+layout start
+name: map-cli-file-sync-tools-ci-tests
+caption: tests
+card start
+target: cli/file-sync/tools/ci/tests/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/ci/tests
+card end
+card start
+target: cli/file-sync/tools/ci/tests/test_benchmark_chart.run
+place: 1 0
+caption: test benchmark chart (subnet-engine/engine-console/cli/file-sync/tools/ci/tests/test_bench
+card end
+card start
+target: cli/file-sync/tools/ci/tests/test_benchmark_harness.run
+place: 2 0
+caption: test benchmark harness (subnet-engine/engine-console/cli/file-sync/tools/ci/tests/test_ben
+card end
+card start
+target: cli/file-sync/tools/ci/tests/test_benchmark_report.run
+place: 3 0
+caption: test benchmark report (subnet-engine/engine-console/cli/file-sync/tools/ci/tests/test_benc
+card end
+card start
+target: cli/file-sync/tools/ci/tests/test_benchmark_transport.run
+place: 4 0
+caption: test benchmark transport (subnet-engine/engine-console/cli/file-sync/tools/ci/tests/test_b
+card end
+card start
+target: cli/file-sync/tools/ci/tests/test_check_bin_build_coverage.run
+place: 5 0
+caption: test check bin build coverage (subnet-engine/engine-console/cli/file-sync/tools/ci/tests/t
+card end
+card start
+target: cli/file-sync/tools/ci/tests/test_check_cargo_lockfile_sync.run
+place: 0 1
+caption: test check cargo lockfile sync (subnet-engine/engine-console/cli/file-sync/tools/ci/tests/
+card end
+card start
+target: cli/file-sync/tools/ci/tests/test_check_locked_flags.run
+place: 1 1
+caption: test check locked flags (subnet-engine/engine-console/cli/file-sync/tools/ci/tests/test_ch
+card end
+layout end

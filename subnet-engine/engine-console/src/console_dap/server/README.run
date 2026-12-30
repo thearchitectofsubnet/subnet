@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 stepping.run - converted from stepping.rs
 timetravel.run - converted from timetravel.rs
 list end
+
+layout start
+name: map-src-console-dap-server
+caption: server
+card start
+target: src/console_dap/server/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_dap/server
+card end
+card start
+target: src/console_dap/server/breakpoints.run
+place: 1 0
+caption: breakpoints (subnet-engine/engine-console/src/console_dap/server/breakpoints.rs)
+card end
+card start
+target: src/console_dap/server/custom.run
+place: 2 0
+caption: custom (subnet-engine/engine-console/src/console_dap/server/custom.rs)
+card end
+card start
+target: src/console_dap/server/inspect.run
+place: 3 0
+caption: inspect (subnet-engine/engine-console/src/console_dap/server/inspect.rs)
+card end
+card start
+target: src/console_dap/server/lifecycle.run
+place: 4 0
+caption: lifecycle (subnet-engine/engine-console/src/console_dap/server/lifecycle.rs)
+card end
+card start
+target: src/console_dap/server/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_dap/server/mod.rs)
+card end
+card start
+target: src/console_dap/server/stepping.run
+place: 0 1
+caption: stepping (subnet-engine/engine-console/src/console_dap/server/stepping.rs)
+card end
+card start
+target: src/console_dap/server/timetravel.run
+place: 1 1
+caption: timetravel (subnet-engine/engine-console/src/console_dap/server/timetravel.rs)
+card end
+layout end

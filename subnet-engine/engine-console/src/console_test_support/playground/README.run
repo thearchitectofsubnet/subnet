@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 play.run - converted from play.rs
 shell_process.run - converted from shell_process.rs
 list end
+
+layout start
+name: map-src-console-test-support-playground
+caption: playground
+card start
+target: src/console_test_support/playground/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_test_support/playgrou
+card end
+card start
+target: src/console_test_support/playground/director.run
+place: 1 0
+caption: director (subnet-engine/engine-console/src/console_test_support/playground/director.rs)
+card end
+card start
+target: src/console_test_support/playground/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_test_support/playground/mod.rs)
+card end
+card start
+target: src/console_test_support/playground/play.run
+place: 3 0
+caption: play (subnet-engine/engine-console/src/console_test_support/playground/play.rs)
+card end
+card start
+target: src/console_test_support/playground/shell_process.run
+place: 4 0
+caption: shell process (subnet-engine/engine-console/src/console_test_support/playground/shell_proc
+card end
+layout end

@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 skip.run - converted from skip.rs
 wincopy.run - converted from wincopy.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-file-copy-transfer-execute
+caption: execute
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute/clonefile.run
+place: 1 0
+caption: clonefile (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute/ficlone.run
+place: 2 0
+caption: ficlone (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute/iouring.run
+place: 3 0
+caption: iouring (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/file
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute/skip.run
+place: 5 0
+caption: skip (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/fil
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/execute/wincopy.run
+place: 0 1
+caption: wincopy (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+layout end

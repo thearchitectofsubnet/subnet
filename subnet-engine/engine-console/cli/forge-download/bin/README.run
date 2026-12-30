@@ -8,3 +8,18 @@ paragraph end
 list start
 ghgrab.run - converted from ghgrab.js
 list end
+
+layout start
+name: map-cli-forge-download-bin
+caption: bin
+card start
+target: cli/forge-download/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/bin
+card end
+card start
+target: cli/forge-download/bin/ghgrab.run
+place: 1 0
+caption: ghgrab (subnet-engine/engine-console/cli/forge-download/bin/ghgrab.js)
+card end
+layout end

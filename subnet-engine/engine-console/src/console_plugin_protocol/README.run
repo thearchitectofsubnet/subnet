@@ -10,3 +10,28 @@ evaluated_call.run - converted from evaluated_call.rs
 protocol_info.run - converted from protocol_info.rs
 test_util.run - converted from test_util.rs
 list end
+
+layout start
+name: map-src-console-plugin-protocol
+caption: console_plugin_protocol
+card start
+target: src/console_plugin_protocol/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin_protocol
+card end
+card start
+target: src/console_plugin_protocol/evaluated_call.run
+place: 1 0
+caption: evaluated call (subnet-engine/engine-console/src/console_plugin_protocol/evaluated_call.rs
+card end
+card start
+target: src/console_plugin_protocol/protocol_info.run
+place: 2 0
+caption: protocol info (subnet-engine/engine-console/src/console_plugin_protocol/protocol_info.rs)
+card end
+card start
+target: src/console_plugin_protocol/test_util.run
+place: 3 0
+caption: test util (subnet-engine/engine-console/src/console_plugin_protocol/test_util.rs)
+card end
+layout end

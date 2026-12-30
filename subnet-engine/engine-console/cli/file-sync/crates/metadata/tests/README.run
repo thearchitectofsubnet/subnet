@@ -27,3 +27,113 @@ windows_special_skip_with_warn.run - converted from windows_special_skip_with_wa
 windows_symlink_junction_transfer.run - converted from windows_symlink_junction_transfer.rs
 windows_to_linux_acl_roundtrip.run - converted from windows_to_linux_acl_roundtrip.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-metadata-tests
+caption: tests
+card start
+target: cli/file-sync/crates/metadata/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/tes
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/acl_default_perms_inherit.run
+place: 1 0
+caption: acl default perms inherit (subnet-engine/engine-console/cli/file-sync/crates/metadata/test
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/acl_handling.run
+place: 2 0
+caption: acl handling (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests/acl_handlin
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/acl_root_root_interop.run
+place: 3 0
+caption: acl root root interop (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests/ac
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/atimes_crtimes_roundtrip.run
+place: 4 0
+caption: atimes crtimes roundtrip (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/chmod_symlink_race.run
+place: 5 0
+caption: chmod symlink race (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests/chmod
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/chown_utimes_symlink_race.run
+place: 0 1
+caption: chown utimes symlink race (subnet-engine/engine-console/cli/file-sync/crates/metadata/test
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/executability_entry_path.run
+place: 1 1
+caption: executability entry path (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/metadata_degradation_pins.run
+place: 2 1
+caption: metadata degradation pins (subnet-engine/engine-console/cli/file-sync/crates/metadata/test
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/nfsv4_acl_unsupported_pin.run
+place: 3 1
+caption: nfsv4 acl unsupported pin (subnet-engine/engine-console/cli/file-sync/crates/metadata/test
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/operator_dest_symlink_confinement.run
+place: 4 1
+caption: operator dest symlink confinement (subnet-engine/engine-console/cli/file-sync/crates/metad
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/security_selinux_roundtrip.run
+place: 5 1
+caption: security selinux roundtrip (subnet-engine/engine-console/cli/file-sync/crates/metadata/tes
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/timestamp_2038.run
+place: 0 2
+caption: timestamp 2038 (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests/timestamp
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/uidgid_integration.run
+place: 1 2
+caption: uidgid integration (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests/uidgi
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/windows_ads_xattrs_roundtrip.run
+place: 2 2
+caption: windows ads xattrs roundtrip (subnet-engine/engine-console/cli/file-sync/crates/metadata/t
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/windows_long_path_metadata.run
+place: 3 2
+caption: windows long path metadata (subnet-engine/engine-console/cli/file-sync/crates/metadata/tes
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/windows_reparse_classify_path.run
+place: 4 2
+caption: windows reparse classify path (subnet-engine/engine-console/cli/file-sync/crates/metadata/
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/windows_reparse_fixtures.run
+place: 5 2
+caption: windows reparse fixtures (subnet-engine/engine-console/cli/file-sync/crates/metadata/tests
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/windows_special_skip_with_warn.run
+place: 0 3
+caption: windows special skip with warn (subnet-engine/engine-console/cli/file-sync/crates/metadata
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/windows_symlink_junction_transfer.run
+place: 1 3
+caption: windows symlink junction transfer (subnet-engine/engine-console/cli/file-sync/crates/metad
+card end
+card start
+target: cli/file-sync/crates/metadata/tests/windows_to_linux_acl_roundtrip.run
+place: 2 3
+caption: windows to linux acl roundtrip (subnet-engine/engine-console/cli/file-sync/crates/metadata
+card end
+layout end

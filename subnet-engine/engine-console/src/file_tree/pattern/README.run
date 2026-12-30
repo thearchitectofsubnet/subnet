@@ -24,3 +24,98 @@ regex_pattern.run - converted from regex_pattern.rs
 search_mode.run - converted from search_mode.rs
 tok_pattern.run - converted from tok_pattern.rs
 list end
+
+layout start
+name: map-src-file-tree-pattern
+caption: pattern
+card start
+target: src/file_tree/pattern/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/pattern
+card end
+card start
+target: src/file_tree/pattern/candidate.run
+place: 1 0
+caption: candidate (subnet-engine/engine-console/src/file_tree/pattern/candidate.rs)
+card end
+card start
+target: src/file_tree/pattern/composite_pattern.run
+place: 2 0
+caption: composite pattern (subnet-engine/engine-console/src/file_tree/pattern/composite_pattern.rs
+card end
+card start
+target: src/file_tree/pattern/content_pattern.run
+place: 3 0
+caption: content pattern (subnet-engine/engine-console/src/file_tree/pattern/content_pattern.rs)
+card end
+card start
+target: src/file_tree/pattern/content_regex_pattern.run
+place: 4 0
+caption: content regex pattern (subnet-engine/engine-console/src/file_tree/pattern/content_regex_pa
+card end
+card start
+target: src/file_tree/pattern/exact_pattern.run
+place: 5 0
+caption: exact pattern (subnet-engine/engine-console/src/file_tree/pattern/exact_pattern.rs)
+card end
+card start
+target: src/file_tree/pattern/fuzzy_pattern.run
+place: 0 1
+caption: fuzzy pattern (subnet-engine/engine-console/src/file_tree/pattern/fuzzy_pattern.rs)
+card end
+card start
+target: src/file_tree/pattern/input_pattern.run
+place: 1 1
+caption: input pattern (subnet-engine/engine-console/src/file_tree/pattern/input_pattern.rs)
+card end
+card start
+target: src/file_tree/pattern/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/src/file_tree/pattern/mod.rs)
+card end
+card start
+target: src/file_tree/pattern/name_match.run
+place: 3 1
+caption: name match (subnet-engine/engine-console/src/file_tree/pattern/name_match.rs)
+card end
+card start
+target: src/file_tree/pattern/operator.run
+place: 4 1
+caption: operator (subnet-engine/engine-console/src/file_tree/pattern/operator.rs)
+card end
+card start
+target: src/file_tree/pattern/pattern.run
+place: 5 1
+caption: pattern (subnet-engine/engine-console/src/file_tree/pattern/pattern.rs)
+card end
+card start
+target: src/file_tree/pattern/pattern_object.run
+place: 0 2
+caption: pattern object (subnet-engine/engine-console/src/file_tree/pattern/pattern_object.rs)
+card end
+card start
+target: src/file_tree/pattern/pattern_parts.run
+place: 1 2
+caption: pattern parts (subnet-engine/engine-console/src/file_tree/pattern/pattern_parts.rs)
+card end
+card start
+target: src/file_tree/pattern/pos.run
+place: 2 2
+caption: pos (subnet-engine/engine-console/src/file_tree/pattern/pos.rs)
+card end
+card start
+target: src/file_tree/pattern/regex_pattern.run
+place: 3 2
+caption: regex pattern (subnet-engine/engine-console/src/file_tree/pattern/regex_pattern.rs)
+card end
+card start
+target: src/file_tree/pattern/search_mode.run
+place: 4 2
+caption: search mode (subnet-engine/engine-console/src/file_tree/pattern/search_mode.rs)
+card end
+card start
+target: src/file_tree/pattern/tok_pattern.run
+place: 5 2
+caption: tok pattern (subnet-engine/engine-console/src/file_tree/pattern/tok_pattern.rs)
+card end
+layout end

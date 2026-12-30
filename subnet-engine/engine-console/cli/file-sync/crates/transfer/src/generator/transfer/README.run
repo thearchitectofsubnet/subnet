@@ -12,3 +12,38 @@ orchestrator.run - converted from orchestrator.rs
 stats.run - converted from stats.rs
 transfer_loop.run - converted from transfer_loop.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-generator-transfer
+caption: transfer
+card start
+target: cli/file-sync/crates/transfer/src/generator/transfer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/transfer/goodbye.run
+place: 1 0
+caption: goodbye (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/transfer/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/transfer/mod
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/transfer/orchestrator.run
+place: 3 0
+caption: orchestrator (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/tra
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/transfer/stats.run
+place: 4 0
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/transfer/s
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/transfer/transfer_loop.run
+place: 5 0
+caption: transfer loop (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/tr
+card end
+layout end

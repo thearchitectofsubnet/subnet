@@ -17,3 +17,63 @@ mod.run - converted from mod.rs
 peer_log_forwarding_tests.run - converted from peer_log_forwarding_tests.rs
 sanitize_file_list.run - converted from sanitize_file_list.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-receiver-tests-errors-and-timeouts
+caption: errors_and_timeouts
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/daemon_filter_tests.run
+place: 1 0
+caption: daemon filter tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiv
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/del_stats_order_tests.run
+place: 2 0
+caption: del stats order tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/rece
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/finalize_flush_tests.run
+place: 3 0
+caption: finalize flush tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/recei
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/goodbye_partial_cutoff.run
+place: 4 0
+caption: goodbye partial cutoff (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/rec
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/goodbye_timeout_tests.run
+place: 5 0
+caption: goodbye timeout tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/rece
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/input_multiplex_tests.run
+place: 0 1
+caption: input multiplex tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/rece
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/legacy_goodbye_tests.run
+place: 1 1
+caption: legacy goodbye tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/recei
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/errors_
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/peer_log_forwarding_tests.run
+place: 3 1
+caption: peer log forwarding tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/errors_and_timeouts/sanitize_file_list.run
+place: 4 1
+caption: sanitize file list (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receive
+card end
+layout end

@@ -40,3 +40,168 @@ tab_fetches.run - converted from tab_fetches.rs
 templates.run - converted from templates.rs
 word_diff.run - converted from word_diff.rs
 list end
+
+layout start
+name: map-src-git-forge
+caption: forge
+card start
+target: src/git/forge/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/tui/forge/src
+card end
+card start
+target: src/git/forge/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/src/git/forge/app.rs)
+card end
+card start
+target: src/git/forge/cli.run
+place: 2 0
+caption: cli (subnet-engine/engine-console/src/git/forge/cli.rs)
+card end
+card start
+target: src/git/forge/column_order.run
+place: 3 0
+caption: column order (subnet-engine/engine-console/src/git/forge/column_order.rs)
+card end
+card start
+target: src/git/forge/command_log.run
+place: 4 0
+caption: command log (subnet-engine/engine-console/src/git/forge/command_log.rs)
+card end
+card start
+target: src/git/forge/config.run
+place: 5 0
+caption: config (subnet-engine/engine-console/src/git/forge/config.rs)
+card end
+card start
+target: src/git/forge/configure_view.run
+place: 0 1
+caption: configure view (subnet-engine/engine-console/src/git/forge/configure_view.rs)
+card end
+card start
+target: src/git/forge/custom_commands.run
+place: 1 1
+caption: custom commands (subnet-engine/engine-console/src/git/forge/custom_commands.rs)
+card end
+card start
+target: src/git/forge/dashboard.run
+place: 2 1
+caption: dashboard (subnet-engine/engine-console/src/git/forge/dashboard.rs)
+card end
+card start
+target: src/git/forge/desktop_notification.run
+place: 3 1
+caption: desktop notification (subnet-engine/engine-console/src/git/forge/desktop_notification.rs)
+card end
+card start
+target: src/git/forge/editor.run
+place: 4 1
+caption: editor (subnet-engine/engine-console/src/git/forge/editor.rs)
+card end
+card start
+target: src/git/forge/effect.run
+place: 5 1
+caption: effect (subnet-engine/engine-console/src/git/forge/effect.rs)
+card end
+card start
+target: src/git/forge/entity_editor.run
+place: 0 2
+caption: entity editor (subnet-engine/engine-console/src/git/forge/entity_editor.rs)
+card end
+card start
+target: src/git/forge/entry.run
+place: 1 2
+caption: entry (subnet-engine/engine-console/src/git/forge/entry.rs)
+card end
+card start
+target: src/git/forge/event.run
+place: 2 2
+caption: event (subnet-engine/engine-console/src/git/forge/event.rs)
+card end
+card start
+target: src/git/forge/fetch.run
+place: 3 2
+caption: fetch (subnet-engine/engine-console/src/git/forge/fetch.rs)
+card end
+card start
+target: src/git/forge/form.run
+place: 4 2
+caption: form (subnet-engine/engine-console/src/git/forge/form.rs)
+card end
+card start
+target: src/git/forge/git_helpers.run
+place: 5 2
+caption: git helpers (subnet-engine/engine-console/src/git/forge/git_helpers.rs)
+card end
+card start
+target: src/git/forge/keybinding.run
+place: 0 3
+caption: keybinding (subnet-engine/engine-console/src/git/forge/keybinding.rs)
+card end
+card start
+target: src/git/forge/keymap.run
+place: 1 3
+caption: keymap (subnet-engine/engine-console/src/git/forge/keymap.rs)
+card end
+card start
+target: src/git/forge/local_checkout.run
+place: 2 3
+caption: local checkout (subnet-engine/engine-console/src/git/forge/local_checkout.rs)
+card end
+card start
+target: src/git/forge/notice.run
+place: 3 3
+caption: notice (subnet-engine/engine-console/src/git/forge/notice.rs)
+card end
+card start
+target: src/git/forge/path_glob.run
+place: 4 3
+caption: path glob (subnet-engine/engine-console/src/git/forge/path_glob.rs)
+card end
+card start
+target: src/git/forge/pipeline_descent.run
+place: 5 3
+caption: pipeline descent (subnet-engine/engine-console/src/git/forge/pipeline_descent.rs)
+card end
+card start
+target: src/git/forge/pipeline_watch.run
+place: 0 4
+caption: pipeline watch (subnet-engine/engine-console/src/git/forge/pipeline_watch.rs)
+card end
+card start
+target: src/git/forge/review_submit.run
+place: 1 4
+caption: review submit (subnet-engine/engine-console/src/git/forge/review_submit.rs)
+card end
+card start
+target: src/git/forge/scope.run
+place: 2 4
+caption: scope (subnet-engine/engine-console/src/git/forge/scope.rs)
+card end
+card start
+target: src/git/forge/syntax.run
+place: 3 4
+caption: syntax (subnet-engine/engine-console/src/git/forge/syntax.rs)
+card end
+card start
+target: src/git/forge/tab.run
+place: 4 4
+caption: tab (subnet-engine/engine-console/src/git/forge/tab.rs)
+card end
+card start
+target: src/git/forge/tab_fetches.run
+place: 5 4
+caption: tab fetches (subnet-engine/engine-console/src/git/forge/tab_fetches.rs)
+card end
+card start
+target: src/git/forge/templates.run
+place: 0 5
+caption: templates (subnet-engine/engine-console/src/git/forge/templates.rs)
+card end
+card start
+target: src/git/forge/word_diff.run
+place: 1 5
+caption: word diff (subnet-engine/engine-console/src/git/forge/word_diff.rs)
+card end
+layout end

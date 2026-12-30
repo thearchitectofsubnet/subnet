@@ -49,3 +49,223 @@ uts_dd_exclude_3_dir_only_unanchored.run - converted from uts_dd_exclude_3_dir_o
 uts_dd_exclude_5_no_double_recursive_wildcard.run - converted from uts_dd_exclude_5_no_double_recursive_wildcard.rs
 wildmatch_bytes_property.run - converted from wildmatch_bytes_property.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-filters-tests
+caption: tests
+card start
+target: cli/file-sync/crates/filters/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/filters/test
+card end
+card start
+target: cli/file-sync/crates/filters/tests/anchored_patterns.run
+place: 1 0
+caption: anchored patterns (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/anchore
+card end
+card start
+target: cli/file-sync/crates/filters/tests/apple_double.run
+place: 2 0
+caption: apple double (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/apple_double
+card end
+card start
+target: cli/file-sync/crates/filters/tests/bracket_slash_dead_rule.run
+place: 3 0
+caption: bracket slash dead rule (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/b
+card end
+card start
+target: cli/file-sync/crates/filters/tests/clear_rules.run
+place: 4 0
+caption: clear rules (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/clear_rules.r
+card end
+card start
+target: cli/file-sync/crates/filters/tests/complex_combinations.run
+place: 5 0
+caption: complex combinations (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/comp
+card end
+card start
+target: cli/file-sync/crates/filters/tests/complex_filter_scenarios.run
+place: 0 1
+caption: complex filter scenarios (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/
+card end
+card start
+target: cli/file-sync/crates/filters/tests/cvs_exclude.run
+place: 1 1
+caption: cvs exclude (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/cvs_exclude.r
+card end
+card start
+target: cli/file-sync/crates/filters/tests/cvs_patterns_advanced.run
+place: 2 1
+caption: cvs patterns advanced (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/cvs
+card end
+card start
+target: cli/file-sync/crates/filters/tests/daemon_session_dir_merge_confinement.run
+place: 3 1
+caption: daemon session dir merge confinement (subnet-engine/engine-console/cli/file-sync/crates/fi
+card end
+card start
+target: cli/file-sync/crates/filters/tests/dir_merge_abs_path_modifier.run
+place: 4 1
+caption: dir merge abs path modifier (subnet-engine/engine-console/cli/file-sync/crates/filters/tes
+card end
+card start
+target: cli/file-sync/crates/filters/tests/dir_merge_global_source_order.run
+place: 5 1
+caption: dir merge global source order (subnet-engine/engine-console/cli/file-sync/crates/filters/t
+card end
+card start
+target: cli/file-sync/crates/filters/tests/dir_merge_parsing_comprehensive.run
+place: 0 2
+caption: dir merge parsing comprehensive (subnet-engine/engine-console/cli/file-sync/crates/filters
+card end
+card start
+target: cli/file-sync/crates/filters/tests/dir_merge_rules.run
+place: 1 2
+caption: dir merge rules (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/dir_merge
+card end
+card start
+target: cli/file-sync/crates/filters/tests/directory_only_patterns.run
+place: 2 2
+caption: directory only patterns (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/d
+card end
+card start
+target: cli/file-sync/crates/filters/tests/edge_cases.run
+place: 3 2
+caption: edge cases (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/edge_cases.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/tests/exclude_from_file_parsing.run
+place: 4 2
+caption: exclude from file parsing (subnet-engine/engine-console/cli/file-sync/crates/filters/tests
+card end
+card start
+target: cli/file-sync/crates/filters/tests/exclude_lsh_traversal.run
+place: 5 2
+caption: exclude lsh traversal (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/exc
+card end
+card start
+target: cli/file-sync/crates/filters/tests/exclude_patterns.run
+place: 0 3
+caption: exclude patterns (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/exclude_
+card end
+card start
+target: cli/file-sync/crates/filters/tests/filter_chain_edge_cases.run
+place: 1 3
+caption: filter chain edge cases (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/f
+card end
+card start
+target: cli/file-sync/crates/filters/tests/filter_precedence.run
+place: 2 3
+caption: filter precedence (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/filter_
+card end
+card start
+target: cli/file-sync/crates/filters/tests/filter_rule_syntax.run
+place: 3 3
+caption: filter rule syntax (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/filter
+card end
+card start
+target: cli/file-sync/crates/filters/tests/glob_patterns.run
+place: 4 3
+caption: glob patterns (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/glob_patter
+card end
+card start
+target: cli/file-sync/crates/filters/tests/include_patterns.run
+place: 5 3
+caption: include patterns (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/include_
+card end
+card start
+target: cli/file-sync/crates/filters/tests/include_then_exclude_all.run
+place: 0 4
+caption: include then exclude all (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/
+card end
+card start
+target: cli/file-sync/crates/filters/tests/mdf_5_1_deletion_context_scope_leak.run
+place: 1 4
+caption: mdf 5 1 deletion context scope leak (subnet-engine/engine-console/cli/file-sync/crates/fil
+card end
+card start
+target: cli/file-sync/crates/filters/tests/mdf_5_2_negation_reset_scope_isolation.run
+place: 2 4
+caption: mdf 5 2 negation reset scope isolation (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/filters/tests/negated_directory_rule_non_dir.run
+place: 3 4
+caption: negated directory rule non dir (subnet-engine/engine-console/cli/file-sync/crates/filters/
+card end
+card start
+target: cli/file-sync/crates/filters/tests/negated_rules.run
+place: 4 4
+caption: negated rules (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/negated_rul
+card end
+card start
+target: cli/file-sync/crates/filters/tests/negated_wild3_suffix_walk.run
+place: 5 4
+caption: negated wild3 suffix walk (subnet-engine/engine-console/cli/file-sync/crates/filters/tests
+card end
+card start
+target: cli/file-sync/crates/filters/tests/non_utf8_covers.run
+place: 0 5
+caption: non utf8 covers (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/non_utf8_
+card end
+card start
+target: cli/file-sync/crates/filters/tests/pattern_matching.run
+place: 1 5
+caption: pattern matching (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/pattern_
+card end
+card start
+target: cli/file-sync/crates/filters/tests/perishable_rules.run
+place: 2 5
+caption: perishable rules (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/perishab
+card end
+card start
+target: cli/file-sync/crates/filters/tests/precedence_property.run
+place: 3 5
+caption: precedence property (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/prece
+card end
+card start
+target: cli/file-sync/crates/filters/tests/proptest_fuzz.run
+place: 4 5
+caption: proptest fuzz (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/proptest_fu
+card end
+card start
+target: cli/file-sync/crates/filters/tests/proptest_rule_evaluation.run
+place: 5 5
+caption: proptest rule evaluation (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/
+card end
+card start
+target: cli/file-sync/crates/filters/tests/protect_risk_rules.run
+place: 0 6
+caption: protect risk rules (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/protec
+card end
+card start
+target: cli/file-sync/crates/filters/tests/rule_evaluation_order.run
+place: 1 6
+caption: rule evaluation order (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/rul
+card end
+card start
+target: cli/file-sync/crates/filters/tests/sender_receiver_sides.run
+place: 2 6
+caption: sender receiver sides (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/sen
+card end
+card start
+target: cli/file-sync/crates/filters/tests/uts20_exclude_lsh_repro.run
+place: 3 6
+caption: uts20 exclude lsh repro (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/u
+card end
+card start
+target: cli/file-sync/crates/filters/tests/uts_dd_exclude_3_dir_only_unanchored.run
+place: 4 6
+caption: uts dd exclude 3 dir only unanchored (subnet-engine/engine-console/cli/file-sync/crates/fi
+card end
+card start
+target: cli/file-sync/crates/filters/tests/uts_dd_exclude_5_no_double_recursive_wildcard.run
+place: 5 6
+caption: uts dd exclude 5 no double recursive wildcard (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/crates/filters/tests/wildmatch_bytes_property.run
+place: 0 7
+caption: wildmatch bytes property (subnet-engine/engine-console/cli/file-sync/crates/filters/tests/
+card end
+layout end

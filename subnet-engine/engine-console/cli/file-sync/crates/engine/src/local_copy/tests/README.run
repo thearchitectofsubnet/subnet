@@ -109,3 +109,523 @@ relative.run - converted from relative.rs
 timeout_handling.run - converted from timeout_handling.rs
 unreadable_source_directory.run - converted from unreadable_source_directory.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-tests
+caption: tests
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/backups.run
+place: 1 0
+caption: backups (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/bac
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/bandwidth.run
+place: 2 0
+caption: bandwidth (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/b
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/batch_flist_io_error.run
+place: 3 0
+caption: batch flist io error (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_c
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/change_dir_operand.run
+place: 4 0
+caption: change dir operand (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/checksum_algorithm_behavior.run
+place: 5 0
+caption: checksum algorithm behavior (subnet-engine/engine-console/cli/file-sync/crates/engine/src/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/concurrent_modification.run
+place: 0 1
+caption: concurrent modification (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loca
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/delete.run
+place: 1 1
+caption: delete (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/dele
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/delete_delay.run
+place: 2 1
+caption: delete delay (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/test
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/delete_incremental_filter_stack.run
+place: 3 1
+caption: delete incremental filter stack (subnet-engine/engine-console/cli/file-sync/crates/engine/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/delete_protect.run
+place: 4 1
+caption: delete protect (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/te
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/deletion_strategies.run
+place: 5 1
+caption: deletion strategies (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/dest_guard.run
+place: 0 2
+caption: dest guard (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/destination_root.run
+place: 1 2
+caption: destination root (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/disk_full_errors.run
+place: 2 2
+caption: disk full errors (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_alt_basis_open.run
+place: 3 2
+caption: execute alt basis open (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_alt_dest_basis.run
+place: 4 2
+caption: execute alt dest basis (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_append.run
+place: 5 2
+caption: execute append (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/te
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_archive.run
+place: 0 3
+caption: execute archive (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_basic.run
+place: 1 3
+caption: execute basic (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tes
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_block_size.run
+place: 2 3
+caption: execute block size (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_chown.run
+place: 3 3
+caption: execute chown (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tes
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_compare_dest.run
+place: 4 3
+caption: execute compare dest (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_c
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_compress_every_suffix.run
+place: 5 3
+caption: execute compress every suffix (subnet-engine/engine-console/cli/file-sync/crates/engine/sr
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_contimeout.run
+place: 0 4
+caption: execute contimeout (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_copy_dest.run
+place: 1 4
+caption: execute copy dest (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_copy_links.run
+place: 2 4
+caption: execute copy links (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_created_stats.run
+place: 3 4
+caption: execute created stats (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_delay_updates.run
+place: 4 4
+caption: execute delay updates (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_delay_updates_delete.run
+place: 5 4
+caption: execute delay updates delete (subnet-engine/engine-console/cli/file-sync/crates/engine/src
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_delete_excluded.run
+place: 0 5
+caption: execute delete excluded (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loca
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_delta.run
+place: 1 5
+caption: execute delta (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tes
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_direct_write.run
+place: 2 5
+caption: execute direct write (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_c
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_directories.run
+place: 3 5
+caption: execute directories (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_dirlinks.run
+place: 4 5
+caption: execute dirlinks (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_dry_run.run
+place: 5 5
+caption: execute dry run (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_executability.run
+place: 0 6
+caption: execute executability (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_existing.run
+place: 1 6
+caption: execute existing (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_files_from_confinement.run
+place: 2 6
+caption: execute files from confinement (subnet-engine/engine-console/cli/file-sync/crates/engine/s
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_filter_program.run
+place: 3 6
+caption: execute filter program (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_force.run
+place: 4 6
+caption: execute force (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tes
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_fsync.run
+place: 5 6
+caption: execute fsync (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tes
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_hardlinks.run
+place: 0 7
+caption: execute hardlinks (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_ignore_errors.run
+place: 1 7
+caption: execute ignore errors (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_ignore_existing.run
+place: 2 7
+caption: execute ignore existing (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loca
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_ignore_times.run
+place: 3 7
+caption: execute ignore times (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_c
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_inplace.run
+place: 4 7
+caption: execute inplace (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_io_error_timing.run
+place: 5 7
+caption: execute io error timing (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loca
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_link_dest.run
+place: 0 8
+caption: execute link dest (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_log_file.run
+place: 1 8
+caption: execute log file (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_long_paths.run
+place: 2 8
+caption: execute long paths (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_max_delete.run
+place: 3 8
+caption: execute max delete (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_metadata.run
+place: 4 8
+caption: execute metadata (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_min_size.run
+place: 5 8
+caption: execute min size (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_modify_window.run
+place: 0 9
+caption: execute modify window (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_multi_source_delete.run
+place: 1 9
+caption: execute multi source delete (subnet-engine/engine-console/cli/file-sync/crates/engine/src/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_munge_links.run
+place: 2 9
+caption: execute munge links (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_no_implied_dirs.run
+place: 3 9
+caption: execute no implied dirs (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loca
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_numeric_ids.run
+place: 4 9
+caption: execute numeric ids (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_omit_dir_times.run
+place: 5 9
+caption: execute omit dir times (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_one_file_system.run
+place: 0 10
+caption: execute one file system (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loca
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_ownership_preservation.run
+place: 1 10
+caption: execute ownership preservation (subnet-engine/engine-console/cli/file-sync/crates/engine/s
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_permissions.run
+place: 2 10
+caption: execute permissions (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_prune_empty_dirs.run
+place: 3 10
+caption: execute prune empty dirs (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loc
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_relative_implied_parents.run
+place: 4 10
+caption: execute relative implied parents (subnet-engine/engine-console/cli/file-sync/crates/engine
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_remove_source.run
+place: 5 10
+caption: execute remove source (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_skip.run
+place: 0 11
+caption: execute skip (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/test
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_sparse.run
+place: 1 11
+caption: execute sparse (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/te
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_special.run
+place: 2 11
+caption: execute special (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_special_characters.run
+place: 3 11
+caption: execute special characters (subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_specials.run
+place: 4 11
+caption: execute specials (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_super.run
+place: 5 11
+caption: execute super (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tes
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_symlink_edge_cases.run
+place: 0 12
+caption: execute symlink edge cases (subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_symlinks.run
+place: 1 12
+caption: execute symlinks (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_temp_dir.run
+place: 2 12
+caption: execute temp dir (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_timestamp_preservation.run
+place: 3 12
+caption: execute timestamp preservation (subnet-engine/engine-console/cli/file-sync/crates/engine/s
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_touched_blocks.run
+place: 4 12
+caption: execute touched blocks (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_update.run
+place: 5 12
+caption: execute update (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/te
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_usermap_groupmap.run
+place: 0 13
+caption: execute usermap groupmap (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loc
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_vanished_deletion.run
+place: 1 13
+caption: execute vanished deletion (subnet-engine/engine-console/cli/file-sync/crates/engine/src/lo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_whole_file.run
+place: 2 13
+caption: execute whole file (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_xattrs.run
+place: 3 13
+caption: execute xattrs (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/te
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/execute_zero_length.run
+place: 4 13
+caption: execute zero length (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/executor_file_comparison.run
+place: 5 13
+caption: executor file comparison (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loc
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/executor_file_operations.run
+place: 0 14
+caption: executor file operations (subnet-engine/engine-console/cli/file-sync/crates/engine/src/loc
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/files_from_vanished.run
+place: 1 14
+caption: files from vanished (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_co
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/filters.run
+place: 2 14
+caption: filters (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/fil
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/filters_runtime.run
+place: 3 14
+caption: filters runtime (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/itemize_changes.run
+place: 4 14
+caption: itemize changes (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/link_stat_operand_name.run
+place: 5 14
+caption: link stat operand name (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/list_only.run
+place: 0 15
+caption: list only (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/max_size_filter.run
+place: 1 15
+caption: max size filter (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/mod.run
+place: 2 15
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/options.run
+place: 3 15
+caption: options (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/opt
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/partial_dir.run
+place: 4 15
+caption: partial dir (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/partial_interrupt_literal_gate.run
+place: 5 15
+caption: partial interrupt literal gate (subnet-engine/engine-console/cli/file-sync/crates/engine/s
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/partial_modtime_zero_update.run
+place: 0 16
+caption: partial modtime zero update (subnet-engine/engine-console/cli/file-sync/crates/engine/src/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/partial_transfers.run
+place: 1 16
+caption: partial transfers (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/permission_errors.run
+place: 2 16
+caption: permission errors (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/plan.run
+place: 3 16
+caption: plan (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/plan.r
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/relative.run
+place: 4 16
+caption: relative (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/tests/re
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/timeout_handling.run
+place: 5 16
+caption: timeout handling (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/tests/unreadable_source_directory.run
+place: 0 17
+caption: unreadable source directory (subnet-engine/engine-console/cli/file-sync/crates/engine/src/
+card end
+layout end

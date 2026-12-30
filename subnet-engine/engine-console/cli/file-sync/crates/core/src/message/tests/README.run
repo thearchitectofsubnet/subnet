@@ -15,3 +15,53 @@ part5.run - converted from part5.rs
 part6.run - converted from part6.rs
 part8.run - converted from part8.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-message-tests
+caption: tests
+card start
+target: cli/file-sync/crates/core/src/message/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/mes
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/part1.run
+place: 2 0
+caption: part1 (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/part1.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/part2.run
+place: 3 0
+caption: part2 (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/part2.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/part3.run
+place: 4 0
+caption: part3 (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/part3.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/part4.run
+place: 5 0
+caption: part4 (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/part4.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/part5.run
+place: 0 1
+caption: part5 (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/part5.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/part6.run
+place: 1 1
+caption: part6 (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/part6.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/tests/part8.run
+place: 2 1
+caption: part8 (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/tests/part8.rs)
+card end
+layout end

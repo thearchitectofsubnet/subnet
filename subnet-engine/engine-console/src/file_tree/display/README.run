@@ -22,3 +22,88 @@ permissions.run - converted from permissions.rs
 screen.run - converted from screen.rs
 status_line.run - converted from status_line.rs
 list end
+
+layout start
+name: map-src-file-tree-display
+caption: display
+card start
+target: src/file_tree/display/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/display
+card end
+card start
+target: src/file_tree/display/areas.run
+place: 1 0
+caption: areas (subnet-engine/engine-console/src/file_tree/display/areas.rs)
+card end
+card start
+target: src/file_tree/display/box_view.run
+place: 2 0
+caption: box view (subnet-engine/engine-console/src/file_tree/display/box_view.rs)
+card end
+card start
+target: src/file_tree/display/cell_size.run
+place: 3 0
+caption: cell size (subnet-engine/engine-console/src/file_tree/display/cell_size.rs)
+card end
+card start
+target: src/file_tree/display/col.run
+place: 4 0
+caption: col (subnet-engine/engine-console/src/file_tree/display/col.rs)
+card end
+card start
+target: src/file_tree/display/displayable_tree.run
+place: 5 0
+caption: displayable tree (subnet-engine/engine-console/src/file_tree/display/displayable_tree.rs)
+card end
+card start
+target: src/file_tree/display/flags_display.run
+place: 0 1
+caption: flags display (subnet-engine/engine-console/src/file_tree/display/flags_display.rs)
+card end
+card start
+target: src/file_tree/display/git_status_display.run
+place: 1 1
+caption: git status display (subnet-engine/engine-console/src/file_tree/display/git_status_display.
+card end
+card start
+target: src/file_tree/display/layout_instructions.run
+place: 2 1
+caption: layout instructions (subnet-engine/engine-console/src/file_tree/display/layout_instruction
+card end
+card start
+target: src/file_tree/display/luma.run
+place: 3 1
+caption: luma (subnet-engine/engine-console/src/file_tree/display/luma.rs)
+card end
+card start
+target: src/file_tree/display/matched_string.run
+place: 4 1
+caption: matched string (subnet-engine/engine-console/src/file_tree/display/matched_string.rs)
+card end
+card start
+target: src/file_tree/display/mod.run
+place: 5 1
+caption: mod (subnet-engine/engine-console/src/file_tree/display/mod.rs)
+card end
+card start
+target: src/file_tree/display/num_format.run
+place: 0 2
+caption: num format (subnet-engine/engine-console/src/file_tree/display/num_format.rs)
+card end
+card start
+target: src/file_tree/display/permissions.run
+place: 1 2
+caption: permissions (subnet-engine/engine-console/src/file_tree/display/permissions.rs)
+card end
+card start
+target: src/file_tree/display/screen.run
+place: 2 2
+caption: screen (subnet-engine/engine-console/src/file_tree/display/screen.rs)
+card end
+card start
+target: src/file_tree/display/status_line.run
+place: 3 2
+caption: status line (subnet-engine/engine-console/src/file_tree/display/status_line.rs)
+card end
+layout end

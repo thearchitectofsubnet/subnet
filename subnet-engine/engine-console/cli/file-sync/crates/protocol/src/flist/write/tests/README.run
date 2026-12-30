@@ -18,3 +18,68 @@ protocol_boundaries.run - converted from protocol_boundaries.rs
 symlink.run - converted from symlink.rs
 xattr.run - converted from xattr.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-flist-write-tests
+caption: tests
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/basic.run
+place: 1 0
+caption: basic (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests/ba
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/compression.run
+place: 2 0
+caption: compression (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/te
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/device.run
+place: 3 0
+caption: device (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests/d
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/extended_flags.run
+place: 4 0
+caption: extended flags (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/filename.run
+place: 5 0
+caption: filename (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/hardlink.run
+place: 0 1
+caption: hardlink (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests/mod.
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/names.run
+place: 2 1
+caption: names (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests/na
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/protocol_boundaries.run
+place: 3 1
+caption: protocol boundaries (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/symlink.run
+place: 4 1
+caption: symlink (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/tests/xattr.run
+place: 5 1
+caption: xattr (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/tests/xa
+card end
+layout end

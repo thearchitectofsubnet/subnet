@@ -18,3 +18,68 @@ thread_local_cache.run - converted from thread_local_cache.rs
 thread_slab.run - converted from thread_slab.rs
 throughput.run - converted from throughput.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-buffer-pool
+caption: buffer_pool
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/allocator.run
+place: 1 0
+caption: allocator (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/byte_budget.run
+place: 2 0
+caption: byte budget (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffe
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/global.run
+place: 3 0
+caption: global (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_poo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/guard.run
+place: 4 0
+caption: guard (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/memory_cap.run
+place: 5 0
+caption: memory cap (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/m
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/page_aligned.run
+place: 1 1
+caption: page aligned (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buff
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/pressure.run
+place: 2 1
+caption: pressure (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_p
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/thread_local_cache.run
+place: 3 1
+caption: thread local cache (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_cop
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/thread_slab.run
+place: 4 1
+caption: thread slab (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffe
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/throughput.run
+place: 5 1
+caption: throughput (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer
+card end
+layout end

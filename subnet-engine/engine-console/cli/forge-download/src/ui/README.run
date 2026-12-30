@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 theme.run - converted from theme.rs
 list end
+
+layout start
+name: map-cli-forge-download-src-ui
+caption: ui
+card start
+target: cli/forge-download/src/ui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/src/ui
+card end
+card start
+target: cli/forge-download/src/ui/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/forge-download/src/ui/mod.rs)
+card end
+card start
+target: cli/forge-download/src/ui/theme.run
+place: 2 0
+caption: theme (subnet-engine/engine-console/cli/forge-download/src/ui/theme.rs)
+card end
+layout end

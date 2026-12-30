@@ -30,3 +30,128 @@ uncommitted.run - converted from uncommitted.rs
 user_command.run - converted from user_command.rs
 views.run - converted from views.rs
 list end
+
+layout start
+name: map-src-git-history-view
+caption: view
+card start
+target: src/git/history/view/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/history/view
+card end
+card start
+target: src/git/history/view/actions.run
+place: 1 0
+caption: actions (subnet-engine/engine-console/src/git/history/view/actions.rs)
+card end
+card start
+target: src/git/history/view/blame.run
+place: 2 0
+caption: blame (subnet-engine/engine-console/src/git/history/view/blame.rs)
+card end
+card start
+target: src/git/history/view/branch_detail.run
+place: 3 0
+caption: branch detail (subnet-engine/engine-console/src/git/history/view/branch_detail.rs)
+card end
+card start
+target: src/git/history/view/compare.run
+place: 4 0
+caption: compare (subnet-engine/engine-console/src/git/history/view/compare.rs)
+card end
+card start
+target: src/git/history/view/config.run
+place: 5 0
+caption: config (subnet-engine/engine-console/src/git/history/view/config.rs)
+card end
+card start
+target: src/git/history/view/conflict.run
+place: 0 1
+caption: conflict (subnet-engine/engine-console/src/git/history/view/conflict.rs)
+card end
+card start
+target: src/git/history/view/detail.run
+place: 1 1
+caption: detail (subnet-engine/engine-console/src/git/history/view/detail.rs)
+card end
+card start
+target: src/git/history/view/dialog.run
+place: 2 1
+caption: dialog (subnet-engine/engine-console/src/git/history/view/dialog.rs)
+card end
+card start
+target: src/git/history/view/diff.run
+place: 3 1
+caption: diff (subnet-engine/engine-console/src/git/history/view/diff.rs)
+card end
+card start
+target: src/git/history/view/editor_wrap.run
+place: 4 1
+caption: editor wrap (subnet-engine/engine-console/src/git/history/view/editor_wrap.rs)
+card end
+card start
+target: src/git/history/view/file_history.run
+place: 5 1
+caption: file history (subnet-engine/engine-console/src/git/history/view/file_history.rs)
+card end
+card start
+target: src/git/history/view/graph_preview.run
+place: 0 2
+caption: graph preview (subnet-engine/engine-console/src/git/history/view/graph_preview.rs)
+card end
+card start
+target: src/git/history/view/help.run
+place: 1 2
+caption: help (subnet-engine/engine-console/src/git/history/view/help.rs)
+card end
+card start
+target: src/git/history/view/issue.run
+place: 2 2
+caption: issue (subnet-engine/engine-console/src/git/history/view/issue.rs)
+card end
+card start
+target: src/git/history/view/list.run
+place: 3 2
+caption: list (subnet-engine/engine-console/src/git/history/view/list.rs)
+card end
+card start
+target: src/git/history/view/pr.run
+place: 4 2
+caption: pr (subnet-engine/engine-console/src/git/history/view/pr.rs)
+card end
+card start
+target: src/git/history/view/rebase.run
+place: 5 2
+caption: rebase (subnet-engine/engine-console/src/git/history/view/rebase.rs)
+card end
+card start
+target: src/git/history/view/refs.run
+place: 0 3
+caption: refs (subnet-engine/engine-console/src/git/history/view/refs.rs)
+card end
+card start
+target: src/git/history/view/tag_detail.run
+place: 1 3
+caption: tag detail (subnet-engine/engine-console/src/git/history/view/tag_detail.rs)
+card end
+card start
+target: src/git/history/view/terminal.run
+place: 2 3
+caption: terminal (subnet-engine/engine-console/src/git/history/view/terminal.rs)
+card end
+card start
+target: src/git/history/view/uncommitted.run
+place: 3 3
+caption: uncommitted (subnet-engine/engine-console/src/git/history/view/uncommitted.rs)
+card end
+card start
+target: src/git/history/view/user_command.run
+place: 4 3
+caption: user command (subnet-engine/engine-console/src/git/history/view/user_command.rs)
+card end
+card start
+target: src/git/history/view/views.run
+place: 5 3
+caption: views (subnet-engine/engine-console/src/git/history/view/views.rs)
+card end
+layout end

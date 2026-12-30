@@ -211,3 +211,1033 @@ write_batch_recorded_basis.run - existing .run page
 xattr_roundtrip_local.run - existing .run page
 xfer_dirs_directory_operand.run - existing .run page
 list end
+
+layout start
+name: map-cli-file-sync-tests
+caption: tests
+card start
+target: cli/file-sync/tests/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tests
+card end
+card start
+target: cli/file-sync/tests/acl_roundtrip_local.run
+place: 1 0
+caption: acl roundtrip local (subnet-engine/engine-console/cli/file-sync/tests/acl_roundtrip_local.
+card end
+card start
+target: cli/file-sync/tests/acl_windows_to_linux_roundtrip.run
+place: 2 0
+caption: acl windows to linux roundtrip (subnet-engine/engine-console/cli/file-sync/tests/acl_windo
+card end
+card start
+target: cli/file-sync/tests/acl_xattr_roundtrip_linux.run
+place: 3 0
+caption: acl xattr roundtrip linux (subnet-engine/engine-console/cli/file-sync/tests/acl_xattr_roun
+card end
+card start
+target: cli/file-sync/tests/acl_xattr_roundtrip_macos.run
+place: 4 0
+caption: acl xattr roundtrip macos (subnet-engine/engine-console/cli/file-sync/tests/acl_xattr_roun
+card end
+card start
+target: cli/file-sync/tests/alt_dest_existing_destination.run
+place: 5 0
+caption: alt dest existing destination (subnet-engine/engine-console/cli/file-sync/tests/alt_dest_e
+card end
+card start
+target: cli/file-sync/tests/append_implies_inplace.run
+place: 0 1
+caption: append implies inplace (subnet-engine/engine-console/cli/file-sync/tests/append_implies_in
+card end
+card start
+target: cli/file-sync/tests/basis_nonregular_dest_no_hang.run
+place: 1 1
+caption: basis nonregular dest no hang (subnet-engine/engine-console/cli/file-sync/tests/basis_nonr
+card end
+card start
+target: cli/file-sync/tests/batch_files_created_with_upstream_modes.run
+place: 2 1
+caption: batch files created with upstream modes (subnet-engine/engine-console/cli/file-sync/tests/
+card end
+card start
+target: cli/file-sync/tests/batch_hardlink_replay_regression.run
+place: 3 1
+caption: batch hardlink replay regression (subnet-engine/engine-console/cli/file-sync/tests/batch_h
+card end
+card start
+target: cli/file-sync/tests/batch_interop_test.run
+place: 4 1
+caption: batch interop test (subnet-engine/engine-console/cli/file-sync/tests/batch_interop_test.sh
+card end
+card start
+target: cli/file-sync/tests/batch_local_write_flag_roundtrip.run
+place: 5 1
+caption: batch local write flag roundtrip (subnet-engine/engine-console/cli/file-sync/tests/batch_l
+card end
+card start
+target: cli/file-sync/tests/batch_only_write_no_dest_dir.run
+place: 0 2
+caption: batch only write no dest dir (subnet-engine/engine-console/cli/file-sync/tests/batch_only_
+card end
+card start
+target: cli/file-sync/tests/batch_replay_upstream_parity.run
+place: 1 2
+caption: batch replay upstream parity (subnet-engine/engine-console/cli/file-sync/tests/batch_repla
+card end
+card start
+target: cli/file-sync/tests/batch_upstream_oracle.run
+place: 2 2
+caption: batch upstream oracle (subnet-engine/engine-console/cli/file-sync/tests/batch_upstream_ora
+card end
+card start
+target: cli/file-sync/tests/block_size_suffix_grammar.run
+place: 3 2
+caption: block size suffix grammar (subnet-engine/engine-console/cli/file-sync/tests/block_size_suf
+card end
+card start
+target: cli/file-sync/tests/block_size_wire.run
+place: 4 2
+caption: block size wire (subnet-engine/engine-console/cli/file-sync/tests/block_size_wire.rs)
+card end
+card start
+target: cli/file-sync/tests/bracketed_ipv6_operands.run
+place: 5 2
+caption: bracketed ipv6 operands (subnet-engine/engine-console/cli/file-sync/tests/bracketed_ipv6_o
+card end
+card start
+target: cli/file-sync/tests/checksum_choice_none_refused.run
+place: 0 3
+caption: checksum choice none refused (subnet-engine/engine-console/cli/file-sync/tests/checksum_ch
+card end
+card start
+target: cli/file-sync/tests/cli_binaries.run
+place: 1 3
+caption: cli binaries (subnet-engine/engine-console/cli/file-sync/tests/cli_binaries.rs)
+card end
+card start
+target: cli/file-sync/tests/cli_open_noatime.run
+place: 2 3
+caption: cli open noatime (subnet-engine/engine-console/cli/file-sync/tests/cli_open_noatime.rs)
+card end
+card start
+target: cli/file-sync/tests/client_daemon_auth_negotiation_aborts.run
+place: 3 3
+caption: client daemon auth negotiation aborts (subnet-engine/engine-console/cli/file-sync/tests/cl
+card end
+card start
+target: cli/file-sync/tests/client_empty_flist_skips_recv_loop.run
+place: 4 3
+caption: client empty flist skips recv loop (subnet-engine/engine-console/cli/file-sync/tests/clien
+card end
+card start
+target: cli/file-sync/tests/client_receiver_itemize_records.run
+place: 5 3
+caption: client receiver itemize records (subnet-engine/engine-console/cli/file-sync/tests/client_r
+card end
+card start
+target: cli/file-sync/tests/commit_backup_failure_is_fatal.run
+place: 0 4
+caption: commit backup failure is fatal (subnet-engine/engine-console/cli/file-sync/tests/commit_ba
+card end
+card start
+target: cli/file-sync/tests/compress_interop_test.run
+place: 1 4
+caption: compress interop test (subnet-engine/engine-console/cli/file-sync/tests/compress_interop_t
+card end
+card start
+target: cli/file-sync/tests/copy_links_dangling_referent.run
+place: 2 4
+caption: copy links dangling referent (subnet-engine/engine-console/cli/file-sync/tests/copy_links_
+card end
+card start
+target: cli/file-sync/tests/copy_links_symlink_loop_diagnostics.run
+place: 3 4
+caption: copy links symlink loop diagnostics (subnet-engine/engine-console/cli/file-sync/tests/copy
+card end
+card start
+target: cli/file-sync/tests/create_failure_upstream_text.run
+place: 4 4
+caption: create failure upstream text (subnet-engine/engine-console/cli/file-sync/tests/create_fail
+card end
+card start
+target: cli/file-sync/tests/daemon_anchored_module_exclude.run
+place: 5 4
+caption: daemon anchored module exclude (subnet-engine/engine-console/cli/file-sync/tests/daemon_an
+card end
+card start
+target: cli/file-sync/tests/daemon_auth_username_wire.run
+place: 0 5
+caption: daemon auth username wire (subnet-engine/engine-console/cli/file-sync/tests/daemon_auth_us
+card end
+card start
+target: cli/file-sync/tests/daemon_chroot_identity_resolution.run
+place: 1 5
+caption: daemon chroot identity resolution (subnet-engine/engine-console/cli/file-sync/tests/daemon
+card end
+card start
+target: cli/file-sync/tests/daemon_client_filter_merge_does_not_read_hidden_file.run
+place: 2 5
+caption: daemon client filter merge does not read hidden file (subnet-engine/engine-console/cli/fil
+card end
+card start
+target: cli/file-sync/tests/daemon_concurrent_module_confinement.run
+place: 3 5
+caption: daemon concurrent module confinement (subnet-engine/engine-console/cli/file-sync/tests/dae
+card end
+card start
+target: cli/file-sync/tests/daemon_dest_root_symlinked_tail.run
+place: 4 5
+caption: daemon dest root symlinked tail (subnet-engine/engine-console/cli/file-sync/tests/daemon_d
+card end
+card start
+target: cli/file-sync/tests/daemon_empty_digest_list_refused.run
+place: 5 5
+caption: daemon empty digest list refused (subnet-engine/engine-console/cli/file-sync/tests/daemon_
+card end
+card start
+target: cli/file-sync/tests/daemon_filter_file_whitespace_is_pattern_text.run
+place: 0 6
+caption: daemon filter file whitespace is pattern text (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/tests/daemon_honours_forwarded_remove_source_files.run
+place: 1 6
+caption: daemon honours forwarded remove source files (subnet-engine/engine-console/cli/file-sync/t
+card end
+card start
+target: cli/file-sync/tests/daemon_hosts_allow_sentinel.run
+place: 2 6
+caption: daemon hosts allow sentinel (subnet-engine/engine-console/cli/file-sync/tests/daemon_hosts
+card end
+card start
+target: cli/file-sync/tests/daemon_inetd_peer_address_acl.run
+place: 3 6
+caption: daemon inetd peer address acl (subnet-engine/engine-console/cli/file-sync/tests/daemon_ine
+card end
+card start
+target: cli/file-sync/tests/daemon_inetd_proxy_protocol_gate.run
+place: 4 6
+caption: daemon inetd proxy protocol gate (subnet-engine/engine-console/cli/file-sync/tests/daemon_
+card end
+card start
+target: cli/file-sync/tests/daemon_log_file_escaping.run
+place: 5 6
+caption: daemon log file escaping (subnet-engine/engine-console/cli/file-sync/tests/daemon_log_file
+card end
+card start
+target: cli/file-sync/tests/daemon_log_host_rendering.run
+place: 0 7
+caption: daemon log host rendering (subnet-engine/engine-console/cli/file-sync/tests/daemon_log_hos
+card end
+card start
+target: cli/file-sync/tests/daemon_m_forwarded_filters.run
+place: 1 7
+caption: daemon m forwarded filters (subnet-engine/engine-console/cli/file-sync/tests/daemon_m_forw
+card end
+card start
+target: cli/file-sync/tests/daemon_module_filters.run
+place: 2 7
+caption: daemon module filters (subnet-engine/engine-console/cli/file-sync/tests/daemon_module_filt
+card end
+card start
+target: cli/file-sync/tests/daemon_module_under_private_parent.run
+place: 3 7
+caption: daemon module under private parent (subnet-engine/engine-console/cli/file-sync/tests/daemo
+card end
+card start
+target: cli/file-sync/tests/daemon_name_converter_unknown_answer.run
+place: 4 7
+caption: daemon name converter unknown answer (subnet-engine/engine-console/cli/file-sync/tests/dae
+card end
+card start
+target: cli/file-sync/tests/daemon_negative_max_verbosity.run
+place: 5 7
+caption: daemon negative max verbosity (subnet-engine/engine-console/cli/file-sync/tests/daemon_neg
+card end
+card start
+target: cli/file-sync/tests/daemon_operand_metacharacters.run
+place: 0 8
+caption: daemon operand metacharacters (subnet-engine/engine-console/cli/file-sync/tests/daemon_ope
+card end
+card start
+target: cli/file-sync/tests/daemon_operator_path_symlinks.run
+place: 1 8
+caption: daemon operator path symlinks (subnet-engine/engine-console/cli/file-sync/tests/daemon_ope
+card end
+card start
+target: cli/file-sync/tests/daemon_sender_per_file_error_no_hang.run
+place: 2 8
+caption: daemon sender per file error no hang (subnet-engine/engine-console/cli/file-sync/tests/dae
+card end
+card start
+target: cli/file-sync/tests/daemon_served_module_root_operator_paths.run
+place: 3 8
+caption: daemon served module root operator paths (subnet-engine/engine-console/cli/file-sync/tests
+card end
+card start
+target: cli/file-sync/tests/daemon_session_error_keeps_listener.run
+place: 4 8
+caption: daemon session error keeps listener (subnet-engine/engine-console/cli/file-sync/tests/daem
+card end
+card start
+target: cli/file-sync/tests/daemon_session_exit_status.run
+place: 5 8
+caption: daemon session exit status (subnet-engine/engine-console/cli/file-sync/tests/daemon_sessio
+card end
+card start
+target: cli/file-sync/tests/daemon_stdio_peer_address_acl.run
+place: 0 9
+caption: daemon stdio peer address acl (subnet-engine/engine-console/cli/file-sync/tests/daemon_std
+card end
+card start
+target: cli/file-sync/tests/daemon_transfer_logging_per_file.run
+place: 1 9
+caption: daemon transfer logging per file (subnet-engine/engine-console/cli/file-sync/tests/daemon_
+card end
+card start
+target: cli/file-sync/tests/debug_deltasum_live.run
+place: 2 9
+caption: debug deltasum live (subnet-engine/engine-console/cli/file-sync/tests/debug_deltasum_live.
+card end
+card start
+target: cli/file-sync/tests/delay_updates_backup_failure.run
+place: 3 9
+caption: delay updates backup failure (subnet-engine/engine-console/cli/file-sync/tests/delay_updat
+card end
+card start
+target: cli/file-sync/tests/delete_during_stream_error_1895.run
+place: 4 9
+caption: delete during stream error 1895 (subnet-engine/engine-console/cli/file-sync/tests/delete_d
+card end
+card start
+target: cli/file-sync/tests/delete_event_order_after.run
+place: 5 9
+caption: delete event order after (subnet-engine/engine-console/cli/file-sync/tests/delete_event_or
+card end
+card start
+target: cli/file-sync/tests/delete_event_order_before.run
+place: 0 10
+caption: delete event order before (subnet-engine/engine-console/cli/file-sync/tests/delete_event_o
+card end
+card start
+target: cli/file-sync/tests/delete_event_order_delay.run
+place: 1 10
+caption: delete event order delay (subnet-engine/engine-console/cli/file-sync/tests/delete_event_or
+card end
+card start
+target: cli/file-sync/tests/delete_event_order_during.run
+place: 2 10
+caption: delete event order during (subnet-engine/engine-console/cli/file-sync/tests/delete_event_o
+card end
+card start
+target: cli/file-sync/tests/delete_event_order_excluded.run
+place: 3 10
+caption: delete event order excluded (subnet-engine/engine-console/cli/file-sync/tests/delete_event
+card end
+card start
+target: cli/file-sync/tests/delete_failure_reporting.run
+place: 4 10
+caption: delete failure reporting (subnet-engine/engine-console/cli/file-sync/tests/delete_failure_
+card end
+card start
+target: cli/file-sync/tests/delete_io_error_gate_timing.run
+place: 5 10
+caption: delete io error gate timing (subnet-engine/engine-console/cli/file-sync/tests/delete_io_er
+card end
+card start
+target: cli/file-sync/tests/delete_listing_failure.run
+place: 0 11
+caption: delete listing failure (subnet-engine/engine-console/cli/file-sync/tests/delete_listing_fa
+card end
+card start
+target: cli/file-sync/tests/delete_missing_args_keeps_populated_dir.run
+place: 1 11
+caption: delete missing args keeps populated dir (subnet-engine/engine-console/cli/file-sync/tests/
+card end
+card start
+target: cli/file-sync/tests/dest_root_attrs_applied.run
+place: 2 11
+caption: dest root attrs applied (subnet-engine/engine-console/cli/file-sync/tests/dest_root_attrs_
+card end
+card start
+target: cli/file-sync/tests/destination_root_owner_walk.run
+place: 3 11
+caption: destination root owner walk (subnet-engine/engine-console/cli/file-sync/tests/destination_
+card end
+card start
+target: cli/file-sync/tests/dir_merge_self_reference_terminates.run
+place: 4 11
+caption: dir merge self reference terminates (subnet-engine/engine-console/cli/file-sync/tests/dir_
+card end
+card start
+target: cli/file-sync/tests/dir_merge_xattr_rule_is_not_a_path_rule.run
+place: 5 11
+caption: dir merge xattr rule is not a path rule (subnet-engine/engine-console/cli/file-sync/tests/
+card end
+card start
+target: cli/file-sync/tests/directory_obstacle_removal.run
+place: 0 12
+caption: directory obstacle removal (subnet-engine/engine-console/cli/file-sync/tests/directory_obs
+card end
+card start
+target: cli/file-sync/tests/directory_replaces_non_directory.run
+place: 1 12
+caption: directory replaces non directory (subnet-engine/engine-console/cli/file-sync/tests/directo
+card end
+card start
+target: cli/file-sync/tests/dotdir_symlink_operand.run
+place: 2 12
+caption: dotdir symlink operand (subnet-engine/engine-console/cli/file-sync/tests/dotdir_symlink_op
+card end
+card start
+target: cli/file-sync/tests/drop_devices.run
+place: 3 12
+caption: drop devices (subnet-engine/engine-console/cli/file-sync/tests/drop_devices.rs)
+card end
+card start
+target: cli/file-sync/tests/dry_run_itemize_stats_remote.run
+place: 4 12
+caption: dry run itemize stats remote (subnet-engine/engine-console/cli/file-sync/tests/dry_run_ite
+card end
+card start
+target: cli/file-sync/tests/dry_run_local_stats_literal.run
+place: 5 12
+caption: dry run local stats literal (subnet-engine/engine-console/cli/file-sync/tests/dry_run_loca
+card end
+card start
+target: cli/file-sync/tests/empty_size_value_parity.run
+place: 0 13
+caption: empty size value parity (subnet-engine/engine-console/cli/file-sync/tests/empty_size_value
+card end
+card start
+target: cli/file-sync/tests/existing_skips_missing_hard_links.run
+place: 1 13
+caption: existing skips missing hard links (subnet-engine/engine-console/cli/file-sync/tests/existi
+card end
+card start
+target: cli/file-sync/tests/exit_codes.run
+place: 2 13
+caption: exit codes (subnet-engine/engine-console/cli/file-sync/tests/exit_codes.rs)
+card end
+card start
+target: cli/file-sync/tests/fake_super_receiver_acl_stash.run
+place: 3 13
+caption: fake super receiver acl stash (subnet-engine/engine-console/cli/file-sync/tests/fake_super
+card end
+card start
+target: cli/file-sync/tests/filter2_local_filters_oracle.run
+place: 4 13
+caption: filter2 local filters oracle (subnet-engine/engine-console/cli/file-sync/tests/filter2_loc
+card end
+card start
+target: cli/file-sync/tests/filter_dir_merge_exclude_self.run
+place: 5 13
+caption: filter dir merge exclude self (subnet-engine/engine-console/cli/file-sync/tests/filter_dir
+card end
+card start
+target: cli/file-sync/tests/filter_edge_cases_test.run
+place: 0 14
+caption: filter edge cases test (subnet-engine/engine-console/cli/file-sync/tests/filter_edge_cases
+card end
+card start
+target: cli/file-sync/tests/filter_file_open_failure_parity.run
+place: 1 14
+caption: filter file open failure parity (subnet-engine/engine-console/cli/file-sync/tests/filter_f
+card end
+card start
+target: cli/file-sync/tests/filter_file_record_ends_at_a_carriage_return.run
+place: 2 14
+caption: filter file record ends at a carriage return (subnet-engine/engine-console/cli/file-sync/t
+card end
+card start
+target: cli/file-sync/tests/filter_interop_test.run
+place: 3 14
+caption: filter interop test (subnet-engine/engine-console/cli/file-sync/tests/filter_interop_test.
+card end
+card start
+target: cli/file-sync/tests/filter_nested_rsync_filter_stress.run
+place: 4 14
+caption: filter nested rsync filter stress (subnet-engine/engine-console/cli/file-sync/tests/filter
+card end
+card start
+target: cli/file-sync/tests/filter_rule_whitespace_is_pattern_text.run
+place: 5 14
+caption: filter rule whitespace is pattern text (subnet-engine/engine-console/cli/file-sync/tests/f
+card end
+card start
+target: cli/file-sync/tests/flist_banner_before_names.run
+place: 0 15
+caption: flist banner before names (subnet-engine/engine-console/cli/file-sync/tests/flist_banner_b
+card end
+card start
+target: cli/file-sync/tests/hard_links_need_a_verified_member.run
+place: 1 15
+caption: hard links need a verified member (subnet-engine/engine-console/cli/file-sync/tests/hard_l
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_acl_names_once.run
+place: 2 15
+caption: inc recurse acl names once (subnet-engine/engine-console/cli/file-sync/tests/inc_recurse_a
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_interop_test.run
+place: 3 15
+caption: inc recurse interop test (subnet-engine/engine-console/cli/file-sync/tests/inc_recurse_int
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_multi_segment_push_isi_d.run
+place: 4 15
+caption: inc recurse multi segment push isi d (subnet-engine/engine-console/cli/file-sync/tests/inc
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_receiver_acls.run
+place: 5 15
+caption: inc recurse receiver acls (subnet-engine/engine-console/cli/file-sync/tests/inc_recurse_re
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_sender_flist_io_error_isi_f.run
+place: 0 16
+caption: inc recurse sender flist io error isi f (subnet-engine/engine-console/cli/file-sync/tests/
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_sender_fuzz_1863.run
+place: 1 16
+caption: inc recurse sender fuzz 1863 (subnet-engine/engine-console/cli/file-sync/tests/inc_recurse
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_sender_wire_parity_isi_e.run
+place: 2 16
+caption: inc recurse sender wire parity isi e (subnet-engine/engine-console/cli/file-sync/tests/inc
+card end
+card start
+target: cli/file-sync/tests/inc_recurse_single_segment_push_isi_c.run
+place: 3 16
+caption: inc recurse single segment push isi c (subnet-engine/engine-console/cli/file-sync/tests/in
+card end
+card start
+target: cli/file-sync/tests/integration_basic.run
+place: 4 16
+caption: integration basic (subnet-engine/engine-console/cli/file-sync/tests/integration_basic.rs)
+card end
+card start
+target: cli/file-sync/tests/integration_checksum.run
+place: 5 16
+caption: integration checksum (subnet-engine/engine-console/cli/file-sync/tests/integration_checksu
+card end
+card start
+target: cli/file-sync/tests/integration_daemon.run
+place: 0 17
+caption: integration daemon (subnet-engine/engine-console/cli/file-sync/tests/integration_daemon.rs
+card end
+card start
+target: cli/file-sync/tests/integration_daemon_filter_directives.run
+place: 1 17
+caption: integration daemon filter directives (subnet-engine/engine-console/cli/file-sync/tests/int
+card end
+card start
+target: cli/file-sync/tests/integration_daemon_max_connections_cap.run
+place: 2 17
+caption: integration daemon max connections cap (subnet-engine/engine-console/cli/file-sync/tests/i
+card end
+card start
+target: cli/file-sync/tests/integration_daemon_server.run
+place: 3 17
+caption: integration daemon server (subnet-engine/engine-console/cli/file-sync/tests/integration_da
+card end
+card start
+target: cli/file-sync/tests/integration_delete_backup.run
+place: 4 17
+caption: integration delete backup (subnet-engine/engine-console/cli/file-sync/tests/integration_de
+card end
+card start
+target: cli/file-sync/tests/integration_filters.run
+place: 5 17
+caption: integration filters (subnet-engine/engine-console/cli/file-sync/tests/integration_filters.
+card end
+card start
+target: cli/file-sync/tests/integration_helpers.run
+place: 0 18
+caption: integration helpers (subnet-engine/engine-console/cli/file-sync/tests/integration_helpers.
+card end
+card start
+target: cli/file-sync/tests/integration_links.run
+place: 1 18
+caption: integration links (subnet-engine/engine-console/cli/file-sync/tests/integration_links.rs)
+card end
+card start
+target: cli/file-sync/tests/integration_preallocate.run
+place: 2 18
+caption: integration preallocate (subnet-engine/engine-console/cli/file-sync/tests/integration_prea
+card end
+card start
+target: cli/file-sync/tests/integration_protocol_versions.run
+place: 3 18
+caption: integration protocol versions (subnet-engine/engine-console/cli/file-sync/tests/integratio
+card end
+card start
+target: cli/file-sync/tests/integration_rsync_protocol.run
+place: 4 18
+caption: integration rsync protocol (subnet-engine/engine-console/cli/file-sync/tests/integration_r
+card end
+card start
+target: cli/file-sync/tests/integration_server_delta.run
+place: 5 18
+caption: integration server delta (subnet-engine/engine-console/cli/file-sync/tests/integration_ser
+card end
+card start
+target: cli/file-sync/tests/integration_sparse.run
+place: 0 19
+caption: integration sparse (subnet-engine/engine-console/cli/file-sync/tests/integration_sparse.rs
+card end
+card start
+target: cli/file-sync/tests/iouring_unprivileged_fallback.run
+place: 1 19
+caption: iouring unprivileged fallback (subnet-engine/engine-console/cli/file-sync/tests/iouring_un
+card end
+card start
+target: cli/file-sync/tests/itemize_hardlink_leader_remote.run
+place: 2 19
+caption: itemize hardlink leader remote (subnet-engine/engine-console/cli/file-sync/tests/itemize_h
+card end
+card start
+target: cli/file-sync/tests/jemalloc_decay_tuning.run
+place: 3 19
+caption: jemalloc decay tuning (subnet-engine/engine-console/cli/file-sync/tests/jemalloc_decay_tun
+card end
+card start
+target: cli/file-sync/tests/link_stat_names_the_absolute_path.run
+place: 4 19
+caption: link stat names the absolute path (subnet-engine/engine-console/cli/file-sync/tests/link_s
+card end
+card start
+target: cli/file-sync/tests/list_only_top_level_oracle.run
+place: 5 19
+caption: list only top level oracle (subnet-engine/engine-console/cli/file-sync/tests/list_only_top
+card end
+card start
+target: cli/file-sync/tests/live_interop_fuzz_1196.run
+place: 0 20
+caption: live interop fuzz 1196 (subnet-engine/engine-console/cli/file-sync/tests/live_interop_fuzz
+card end
+card start
+target: cli/file-sync/tests/local_attrs_parity.run
+place: 1 20
+caption: local attrs parity (subnet-engine/engine-console/cli/file-sync/tests/local_attrs_parity.rs
+card end
+card start
+target: cli/file-sync/tests/local_copy_delete_busy_mount.run
+place: 2 20
+caption: local copy delete busy mount (subnet-engine/engine-console/cli/file-sync/tests/local_copy_
+card end
+card start
+target: cli/file-sync/tests/local_copy_exit_fidelity.run
+place: 3 20
+caption: local copy exit fidelity (subnet-engine/engine-console/cli/file-sync/tests/local_copy_exit
+card end
+card start
+target: cli/file-sync/tests/local_copy_operator_dest_symlink.run
+place: 4 20
+caption: local copy operator dest symlink (subnet-engine/engine-console/cli/file-sync/tests/local_c
+card end
+card start
+target: cli/file-sync/tests/local_copy_skip_and_fake_super_parity.run
+place: 5 20
+caption: local copy skip and fake super parity (subnet-engine/engine-console/cli/file-sync/tests/lo
+card end
+card start
+target: cli/file-sync/tests/local_copy_source_fstat_per_file.run
+place: 0 21
+caption: local copy source fstat per file (subnet-engine/engine-console/cli/file-sync/tests/local_c
+card end
+card start
+target: cli/file-sync/tests/local_copy_unreadable_source_reporting.run
+place: 1 21
+caption: local copy unreadable source reporting (subnet-engine/engine-console/cli/file-sync/tests/l
+card end
+card start
+target: cli/file-sync/tests/local_directory_obstacle_removal.run
+place: 2 21
+caption: local directory obstacle removal (subnet-engine/engine-console/cli/file-sync/tests/local_d
+card end
+card start
+target: cli/file-sync/tests/local_operand_notice_order.run
+place: 3 21
+caption: local operand notice order (subnet-engine/engine-console/cli/file-sync/tests/local_operand
+card end
+card start
+target: cli/file-sync/tests/local_progress_missing_operand.run
+place: 4 21
+caption: local progress missing operand (subnet-engine/engine-console/cli/file-sync/tests/local_pro
+card end
+card start
+target: cli/file-sync/tests/local_progress_output_order.run
+place: 5 21
+caption: local progress output order (subnet-engine/engine-console/cli/file-sync/tests/local_progre
+card end
+card start
+target: cli/file-sync/tests/local_remote_option_sides.run
+place: 0 22
+caption: local remote option sides (subnet-engine/engine-console/cli/file-sync/tests/local_remote_o
+card end
+card start
+target: cli/file-sync/tests/local_wire_totals_oracle.run
+place: 1 22
+caption: local wire totals oracle (subnet-engine/engine-console/cli/file-sync/tests/local_wire_tota
+card end
+card start
+target: cli/file-sync/tests/local_write_devices_device_destination.run
+place: 2 22
+caption: local write devices device destination (subnet-engine/engine-console/cli/file-sync/tests/l
+card end
+card start
+target: cli/file-sync/tests/local_write_failure_oracle.run
+place: 3 22
+caption: local write failure oracle (subnet-engine/engine-console/cli/file-sync/tests/local_write_f
+card end
+card start
+target: cli/file-sync/tests/local_xattr_read_failure.run
+place: 4 22
+caption: local xattr read failure (subnet-engine/engine-console/cli/file-sync/tests/local_xattr_rea
+card end
+card start
+target: cli/file-sync/tests/log_file_created_with_upstream_mode.run
+place: 5 22
+caption: log file created with upstream mode (subnet-engine/engine-console/cli/file-sync/tests/log_
+card end
+card start
+target: cli/file-sync/tests/make_room_max_delete.run
+place: 0 23
+caption: make room max delete (subnet-engine/engine-console/cli/file-sync/tests/make_room_max_delet
+card end
+card start
+target: cli/file-sync/tests/max_delete_server_exit_code.run
+place: 1 23
+caption: max delete server exit code (subnet-engine/engine-console/cli/file-sync/tests/max_delete_s
+card end
+card start
+target: cli/file-sync/tests/merge_directive_filename_whitespace.run
+place: 2 23
+caption: merge directive filename whitespace (subnet-engine/engine-console/cli/file-sync/tests/merg
+card end
+card start
+target: cli/file-sync/tests/missing_source_arg_exits_partial.run
+place: 3 23
+caption: missing source arg exits partial (subnet-engine/engine-console/cli/file-sync/tests/missing
+card end
+card start
+target: cli/file-sync/tests/msg_deleted_gate.run
+place: 4 23
+caption: msg deleted gate (subnet-engine/engine-console/cli/file-sync/tests/msg_deleted_gate.rs)
+card end
+card start
+target: cli/file-sync/tests/nested_socket_skipped.run
+place: 5 23
+caption: nested socket skipped (subnet-engine/engine-console/cli/file-sync/tests/nested_socket_skip
+card end
+card start
+target: cli/file-sync/tests/new_special_file_itemize_flags.run
+place: 0 24
+caption: new special file itemize flags (subnet-engine/engine-console/cli/file-sync/tests/new_speci
+card end
+card start
+target: cli/file-sync/tests/nonutf8_network_receiver.run
+place: 1 24
+caption: nonutf8 network receiver (subnet-engine/engine-console/cli/file-sync/tests/nonutf8_network
+card end
+card start
+target: cli/file-sync/tests/only_write_batch_itemize_records.run
+place: 2 24
+caption: only write batch itemize records (subnet-engine/engine-console/cli/file-sync/tests/only_wr
+card end
+card start
+target: cli/file-sync/tests/only_write_batch_remote_pull.run
+place: 3 24
+caption: only write batch remote pull (subnet-engine/engine-console/cli/file-sync/tests/only_write_
+card end
+card start
+target: cli/file-sync/tests/only_write_batch_remote_push.run
+place: 4 24
+caption: only write batch remote push (subnet-engine/engine-console/cli/file-sync/tests/only_write_
+card end
+card start
+target: cli/file-sync/tests/os_error_text_gate.run
+place: 5 24
+caption: os error text gate (subnet-engine/engine-console/cli/file-sync/tests/os_error_text_gate.rs
+card end
+card start
+target: cli/file-sync/tests/out_format_attribute_only.run
+place: 0 25
+caption: out format attribute only (subnet-engine/engine-console/cli/file-sync/tests/out_format_att
+card end
+card start
+target: cli/file-sync/tests/out_format_transfer_bytes.run
+place: 1 25
+caption: out format transfer bytes (subnet-engine/engine-console/cli/file-sync/tests/out_format_tra
+card end
+card start
+target: cli/file-sync/tests/parallel_threshold_trip.run
+place: 2 25
+caption: parallel threshold trip (subnet-engine/engine-console/cli/file-sync/tests/parallel_thresho
+card end
+card start
+target: cli/file-sync/tests/partial_dir_create_failure_discards.run
+place: 3 25
+caption: partial dir create failure discards (subnet-engine/engine-console/cli/file-sync/tests/part
+card end
+card start
+target: cli/file-sync/tests/performance_regression.run
+place: 4 25
+caption: performance regression (subnet-engine/engine-console/cli/file-sync/tests/performance_regre
+card end
+card start
+target: cli/file-sync/tests/perishable_filter_too_modern_gate.run
+place: 5 25
+caption: perishable filter too modern gate (subnet-engine/engine-console/cli/file-sync/tests/perish
+card end
+card start
+target: cli/file-sync/tests/pull_partial_dir_inplace_sender.run
+place: 0 26
+caption: pull partial dir inplace sender (subnet-engine/engine-console/cli/file-sync/tests/pull_par
+card end
+card start
+target: cli/file-sync/tests/push_skips_unreadable_source.run
+place: 1 26
+caption: push skips unreadable source (subnet-engine/engine-console/cli/file-sync/tests/push_skips_
+card end
+card start
+target: cli/file-sync/tests/quiet_suppresses_daemon_finfo.run
+place: 2 26
+caption: quiet suppresses daemon finfo (subnet-engine/engine-console/cli/file-sync/tests/quiet_supp
+card end
+card start
+target: cli/file-sync/tests/read_batch_protocol_ceiling.run
+place: 3 26
+caption: read batch protocol ceiling (subnet-engine/engine-console/cli/file-sync/tests/read_batch_p
+card end
+card start
+target: cli/file-sync/tests/read_batch_recorded_basis.run
+place: 4 26
+caption: read batch recorded basis (subnet-engine/engine-console/cli/file-sync/tests/read_batch_rec
+card end
+card start
+target: cli/file-sync/tests/read_batch_skips_unwanted_updates.run
+place: 5 26
+caption: read batch skips unwanted updates (subnet-engine/engine-console/cli/file-sync/tests/read_b
+card end
+card start
+target: cli/file-sync/tests/readonly_inplace_recovery.run
+place: 0 27
+caption: readonly inplace recovery (subnet-engine/engine-console/cli/file-sync/tests/readonly_inpla
+card end
+card start
+target: cli/file-sync/tests/receiver_candidate_chunks.run
+place: 1 27
+caption: receiver candidate chunks (subnet-engine/engine-console/cli/file-sync/tests/receiver_candi
+card end
+card start
+target: cli/file-sync/tests/receiver_generator_rsyserr.run
+place: 2 27
+caption: receiver generator rsyserr (subnet-engine/engine-console/cli/file-sync/tests/receiver_gene
+card end
+card start
+target: cli/file-sync/tests/receiver_open_failures_exit_23.run
+place: 3 27
+caption: receiver open failures exit 23 (subnet-engine/engine-console/cli/file-sync/tests/receiver_
+card end
+card start
+target: cli/file-sync/tests/receiver_skipping_non_regular_notice.run
+place: 4 27
+caption: receiver skipping non regular notice (subnet-engine/engine-console/cli/file-sync/tests/rec
+card end
+card start
+target: cli/file-sync/tests/receiving_server_role_before_fork.run
+place: 5 27
+caption: receiving server role before fork (subnet-engine/engine-console/cli/file-sync/tests/receiv
+card end
+card start
+target: cli/file-sync/tests/relative_implied_parents_dry_wet_parity.run
+place: 0 28
+caption: relative implied parents dry wet parity (subnet-engine/engine-console/cli/file-sync/tests/
+card end
+card start
+target: cli/file-sync/tests/remove_source_files_failure_exit_23.run
+place: 1 28
+caption: remove source files failure exit 23 (subnet-engine/engine-console/cli/file-sync/tests/remo
+card end
+card start
+target: cli/file-sync/tests/rsh_peer_eof_whine.run
+place: 2 28
+caption: rsh peer eof whine (subnet-engine/engine-console/cli/file-sync/tests/rsh_peer_eof_whine.rs
+card end
+card start
+target: cli/file-sync/tests/rsh_server_alt_dest_reuse.run
+place: 3 28
+caption: rsh server alt dest reuse (subnet-engine/engine-console/cli/file-sync/tests/rsh_server_alt
+card end
+card start
+target: cli/file-sync/tests/rsh_server_staging_dirs_outside_dest.run
+place: 4 28
+caption: rsh server staging dirs outside dest (subnet-engine/engine-console/cli/file-sync/tests/rsh
+card end
+card start
+target: cli/file-sync/tests/sender_flist_send_order.run
+place: 5 28
+caption: sender flist send order (subnet-engine/engine-console/cli/file-sync/tests/sender_flist_sen
+card end
+card start
+target: cli/file-sync/tests/sender_frame_layout_matches_upstream.run
+place: 0 29
+caption: sender frame layout matches upstream (subnet-engine/engine-console/cli/file-sync/tests/sen
+card end
+card start
+target: cli/file-sync/tests/sender_owner_names.run
+place: 1 29
+caption: sender owner names (subnet-engine/engine-console/cli/file-sync/tests/sender_owner_names.rs
+card end
+card start
+target: cli/file-sync/tests/sender_unsearchable_directory.run
+place: 2 29
+caption: sender unsearchable directory (subnet-engine/engine-console/cli/file-sync/tests/sender_uns
+card end
+card start
+target: cli/file-sync/tests/sender_xattr_read_failure.run
+place: 3 29
+caption: sender xattr read failure (subnet-engine/engine-console/cli/file-sync/tests/sender_xattr_r
+card end
+card start
+target: cli/file-sync/tests/server_argv_filters.run
+place: 4 29
+caption: server argv filters (subnet-engine/engine-console/cli/file-sync/tests/server_argv_filters.
+card end
+card start
+target: cli/file-sync/tests/server_argv_popt_parity.run
+place: 5 29
+caption: server argv popt parity (subnet-engine/engine-console/cli/file-sync/tests/server_argv_popt
+card end
+card start
+target: cli/file-sync/tests/server_backup_temp_dir.run
+place: 0 30
+caption: server backup temp dir (subnet-engine/engine-console/cli/file-sync/tests/server_backup_tem
+card end
+card start
+target: cli/file-sync/tests/server_delete_excluded_filter_list_agreement.run
+place: 1 30
+caption: server delete excluded filter list agreement (subnet-engine/engine-console/cli/file-sync/t
+card end
+card start
+target: cli/file-sync/tests/server_diagnostics_reach_client.run
+place: 2 30
+caption: server diagnostics reach client (subnet-engine/engine-console/cli/file-sync/tests/server_d
+card end
+card start
+target: cli/file-sync/tests/server_error_exit_code_reaches_client.run
+place: 3 30
+caption: server error exit code reaches client (subnet-engine/engine-console/cli/file-sync/tests/se
+card end
+card start
+target: cli/file-sync/tests/server_remote_option_argv.run
+place: 4 30
+caption: server remote option argv (subnet-engine/engine-console/cli/file-sync/tests/server_remote_
+card end
+card start
+target: cli/file-sync/tests/server_stderr_blocking.run
+place: 5 30
+caption: server stderr blocking (subnet-engine/engine-console/cli/file-sync/tests/server_stderr_blo
+card end
+card start
+target: cli/file-sync/tests/server_unknown_long_option.run
+place: 0 31
+caption: server unknown long option (subnet-engine/engine-console/cli/file-sync/tests/server_unknow
+card end
+card start
+target: cli/file-sync/tests/sided_merge_file_side_conflict.run
+place: 1 31
+caption: sided merge file side conflict (subnet-engine/engine-console/cli/file-sync/tests/sided_mer
+card end
+card start
+target: cli/file-sync/tests/size_filter_tests.run
+place: 2 31
+caption: size filter tests (subnet-engine/engine-console/cli/file-sync/tests/size_filter_tests.rs)
+card end
+card start
+target: cli/file-sync/tests/size_only_tests.run
+place: 3 31
+caption: size only tests (subnet-engine/engine-console/cli/file-sync/tests/size_only_tests.rs)
+card end
+card start
+target: cli/file-sync/tests/special_create_failure_exit_23.run
+place: 4 31
+caption: special create failure exit 23 (subnet-engine/engine-console/cli/file-sync/tests/special_c
+card end
+card start
+target: cli/file-sync/tests/ssh_proxy_jump.run
+place: 5 31
+caption: ssh proxy jump (subnet-engine/engine-console/cli/file-sync/tests/ssh_proxy_jump.rs)
+card end
+card start
+target: cli/file-sync/tests/ssh_push_throughput_regression_ssr1.run
+place: 0 32
+caption: ssh push throughput regression ssr1 (subnet-engine/engine-console/cli/file-sync/tests/ssh_
+card end
+card start
+target: cli/file-sync/tests/ssh_stderr_no_double_print.run
+place: 1 32
+caption: ssh stderr no double print (subnet-engine/engine-console/cli/file-sync/tests/ssh_stderr_no
+card end
+card start
+target: cli/file-sync/tests/ssh_transport.run
+place: 2 32
+caption: ssh transport (subnet-engine/engine-console/cli/file-sync/tests/ssh_transport.rs)
+card end
+card start
+target: cli/file-sync/tests/unknown_option_aliases.run
+place: 3 32
+caption: unknown option aliases (subnet-engine/engine-console/cli/file-sync/tests/unknown_option_al
+card end
+card start
+target: cli/file-sync/tests/upstream_compat_inc_recurse_receiver_oracle.run
+place: 4 32
+caption: upstream compat inc recurse receiver oracle (subnet-engine/engine-console/cli/file-sync/te
+card end
+card start
+target: cli/file-sync/tests/upstream_compat_inc_recurse_sender_oracle.run
+place: 5 32
+caption: upstream compat inc recurse sender oracle (subnet-engine/engine-console/cli/file-sync/test
+card end
+card start
+target: cli/file-sync/tests/upstream_compat_local_checksum_oracle.run
+place: 0 33
+caption: upstream compat local checksum oracle (subnet-engine/engine-console/cli/file-sync/tests/up
+card end
+card start
+target: cli/file-sync/tests/verbose_attr_only_name_row.run
+place: 1 33
+caption: verbose attr only name row (subnet-engine/engine-console/cli/file-sync/tests/verbose_attr_
+card end
+card start
+target: cli/file-sync/tests/windows_daemon_session_process.run
+place: 2 33
+caption: windows daemon session process (subnet-engine/engine-console/cli/file-sync/tests/windows_d
+card end
+card start
+target: cli/file-sync/tests/write_batch_protocol_header.run
+place: 3 33
+caption: write batch protocol header (subnet-engine/engine-console/cli/file-sync/tests/write_batch_
+card end
+card start
+target: cli/file-sync/tests/write_batch_recorded_basis.run
+place: 4 33
+caption: write batch recorded basis (subnet-engine/engine-console/cli/file-sync/tests/write_batch_r
+card end
+card start
+target: cli/file-sync/tests/xattr_roundtrip_local.run
+place: 5 33
+caption: xattr roundtrip local (subnet-engine/engine-console/cli/file-sync/tests/xattr_roundtrip_lo
+card end
+card start
+target: cli/file-sync/tests/xfer_dirs_directory_operand.run
+place: 0 34
+caption: xfer dirs directory operand (subnet-engine/engine-console/cli/file-sync/tests/xfer_dirs_di
+card end
+layout end

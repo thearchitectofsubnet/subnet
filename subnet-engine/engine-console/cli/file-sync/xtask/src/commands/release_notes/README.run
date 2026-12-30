@@ -11,3 +11,33 @@ publish.run - converted from publish.rs
 render.run - converted from render.rs
 validate.run - converted from validate.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands-release-notes
+caption: release_notes
+card start
+target: cli/file-sync/xtask/src/commands/release_notes/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/release_notes/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/release_notes/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/release_notes/publish.run
+place: 2 0
+caption: publish (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/release_notes/publi
+card end
+card start
+target: cli/file-sync/xtask/src/commands/release_notes/render.run
+place: 3 0
+caption: render (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/release_notes/render
+card end
+card start
+target: cli/file-sync/xtask/src/commands/release_notes/validate.run
+place: 4 0
+caption: validate (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/release_notes/vali
+card end
+layout end

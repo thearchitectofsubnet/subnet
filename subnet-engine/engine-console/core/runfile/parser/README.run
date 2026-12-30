@@ -11,3 +11,33 @@ parser.run - converted from parser.rs
 partial.run - converted from partial.rs
 reparse.run - converted from reparse.rs
 list end
+
+layout start
+name: map-core-runfile-parser
+caption: parser
+card start
+target: core/runfile/parser/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/parser
+card end
+card start
+target: core/runfile/parser/block-registry.run
+place: 1 0
+caption: block-registry (subnet-engine/engine-console/core/runfile/parser/block-registry.rs)
+card end
+card start
+target: core/runfile/parser/parser.run
+place: 2 0
+caption: parser (subnet-engine/engine-console/core/runfile/parser/parser.rs)
+card end
+card start
+target: core/runfile/parser/partial.run
+place: 3 0
+caption: partial (subnet-engine/engine-console/core/runfile/parser/partial.rs)
+card end
+card start
+target: core/runfile/parser/reparse.run
+place: 4 0
+caption: reparse (subnet-engine/engine-console/core/runfile/parser/reparse.rs)
+card end
+layout end

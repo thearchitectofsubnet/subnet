@@ -10,3 +10,28 @@ answers.run - converted from answers.rs
 notices.run - converted from notices.rs
 surface.run - converted from surface.rs
 list end
+
+layout start
+name: map-core-runfile-surface
+caption: surface
+card start
+target: core/runfile/surface/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/surface
+card end
+card start
+target: core/runfile/surface/answers.run
+place: 1 0
+caption: answers (subnet-engine/engine-console/core/runfile/surface/answers.rs)
+card end
+card start
+target: core/runfile/surface/notices.run
+place: 2 0
+caption: notices (subnet-engine/engine-console/core/runfile/surface/notices.rs)
+card end
+card start
+target: core/runfile/surface/surface.run
+place: 3 0
+caption: surface (subnet-engine/engine-console/core/runfile/surface/surface.rs)
+card end
+layout end

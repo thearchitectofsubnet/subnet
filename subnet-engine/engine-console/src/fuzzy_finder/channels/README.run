@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 prototypes.run - converted from prototypes.rs
 remote_control.run - converted from remote_control.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder-channels
+caption: channels
+card start
+target: src/fuzzy_finder/channels/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder/channels
+card end
+card start
+target: src/fuzzy_finder/channels/action_picker.run
+place: 1 0
+caption: action picker (subnet-engine/engine-console/src/fuzzy_finder/channels/action_picker.rs)
+card end
+card start
+target: src/fuzzy_finder/channels/channel.run
+place: 2 0
+caption: channel (subnet-engine/engine-console/src/fuzzy_finder/channels/channel.rs)
+card end
+card start
+target: src/fuzzy_finder/channels/entry.run
+place: 3 0
+caption: entry (subnet-engine/engine-console/src/fuzzy_finder/channels/entry.rs)
+card end
+card start
+target: src/fuzzy_finder/channels/entry_processor.run
+place: 4 0
+caption: entry processor (subnet-engine/engine-console/src/fuzzy_finder/channels/entry_processor.rs
+card end
+card start
+target: src/fuzzy_finder/channels/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/fuzzy_finder/channels/mod.rs)
+card end
+card start
+target: src/fuzzy_finder/channels/prototypes.run
+place: 0 1
+caption: prototypes (subnet-engine/engine-console/src/fuzzy_finder/channels/prototypes.rs)
+card end
+card start
+target: src/fuzzy_finder/channels/remote_control.run
+place: 1 1
+caption: remote control (subnet-engine/engine-console/src/fuzzy_finder/channels/remote_control.rs)
+card end
+layout end

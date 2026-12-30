@@ -9,3 +9,23 @@ list start
 aiusec.run - converted from aiusec.rs
 aiusecx.run - converted from aiusecx.rs
 list end
+
+layout start
+name: map-cli-git-secrets-src-bin
+caption: bin
+card start
+target: cli/git-secrets/src/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/src/bin
+card end
+card start
+target: cli/git-secrets/src/bin/aiusec.run
+place: 1 0
+caption: aiusec (subnet-engine/engine-console/cli/git-secrets/src/bin/aiusec.rs)
+card end
+card start
+target: cli/git-secrets/src/bin/aiusecx.run
+place: 2 0
+caption: aiusecx (subnet-engine/engine-console/cli/git-secrets/src/bin/aiusecx.rs)
+card end
+layout end

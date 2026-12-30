@@ -16,3 +16,58 @@ query.run - converted from query.rs
 split_query.run - converted from split_query.rs
 url_.run - converted from url_.rs
 list end
+
+layout start
+name: map-src-console-command-network-url
+caption: url
+card start
+target: src/console_command/network/url/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/network/url
+card end
+card start
+target: src/console_command/network/url/build_query.run
+place: 1 0
+caption: build query (subnet-engine/engine-console/src/console_command/network/url/build_query.rs)
+card end
+card start
+target: src/console_command/network/url/decode.run
+place: 2 0
+caption: decode (subnet-engine/engine-console/src/console_command/network/url/decode.rs)
+card end
+card start
+target: src/console_command/network/url/encode.run
+place: 3 0
+caption: encode (subnet-engine/engine-console/src/console_command/network/url/encode.rs)
+card end
+card start
+target: src/console_command/network/url/join.run
+place: 4 0
+caption: join (subnet-engine/engine-console/src/console_command/network/url/join.rs)
+card end
+card start
+target: src/console_command/network/url/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_command/network/url/mod.rs)
+card end
+card start
+target: src/console_command/network/url/parse.run
+place: 0 1
+caption: parse (subnet-engine/engine-console/src/console_command/network/url/parse.rs)
+card end
+card start
+target: src/console_command/network/url/query.run
+place: 1 1
+caption: query (subnet-engine/engine-console/src/console_command/network/url/query.rs)
+card end
+card start
+target: src/console_command/network/url/split_query.run
+place: 2 1
+caption: split query (subnet-engine/engine-console/src/console_command/network/url/split_query.rs)
+card end
+card start
+target: src/console_command/network/url/url_.run
+place: 3 1
+caption: url (subnet-engine/engine-console/src/console_command/network/url/url_.rs)
+card end
+layout end

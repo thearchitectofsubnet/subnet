@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 new.run - converted from new.rs
 use_.run - converted from use_.rs
 list end
+
+layout start
+name: map-src-console-cmd-lang-core-commands-overlay
+caption: overlay
+card start
+target: src/console_cmd_lang/core_commands/overlay/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_lang/core_command
+card end
+card start
+target: src/console_cmd_lang/core_commands/overlay/command.run
+place: 1 0
+caption: command (subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/command.r
+card end
+card start
+target: src/console_cmd_lang/core_commands/overlay/hide.run
+place: 2 0
+caption: hide (subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/hide.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/overlay/list.run
+place: 3 0
+caption: list (subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/list.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/overlay/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/mod.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/overlay/new.run
+place: 5 0
+caption: new (subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/new.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/overlay/use_.run
+place: 0 1
+caption: use (subnet-engine/engine-console/src/console_cmd_lang/core_commands/overlay/use_.rs)
+card end
+layout end

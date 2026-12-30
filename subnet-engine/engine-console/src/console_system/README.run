@@ -18,3 +18,68 @@ unix.run - converted from unix.rs
 util.run - converted from util.rs
 windows.run - converted from windows.rs
 list end
+
+layout start
+name: map-src-console-system
+caption: console_system
+card start
+target: src/console_system/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_system
+card end
+card start
+target: src/console_system/exit_status.run
+place: 1 0
+caption: exit status (subnet-engine/engine-console/src/console_system/exit_status.rs)
+card end
+card start
+target: src/console_system/foreground.run
+place: 2 0
+caption: foreground (subnet-engine/engine-console/src/console_system/foreground.rs)
+card end
+card start
+target: src/console_system/freebsd.run
+place: 3 0
+caption: freebsd (subnet-engine/engine-console/src/console_system/freebsd.rs)
+card end
+card start
+target: src/console_system/linux.run
+place: 4 0
+caption: linux (subnet-engine/engine-console/src/console_system/linux.rs)
+card end
+card start
+target: src/console_system/macos.run
+place: 5 0
+caption: macos (subnet-engine/engine-console/src/console_system/macos.rs)
+card end
+card start
+target: src/console_system/netbsd.run
+place: 0 1
+caption: netbsd (subnet-engine/engine-console/src/console_system/netbsd.rs)
+card end
+card start
+target: src/console_system/os_info.run
+place: 1 1
+caption: os info (subnet-engine/engine-console/src/console_system/os_info.rs)
+card end
+card start
+target: src/console_system/process.run
+place: 2 1
+caption: process (subnet-engine/engine-console/src/console_system/process.rs)
+card end
+card start
+target: src/console_system/unix.run
+place: 3 1
+caption: unix (subnet-engine/engine-console/src/console_system/unix.rs)
+card end
+card start
+target: src/console_system/util.run
+place: 4 1
+caption: util (subnet-engine/engine-console/src/console_system/util.rs)
+card end
+card start
+target: src/console_system/windows.run
+place: 5 1
+caption: windows (subnet-engine/engine-console/src/console_system/windows.rs)
+card end
+layout end

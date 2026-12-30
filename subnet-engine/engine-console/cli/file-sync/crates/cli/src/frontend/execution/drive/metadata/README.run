@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-execution-drive-metadata
+caption: metadata
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/compute.run
+place: 1 0
+caption: compute (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/driv
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/mapping.run
+place: 2 0
+caption: mapping (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/driv
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/me
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/drive/metadata/types.run
+place: 5 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/drive/
+card end
+layout end

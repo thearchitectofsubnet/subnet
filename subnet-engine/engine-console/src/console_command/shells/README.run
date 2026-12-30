@@ -9,3 +9,23 @@ list start
 exit.run - converted from exit.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-shells
+caption: shells
+card start
+target: src/console_command/shells/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/shells
+card end
+card start
+target: src/console_command/shells/exit.run
+place: 1 0
+caption: exit (subnet-engine/engine-console/src/console_command/shells/exit.rs)
+card end
+card start
+target: src/console_command/shells/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/shells/mod.rs)
+card end
+layout end

@@ -10,3 +10,28 @@ refuse.run - converted from refuse.rs
 security.run - converted from security.rs
 shapes.run - converted from shapes.rs
 list end
+
+layout start
+name: map-core-runfile-security
+caption: security
+card start
+target: core/runfile/security/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/security
+card end
+card start
+target: core/runfile/security/refuse.run
+place: 1 0
+caption: refuse (subnet-engine/engine-console/core/runfile/security/refuse.rs)
+card end
+card start
+target: core/runfile/security/security.run
+place: 2 0
+caption: security (subnet-engine/engine-console/core/runfile/security/security.rs)
+card end
+card start
+target: core/runfile/security/shapes.run
+place: 3 0
+caption: shapes (subnet-engine/engine-console/core/runfile/security/shapes.rs)
+card end
+layout end

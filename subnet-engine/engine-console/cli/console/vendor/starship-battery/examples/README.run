@@ -10,3 +10,28 @@ all.run - converted from all.rs
 oneshot.run - converted from oneshot.rs
 simple.run - converted from simple.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-examples
+caption: examples
+card start
+target: cli/console/vendor/starship-battery/examples/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/examples
+card end
+card start
+target: cli/console/vendor/starship-battery/examples/all.run
+place: 1 0
+caption: all (subnet-engine/engine-console/cli/console/vendor/starship-battery/examples/all.rs)
+card end
+card start
+target: cli/console/vendor/starship-battery/examples/oneshot.run
+place: 2 0
+caption: oneshot (subnet-engine/engine-console/cli/console/vendor/starship-battery/examples/oneshot
+card end
+card start
+target: cli/console/vendor/starship-battery/examples/simple.run
+place: 3 0
+caption: simple (subnet-engine/engine-console/cli/console/vendor/starship-battery/examples/simple.r
+card end
+layout end

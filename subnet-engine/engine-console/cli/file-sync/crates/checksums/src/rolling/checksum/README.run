@@ -11,3 +11,33 @@ neon.run - converted from neon.rs
 tests.run - converted from tests.rs
 x86.run - converted from x86.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src-rolling-checksum
+caption: checksum
+card start
+target: cli/file-sync/crates/checksums/src/rolling/checksum/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/checksum/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/checksum/mod.
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/checksum/neon.run
+place: 2 0
+caption: neon (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/checksum/neo
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/checksum/tests.run
+place: 3 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/checksum/te
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/checksum/x86.run
+place: 4 0
+caption: x86 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/checksum/x86.
+card end
+layout end

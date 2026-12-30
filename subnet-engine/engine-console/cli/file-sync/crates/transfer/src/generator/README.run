@@ -28,3 +28,118 @@ stats.run - converted from stats.rs
 tests.run - converted from tests.rs
 timing.run - converted from timing.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-generator
+caption: generator
+card start
+target: cli/file-sync/crates/transfer/src/generator/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/context.run
+place: 1 0
+caption: context (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/context.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/daemon_log_tests.run
+place: 2 0
+caption: daemon log tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/delta.run
+place: 3 0
+caption: delta (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/delta.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/delta_context.run
+place: 4 0
+caption: delta context (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/de
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/diagnostics.run
+place: 5 0
+caption: diagnostics (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/diag
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/filters.run
+place: 0 1
+caption: filters (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/filters.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/flist_segment.run
+place: 1 1
+caption: flist segment (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/fl
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/io_error_flags.run
+place: 2 1
+caption: io error flags (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/i
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/item_flags.run
+place: 3 1
+caption: item flags (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/item_
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/itemize.run
+place: 4 1
+caption: itemize (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/itemize.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/lazy_flist.run
+place: 5 1
+caption: lazy flist (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/lazy_
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/mod.run
+place: 0 2
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/ndx_map.run
+place: 1 2
+caption: ndx map (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/ndx_map.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/open_source.run
+place: 2 2
+caption: open source (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/open
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/protocol_io.run
+place: 3 2
+caption: protocol io (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/prot
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/segments.run
+place: 4 2
+caption: segments (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/segment
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/source_prefetch.run
+place: 5 2
+caption: source prefetch (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/source_root_tests.run
+place: 0 3
+caption: source root tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generato
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/stats.run
+place: 1 3
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/stats.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/tests.run
+place: 2 3
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/timing.run
+place: 3 3
+caption: timing (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/timing.rs
+card end
+layout end

@@ -16,3 +16,58 @@ safe_read.run - converted from safe_read.rs
 tests.run - converted from tests.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-setup
+caption: setup
+card start
+target: cli/file-sync/crates/transfer/src/setup/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/capability.run
+place: 1 0
+caption: capability (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/capabilit
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/capability_roundtrip_tests.run
+place: 2 0
+caption: capability roundtrip tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/compat.run
+place: 3 0
+caption: compat (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/compat.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/negotiator.run
+place: 5 0
+caption: negotiator (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/negotiato
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/restrictions.run
+place: 0 1
+caption: restrictions (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/restric
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/safe_read.run
+place: 1 1
+caption: safe read (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/safe_read.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/tests.run
+place: 2 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/setup/types.run
+place: 3 1
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/setup/types.rs)
+card end
+layout end

@@ -16,3 +16,58 @@ severity.run - converted from severity.rs
 source.run - converted from source.rs
 strings.run - converted from strings.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-message
+caption: message
+card start
+target: cli/file-sync/crates/core/src/message/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/mes
+card end
+card start
+target: cli/file-sync/crates/core/src/message/errors.run
+place: 1 0
+caption: errors (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/errors.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/macros.run
+place: 2 0
+caption: macros (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/macros.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/numbers.run
+place: 4 0
+caption: numbers (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/numbers.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/role.run
+place: 5 0
+caption: role (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/role.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/scratch.run
+place: 0 1
+caption: scratch (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/scratch.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/severity.run
+place: 1 1
+caption: severity (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/severity.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/source.run
+place: 2 1
+caption: source (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/source.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/message/strings.run
+place: 3 1
+caption: strings (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/strings.rs)
+card end
+layout end

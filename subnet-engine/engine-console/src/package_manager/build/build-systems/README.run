@@ -13,3 +13,43 @@ make.run - converted from make.rs
 mod.run - converted from mod.rs
 run.run - converted from run.rs
 list end
+
+layout start
+name: map-src-package-manager-build-build-systems
+caption: build-systems
+card start
+target: src/package_manager/build/build-systems/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/build/build-s
+card end
+card start
+target: src/package_manager/build/build-systems/cargo.run
+place: 1 0
+caption: cargo (subnet-engine/engine-console/src/package_manager/build/build-systems/cargo.rs)
+card end
+card start
+target: src/package_manager/build/build-systems/cmake.run
+place: 2 0
+caption: cmake (subnet-engine/engine-console/src/package_manager/build/build-systems/cmake.rs)
+card end
+card start
+target: src/package_manager/build/build-systems/configure.run
+place: 3 0
+caption: configure (subnet-engine/engine-console/src/package_manager/build/build-systems/configure.
+card end
+card start
+target: src/package_manager/build/build-systems/make.run
+place: 4 0
+caption: make (subnet-engine/engine-console/src/package_manager/build/build-systems/make.rs)
+card end
+card start
+target: src/package_manager/build/build-systems/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/package_manager/build/build-systems/mod.rs)
+card end
+card start
+target: src/package_manager/build/build-systems/run.run
+place: 0 1
+caption: run (subnet-engine/engine-console/src/package_manager/build/build-systems/run.rs)
+card end
+layout end

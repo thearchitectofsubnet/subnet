@@ -10,3 +10,28 @@ cache.run - converted from cache.rs
 mod.run - converted from mod.rs
 state.run - converted from state.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder-previewer
+caption: previewer
+card start
+target: src/fuzzy_finder/previewer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder/previewer
+card end
+card start
+target: src/fuzzy_finder/previewer/cache.run
+place: 1 0
+caption: cache (subnet-engine/engine-console/src/fuzzy_finder/previewer/cache.rs)
+card end
+card start
+target: src/fuzzy_finder/previewer/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/fuzzy_finder/previewer/mod.rs)
+card end
+card start
+target: src/fuzzy_finder/previewer/state.run
+place: 3 0
+caption: state (subnet-engine/engine-console/src/fuzzy_finder/previewer/state.rs)
+card end
+layout end

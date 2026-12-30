@@ -20,3 +20,78 @@ research.run - converted from research.rs
 todo.run - converted from todo.rs
 track.run - converted from track.rs
 list end
+
+layout start
+name: map-core-runfile-filetypes-types
+caption: types
+card start
+target: core/runfile/filetypes/types/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/filetypes/types
+card end
+card start
+target: core/runfile/filetypes/types/_base.run
+place: 1 0
+caption: base (subnet-engine/engine-console/core/runfile/filetypes/types/_base.rs)
+card end
+card start
+target: core/runfile/filetypes/types/ai.run
+place: 2 0
+caption: ai (subnet-engine/engine-console/core/runfile/filetypes/types/ai.rs)
+card end
+card start
+target: core/runfile/filetypes/types/dashboard.run
+place: 3 0
+caption: dashboard (subnet-engine/engine-console/core/runfile/filetypes/types/dashboard.rs)
+card end
+card start
+target: core/runfile/filetypes/types/decision.run
+place: 4 0
+caption: decision (subnet-engine/engine-console/core/runfile/filetypes/types/decision.rs)
+card end
+card start
+target: core/runfile/filetypes/types/default.run
+place: 5 0
+caption: default (subnet-engine/engine-console/core/runfile/filetypes/types/default.rs)
+card end
+card start
+target: core/runfile/filetypes/types/journal.run
+place: 0 1
+caption: journal (subnet-engine/engine-console/core/runfile/filetypes/types/journal.rs)
+card end
+card start
+target: core/runfile/filetypes/types/module.run
+place: 1 1
+caption: module (subnet-engine/engine-console/core/runfile/filetypes/types/module.rs)
+card end
+card start
+target: core/runfile/filetypes/types/note.run
+place: 2 1
+caption: note (subnet-engine/engine-console/core/runfile/filetypes/types/note.rs)
+card end
+card start
+target: core/runfile/filetypes/types/package.run
+place: 3 1
+caption: package (subnet-engine/engine-console/core/runfile/filetypes/types/package.rs)
+card end
+card start
+target: core/runfile/filetypes/types/plan.run
+place: 4 1
+caption: plan (subnet-engine/engine-console/core/runfile/filetypes/types/plan.rs)
+card end
+card start
+target: core/runfile/filetypes/types/research.run
+place: 5 1
+caption: research (subnet-engine/engine-console/core/runfile/filetypes/types/research.rs)
+card end
+card start
+target: core/runfile/filetypes/types/todo.run
+place: 0 2
+caption: todo (subnet-engine/engine-console/core/runfile/filetypes/types/todo.rs)
+card end
+card start
+target: core/runfile/filetypes/types/track.run
+place: 1 2
+caption: track (subnet-engine/engine-console/core/runfile/filetypes/types/track.rs)
+card end
+layout end

@@ -15,3 +15,53 @@ parse.run - converted from parse.rs
 progress.run - converted from progress.rs
 server_config.run - converted from server_config.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-remote-ssh-transfer
+caption: ssh_transfer
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/connection.run
+place: 1 0
+caption: connection (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_t
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/drive.run
+place: 2 0
+caption: drive (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_transf
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/exit_status.run
+place: 3 0
+caption: exit status (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/local_child.run
+place: 4 0
+caption: local child (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_transfer
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/parse.run
+place: 0 1
+caption: parse (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_transf
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/progress.run
+place: 1 1
+caption: progress (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ssh_tra
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/ssh_transfer/server_config.run
+place: 2 1
+caption: server config (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/ss
+card end
+layout end

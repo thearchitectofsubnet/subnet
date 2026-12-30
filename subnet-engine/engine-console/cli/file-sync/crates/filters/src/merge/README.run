@@ -17,3 +17,63 @@ records.run - converted from records.rs
 skip.run - converted from skip.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-filters-src-merge
+caption: merge
+card start
+target: cli/file-sync/crates/filters/src/merge/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/filters/src/
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/basename.run
+place: 1 0
+caption: basename (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/basename.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/depth.run
+place: 2 0
+caption: depth (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/depth.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/error.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/overflow.run
+place: 5 0
+caption: overflow (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/overflow.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/parse.run
+place: 0 1
+caption: parse (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/parse.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/read.run
+place: 1 1
+caption: read (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/read.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/records.run
+place: 2 1
+caption: records (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/records.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/skip.run
+place: 3 1
+caption: skip (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/skip.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge/tests.run
+place: 4 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge/tests.rs)
+card end
+layout end

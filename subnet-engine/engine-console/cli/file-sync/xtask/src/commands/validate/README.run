@@ -14,3 +14,48 @@ skips.run - converted from skips.rs
 support.run - converted from support.rs
 transport.run - converted from transport.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands-validate
+caption: validate
+card start
+target: cli/file-sync/xtask/src/commands/validate/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/bench.run
+place: 1 0
+caption: bench (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/bench.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/comparison.run
+place: 2 0
+caption: comparison (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/compari
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/oracle.run
+place: 4 0
+caption: oracle (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/oracle.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/skips.run
+place: 5 0
+caption: skips (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/skips.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/support.run
+place: 0 1
+caption: support (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/support.rs
+card end
+card start
+target: cli/file-sync/xtask/src/commands/validate/transport.run
+place: 1 1
+caption: transport (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/validate/transpor
+card end
+layout end

@@ -11,3 +11,33 @@ iterator.run - converted from iterator.rs
 manager.run - converted from manager.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-linux
+caption: linux
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/device.run
+place: 1 0
+caption: device (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linu
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/iterator.run
+place: 2 0
+caption: iterator (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/li
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/manager.run
+place: 3 0
+caption: manager (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/lin
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linux/m
+card end
+layout end

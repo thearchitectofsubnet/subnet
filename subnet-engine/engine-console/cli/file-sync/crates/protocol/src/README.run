@@ -19,3 +19,73 @@ protocol_violation.run - converted from protocol_violation.rs
 secluded_args.run - converted from secluded_args.rs
 syntax_violation.run - converted from syntax_violation.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src
+caption: src
+card start
+target: cli/file-sync/crates/protocol/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/am_root.run
+place: 1 0
+caption: am root (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/am_root.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/debug_io.run
+place: 2 0
+caption: debug io (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/debug_io.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/debug_trace.run
+place: 3 0
+caption: debug trace (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/debug_trace.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/src/error.run
+place: 4 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/files_from.run
+place: 5 0
+caption: files from (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/files_from.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/fnamecmp.run
+place: 0 1
+caption: fnamecmp (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/fnamecmp.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/io_error.run
+place: 1 1
+caption: io error (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/io_error.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/lib.run
+place: 2 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/max_alloc.run
+place: 3 1
+caption: max alloc (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/max_alloc.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/protocol_violation.run
+place: 4 1
+caption: protocol violation (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/protoco
+card end
+card start
+target: cli/file-sync/crates/protocol/src/secluded_args.run
+place: 5 1
+caption: secluded args (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/secluded_arg
+card end
+card start
+target: cli/file-sync/crates/protocol/src/syntax_violation.run
+place: 0 2
+caption: syntax violation (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/syntax_vi
+card end
+layout end

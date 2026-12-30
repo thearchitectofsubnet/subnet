@@ -10,3 +10,28 @@ digest.run - converted from digest.rs
 error.run - converted from error.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src-rolling
+caption: rolling
+card start
+target: cli/file-sync/crates/checksums/src/rolling/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/digest.run
+place: 1 0
+caption: digest (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/digest.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/error.run
+place: 2 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/error.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/mod.rs)
+card end
+layout end

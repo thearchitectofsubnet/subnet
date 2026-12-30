@@ -19,3 +19,73 @@ job_spawn.run - converted from job_spawn.rs
 job_unfreeze.run - converted from job_unfreeze.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-experimental
+caption: experimental
+card start
+target: src/console_command/experimental/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/experimental
+card end
+card start
+target: src/console_command/experimental/is_admin.run
+place: 1 0
+caption: is admin (subnet-engine/engine-console/src/console_command/experimental/is_admin.rs)
+card end
+card start
+target: src/console_command/experimental/job.run
+place: 2 0
+caption: job (subnet-engine/engine-console/src/console_command/experimental/job.rs)
+card end
+card start
+target: src/console_command/experimental/job_describe.run
+place: 3 0
+caption: job describe (subnet-engine/engine-console/src/console_command/experimental/job_describe.r
+card end
+card start
+target: src/console_command/experimental/job_flush.run
+place: 4 0
+caption: job flush (subnet-engine/engine-console/src/console_command/experimental/job_flush.rs)
+card end
+card start
+target: src/console_command/experimental/job_id.run
+place: 5 0
+caption: job id (subnet-engine/engine-console/src/console_command/experimental/job_id.rs)
+card end
+card start
+target: src/console_command/experimental/job_kill.run
+place: 0 1
+caption: job kill (subnet-engine/engine-console/src/console_command/experimental/job_kill.rs)
+card end
+card start
+target: src/console_command/experimental/job_list.run
+place: 1 1
+caption: job list (subnet-engine/engine-console/src/console_command/experimental/job_list.rs)
+card end
+card start
+target: src/console_command/experimental/job_recv.run
+place: 2 1
+caption: job recv (subnet-engine/engine-console/src/console_command/experimental/job_recv.rs)
+card end
+card start
+target: src/console_command/experimental/job_send.run
+place: 3 1
+caption: job send (subnet-engine/engine-console/src/console_command/experimental/job_send.rs)
+card end
+card start
+target: src/console_command/experimental/job_spawn.run
+place: 4 1
+caption: job spawn (subnet-engine/engine-console/src/console_command/experimental/job_spawn.rs)
+card end
+card start
+target: src/console_command/experimental/job_unfreeze.run
+place: 5 1
+caption: job unfreeze (subnet-engine/engine-console/src/console_command/experimental/job_unfreeze.r
+card end
+card start
+target: src/console_command/experimental/mod.run
+place: 0 2
+caption: mod (subnet-engine/engine-console/src/console_command/experimental/mod.rs)
+card end
+layout end

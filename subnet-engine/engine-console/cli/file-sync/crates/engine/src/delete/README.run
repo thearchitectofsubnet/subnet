@@ -17,3 +17,63 @@ plan_map.run - converted from plan_map.rs
 reorder_buffer.run - converted from reorder_buffer.rs
 traversal.run - converted from traversal.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-delete
+caption: delete
+card start
+target: cli/file-sync/crates/engine/src/delete/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/d
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/cohort_batcher.run
+place: 1 0
+caption: cohort batcher (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/cohort
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/cohort_index.run
+place: 2 0
+caption: cohort index (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/cohort_i
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/error.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/extras.run
+place: 4 0
+caption: extras (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/extras.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/parallel_consumer.run
+place: 0 1
+caption: parallel consumer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/par
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/plan.run
+place: 1 1
+caption: plan (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/plan.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/plan_map.run
+place: 2 1
+caption: plan map (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/plan_map.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/reorder_buffer.run
+place: 3 1
+caption: reorder buffer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/reorde
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/traversal.run
+place: 4 1
+caption: traversal (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/traversal.r
+card end
+layout end

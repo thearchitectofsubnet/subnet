@@ -13,3 +13,43 @@ rebuild.run - converted from rebuild.rs
 rekey.run - converted from rekey.rs
 verify.run - converted from verify.rs
 list end
+
+layout start
+name: map-src-shell-history-command-client-store
+caption: store
+card start
+target: src/shell_history/command/client/store/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history/command/client/
+card end
+card start
+target: src/shell_history/command/client/store/pull.run
+place: 1 0
+caption: pull (subnet-engine/engine-console/src/shell_history/command/client/store/pull.rs)
+card end
+card start
+target: src/shell_history/command/client/store/purge.run
+place: 2 0
+caption: purge (subnet-engine/engine-console/src/shell_history/command/client/store/purge.rs)
+card end
+card start
+target: src/shell_history/command/client/store/push.run
+place: 3 0
+caption: push (subnet-engine/engine-console/src/shell_history/command/client/store/push.rs)
+card end
+card start
+target: src/shell_history/command/client/store/rebuild.run
+place: 4 0
+caption: rebuild (subnet-engine/engine-console/src/shell_history/command/client/store/rebuild.rs)
+card end
+card start
+target: src/shell_history/command/client/store/rekey.run
+place: 5 0
+caption: rekey (subnet-engine/engine-console/src/shell_history/command/client/store/rekey.rs)
+card end
+card start
+target: src/shell_history/command/client/store/verify.run
+place: 0 1
+caption: verify (subnet-engine/engine-console/src/shell_history/command/client/store/verify.rs)
+card end
+layout end

@@ -13,3 +13,43 @@ source_image.run - converted from source_image.rs
 svg.run - converted from svg.rs
 zune_compat.run - converted from zune_compat.rs
 list end
+
+layout start
+name: map-src-file-tree-image
+caption: image
+card start
+target: src/file_tree/image/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/image
+card end
+card start
+target: src/file_tree/image/double_line.run
+place: 1 0
+caption: double line (subnet-engine/engine-console/src/file_tree/image/double_line.rs)
+card end
+card start
+target: src/file_tree/image/image_view.run
+place: 2 0
+caption: image view (subnet-engine/engine-console/src/file_tree/image/image_view.rs)
+card end
+card start
+target: src/file_tree/image/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/image/mod.rs)
+card end
+card start
+target: src/file_tree/image/source_image.run
+place: 4 0
+caption: source image (subnet-engine/engine-console/src/file_tree/image/source_image.rs)
+card end
+card start
+target: src/file_tree/image/svg.run
+place: 5 0
+caption: svg (subnet-engine/engine-console/src/file_tree/image/svg.rs)
+card end
+card start
+target: src/file_tree/image/zune_compat.run
+place: 0 1
+caption: zune compat (subnet-engine/engine-console/src/file_tree/image/zune_compat.rs)
+card end
+layout end

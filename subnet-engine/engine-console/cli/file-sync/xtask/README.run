@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+gap_report_baseline.run - gap_report_baseline (subnet-engine/engine-console/cli/file-sync/xtask/gap_report_baseline.
+list end
+layout start
+name: map-cli-file-sync-xtask
+caption: xtask
+card start
+target: cli/file-sync/xtask/gap_report_baseline.run
+place: 0 0
+caption: gap_report_baseline (subnet-engine/engine-console/cli/file-sync/xtask/gap_report_baseline.
+card end
+layout end

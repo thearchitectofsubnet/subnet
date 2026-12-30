@@ -12,3 +12,38 @@ emacs.run - converted from emacs.rs
 keybindings.run - converted from keybindings.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-core-line-editor-src-edit-mode
+caption: edit_mode
+card start
+target: core/line-editor/src/edit_mode/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/edit_mode
+card end
+card start
+target: core/line-editor/src/edit_mode/base.run
+place: 1 0
+caption: base (subnet-engine/engine-console/core/line-editor/src/edit_mode/base.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/cursors.run
+place: 2 0
+caption: cursors (subnet-engine/engine-console/core/line-editor/src/edit_mode/cursors.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/emacs.run
+place: 3 0
+caption: emacs (subnet-engine/engine-console/core/line-editor/src/edit_mode/emacs.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/keybindings.run
+place: 4 0
+caption: keybindings (subnet-engine/engine-console/core/line-editor/src/edit_mode/keybindings.rs)
+card end
+card start
+target: core/line-editor/src/edit_mode/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/edit_mode/mod.rs)
+card end
+layout end

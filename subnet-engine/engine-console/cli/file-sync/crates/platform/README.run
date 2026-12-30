@@ -60,3 +60,13 @@ paragraph start
   requiring unsafe are annotated with `#[allow(unsafe_code)]`.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-platform
+caption: platform
+card start
+target: cli/file-sync/crates/platform/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/platform/README.md)
+card end
+layout end

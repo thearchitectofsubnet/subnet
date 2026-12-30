@@ -1,0 +1,67 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/benchmarks
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+daemon-coldstart-dis7.run - daemon-coldstart-dis7 (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/daemon-c
+flist-memory-baseline-2026-05-01.run - flist-memory-baseline-2026-05-01 (subnet-engine/engine-console/cli/file-sync/docs/benchmar
+landlock-overhead-100k.run - landlock-overhead-100k (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/landloc
+mif-2-wire-segment-measurement.run - mif-2-wire-segment-measurement (subnet-engine/engine-console/cli/file-sync/docs/benchmarks
+mif-7-wan-latency-coalescing.run - mif-7-wan-latency-coalescing (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/m
+rss-1b-1c-peak-rss-2026-05-29.run - rss-1b-1c-peak-rss-2026-05-29 (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/
+ssh-transport-3way.run - ssh-transport-3way (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/ssh-transpo
+windows-throughput.run - windows-throughput (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/windows-thr
+zsync-large-dataset.run - zsync-large-dataset (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/zsync-larg
+list end
+layout start
+name: map-cli-file-sync-docs-benchmarks
+caption: benchmarks
+card start
+target: cli/file-sync/docs/benchmarks/daemon-coldstart-dis7.run
+place: 0 0
+caption: daemon-coldstart-dis7 (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/daemon-c
+card end
+card start
+target: cli/file-sync/docs/benchmarks/flist-memory-baseline-2026-05-01.run
+place: 1 0
+caption: flist-memory-baseline-2026-05-01 (subnet-engine/engine-console/cli/file-sync/docs/benchmar
+card end
+card start
+target: cli/file-sync/docs/benchmarks/landlock-overhead-100k.run
+place: 2 0
+caption: landlock-overhead-100k (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/landloc
+card end
+card start
+target: cli/file-sync/docs/benchmarks/mif-2-wire-segment-measurement.run
+place: 3 0
+caption: mif-2-wire-segment-measurement (subnet-engine/engine-console/cli/file-sync/docs/benchmarks
+card end
+card start
+target: cli/file-sync/docs/benchmarks/mif-7-wan-latency-coalescing.run
+place: 4 0
+caption: mif-7-wan-latency-coalescing (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/m
+card end
+card start
+target: cli/file-sync/docs/benchmarks/rss-1b-1c-peak-rss-2026-05-29.run
+place: 5 0
+caption: rss-1b-1c-peak-rss-2026-05-29 (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/
+card end
+card start
+target: cli/file-sync/docs/benchmarks/ssh-transport-3way.run
+place: 0 1
+caption: ssh-transport-3way (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/ssh-transpo
+card end
+card start
+target: cli/file-sync/docs/benchmarks/windows-throughput.run
+place: 1 1
+caption: windows-throughput (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/windows-thr
+card end
+card start
+target: cli/file-sync/docs/benchmarks/zsync-large-dataset.run
+place: 2 1
+caption: zsync-large-dataset (subnet-engine/engine-console/cli/file-sync/docs/benchmarks/zsync-larg
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 CONTRIBUTING.run - existing .run page
 setup.run - converted from setup.py
 list end
+
+layout start
+name: map-cli-forge-download
+caption: forge-download
+card start
+target: cli/forge-download/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download
+card end
+card start
+target: cli/forge-download/CONTRIBUTING.run
+place: 1 0
+caption: CONTRIBUTING (subnet/subnet-engine/engine-console/cli/forge-download/CONTRIBUTING.md)
+card end
+card start
+target: cli/forge-download/setup.run
+place: 2 0
+caption: setup (subnet-engine/engine-console/cli/forge-download/setup.py)
+card end
+layout end

@@ -23,3 +23,93 @@ ssh.run - converted from ssh.rs
 terraform.run - converted from terraform.rs
 vscode.run - converted from vscode.rs
 list end
+
+layout start
+name: map-server-profiles-cli-src-profile
+caption: profile
+card start
+target: server/profiles/cli/src/profile/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/cli/src/profile
+card end
+card start
+target: server/profiles/cli/src/profile/aws.run
+place: 1 0
+caption: aws (subnet-engine/engine-console/server/profiles/cli/src/profile/aws.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/azure.run
+place: 2 0
+caption: azure (subnet-engine/engine-console/server/profiles/cli/src/profile/azure.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/coder.run
+place: 3 0
+caption: coder (subnet-engine/engine-console/server/profiles/cli/src/profile/coder.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/emit.run
+place: 4 0
+caption: emit (subnet-engine/engine-console/server/profiles/cli/src/profile/emit.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/folder.run
+place: 5 0
+caption: folder (subnet-engine/engine-console/server/profiles/cli/src/profile/folder.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/git.run
+place: 0 1
+caption: git (subnet-engine/engine-console/server/profiles/cli/src/profile/git.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/github.run
+place: 1 1
+caption: github (subnet-engine/engine-console/server/profiles/cli/src/profile/github.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/gpg.run
+place: 2 1
+caption: gpg (subnet-engine/engine-console/server/profiles/cli/src/profile/gpg.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/k9s.run
+place: 3 1
+caption: k9s (subnet-engine/engine-console/server/profiles/cli/src/profile/k9s.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/kube.run
+place: 4 1
+caption: kube (subnet-engine/engine-console/server/profiles/cli/src/profile/kube.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/mod.run
+place: 5 1
+caption: mod (subnet-engine/engine-console/server/profiles/cli/src/profile/mod.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/scaffold.run
+place: 0 2
+caption: scaffold (subnet-engine/engine-console/server/profiles/cli/src/profile/scaffold.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/skeleton.run
+place: 1 2
+caption: skeleton (subnet-engine/engine-console/server/profiles/cli/src/profile/skeleton.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/ssh.run
+place: 2 2
+caption: ssh (subnet-engine/engine-console/server/profiles/cli/src/profile/ssh.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/terraform.run
+place: 3 2
+caption: terraform (subnet-engine/engine-console/server/profiles/cli/src/profile/terraform.rs)
+card end
+card start
+target: server/profiles/cli/src/profile/vscode.run
+place: 4 2
+caption: vscode (subnet-engine/engine-console/server/profiles/cli/src/profile/vscode.rs)
+card end
+layout end

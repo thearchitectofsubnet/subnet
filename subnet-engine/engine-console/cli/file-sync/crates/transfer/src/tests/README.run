@@ -19,3 +19,73 @@ negotiated_algorithms.run - converted from negotiated_algorithms.rs
 protocol_restrictions_wiring.run - converted from protocol_restrictions_wiring.rs
 transfer_pipeline_wiring.run - converted from transfer_pipeline_wiring.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-tests
+caption: tests
+card start
+target: cli/file-sync/crates/transfer/src/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/allow_inc_recurse.run
+place: 1 0
+caption: allow inc recurse (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/al
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/bwlimit_wiring.run
+place: 2 0
+caption: bwlimit wiring (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/bwlim
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/client_args_zlib.run
+place: 3 0
+caption: client args zlib (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/cli
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/compress_off_level.run
+place: 4 0
+caption: compress off level (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/c
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/config.run
+place: 5 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/config.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/error_exit_gate.run
+place: 0 1
+caption: error exit gate (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/erro
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/filter_list_gate.run
+place: 1 1
+caption: filter list gate (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/fil
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/multiplex_protocol_version.run
+place: 3 1
+caption: multiplex protocol version (subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/negotiated_algorithms.run
+place: 4 1
+caption: negotiated algorithms (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/test
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/protocol_restrictions_wiring.run
+place: 5 1
+caption: protocol restrictions wiring (subnet-engine/engine-console/cli/file-sync/crates/transfer/s
+card end
+card start
+target: cli/file-sync/crates/transfer/src/tests/transfer_pipeline_wiring.run
+place: 0 2
+caption: transfer pipeline wiring (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/t
+card end
+layout end

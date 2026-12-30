@@ -8,3 +8,18 @@ paragraph end
 list start
 upstream_parity.run - converted from upstream_parity.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-filters-src-implied
+caption: implied
+card start
+target: cli/file-sync/crates/filters/src/implied/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/filters/src/
+card end
+card start
+target: cli/file-sync/crates/filters/src/implied/upstream_parity.run
+place: 1 0
+caption: upstream parity (subnet-engine/engine-console/cli/file-sync/crates/filters/src/implied/ups
+card end
+layout end

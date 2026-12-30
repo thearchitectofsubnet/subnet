@@ -9,3 +9,23 @@ list start
 default.run - converted from default.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-core-line-editor-src-validator
+caption: validator
+card start
+target: core/line-editor/src/validator/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/validator
+card end
+card start
+target: core/line-editor/src/validator/default.run
+place: 1 0
+caption: default (subnet-engine/engine-console/core/line-editor/src/validator/default.rs)
+card end
+card start
+target: core/line-editor/src/validator/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/validator/mod.rs)
+card end
+layout end

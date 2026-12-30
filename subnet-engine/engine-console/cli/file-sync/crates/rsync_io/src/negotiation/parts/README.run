@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 try_map_error.run - converted from try_map_error.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-negotiation-parts
+caption: parts
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/parts/mod.
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/try_map_error.run
+place: 2 0
+caption: try map error (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/
+card end
+layout end

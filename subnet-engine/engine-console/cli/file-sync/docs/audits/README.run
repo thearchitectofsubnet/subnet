@@ -1,0 +1,2083 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/audits
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+100k-metadata-apply-profile.run - 100k-metadata-apply-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/100k-m
+100k-stat-syscall-overhead.run - 100k-stat-syscall-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/100k-st
+abw-1-apply-batch-verify-write-overlap-2026-05-21.run - abw-1-apply-batch-verify-write-overlap-2026-05-21 (subnet-engine/engine-console/cli/file-s
+aes-gcm-vs-chacha20-arm-bench.run - aes-gcm-vs-chacha20-arm-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/aes-
+apple-fs-roundtrip.run - apple-fs-roundtrip (subnet-engine/engine-console/cli/file-sync/docs/audits/apple-fs-roundt
+applefs-appledouble-merge.run - applefs-appledouble-merge (subnet-engine/engine-console/cli/file-sync/docs/audits/applefs-
+arc-mutex-vec-contention.run - arc-mutex-vec-contention (subnet-engine/engine-console/cli/file-sync/docs/audits/arc-mutex
+arc-mutex-vec-parallel-stat-contention.run - arc-mutex-vec-parallel-stat-contention (subnet-engine/engine-console/cli/file-sync/docs/au
+arc-mutex-vec-parallel-stat-static.run - arc-mutex-vec-parallel-stat-static (subnet-engine/engine-console/cli/file-sync/docs/audits
+arc-try-unwrap-classification.run - arc-try-unwrap-classification (subnet-engine/engine-console/cli/file-sync/docs/audits/arc-
+asy-1-threading-model.run - asy-1-threading-model (subnet-engine/engine-console/cli/file-sync/docs/audits/asy-1-thread
+async-daemon-listener.run - async-daemon-listener (subnet-engine/engine-console/cli/file-sync/docs/audits/async-daemon
+async-file-writer-trait.run - async-file-writer-trait (subnet-engine/engine-console/cli/file-sync/docs/audits/async-file
+async-io-uring-interaction.run - async-io-uring-interaction (subnet-engine/engine-console/cli/file-sync/docs/audits/async-i
+async-iouring-integration-impact.run - async-iouring-integration-impact (subnet-engine/engine-console/cli/file-sync/docs/audits/a
+async-ssh-transport-evaluation.run - async-ssh-transport-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/asy
+async-ssh-transport.run - async-ssh-transport (subnet-engine/engine-console/cli/file-sync/docs/audits/async-ssh-tran
+bgid-lifecycle.run - bgid-lifecycle (subnet-engine/engine-console/cli/file-sync/docs/audits/bgid-lifecycle.md)
+binary-startup-overhead.run - binary-startup-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/binary-sta
+br-13-beta-bench-2026-05-20.run - br-13-beta-bench-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/audits/br-13-
+br-3i-a-verify-chunk-audit-2026-05-20.run - br-3i-a-verify-chunk-audit-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/aud
+br-3j-a-dashmap-vs-sharded-2026-05-20.run - br-3j-a-dashmap-vs-sharded-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/aud
+br-4a-workspace-coverage-2026-05-20.run - br-4a-workspace-coverage-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/audit
+br-5b-non-required-ci-triage.run - br-5b-non-required-ci-triage (subnet-engine/engine-console/cli/file-sync/docs/audits/br-5b
+bsd-aio.run - bsd-aio (subnet-engine/engine-console/cli/file-sync/docs/audits/bsd-aio.md)
+buffer-pool-capacity-sizing.run - buffer-pool-capacity-sizing (subnet-engine/engine-console/cli/file-sync/docs/audits/buffer
+bufferpool-current-state.run - bufferpool-current-state (subnet-engine/engine-console/cli/file-sync/docs/audits/bufferpoo
+bufferpool-sharded-benchmark-plan.run - bufferpool-sharded-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/
+capture-replay-harness.run - capture-replay-harness (subnet-engine/engine-console/cli/file-sync/docs/audits/capture-rep
+checksum-io-pattern-vs-upstream.run - checksum-io-pattern-vs-upstream (subnet-engine/engine-console/cli/file-sync/docs/audits/ch
+checksum-mode-computation-cost.run - checksum-mode-computation-cost (subnet-engine/engine-console/cli/file-sync/docs/audits/che
+checksum-mode-cost-profile.run - checksum-mode-cost-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/checksu
+checksum-mode-upstream-profile-csm3.run - checksum-mode-upstream-profile-csm3 (subnet-engine/engine-console/cli/file-sync/docs/audit
+checksum-sync-regression-diagnosis.run - checksum-sync-regression-diagnosis (subnet-engine/engine-console/cli/file-sync/docs/audits
+ci-workflow-hazards.run - ci-workflow-hazards (subnet-engine/engine-console/cli/file-sync/docs/audits/ci-workflow-ha
+cim-lockfile-4-audit-report.run - cim-lockfile-4-audit-report (subnet-engine/engine-console/cli/file-sync/docs/audits/cim-lo
+cli-argument-parity-vs-rsync-manpage.run - cli-argument-parity-vs-rsync-manpage (subnet-engine/engine-console/cli/file-sync/docs/audi
+cli-argument-parity.run - cli-argument-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-argument-p
+cli-parity-audit.run - cli-parity-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-parity-audit.
+cli-parity-vs-man-page.run - cli-parity-vs-man-page (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-parity-
+cli-parity-vs-rsync-man.run - cli-parity-vs-rsync-man (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-parity
+cli-preflight-emission-inventory.run - cli-preflight-emission-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/c
+clippy-waiver-audit-session.run - clippy-waiver-audit-session (subnet-engine/engine-console/cli/file-sync/docs/audits/clippy
+compat-flags-audit.run - compat-flags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/compat-flags-au
+compat-flags-full-matrix-2106.run - compat-flags-full-matrix-2106 (subnet-engine/engine-console/cli/file-sync/docs/audits/comp
+compat-flags-matrix.run - compat-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/compat-flags-m
+compatibility-flags-matrix.run - compatibility-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/compati
+compatibility-flags-mutual-exclusion-matrix.run - compatibility-flags-mutual-exclusion-matrix (subnet-engine/engine-console/cli/file-sync/do
+compatibility-flags-transfer-matrix.run - compatibility-flags-transfer-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit
+cross-platform-ci-coverage.run - cross-platform-ci-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/cross-p
+cross-platform-ci-hazards.run - cross-platform-ci-hazards (subnet-engine/engine-console/cli/file-sync/docs/audits/cross-pl
+cross-platform-fast-io-gap-bench.run - cross-platform-fast-io-gap-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/c
+cross-platform-parity-matrix.run - cross-platform-parity-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/cross
+csm-2-checksum-hot-path-profile.run - csm-2-checksum-hot-path-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/cs
+csm-4-strong-checksum-upstream-parity.run - csm-4-strong-checksum-upstream-parity (subnet-engine/engine-console/cli/file-sync/docs/aud
+csm-5-c-io-pattern.run - csm-5-c-io-pattern (subnet-engine/engine-console/cli/file-sync/docs/audits/csm-5-c-io-patt
+csm-6-c-simd-coverage.run - csm-6-c-simd-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/csm-6-c-simd
+csm-7-contributor-synthesis.run - csm-7-contributor-synthesis (subnet-engine/engine-console/cli/file-sync/docs/audits/csm-7-
+csp-1-rolling-simd-checksum-sync-regression.run - csp-1-rolling-simd-checksum-sync-regression (subnet-engine/engine-console/cli/file-sync/do
+cve-uts351-matrix.run - cve-uts351-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/cve-uts351-matri
+daemon-async-listener-rfc.run - daemon-async-listener-rfc (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-a
+daemon-async-runtime-eval.run - daemon-async-runtime-eval (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-a
+daemon-bufreader-vs-ssh-stdio.run - daemon-bufreader-vs-ssh-stdio (subnet-engine/engine-console/cli/file-sync/docs/audits/daem
+daemon-chroot-privilege-drop.run - daemon-chroot-privilege-drop (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+daemon-chroot-uid-drop-audit.run - daemon-chroot-uid-drop-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+daemon-chroot-uid-drop.run - daemon-chroot-uid-drop (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-chro
+daemon-concurrency-bench-plan.run - daemon-concurrency-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/daem
+daemon-event-loop-multiplexing.run - daemon-event-loop-multiplexing (subnet-engine/engine-console/cli/file-sync/docs/audits/dae
+daemon-handshake-overhead.run - daemon-handshake-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-h
+daemon-module-access-latency.run - daemon-module-access-latency (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+daemon-thread-per-connection-1673.run - daemon-thread-per-connection-1673 (subnet-engine/engine-console/cli/file-sync/docs/audits/
+daemon-thread-per-connection-scalability.run - daemon-thread-per-connection-scalability (subnet-engine/engine-console/cli/file-sync/docs/
+daemon-thread-per-connection.run - daemon-thread-per-connection (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+debug-flags-audit.run - debug-flags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/debug-flags-audi
+debug-flags-matrix.run - debug-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/debug-flags-mat
+debug-flags-verbosity-matrix.run - debug-flags-verbosity-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/debug
+delta-apply-vs-wire-read-time.run - delta-apply-vs-wire-read-time (subnet-engine/engine-console/cli/file-sync/docs/audits/delt
+delta-sender-parallel-rolling-hash.run - delta-sender-parallel-rolling-hash (subnet-engine/engine-console/cli/file-sync/docs/audits
+delta-wire-format-audit.run - delta-wire-format-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/delta-wire
+delta-wire-format-internal.run - delta-wire-format-internal (subnet-engine/engine-console/cli/file-sync/docs/audits/delta-w
+dep-1-dependabot-triage.run - dep-1-dependabot-triage (subnet-engine/engine-console/cli/file-sync/docs/audits/dep-1-depe
+deprecated-api-audit.run - deprecated-api-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/deprecated-ap
+dg-3d-finish-file-uncontended.run - dg-3d-finish-file-uncontended (subnet-engine/engine-console/cli/file-sync/docs/audits/dg-3
+dis-3-cold-start-phase-decomposition.run - dis-3-cold-start-phase-decomposition (subnet-engine/engine-console/cli/file-sync/docs/audi
+dis-4a-rsyncd-greeting-overhead.run - dis-4a-rsyncd-greeting-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+dis-4b-module-select-roundtrip.run - dis-4b-module-select-roundtrip (subnet-engine/engine-console/cli/file-sync/docs/audits/dis
+dis-4c-auth-handshake-roundtrip.run - dis-4c-auth-handshake-roundtrip (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+dis-4d-flist-build-cold-start.run - dis-4d-flist-build-cold-start (subnet-engine/engine-console/cli/file-sync/docs/audits/dis-
+dis-4e-first-block-send-latency.run - dis-4e-first-block-send-latency (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+dis-5-cold-start-wire-byte-diff.run - dis-5-cold-start-wire-byte-diff (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+disk-commit-iouring-batching.run - disk-commit-iouring-batching (subnet-engine/engine-console/cli/file-sync/docs/audits/disk-
+dmc-4-per-connection-rss.run - dmc-4-per-connection-rss (subnet-engine/engine-console/cli/file-sync/docs/audits/dmc-4-per
+dmc-con-4-alt-data-structures.run - dmc-con-4-alt-data-structures (subnet-engine/engine-console/cli/file-sync/docs/audits/dmc-
+double-buffered-checksum-pipeline-1759.run - double-buffered-checksum-pipeline-1759 (subnet-engine/engine-console/cli/file-sync/docs/au
+drain-parallel-contention-static-analysis.run - drain-parallel-contention-static-analysis (subnet-engine/engine-console/cli/file-sync/docs
+drain-parallel-contention.run - drain-parallel-contention (subnet-engine/engine-console/cli/file-sync/docs/audits/drain-pa
+drain-parallel-mutex-vec-inventory.run - drain-parallel-mutex-vec-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits
+edg-goodbye-contract.run - edg-goodbye-contract (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-goodbye-c
+edg-panic-1-bare-slice-indexing.run - edg-panic-1-bare-slice-indexing (subnet-engine/engine-console/cli/file-sync/docs/audits/ed
+edg-panic-1-bare-slice-inventory.run - edg-panic-1-bare-slice-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/e
+edg-panic-4-buffered-fuzz.run - edg-panic-4-buffered-fuzz (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-pani
+edg-preflight-1-cli-checks.run - edg-preflight-1-cli-checks (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-pre
+edg-sandbox-silent-skip.run - edg-sandbox-silent-skip (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-sandbo
+error-format-upstream-comparison.run - error-format-upstream-comparison (subnet-engine/engine-console/cli/file-sync/docs/audits/e
+error-message-string-audit.run - error-message-string-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/error-m
+error-message-strings-audit.run - error-message-strings-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/error-
+error-message-verbatim-audit.run - error-message-verbatim-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/error
+fake-super-privilege.run - fake-super-privilege (subnet-engine/engine-console/cli/file-sync/docs/audits/fake-super-pr
+fast-io-fallback-macos-vs-linux.run - fast-io-fallback-macos-vs-linux (subnet-engine/engine-console/cli/file-sync/docs/audits/fa
+fast-io-macos-fallback.run - fast-io-macos-fallback (subnet-engine/engine-console/cli/file-sync/docs/audits/fast-io-mac
+fastio-macos-fallback.run - fastio-macos-fallback (subnet-engine/engine-console/cli/file-sync/docs/audits/fastio-macos
+fcv-13-secrets-audit.run - fcv-13-secrets-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/fcv-13-secret
+fcv-16-rsyncd-conf-line-not-separate.run - fcv-16-rsyncd-conf-line-not-separate (subnet-engine/engine-console/cli/file-sync/docs/audi
+fcv-3-fuzz-coverage-gaps.run - fcv-3-fuzz-coverage-gaps (subnet-engine/engine-console/cli/file-sync/docs/audits/fcv-3-fuz
+filter-merge-inheritance-audit.run - filter-merge-inheritance-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/fil
+filter-merge-inheritance.run - filter-merge-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/filter-me
+filter-perishable-modifier-2126.run - filter-perishable-modifier-2126 (subnet-engine/engine-console/cli/file-sync/docs/audits/fi
+filter-sender-receiver-directives-2127.run - filter-sender-receiver-directives-2127 (subnet-engine/engine-console/cli/file-sync/docs/au
+flist-arena-prototype.run - flist-arena-prototype (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-arena-
+flist-build-time-profile.run - flist-build-time-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-bui
+flist-building-100k-files.run - flist-building-100k-files (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-bu
+flist-flag-matrix-audit.run - flist-flag-matrix-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-flag
+flist-flag-matrix-by-protocol.run - flist-flag-matrix-by-protocol (subnet-engine/engine-console/cli/file-sync/docs/audits/flis
+flist-flag-matrix.run - flist-flag-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-flag-matri
+flist-flags-per-proto.run - flist-flags-per-proto (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-flags-
+fuzz-corpus-gaps.run - fuzz-corpus-gaps (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-corpus-gaps.
+fuzz-corpus-inventory.run - fuzz-corpus-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-corpus-
+fuzz-coverage-gap-followups.run - fuzz-coverage-gap-followups (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-c
+fuzz-coverage-matrix.run - fuzz-coverage-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-coverage
+fuzzy-basis-search.run - fuzzy-basis-search (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzzy-basis-sea
+iconv-feature-design.run - iconv-feature-design (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-feature
+iconv-filename-converter-design.run - iconv-filename-converter-design (subnet-engine/engine-console/cli/file-sync/docs/audits/ic
+iconv-filter-rules.run - iconv-filter-rules (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-filter-ru
+iconv-inert.run - iconv-inert (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-inert.md)
+iconv-parse-deadend.run - iconv-parse-deadend (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-parse-de
+iconv-pipeline.run - iconv-pipeline (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-pipeline.md)
+ignored-tests.run - ignored-tests (subnet-engine/engine-console/cli/file-sync/docs/audits/ignored-tests.md)
+incremental-flist-memory-bench.run - incremental-flist-memory-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/inc
+info-debug-flags-matrix.run - info-debug-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/info-debug
+info-flags-audit.run - info-flags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/info-flags-audit.
+info-flags-matrix.run - info-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/info-flags-matri
+info-flags-verbosity-matrix.run - info-flags-verbosity-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/info-f
+init-time-backend-selection.run - init-time-backend-selection (subnet-engine/engine-console/cli/file-sync/docs/audits/init-t
+interop-known-failures-inventory.run - interop-known-failures-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/i
+io-uring-adaptive-buffer-sizing.run - io-uring-adaptive-buffer-sizing (subnet-engine/engine-console/cli/file-sync/docs/audits/io
+io-uring-bgid-exhaustion.run - io-uring-bgid-exhaustion (subnet-engine/engine-console/cli/file-sync/docs/audits/io-uring-
+io-uring-bgid-namespace.run - io-uring-bgid-namespace (subnet-engine/engine-console/cli/file-sync/docs/audits/io-uring-b
+io-uring-fixed-buffer-audit.run - io-uring-fixed-buffer-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/io-uri
+io-uring-fixed-buffer-invariants-audit.run - io-uring-fixed-buffer-invariants-audit (subnet-engine/engine-console/cli/file-sync/docs/au
+io-uring-fixed-buffer-registration.run - io-uring-fixed-buffer-registration (subnet-engine/engine-console/cli/file-sync/docs/audits
+io-uring-sqpoll-mmap-interaction.run - io-uring-sqpoll-mmap-interaction (subnet-engine/engine-console/cli/file-sync/docs/audits/i
+io_uring_sqpoll_mmap_pagefault.run - io_uring_sqpoll_mmap_pagefault (subnet-engine/engine-console/cli/file-sync/docs/audits/io_
+iocp-sync-blocking-audit.run - iocp-sync-blocking-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/iocp-sync
+iouring-bgid-namespace.run - iouring-bgid-namespace (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-bgi
+iouring-data-path-coverage.run - iouring-data-path-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring
+iouring-fixed-buffer-registration.run - iouring-fixed-buffer-registration (subnet-engine/engine-console/cli/file-sync/docs/audits/
+iouring-linkat-wiring-sites.run - iouring-linkat-wiring-sites (subnet-engine/engine-console/cli/file-sync/docs/audits/iourin
+iouring-pbuf-ring.run - iouring-pbuf-ring (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-pbuf-rin
+iouring-pipe-stdio.run - iouring-pipe-stdio (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-pipe-st
+iouring-registered-buffer-adaptive-sizing.run - iouring-registered-buffer-adaptive-sizing (subnet-engine/engine-console/cli/file-sync/docs
+iouring-renameat2-wiring-sites.run - iouring-renameat2-wiring-sites (subnet-engine/engine-console/cli/file-sync/docs/audits/iou
+iouring-socket-sqpoll-defer-taskrun.run - iouring-socket-sqpoll-defer-taskrun (subnet-engine/engine-console/cli/file-sync/docs/audit
+iouring-sqpoll-bench-plan.run - iouring-sqpoll-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-
+ius-2-send-zc-kernel-compat-matrix.run - ius-2-send-zc-kernel-compat-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits
+known-failures-eliminate.run - known-failures-eliminate (subnet-engine/engine-console/cli/file-sync/docs/audits/known-fai
+macos-dispatch-io.run - macos-dispatch-io (subnet-engine/engine-console/cli/file-sync/docs/audits/macos-dispatch-i
+macos-fastio-fallback.run - macos-fastio-fallback (subnet-engine/engine-console/cli/file-sync/docs/audits/macos-fastio
+macos-metadata-batching-audit.run - macos-metadata-batching-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/maco
+madvise-willneed-prefault.run - madvise-willneed-prefault (subnet-engine/engine-console/cli/file-sync/docs/audits/madvise-
+md4-md5-simd-dispatch.run - md4-md5-simd-dispatch (subnet-engine/engine-console/cli/file-sync/docs/audits/md4-md5-simd
+metadata-apply-time-100k.run - metadata-apply-time-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/metadata-
+metadata-unsafe-triage.run - metadata-unsafe-triage (subnet-engine/engine-console/cli/file-sync/docs/audits/metadata-un
+mmap-iouring-co-usage.run - mmap-iouring-co-usage (subnet-engine/engine-console/cli/file-sync/docs/audits/mmap-iouring
+mmap-iouring-sqpoll-pagefaults.run - mmap-iouring-sqpoll-pagefaults (subnet-engine/engine-console/cli/file-sync/docs/audits/mma
+mmap-map-populate-evaluation.run - mmap-map-populate-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/mmap-
+mmap-page-fault-iouring-sqpoll.run - mmap-page-fault-iouring-sqpoll (subnet-engine/engine-console/cli/file-sync/docs/audits/mma
+module-loc-audit-session.run - module-loc-audit-session (subnet-engine/engine-console/cli/file-sync/docs/audits/module-lo
+multi-root-transfer-scenarios.run - multi-root-transfer-scenarios (subnet-engine/engine-console/cli/file-sync/docs/audits/mult
+multiplex-framing-all-tags.run - multiplex-framing-all-tags (subnet-engine/engine-console/cli/file-sync/docs/audits/multipl
+multiplex-msg-tags-audit.run - multiplex-msg-tags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/multiplex
+must-use-coverage-audit.run - must-use-coverage-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/must-use-c
+must-use-coverage.run - must-use-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/must-use-coverag
+mutex-implementation-policy.run - mutex-implementation-policy (subnet-engine/engine-console/cli/file-sync/docs/audits/mutex-
+mutex-poison-policy.run - mutex-poison-policy (subnet-engine/engine-console/cli/file-sync/docs/audits/mutex-poison-p
+net-rio-1-api-surface.run - net-rio-1-api-surface (subnet-engine/engine-console/cli/file-sync/docs/audits/net-rio-1-ap
+newtype-audit.run - newtype-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/newtype-audit.md)
+newtype-coverage.run - newtype-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/newtype-coverage.
+no-change-quick-check-100k.run - no-change-quick-check-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/no-chan
+parallel-dispatch-overhead-profile.run - parallel-dispatch-overhead-profile (subnet-engine/engine-console/cli/file-sync/docs/audits
+parallel-dispatch-overhead.run - parallel-dispatch-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/paralle
+parallel-dispatch-wire-format-verification.run - parallel-dispatch-wire-format-verification (subnet-engine/engine-console/cli/file-sync/doc
+parallel-signature-scaling.run - parallel-signature-scaling (subnet-engine/engine-console/cli/file-sync/docs/audits/paralle
+parallel-stat-batch-size-profile.run - parallel-stat-batch-size-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/p
+parallel-stat-batch-size.run - parallel-stat-batch-size (subnet-engine/engine-console/cli/file-sync/docs/audits/parallel-
+parallel-stat-collection.run - parallel-stat-collection (subnet-engine/engine-console/cli/file-sync/docs/audits/parallel-
+parallel-stat-threshold-nfs.run - parallel-stat-threshold-nfs (subnet-engine/engine-console/cli/file-sync/docs/audits/parall
+parbridge-vs-workstealing-bench.run - parbridge-vs-workstealing-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/pa
+path-inheritance-compression-audit.run - path-inheritance-compression-audit (subnet-engine/engine-console/cli/file-sync/docs/audits
+path-inheritance-conformance.run - path-inheritance-conformance (subnet-engine/engine-console/cli/file-sync/docs/audits/path-
+path-overhead-per-fileentry.run - path-overhead-per-fileentry (subnet-engine/engine-console/cli/file-sync/docs/audits/path-o
+pathbuf-arc-path-rss-overhead.run - pathbuf-arc-path-rss-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/path
+per-file-vs-shared-uring-ring.run - per-file-vs-shared-uring-ring (subnet-engine/engine-console/cli/file-sync/docs/audits/per-
+pip-1-token-loop-vs-parallel-applier-2026-05-21.run - pip-1-token-loop-vs-parallel-applier-2026-05-21 (subnet-engine/engine-console/cli/file-syn
+platform-backend-enum-unify.run - platform-backend-enum-unify (subnet-engine/engine-console/cli/file-sync/docs/audits/platfo
+post-3-master-clippy-debt.run - post-3-master-clippy-debt (subnet-engine/engine-console/cli/file-sync/docs/audits/post-3-m
+post-5-ignored-tests-followup.run - post-5-ignored-tests-followup (subnet-engine/engine-console/cli/file-sync/docs/audits/post
+post-7-master-clippy-residuals.run - post-7-master-clippy-residuals (subnet-engine/engine-console/cli/file-sync/docs/audits/pos
+post-8-enforce-limits-ci.run - post-8-enforce-limits-ci (subnet-engine/engine-console/cli/file-sync/docs/audits/post-8-en
+prc-3a-dacl-posix-overlap.run - prc-3a-dacl-posix-overlap (subnet-engine/engine-console/cli/file-sync/docs/audits/prc-3a-d
+profiling-100k-files.run - profiling-100k-files (subnet-engine/engine-console/cli/file-sync/docs/audits/profiling-100
+progress-line-format-audit.run - progress-line-format-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/progres
+progress-line-format.run - progress-line-format (subnet-engine/engine-console/cli/file-sync/docs/audits/progress-line
+protocol-28-32-interop-matrix.run - protocol-28-32-interop-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/prot
+reorder-buffer-cache-strategy.run - reorder-buffer-cache-strategy (subnet-engine/engine-console/cli/file-sync/docs/audits/reor
+reorder-buffer-memory-100k.run - reorder-buffer-memory-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/reorder
+reorder-buffer-memory-profile.run - reorder-buffer-memory-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/reor
+reorder-bypass-delay-updates-1886.run - reorder-bypass-delay-updates-1886 (subnet-engine/engine-console/cli/file-sync/docs/audits/
+reorderbuffer-cache-behavior-static.run - reorderbuffer-cache-behavior-static (subnet-engine/engine-console/cli/file-sync/docs/audit
+reorderbuffer-cache-behavior.run - reorderbuffer-cache-behavior (subnet-engine/engine-console/cli/file-sync/docs/audits/reord
+reorderbuffer-cache-profile.run - reorderbuffer-cache-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/reorde
+rerr-exit-code-audit.run - rerr-exit-code-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/rerr-exit-cod
+rerr-exit-code-coverage.run - rerr-exit-code-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/rerr-exit-
+rerr-exit-code-matrix.run - rerr-exit-code-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/rerr-exit-co
+rjn-1-apply-chunk-parallel-call-sites-2026-05-21.run - rjn-1-apply-chunk-parallel-call-sites-2026-05-21 (subnet-engine/engine-console/cli/file-sy
+rob-1-reorder-ring-cap-audit.run - rob-1-reorder-ring-cap-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-1
+rob-1-ring-cap-formula.run - rob-1-ring-cap-formula (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-1-ring-
+rob-4-reorder-pressure-paths.run - rob-4-reorder-pressure-paths (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-4
+rob-spill-prevention.run - rob-spill-prevention (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-spill-pre
+rss-3-fileentry-size-breakdown.run - rss-3-fileentry-size-breakdown (subnet-engine/engine-console/cli/file-sync/docs/audits/rss
+rss-flist-vec-vs-pool.run - rss-flist-vec-vs-pool (subnet-engine/engine-console/cli/file-sync/docs/audits/rss-flist-ve
+rss-pathbuf-arcpath-overhead.run - rss-pathbuf-arcpath-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/rss-p
+rsync-filter-inheritance.run - rsync-filter-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/rsync-fil
+rust-2024-edition-migration.run - rust-2024-edition-migration (subnet-engine/engine-console/cli/file-sync/docs/audits/rust-2
+rust-2024-msrv-reconciliation.run - rust-2024-msrv-reconciliation (subnet-engine/engine-console/cli/file-sync/docs/audits/rust
+rustdoc-coverage.run - rustdoc-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/rustdoc-coverage.
+sec-1-a-path-syscall-surface-2026-05-20.run - sec-1-a-path-syscall-surface-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/a
+sec-1-k-macos-at-syscalls-2026-05-21.run - sec-1-k-macos-at-syscalls-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/audi
+sec-1-l-windows-ntfs-handle-audit-2026-05-21.run - sec-1-l-windows-ntfs-handle-audit-2026-05-21 (subnet-engine/engine-console/cli/file-sync/d
+sec-1-path-syscall-audit-2026-05-22.run - sec-1-path-syscall-audit-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/audit
+security-rsync-3-4-3-cve-audit-2026-05-20.run - security-rsync-3-4-3-cve-audit-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs
+security-upstream-audit-history.run - security-upstream-audit-history (subnet-engine/engine-console/cli/file-sync/docs/audits/se
+shared-iouring-session-instance.run - shared-iouring-session-instance (subnet-engine/engine-console/cli/file-sync/docs/audits/sh
+should-inject-aes-gcm-ciphers.run - should-inject-aes-gcm-ciphers (subnet-engine/engine-console/cli/file-sync/docs/audits/shou
+smr-4-regression-strategy.run - smr-4-regression-strategy (subnet-engine/engine-console/cli/file-sync/docs/audits/smr-4-re
+sparse-writer-decorator.run - sparse-writer-decorator (subnet-engine/engine-console/cli/file-sync/docs/audits/sparse-wri
+spill-rs-decomposition-plan.run - spill-rs-decomposition-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/spill-
+spl-10-enforce-limits.run - spl-10-enforce-limits (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-10-enfor
+spl-31-avx512-shape.run - spl-31-avx512-shape (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-31-avx512-
+spl-38f-parallel-apply-reexports.run - spl-38f-parallel-apply-reexports (subnet-engine/engine-console/cli/file-sync/docs/audits/s
+spl-8-resolved-after-spl-13.run - spl-8-resolved-after-spl-13 (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-8-
+spl-8-still-blocked.run - spl-8-still-blocked (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-8-still-bl
+spl-9-mod-reexports.run - spl-9-mod-reexports (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-9-mod-reex
+splice-ssh-stdio.run - splice-ssh-stdio (subnet-engine/engine-console/cli/file-sync/docs/audits/splice-ssh-stdio.
+spsc-disk-commit-utilization.run - spsc-disk-commit-utilization (subnet-engine/engine-console/cli/file-sync/docs/audits/spsc-
+ssc-3-ssh-config-parser-evaluation-2026-05-21.run - ssc-3-ssh-config-parser-evaluation-2026-05-21 (subnet-engine/engine-console/cli/file-sync/
+ssf-1-socketpair-fallback-sites-2026-05-21.run - ssf-1-socketpair-fallback-sites-2026-05-21 (subnet-engine/engine-console/cli/file-sync/doc
+ssh-cipher-compression.run - ssh-cipher-compression (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-cipher-
+ssh-daemon-perf-verification.run - ssh-daemon-perf-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-d
+ssh-process-management.run - ssh-process-management (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-process
+ssh-single-socketpair-bidirectional.run - ssh-single-socketpair-bidirectional (subnet-engine/engine-console/cli/file-sync/docs/audit
+ssh-socketpair-claim-verification.run - ssh-socketpair-claim-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/
+ssh-socketpair-vs-anonymous-pipes-verification.run - ssh-socketpair-vs-anonymous-pipes-verification (subnet-engine/engine-console/cli/file-sync
+ssh-socketpair-vs-pipes.run - ssh-socketpair-vs-pipes (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-socket
+ssh-stderr-handling.run - ssh-stderr-handling (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-stderr-han
+ssh-transport-async-evaluation.run - ssh-transport-async-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh
+ssh-transport-timeout-coverage.run - ssh-transport-timeout-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh
+ssr-2-subprocess-ssh-path.run - ssr-2-subprocess-ssh-path (subnet-engine/engine-console/cli/file-sync/docs/audits/ssr-2-su
+stat-syscall-overhead-100k.run - stat-syscall-overhead-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/stat-sy
+stats-block-format-audit.run - stats-block-format-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/stats-blo
+stats-block-format.run - stats-block-format (subnet-engine/engine-console/cli/file-sync/docs/audits/stats-block-for
+stats-output-format.run - stats-output-format (subnet-engine/engine-console/cli/file-sync/docs/audits/stats-output-f
+stdlib-sync-channel-overhead.run - stdlib-sync-channel-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/stdli
+sve-rolling-checksum-feasibility.run - sve-rolling-checksum-feasibility (subnet-engine/engine-console/cli/file-sync/docs/audits/s
+sync-channel-overhead-profile.run - sync-channel-overhead-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/sync
+task-1601-status.run - task-1601-status (subnet-engine/engine-console/cli/file-sync/docs/audits/task-1601-status.
+tcpdump-daemon-filter-pull.run - tcpdump-daemon-filter-pull (subnet-engine/engine-console/cli/file-sync/docs/audits/tcpdump
+tcpdump-daemon-proto28-29.run - tcpdump-daemon-proto28-29 (subnet-engine/engine-console/cli/file-sync/docs/audits/tcpdump-
+tcpdump-daemon-server-side-filter-pull.run - tcpdump-daemon-server-side-filter-pull (subnet-engine/engine-console/cli/file-sync/docs/au
+test-windows-path-audit-2026-05-19.run - test-windows-path-audit-2026-05-19 (subnet-engine/engine-console/cli/file-sync/docs/audits
+tokio-dependency-boundary-2026.run - tokio-dependency-boundary-2026 (subnet-engine/engine-console/cli/file-sync/docs/audits/tok
+tokio-vs-asyncstd-daemon.run - tokio-vs-asyncstd-daemon (subnet-engine/engine-console/cli/file-sync/docs/audits/tokio-vs-
+transfer-hot-path-channel-overhead-static.run - transfer-hot-path-channel-overhead-static (subnet-engine/engine-console/cli/file-sync/docs
+unsafe-safety-comment-audit.run - unsafe-safety-comment-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/unsafe
+unwrap-expect-audit.run - unwrap-expect-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/unwrap-expect-
+unwrap-expect-library-crates.run - unwrap-expect-library-crates (subnet-engine/engine-console/cli/file-sync/docs/audits/unwra
+upstream-3.4.2-acl-non-root-parity.run - upstream-3.4.2-acl-non-root-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+upstream-3.4.2-allocator-zeroing-parity.run - upstream-3.4.2-allocator-zeroing-parity (subnet-engine/engine-console/cli/file-sync/docs/a
+upstream-3.4.2-avx2-mul-one-parity.run - upstream-3.4.2-avx2-mul-one-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+upstream-3.4.2-clean-fname-parity.run - upstream-3.4.2-clean-fname-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/
+upstream-3.4.2-dirs-option-parity.run - upstream-3.4.2-dirs-option-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/
+upstream-3.4.2-freebsd-xattrs-parity.run - upstream-3.4.2-freebsd-xattrs-parity (subnet-engine/engine-console/cli/file-sync/docs/audi
+upstream-3.4.2-leading-slashes-parity.run - upstream-3.4.2-leading-slashes-parity (subnet-engine/engine-console/cli/file-sync/docs/aud
+upstream-3.4.2-md4-buf1-parity.run - upstream-3.4.2-md4-buf1-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/ups
+upstream-3.4.2-open-noatime-parity.run - upstream-3.4.2-open-noatime-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+upstream-3.4.2-token-decoder-parity.run - upstream-3.4.2-token-decoder-parity (subnet-engine/engine-console/cli/file-sync/docs/audit
+upstream-3.4.2-tzset-chroot-parity.run - upstream-3.4.2-tzset-chroot-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+upstream-3.4.2-vanished-dir-parity.run - upstream-3.4.2-vanished-dir-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+upstream-3.4.2-xattr-qsort-parity.run - upstream-3.4.2-xattr-qsort-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/
+upstream-3.4.2-y2038-parity.run - upstream-3.4.2-y2038-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/upstre
+upstream-3.4.4-conformance.run - upstream-3.4.4-conformance (subnet-engine/engine-console/cli/file-sync/docs/audits/upstrea
+uts-1-e-test6-actual-command.run - uts-1-e-test6-actual-command (subnet-engine/engine-console/cli/file-sync/docs/audits/uts-1
+uts-1-f-tcpdump-wire-parity.run - uts-1-f-tcpdump-wire-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/uts-1-
+uts-15-batch-mode-daemon-arg-defense.run - uts-15-batch-mode-daemon-arg-defense (subnet-engine/engine-console/cli/file-sync/docs/audi
+uts-15-d-batch-mode-tcpdump.run - uts-15-d-batch-mode-tcpdump (subnet-engine/engine-console/cli/file-sync/docs/audits/uts-15
+uts-22-b-ghsa-rjfm-3w2m-jf4f-status.run - uts-22-b-ghsa-rjfm-3w2m-jf4f-status (subnet-engine/engine-console/cli/file-sync/docs/audit
+uts-3-b-followup-non-trailing-slash-decision.run - uts-3-b-followup-non-trailing-slash-decision (subnet-engine/engine-console/cli/file-sync/d
+uts-7-5-daemon-filter-directive.run - uts-7-5-daemon-filter-directive (subnet-engine/engine-console/cli/file-sync/docs/audits/ut
+uts-9-daemon-gzip-download-goodbye.run - uts-9-daemon-gzip-download-goodbye (subnet-engine/engine-console/cli/file-sync/docs/audits
+uts-9-reopen-gzip-download-cutoff.run - uts-9-reopen-gzip-download-cutoff (subnet-engine/engine-console/cli/file-sync/docs/audits/
+uts-nextest-edge-a-runtests-inventory.run - uts-nextest-edge-a-runtests-inventory (subnet-engine/engine-console/cli/file-sync/docs/aud
+uts-v4-b-cvs-merge-modifier-gap.run - uts-v4-b-cvs-merge-modifier-gap (subnet-engine/engine-console/cli/file-sync/docs/audits/ut
+vec-fileentry-vs-pool.run - vec-fileentry-vs-pool (subnet-engine/engine-console/cli/file-sync/docs/audits/vec-fileentr
+was-6-hardlink-acl-inheritance.run - was-6-hardlink-acl-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/was
+win-p-1-fast-io-stubs.run - win-p-1-fast-io-stubs (subnet-engine/engine-console/cli/file-sync/docs/audits/win-p-1-fast
+win-p-2-splice-windows-equivalent.run - win-p-2-splice-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audits/
+win-p-3-vmsplice-windows-equivalent.run - win-p-3-vmsplice-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audit
+win-p-4-landlock-windows-equivalent.run - win-p-4-landlock-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audit
+win-p-5-sqpoll-windows-equivalent.run - win-p-5-sqpoll-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audits/
+win-tier2-stub-inventory.run - win-tier2-stub-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/win-tier2
+windows-acl-xattr-ci-matrix.run - windows-acl-xattr-ci-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/window
+windows-gnu-vs-msvc-evaluation.run - windows-gnu-vs-msvc-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/win
+windows-gnu-vs-msvc.run - windows-gnu-vs-msvc (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-gnu-vs
+windows-hardlink-acl-inheritance.run - windows-hardlink-acl-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/w
+windows-io-path-map.run - windows-io-path-map (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-io-pat
+windows-iocp-benchmark-plan.run - windows-iocp-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/window
+windows-iocp-benchmark.run - windows-iocp-benchmark (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-ioc
+windows-iocp-file-write-status.run - windows-iocp-file-write-status (subnet-engine/engine-console/cli/file-sync/docs/audits/win
+windows-iocp-hotspots-methodology.run - windows-iocp-hotspots-methodology (subnet-engine/engine-console/cli/file-sync/docs/audits/
+windows-path-edge-cases.run - windows-path-edge-cases (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-pa
+windows-path-normalization.run - windows-path-normalization (subnet-engine/engine-console/cli/file-sync/docs/audits/windows
+windows-path-separator-encoding.run - windows-path-separator-encoding (subnet-engine/engine-console/cli/file-sync/docs/audits/wi
+windows-path.run - windows-path (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-path.md)
+workqueue-sender-multi-producer-audit.run - workqueue-sender-multi-producer-audit (subnet-engine/engine-console/cli/file-sync/docs/aud
+workqueue-sp-vs-mp-overhead.run - workqueue-sp-vs-mp-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/workqu
+workspace-dependency-audit.run - workspace-dependency-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/workspa
+workspace-deps.run - workspace-deps (subnet-engine/engine-console/cli/file-sync/docs/audits/workspace-deps.md)
+wpc-verify-status-synthesis.run - wpc-verify-status-synthesis (subnet-engine/engine-console/cli/file-sync/docs/audits/wpc-ve
+zso-7-inc-recurse-per-segment-state-2026-05-21.run - zso-7-inc-recurse-per-segment-state-2026-05-21 (subnet-engine/engine-console/cli/file-sync
+zstd-batch-compatibility.run - zstd-batch-compatibility (subnet-engine/engine-console/cli/file-sync/docs/audits/zstd-batc
+zstd-batch-feasibility.run - zstd-batch-feasibility (subnet-engine/engine-console/cli/file-sync/docs/audits/zstd-batch-
+zsync-cleanup-audit.run - zsync-cleanup-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/zsync-cleanup-
+zsync-compact-keys-packed-feasibility.run - zsync-compact-keys-packed-feasibility (subnet-engine/engine-console/cli/file-sync/docs/aud
+zsync-golden-byte-stability.run - zsync-golden-byte-stability (subnet-engine/engine-console/cli/file-sync/docs/audits/zsync-
+zsync-interop-verification.run - zsync-interop-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/zsync-i
+zsync-simd-parity-verification.run - zsync-simd-parity-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/zsy
+list end
+layout start
+name: map-cli-file-sync-docs-audits
+caption: audits
+card start
+target: cli/file-sync/docs/audits/100k-metadata-apply-profile.run
+place: 0 0
+caption: 100k-metadata-apply-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/100k-m
+card end
+card start
+target: cli/file-sync/docs/audits/100k-stat-syscall-overhead.run
+place: 1 0
+caption: 100k-stat-syscall-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/100k-st
+card end
+card start
+target: cli/file-sync/docs/audits/abw-1-apply-batch-verify-write-overlap-2026-05-21.run
+place: 2 0
+caption: abw-1-apply-batch-verify-write-overlap-2026-05-21 (subnet-engine/engine-console/cli/file-s
+card end
+card start
+target: cli/file-sync/docs/audits/aes-gcm-vs-chacha20-arm-bench.run
+place: 3 0
+caption: aes-gcm-vs-chacha20-arm-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/aes-
+card end
+card start
+target: cli/file-sync/docs/audits/apple-fs-roundtrip.run
+place: 4 0
+caption: apple-fs-roundtrip (subnet-engine/engine-console/cli/file-sync/docs/audits/apple-fs-roundt
+card end
+card start
+target: cli/file-sync/docs/audits/applefs-appledouble-merge.run
+place: 5 0
+caption: applefs-appledouble-merge (subnet-engine/engine-console/cli/file-sync/docs/audits/applefs-
+card end
+card start
+target: cli/file-sync/docs/audits/arc-mutex-vec-contention.run
+place: 0 1
+caption: arc-mutex-vec-contention (subnet-engine/engine-console/cli/file-sync/docs/audits/arc-mutex
+card end
+card start
+target: cli/file-sync/docs/audits/arc-mutex-vec-parallel-stat-contention.run
+place: 1 1
+caption: arc-mutex-vec-parallel-stat-contention (subnet-engine/engine-console/cli/file-sync/docs/au
+card end
+card start
+target: cli/file-sync/docs/audits/arc-mutex-vec-parallel-stat-static.run
+place: 2 1
+caption: arc-mutex-vec-parallel-stat-static (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/arc-try-unwrap-classification.run
+place: 3 1
+caption: arc-try-unwrap-classification (subnet-engine/engine-console/cli/file-sync/docs/audits/arc-
+card end
+card start
+target: cli/file-sync/docs/audits/asy-1-threading-model.run
+place: 4 1
+caption: asy-1-threading-model (subnet-engine/engine-console/cli/file-sync/docs/audits/asy-1-thread
+card end
+card start
+target: cli/file-sync/docs/audits/async-daemon-listener.run
+place: 5 1
+caption: async-daemon-listener (subnet-engine/engine-console/cli/file-sync/docs/audits/async-daemon
+card end
+card start
+target: cli/file-sync/docs/audits/async-file-writer-trait.run
+place: 0 2
+caption: async-file-writer-trait (subnet-engine/engine-console/cli/file-sync/docs/audits/async-file
+card end
+card start
+target: cli/file-sync/docs/audits/async-io-uring-interaction.run
+place: 1 2
+caption: async-io-uring-interaction (subnet-engine/engine-console/cli/file-sync/docs/audits/async-i
+card end
+card start
+target: cli/file-sync/docs/audits/async-iouring-integration-impact.run
+place: 2 2
+caption: async-iouring-integration-impact (subnet-engine/engine-console/cli/file-sync/docs/audits/a
+card end
+card start
+target: cli/file-sync/docs/audits/async-ssh-transport-evaluation.run
+place: 3 2
+caption: async-ssh-transport-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/asy
+card end
+card start
+target: cli/file-sync/docs/audits/async-ssh-transport.run
+place: 4 2
+caption: async-ssh-transport (subnet-engine/engine-console/cli/file-sync/docs/audits/async-ssh-tran
+card end
+card start
+target: cli/file-sync/docs/audits/bgid-lifecycle.run
+place: 5 2
+caption: bgid-lifecycle (subnet-engine/engine-console/cli/file-sync/docs/audits/bgid-lifecycle.md)
+card end
+card start
+target: cli/file-sync/docs/audits/binary-startup-overhead.run
+place: 0 3
+caption: binary-startup-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/binary-sta
+card end
+card start
+target: cli/file-sync/docs/audits/br-13-beta-bench-2026-05-20.run
+place: 1 3
+caption: br-13-beta-bench-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/audits/br-13-
+card end
+card start
+target: cli/file-sync/docs/audits/br-3i-a-verify-chunk-audit-2026-05-20.run
+place: 2 3
+caption: br-3i-a-verify-chunk-audit-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/aud
+card end
+card start
+target: cli/file-sync/docs/audits/br-3j-a-dashmap-vs-sharded-2026-05-20.run
+place: 3 3
+caption: br-3j-a-dashmap-vs-sharded-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/aud
+card end
+card start
+target: cli/file-sync/docs/audits/br-4a-workspace-coverage-2026-05-20.run
+place: 4 3
+caption: br-4a-workspace-coverage-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/br-5b-non-required-ci-triage.run
+place: 5 3
+caption: br-5b-non-required-ci-triage (subnet-engine/engine-console/cli/file-sync/docs/audits/br-5b
+card end
+card start
+target: cli/file-sync/docs/audits/bsd-aio.run
+place: 0 4
+caption: bsd-aio (subnet-engine/engine-console/cli/file-sync/docs/audits/bsd-aio.md)
+card end
+card start
+target: cli/file-sync/docs/audits/buffer-pool-capacity-sizing.run
+place: 1 4
+caption: buffer-pool-capacity-sizing (subnet-engine/engine-console/cli/file-sync/docs/audits/buffer
+card end
+card start
+target: cli/file-sync/docs/audits/bufferpool-current-state.run
+place: 2 4
+caption: bufferpool-current-state (subnet-engine/engine-console/cli/file-sync/docs/audits/bufferpoo
+card end
+card start
+target: cli/file-sync/docs/audits/bufferpool-sharded-benchmark-plan.run
+place: 3 4
+caption: bufferpool-sharded-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/capture-replay-harness.run
+place: 4 4
+caption: capture-replay-harness (subnet-engine/engine-console/cli/file-sync/docs/audits/capture-rep
+card end
+card start
+target: cli/file-sync/docs/audits/checksum-io-pattern-vs-upstream.run
+place: 5 4
+caption: checksum-io-pattern-vs-upstream (subnet-engine/engine-console/cli/file-sync/docs/audits/ch
+card end
+card start
+target: cli/file-sync/docs/audits/checksum-mode-computation-cost.run
+place: 0 5
+caption: checksum-mode-computation-cost (subnet-engine/engine-console/cli/file-sync/docs/audits/che
+card end
+card start
+target: cli/file-sync/docs/audits/checksum-mode-cost-profile.run
+place: 1 5
+caption: checksum-mode-cost-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/checksu
+card end
+card start
+target: cli/file-sync/docs/audits/checksum-mode-upstream-profile-csm3.run
+place: 2 5
+caption: checksum-mode-upstream-profile-csm3 (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/checksum-sync-regression-diagnosis.run
+place: 3 5
+caption: checksum-sync-regression-diagnosis (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/ci-workflow-hazards.run
+place: 4 5
+caption: ci-workflow-hazards (subnet-engine/engine-console/cli/file-sync/docs/audits/ci-workflow-ha
+card end
+card start
+target: cli/file-sync/docs/audits/cim-lockfile-4-audit-report.run
+place: 5 5
+caption: cim-lockfile-4-audit-report (subnet-engine/engine-console/cli/file-sync/docs/audits/cim-lo
+card end
+card start
+target: cli/file-sync/docs/audits/cli-argument-parity-vs-rsync-manpage.run
+place: 0 6
+caption: cli-argument-parity-vs-rsync-manpage (subnet-engine/engine-console/cli/file-sync/docs/audi
+card end
+card start
+target: cli/file-sync/docs/audits/cli-argument-parity.run
+place: 1 6
+caption: cli-argument-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-argument-p
+card end
+card start
+target: cli/file-sync/docs/audits/cli-parity-audit.run
+place: 2 6
+caption: cli-parity-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-parity-audit.
+card end
+card start
+target: cli/file-sync/docs/audits/cli-parity-vs-man-page.run
+place: 3 6
+caption: cli-parity-vs-man-page (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-parity-
+card end
+card start
+target: cli/file-sync/docs/audits/cli-parity-vs-rsync-man.run
+place: 4 6
+caption: cli-parity-vs-rsync-man (subnet-engine/engine-console/cli/file-sync/docs/audits/cli-parity
+card end
+card start
+target: cli/file-sync/docs/audits/cli-preflight-emission-inventory.run
+place: 5 6
+caption: cli-preflight-emission-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/c
+card end
+card start
+target: cli/file-sync/docs/audits/clippy-waiver-audit-session.run
+place: 0 7
+caption: clippy-waiver-audit-session (subnet-engine/engine-console/cli/file-sync/docs/audits/clippy
+card end
+card start
+target: cli/file-sync/docs/audits/compat-flags-audit.run
+place: 1 7
+caption: compat-flags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/compat-flags-au
+card end
+card start
+target: cli/file-sync/docs/audits/compat-flags-full-matrix-2106.run
+place: 2 7
+caption: compat-flags-full-matrix-2106 (subnet-engine/engine-console/cli/file-sync/docs/audits/comp
+card end
+card start
+target: cli/file-sync/docs/audits/compat-flags-matrix.run
+place: 3 7
+caption: compat-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/compat-flags-m
+card end
+card start
+target: cli/file-sync/docs/audits/compatibility-flags-matrix.run
+place: 4 7
+caption: compatibility-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/compati
+card end
+card start
+target: cli/file-sync/docs/audits/compatibility-flags-mutual-exclusion-matrix.run
+place: 5 7
+caption: compatibility-flags-mutual-exclusion-matrix (subnet-engine/engine-console/cli/file-sync/do
+card end
+card start
+target: cli/file-sync/docs/audits/compatibility-flags-transfer-matrix.run
+place: 0 8
+caption: compatibility-flags-transfer-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/cross-platform-ci-coverage.run
+place: 1 8
+caption: cross-platform-ci-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/cross-p
+card end
+card start
+target: cli/file-sync/docs/audits/cross-platform-ci-hazards.run
+place: 2 8
+caption: cross-platform-ci-hazards (subnet-engine/engine-console/cli/file-sync/docs/audits/cross-pl
+card end
+card start
+target: cli/file-sync/docs/audits/cross-platform-fast-io-gap-bench.run
+place: 3 8
+caption: cross-platform-fast-io-gap-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/c
+card end
+card start
+target: cli/file-sync/docs/audits/cross-platform-parity-matrix.run
+place: 4 8
+caption: cross-platform-parity-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/cross
+card end
+card start
+target: cli/file-sync/docs/audits/csm-2-checksum-hot-path-profile.run
+place: 5 8
+caption: csm-2-checksum-hot-path-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/cs
+card end
+card start
+target: cli/file-sync/docs/audits/csm-4-strong-checksum-upstream-parity.run
+place: 0 9
+caption: csm-4-strong-checksum-upstream-parity (subnet-engine/engine-console/cli/file-sync/docs/aud
+card end
+card start
+target: cli/file-sync/docs/audits/csm-5-c-io-pattern.run
+place: 1 9
+caption: csm-5-c-io-pattern (subnet-engine/engine-console/cli/file-sync/docs/audits/csm-5-c-io-patt
+card end
+card start
+target: cli/file-sync/docs/audits/csm-6-c-simd-coverage.run
+place: 2 9
+caption: csm-6-c-simd-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/csm-6-c-simd
+card end
+card start
+target: cli/file-sync/docs/audits/csm-7-contributor-synthesis.run
+place: 3 9
+caption: csm-7-contributor-synthesis (subnet-engine/engine-console/cli/file-sync/docs/audits/csm-7-
+card end
+card start
+target: cli/file-sync/docs/audits/csp-1-rolling-simd-checksum-sync-regression.run
+place: 4 9
+caption: csp-1-rolling-simd-checksum-sync-regression (subnet-engine/engine-console/cli/file-sync/do
+card end
+card start
+target: cli/file-sync/docs/audits/cve-uts351-matrix.run
+place: 5 9
+caption: cve-uts351-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/cve-uts351-matri
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-async-listener-rfc.run
+place: 0 10
+caption: daemon-async-listener-rfc (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-a
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-async-runtime-eval.run
+place: 1 10
+caption: daemon-async-runtime-eval (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-a
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-bufreader-vs-ssh-stdio.run
+place: 2 10
+caption: daemon-bufreader-vs-ssh-stdio (subnet-engine/engine-console/cli/file-sync/docs/audits/daem
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-chroot-privilege-drop.run
+place: 3 10
+caption: daemon-chroot-privilege-drop (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-chroot-uid-drop-audit.run
+place: 4 10
+caption: daemon-chroot-uid-drop-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-chroot-uid-drop.run
+place: 5 10
+caption: daemon-chroot-uid-drop (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-chro
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-concurrency-bench-plan.run
+place: 0 11
+caption: daemon-concurrency-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/daem
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-event-loop-multiplexing.run
+place: 1 11
+caption: daemon-event-loop-multiplexing (subnet-engine/engine-console/cli/file-sync/docs/audits/dae
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-handshake-overhead.run
+place: 2 11
+caption: daemon-handshake-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/daemon-h
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-module-access-latency.run
+place: 3 11
+caption: daemon-module-access-latency (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-thread-per-connection-1673.run
+place: 4 11
+caption: daemon-thread-per-connection-1673 (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-thread-per-connection-scalability.run
+place: 5 11
+caption: daemon-thread-per-connection-scalability (subnet-engine/engine-console/cli/file-sync/docs/
+card end
+card start
+target: cli/file-sync/docs/audits/daemon-thread-per-connection.run
+place: 0 12
+caption: daemon-thread-per-connection (subnet-engine/engine-console/cli/file-sync/docs/audits/daemo
+card end
+card start
+target: cli/file-sync/docs/audits/debug-flags-audit.run
+place: 1 12
+caption: debug-flags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/debug-flags-audi
+card end
+card start
+target: cli/file-sync/docs/audits/debug-flags-matrix.run
+place: 2 12
+caption: debug-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/debug-flags-mat
+card end
+card start
+target: cli/file-sync/docs/audits/debug-flags-verbosity-matrix.run
+place: 3 12
+caption: debug-flags-verbosity-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/debug
+card end
+card start
+target: cli/file-sync/docs/audits/delta-apply-vs-wire-read-time.run
+place: 4 12
+caption: delta-apply-vs-wire-read-time (subnet-engine/engine-console/cli/file-sync/docs/audits/delt
+card end
+card start
+target: cli/file-sync/docs/audits/delta-sender-parallel-rolling-hash.run
+place: 5 12
+caption: delta-sender-parallel-rolling-hash (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/delta-wire-format-audit.run
+place: 0 13
+caption: delta-wire-format-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/delta-wire
+card end
+card start
+target: cli/file-sync/docs/audits/delta-wire-format-internal.run
+place: 1 13
+caption: delta-wire-format-internal (subnet-engine/engine-console/cli/file-sync/docs/audits/delta-w
+card end
+card start
+target: cli/file-sync/docs/audits/dep-1-dependabot-triage.run
+place: 2 13
+caption: dep-1-dependabot-triage (subnet-engine/engine-console/cli/file-sync/docs/audits/dep-1-depe
+card end
+card start
+target: cli/file-sync/docs/audits/deprecated-api-audit.run
+place: 3 13
+caption: deprecated-api-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/deprecated-ap
+card end
+card start
+target: cli/file-sync/docs/audits/dg-3d-finish-file-uncontended.run
+place: 4 13
+caption: dg-3d-finish-file-uncontended (subnet-engine/engine-console/cli/file-sync/docs/audits/dg-3
+card end
+card start
+target: cli/file-sync/docs/audits/dis-3-cold-start-phase-decomposition.run
+place: 5 13
+caption: dis-3-cold-start-phase-decomposition (subnet-engine/engine-console/cli/file-sync/docs/audi
+card end
+card start
+target: cli/file-sync/docs/audits/dis-4a-rsyncd-greeting-overhead.run
+place: 0 14
+caption: dis-4a-rsyncd-greeting-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+card end
+card start
+target: cli/file-sync/docs/audits/dis-4b-module-select-roundtrip.run
+place: 1 14
+caption: dis-4b-module-select-roundtrip (subnet-engine/engine-console/cli/file-sync/docs/audits/dis
+card end
+card start
+target: cli/file-sync/docs/audits/dis-4c-auth-handshake-roundtrip.run
+place: 2 14
+caption: dis-4c-auth-handshake-roundtrip (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+card end
+card start
+target: cli/file-sync/docs/audits/dis-4d-flist-build-cold-start.run
+place: 3 14
+caption: dis-4d-flist-build-cold-start (subnet-engine/engine-console/cli/file-sync/docs/audits/dis-
+card end
+card start
+target: cli/file-sync/docs/audits/dis-4e-first-block-send-latency.run
+place: 4 14
+caption: dis-4e-first-block-send-latency (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+card end
+card start
+target: cli/file-sync/docs/audits/dis-5-cold-start-wire-byte-diff.run
+place: 5 14
+caption: dis-5-cold-start-wire-byte-diff (subnet-engine/engine-console/cli/file-sync/docs/audits/di
+card end
+card start
+target: cli/file-sync/docs/audits/disk-commit-iouring-batching.run
+place: 0 15
+caption: disk-commit-iouring-batching (subnet-engine/engine-console/cli/file-sync/docs/audits/disk-
+card end
+card start
+target: cli/file-sync/docs/audits/dmc-4-per-connection-rss.run
+place: 1 15
+caption: dmc-4-per-connection-rss (subnet-engine/engine-console/cli/file-sync/docs/audits/dmc-4-per
+card end
+card start
+target: cli/file-sync/docs/audits/dmc-con-4-alt-data-structures.run
+place: 2 15
+caption: dmc-con-4-alt-data-structures (subnet-engine/engine-console/cli/file-sync/docs/audits/dmc-
+card end
+card start
+target: cli/file-sync/docs/audits/double-buffered-checksum-pipeline-1759.run
+place: 3 15
+caption: double-buffered-checksum-pipeline-1759 (subnet-engine/engine-console/cli/file-sync/docs/au
+card end
+card start
+target: cli/file-sync/docs/audits/drain-parallel-contention-static-analysis.run
+place: 4 15
+caption: drain-parallel-contention-static-analysis (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/audits/drain-parallel-contention.run
+place: 5 15
+caption: drain-parallel-contention (subnet-engine/engine-console/cli/file-sync/docs/audits/drain-pa
+card end
+card start
+target: cli/file-sync/docs/audits/drain-parallel-mutex-vec-inventory.run
+place: 0 16
+caption: drain-parallel-mutex-vec-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/edg-goodbye-contract.run
+place: 1 16
+caption: edg-goodbye-contract (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-goodbye-c
+card end
+card start
+target: cli/file-sync/docs/audits/edg-panic-1-bare-slice-indexing.run
+place: 2 16
+caption: edg-panic-1-bare-slice-indexing (subnet-engine/engine-console/cli/file-sync/docs/audits/ed
+card end
+card start
+target: cli/file-sync/docs/audits/edg-panic-1-bare-slice-inventory.run
+place: 3 16
+caption: edg-panic-1-bare-slice-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/e
+card end
+card start
+target: cli/file-sync/docs/audits/edg-panic-4-buffered-fuzz.run
+place: 4 16
+caption: edg-panic-4-buffered-fuzz (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-pani
+card end
+card start
+target: cli/file-sync/docs/audits/edg-preflight-1-cli-checks.run
+place: 5 16
+caption: edg-preflight-1-cli-checks (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-pre
+card end
+card start
+target: cli/file-sync/docs/audits/edg-sandbox-silent-skip.run
+place: 0 17
+caption: edg-sandbox-silent-skip (subnet-engine/engine-console/cli/file-sync/docs/audits/edg-sandbo
+card end
+card start
+target: cli/file-sync/docs/audits/error-format-upstream-comparison.run
+place: 1 17
+caption: error-format-upstream-comparison (subnet-engine/engine-console/cli/file-sync/docs/audits/e
+card end
+card start
+target: cli/file-sync/docs/audits/error-message-string-audit.run
+place: 2 17
+caption: error-message-string-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/error-m
+card end
+card start
+target: cli/file-sync/docs/audits/error-message-strings-audit.run
+place: 3 17
+caption: error-message-strings-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/error-
+card end
+card start
+target: cli/file-sync/docs/audits/error-message-verbatim-audit.run
+place: 4 17
+caption: error-message-verbatim-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/error
+card end
+card start
+target: cli/file-sync/docs/audits/fake-super-privilege.run
+place: 5 17
+caption: fake-super-privilege (subnet-engine/engine-console/cli/file-sync/docs/audits/fake-super-pr
+card end
+card start
+target: cli/file-sync/docs/audits/fast-io-fallback-macos-vs-linux.run
+place: 0 18
+caption: fast-io-fallback-macos-vs-linux (subnet-engine/engine-console/cli/file-sync/docs/audits/fa
+card end
+card start
+target: cli/file-sync/docs/audits/fast-io-macos-fallback.run
+place: 1 18
+caption: fast-io-macos-fallback (subnet-engine/engine-console/cli/file-sync/docs/audits/fast-io-mac
+card end
+card start
+target: cli/file-sync/docs/audits/fastio-macos-fallback.run
+place: 2 18
+caption: fastio-macos-fallback (subnet-engine/engine-console/cli/file-sync/docs/audits/fastio-macos
+card end
+card start
+target: cli/file-sync/docs/audits/fcv-13-secrets-audit.run
+place: 3 18
+caption: fcv-13-secrets-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/fcv-13-secret
+card end
+card start
+target: cli/file-sync/docs/audits/fcv-16-rsyncd-conf-line-not-separate.run
+place: 4 18
+caption: fcv-16-rsyncd-conf-line-not-separate (subnet-engine/engine-console/cli/file-sync/docs/audi
+card end
+card start
+target: cli/file-sync/docs/audits/fcv-3-fuzz-coverage-gaps.run
+place: 5 18
+caption: fcv-3-fuzz-coverage-gaps (subnet-engine/engine-console/cli/file-sync/docs/audits/fcv-3-fuz
+card end
+card start
+target: cli/file-sync/docs/audits/filter-merge-inheritance-audit.run
+place: 0 19
+caption: filter-merge-inheritance-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/fil
+card end
+card start
+target: cli/file-sync/docs/audits/filter-merge-inheritance.run
+place: 1 19
+caption: filter-merge-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/filter-me
+card end
+card start
+target: cli/file-sync/docs/audits/filter-perishable-modifier-2126.run
+place: 2 19
+caption: filter-perishable-modifier-2126 (subnet-engine/engine-console/cli/file-sync/docs/audits/fi
+card end
+card start
+target: cli/file-sync/docs/audits/filter-sender-receiver-directives-2127.run
+place: 3 19
+caption: filter-sender-receiver-directives-2127 (subnet-engine/engine-console/cli/file-sync/docs/au
+card end
+card start
+target: cli/file-sync/docs/audits/flist-arena-prototype.run
+place: 4 19
+caption: flist-arena-prototype (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-arena-
+card end
+card start
+target: cli/file-sync/docs/audits/flist-build-time-profile.run
+place: 5 19
+caption: flist-build-time-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-bui
+card end
+card start
+target: cli/file-sync/docs/audits/flist-building-100k-files.run
+place: 0 20
+caption: flist-building-100k-files (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-bu
+card end
+card start
+target: cli/file-sync/docs/audits/flist-flag-matrix-audit.run
+place: 1 20
+caption: flist-flag-matrix-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-flag
+card end
+card start
+target: cli/file-sync/docs/audits/flist-flag-matrix-by-protocol.run
+place: 2 20
+caption: flist-flag-matrix-by-protocol (subnet-engine/engine-console/cli/file-sync/docs/audits/flis
+card end
+card start
+target: cli/file-sync/docs/audits/flist-flag-matrix.run
+place: 3 20
+caption: flist-flag-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-flag-matri
+card end
+card start
+target: cli/file-sync/docs/audits/flist-flags-per-proto.run
+place: 4 20
+caption: flist-flags-per-proto (subnet-engine/engine-console/cli/file-sync/docs/audits/flist-flags-
+card end
+card start
+target: cli/file-sync/docs/audits/fuzz-corpus-gaps.run
+place: 5 20
+caption: fuzz-corpus-gaps (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-corpus-gaps.
+card end
+card start
+target: cli/file-sync/docs/audits/fuzz-corpus-inventory.run
+place: 0 21
+caption: fuzz-corpus-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-corpus-
+card end
+card start
+target: cli/file-sync/docs/audits/fuzz-coverage-gap-followups.run
+place: 1 21
+caption: fuzz-coverage-gap-followups (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-c
+card end
+card start
+target: cli/file-sync/docs/audits/fuzz-coverage-matrix.run
+place: 2 21
+caption: fuzz-coverage-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzz-coverage
+card end
+card start
+target: cli/file-sync/docs/audits/fuzzy-basis-search.run
+place: 3 21
+caption: fuzzy-basis-search (subnet-engine/engine-console/cli/file-sync/docs/audits/fuzzy-basis-sea
+card end
+card start
+target: cli/file-sync/docs/audits/iconv-feature-design.run
+place: 4 21
+caption: iconv-feature-design (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-feature
+card end
+card start
+target: cli/file-sync/docs/audits/iconv-filename-converter-design.run
+place: 5 21
+caption: iconv-filename-converter-design (subnet-engine/engine-console/cli/file-sync/docs/audits/ic
+card end
+card start
+target: cli/file-sync/docs/audits/iconv-filter-rules.run
+place: 0 22
+caption: iconv-filter-rules (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-filter-ru
+card end
+card start
+target: cli/file-sync/docs/audits/iconv-inert.run
+place: 1 22
+caption: iconv-inert (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-inert.md)
+card end
+card start
+target: cli/file-sync/docs/audits/iconv-parse-deadend.run
+place: 2 22
+caption: iconv-parse-deadend (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-parse-de
+card end
+card start
+target: cli/file-sync/docs/audits/iconv-pipeline.run
+place: 3 22
+caption: iconv-pipeline (subnet-engine/engine-console/cli/file-sync/docs/audits/iconv-pipeline.md)
+card end
+card start
+target: cli/file-sync/docs/audits/ignored-tests.run
+place: 4 22
+caption: ignored-tests (subnet-engine/engine-console/cli/file-sync/docs/audits/ignored-tests.md)
+card end
+card start
+target: cli/file-sync/docs/audits/incremental-flist-memory-bench.run
+place: 5 22
+caption: incremental-flist-memory-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/inc
+card end
+card start
+target: cli/file-sync/docs/audits/info-debug-flags-matrix.run
+place: 0 23
+caption: info-debug-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/info-debug
+card end
+card start
+target: cli/file-sync/docs/audits/info-flags-audit.run
+place: 1 23
+caption: info-flags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/info-flags-audit.
+card end
+card start
+target: cli/file-sync/docs/audits/info-flags-matrix.run
+place: 2 23
+caption: info-flags-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/info-flags-matri
+card end
+card start
+target: cli/file-sync/docs/audits/info-flags-verbosity-matrix.run
+place: 3 23
+caption: info-flags-verbosity-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/info-f
+card end
+card start
+target: cli/file-sync/docs/audits/init-time-backend-selection.run
+place: 4 23
+caption: init-time-backend-selection (subnet-engine/engine-console/cli/file-sync/docs/audits/init-t
+card end
+card start
+target: cli/file-sync/docs/audits/interop-known-failures-inventory.run
+place: 5 23
+caption: interop-known-failures-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/i
+card end
+card start
+target: cli/file-sync/docs/audits/io-uring-adaptive-buffer-sizing.run
+place: 0 24
+caption: io-uring-adaptive-buffer-sizing (subnet-engine/engine-console/cli/file-sync/docs/audits/io
+card end
+card start
+target: cli/file-sync/docs/audits/io-uring-bgid-exhaustion.run
+place: 1 24
+caption: io-uring-bgid-exhaustion (subnet-engine/engine-console/cli/file-sync/docs/audits/io-uring-
+card end
+card start
+target: cli/file-sync/docs/audits/io-uring-bgid-namespace.run
+place: 2 24
+caption: io-uring-bgid-namespace (subnet-engine/engine-console/cli/file-sync/docs/audits/io-uring-b
+card end
+card start
+target: cli/file-sync/docs/audits/io-uring-fixed-buffer-audit.run
+place: 3 24
+caption: io-uring-fixed-buffer-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/io-uri
+card end
+card start
+target: cli/file-sync/docs/audits/io-uring-fixed-buffer-invariants-audit.run
+place: 4 24
+caption: io-uring-fixed-buffer-invariants-audit (subnet-engine/engine-console/cli/file-sync/docs/au
+card end
+card start
+target: cli/file-sync/docs/audits/io-uring-fixed-buffer-registration.run
+place: 5 24
+caption: io-uring-fixed-buffer-registration (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/io-uring-sqpoll-mmap-interaction.run
+place: 0 25
+caption: io-uring-sqpoll-mmap-interaction (subnet-engine/engine-console/cli/file-sync/docs/audits/i
+card end
+card start
+target: cli/file-sync/docs/audits/io_uring_sqpoll_mmap_pagefault.run
+place: 1 25
+caption: io_uring_sqpoll_mmap_pagefault (subnet-engine/engine-console/cli/file-sync/docs/audits/io_
+card end
+card start
+target: cli/file-sync/docs/audits/iocp-sync-blocking-audit.run
+place: 2 25
+caption: iocp-sync-blocking-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/iocp-sync
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-bgid-namespace.run
+place: 3 25
+caption: iouring-bgid-namespace (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-bgi
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-data-path-coverage.run
+place: 4 25
+caption: iouring-data-path-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-fixed-buffer-registration.run
+place: 5 25
+caption: iouring-fixed-buffer-registration (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-linkat-wiring-sites.run
+place: 0 26
+caption: iouring-linkat-wiring-sites (subnet-engine/engine-console/cli/file-sync/docs/audits/iourin
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-pbuf-ring.run
+place: 1 26
+caption: iouring-pbuf-ring (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-pbuf-rin
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-pipe-stdio.run
+place: 2 26
+caption: iouring-pipe-stdio (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-pipe-st
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-registered-buffer-adaptive-sizing.run
+place: 3 26
+caption: iouring-registered-buffer-adaptive-sizing (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-renameat2-wiring-sites.run
+place: 4 26
+caption: iouring-renameat2-wiring-sites (subnet-engine/engine-console/cli/file-sync/docs/audits/iou
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-socket-sqpoll-defer-taskrun.run
+place: 5 26
+caption: iouring-socket-sqpoll-defer-taskrun (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/iouring-sqpoll-bench-plan.run
+place: 0 27
+caption: iouring-sqpoll-bench-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/iouring-
+card end
+card start
+target: cli/file-sync/docs/audits/ius-2-send-zc-kernel-compat-matrix.run
+place: 1 27
+caption: ius-2-send-zc-kernel-compat-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/known-failures-eliminate.run
+place: 2 27
+caption: known-failures-eliminate (subnet-engine/engine-console/cli/file-sync/docs/audits/known-fai
+card end
+card start
+target: cli/file-sync/docs/audits/macos-dispatch-io.run
+place: 3 27
+caption: macos-dispatch-io (subnet-engine/engine-console/cli/file-sync/docs/audits/macos-dispatch-i
+card end
+card start
+target: cli/file-sync/docs/audits/macos-fastio-fallback.run
+place: 4 27
+caption: macos-fastio-fallback (subnet-engine/engine-console/cli/file-sync/docs/audits/macos-fastio
+card end
+card start
+target: cli/file-sync/docs/audits/macos-metadata-batching-audit.run
+place: 5 27
+caption: macos-metadata-batching-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/maco
+card end
+card start
+target: cli/file-sync/docs/audits/madvise-willneed-prefault.run
+place: 0 28
+caption: madvise-willneed-prefault (subnet-engine/engine-console/cli/file-sync/docs/audits/madvise-
+card end
+card start
+target: cli/file-sync/docs/audits/md4-md5-simd-dispatch.run
+place: 1 28
+caption: md4-md5-simd-dispatch (subnet-engine/engine-console/cli/file-sync/docs/audits/md4-md5-simd
+card end
+card start
+target: cli/file-sync/docs/audits/metadata-apply-time-100k.run
+place: 2 28
+caption: metadata-apply-time-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/metadata-
+card end
+card start
+target: cli/file-sync/docs/audits/metadata-unsafe-triage.run
+place: 3 28
+caption: metadata-unsafe-triage (subnet-engine/engine-console/cli/file-sync/docs/audits/metadata-un
+card end
+card start
+target: cli/file-sync/docs/audits/mmap-iouring-co-usage.run
+place: 4 28
+caption: mmap-iouring-co-usage (subnet-engine/engine-console/cli/file-sync/docs/audits/mmap-iouring
+card end
+card start
+target: cli/file-sync/docs/audits/mmap-iouring-sqpoll-pagefaults.run
+place: 5 28
+caption: mmap-iouring-sqpoll-pagefaults (subnet-engine/engine-console/cli/file-sync/docs/audits/mma
+card end
+card start
+target: cli/file-sync/docs/audits/mmap-map-populate-evaluation.run
+place: 0 29
+caption: mmap-map-populate-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/mmap-
+card end
+card start
+target: cli/file-sync/docs/audits/mmap-page-fault-iouring-sqpoll.run
+place: 1 29
+caption: mmap-page-fault-iouring-sqpoll (subnet-engine/engine-console/cli/file-sync/docs/audits/mma
+card end
+card start
+target: cli/file-sync/docs/audits/module-loc-audit-session.run
+place: 2 29
+caption: module-loc-audit-session (subnet-engine/engine-console/cli/file-sync/docs/audits/module-lo
+card end
+card start
+target: cli/file-sync/docs/audits/multi-root-transfer-scenarios.run
+place: 3 29
+caption: multi-root-transfer-scenarios (subnet-engine/engine-console/cli/file-sync/docs/audits/mult
+card end
+card start
+target: cli/file-sync/docs/audits/multiplex-framing-all-tags.run
+place: 4 29
+caption: multiplex-framing-all-tags (subnet-engine/engine-console/cli/file-sync/docs/audits/multipl
+card end
+card start
+target: cli/file-sync/docs/audits/multiplex-msg-tags-audit.run
+place: 5 29
+caption: multiplex-msg-tags-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/multiplex
+card end
+card start
+target: cli/file-sync/docs/audits/must-use-coverage-audit.run
+place: 0 30
+caption: must-use-coverage-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/must-use-c
+card end
+card start
+target: cli/file-sync/docs/audits/must-use-coverage.run
+place: 1 30
+caption: must-use-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/must-use-coverag
+card end
+card start
+target: cli/file-sync/docs/audits/mutex-implementation-policy.run
+place: 2 30
+caption: mutex-implementation-policy (subnet-engine/engine-console/cli/file-sync/docs/audits/mutex-
+card end
+card start
+target: cli/file-sync/docs/audits/mutex-poison-policy.run
+place: 3 30
+caption: mutex-poison-policy (subnet-engine/engine-console/cli/file-sync/docs/audits/mutex-poison-p
+card end
+card start
+target: cli/file-sync/docs/audits/net-rio-1-api-surface.run
+place: 4 30
+caption: net-rio-1-api-surface (subnet-engine/engine-console/cli/file-sync/docs/audits/net-rio-1-ap
+card end
+card start
+target: cli/file-sync/docs/audits/newtype-audit.run
+place: 5 30
+caption: newtype-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/newtype-audit.md)
+card end
+card start
+target: cli/file-sync/docs/audits/newtype-coverage.run
+place: 0 31
+caption: newtype-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/newtype-coverage.
+card end
+card start
+target: cli/file-sync/docs/audits/no-change-quick-check-100k.run
+place: 1 31
+caption: no-change-quick-check-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/no-chan
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-dispatch-overhead-profile.run
+place: 2 31
+caption: parallel-dispatch-overhead-profile (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-dispatch-overhead.run
+place: 3 31
+caption: parallel-dispatch-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/paralle
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-dispatch-wire-format-verification.run
+place: 4 31
+caption: parallel-dispatch-wire-format-verification (subnet-engine/engine-console/cli/file-sync/doc
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-signature-scaling.run
+place: 5 31
+caption: parallel-signature-scaling (subnet-engine/engine-console/cli/file-sync/docs/audits/paralle
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-stat-batch-size-profile.run
+place: 0 32
+caption: parallel-stat-batch-size-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/p
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-stat-batch-size.run
+place: 1 32
+caption: parallel-stat-batch-size (subnet-engine/engine-console/cli/file-sync/docs/audits/parallel-
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-stat-collection.run
+place: 2 32
+caption: parallel-stat-collection (subnet-engine/engine-console/cli/file-sync/docs/audits/parallel-
+card end
+card start
+target: cli/file-sync/docs/audits/parallel-stat-threshold-nfs.run
+place: 3 32
+caption: parallel-stat-threshold-nfs (subnet-engine/engine-console/cli/file-sync/docs/audits/parall
+card end
+card start
+target: cli/file-sync/docs/audits/parbridge-vs-workstealing-bench.run
+place: 4 32
+caption: parbridge-vs-workstealing-bench (subnet-engine/engine-console/cli/file-sync/docs/audits/pa
+card end
+card start
+target: cli/file-sync/docs/audits/path-inheritance-compression-audit.run
+place: 5 32
+caption: path-inheritance-compression-audit (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/path-inheritance-conformance.run
+place: 0 33
+caption: path-inheritance-conformance (subnet-engine/engine-console/cli/file-sync/docs/audits/path-
+card end
+card start
+target: cli/file-sync/docs/audits/path-overhead-per-fileentry.run
+place: 1 33
+caption: path-overhead-per-fileentry (subnet-engine/engine-console/cli/file-sync/docs/audits/path-o
+card end
+card start
+target: cli/file-sync/docs/audits/pathbuf-arc-path-rss-overhead.run
+place: 2 33
+caption: pathbuf-arc-path-rss-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/path
+card end
+card start
+target: cli/file-sync/docs/audits/per-file-vs-shared-uring-ring.run
+place: 3 33
+caption: per-file-vs-shared-uring-ring (subnet-engine/engine-console/cli/file-sync/docs/audits/per-
+card end
+card start
+target: cli/file-sync/docs/audits/pip-1-token-loop-vs-parallel-applier-2026-05-21.run
+place: 4 33
+caption: pip-1-token-loop-vs-parallel-applier-2026-05-21 (subnet-engine/engine-console/cli/file-syn
+card end
+card start
+target: cli/file-sync/docs/audits/platform-backend-enum-unify.run
+place: 5 33
+caption: platform-backend-enum-unify (subnet-engine/engine-console/cli/file-sync/docs/audits/platfo
+card end
+card start
+target: cli/file-sync/docs/audits/post-3-master-clippy-debt.run
+place: 0 34
+caption: post-3-master-clippy-debt (subnet-engine/engine-console/cli/file-sync/docs/audits/post-3-m
+card end
+card start
+target: cli/file-sync/docs/audits/post-5-ignored-tests-followup.run
+place: 1 34
+caption: post-5-ignored-tests-followup (subnet-engine/engine-console/cli/file-sync/docs/audits/post
+card end
+card start
+target: cli/file-sync/docs/audits/post-7-master-clippy-residuals.run
+place: 2 34
+caption: post-7-master-clippy-residuals (subnet-engine/engine-console/cli/file-sync/docs/audits/pos
+card end
+card start
+target: cli/file-sync/docs/audits/post-8-enforce-limits-ci.run
+place: 3 34
+caption: post-8-enforce-limits-ci (subnet-engine/engine-console/cli/file-sync/docs/audits/post-8-en
+card end
+card start
+target: cli/file-sync/docs/audits/prc-3a-dacl-posix-overlap.run
+place: 4 34
+caption: prc-3a-dacl-posix-overlap (subnet-engine/engine-console/cli/file-sync/docs/audits/prc-3a-d
+card end
+card start
+target: cli/file-sync/docs/audits/profiling-100k-files.run
+place: 5 34
+caption: profiling-100k-files (subnet-engine/engine-console/cli/file-sync/docs/audits/profiling-100
+card end
+card start
+target: cli/file-sync/docs/audits/progress-line-format-audit.run
+place: 0 35
+caption: progress-line-format-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/progres
+card end
+card start
+target: cli/file-sync/docs/audits/progress-line-format.run
+place: 1 35
+caption: progress-line-format (subnet-engine/engine-console/cli/file-sync/docs/audits/progress-line
+card end
+card start
+target: cli/file-sync/docs/audits/protocol-28-32-interop-matrix.run
+place: 2 35
+caption: protocol-28-32-interop-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/prot
+card end
+card start
+target: cli/file-sync/docs/audits/reorder-buffer-cache-strategy.run
+place: 3 35
+caption: reorder-buffer-cache-strategy (subnet-engine/engine-console/cli/file-sync/docs/audits/reor
+card end
+card start
+target: cli/file-sync/docs/audits/reorder-buffer-memory-100k.run
+place: 4 35
+caption: reorder-buffer-memory-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/reorder
+card end
+card start
+target: cli/file-sync/docs/audits/reorder-buffer-memory-profile.run
+place: 5 35
+caption: reorder-buffer-memory-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/reor
+card end
+card start
+target: cli/file-sync/docs/audits/reorder-bypass-delay-updates-1886.run
+place: 0 36
+caption: reorder-bypass-delay-updates-1886 (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/reorderbuffer-cache-behavior-static.run
+place: 1 36
+caption: reorderbuffer-cache-behavior-static (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/reorderbuffer-cache-behavior.run
+place: 2 36
+caption: reorderbuffer-cache-behavior (subnet-engine/engine-console/cli/file-sync/docs/audits/reord
+card end
+card start
+target: cli/file-sync/docs/audits/reorderbuffer-cache-profile.run
+place: 3 36
+caption: reorderbuffer-cache-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/reorde
+card end
+card start
+target: cli/file-sync/docs/audits/rerr-exit-code-audit.run
+place: 4 36
+caption: rerr-exit-code-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/rerr-exit-cod
+card end
+card start
+target: cli/file-sync/docs/audits/rerr-exit-code-coverage.run
+place: 5 36
+caption: rerr-exit-code-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/rerr-exit-
+card end
+card start
+target: cli/file-sync/docs/audits/rerr-exit-code-matrix.run
+place: 0 37
+caption: rerr-exit-code-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/rerr-exit-co
+card end
+card start
+target: cli/file-sync/docs/audits/rjn-1-apply-chunk-parallel-call-sites-2026-05-21.run
+place: 1 37
+caption: rjn-1-apply-chunk-parallel-call-sites-2026-05-21 (subnet-engine/engine-console/cli/file-sy
+card end
+card start
+target: cli/file-sync/docs/audits/rob-1-reorder-ring-cap-audit.run
+place: 2 37
+caption: rob-1-reorder-ring-cap-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-1
+card end
+card start
+target: cli/file-sync/docs/audits/rob-1-ring-cap-formula.run
+place: 3 37
+caption: rob-1-ring-cap-formula (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-1-ring-
+card end
+card start
+target: cli/file-sync/docs/audits/rob-4-reorder-pressure-paths.run
+place: 4 37
+caption: rob-4-reorder-pressure-paths (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-4
+card end
+card start
+target: cli/file-sync/docs/audits/rob-spill-prevention.run
+place: 5 37
+caption: rob-spill-prevention (subnet-engine/engine-console/cli/file-sync/docs/audits/rob-spill-pre
+card end
+card start
+target: cli/file-sync/docs/audits/rss-3-fileentry-size-breakdown.run
+place: 0 38
+caption: rss-3-fileentry-size-breakdown (subnet-engine/engine-console/cli/file-sync/docs/audits/rss
+card end
+card start
+target: cli/file-sync/docs/audits/rss-flist-vec-vs-pool.run
+place: 1 38
+caption: rss-flist-vec-vs-pool (subnet-engine/engine-console/cli/file-sync/docs/audits/rss-flist-ve
+card end
+card start
+target: cli/file-sync/docs/audits/rss-pathbuf-arcpath-overhead.run
+place: 2 38
+caption: rss-pathbuf-arcpath-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/rss-p
+card end
+card start
+target: cli/file-sync/docs/audits/rsync-filter-inheritance.run
+place: 3 38
+caption: rsync-filter-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/rsync-fil
+card end
+card start
+target: cli/file-sync/docs/audits/rust-2024-edition-migration.run
+place: 4 38
+caption: rust-2024-edition-migration (subnet-engine/engine-console/cli/file-sync/docs/audits/rust-2
+card end
+card start
+target: cli/file-sync/docs/audits/rust-2024-msrv-reconciliation.run
+place: 5 38
+caption: rust-2024-msrv-reconciliation (subnet-engine/engine-console/cli/file-sync/docs/audits/rust
+card end
+card start
+target: cli/file-sync/docs/audits/rustdoc-coverage.run
+place: 0 39
+caption: rustdoc-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/rustdoc-coverage.
+card end
+card start
+target: cli/file-sync/docs/audits/sec-1-a-path-syscall-surface-2026-05-20.run
+place: 1 39
+caption: sec-1-a-path-syscall-surface-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs/a
+card end
+card start
+target: cli/file-sync/docs/audits/sec-1-k-macos-at-syscalls-2026-05-21.run
+place: 2 39
+caption: sec-1-k-macos-at-syscalls-2026-05-21 (subnet-engine/engine-console/cli/file-sync/docs/audi
+card end
+card start
+target: cli/file-sync/docs/audits/sec-1-l-windows-ntfs-handle-audit-2026-05-21.run
+place: 3 39
+caption: sec-1-l-windows-ntfs-handle-audit-2026-05-21 (subnet-engine/engine-console/cli/file-sync/d
+card end
+card start
+target: cli/file-sync/docs/audits/sec-1-path-syscall-audit-2026-05-22.run
+place: 4 39
+caption: sec-1-path-syscall-audit-2026-05-22 (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/security-rsync-3-4-3-cve-audit-2026-05-20.run
+place: 5 39
+caption: security-rsync-3-4-3-cve-audit-2026-05-20 (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/audits/security-upstream-audit-history.run
+place: 0 40
+caption: security-upstream-audit-history (subnet-engine/engine-console/cli/file-sync/docs/audits/se
+card end
+card start
+target: cli/file-sync/docs/audits/shared-iouring-session-instance.run
+place: 1 40
+caption: shared-iouring-session-instance (subnet-engine/engine-console/cli/file-sync/docs/audits/sh
+card end
+card start
+target: cli/file-sync/docs/audits/should-inject-aes-gcm-ciphers.run
+place: 2 40
+caption: should-inject-aes-gcm-ciphers (subnet-engine/engine-console/cli/file-sync/docs/audits/shou
+card end
+card start
+target: cli/file-sync/docs/audits/smr-4-regression-strategy.run
+place: 3 40
+caption: smr-4-regression-strategy (subnet-engine/engine-console/cli/file-sync/docs/audits/smr-4-re
+card end
+card start
+target: cli/file-sync/docs/audits/sparse-writer-decorator.run
+place: 4 40
+caption: sparse-writer-decorator (subnet-engine/engine-console/cli/file-sync/docs/audits/sparse-wri
+card end
+card start
+target: cli/file-sync/docs/audits/spill-rs-decomposition-plan.run
+place: 5 40
+caption: spill-rs-decomposition-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/spill-
+card end
+card start
+target: cli/file-sync/docs/audits/spl-10-enforce-limits.run
+place: 0 41
+caption: spl-10-enforce-limits (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-10-enfor
+card end
+card start
+target: cli/file-sync/docs/audits/spl-31-avx512-shape.run
+place: 1 41
+caption: spl-31-avx512-shape (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-31-avx512-
+card end
+card start
+target: cli/file-sync/docs/audits/spl-38f-parallel-apply-reexports.run
+place: 2 41
+caption: spl-38f-parallel-apply-reexports (subnet-engine/engine-console/cli/file-sync/docs/audits/s
+card end
+card start
+target: cli/file-sync/docs/audits/spl-8-resolved-after-spl-13.run
+place: 3 41
+caption: spl-8-resolved-after-spl-13 (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-8-
+card end
+card start
+target: cli/file-sync/docs/audits/spl-8-still-blocked.run
+place: 4 41
+caption: spl-8-still-blocked (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-8-still-bl
+card end
+card start
+target: cli/file-sync/docs/audits/spl-9-mod-reexports.run
+place: 5 41
+caption: spl-9-mod-reexports (subnet-engine/engine-console/cli/file-sync/docs/audits/spl-9-mod-reex
+card end
+card start
+target: cli/file-sync/docs/audits/splice-ssh-stdio.run
+place: 0 42
+caption: splice-ssh-stdio (subnet-engine/engine-console/cli/file-sync/docs/audits/splice-ssh-stdio.
+card end
+card start
+target: cli/file-sync/docs/audits/spsc-disk-commit-utilization.run
+place: 1 42
+caption: spsc-disk-commit-utilization (subnet-engine/engine-console/cli/file-sync/docs/audits/spsc-
+card end
+card start
+target: cli/file-sync/docs/audits/ssc-3-ssh-config-parser-evaluation-2026-05-21.run
+place: 2 42
+caption: ssc-3-ssh-config-parser-evaluation-2026-05-21 (subnet-engine/engine-console/cli/file-sync/
+card end
+card start
+target: cli/file-sync/docs/audits/ssf-1-socketpair-fallback-sites-2026-05-21.run
+place: 3 42
+caption: ssf-1-socketpair-fallback-sites-2026-05-21 (subnet-engine/engine-console/cli/file-sync/doc
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-cipher-compression.run
+place: 4 42
+caption: ssh-cipher-compression (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-cipher-
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-daemon-perf-verification.run
+place: 5 42
+caption: ssh-daemon-perf-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-d
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-process-management.run
+place: 0 43
+caption: ssh-process-management (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-process
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-single-socketpair-bidirectional.run
+place: 1 43
+caption: ssh-single-socketpair-bidirectional (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-socketpair-claim-verification.run
+place: 2 43
+caption: ssh-socketpair-claim-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-socketpair-vs-anonymous-pipes-verification.run
+place: 3 43
+caption: ssh-socketpair-vs-anonymous-pipes-verification (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-socketpair-vs-pipes.run
+place: 4 43
+caption: ssh-socketpair-vs-pipes (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-socket
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-stderr-handling.run
+place: 5 43
+caption: ssh-stderr-handling (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh-stderr-han
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-transport-async-evaluation.run
+place: 0 44
+caption: ssh-transport-async-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh
+card end
+card start
+target: cli/file-sync/docs/audits/ssh-transport-timeout-coverage.run
+place: 1 44
+caption: ssh-transport-timeout-coverage (subnet-engine/engine-console/cli/file-sync/docs/audits/ssh
+card end
+card start
+target: cli/file-sync/docs/audits/ssr-2-subprocess-ssh-path.run
+place: 2 44
+caption: ssr-2-subprocess-ssh-path (subnet-engine/engine-console/cli/file-sync/docs/audits/ssr-2-su
+card end
+card start
+target: cli/file-sync/docs/audits/stat-syscall-overhead-100k.run
+place: 3 44
+caption: stat-syscall-overhead-100k (subnet-engine/engine-console/cli/file-sync/docs/audits/stat-sy
+card end
+card start
+target: cli/file-sync/docs/audits/stats-block-format-audit.run
+place: 4 44
+caption: stats-block-format-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/stats-blo
+card end
+card start
+target: cli/file-sync/docs/audits/stats-block-format.run
+place: 5 44
+caption: stats-block-format (subnet-engine/engine-console/cli/file-sync/docs/audits/stats-block-for
+card end
+card start
+target: cli/file-sync/docs/audits/stats-output-format.run
+place: 0 45
+caption: stats-output-format (subnet-engine/engine-console/cli/file-sync/docs/audits/stats-output-f
+card end
+card start
+target: cli/file-sync/docs/audits/stdlib-sync-channel-overhead.run
+place: 1 45
+caption: stdlib-sync-channel-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/stdli
+card end
+card start
+target: cli/file-sync/docs/audits/sve-rolling-checksum-feasibility.run
+place: 2 45
+caption: sve-rolling-checksum-feasibility (subnet-engine/engine-console/cli/file-sync/docs/audits/s
+card end
+card start
+target: cli/file-sync/docs/audits/sync-channel-overhead-profile.run
+place: 3 45
+caption: sync-channel-overhead-profile (subnet-engine/engine-console/cli/file-sync/docs/audits/sync
+card end
+card start
+target: cli/file-sync/docs/audits/task-1601-status.run
+place: 4 45
+caption: task-1601-status (subnet-engine/engine-console/cli/file-sync/docs/audits/task-1601-status.
+card end
+card start
+target: cli/file-sync/docs/audits/tcpdump-daemon-filter-pull.run
+place: 5 45
+caption: tcpdump-daemon-filter-pull (subnet-engine/engine-console/cli/file-sync/docs/audits/tcpdump
+card end
+card start
+target: cli/file-sync/docs/audits/tcpdump-daemon-proto28-29.run
+place: 0 46
+caption: tcpdump-daemon-proto28-29 (subnet-engine/engine-console/cli/file-sync/docs/audits/tcpdump-
+card end
+card start
+target: cli/file-sync/docs/audits/tcpdump-daemon-server-side-filter-pull.run
+place: 1 46
+caption: tcpdump-daemon-server-side-filter-pull (subnet-engine/engine-console/cli/file-sync/docs/au
+card end
+card start
+target: cli/file-sync/docs/audits/test-windows-path-audit-2026-05-19.run
+place: 2 46
+caption: test-windows-path-audit-2026-05-19 (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/tokio-dependency-boundary-2026.run
+place: 3 46
+caption: tokio-dependency-boundary-2026 (subnet-engine/engine-console/cli/file-sync/docs/audits/tok
+card end
+card start
+target: cli/file-sync/docs/audits/tokio-vs-asyncstd-daemon.run
+place: 4 46
+caption: tokio-vs-asyncstd-daemon (subnet-engine/engine-console/cli/file-sync/docs/audits/tokio-vs-
+card end
+card start
+target: cli/file-sync/docs/audits/transfer-hot-path-channel-overhead-static.run
+place: 5 46
+caption: transfer-hot-path-channel-overhead-static (subnet-engine/engine-console/cli/file-sync/docs
+card end
+card start
+target: cli/file-sync/docs/audits/unsafe-safety-comment-audit.run
+place: 0 47
+caption: unsafe-safety-comment-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/unsafe
+card end
+card start
+target: cli/file-sync/docs/audits/unwrap-expect-audit.run
+place: 1 47
+caption: unwrap-expect-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/unwrap-expect-
+card end
+card start
+target: cli/file-sync/docs/audits/unwrap-expect-library-crates.run
+place: 2 47
+caption: unwrap-expect-library-crates (subnet-engine/engine-console/cli/file-sync/docs/audits/unwra
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-acl-non-root-parity.run
+place: 3 47
+caption: upstream-3.4.2-acl-non-root-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-allocator-zeroing-parity.run
+place: 4 47
+caption: upstream-3.4.2-allocator-zeroing-parity (subnet-engine/engine-console/cli/file-sync/docs/a
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-avx2-mul-one-parity.run
+place: 5 47
+caption: upstream-3.4.2-avx2-mul-one-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-clean-fname-parity.run
+place: 0 48
+caption: upstream-3.4.2-clean-fname-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-dirs-option-parity.run
+place: 1 48
+caption: upstream-3.4.2-dirs-option-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-freebsd-xattrs-parity.run
+place: 2 48
+caption: upstream-3.4.2-freebsd-xattrs-parity (subnet-engine/engine-console/cli/file-sync/docs/audi
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-leading-slashes-parity.run
+place: 3 48
+caption: upstream-3.4.2-leading-slashes-parity (subnet-engine/engine-console/cli/file-sync/docs/aud
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-md4-buf1-parity.run
+place: 4 48
+caption: upstream-3.4.2-md4-buf1-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/ups
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-open-noatime-parity.run
+place: 5 48
+caption: upstream-3.4.2-open-noatime-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-token-decoder-parity.run
+place: 0 49
+caption: upstream-3.4.2-token-decoder-parity (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-tzset-chroot-parity.run
+place: 1 49
+caption: upstream-3.4.2-tzset-chroot-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-vanished-dir-parity.run
+place: 2 49
+caption: upstream-3.4.2-vanished-dir-parity (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-xattr-qsort-parity.run
+place: 3 49
+caption: upstream-3.4.2-xattr-qsort-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.2-y2038-parity.run
+place: 4 49
+caption: upstream-3.4.2-y2038-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/upstre
+card end
+card start
+target: cli/file-sync/docs/audits/upstream-3.4.4-conformance.run
+place: 5 49
+caption: upstream-3.4.4-conformance (subnet-engine/engine-console/cli/file-sync/docs/audits/upstrea
+card end
+card start
+target: cli/file-sync/docs/audits/uts-1-e-test6-actual-command.run
+place: 0 50
+caption: uts-1-e-test6-actual-command (subnet-engine/engine-console/cli/file-sync/docs/audits/uts-1
+card end
+card start
+target: cli/file-sync/docs/audits/uts-1-f-tcpdump-wire-parity.run
+place: 1 50
+caption: uts-1-f-tcpdump-wire-parity (subnet-engine/engine-console/cli/file-sync/docs/audits/uts-1-
+card end
+card start
+target: cli/file-sync/docs/audits/uts-15-batch-mode-daemon-arg-defense.run
+place: 2 50
+caption: uts-15-batch-mode-daemon-arg-defense (subnet-engine/engine-console/cli/file-sync/docs/audi
+card end
+card start
+target: cli/file-sync/docs/audits/uts-15-d-batch-mode-tcpdump.run
+place: 3 50
+caption: uts-15-d-batch-mode-tcpdump (subnet-engine/engine-console/cli/file-sync/docs/audits/uts-15
+card end
+card start
+target: cli/file-sync/docs/audits/uts-22-b-ghsa-rjfm-3w2m-jf4f-status.run
+place: 4 50
+caption: uts-22-b-ghsa-rjfm-3w2m-jf4f-status (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/uts-3-b-followup-non-trailing-slash-decision.run
+place: 5 50
+caption: uts-3-b-followup-non-trailing-slash-decision (subnet-engine/engine-console/cli/file-sync/d
+card end
+card start
+target: cli/file-sync/docs/audits/uts-7-5-daemon-filter-directive.run
+place: 0 51
+caption: uts-7-5-daemon-filter-directive (subnet-engine/engine-console/cli/file-sync/docs/audits/ut
+card end
+card start
+target: cli/file-sync/docs/audits/uts-9-daemon-gzip-download-goodbye.run
+place: 1 51
+caption: uts-9-daemon-gzip-download-goodbye (subnet-engine/engine-console/cli/file-sync/docs/audits
+card end
+card start
+target: cli/file-sync/docs/audits/uts-9-reopen-gzip-download-cutoff.run
+place: 2 51
+caption: uts-9-reopen-gzip-download-cutoff (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/uts-nextest-edge-a-runtests-inventory.run
+place: 3 51
+caption: uts-nextest-edge-a-runtests-inventory (subnet-engine/engine-console/cli/file-sync/docs/aud
+card end
+card start
+target: cli/file-sync/docs/audits/uts-v4-b-cvs-merge-modifier-gap.run
+place: 4 51
+caption: uts-v4-b-cvs-merge-modifier-gap (subnet-engine/engine-console/cli/file-sync/docs/audits/ut
+card end
+card start
+target: cli/file-sync/docs/audits/vec-fileentry-vs-pool.run
+place: 5 51
+caption: vec-fileentry-vs-pool (subnet-engine/engine-console/cli/file-sync/docs/audits/vec-fileentr
+card end
+card start
+target: cli/file-sync/docs/audits/was-6-hardlink-acl-inheritance.run
+place: 0 52
+caption: was-6-hardlink-acl-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/was
+card end
+card start
+target: cli/file-sync/docs/audits/win-p-1-fast-io-stubs.run
+place: 1 52
+caption: win-p-1-fast-io-stubs (subnet-engine/engine-console/cli/file-sync/docs/audits/win-p-1-fast
+card end
+card start
+target: cli/file-sync/docs/audits/win-p-2-splice-windows-equivalent.run
+place: 2 52
+caption: win-p-2-splice-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/win-p-3-vmsplice-windows-equivalent.run
+place: 3 52
+caption: win-p-3-vmsplice-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/win-p-4-landlock-windows-equivalent.run
+place: 4 52
+caption: win-p-4-landlock-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audits/win-p-5-sqpoll-windows-equivalent.run
+place: 5 52
+caption: win-p-5-sqpoll-windows-equivalent (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/win-tier2-stub-inventory.run
+place: 0 53
+caption: win-tier2-stub-inventory (subnet-engine/engine-console/cli/file-sync/docs/audits/win-tier2
+card end
+card start
+target: cli/file-sync/docs/audits/windows-acl-xattr-ci-matrix.run
+place: 1 53
+caption: windows-acl-xattr-ci-matrix (subnet-engine/engine-console/cli/file-sync/docs/audits/window
+card end
+card start
+target: cli/file-sync/docs/audits/windows-gnu-vs-msvc-evaluation.run
+place: 2 53
+caption: windows-gnu-vs-msvc-evaluation (subnet-engine/engine-console/cli/file-sync/docs/audits/win
+card end
+card start
+target: cli/file-sync/docs/audits/windows-gnu-vs-msvc.run
+place: 3 53
+caption: windows-gnu-vs-msvc (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-gnu-vs
+card end
+card start
+target: cli/file-sync/docs/audits/windows-hardlink-acl-inheritance.run
+place: 4 53
+caption: windows-hardlink-acl-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audits/w
+card end
+card start
+target: cli/file-sync/docs/audits/windows-io-path-map.run
+place: 5 53
+caption: windows-io-path-map (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-io-pat
+card end
+card start
+target: cli/file-sync/docs/audits/windows-iocp-benchmark-plan.run
+place: 0 54
+caption: windows-iocp-benchmark-plan (subnet-engine/engine-console/cli/file-sync/docs/audits/window
+card end
+card start
+target: cli/file-sync/docs/audits/windows-iocp-benchmark.run
+place: 1 54
+caption: windows-iocp-benchmark (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-ioc
+card end
+card start
+target: cli/file-sync/docs/audits/windows-iocp-file-write-status.run
+place: 2 54
+caption: windows-iocp-file-write-status (subnet-engine/engine-console/cli/file-sync/docs/audits/win
+card end
+card start
+target: cli/file-sync/docs/audits/windows-iocp-hotspots-methodology.run
+place: 3 54
+caption: windows-iocp-hotspots-methodology (subnet-engine/engine-console/cli/file-sync/docs/audits/
+card end
+card start
+target: cli/file-sync/docs/audits/windows-path-edge-cases.run
+place: 4 54
+caption: windows-path-edge-cases (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-pa
+card end
+card start
+target: cli/file-sync/docs/audits/windows-path-normalization.run
+place: 5 54
+caption: windows-path-normalization (subnet-engine/engine-console/cli/file-sync/docs/audits/windows
+card end
+card start
+target: cli/file-sync/docs/audits/windows-path-separator-encoding.run
+place: 0 55
+caption: windows-path-separator-encoding (subnet-engine/engine-console/cli/file-sync/docs/audits/wi
+card end
+card start
+target: cli/file-sync/docs/audits/windows-path.run
+place: 1 55
+caption: windows-path (subnet-engine/engine-console/cli/file-sync/docs/audits/windows-path.md)
+card end
+card start
+target: cli/file-sync/docs/audits/workqueue-sender-multi-producer-audit.run
+place: 2 55
+caption: workqueue-sender-multi-producer-audit (subnet-engine/engine-console/cli/file-sync/docs/aud
+card end
+card start
+target: cli/file-sync/docs/audits/workqueue-sp-vs-mp-overhead.run
+place: 3 55
+caption: workqueue-sp-vs-mp-overhead (subnet-engine/engine-console/cli/file-sync/docs/audits/workqu
+card end
+card start
+target: cli/file-sync/docs/audits/workspace-dependency-audit.run
+place: 4 55
+caption: workspace-dependency-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/workspa
+card end
+card start
+target: cli/file-sync/docs/audits/workspace-deps.run
+place: 5 55
+caption: workspace-deps (subnet-engine/engine-console/cli/file-sync/docs/audits/workspace-deps.md)
+card end
+card start
+target: cli/file-sync/docs/audits/wpc-verify-status-synthesis.run
+place: 0 56
+caption: wpc-verify-status-synthesis (subnet-engine/engine-console/cli/file-sync/docs/audits/wpc-ve
+card end
+card start
+target: cli/file-sync/docs/audits/zso-7-inc-recurse-per-segment-state-2026-05-21.run
+place: 1 56
+caption: zso-7-inc-recurse-per-segment-state-2026-05-21 (subnet-engine/engine-console/cli/file-sync
+card end
+card start
+target: cli/file-sync/docs/audits/zstd-batch-compatibility.run
+place: 2 56
+caption: zstd-batch-compatibility (subnet-engine/engine-console/cli/file-sync/docs/audits/zstd-batc
+card end
+card start
+target: cli/file-sync/docs/audits/zstd-batch-feasibility.run
+place: 3 56
+caption: zstd-batch-feasibility (subnet-engine/engine-console/cli/file-sync/docs/audits/zstd-batch-
+card end
+card start
+target: cli/file-sync/docs/audits/zsync-cleanup-audit.run
+place: 4 56
+caption: zsync-cleanup-audit (subnet-engine/engine-console/cli/file-sync/docs/audits/zsync-cleanup-
+card end
+card start
+target: cli/file-sync/docs/audits/zsync-compact-keys-packed-feasibility.run
+place: 5 56
+caption: zsync-compact-keys-packed-feasibility (subnet-engine/engine-console/cli/file-sync/docs/aud
+card end
+card start
+target: cli/file-sync/docs/audits/zsync-golden-byte-stability.run
+place: 0 57
+caption: zsync-golden-byte-stability (subnet-engine/engine-console/cli/file-sync/docs/audits/zsync-
+card end
+card start
+target: cli/file-sync/docs/audits/zsync-interop-verification.run
+place: 1 57
+caption: zsync-interop-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/zsync-i
+card end
+card start
+target: cli/file-sync/docs/audits/zsync-simd-parity-verification.run
+place: 2 57
+caption: zsync-simd-parity-verification (subnet-engine/engine-console/cli/file-sync/docs/audits/zsy
+card end
+layout end

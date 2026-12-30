@@ -8,3 +8,18 @@ paragraph end
 list start
 git-history.run - converted from git-history.bash
 list end
+
+layout start
+name: map-src-git-history-shell-scripts
+caption: scripts
+card start
+target: src/git/history/shell/scripts/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/history/shell/scripts
+card end
+card start
+target: src/git/history/shell/scripts/git-history.run
+place: 1 0
+caption: git tui (subnet-engine/engine-console/src/git/history/shell/scripts/git-history.bash)
+card end
+layout end

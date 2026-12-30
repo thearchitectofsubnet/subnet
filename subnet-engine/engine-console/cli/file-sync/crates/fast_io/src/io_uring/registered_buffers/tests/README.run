@@ -13,3 +13,43 @@ stats.run - converted from stats.rs
 status.run - converted from status.rs
 submit.run - converted from submit.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-io-uring-registered-buffers-tests
+caption: tests
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/tests/drop_contract.run
+place: 1 0
+caption: drop contract (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/regi
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/tests/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registered_buf
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/tests/registry.run
+place: 3 0
+caption: registry (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registere
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/tests/stats.run
+place: 4 0
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registered_b
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/tests/status.run
+place: 5 0
+caption: status (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registered_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/registered_buffers/tests/submit.run
+place: 0 1
+caption: submit (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/registered_
+card end
+layout end

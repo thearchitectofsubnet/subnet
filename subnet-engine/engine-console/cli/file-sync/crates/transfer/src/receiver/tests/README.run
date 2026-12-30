@@ -36,3 +36,158 @@ windows_special_skip.run - converted from windows_special_skip.rs
 xattr_filter.run - converted from xattr_filter.rs
 xattr_root_namespace.run - converted from xattr_root_namespace.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-receiver-tests
+caption: tests
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/block_stats_goodbye.run
+place: 1 0
+caption: block stats goodbye (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiv
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/create_specials.run
+place: 2 0
+caption: create specials (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/t
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/daemon_log_sink.run
+place: 3 0
+caption: daemon log sink (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/t
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/delta_apply.run
+place: 4 0
+caption: delta apply (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/dest_parent_swap.run
+place: 5 0
+caption: dest parent swap (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/dry_run_pre29.run
+place: 0 1
+caption: dry run pre29 (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/existence_gate.run
+place: 1 1
+caption: existence gate (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/te
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/generator_keepalive.run
+place: 2 1
+caption: generator keepalive (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiv
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/hard_links.run
+place: 3 1
+caption: hard links (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/incremental_flist_banner.run
+place: 4 1
+caption: incremental flist banner (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/mod.run
+place: 5 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/mode_dispatch.run
+place: 0 2
+caption: mode dispatch (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/munge_symlinks.run
+place: 1 2
+caption: munge symlinks (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/te
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/network_failure_settles_disk_results.run
+place: 2 2
+caption: network failure settles disk results (subnet-engine/engine-console/cli/file-sync/crates/tr
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/partial_resume.run
+place: 3 2
+caption: partial resume (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/te
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/post_decision_name_emission.run
+place: 4 2
+caption: post decision name emission (subnet-engine/engine-console/cli/file-sync/crates/transfer/sr
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/push_metadata_itemize.run
+place: 5 2
+caption: push metadata itemize (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/rece
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/ranged_post_passes.run
+place: 0 3
+caption: ranged post passes (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receive
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/replay_basis.run
+place: 1 3
+caption: replay basis (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/test
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/sanitize_symlink_targets.run
+place: 2 3
+caption: sanitize symlink targets (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/sender_stats.run
+place: 3 3
+caption: sender stats (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/test
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/skipped_non_regular_notice.run
+place: 4 3
+caption: skipped non regular notice (subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/support.run
+place: 5 3
+caption: support (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/sup
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/symlinks_and_devices.run
+place: 0 4
+caption: symlinks and devices (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/recei
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/verbose_dir_names.run
+place: 1 4
+caption: verbose dir names (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/windows_receiver_symlinks.run
+place: 2 4
+caption: windows receiver symlinks (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/windows_special_skip.run
+place: 3 4
+caption: windows special skip (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/recei
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/xattr_filter.run
+place: 4 4
+caption: xattr filter (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/test
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/xattr_root_namespace.run
+place: 5 4
+caption: xattr root namespace (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/recei
+card end
+layout end

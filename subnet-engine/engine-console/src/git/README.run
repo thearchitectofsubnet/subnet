@@ -12,3 +12,28 @@ forge.run - forge browser TUI module root
 forge/ - forge pages (backend, cli, domain, handlers, ui, config)
 ops.run - shared bounded git commands (console_process capture, 120s)
 list end
+
+layout start
+name: map-src-git
+caption: git
+card start
+target: src/git/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git
+card end
+card start
+target: src/git/forge.run
+place: 1 0
+caption: Git forge (src/git/forge.rs)
+card end
+card start
+target: src/git/history.run
+place: 2 0
+caption: Git history (src/git/history.rs)
+card end
+card start
+target: src/git/ops.run
+place: 3 0
+caption: Git ops (src/git/ops.rs)
+card end
+layout end

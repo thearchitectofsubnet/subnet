@@ -11,3 +11,33 @@ default.run - converted from default.rs
 history.run - converted from history.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-core-line-editor-src-completion
+caption: completion
+card start
+target: core/line-editor/src/completion/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/completion
+card end
+card start
+target: core/line-editor/src/completion/base.run
+place: 1 0
+caption: base (subnet-engine/engine-console/core/line-editor/src/completion/base.rs)
+card end
+card start
+target: core/line-editor/src/completion/default.run
+place: 2 0
+caption: default (subnet-engine/engine-console/core/line-editor/src/completion/default.rs)
+card end
+card start
+target: core/line-editor/src/completion/history.run
+place: 3 0
+caption: history (subnet-engine/engine-console/core/line-editor/src/completion/history.rs)
+card end
+card start
+target: core/line-editor/src/completion/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/completion/mod.rs)
+card end
+layout end

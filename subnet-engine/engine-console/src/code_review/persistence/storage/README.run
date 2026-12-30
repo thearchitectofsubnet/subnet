@@ -9,3 +9,23 @@ list start
 cleanup_tests.run - converted from cleanup_tests.rs
 pr_identity_tests.run - converted from pr_identity_tests.rs
 list end
+
+layout start
+name: map-src-code-review-persistence-storage
+caption: storage
+card start
+target: src/code_review/persistence/storage/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/persistence/stora
+card end
+card start
+target: src/code_review/persistence/storage/cleanup_tests.run
+place: 1 0
+caption: cleanup tests (subnet-engine/engine-console/src/code_review/persistence/storage/cleanup_te
+card end
+card start
+target: src/code_review/persistence/storage/pr_identity_tests.run
+place: 2 0
+caption: pr identity tests (subnet-engine/engine-console/src/code_review/persistence/storage/pr_ide
+card end
+layout end

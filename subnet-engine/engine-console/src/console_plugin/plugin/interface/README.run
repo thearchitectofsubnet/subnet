@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-plugin-plugin-interface
+caption: interface
+card start
+target: src/console_plugin/plugin/interface/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin/plugin/interfa
+card end
+card start
+target: src/console_plugin/plugin/interface/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_plugin/plugin/interface/mod.rs)
+card end
+layout end

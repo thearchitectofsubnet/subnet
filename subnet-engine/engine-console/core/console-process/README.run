@@ -9,3 +9,13 @@ list start
 src/console_process/lib.run - module root (in the console package)
 src/console_process/process.run - implementation
 list end
+
+layout start
+name: map-core-console-process
+caption: console-process
+card start
+target: core/console-process/README.run
+place: 0 0
+caption: console-process (core/console-process/README.run)
+card end
+layout end

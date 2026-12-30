@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 port.run - converted from port.rs
 version_check.run - converted from version_check.rs
 list end
+
+layout start
+name: map-src-console-command-network
+caption: network
+card start
+target: src/console_command/network/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/network
+card end
+card start
+target: src/console_command/network/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_command/network/mod.rs)
+card end
+card start
+target: src/console_command/network/port.run
+place: 2 0
+caption: port (subnet-engine/engine-console/src/console_command/network/port.rs)
+card end
+card start
+target: src/console_command/network/version_check.run
+place: 3 0
+caption: version check (subnet-engine/engine-console/src/console_command/network/version_check.rs)
+card end
+layout end

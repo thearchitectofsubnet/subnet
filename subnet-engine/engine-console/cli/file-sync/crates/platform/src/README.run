@@ -34,3 +34,148 @@ user_switch.run - converted from user_switch.rs
 windows_gnu_eh.run - converted from windows_gnu_eh.rs
 windows_service.run - converted from windows_service.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-platform-src
+caption: src
+card start
+target: cli/file-sync/crates/platform/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/platform/src
+card end
+card start
+target: cli/file-sync/crates/platform/src/c_types.run
+place: 1 0
+caption: c types (subnet-engine/engine-console/cli/file-sync/crates/platform/src/c_types.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/daemonize.run
+place: 2 0
+caption: daemonize (subnet-engine/engine-console/cli/file-sync/crates/platform/src/daemonize.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/env.run
+place: 3 0
+caption: env (subnet-engine/engine-console/cli/file-sync/crates/platform/src/env.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/error.run
+place: 4 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/platform/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/fd_pass.run
+place: 5 0
+caption: fd pass (subnet-engine/engine-console/cli/file-sync/crates/platform/src/fd_pass.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/group.run
+place: 0 1
+caption: group (subnet-engine/engine-console/cli/file-sync/crates/platform/src/group.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/lib.run
+place: 1 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/platform/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/local_time.run
+place: 2 1
+caption: local time (subnet-engine/engine-console/cli/file-sync/crates/platform/src/local_time.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/locale.run
+place: 3 1
+caption: locale (subnet-engine/engine-console/cli/file-sync/crates/platform/src/locale.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/memory.run
+place: 4 1
+caption: memory (subnet-engine/engine-console/cli/file-sync/crates/platform/src/memory.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/name_resolution.run
+place: 5 1
+caption: name resolution (subnet-engine/engine-console/cli/file-sync/crates/platform/src/name_resol
+card end
+card start
+target: cli/file-sync/crates/platform/src/net_interface.run
+place: 0 2
+caption: net interface (subnet-engine/engine-console/cli/file-sync/crates/platform/src/net_interfac
+card end
+card start
+target: cli/file-sync/crates/platform/src/netgroup.run
+place: 1 2
+caption: netgroup (subnet-engine/engine-console/cli/file-sync/crates/platform/src/netgroup.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/peer_name.run
+place: 2 2
+caption: peer name (subnet-engine/engine-console/cli/file-sync/crates/platform/src/peer_name.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/priority.run
+place: 3 2
+caption: priority (subnet-engine/engine-console/cli/file-sync/crates/platform/src/priority.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/privilege.run
+place: 4 2
+caption: privilege (subnet-engine/engine-console/cli/file-sync/crates/platform/src/privilege.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/process.run
+place: 5 2
+caption: process (subnet-engine/engine-console/cli/file-sync/crates/platform/src/process.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/resource.run
+place: 0 3
+caption: resource (subnet-engine/engine-console/cli/file-sync/crates/platform/src/resource.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/seccomp.run
+place: 1 3
+caption: seccomp (subnet-engine/engine-console/cli/file-sync/crates/platform/src/seccomp.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/secrets.run
+place: 2 3
+caption: secrets (subnet-engine/engine-console/cli/file-sync/crates/platform/src/secrets.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/session_fork.run
+place: 3 3
+caption: session fork (subnet-engine/engine-console/cli/file-sync/crates/platform/src/session_fork.
+card end
+card start
+target: cli/file-sync/crates/platform/src/session_process.run
+place: 4 3
+caption: session process (subnet-engine/engine-console/cli/file-sync/crates/platform/src/session_pr
+card end
+card start
+target: cli/file-sync/crates/platform/src/signal.run
+place: 5 3
+caption: signal (subnet-engine/engine-console/cli/file-sync/crates/platform/src/signal.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/user_db.run
+place: 0 4
+caption: user db (subnet-engine/engine-console/cli/file-sync/crates/platform/src/user_db.rs)
+card end
+card start
+target: cli/file-sync/crates/platform/src/user_switch.run
+place: 1 4
+caption: user switch (subnet-engine/engine-console/cli/file-sync/crates/platform/src/user_switch.rs
+card end
+card start
+target: cli/file-sync/crates/platform/src/windows_gnu_eh.run
+place: 2 4
+caption: windows gnu eh (subnet-engine/engine-console/cli/file-sync/crates/platform/src/windows_gnu
+card end
+card start
+target: cli/file-sync/crates/platform/src/windows_service.run
+place: 3 4
+caption: windows service (subnet-engine/engine-console/cli/file-sync/crates/platform/src/windows_se
+card end
+layout end

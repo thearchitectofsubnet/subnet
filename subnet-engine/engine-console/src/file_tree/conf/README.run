@@ -16,3 +16,58 @@ mod.run - converted from mod.rs
 special_handling_conf.run - converted from special_handling_conf.rs
 verb_conf.run - converted from verb_conf.rs
 list end
+
+layout start
+name: map-src-file-tree-conf
+caption: conf
+card start
+target: src/file_tree/conf/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/conf
+card end
+card start
+target: src/file_tree/conf/conf.run
+place: 1 0
+caption: conf (subnet-engine/engine-console/src/file_tree/conf/conf.rs)
+card end
+card start
+target: src/file_tree/conf/default.run
+place: 2 0
+caption: default (subnet-engine/engine-console/src/file_tree/conf/default.rs)
+card end
+card start
+target: src/file_tree/conf/default_flags.run
+place: 3 0
+caption: default flags (subnet-engine/engine-console/src/file_tree/conf/default_flags.rs)
+card end
+card start
+target: src/file_tree/conf/file_size.run
+place: 4 0
+caption: file size (subnet-engine/engine-console/src/file_tree/conf/file_size.rs)
+card end
+card start
+target: src/file_tree/conf/format.run
+place: 5 0
+caption: format (subnet-engine/engine-console/src/file_tree/conf/format.rs)
+card end
+card start
+target: src/file_tree/conf/import.run
+place: 0 1
+caption: import (subnet-engine/engine-console/src/file_tree/conf/import.rs)
+card end
+card start
+target: src/file_tree/conf/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/file_tree/conf/mod.rs)
+card end
+card start
+target: src/file_tree/conf/special_handling_conf.run
+place: 2 1
+caption: special handling conf (subnet-engine/engine-console/src/file_tree/conf/special_handling_co
+card end
+card start
+target: src/file_tree/conf/verb_conf.run
+place: 3 1
+caption: verb conf (subnet-engine/engine-console/src/file_tree/conf/verb_conf.rs)
+card end
+layout end

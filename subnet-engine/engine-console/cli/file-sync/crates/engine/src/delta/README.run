@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-delta
+caption: delta
+card start
+target: cli/file-sync/crates/engine/src/delta/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/d
+card end
+card start
+target: cli/file-sync/crates/engine/src/delta/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delta/mod.rs)
+card end
+layout end

@@ -13,3 +13,43 @@ z.run - converted from z.rs
 z_lua.run - converted from z_lua.rs
 zsh_z.run - converted from zsh_z.rs
 list end
+
+layout start
+name: map-src-shell-jump-import
+caption: import
+card start
+target: src/shell_jump/import/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_jump/import
+card end
+card start
+target: src/shell_jump/import/atuin.run
+place: 1 0
+caption: atuin (subnet-engine/engine-console/src/shell_jump/import/atuin.rs)
+card end
+card start
+target: src/shell_jump/import/autojump.run
+place: 2 0
+caption: autojump (subnet-engine/engine-console/src/shell_jump/import/autojump.rs)
+card end
+card start
+target: src/shell_jump/import/fasd.run
+place: 3 0
+caption: fasd (subnet-engine/engine-console/src/shell_jump/import/fasd.rs)
+card end
+card start
+target: src/shell_jump/import/z.run
+place: 4 0
+caption: z (subnet-engine/engine-console/src/shell_jump/import/z.rs)
+card end
+card start
+target: src/shell_jump/import/z_lua.run
+place: 5 0
+caption: z lua (subnet-engine/engine-console/src/shell_jump/import/z_lua.rs)
+card end
+card start
+target: src/shell_jump/import/zsh_z.run
+place: 0 1
+caption: zsh z (subnet-engine/engine-console/src/shell_jump/import/zsh_z.rs)
+card end
+layout end

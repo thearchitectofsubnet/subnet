@@ -11,3 +11,33 @@ expanded.run - converted from expanded.rs
 general.run - converted from general.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-table-types
+caption: types
+card start
+target: src/console_table/types/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_table/types
+card end
+card start
+target: src/console_table/types/collapse.run
+place: 1 0
+caption: collapse (subnet-engine/engine-console/src/console_table/types/collapse.rs)
+card end
+card start
+target: src/console_table/types/expanded.run
+place: 2 0
+caption: expanded (subnet-engine/engine-console/src/console_table/types/expanded.rs)
+card end
+card start
+target: src/console_table/types/general.run
+place: 3 0
+caption: general (subnet-engine/engine-console/src/console_table/types/general.rs)
+card end
+card start
+target: src/console_table/types/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/console_table/types/mod.rs)
+card end
+layout end

@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 sandbox.run - converted from sandbox.rs
 unconfined_escape.run - converted from unconfined_escape.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-delete-emitter-tests
+caption: tests
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/d
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/cohort.run
+place: 1 0
+caption: cohort (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/tests/
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/daemon_escape.run
+place: 2 0
+caption: daemon escape (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/dispatch.run
+place: 3 0
+caption: dispatch (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/test
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/error_policy.run
+place: 4 0
+caption: error policy (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/tests/mod
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/sandbox.run
+place: 0 1
+caption: sandbox (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emitter/tests
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/emitter/tests/unconfined_escape.run
+place: 1 1
+caption: unconfined escape (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/emi
+card end
+layout end

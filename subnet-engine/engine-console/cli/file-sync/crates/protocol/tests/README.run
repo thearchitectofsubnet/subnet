@@ -86,3 +86,408 @@ zstd_golden_bytes.run - converted from zstd_golden_bytes.rs
 zstd_interop_golden_bytes.run - converted from zstd_interop_golden_bytes.rs
 zstd_token_output_is_bounded.run - converted from zstd_token_output_is_bounded.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-tests
+caption: tests
+card start
+target: cli/file-sync/crates/protocol/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/tes
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/acl_compat_309.run
+place: 1 0
+caption: acl compat 309 (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/acl_compa
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/adversarial_stream_corpus.run
+place: 2 0
+caption: adversarial stream corpus (subnet-engine/engine-console/cli/file-sync/crates/protocol/test
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/async_flist_parity.run
+place: 3 0
+caption: async flist parity (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/async
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/async_wire_read_leaves_parity.run
+place: 4 0
+caption: async wire read leaves parity (subnet-engine/engine-console/cli/file-sync/crates/protocol/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/compatibility_flags.run
+place: 5 0
+caption: compatibility flags (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/comp
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/compressed_token_interop.run
+place: 0 1
+caption: compressed token interop (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/daemon_handshake_roundtrip.run
+place: 1 1
+caption: daemon handshake roundtrip (subnet-engine/engine-console/cli/file-sync/crates/protocol/tes
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/daemon_negotiation.run
+place: 2 1
+caption: daemon negotiation (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/daemo
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/debug_bind_emissions.run
+place: 3 1
+caption: debug bind emissions (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/deb
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/debug_chdir_emissions.run
+place: 4 1
+caption: debug chdir emissions (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/de
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/debug_cmd_emissions.run
+place: 5 1
+caption: debug cmd emissions (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/debu
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/decoder_robustness.run
+place: 0 2
+caption: decoder robustness (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/decod
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/device_file_encoding.run
+place: 1 2
+caption: device file encoding (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/dev
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/filter_colon_c_lsh_wire_byte.run
+place: 2 2
+caption: filter colon c lsh wire byte (subnet-engine/engine-console/cli/file-sync/crates/protocol/t
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/filter_legal_len_parity.run
+place: 3 2
+caption: filter legal len parity (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/filter_rule_wire_conformance.run
+place: 4 2
+caption: filter rule wire conformance (subnet-engine/engine-console/cli/file-sync/crates/protocol/t
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/filter_rule_wire_roundtrip.run
+place: 5 2
+caption: filter rule wire roundtrip (subnet-engine/engine-console/cli/file-sync/crates/protocol/tes
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/flist_sort_keys_rp28h.run
+place: 0 3
+caption: flist sort keys rp28h (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/fl
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/flist_stress_tests.run
+place: 1 3
+caption: flist stress tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/flist
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/flist_wire_flags_rp28g.run
+place: 2 3
+caption: flist wire flags rp28g (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/f
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_handshakes.run
+place: 3 3
+caption: golden handshakes (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/golden
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_inc_recurse_owner_names.run
+place: 4 3
+caption: golden inc recurse owner names (subnet-engine/engine-console/cli/file-sync/crates/protocol
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_msg_deleted_wire.run
+place: 5 3
+caption: golden msg deleted wire (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_protocol_v28_flist.run
+place: 0 4
+caption: golden protocol v28 flist (subnet-engine/engine-console/cli/file-sync/crates/protocol/test
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_protocol_v28_handshake.run
+place: 1 4
+caption: golden protocol v28 handshake (subnet-engine/engine-console/cli/file-sync/crates/protocol/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_protocol_v28_mplex_delta_stats.run
+place: 2 4
+caption: golden protocol v28 mplex delta stats (subnet-engine/engine-console/cli/file-sync/crates/p
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_protocol_v28_wire.run
+place: 3 4
+caption: golden protocol v28 wire (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_protocol_v29_flist.run
+place: 4 4
+caption: golden protocol v29 flist (subnet-engine/engine-console/cli/file-sync/crates/protocol/test
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_protocol_v29_wire.run
+place: 5 4
+caption: golden protocol v29 wire (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/golden_relative_rooted_names.run
+place: 0 5
+caption: golden relative rooted names (subnet-engine/engine-console/cli/file-sync/crates/protocol/t
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/goodbye_contract.run
+place: 1 5
+caption: goodbye contract (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/goodbye
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/goodbye_handshake.run
+place: 2 5
+caption: goodbye handshake (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/goodby
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/handshake_wire_format.run
+place: 3 5
+caption: handshake wire format (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/ha
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/iconv_golden_bytes.run
+place: 4 5
+caption: iconv golden bytes (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/iconv
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/keepalive.run
+place: 5 5
+caption: keepalive (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/keepalive.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/large_file_handling.run
+place: 0 6
+caption: large file handling (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/larg
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/lz4_golden_bytes.run
+place: 1 6
+caption: lz4 golden bytes (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/lz4_gol
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/max_alloc_flist_growth.run
+place: 2 6
+caption: max alloc flist growth (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/m
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/mdf_2_1_dir_only_unanchored_wire.run
+place: 3 6
+caption: mdf 2 1 dir only unanchored wire (subnet-engine/engine-console/cli/file-sync/crates/protoc
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/mdf_2_2_delete_excluded_sender_side_wire.run
+place: 4 6
+caption: mdf 2 2 delete excluded sender side wire (subnet-engine/engine-console/cli/file-sync/crate
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/mdf_2_3_no_double_star_prefix_wire.run
+place: 5 6
+caption: mdf 2 3 no double star prefix wire (subnet-engine/engine-console/cli/file-sync/crates/prot
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/mplex_io_integration.run
+place: 0 7
+caption: mplex io integration (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/mpl
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/msg_info_coalescing_parity.run
+place: 1 7
+caption: msg info coalescing parity (subnet-engine/engine-console/cli/file-sync/crates/protocol/tes
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/multiplex_validation.run
+place: 2 7
+caption: multiplex validation (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/mul
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/ndx_codec_comprehensive.run
+place: 3 7
+caption: ndx codec comprehensive (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/network_interruption.run
+place: 4 7
+caption: network interruption (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/net
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/proptest_codec_roundtrips.run
+place: 5 7
+caption: proptest codec roundtrips (subnet-engine/engine-console/cli/file-sync/crates/protocol/test
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/proptest_delta_roundtrip.run
+place: 0 8
+caption: proptest delta roundtrip (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/proptest_delta_script_roundtrip.run
+place: 1 8
+caption: proptest delta script roundtrip (subnet-engine/engine-console/cli/file-sync/crates/protoco
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/proptest_file_entry_roundtrip.run
+place: 2 8
+caption: proptest file entry roundtrip (subnet-engine/engine-console/cli/file-sync/crates/protocol/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/proptest_varint_boundaries.run
+place: 3 8
+caption: proptest varint boundaries (subnet-engine/engine-console/cli/file-sync/crates/protocol/tes
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/proptest_wire_format.run
+place: 4 8
+caption: proptest wire format (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/pro
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/proptest_wire_format_fuzz.run
+place: 5 8
+caption: proptest wire format fuzz (subnet-engine/engine-console/cli/file-sync/crates/protocol/test
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_edge_cases.run
+place: 0 9
+caption: protocol edge cases (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/prot
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_feature_gates.run
+place: 1 9
+caption: protocol feature gates (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/p
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_interop_matrix.run
+place: 2 9
+caption: protocol interop matrix (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_v27_compat.run
+place: 3 9
+caption: protocol v27 compat (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/prot
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_v28_v31_compat.run
+place: 4 9
+caption: protocol v28 v31 compat (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_v29_compat.run
+place: 5 9
+caption: protocol v29 compat (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/prot
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_v30_compat.run
+place: 0 10
+caption: protocol v30 compat (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/prot
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_v31_comprehensive.run
+place: 1 10
+caption: protocol v31 comprehensive (subnet-engine/engine-console/cli/file-sync/crates/protocol/tes
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_v32_compat.run
+place: 2 10
+caption: protocol v32 compat (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/prot
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_version_compat.run
+place: 3 10
+caption: protocol version compat (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/protocol_version_selection.run
+place: 4 10
+caption: protocol version selection (subnet-engine/engine-console/cli/file-sync/crates/protocol/tes
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/public_api.run
+place: 5 10
+caption: public api (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/public_api.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/symlink_target_encoding.run
+place: 0 11
+caption: symlink target encoding (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/timeout_handling.run
+place: 1 11
+caption: timeout handling (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/timeout
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/unicode_wire_format.run
+place: 2 11
+caption: unicode wire format (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/unic
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/varint_vstring_codec.run
+place: 3 11
+caption: varint vstring codec (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/var
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/version_negotiation.run
+place: 4 11
+caption: version negotiation (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/vers
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/wire_equivalence_tcpdump.run
+place: 5 11
+caption: wire equivalence tcpdump (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/wire_format_fuzz.run
+place: 0 12
+caption: wire format fuzz (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/wire_fo
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/xattr_fake_super_finalize.run
+place: 1 12
+caption: xattr fake super finalize (subnet-engine/engine-console/cli/file-sync/crates/protocol/test
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/zlib_codec_proto_lt_31.run
+place: 2 12
+caption: zlib codec proto lt 31 (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/z
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/zlib_golden_bytes.run
+place: 3 12
+caption: zlib golden bytes (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/zlib_g
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/zstd_daemon_recv_golden.run
+place: 4 12
+caption: zstd daemon recv golden (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/zstd_golden_bytes.run
+place: 5 12
+caption: zstd golden bytes (subnet-engine/engine-console/cli/file-sync/crates/protocol/tests/zstd_g
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/zstd_interop_golden_bytes.run
+place: 0 13
+caption: zstd interop golden bytes (subnet-engine/engine-console/cli/file-sync/crates/protocol/test
+card end
+card start
+target: cli/file-sync/crates/protocol/tests/zstd_token_output_is_bounded.run
+place: 1 13
+caption: zstd token output is bounded (subnet-engine/engine-console/cli/file-sync/crates/protocol/t
+card end
+layout end

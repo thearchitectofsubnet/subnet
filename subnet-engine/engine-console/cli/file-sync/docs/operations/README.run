@@ -1,0 +1,43 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/operations
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bgid-monitoring.run - bgid-monitoring (subnet-engine/engine-console/cli/file-sync/docs/operations/bgid-monitorin
+drain-restructure-rollback.run - drain-restructure-rollback (subnet-engine/engine-console/cli/file-sync/docs/operations/dra
+gha-ipv6-dual-stack-quirk.run - gha-ipv6-dual-stack-quirk (subnet-engine/engine-console/cli/file-sync/docs/operations/gha-
+landlock-log-format.run - landlock-log-format (subnet-engine/engine-console/cli/file-sync/docs/operations/landlock-l
+pip-9-f-3-bake-window-monitor.run - pip-9-f-3-bake-window-monitor (subnet-engine/engine-console/cli/file-sync/docs/operations/
+list end
+layout start
+name: map-cli-file-sync-docs-operations
+caption: operations
+card start
+target: cli/file-sync/docs/operations/bgid-monitoring.run
+place: 0 0
+caption: bgid-monitoring (subnet-engine/engine-console/cli/file-sync/docs/operations/bgid-monitorin
+card end
+card start
+target: cli/file-sync/docs/operations/drain-restructure-rollback.run
+place: 1 0
+caption: drain-restructure-rollback (subnet-engine/engine-console/cli/file-sync/docs/operations/dra
+card end
+card start
+target: cli/file-sync/docs/operations/gha-ipv6-dual-stack-quirk.run
+place: 2 0
+caption: gha-ipv6-dual-stack-quirk (subnet-engine/engine-console/cli/file-sync/docs/operations/gha-
+card end
+card start
+target: cli/file-sync/docs/operations/landlock-log-format.run
+place: 3 0
+caption: landlock-log-format (subnet-engine/engine-console/cli/file-sync/docs/operations/landlock-l
+card end
+card start
+target: cli/file-sync/docs/operations/pip-9-f-3-bake-window-monitor.run
+place: 4 0
+caption: pip-9-f-3-bake-window-monitor (subnet-engine/engine-console/cli/file-sync/docs/operations/
+card end
+layout end

@@ -22,3 +22,88 @@ trace.run - converted from trace.rs
 wire_mode.run - converted from wire_mode.rs
 wire_path.run - converted from wire_path.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-flist
+caption: flist
+card start
+target: cli/file-sync/crates/protocol/src/flist/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/accessor.run
+place: 1 0
+caption: accessor (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/accessor.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/dir_tree.run
+place: 2 0
+caption: dir tree (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/dir_tree.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/dual.run
+place: 3 0
+caption: dual (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/dual.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/find.run
+place: 4 0
+caption: find (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/find.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/flags.run
+place: 5 0
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/flags.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/growth.run
+place: 0 1
+caption: growth (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/growth.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/intern.run
+place: 1 1
+caption: intern (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/intern.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/name_cmp.run
+place: 3 1
+caption: name cmp (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/name_cmp.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/sort.run
+place: 4 1
+caption: sort (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/sort.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/state.run
+place: 5 1
+caption: state (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/state.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/sublist_plan.run
+place: 0 2
+caption: sublist plan (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/sublist
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/trace.run
+place: 1 2
+caption: trace (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/trace.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/wire_mode.run
+place: 2 2
+caption: wire mode (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/wire_mode.
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/wire_path.run
+place: 3 2
+caption: wire path (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/wire_path.
+card end
+layout end

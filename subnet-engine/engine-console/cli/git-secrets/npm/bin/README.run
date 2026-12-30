@@ -9,3 +9,23 @@ list start
 aiusec.run - converted from aiusec.js
 aiusecx.run - converted from aiusecx.js
 list end
+
+layout start
+name: map-cli-git-secrets-npm-bin
+caption: bin
+card start
+target: cli/git-secrets/npm/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/npm/bin
+card end
+card start
+target: cli/git-secrets/npm/bin/aiusec.run
+place: 1 0
+caption: aiusec (subnet-engine/engine-console/cli/git-secrets/npm/bin/aiusec.js)
+card end
+card start
+target: cli/git-secrets/npm/bin/aiusecx.run
+place: 2 0
+caption: aiusecx (subnet-engine/engine-console/cli/git-secrets/npm/bin/aiusecx.js)
+card end
+layout end

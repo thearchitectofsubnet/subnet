@@ -13,3 +13,43 @@ string.run - converted from string.rs
 table.run - converted from table.rs
 value.run - converted from value.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-shell-common
+caption: shell_common
+card start
+target: src/console_explore/explore/shell_common/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/shell
+card end
+card start
+target: src/console_explore/explore/shell_common/command.run
+place: 1 0
+caption: command (subnet-engine/engine-console/src/console_explore/explore/shell_common/command.rs)
+card end
+card start
+target: src/console_explore/explore/shell_common/lscolor.run
+place: 2 0
+caption: lscolor (subnet-engine/engine-console/src/console_explore/explore/shell_common/lscolor.rs)
+card end
+card start
+target: src/console_explore/explore/shell_common/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/shell_common/mod.rs)
+card end
+card start
+target: src/console_explore/explore/shell_common/string.run
+place: 4 0
+caption: string (subnet-engine/engine-console/src/console_explore/explore/shell_common/string.rs)
+card end
+card start
+target: src/console_explore/explore/shell_common/table.run
+place: 5 0
+caption: table (subnet-engine/engine-console/src/console_explore/explore/shell_common/table.rs)
+card end
+card start
+target: src/console_explore/explore/shell_common/value.run
+place: 0 1
+caption: value (subnet-engine/engine-console/src/console_explore/explore/shell_common/value.rs)
+card end
+layout end

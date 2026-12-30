@@ -14,3 +14,48 @@ stats.run - converted from stats.rs
 tests.run - converted from tests.rs
 wire.run - converted from wire.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-batch-src-format
+caption: format
+card start
+target: cli/file-sync/crates/batch/src/format/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/batch/src/fo
+card end
+card start
+target: cli/file-sync/crates/batch/src/format/file_entry.run
+place: 1 0
+caption: file entry (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/file_entry.
+card end
+card start
+target: cli/file-sync/crates/batch/src/format/flags.run
+place: 2 0
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/flags.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/format/header.run
+place: 3 0
+caption: header (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/header.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/format/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/format/stats.run
+place: 5 0
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/stats.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/format/tests.run
+place: 0 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/format/wire.run
+place: 1 1
+caption: wire (subnet-engine/engine-console/cli/file-sync/crates/batch/src/format/wire.rs)
+card end
+layout end

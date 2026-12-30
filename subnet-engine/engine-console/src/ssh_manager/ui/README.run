@@ -20,3 +20,78 @@ two_factor.run - converted from two_factor.rs
 widgets.run - converted from widgets.rs
 wizard.run - converted from wizard.rs
 list end
+
+layout start
+name: map-src-ssh-manager-ui
+caption: ui
+card start
+target: src/ssh_manager/ui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/ssh_manager/ui
+card end
+card start
+target: src/ssh_manager/ui/browse.run
+place: 1 0
+caption: browse (subnet-engine/engine-console/src/ssh_manager/ui/browse.rs)
+card end
+card start
+target: src/ssh_manager/ui/bulk_secret.run
+place: 2 0
+caption: bulk secret (subnet-engine/engine-console/src/ssh_manager/ui/bulk_secret.rs)
+card end
+card start
+target: src/ssh_manager/ui/forward_popup.run
+place: 3 0
+caption: forward popup (subnet-engine/engine-console/src/ssh_manager/ui/forward_popup.rs)
+card end
+card start
+target: src/ssh_manager/ui/forwards.run
+place: 4 0
+caption: forwards (subnet-engine/engine-console/src/ssh_manager/ui/forwards.rs)
+card end
+card start
+target: src/ssh_manager/ui/help.run
+place: 5 0
+caption: help (subnet-engine/engine-console/src/ssh_manager/ui/help.rs)
+card end
+card start
+target: src/ssh_manager/ui/list.run
+place: 0 1
+caption: list (subnet-engine/engine-console/src/ssh_manager/ui/list.rs)
+card end
+card start
+target: src/ssh_manager/ui/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/ssh_manager/ui/mod.rs)
+card end
+card start
+target: src/ssh_manager/ui/settings.run
+place: 2 1
+caption: settings (subnet-engine/engine-console/src/ssh_manager/ui/settings.rs)
+card end
+card start
+target: src/ssh_manager/ui/sites.run
+place: 3 1
+caption: sites (subnet-engine/engine-console/src/ssh_manager/ui/sites.rs)
+card end
+card start
+target: src/ssh_manager/ui/transfer.run
+place: 4 1
+caption: transfer (subnet-engine/engine-console/src/ssh_manager/ui/transfer.rs)
+card end
+card start
+target: src/ssh_manager/ui/two_factor.run
+place: 5 1
+caption: two factor (subnet-engine/engine-console/src/ssh_manager/ui/two_factor.rs)
+card end
+card start
+target: src/ssh_manager/ui/widgets.run
+place: 0 2
+caption: widgets (subnet-engine/engine-console/src/ssh_manager/ui/widgets.rs)
+card end
+card start
+target: src/ssh_manager/ui/wizard.run
+place: 1 2
+caption: wizard (subnet-engine/engine-console/src/ssh_manager/ui/wizard.rs)
+card end
+layout end

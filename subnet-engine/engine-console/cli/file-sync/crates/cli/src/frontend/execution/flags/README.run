@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 output_words.run - converted from output_words.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-execution-flags
+caption: flags
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/flags/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/flags/debug.run
+place: 1 0
+caption: debug (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/flags/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/flags/info.run
+place: 2 0
+caption: info (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/flags/i
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/flags/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/flags/mo
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/flags/output_words.run
+place: 4 0
+caption: output words (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/execution/flags/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/execution/flags/
+card end
+layout end

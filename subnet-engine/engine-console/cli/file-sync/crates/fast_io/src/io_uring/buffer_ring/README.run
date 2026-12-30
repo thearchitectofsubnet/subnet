@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 registration.run - converted from registration.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-io-uring-buffer-ring
+caption: buffer_ring
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/buffer_ring/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/buffer_ring/allocator.run
+place: 1 0
+caption: allocator (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/buffer_r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/buffer_ring/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/buffer_ring/mo
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/buffer_ring/registration.run
+place: 3 0
+caption: registration (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/buffe
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/buffer_ring/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/buffer_ring/
+card end
+layout end

@@ -11,3 +11,33 @@ format.run - converted from format.rs
 mod.run - converted from mod.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-itemize
+caption: itemize
+card start
+target: cli/file-sync/crates/cli/src/frontend/itemize/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/itemize/change.run
+place: 1 0
+caption: change (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/itemize/change.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/itemize/format.run
+place: 2 0
+caption: format (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/itemize/format.
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/itemize/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/itemize/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/itemize/types.run
+place: 4 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/itemize/types.rs
+card end
+layout end

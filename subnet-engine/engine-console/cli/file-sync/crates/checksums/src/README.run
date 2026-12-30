@@ -12,3 +12,38 @@ lib.run - converted from lib.rs
 simd_parity_tests.run - converted from simd_parity_tests.rs
 simd_self_test.run - converted from simd_self_test.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src
+caption: src
+card start
+target: cli/file-sync/crates/checksums/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/cpu_features.run
+place: 1 0
+caption: cpu features (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/cpu_features
+card end
+card start
+target: cli/file-sync/crates/checksums/src/crc32c.run
+place: 2 0
+caption: crc32c (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/crc32c.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/lib.run
+place: 3 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_parity_tests.run
+place: 4 0
+caption: simd parity tests (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_pa
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_self_test.run
+place: 5 0
+caption: simd self test (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_self_
+card end
+layout end

@@ -16,3 +16,58 @@ help_operators.run - converted from help_operators.rs
 help_pipe_and_redirect.run - converted from help_pipe_and_redirect.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-help
+caption: help
+card start
+target: src/console_command/help/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/help
+card end
+card start
+target: src/console_command/help/help_.run
+place: 1 0
+caption: help (subnet-engine/engine-console/src/console_command/help/help_.rs)
+card end
+card start
+target: src/console_command/help/help_aliases.run
+place: 2 0
+caption: help aliases (subnet-engine/engine-console/src/console_command/help/help_aliases.rs)
+card end
+card start
+target: src/console_command/help/help_commands.run
+place: 3 0
+caption: help commands (subnet-engine/engine-console/src/console_command/help/help_commands.rs)
+card end
+card start
+target: src/console_command/help/help_escapes.run
+place: 4 0
+caption: help escapes (subnet-engine/engine-console/src/console_command/help/help_escapes.rs)
+card end
+card start
+target: src/console_command/help/help_externs.run
+place: 5 0
+caption: help externs (subnet-engine/engine-console/src/console_command/help/help_externs.rs)
+card end
+card start
+target: src/console_command/help/help_modules.run
+place: 0 1
+caption: help modules (subnet-engine/engine-console/src/console_command/help/help_modules.rs)
+card end
+card start
+target: src/console_command/help/help_operators.run
+place: 1 1
+caption: help operators (subnet-engine/engine-console/src/console_command/help/help_operators.rs)
+card end
+card start
+target: src/console_command/help/help_pipe_and_redirect.run
+place: 2 1
+caption: help pipe and redirect (subnet-engine/engine-console/src/console_command/help/help_pipe_an
+card end
+card start
+target: src/console_command/help/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/src/console_command/help/mod.rs)
+card end
+layout end

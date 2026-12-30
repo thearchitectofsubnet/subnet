@@ -8,3 +8,18 @@ paragraph end
 list start
 custom.run - converted from custom.css
 list end
+
+layout start
+name: map-cli-forge-download-docs-static
+caption: _static
+card start
+target: cli/forge-download/docs/_static/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/docs/_static
+card end
+card start
+target: cli/forge-download/docs/_static/custom.run
+place: 1 0
+caption: custom (subnet-engine/engine-console/cli/forge-download/docs/_static/custom.css)
+card end
+layout end

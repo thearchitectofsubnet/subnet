@@ -8,3 +8,18 @@ paragraph end
 list start
 generate_option_matrix.run - converted from generate_option_matrix.py
 list end
+
+layout start
+name: map-cli-file-sync-tools-parity
+caption: parity
+card start
+target: cli/file-sync/tools/parity/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/parity
+card end
+card start
+target: cli/file-sync/tools/parity/generate_option_matrix.run
+place: 1 0
+caption: generate option matrix (subnet-engine/engine-console/cli/file-sync/tools/parity/generate_o
+card end
+layout end

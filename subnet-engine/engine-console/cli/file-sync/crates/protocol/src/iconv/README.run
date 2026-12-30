@@ -13,3 +13,43 @@ pair.run - converted from pair.rs
 skip.run - converted from skip.rs
 trace.run - converted from trace.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-iconv
+caption: iconv
+card start
+target: cli/file-sync/crates/protocol/src/iconv/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iconv/converter.run
+place: 1 0
+caption: converter (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iconv/converter.
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iconv/error.run
+place: 2 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iconv/error.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iconv/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iconv/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iconv/pair.run
+place: 4 0
+caption: pair (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iconv/pair.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iconv/skip.run
+place: 5 0
+caption: skip (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iconv/skip.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/iconv/trace.run
+place: 0 1
+caption: trace (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/iconv/trace.rs)
+card end
+layout end

@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/investigations
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+inc-recurse-sender-regression.run - inc-recurse-sender-regression (subnet-engine/engine-console/cli/file-sync/docs/investigati
+list end
+layout start
+name: map-cli-file-sync-docs-investigations
+caption: investigations
+card start
+target: cli/file-sync/docs/investigations/inc-recurse-sender-regression.run
+place: 0 0
+caption: inc-recurse-sender-regression (subnet-engine/engine-console/cli/file-sync/docs/investigati
+card end
+layout end

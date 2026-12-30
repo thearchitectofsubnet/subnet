@@ -15,3 +15,53 @@ trust.run - converted from trust.rs
 tuning.run - converted from tuning.rs
 udp.run - converted from udp.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-quic
+caption: quic
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/admission.run
+place: 1 0
+caption: admission (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/admission.r
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/cipher.run
+place: 2 0
+caption: cipher (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/cipher.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/driver.run
+place: 3 0
+caption: driver (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/driver.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/error.run
+place: 4 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/error.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/trust.run
+place: 0 1
+caption: trust (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/trust.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/tuning.run
+place: 1 1
+caption: tuning (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/tuning.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/quic/udp.run
+place: 2 1
+caption: udp (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/quic/udp.rs)
+card end
+layout end

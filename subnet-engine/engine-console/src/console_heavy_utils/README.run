@@ -9,3 +9,23 @@ list start
 endian.run - converted from endian.rs
 merge.run - converted from merge.rs
 list end
+
+layout start
+name: map-src-console-heavy-utils
+caption: console_heavy_utils
+card start
+target: src/console_heavy_utils/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_heavy_utils
+card end
+card start
+target: src/console_heavy_utils/endian.run
+place: 1 0
+caption: endian (subnet-engine/engine-console/src/console_heavy_utils/endian.rs)
+card end
+card start
+target: src/console_heavy_utils/merge.run
+place: 2 0
+caption: merge (subnet-engine/engine-console/src/console_heavy_utils/merge.rs)
+card end
+layout end

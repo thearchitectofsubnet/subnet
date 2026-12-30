@@ -10,3 +10,28 @@ local.run - converted from local.rs
 mod.run - converted from mod.rs
 profile.run - converted from profile.rs
 list end
+
+layout start
+name: map-server-profiles-cli-src-config
+caption: config
+card start
+target: server/profiles/cli/src/config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/cli/src/config
+card end
+card start
+target: server/profiles/cli/src/config/local.run
+place: 1 0
+caption: local (subnet-engine/engine-console/server/profiles/cli/src/config/local.rs)
+card end
+card start
+target: server/profiles/cli/src/config/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/server/profiles/cli/src/config/mod.rs)
+card end
+card start
+target: server/profiles/cli/src/config/profile.run
+place: 3 0
+caption: profile (subnet-engine/engine-console/server/profiles/cli/src/config/profile.rs)
+card end
+layout end

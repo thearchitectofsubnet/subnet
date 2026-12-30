@@ -11,3 +11,33 @@ diff_types.run - converted from diff_types.rs
 mod.run - converted from mod.rs
 review.run - converted from review.rs
 list end
+
+layout start
+name: map-src-code-review-model
+caption: model
+card start
+target: src/code_review/model/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/model
+card end
+card start
+target: src/code_review/model/comment.run
+place: 1 0
+caption: comment (subnet-engine/engine-console/src/code_review/model/comment.rs)
+card end
+card start
+target: src/code_review/model/diff_types.run
+place: 2 0
+caption: diff types (subnet-engine/engine-console/src/code_review/model/diff_types.rs)
+card end
+card start
+target: src/code_review/model/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/code_review/model/mod.rs)
+card end
+card start
+target: src/code_review/model/review.run
+place: 4 0
+caption: review (subnet-engine/engine-console/src/code_review/model/review.rs)
+card end
+layout end

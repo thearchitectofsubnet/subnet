@@ -8,3 +8,18 @@ paragraph end
 list start
 main_cli.run - converted from main_cli.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-tests
+caption: tests
+card start
+target: cli/file-sync/xtask/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/tests
+card end
+card start
+target: cli/file-sync/xtask/tests/main_cli.run
+place: 1 0
+caption: main cli (subnet-engine/engine-console/cli/file-sync/xtask/tests/main_cli.rs)
+card end
+layout end

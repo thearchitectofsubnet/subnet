@@ -8,3 +8,18 @@ paragraph end
 list start
 builtin_fn.run - converted from builtin_fn.rs
 list end
+
+layout start
+name: map-cli-console-patches-shadow-rs-examples
+caption: examples
+card start
+target: cli/console/patches/shadow-rs/examples/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/patches/shadow-rs/examples
+card end
+card start
+target: cli/console/patches/shadow-rs/examples/builtin_fn.run
+place: 1 0
+caption: builtin fn (subnet-engine/engine-console/cli/console/patches/shadow-rs/examples/builtin_fn
+card end
+layout end

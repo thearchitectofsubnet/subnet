@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 protocol.run - converted from protocol.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-src-console-dap-dap
+caption: dap
+card start
+target: src/console_dap/dap/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_dap/dap
+card end
+card start
+target: src/console_dap/dap/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_dap/dap/mod.rs)
+card end
+card start
+target: src/console_dap/dap/protocol.run
+place: 2 0
+caption: protocol (subnet-engine/engine-console/src/console_dap/dap/protocol.rs)
+card end
+card start
+target: src/console_dap/dap/types.run
+place: 3 0
+caption: types (subnet-engine/engine-console/src/console_dap/dap/types.rs)
+card end
+layout end

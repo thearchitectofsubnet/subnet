@@ -15,3 +15,53 @@ negotiated_stream_clone_tests.run - converted from negotiated_stream_clone_tests
 negotiated_stream_parts_tests.run - converted from negotiated_stream_parts_tests.rs
 negotiation_error_handling_tests.run - converted from negotiation_error_handling_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-negotiation-tests
+caption: tests
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/legacy_daemon_message_tests.run
+place: 1 0
+caption: legacy daemon message tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/sr
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/legacy_negotiation_sniffer_tests.run
+place: 2 0
+caption: legacy negotiation sniffer tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/legacy_negotiation_test_support.run
+place: 3 0
+caption: legacy negotiation test support (subnet-engine/engine-console/cli/file-sync/crates/rsync_i
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/tests/mod.
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/negotiated_stream_buffer_tests.run
+place: 5 0
+caption: negotiated stream buffer tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/negotiated_stream_clone_tests.run
+place: 0 1
+caption: negotiated stream clone tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/negotiated_stream_parts_tests.run
+place: 1 1
+caption: negotiated stream parts tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/tests/negotiation_error_handling_tests.run
+place: 2 1
+caption: negotiation error handling tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_
+card end
+layout end

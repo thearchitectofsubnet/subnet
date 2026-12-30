@@ -1,0 +1,7 @@
+title start
+kind: default
+name: SKILL (subnet-engine/engine-console/src/code_review/skills/tuicr/SKILL.md)
+title end
+paragraph start
+Pointer page: the tuicr agent skill text that used to live in SKILL.md now lives as the SKILL_MD constant in <<skill>> (src/code_review/skill.rs) and is still exported to users under the name SKILL.md. Edit the skill text there; this page stays as its map card.
+paragraph end

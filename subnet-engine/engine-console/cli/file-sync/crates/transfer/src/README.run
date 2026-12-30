@@ -30,3 +30,128 @@ token_buffer.run - converted from token_buffer.rs
 token_reader.run - converted from token_reader.rs
 transfer_state.run - converted from transfer_state.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src
+caption: src
+card start
+target: cli/file-sync/crates/transfer/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/adaptive_buffer.run
+place: 1 0
+caption: adaptive buffer (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/adaptive_b
+card end
+card start
+target: cli/file-sync/crates/transfer/src/constants.run
+place: 2 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/constants.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/delta_config.run
+place: 3 0
+caption: delta config (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_config.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/delta_transfer.run
+place: 4 0
+caption: delta transfer (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/delta_trans
+card end
+card start
+target: cli/file-sync/crates/transfer/src/error.run
+place: 5 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/error_exit.run
+place: 0 1
+caption: error exit (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/error_exit.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/flags.run
+place: 1 1
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/flags.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/flist_banner.run
+place: 2 1
+caption: flist banner (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/flist_banner.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/fork_point.run
+place: 3 1
+caption: fork point (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/fork_point.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/full_fname.run
+place: 4 1
+caption: full fname (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/full_fname.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/handshake.run
+place: 5 1
+caption: handshake (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/handshake.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/lib.run
+place: 0 2
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/parallel_io.run
+place: 1 2
+caption: parallel io (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/parallel_io.rs
+card end
+card start
+target: cli/file-sync/crates/transfer/src/progress.run
+place: 2 2
+caption: progress (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/progress.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/role.run
+place: 3 2
+caption: role (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/role.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/role_trailer.run
+place: 4 2
+caption: role trailer (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/role_trailer.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/server_argv.run
+place: 5 2
+caption: server argv (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/server_argv.rs
+card end
+card start
+target: cli/file-sync/crates/transfer/src/symlink_safety.run
+place: 0 3
+caption: symlink safety (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/symlink_saf
+card end
+card start
+target: cli/file-sync/crates/transfer/src/temp_cleanup.run
+place: 1 3
+caption: temp cleanup (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/temp_cleanup.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/temp_guard.run
+place: 2 3
+caption: temp guard (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/temp_guard.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/token_buffer.run
+place: 3 3
+caption: token buffer (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/token_buffer.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/token_reader.run
+place: 4 3
+caption: token reader (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/token_reader.
+card end
+card start
+target: cli/file-sync/crates/transfer/src/transfer_state.run
+place: 5 3
+caption: transfer state (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/transfer_st
+card end
+layout end

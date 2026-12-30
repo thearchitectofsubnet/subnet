@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 placeholder.run - converted from placeholder.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-out-format-render
+caption: render
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/render/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/render/checksum.run
+place: 1 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/re
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/render/format.run
+place: 2 0
+caption: format (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/rend
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/render/itemize.run
+place: 3 0
+caption: itemize (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/ren
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/render/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/render/
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/render/placeholder.run
+place: 5 0
+caption: placeholder (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/out_format/render/tests.run
+place: 0 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/out_format/rende
+card end
+layout end

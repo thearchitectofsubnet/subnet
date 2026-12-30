@@ -12,3 +12,38 @@ prompt_lines.run - converted from prompt_lines.rs
 styled_text.run - converted from styled_text.rs
 utils.run - converted from utils.rs
 list end
+
+layout start
+name: map-core-line-editor-src-painting
+caption: painting
+card start
+target: core/line-editor/src/painting/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/painting
+card end
+card start
+target: core/line-editor/src/painting/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/painting/mod.rs)
+card end
+card start
+target: core/line-editor/src/painting/painter.run
+place: 2 0
+caption: painter (subnet-engine/engine-console/core/line-editor/src/painting/painter.rs)
+card end
+card start
+target: core/line-editor/src/painting/prompt_lines.run
+place: 3 0
+caption: prompt lines (subnet-engine/engine-console/core/line-editor/src/painting/prompt_lines.rs)
+card end
+card start
+target: core/line-editor/src/painting/styled_text.run
+place: 4 0
+caption: styled text (subnet-engine/engine-console/core/line-editor/src/painting/styled_text.rs)
+card end
+card start
+target: core/line-editor/src/painting/utils.run
+place: 5 0
+caption: utils (subnet-engine/engine-console/core/line-editor/src/painting/utils.rs)
+card end
+layout end

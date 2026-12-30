@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-code-review-vcs-jj
+caption: jj
+card start
+target: src/code_review/vcs/jj/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/vcs/jj
+card end
+card start
+target: src/code_review/vcs/jj/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/code_review/vcs/jj/mod.rs)
+card end
+layout end

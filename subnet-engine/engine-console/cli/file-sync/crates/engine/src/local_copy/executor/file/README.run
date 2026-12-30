@@ -16,3 +16,58 @@ partial.run - converted from partial.rs
 paths.run - converted from paths.rs
 preallocate.run - converted from preallocate.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-file
+caption: file
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/append.run
+place: 1 0
+caption: append (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/f
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/backup.run
+place: 2 0
+caption: backup (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/f
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/backup_trace.run
+place: 3 0
+caption: backup trace (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/exec
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/comparison.run
+place: 4 0
+caption: comparison (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/execut
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/guard.run
+place: 5 0
+caption: guard (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/fi
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/file
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/partial.run
+place: 1 1
+caption: partial (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/paths.run
+place: 2 1
+caption: paths (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/fi
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/preallocate.run
+place: 3 1
+caption: preallocate (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/execu
+card end
+layout end

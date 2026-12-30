@@ -1,0 +1,187 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ARCHITECTURE.run - ARCHITECTURE (subnet-engine/engine-console/cli/file-sync/docs/ARCHITECTURE.md)
+BATCH_MODE.run - BATCH_MODE (subnet-engine/engine-console/cli/file-sync/docs/BATCH_MODE.md)
+DAEMON_PROCESS_MODEL.run - DAEMON_PROCESS_MODEL (subnet-engine/engine-console/cli/file-sync/docs/DAEMON_PROCESS_MODEL
+INTEROP.run - INTEROP (subnet-engine/engine-console/cli/file-sync/docs/INTEROP.md)
+PROFILING.run - PROFILING (subnet-engine/engine-console/cli/file-sync/docs/PROFILING.md)
+PROTOCOL.run - PROTOCOL (subnet-engine/engine-console/cli/file-sync/docs/PROTOCOL.md)
+UPSTREAM_COMPARISON.run - UPSTREAM_COMPARISON (subnet-engine/engine-console/cli/file-sync/docs/UPSTREAM_COMPARISON.m
+architecture-rationale.run - architecture-rationale (subnet-engine/engine-console/cli/file-sync/docs/architecture-ratio
+design-patterns-catalog.run - design-patterns-catalog (subnet-engine/engine-console/cli/file-sync/docs/design-patterns-c
+differences-from-rsync-3.5.2.run - differences-from-rsync-3.5.2 (subnet-engine/engine-console/cli/file-sync/docs/differences-
+feature_matrix.run - feature_matrix (subnet-engine/engine-console/cli/file-sync/docs/feature_matrix.md)
+filter-coverage-matrix.run - filter-coverage-matrix (subnet-engine/engine-console/cli/file-sync/docs/filter-coverage-ma
+hardware-priority-order.run - hardware-priority-order (subnet-engine/engine-console/cli/file-sync/docs/hardware-priority
+interop-status.run - interop-status (subnet-engine/engine-console/cli/file-sync/docs/interop-status.md)
+interop_testing.run - interop_testing (subnet-engine/engine-console/cli/file-sync/docs/interop_testing.md)
+oc-extension-env-reference.run - oc-extension-env-reference (subnet-engine/engine-console/cli/file-sync/docs/oc-extension-e
+oc-rsync.1.run - oc-rsync.1 (subnet-engine/engine-console/cli/file-sync/docs/oc-rsync.1.md)
+operator-migration-guide-vNEXT.run - operator-migration-guide-vNEXT (subnet-engine/engine-console/cli/file-sync/docs/operator-m
+parallelism_audit.run - parallelism_audit (subnet-engine/engine-console/cli/file-sync/docs/parallelism_audit.md)
+perf-roadmap.run - perf-roadmap (subnet-engine/engine-console/cli/file-sync/docs/perf-roadmap.md)
+platform-io-fast-paths.run - platform-io-fast-paths (subnet-engine/engine-console/cli/file-sync/docs/platform-io-fast-p
+platform-notes.run - platform-notes (subnet-engine/engine-console/cli/file-sync/docs/platform-notes.md)
+platform-support.run - platform-support (subnet-engine/engine-console/cli/file-sync/docs/platform-support.md)
+protocol-compatibility.run - protocol-compatibility (subnet-engine/engine-console/cli/file-sync/docs/protocol-compatibi
+quic-transport.run - quic-transport (subnet-engine/engine-console/cli/file-sync/docs/quic-transport.md)
+ssh-config-embedded.run - ssh-config-embedded (subnet-engine/engine-console/cli/file-sync/docs/ssh-config-embedded.m
+ssh-transport-decision-matrix.run - ssh-transport-decision-matrix (subnet-engine/engine-console/cli/file-sync/docs/ssh-transpo
+ssh-transport.run - ssh-transport (subnet-engine/engine-console/cli/file-sync/docs/ssh-transport.md)
+windows_platform_parity.run - windows_platform_parity (subnet-engine/engine-console/cli/file-sync/docs/windows_platform_
+list end
+layout start
+name: map-cli-file-sync-docs
+caption: docs
+card start
+target: cli/file-sync/docs/ARCHITECTURE.run
+place: 0 0
+caption: ARCHITECTURE (subnet-engine/engine-console/cli/file-sync/docs/ARCHITECTURE.md)
+card end
+card start
+target: cli/file-sync/docs/BATCH_MODE.run
+place: 1 0
+caption: BATCH_MODE (subnet-engine/engine-console/cli/file-sync/docs/BATCH_MODE.md)
+card end
+card start
+target: cli/file-sync/docs/DAEMON_PROCESS_MODEL.run
+place: 2 0
+caption: DAEMON_PROCESS_MODEL (subnet-engine/engine-console/cli/file-sync/docs/DAEMON_PROCESS_MODEL
+card end
+card start
+target: cli/file-sync/docs/INTEROP.run
+place: 3 0
+caption: INTEROP (subnet-engine/engine-console/cli/file-sync/docs/INTEROP.md)
+card end
+card start
+target: cli/file-sync/docs/PROFILING.run
+place: 4 0
+caption: PROFILING (subnet-engine/engine-console/cli/file-sync/docs/PROFILING.md)
+card end
+card start
+target: cli/file-sync/docs/PROTOCOL.run
+place: 5 0
+caption: PROTOCOL (subnet-engine/engine-console/cli/file-sync/docs/PROTOCOL.md)
+card end
+card start
+target: cli/file-sync/docs/UPSTREAM_COMPARISON.run
+place: 0 1
+caption: UPSTREAM_COMPARISON (subnet-engine/engine-console/cli/file-sync/docs/UPSTREAM_COMPARISON.m
+card end
+card start
+target: cli/file-sync/docs/architecture-rationale.run
+place: 1 1
+caption: architecture-rationale (subnet-engine/engine-console/cli/file-sync/docs/architecture-ratio
+card end
+card start
+target: cli/file-sync/docs/design-patterns-catalog.run
+place: 2 1
+caption: design-patterns-catalog (subnet-engine/engine-console/cli/file-sync/docs/design-patterns-c
+card end
+card start
+target: cli/file-sync/docs/differences-from-rsync-3.5.2.run
+place: 3 1
+caption: differences-from-rsync-3.5.2 (subnet-engine/engine-console/cli/file-sync/docs/differences-
+card end
+card start
+target: cli/file-sync/docs/feature_matrix.run
+place: 4 1
+caption: feature_matrix (subnet-engine/engine-console/cli/file-sync/docs/feature_matrix.md)
+card end
+card start
+target: cli/file-sync/docs/filter-coverage-matrix.run
+place: 5 1
+caption: filter-coverage-matrix (subnet-engine/engine-console/cli/file-sync/docs/filter-coverage-ma
+card end
+card start
+target: cli/file-sync/docs/hardware-priority-order.run
+place: 0 2
+caption: hardware-priority-order (subnet-engine/engine-console/cli/file-sync/docs/hardware-priority
+card end
+card start
+target: cli/file-sync/docs/interop-status.run
+place: 1 2
+caption: interop-status (subnet-engine/engine-console/cli/file-sync/docs/interop-status.md)
+card end
+card start
+target: cli/file-sync/docs/interop_testing.run
+place: 2 2
+caption: interop_testing (subnet-engine/engine-console/cli/file-sync/docs/interop_testing.md)
+card end
+card start
+target: cli/file-sync/docs/oc-extension-env-reference.run
+place: 3 2
+caption: oc-extension-env-reference (subnet-engine/engine-console/cli/file-sync/docs/oc-extension-e
+card end
+card start
+target: cli/file-sync/docs/oc-rsync.1.run
+place: 4 2
+caption: oc-rsync.1 (subnet-engine/engine-console/cli/file-sync/docs/oc-rsync.1.md)
+card end
+card start
+target: cli/file-sync/docs/operator-migration-guide-vNEXT.run
+place: 5 2
+caption: operator-migration-guide-vNEXT (subnet-engine/engine-console/cli/file-sync/docs/operator-m
+card end
+card start
+target: cli/file-sync/docs/parallelism_audit.run
+place: 0 3
+caption: parallelism_audit (subnet-engine/engine-console/cli/file-sync/docs/parallelism_audit.md)
+card end
+card start
+target: cli/file-sync/docs/perf-roadmap.run
+place: 1 3
+caption: perf-roadmap (subnet-engine/engine-console/cli/file-sync/docs/perf-roadmap.md)
+card end
+card start
+target: cli/file-sync/docs/platform-io-fast-paths.run
+place: 2 3
+caption: platform-io-fast-paths (subnet-engine/engine-console/cli/file-sync/docs/platform-io-fast-p
+card end
+card start
+target: cli/file-sync/docs/platform-notes.run
+place: 3 3
+caption: platform-notes (subnet-engine/engine-console/cli/file-sync/docs/platform-notes.md)
+card end
+card start
+target: cli/file-sync/docs/platform-support.run
+place: 4 3
+caption: platform-support (subnet-engine/engine-console/cli/file-sync/docs/platform-support.md)
+card end
+card start
+target: cli/file-sync/docs/protocol-compatibility.run
+place: 5 3
+caption: protocol-compatibility (subnet-engine/engine-console/cli/file-sync/docs/protocol-compatibi
+card end
+card start
+target: cli/file-sync/docs/quic-transport.run
+place: 0 4
+caption: quic-transport (subnet-engine/engine-console/cli/file-sync/docs/quic-transport.md)
+card end
+card start
+target: cli/file-sync/docs/ssh-config-embedded.run
+place: 1 4
+caption: ssh-config-embedded (subnet-engine/engine-console/cli/file-sync/docs/ssh-config-embedded.m
+card end
+card start
+target: cli/file-sync/docs/ssh-transport-decision-matrix.run
+place: 2 4
+caption: ssh-transport-decision-matrix (subnet-engine/engine-console/cli/file-sync/docs/ssh-transpo
+card end
+card start
+target: cli/file-sync/docs/ssh-transport.run
+place: 3 4
+caption: ssh-transport (subnet-engine/engine-console/cli/file-sync/docs/ssh-transport.md)
+card end
+card start
+target: cli/file-sync/docs/windows_platform_parity.run
+place: 4 4
+caption: windows_platform_parity (subnet-engine/engine-console/cli/file-sync/docs/windows_platform_
+card end
+layout end

@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/entrypoint/settings
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+tui-plan.run - title-console-tui-configuration
+list end
+layout start
+name: map-entrypoint-settings
+caption: settings
+card start
+target: entrypoint/settings/tui-plan.run
+place: 0 0
+caption: title-console-tui-configuration
+card end
+layout end

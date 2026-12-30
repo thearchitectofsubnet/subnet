@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 network.run - converted from network.rs
 reference.run - converted from reference.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-config
+caption: config
+card start
+target: cli/file-sync/crates/core/src/client/config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/bandwidth.run
+place: 1 0
+caption: bandwidth (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/bandwi
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/compress_request.run
+place: 2 0
+caption: compress request (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/filters.run
+place: 3 0
+caption: filters (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/filters.
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/iconv.run
+place: 4 0
+caption: iconv (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/iconv.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/network.run
+place: 0 1
+caption: network (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/network.
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/reference.run
+place: 1 1
+caption: reference (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/refere
+card end
+layout end

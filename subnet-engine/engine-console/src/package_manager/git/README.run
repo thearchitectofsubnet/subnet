@@ -13,3 +13,43 @@ link-target.run - converted from link-target.rs
 vault-lock.run - converted from vault-lock.rs
 vault.run - converted from vault.rs
 list end
+
+layout start
+name: map-src-package-manager-git
+caption: git
+card start
+target: src/package_manager/git/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/git
+card end
+card start
+target: src/package_manager/git/git-commit.run
+place: 1 0
+caption: git-commit (subnet-engine/engine-console/src/package_manager/git/git-commit.rs)
+card end
+card start
+target: src/package_manager/git/git-env.run
+place: 2 0
+caption: git-env (subnet-engine/engine-console/src/package_manager/git/git-env.rs)
+card end
+card start
+target: src/package_manager/git/git-repo.run
+place: 3 0
+caption: git-repo (subnet-engine/engine-console/src/package_manager/git/git-repo.rs)
+card end
+card start
+target: src/package_manager/git/link-target.run
+place: 4 0
+caption: link-target (subnet-engine/engine-console/src/package_manager/git/link-target.rs)
+card end
+card start
+target: src/package_manager/git/vault-lock.run
+place: 5 0
+caption: vault-lock (subnet-engine/engine-console/src/package_manager/git/vault-lock.rs)
+card end
+card start
+target: src/package_manager/git/vault.run
+place: 0 1
+caption: vault (subnet-engine/engine-console/src/package_manager/git/vault.rs)
+card end
+layout end

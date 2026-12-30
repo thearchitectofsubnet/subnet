@@ -13,3 +13,43 @@ negotiation_prologue_type_tests.run - converted from negotiation_prologue_type_t
 reader_support.run - converted from reader_support.rs
 sniffer_buffer_tests.run - converted from sniffer_buffer_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-negotiation-tests-buffered-prefix
+caption: buffered_prefix
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/detect_prologue_tests.run
+place: 1 0
+caption: detect prologue tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/nego
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/detector_tests.run
+place: 2 0
+caption: detector tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/errors.run
+place: 3 0
+caption: errors (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/b
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/negotiation_prologue_type_tests.run
+place: 4 0
+caption: negotiation prologue type tests (subnet-engine/engine-console/cli/file-sync/crates/protoco
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/reader_support.run
+place: 5 0
+caption: reader support (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/buffered_prefix/sniffer_buffer_tests.run
+place: 0 1
+caption: sniffer buffer tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negot
+card end
+layout end

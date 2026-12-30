@@ -8,3 +8,18 @@ paragraph end
 list start
 components.run - converted from components.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-bandwidth-src-parse
+caption: parse
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/bandwidth/sr
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/parse/components.run
+place: 1 0
+caption: components (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/parse/componen
+card end
+layout end

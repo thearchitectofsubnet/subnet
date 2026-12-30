@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/packaging
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+landlock-feature-guidance.run - landlock-feature-guidance (subnet-engine/engine-console/cli/file-sync/docs/packaging/landl
+list end
+layout start
+name: map-cli-file-sync-docs-packaging
+caption: packaging
+card start
+target: cli/file-sync/docs/packaging/landlock-feature-guidance.run
+place: 0 0
+caption: landlock-feature-guidance (subnet-engine/engine-console/cli/file-sync/docs/packaging/landl
+card end
+layout end

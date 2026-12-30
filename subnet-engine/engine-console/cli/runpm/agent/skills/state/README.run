@@ -9,3 +9,23 @@ list start
 SKILL.run - existing .run page
 skill-examples.run - converted from skill-examples.rs
 list end
+
+layout start
+name: map-cli-runpm-agent-skills-state
+caption: state
+card start
+target: cli/runpm/agent/skills/state/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/runpm/agent/skills/state
+card end
+card start
+target: cli/runpm/agent/skills/state/SKILL.run
+place: 1 0
+caption: SKILL (subnet/subnet-engine/engine-console/cli/runpm/agent/skills/state/SKILL.md)
+card end
+card start
+target: cli/runpm/agent/skills/state/skill-examples.run
+place: 2 0
+caption: skill-examples (subnet-engine/engine-console/cli/runpm/agent/skills/state/skill-examples.r
+card end
+layout end

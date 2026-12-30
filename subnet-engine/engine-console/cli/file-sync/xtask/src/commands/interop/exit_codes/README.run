@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 runner.run - converted from runner.rs
 scenarios.run - converted from scenarios.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands-interop-exit-codes
+caption: exit_codes
+card start
+target: cli/file-sync/xtask/src/commands/interop/exit_codes/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/exit_codes/golden.run
+place: 1 0
+caption: golden (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/exit_codes/g
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/exit_codes/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/exit_codes/mod.
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/exit_codes/runner.run
+place: 3 0
+caption: runner (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/exit_codes/r
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/exit_codes/scenarios.run
+place: 4 0
+caption: scenarios (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/exit_code
+card end
+layout end

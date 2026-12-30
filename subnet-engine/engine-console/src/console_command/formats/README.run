@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 shell_xml_format.run - converted from shell_xml_format.rs
 toml_utils.run - converted from toml_utils.rs
 list end
+
+layout start
+name: map-src-console-command-formats
+caption: formats
+card start
+target: src/console_command/formats/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/formats
+card end
+card start
+target: src/console_command/formats/alias_converter.run
+place: 1 0
+caption: alias converter (subnet-engine/engine-console/src/console_command/formats/alias_converter.
+card end
+card start
+target: src/console_command/formats/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/formats/mod.rs)
+card end
+card start
+target: src/console_command/formats/shell_xml_format.run
+place: 3 0
+caption: shell xml format (subnet-engine/engine-console/src/console_command/formats/shell_xml_forma
+card end
+card start
+target: src/console_command/formats/toml_utils.run
+place: 4 0
+caption: toml utils (subnet-engine/engine-console/src/console_command/formats/toml_utils.rs)
+card end
+layout end

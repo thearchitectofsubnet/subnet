@@ -8,3 +8,23 @@ paragraph end
 list start
 build.run - converted from build.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-branding
+caption: branding
+card start
+target: cli/file-sync/crates/branding/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/branding
+card end
+card start
+target: cli/file-sync/crates/branding/build.run
+place: 1 0
+caption: build (subnet-engine/engine-console/cli/file-sync/crates/branding/build.rs)
+card end
+card start
+target: cli/file-sync/crates/branding/introduction.run
+place: 2 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/branding/README.md)
+card end
+layout end

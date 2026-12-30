@@ -16,3 +16,58 @@ secrets.run - converted from secrets.rs
 selftest.run - converted from selftest.rs
 version.run - converted from version.rs
 list end
+
+layout start
+name: map-server-profiles-cli-src-commands
+caption: commands
+card start
+target: server/profiles/cli/src/commands/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/cli/src/commands
+card end
+card start
+target: server/profiles/cli/src/commands/doctor.run
+place: 1 0
+caption: doctor (subnet-engine/engine-console/server/profiles/cli/src/commands/doctor.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/env.run
+place: 2 0
+caption: env (subnet-engine/engine-console/server/profiles/cli/src/commands/env.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/init.run
+place: 3 0
+caption: init (subnet-engine/engine-console/server/profiles/cli/src/commands/init.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/server/profiles/cli/src/commands/mod.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/pick.run
+place: 5 0
+caption: pick (subnet-engine/engine-console/server/profiles/cli/src/commands/pick.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/profile.run
+place: 0 1
+caption: profile (subnet-engine/engine-console/server/profiles/cli/src/commands/profile.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/secrets.run
+place: 1 1
+caption: secrets (subnet-engine/engine-console/server/profiles/cli/src/commands/secrets.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/selftest.run
+place: 2 1
+caption: selftest (subnet-engine/engine-console/server/profiles/cli/src/commands/selftest.rs)
+card end
+card start
+target: server/profiles/cli/src/commands/version.run
+place: 3 1
+caption: version (subnet-engine/engine-console/server/profiles/cli/src/commands/version.rs)
+card end
+layout end

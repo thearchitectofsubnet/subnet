@@ -46,3 +46,208 @@ wire_transcript_daemon_byte_neutrality.run - converted from wire_transcript_daem
 wire_transcript_lazy_flist_matrix.run - converted from wire_transcript_lazy_flist_matrix.rs
 wire_transcript_pull_byte_neutrality.run - converted from wire_transcript_pull_byte_neutrality.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-test-support-tests
+caption: tests
+card start
+target: cli/file-sync/crates/test-support/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/test-support
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/capture_rsh.run
+place: 1 0
+caption: capture rsh (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/capture_
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/daemon_pull_every_operand.run
+place: 2 0
+caption: daemon pull every operand (subnet-engine/engine-console/cli/file-sync/crates/test-support/
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/daemon_push_only_write_batch.run
+place: 3 0
+caption: daemon push only write batch (subnet-engine/engine-console/cli/file-sync/crates/test-suppo
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/deadline_drain.run
+place: 4 0
+caption: deadline drain (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/deadl
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/delete_delay_limits.run
+place: 5 0
+caption: delete delay limits (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/delete_excluded_rule_order.run
+place: 0 1
+caption: delete excluded rule order (subnet-engine/engine-console/cli/file-sync/crates/test-support
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/delete_missing_args_relative.run
+place: 1 1
+caption: delete missing args relative (subnet-engine/engine-console/cli/file-sync/crates/test-suppo
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/dest_root_get_local_name.run
+place: 2 1
+caption: dest root get local name (subnet-engine/engine-console/cli/file-sync/crates/test-support/t
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/dir_diff.run
+place: 3 1
+caption: dir diff (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/dir_diff.rs
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/exclude_wild3_backslash_stem.run
+place: 4 1
+caption: exclude wild3 backslash stem (subnet-engine/engine-console/cli/file-sync/crates/test-suppo
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/files_from_iconv_implied.run
+place: 5 1
+caption: files from iconv implied (subnet-engine/engine-console/cli/file-sync/crates/test-support/t
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/files_from_stdin_remote_pull.run
+place: 0 2
+caption: files from stdin remote pull (subnet-engine/engine-console/cli/file-sync/crates/test-suppo
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/files_from_trailing_backslash.run
+place: 1 2
+caption: files from trailing backslash (subnet-engine/engine-console/cli/file-sync/crates/test-supp
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/flist_invalid_parent.run
+place: 2 2
+caption: flist invalid parent (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/hard_link_follower_records_do_not_stall.run
+place: 3 2
+caption: hard link follower records do not stall (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/implied_include_filter_trace.run
+place: 4 2
+caption: implied include filter trace (subnet-engine/engine-console/cli/file-sync/crates/test-suppo
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/lazy_flist_daemon_past_max.run
+place: 5 2
+caption: lazy flist daemon past max (subnet-engine/engine-console/cli/file-sync/crates/test-support
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/lazy_flist_io_error_trailer.run
+place: 0 3
+caption: lazy flist io error trailer (subnet-engine/engine-console/cli/file-sync/crates/test-suppor
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/local_copy_default_perms_dir_name.run
+place: 1 3
+caption: local copy default perms dir name (subnet-engine/engine-console/cli/file-sync/crates/test-
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/lsh_stub.run
+place: 2 3
+caption: lsh stub (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/lsh_stub.rs
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/read_only_module_source_removal.run
+place: 3 3
+caption: read only module source removal (subnet-engine/engine-console/cli/file-sync/crates/test-su
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/reap_on_drop.run
+place: 4 3
+caption: reap on drop (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/reap_on
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/receiver_write_failure.run
+place: 5 3
+caption: receiver write failure (subnet-engine/engine-console/cli/file-sync/crates/test-support/tes
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/remove_source_generator_success.run
+place: 0 4
+caption: remove source generator success (subnet-engine/engine-console/cli/file-sync/crates/test-su
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/require_tool_compat.run
+place: 1 4
+caption: require tool compat (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/server_first_keepalive.run
+place: 2 4
+caption: server first keepalive (subnet-engine/engine-console/cli/file-sync/crates/test-support/tes
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/server_flagless_argv.run
+place: 3 4
+caption: server flagless argv (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/server_message_route.run
+place: 4 4
+caption: server message route (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/server_receiver_forwards_peer_info.run
+place: 5 4
+caption: server receiver forwards peer info (subnet-engine/engine-console/cli/file-sync/crates/test
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/server_signal.run
+place: 0 5
+caption: server signal (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/server
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/signal_stops_blocked_transfer.run
+place: 1 5
+caption: signal stops blocked transfer (subnet-engine/engine-console/cli/file-sync/crates/test-supp
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/temp_paths.run
+place: 2 5
+caption: temp paths (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/temp_path
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/tmp_runner.run
+place: 3 5
+caption: tmp runner (subnet-engine/engine-console/cli/file-sync/crates/test-support/tests/tmp_runne
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/upstream_delta_token_parity.run
+place: 4 5
+caption: upstream delta token parity (subnet-engine/engine-console/cli/file-sync/crates/test-suppor
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/upstream_flist_checksum_parity.run
+place: 5 5
+caption: upstream flist checksum parity (subnet-engine/engine-console/cli/file-sync/crates/test-sup
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/wire_transcript_byte_neutrality.run
+place: 0 6
+caption: wire transcript byte neutrality (subnet-engine/engine-console/cli/file-sync/crates/test-su
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/wire_transcript_daemon_byte_neutrality.run
+place: 1 6
+caption: wire transcript daemon byte neutrality (subnet-engine/engine-console/cli/file-sync/crates/
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/wire_transcript_lazy_flist_matrix.run
+place: 2 6
+caption: wire transcript lazy flist matrix (subnet-engine/engine-console/cli/file-sync/crates/test-
+card end
+card start
+target: cli/file-sync/crates/test-support/tests/wire_transcript_pull_byte_neutrality.run
+place: 3 6
+caption: wire transcript pull byte neutrality (subnet-engine/engine-console/cli/file-sync/crates/te
+card end
+layout end

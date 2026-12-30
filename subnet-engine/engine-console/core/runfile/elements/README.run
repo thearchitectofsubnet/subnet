@@ -10,3 +10,28 @@ dispatch.run - converted from dispatch.rs
 literals.run - converted from literals.rs
 register.run - converted from register.rs
 list end
+
+layout start
+name: map-core-runfile-elements
+caption: elements
+card start
+target: core/runfile/elements/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/elements
+card end
+card start
+target: core/runfile/elements/dispatch.run
+place: 1 0
+caption: dispatch (subnet-engine/engine-console/core/runfile/elements/dispatch.rs)
+card end
+card start
+target: core/runfile/elements/literals.run
+place: 2 0
+caption: literals (subnet-engine/engine-console/core/runfile/elements/literals.rs)
+card end
+card start
+target: core/runfile/elements/register.run
+place: 3 0
+caption: register (subnet-engine/engine-console/core/runfile/elements/register.rs)
+card end
+layout end

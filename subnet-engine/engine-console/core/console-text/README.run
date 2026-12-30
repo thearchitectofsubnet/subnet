@@ -10,3 +10,13 @@ src/console_text/lib.run - module root (in the console package)
 src/console_text/text.run - pure implementation
 src/tui_core/text.run - Span adapter + tests
 list end
+
+layout start
+name: map-core-console-text
+caption: console-text
+card start
+target: core/console-text/README.run
+place: 0 0
+caption: console-text (core/console-text/README.run)
+card end
+layout end

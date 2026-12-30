@@ -11,3 +11,33 @@ oc_rsync.run - converted from oc_rsync.rs
 upstream.run - converted from upstream.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands-interop-shared
+caption: shared
+card start
+target: cli/file-sync/xtask/src/commands/interop/shared/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/shared/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/shared/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/shared/oc_rsync.run
+place: 2 0
+caption: oc rsync (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/shared/oc_
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/shared/upstream.run
+place: 3 0
+caption: upstream (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/shared/ups
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/shared/util.run
+place: 4 0
+caption: util (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/shared/util.rs
+card end
+layout end

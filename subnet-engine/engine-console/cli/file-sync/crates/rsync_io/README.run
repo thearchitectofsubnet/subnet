@@ -79,3 +79,13 @@ paragraph start
 - `ssh-config-parse` - reads `~/.ssh/config` for compression detection (default)
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-rsync-io
+caption: rsync_io
+card start
+target: cli/file-sync/crates/rsync_io/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/README.md)
+card end
+layout end

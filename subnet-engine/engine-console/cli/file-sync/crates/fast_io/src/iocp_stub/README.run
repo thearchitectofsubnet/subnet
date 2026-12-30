@@ -17,3 +17,63 @@ pump.run - converted from pump.rs
 socket.run - converted from socket.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-iocp-stub
+caption: iocp_stub
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/config.run
+place: 1 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/config.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/disk_batch.run
+place: 2 0
+caption: disk batch (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/disk_b
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/error.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/file_factory.run
+place: 4 0
+caption: file factory (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/file
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/file_reader.run
+place: 5 0
+caption: file reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/file_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/file_writer.run
+place: 0 1
+caption: file writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/file_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/pump.run
+place: 2 1
+caption: pump (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/pump.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/socket.run
+place: 3 1
+caption: socket (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/socket.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp_stub/tests.run
+place: 4 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp_stub/tests.rs)
+card end
+layout end

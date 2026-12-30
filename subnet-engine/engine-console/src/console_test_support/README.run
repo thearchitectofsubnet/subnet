@@ -12,3 +12,38 @@ locale_override.run - converted from locale_override.rs
 roles.run - converted from roles.rs
 value_types.run - converted from value_types.rs
 list end
+
+layout start
+name: map-src-console-test-support
+caption: console_test_support
+card start
+target: src/console_test_support/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_test_support
+card end
+card start
+target: src/console_test_support/assertions.run
+place: 1 0
+caption: assertions (subnet-engine/engine-console/src/console_test_support/assertions.rs)
+card end
+card start
+target: src/console_test_support/fs.run
+place: 2 0
+caption: fs (subnet-engine/engine-console/src/console_test_support/fs.rs)
+card end
+card start
+target: src/console_test_support/locale_override.run
+place: 3 0
+caption: locale override (subnet-engine/engine-console/src/console_test_support/locale_override.rs)
+card end
+card start
+target: src/console_test_support/roles.run
+place: 4 0
+caption: roles (subnet-engine/engine-console/src/console_test_support/roles.rs)
+card end
+card start
+target: src/console_test_support/value_types.run
+place: 5 0
+caption: value types (subnet-engine/engine-console/src/console_test_support/value_types.rs)
+card end
+layout end

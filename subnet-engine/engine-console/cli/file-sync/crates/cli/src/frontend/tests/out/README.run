@@ -16,3 +16,58 @@ mod.run - converted from mod.rs
 symlink.run - converted from symlink.rs
 upstream_compat.run - converted from upstream_compat.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-tests-out
+caption: out
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/acceptance.run
+place: 1 0
+caption: acceptance (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/a
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/checksum.run
+place: 2 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/che
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/custom_format.run
+place: 3 0
+caption: custom format (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/ou
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/formatting.run
+place: 4 0
+caption: formatting (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/f
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/identity.run
+place: 5 0
+caption: identity (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/ide
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/itemized.run
+place: 0 1
+caption: itemized (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/ite
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/symlink.run
+place: 2 1
+caption: symlink (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/out/syml
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/tests/out/upstream_compat.run
+place: 3 1
+caption: upstream compat (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/tests/
+card end
+layout end

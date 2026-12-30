@@ -8,3 +8,18 @@ paragraph end
 list start
 ssh_push_smoke_bench.run - converted from ssh_push_smoke_bench.sh
 list end
+
+layout start
+name: map-cli-file-sync-scripts-ci
+caption: ci
+card start
+target: cli/file-sync/scripts/ci/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/scripts/ci
+card end
+card start
+target: cli/file-sync/scripts/ci/ssh_push_smoke_bench.run
+place: 1 0
+caption: ssh push smoke bench (subnet-engine/engine-console/cli/file-sync/scripts/ci/ssh_push_smoke
+card end
+layout end

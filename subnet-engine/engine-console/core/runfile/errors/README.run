@@ -10,3 +10,28 @@ err.run - converted from err.rs
 raise.run - converted from raise.rs
 render.run - converted from render.rs
 list end
+
+layout start
+name: map-core-runfile-errors
+caption: errors
+card start
+target: core/runfile/errors/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/errors
+card end
+card start
+target: core/runfile/errors/err.run
+place: 1 0
+caption: err (subnet-engine/engine-console/core/runfile/errors/err.rs)
+card end
+card start
+target: core/runfile/errors/raise.run
+place: 2 0
+caption: raise (subnet-engine/engine-console/core/runfile/errors/raise.rs)
+card end
+card start
+target: core/runfile/errors/render.run
+place: 3 0
+caption: render (subnet-engine/engine-console/core/runfile/errors/render.rs)
+card end
+layout end

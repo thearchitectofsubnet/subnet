@@ -12,3 +12,38 @@ stage.run - converted from stage.rs
 stage_state.run - converted from stage_state.rs
 stage_sum.run - converted from stage_sum.rs
 list end
+
+layout start
+name: map-src-file-tree-stage
+caption: stage
+card start
+target: src/file_tree/stage/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/stage
+card end
+card start
+target: src/file_tree/stage/filtered_stage.run
+place: 1 0
+caption: filtered stage (subnet-engine/engine-console/src/file_tree/stage/filtered_stage.rs)
+card end
+card start
+target: src/file_tree/stage/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/file_tree/stage/mod.rs)
+card end
+card start
+target: src/file_tree/stage/stage.run
+place: 3 0
+caption: stage (subnet-engine/engine-console/src/file_tree/stage/stage.rs)
+card end
+card start
+target: src/file_tree/stage/stage_state.run
+place: 4 0
+caption: stage state (subnet-engine/engine-console/src/file_tree/stage/stage_state.rs)
+card end
+card start
+target: src/file_tree/stage/stage_sum.run
+place: 5 0
+caption: stage sum (subnet-engine/engine-console/src/file_tree/stage/stage_sum.rs)
+card end
+layout end

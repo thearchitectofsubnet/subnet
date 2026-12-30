@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/src/tui
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+mod.run - minimal faces (subnet-engine/engine-console/src/tui/mod.rs)
+list end
+layout start
+name: map-src-tui
+caption: tui
+card start
+target: src/tui/mod.run
+place: 0 0
+caption: minimal faces (subnet-engine/engine-console/src/tui/mod.rs)
+card end
+layout end

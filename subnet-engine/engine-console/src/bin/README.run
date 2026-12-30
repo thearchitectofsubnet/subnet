@@ -8,3 +8,18 @@ paragraph end
 list start
 console.run - the one binary; every tool is a subcommand of console
 list end
+
+layout start
+name: map-src-bin
+caption: bin
+card start
+target: src/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/bin
+card end
+card start
+target: src/bin/console.run
+place: 1 0
+caption: console (subnet-engine/engine-console/src/bin/console.rs)
+card end
+layout end

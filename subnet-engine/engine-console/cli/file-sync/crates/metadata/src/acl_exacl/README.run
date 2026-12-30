@@ -21,3 +21,83 @@ special.run - converted from special.rs
 sync.run - converted from sync.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-metadata-src-acl-exacl
+caption: acl_exacl
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/apply.run
+place: 1 0
+caption: apply (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/apply.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/default_perms.run
+place: 2 0
+caption: default perms (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/de
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/error.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/local.run
+place: 4 0
+caption: local (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/local.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/perms.run
+place: 0 1
+caption: perms (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/perms.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/pinned.run
+place: 1 1
+caption: pinned (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/pinned.rs
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/pinned_extended.run
+place: 2 1
+caption: pinned extended (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/read.run
+place: 3 1
+caption: read (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/read.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/reconstruct.run
+place: 4 1
+caption: reconstruct (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/reco
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/reset.run
+place: 5 1
+caption: reset (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/reset.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/special.run
+place: 0 2
+caption: special (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/special.
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/sync.run
+place: 1 2
+caption: sync (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/sync.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_exacl/tests.run
+place: 2 2
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_exacl/tests.rs)
+card end
+layout end

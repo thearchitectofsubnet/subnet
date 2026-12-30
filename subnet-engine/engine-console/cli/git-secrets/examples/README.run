@@ -866,3 +866,13 @@ echo 'eval "$(aiusec autocomplete zsh)"' >> "~/.zshrc"
 source ~/.zshrc
 code end
 
+
+layout start
+name: map-cli-git-secrets-examples
+caption: examples
+card start
+target: cli/git-secrets/examples/README.run
+place: 0 0
+caption: README (subnet/subnet-engine/engine-console/cli/git-secrets/examples/README.md)
+card end
+layout end

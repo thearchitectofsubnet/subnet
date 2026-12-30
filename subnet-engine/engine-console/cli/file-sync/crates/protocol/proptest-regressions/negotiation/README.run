@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/proptest-regressions/negotiation
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+tests.run - tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/proptest-regressions/neg
+list end
+layout start
+name: map-cli-file-sync-crates-protocol-proptest-regressions-negotiation
+caption: negotiation
+card start
+target: cli/file-sync/crates/protocol/proptest-regressions/negotiation/tests.run
+place: 0 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/proptest-regressions/neg
+card end
+layout end

@@ -13,3 +13,43 @@ preview_state.run - converted from preview_state.rs
 preview_transformer.run - converted from preview_transformer.rs
 zero_len_file_view.run - converted from zero_len_file_view.rs
 list end
+
+layout start
+name: map-src-file-tree-preview
+caption: preview
+card start
+target: src/file_tree/preview/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/preview
+card end
+card start
+target: src/file_tree/preview/dir_view.run
+place: 1 0
+caption: dir view (subnet-engine/engine-console/src/file_tree/preview/dir_view.rs)
+card end
+card start
+target: src/file_tree/preview/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/file_tree/preview/mod.rs)
+card end
+card start
+target: src/file_tree/preview/preview.run
+place: 3 0
+caption: preview (subnet-engine/engine-console/src/file_tree/preview/preview.rs)
+card end
+card start
+target: src/file_tree/preview/preview_state.run
+place: 4 0
+caption: preview state (subnet-engine/engine-console/src/file_tree/preview/preview_state.rs)
+card end
+card start
+target: src/file_tree/preview/preview_transformer.run
+place: 5 0
+caption: preview transformer (subnet-engine/engine-console/src/file_tree/preview/preview_transforme
+card end
+card start
+target: src/file_tree/preview/zero_len_file_view.run
+place: 0 1
+caption: zero len file view (subnet-engine/engine-console/src/file_tree/preview/zero_len_file_view.
+card end
+layout end

@@ -10,3 +10,13 @@ list start
 - (implementation) ../../src/dotfiles_manager/app.run - Dotfiles Manager TUI screen (checkpoint dotfiles-manager v1)
 - (implementation) ../../src/bin/dotfiles-manager.run - dotfiles-manager binary entry
 list end
+
+layout start
+name: map-core-dotfiles-manager
+caption: dotfiles-manager
+card start
+target: core/dotfiles-manager/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/dotfiles-manager
+card end
+layout end

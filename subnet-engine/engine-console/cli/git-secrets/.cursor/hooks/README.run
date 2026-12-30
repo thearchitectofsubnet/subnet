@@ -9,3 +9,23 @@ list start
 deny-aiusec.run - converted from deny-aiusec.py
 deny-read-secrets.run - converted from deny-read-secrets.py
 list end
+
+layout start
+name: map-cli-git-secrets-cursor-hooks
+caption: hooks
+card start
+target: cli/git-secrets/.cursor/hooks/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/.cursor/hooks
+card end
+card start
+target: cli/git-secrets/.cursor/hooks/deny-aiusec.run
+place: 1 0
+caption: deny aiusec (subnet-engine/engine-console/cli/git-secrets/.cursor/hooks/deny-aiusec.py)
+card end
+card start
+target: cli/git-secrets/.cursor/hooks/deny-read-secrets.run
+place: 2 0
+caption: deny read secrets (subnet-engine/engine-console/cli/git-secrets/.cursor/hooks/deny-read-se
+card end
+layout end

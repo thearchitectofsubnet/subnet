@@ -9,3 +9,23 @@ list start
 cmark.run - converted from cmark.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-code-review-syntax
+caption: syntax
+card start
+target: src/code_review/syntax/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/syntax
+card end
+card start
+target: src/code_review/syntax/cmark.run
+place: 1 0
+caption: cmark (subnet-engine/engine-console/src/code_review/syntax/cmark.rs)
+card end
+card start
+target: src/code_review/syntax/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/code_review/syntax/mod.rs)
+card end
+layout end

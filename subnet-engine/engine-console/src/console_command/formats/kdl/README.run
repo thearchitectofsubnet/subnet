@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 nodes.run - converted from nodes.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-src-console-command-formats-kdl
+caption: kdl
+card start
+target: src/console_command/formats/kdl/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/formats/kdl
+card end
+card start
+target: src/console_command/formats/kdl/jik.run
+place: 1 0
+caption: jik (subnet-engine/engine-console/src/console_command/formats/kdl/jik.rs)
+card end
+card start
+target: src/console_command/formats/kdl/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/formats/kdl/mod.rs)
+card end
+card start
+target: src/console_command/formats/kdl/nodes.run
+place: 3 0
+caption: nodes (subnet-engine/engine-console/src/console_command/formats/kdl/nodes.rs)
+card end
+card start
+target: src/console_command/formats/kdl/types.run
+place: 4 0
+caption: types (subnet-engine/engine-console/src/console_command/formats/kdl/types.rs)
+card end
+layout end

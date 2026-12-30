@@ -17,3 +17,63 @@ mod.run - converted from mod.rs
 print.run - converted from print.rs
 shell_highlight.run - converted from shell_highlight.rs
 list end
+
+layout start
+name: map-src-shell-cli-commands
+caption: commands
+card start
+target: src/shell_cli/commands/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_cli/commands
+card end
+card start
+target: src/shell_cli/commands/abbr.run
+place: 1 0
+caption: abbr (subnet-engine/engine-console/src/shell_cli/commands/abbr.rs)
+card end
+card start
+target: src/shell_cli/commands/abbr_list.run
+place: 2 0
+caption: abbr list (subnet-engine/engine-console/src/shell_cli/commands/abbr_list.rs)
+card end
+card start
+target: src/shell_cli/commands/default_context.run
+place: 3 0
+caption: default context (subnet-engine/engine-console/src/shell_cli/commands/default_context.rs)
+card end
+card start
+target: src/shell_cli/commands/keybindings.run
+place: 4 0
+caption: keybindings (subnet-engine/engine-console/src/shell_cli/commands/keybindings.rs)
+card end
+card start
+target: src/shell_cli/commands/keybindings_default.run
+place: 5 0
+caption: keybindings default (subnet-engine/engine-console/src/shell_cli/commands/keybindings_defau
+card end
+card start
+target: src/shell_cli/commands/keybindings_list.run
+place: 0 1
+caption: keybindings list (subnet-engine/engine-console/src/shell_cli/commands/keybindings_list.rs)
+card end
+card start
+target: src/shell_cli/commands/keybindings_listen.run
+place: 1 1
+caption: keybindings listen (subnet-engine/engine-console/src/shell_cli/commands/keybindings_listen
+card end
+card start
+target: src/shell_cli/commands/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/src/shell_cli/commands/mod.rs)
+card end
+card start
+target: src/shell_cli/commands/print.run
+place: 3 1
+caption: print (subnet-engine/engine-console/src/shell_cli/commands/print.rs)
+card end
+card start
+target: src/shell_cli/commands/shell_highlight.run
+place: 4 1
+caption: shell highlight (subnet-engine/engine-console/src/shell_cli/commands/shell_highlight.rs)
+card end
+layout end

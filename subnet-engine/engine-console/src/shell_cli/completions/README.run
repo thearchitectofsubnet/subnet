@@ -25,3 +25,103 @@ operator_completions.run - converted from operator_completions.rs
 static_completions.run - converted from static_completions.rs
 variable_completions.run - converted from variable_completions.rs
 list end
+
+layout start
+name: map-src-shell-cli-completions
+caption: completions
+card start
+target: src/shell_cli/completions/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_cli/completions
+card end
+card start
+target: src/shell_cli/completions/arg_value_completion.run
+place: 1 0
+caption: arg value completion (subnet-engine/engine-console/src/shell_cli/completions/arg_value_com
+card end
+card start
+target: src/shell_cli/completions/attribute_completions.run
+place: 2 0
+caption: attribute completions (subnet-engine/engine-console/src/shell_cli/completions/attribute_co
+card end
+card start
+target: src/shell_cli/completions/base.run
+place: 3 0
+caption: base (subnet-engine/engine-console/src/shell_cli/completions/base.rs)
+card end
+card start
+target: src/shell_cli/completions/cell_path_completions.run
+place: 4 0
+caption: cell path completions (subnet-engine/engine-console/src/shell_cli/completions/cell_path_co
+card end
+card start
+target: src/shell_cli/completions/command_completions.run
+place: 5 0
+caption: command completions (subnet-engine/engine-console/src/shell_cli/completions/command_comple
+card end
+card start
+target: src/shell_cli/completions/completer.run
+place: 0 1
+caption: completer (subnet-engine/engine-console/src/shell_cli/completions/completer.rs)
+card end
+card start
+target: src/shell_cli/completions/completion_common.run
+place: 1 1
+caption: completion common (subnet-engine/engine-console/src/shell_cli/completions/completion_commo
+card end
+card start
+target: src/shell_cli/completions/completion_options.run
+place: 2 1
+caption: completion options (subnet-engine/engine-console/src/shell_cli/completions/completion_opti
+card end
+card start
+target: src/shell_cli/completions/directory_completions.run
+place: 3 1
+caption: directory completions (subnet-engine/engine-console/src/shell_cli/completions/directory_co
+card end
+card start
+target: src/shell_cli/completions/dotnu_completions.run
+place: 4 1
+caption: dotnu completions (subnet-engine/engine-console/src/shell_cli/completions/dotnu_completion
+card end
+card start
+target: src/shell_cli/completions/env_var_completions.run
+place: 5 1
+caption: env var completions (subnet-engine/engine-console/src/shell_cli/completions/env_var_comple
+card end
+card start
+target: src/shell_cli/completions/exportable_completions.run
+place: 0 2
+caption: exportable completions (subnet-engine/engine-console/src/shell_cli/completions/exportable_
+card end
+card start
+target: src/shell_cli/completions/file_completions.run
+place: 1 2
+caption: file completions (subnet-engine/engine-console/src/shell_cli/completions/file_completions.
+card end
+card start
+target: src/shell_cli/completions/flag_completions.run
+place: 2 2
+caption: flag completions (subnet-engine/engine-console/src/shell_cli/completions/flag_completions.
+card end
+card start
+target: src/shell_cli/completions/mod.run
+place: 3 2
+caption: mod (subnet-engine/engine-console/src/shell_cli/completions/mod.rs)
+card end
+card start
+target: src/shell_cli/completions/operator_completions.run
+place: 4 2
+caption: operator completions (subnet-engine/engine-console/src/shell_cli/completions/operator_comp
+card end
+card start
+target: src/shell_cli/completions/static_completions.run
+place: 5 2
+caption: static completions (subnet-engine/engine-console/src/shell_cli/completions/static_completi
+card end
+card start
+target: src/shell_cli/completions/variable_completions.run
+place: 0 3
+caption: variable completions (subnet-engine/engine-console/src/shell_cli/completions/variable_comp
+card end
+layout end

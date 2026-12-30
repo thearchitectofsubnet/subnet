@@ -12,3 +12,38 @@ lib.run - converted from lib.rs
 testing.run - converted from testing.rs
 time.run - converted from time.rs
 list end
+
+layout start
+name: map-cli-console-patches-fff-notify-debouncer-full-src
+caption: src
+card start
+target: cli/console/patches/fff-notify-debouncer-full/src/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-full/
+card end
+card start
+target: cli/console/patches/fff-notify-debouncer-full/src/cache.run
+place: 1 0
+caption: cache (subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-full/src/cach
+card end
+card start
+target: cli/console/patches/fff-notify-debouncer-full/src/file_id_map.run
+place: 2 0
+caption: file id map (subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-full/sr
+card end
+card start
+target: cli/console/patches/fff-notify-debouncer-full/src/lib.run
+place: 3 0
+caption: lib (subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-full/src/lib.rs
+card end
+card start
+target: cli/console/patches/fff-notify-debouncer-full/src/testing.run
+place: 4 0
+caption: testing (subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-full/src/te
+card end
+card start
+target: cli/console/patches/fff-notify-debouncer-full/src/time.run
+place: 5 0
+caption: time (subnet-engine/engine-console/cli/console/patches/fff-notify-debouncer-full/src/time.
+card end
+layout end

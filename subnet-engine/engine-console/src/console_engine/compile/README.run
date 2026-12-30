@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 operator.run - converted from operator.rs
 redirect.run - converted from redirect.rs
 list end
+
+layout start
+name: map-src-console-engine-compile
+caption: compile
+card start
+target: src/console_engine/compile/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_engine/compile
+card end
+card start
+target: src/console_engine/compile/builder.run
+place: 1 0
+caption: builder (subnet-engine/engine-console/src/console_engine/compile/builder.rs)
+card end
+card start
+target: src/console_engine/compile/call.run
+place: 2 0
+caption: call (subnet-engine/engine-console/src/console_engine/compile/call.rs)
+card end
+card start
+target: src/console_engine/compile/expression.run
+place: 3 0
+caption: expression (subnet-engine/engine-console/src/console_engine/compile/expression.rs)
+card end
+card start
+target: src/console_engine/compile/keyword.run
+place: 4 0
+caption: keyword (subnet-engine/engine-console/src/console_engine/compile/keyword.rs)
+card end
+card start
+target: src/console_engine/compile/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_engine/compile/mod.rs)
+card end
+card start
+target: src/console_engine/compile/operator.run
+place: 0 1
+caption: operator (subnet-engine/engine-console/src/console_engine/compile/operator.rs)
+card end
+card start
+target: src/console_engine/compile/redirect.run
+place: 1 1
+caption: redirect (subnet-engine/engine-console/src/console_engine/compile/redirect.rs)
+card end
+layout end

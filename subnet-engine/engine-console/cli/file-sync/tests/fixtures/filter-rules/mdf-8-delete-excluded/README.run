@@ -46,3 +46,13 @@ See `docs/design/fil-aud-3-mdf-gap-tests-spec.md` section 2.7 for the
 full specification.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-tests-fixtures-filter-rules-mdf-8-delete-excluded
+caption: mdf-8-delete-excluded
+card start
+target: cli/file-sync/tests/fixtures/filter-rules/mdf-8-delete-excluded/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-8-delet
+card end
+layout end

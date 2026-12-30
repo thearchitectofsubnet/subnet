@@ -11,3 +11,33 @@ issue.run - converted from issue.rs
 mod.run - converted from mod.rs
 pr.run - converted from pr.rs
 list end
+
+layout start
+name: map-src-git-history-github
+caption: github
+card start
+target: src/git/history/github/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/history/github
+card end
+card start
+target: src/git/history/github/actions.run
+place: 1 0
+caption: actions (subnet-engine/engine-console/src/git/history/github/actions.rs)
+card end
+card start
+target: src/git/history/github/issue.run
+place: 2 0
+caption: issue (subnet-engine/engine-console/src/git/history/github/issue.rs)
+card end
+card start
+target: src/git/history/github/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/git/history/github/mod.rs)
+card end
+card start
+target: src/git/history/github/pr.run
+place: 4 0
+caption: pr (subnet-engine/engine-console/src/git/history/github/pr.rs)
+card end
+layout end

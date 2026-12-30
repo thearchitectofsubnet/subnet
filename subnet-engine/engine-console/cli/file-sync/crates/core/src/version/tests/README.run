@@ -16,3 +16,58 @@ mod.run - converted from mod.rs
 report.run - converted from report.rs
 secluded_args.run - converted from secluded_args.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-version-tests
+caption: tests
+card start
+target: cli/file-sync/crates/core/src/version/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/ver
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/compiled_features.run
+place: 1 0
+caption: compiled features (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/test
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/compiled_features_display.run
+place: 2 0
+caption: compiled features display (subnet-engine/engine-console/cli/file-sync/crates/core/src/vers
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/compiled_features_iter.run
+place: 3 0
+caption: compiled features iter (subnet-engine/engine-console/cli/file-sync/crates/core/src/version
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/compiled_features_static.run
+place: 4 0
+caption: compiled features static (subnet-engine/engine-console/cli/file-sync/crates/core/src/versi
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/golden.run
+place: 5 0
+caption: golden (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/tests/golden.rs
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/metadata.run
+place: 0 1
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/tests/metadat
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/report.run
+place: 2 1
+caption: report (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/tests/report.rs
+card end
+card start
+target: cli/file-sync/crates/core/src/version/tests/secluded_args.run
+place: 3 1
+caption: secluded args (subnet-engine/engine-console/cli/file-sync/crates/core/src/version/tests/se
+card end
+layout end

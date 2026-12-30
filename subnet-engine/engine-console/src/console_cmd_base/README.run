@@ -11,3 +11,33 @@ input_handler.run - converted from input_handler.rs
 util.run - converted from util.rs
 wrap_call.run - converted from wrap_call.rs
 list end
+
+layout start
+name: map-src-console-cmd-base
+caption: console_cmd_base
+card start
+target: src/console_cmd_base/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_base
+card end
+card start
+target: src/console_cmd_base/hook.run
+place: 1 0
+caption: hook (subnet-engine/engine-console/src/console_cmd_base/hook.rs)
+card end
+card start
+target: src/console_cmd_base/input_handler.run
+place: 2 0
+caption: input handler (subnet-engine/engine-console/src/console_cmd_base/input_handler.rs)
+card end
+card start
+target: src/console_cmd_base/util.run
+place: 3 0
+caption: util (subnet-engine/engine-console/src/console_cmd_base/util.rs)
+card end
+card start
+target: src/console_cmd_base/wrap_call.run
+place: 4 0
+caption: wrap call (subnet-engine/engine-console/src/console_cmd_base/wrap_call.rs)
+card end
+layout end

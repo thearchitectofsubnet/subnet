@@ -8,3 +8,18 @@ paragraph end
 list start
 keyboard_probe.run - converted from keyboard_probe.rs
 list end
+
+layout start
+name: map-src-code-review-terminal-state
+caption: terminal_state
+card start
+target: src/code_review/terminal_state/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/terminal_state
+card end
+card start
+target: src/code_review/terminal_state/keyboard_probe.run
+place: 1 0
+caption: keyboard probe (subnet-engine/engine-console/src/code_review/terminal_state/keyboard_probe
+card end
+layout end

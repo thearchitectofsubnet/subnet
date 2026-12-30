@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 negotiation.run - converted from negotiation.rs
 parts.run - converted from parts.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-binary-tests
+caption: tests
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/tests/handshake.run
+place: 1 0
+caption: handshake (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/tests/han
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/tests/helpers.run
+place: 2 0
+caption: helpers (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/tests/helpe
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/tests/mapping.run
+place: 3 0
+caption: mapping (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/tests/mappi
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/tests/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/tests/negotiation.run
+place: 5 0
+caption: negotiation (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/tests/n
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/binary/tests/parts.run
+place: 0 1
+caption: parts (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/binary/tests/parts.r
+card end
+layout end

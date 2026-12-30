@@ -15,3 +15,53 @@ config_reset.run - converted from config_reset.rs
 config_use_colors.run - converted from config_use_colors.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-env-config
+caption: config
+card start
+target: src/console_command/env/config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/env/config
+card end
+card start
+target: src/console_command/env/config/config_.run
+place: 1 0
+caption: config (subnet-engine/engine-console/src/console_command/env/config/config_.rs)
+card end
+card start
+target: src/console_command/env/config/config_default.run
+place: 2 0
+caption: config default (subnet-engine/engine-console/src/console_command/env/config/config_default
+card end
+card start
+target: src/console_command/env/config/config_env.run
+place: 3 0
+caption: config env (subnet-engine/engine-console/src/console_command/env/config/config_env.rs)
+card end
+card start
+target: src/console_command/env/config/config_flatten.run
+place: 4 0
+caption: config flatten (subnet-engine/engine-console/src/console_command/env/config/config_flatten
+card end
+card start
+target: src/console_command/env/config/config_nu.run
+place: 5 0
+caption: config nu (subnet-engine/engine-console/src/console_command/env/config/config_nu.rs)
+card end
+card start
+target: src/console_command/env/config/config_reset.run
+place: 0 1
+caption: config reset (subnet-engine/engine-console/src/console_command/env/config/config_reset.rs)
+card end
+card start
+target: src/console_command/env/config/config_use_colors.run
+place: 1 1
+caption: config use colors (subnet-engine/engine-console/src/console_command/env/config/config_use_
+card end
+card start
+target: src/console_command/env/config/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/src/console_command/env/config/mod.rs)
+card end
+layout end

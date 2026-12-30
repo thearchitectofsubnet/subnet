@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 traits.run - converted from traits.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform
+caption: platform
+card start
+target: cli/console/vendor/starship-battery/src/platform/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/mod.rs)
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/traits.run
+place: 2 0
+caption: traits (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/trai
+card end
+layout end

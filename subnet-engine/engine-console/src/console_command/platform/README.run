@@ -18,3 +18,68 @@ ulimit.run - converted from ulimit.rs
 umask_.run - converted from umask_.rs
 whoami.run - converted from whoami.rs
 list end
+
+layout start
+name: map-src-console-command-platform
+caption: platform
+card start
+target: src/console_command/platform/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/platform
+card end
+card start
+target: src/console_command/platform/clear.run
+place: 1 0
+caption: clear (subnet-engine/engine-console/src/console_command/platform/clear.rs)
+card end
+card start
+target: src/console_command/platform/dir_info.run
+place: 2 0
+caption: dir info (subnet-engine/engine-console/src/console_command/platform/dir_info.rs)
+card end
+card start
+target: src/console_command/platform/is_redirected.run
+place: 3 0
+caption: is redirected (subnet-engine/engine-console/src/console_command/platform/is_redirected.rs)
+card end
+card start
+target: src/console_command/platform/is_terminal.run
+place: 4 0
+caption: is terminal (subnet-engine/engine-console/src/console_command/platform/is_terminal.rs)
+card end
+card start
+target: src/console_command/platform/kill.run
+place: 5 0
+caption: kill (subnet-engine/engine-console/src/console_command/platform/kill.rs)
+card end
+card start
+target: src/console_command/platform/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_command/platform/mod.rs)
+card end
+card start
+target: src/console_command/platform/raw_mode.run
+place: 1 1
+caption: raw mode (subnet-engine/engine-console/src/console_command/platform/raw_mode.rs)
+card end
+card start
+target: src/console_command/platform/sleep.run
+place: 2 1
+caption: sleep (subnet-engine/engine-console/src/console_command/platform/sleep.rs)
+card end
+card start
+target: src/console_command/platform/ulimit.run
+place: 3 1
+caption: ulimit (subnet-engine/engine-console/src/console_command/platform/ulimit.rs)
+card end
+card start
+target: src/console_command/platform/umask_.run
+place: 4 1
+caption: umask (subnet-engine/engine-console/src/console_command/platform/umask_.rs)
+card end
+card start
+target: src/console_command/platform/whoami.run
+place: 5 1
+caption: whoami (subnet-engine/engine-console/src/console_command/platform/whoami.rs)
+card end
+layout end

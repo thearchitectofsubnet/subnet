@@ -8,3 +8,18 @@ paragraph end
 list start
 __init__.run - converted from __init__.py
 list end
+
+layout start
+name: map-cli-forge-download-ghgrab
+caption: ghgrab
+card start
+target: cli/forge-download/ghgrab/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/ghgrab
+card end
+card start
+target: cli/forge-download/ghgrab/__init__.run
+place: 1 0
+caption: init (subnet-engine/engine-console/cli/forge-download/ghgrab/__init__.py)
+card end
+layout end

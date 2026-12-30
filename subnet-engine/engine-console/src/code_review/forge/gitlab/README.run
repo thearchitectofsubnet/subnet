@@ -11,3 +11,33 @@ instance.run - converted from instance.rs
 mod.run - converted from mod.rs
 models.run - converted from models.rs
 list end
+
+layout start
+name: map-src-code-review-forge-gitlab
+caption: gitlab
+card start
+target: src/code_review/forge/gitlab/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/forge/gitlab
+card end
+card start
+target: src/code_review/forge/gitlab/glab.run
+place: 1 0
+caption: glab (subnet-engine/engine-console/src/code_review/forge/gitlab/glab.rs)
+card end
+card start
+target: src/code_review/forge/gitlab/instance.run
+place: 2 0
+caption: instance (subnet-engine/engine-console/src/code_review/forge/gitlab/instance.rs)
+card end
+card start
+target: src/code_review/forge/gitlab/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/code_review/forge/gitlab/mod.rs)
+card end
+card start
+target: src/code_review/forge/gitlab/models.run
+place: 4 0
+caption: models (subnet-engine/engine-console/src/code_review/forge/gitlab/models.rs)
+card end
+layout end

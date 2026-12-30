@@ -19,3 +19,73 @@ self_.run - converted from self_.rs
 split.run - converted from split.rs
 type.run - converted from type.rs
 list end
+
+layout start
+name: map-src-console-command-path
+caption: path
+card start
+target: src/console_command/path/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/path
+card end
+card start
+target: src/console_command/path/basename.run
+place: 1 0
+caption: basename (subnet-engine/engine-console/src/console_command/path/basename.rs)
+card end
+card start
+target: src/console_command/path/dirname.run
+place: 2 0
+caption: dirname (subnet-engine/engine-console/src/console_command/path/dirname.rs)
+card end
+card start
+target: src/console_command/path/exists.run
+place: 3 0
+caption: exists (subnet-engine/engine-console/src/console_command/path/exists.rs)
+card end
+card start
+target: src/console_command/path/expand.run
+place: 4 0
+caption: expand (subnet-engine/engine-console/src/console_command/path/expand.rs)
+card end
+card start
+target: src/console_command/path/join.run
+place: 5 0
+caption: join (subnet-engine/engine-console/src/console_command/path/join.rs)
+card end
+card start
+target: src/console_command/path/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_command/path/mod.rs)
+card end
+card start
+target: src/console_command/path/parse.run
+place: 1 1
+caption: parse (subnet-engine/engine-console/src/console_command/path/parse.rs)
+card end
+card start
+target: src/console_command/path/path_.run
+place: 2 1
+caption: path (subnet-engine/engine-console/src/console_command/path/path_.rs)
+card end
+card start
+target: src/console_command/path/relative_to.run
+place: 3 1
+caption: relative to (subnet-engine/engine-console/src/console_command/path/relative_to.rs)
+card end
+card start
+target: src/console_command/path/self_.run
+place: 4 1
+caption: self (subnet-engine/engine-console/src/console_command/path/self_.rs)
+card end
+card start
+target: src/console_command/path/split.run
+place: 5 1
+caption: split (subnet-engine/engine-console/src/console_command/path/split.rs)
+card end
+card start
+target: src/console_command/path/type.run
+place: 0 2
+caption: type (subnet-engine/engine-console/src/console_command/path/type.rs)
+card end
+layout end

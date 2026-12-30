@@ -9,3 +9,23 @@ list start
 parse.run - converted from parse.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-src-console-experimental
+caption: console_experimental
+card start
+target: src/console_experimental/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_experimental
+card end
+card start
+target: src/console_experimental/parse.run
+place: 1 0
+caption: parse (subnet-engine/engine-console/src/console_experimental/parse.rs)
+card end
+card start
+target: src/console_experimental/util.run
+place: 2 0
+caption: util (subnet-engine/engine-console/src/console_experimental/util.rs)
+card end
+layout end

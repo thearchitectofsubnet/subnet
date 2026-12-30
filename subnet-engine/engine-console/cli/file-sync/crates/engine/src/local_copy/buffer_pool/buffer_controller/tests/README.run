@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 property.run - converted from property.rs
 support.run - converted from support.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-buffer-pool-buffer-controller-tests
+caption: tests
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/basic.run
+place: 1 0
+caption: basic (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/convergence_advanced.run
+place: 2 0
+caption: convergence advanced (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_c
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/convergence_basic.run
+place: 3 0
+caption: convergence basic (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/convergence_extended.run
+place: 4 0
+caption: convergence extended (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_c
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/b
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/property.run
+place: 0 1
+caption: property (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_p
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/buffer_controller/tests/support.run
+place: 1 1
+caption: support (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_po
+card end
+layout end

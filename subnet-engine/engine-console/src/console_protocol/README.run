@@ -28,3 +28,118 @@ ty.run - converted from ty.rs
 ty_relation.run - converted from ty_relation.rs
 type_alias.run - converted from type_alias.rs
 list end
+
+layout start
+name: map-src-console-protocol
+caption: console_protocol
+card start
+target: src/console_protocol/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol
+card end
+card start
+target: src/console_protocol/alias.run
+place: 1 0
+caption: alias (subnet-engine/engine-console/src/console_protocol/alias.rs)
+card end
+card start
+target: src/console_protocol/casing.run
+place: 2 0
+caption: casing (subnet-engine/engine-console/src/console_protocol/casing.rs)
+card end
+card start
+target: src/console_protocol/collection_columns.run
+place: 3 0
+caption: collection columns (subnet-engine/engine-console/src/console_protocol/collection_columns.r
+card end
+card start
+target: src/console_protocol/completion.run
+place: 4 0
+caption: completion (subnet-engine/engine-console/src/console_protocol/completion.rs)
+card end
+card start
+target: src/console_protocol/deprecation.run
+place: 5 0
+caption: deprecation (subnet-engine/engine-console/src/console_protocol/deprecation.rs)
+card end
+card start
+target: src/console_protocol/did_you_mean.run
+place: 0 1
+caption: did you mean (subnet-engine/engine-console/src/console_protocol/did_you_mean.rs)
+card end
+card start
+target: src/console_protocol/eval_base.run
+place: 1 1
+caption: eval base (subnet-engine/engine-console/src/console_protocol/eval_base.rs)
+card end
+card start
+target: src/console_protocol/eval_const.run
+place: 2 1
+caption: eval const (subnet-engine/engine-console/src/console_protocol/eval_const.rs)
+card end
+card start
+target: src/console_protocol/example.run
+place: 3 1
+caption: example (subnet-engine/engine-console/src/console_protocol/example.rs)
+card end
+card start
+target: src/console_protocol/id.run
+place: 4 1
+caption: id (subnet-engine/engine-console/src/console_protocol/id.rs)
+card end
+card start
+target: src/console_protocol/last_result.run
+place: 5 1
+caption: last result (subnet-engine/engine-console/src/console_protocol/last_result.rs)
+card end
+card start
+target: src/console_protocol/lev_distance.run
+place: 0 2
+caption: lev distance (subnet-engine/engine-console/src/console_protocol/lev_distance.rs)
+card end
+card start
+target: src/console_protocol/module.run
+place: 1 2
+caption: module (subnet-engine/engine-console/src/console_protocol/module.rs)
+card end
+card start
+target: src/console_protocol/one_of.run
+place: 2 2
+caption: one of (subnet-engine/engine-console/src/console_protocol/one_of.rs)
+card end
+card start
+target: src/console_protocol/parser_path.run
+place: 3 2
+caption: parser path (subnet-engine/engine-console/src/console_protocol/parser_path.rs)
+card end
+card start
+target: src/console_protocol/signature.run
+place: 4 2
+caption: signature (subnet-engine/engine-console/src/console_protocol/signature.rs)
+card end
+card start
+target: src/console_protocol/span.run
+place: 5 2
+caption: span (subnet-engine/engine-console/src/console_protocol/span.rs)
+card end
+card start
+target: src/console_protocol/syntax_shape.run
+place: 0 3
+caption: syntax shape (subnet-engine/engine-console/src/console_protocol/syntax_shape.rs)
+card end
+card start
+target: src/console_protocol/ty.run
+place: 1 3
+caption: ty (subnet-engine/engine-console/src/console_protocol/ty.rs)
+card end
+card start
+target: src/console_protocol/ty_relation.run
+place: 2 3
+caption: ty relation (subnet-engine/engine-console/src/console_protocol/ty_relation.rs)
+card end
+card start
+target: src/console_protocol/type_alias.run
+place: 3 3
+caption: type alias (subnet-engine/engine-console/src/console_protocol/type_alias.rs)
+card end
+layout end

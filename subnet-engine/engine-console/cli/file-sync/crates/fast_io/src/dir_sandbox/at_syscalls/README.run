@@ -19,3 +19,73 @@ rename.run - converted from rename.rs
 tests.run - converted from tests.rs
 unlink.run - converted from unlink.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-dir-sandbox-at-syscalls
+caption: at_syscalls
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/clone.run
+place: 1 0
+caption: clone (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscal
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/create.run
+place: 2 0
+caption: create (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_sysca
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/lstat.run
+place: 3 0
+caption: lstat (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscal
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/metadata.run
+place: 4 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_sys
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/metadata_ops.run
+place: 5 0
+caption: metadata ops (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/nested.run
+place: 1 1
+caption: nested (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_sysca
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/open.run
+place: 2 1
+caption: open (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscall
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/read_dir.run
+place: 3 1
+caption: read dir (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_sys
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/rename.run
+place: 4 1
+caption: rename (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_sysca
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/tests.run
+place: 5 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscal
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/dir_sandbox/at_syscalls/unlink.run
+place: 0 2
+caption: unlink (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/dir_sandbox/at_sysca
+card end
+layout end

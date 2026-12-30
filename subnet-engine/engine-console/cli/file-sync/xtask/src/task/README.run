@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 renderer.run - converted from renderer.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-task
+caption: task
+card start
+target: cli/file-sync/xtask/src/task/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/task
+card end
+card start
+target: cli/file-sync/xtask/src/task/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/task/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/task/renderer.run
+place: 2 0
+caption: renderer (subnet-engine/engine-console/cli/file-sync/xtask/src/task/renderer.rs)
+card end
+layout end

@@ -10,3 +10,28 @@ cleanup.run - converted from cleanup.rs
 mod.run - converted from mod.rs
 poison.run - converted from poison.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-util
+caption: util
+card start
+target: cli/file-sync/crates/engine/src/util/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/u
+card end
+card start
+target: cli/file-sync/crates/engine/src/util/cleanup.run
+place: 1 0
+caption: cleanup (subnet-engine/engine-console/cli/file-sync/crates/engine/src/util/cleanup.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/util/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/util/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/util/poison.run
+place: 3 0
+caption: poison (subnet-engine/engine-console/cli/file-sync/crates/engine/src/util/poison.rs)
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 markdown.run - converted from markdown.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-code-review-output
+caption: output
+card start
+target: src/code_review/output/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/output
+card end
+card start
+target: src/code_review/output/markdown.run
+place: 1 0
+caption: markdown (subnet-engine/engine-console/src/code_review/output/markdown.rs)
+card end
+card start
+target: src/code_review/output/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/code_review/output/mod.rs)
+card end
+layout end

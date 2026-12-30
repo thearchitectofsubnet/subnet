@@ -27,3 +27,113 @@ state_root.run - converted from state_root.rs
 store.run - converted from store.rs
 supervisor.run - converted from supervisor.rs
 list end
+
+layout start
+name: map-src-console-orchestrator
+caption: console_orchestrator
+card start
+target: src/console_orchestrator/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_orchestrator
+card end
+card start
+target: src/console_orchestrator/approval.run
+place: 1 0
+caption: approval (subnet-engine/engine-console/src/console_orchestrator/approval.rs)
+card end
+card start
+target: src/console_orchestrator/audit.run
+place: 2 0
+caption: audit (subnet-engine/engine-console/src/console_orchestrator/audit.rs)
+card end
+card start
+target: src/console_orchestrator/backend.run
+place: 3 0
+caption: backend (subnet-engine/engine-console/src/console_orchestrator/backend.rs)
+card end
+card start
+target: src/console_orchestrator/bus.run
+place: 4 0
+caption: bus (subnet-engine/engine-console/src/console_orchestrator/bus.rs)
+card end
+card start
+target: src/console_orchestrator/cli.run
+place: 5 0
+caption: cli (subnet-engine/engine-console/src/console_orchestrator/cli.rs)
+card end
+card start
+target: src/console_orchestrator/contract.run
+place: 0 1
+caption: contract (subnet-engine/engine-console/src/console_orchestrator/contract.rs)
+card end
+card start
+target: src/console_orchestrator/discover.run
+place: 1 1
+caption: discover (subnet-engine/engine-console/src/console_orchestrator/discover.rs)
+card end
+card start
+target: src/console_orchestrator/error.run
+place: 2 1
+caption: error (subnet-engine/engine-console/src/console_orchestrator/error.rs)
+card end
+card start
+target: src/console_orchestrator/harness.run
+place: 3 1
+caption: harness (subnet-engine/engine-console/src/console_orchestrator/harness.rs)
+card end
+card start
+target: src/console_orchestrator/kill.run
+place: 4 1
+caption: kill (subnet-engine/engine-console/src/console_orchestrator/kill.rs)
+card end
+card start
+target: src/console_orchestrator/ledger.run
+place: 5 1
+caption: ledger (subnet-engine/engine-console/src/console_orchestrator/ledger.rs)
+card end
+card start
+target: src/console_orchestrator/loop.run
+place: 0 2
+caption: loop (subnet-engine/engine-console/src/console_orchestrator/loop.rs)
+card end
+card start
+target: src/console_orchestrator/mcp.run
+place: 1 2
+caption: mcp (subnet-engine/engine-console/src/console_orchestrator/mcp.rs)
+card end
+card start
+target: src/console_orchestrator/policy.run
+place: 2 2
+caption: policy (subnet-engine/engine-console/src/console_orchestrator/policy.rs)
+card end
+card start
+target: src/console_orchestrator/run.run
+place: 3 2
+caption: run (subnet-engine/engine-console/src/console_orchestrator/run.rs)
+card end
+card start
+target: src/console_orchestrator/session.run
+place: 4 2
+caption: session (subnet-engine/engine-console/src/console_orchestrator/session.rs)
+card end
+card start
+target: src/console_orchestrator/spend.run
+place: 5 2
+caption: spend (subnet-engine/engine-console/src/console_orchestrator/spend.rs)
+card end
+card start
+target: src/console_orchestrator/state_root.run
+place: 0 3
+caption: state root (subnet-engine/engine-console/src/console_orchestrator/state_root.rs)
+card end
+card start
+target: src/console_orchestrator/store.run
+place: 1 3
+caption: store (subnet-engine/engine-console/src/console_orchestrator/store.rs)
+card end
+card start
+target: src/console_orchestrator/supervisor.run
+place: 2 3
+caption: supervisor (subnet-engine/engine-console/src/console_orchestrator/supervisor.rs)
+card end
+layout end

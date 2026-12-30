@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 resize.run - converted from resize.rs
 stats.run - converted from stats.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-buffer-pool-pool
+caption: pool
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/pool/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/pool/acquire.run
+place: 1 0
+caption: acquire (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_po
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/pool/memory.run
+place: 2 0
+caption: memory (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_poo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/pool/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/p
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/pool/resize.run
+place: 4 0
+caption: resize (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_poo
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/pool/stats.run
+place: 5 0
+caption: stats (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool
+card end
+layout end

@@ -8,3 +8,18 @@ paragraph end
 list start
 apple_double_round_trip.run - converted from apple_double_round_trip.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-apple-fs-tests
+caption: tests
+card start
+target: cli/file-sync/crates/apple-fs/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/apple-fs/tes
+card end
+card start
+target: cli/file-sync/crates/apple-fs/tests/apple_double_round_trip.run
+place: 1 0
+caption: apple double round trip (subnet-engine/engine-console/cli/file-sync/crates/apple-fs/tests/
+card end
+layout end

@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 search.run - converted from search.rs
 trace.run - converted from trace.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-matching-src-fuzzy
+caption: fuzzy
+card start
+target: cli/file-sync/crates/matching/src/fuzzy/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/src
+card end
+card start
+target: cli/file-sync/crates/matching/src/fuzzy/distance.run
+place: 1 0
+caption: distance (subnet-engine/engine-console/cli/file-sync/crates/matching/src/fuzzy/distance.rs
+card end
+card start
+target: cli/file-sync/crates/matching/src/fuzzy/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/matching/src/fuzzy/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/fuzzy/search.run
+place: 3 0
+caption: search (subnet-engine/engine-console/cli/file-sync/crates/matching/src/fuzzy/search.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/fuzzy/trace.run
+place: 4 0
+caption: trace (subnet-engine/engine-console/cli/file-sync/crates/matching/src/fuzzy/trace.rs)
+card end
+layout end

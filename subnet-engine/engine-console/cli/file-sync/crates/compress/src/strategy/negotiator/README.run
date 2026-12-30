@@ -13,3 +13,43 @@ protocol_aware.run - converted from protocol_aware.rs
 tests.run - converted from tests.rs
 trait_def.run - converted from trait_def.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-compress-src-strategy-negotiator
+caption: negotiator
+card start
+target: cli/file-sync/crates/compress/src/strategy/negotiator/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/compress/src
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/negotiator/default.run
+place: 1 0
+caption: default (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/negotiato
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/negotiator/fixed.run
+place: 2 0
+caption: fixed (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/negotiator/
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/negotiator/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/negotiator/mo
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/negotiator/protocol_aware.run
+place: 4 0
+caption: protocol aware (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/ne
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/negotiator/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/negotiator/
+card end
+card start
+target: cli/file-sync/crates/compress/src/strategy/negotiator/trait_def.run
+place: 0 1
+caption: trait def (subnet-engine/engine-console/cli/file-sync/crates/compress/src/strategy/negotia
+card end
+layout end

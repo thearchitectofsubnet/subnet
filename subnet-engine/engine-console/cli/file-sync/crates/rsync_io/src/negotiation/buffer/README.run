@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 slices.run - converted from slices.rs
 storage.run - converted from storage.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-negotiation-buffer
+caption: buffer
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/buffer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/buffer/access.run
+place: 1 0
+caption: access (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/buffer/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/buffer/errors.run
+place: 2 0
+caption: errors (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/buffer/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/buffer/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/buffer/mod
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/buffer/slices.run
+place: 4 0
+caption: slices (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/buffer/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/buffer/storage.run
+place: 5 0
+caption: storage (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/buffer
+card end
+layout end

@@ -13,3 +13,43 @@ script.run - converted from script.rs
 tests.run - converted from tests.rs
 writer.run - converted from writer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-batch-src
+caption: src
+card start
+target: cli/file-sync/crates/batch/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/batch/src
+card end
+card start
+target: cli/file-sync/crates/batch/src/error.run
+place: 1 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/batch/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/batch/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/operator_file.run
+place: 3 0
+caption: operator file (subnet-engine/engine-console/cli/file-sync/crates/batch/src/operator_file.r
+card end
+card start
+target: cli/file-sync/crates/batch/src/script.run
+place: 4 0
+caption: script (subnet-engine/engine-console/cli/file-sync/crates/batch/src/script.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/batch/src/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/batch/src/writer.run
+place: 0 1
+caption: writer (subnet-engine/engine-console/cli/file-sync/crates/batch/src/writer.rs)
+card end
+layout end

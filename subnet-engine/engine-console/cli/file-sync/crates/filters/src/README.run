@@ -27,3 +27,113 @@ set.run - converted from set.rs
 tests.run - converted from tests.rs
 wildmatch.run - converted from wildmatch.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-filters-src
+caption: src
+card start
+target: cli/file-sync/crates/filters/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/filters/src
+card end
+card start
+target: cli/file-sync/crates/filters/src/action.run
+place: 1 0
+caption: action (subnet-engine/engine-console/cli/file-sync/crates/filters/src/action.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/apple_double.run
+place: 2 0
+caption: apple double (subnet-engine/engine-console/cli/file-sync/crates/filters/src/apple_double.r
+card end
+card start
+target: cli/file-sync/crates/filters/src/byte_path.run
+place: 3 0
+caption: byte path (subnet-engine/engine-console/cli/file-sync/crates/filters/src/byte_path.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/clean_fname.run
+place: 4 0
+caption: clean fname (subnet-engine/engine-console/cli/file-sync/crates/filters/src/clean_fname.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/clear_token.run
+place: 5 0
+caption: clear token (subnet-engine/engine-console/cli/file-sync/crates/filters/src/clear_token.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/cvs.run
+place: 0 1
+caption: cvs (subnet-engine/engine-console/cli/file-sync/crates/filters/src/cvs.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/debug_filter.run
+place: 1 1
+caption: debug filter (subnet-engine/engine-console/cli/file-sync/crates/filters/src/debug_filter.r
+card end
+card start
+target: cli/file-sync/crates/filters/src/decision.run
+place: 2 1
+caption: decision (subnet-engine/engine-console/cli/file-sync/crates/filters/src/decision.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/error.run
+place: 3 1
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/filters/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/implied.run
+place: 4 1
+caption: implied (subnet-engine/engine-console/cli/file-sync/crates/filters/src/implied.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/lib.run
+place: 5 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/filters/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/merge_open.run
+place: 0 2
+caption: merge open (subnet-engine/engine-console/cli/file-sync/crates/filters/src/merge_open.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/overlong.run
+place: 1 2
+caption: overlong (subnet-engine/engine-console/cli/file-sync/crates/filters/src/overlong.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/rule.run
+place: 2 2
+caption: rule (subnet-engine/engine-console/cli/file-sync/crates/filters/src/rule.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/rule_modifiers.run
+place: 3 2
+caption: rule modifiers (subnet-engine/engine-console/cli/file-sync/crates/filters/src/rule_modifie
+card end
+card start
+target: cli/file-sync/crates/filters/src/rule_source.run
+place: 4 2
+caption: rule source (subnet-engine/engine-console/cli/file-sync/crates/filters/src/rule_source.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/sanitize_path.run
+place: 5 2
+caption: sanitize path (subnet-engine/engine-console/cli/file-sync/crates/filters/src/sanitize_path
+card end
+card start
+target: cli/file-sync/crates/filters/src/set.run
+place: 0 3
+caption: set (subnet-engine/engine-console/cli/file-sync/crates/filters/src/set.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/tests.run
+place: 1 3
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/filters/src/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/filters/src/wildmatch.run
+place: 2 3
+caption: wildmatch (subnet-engine/engine-console/cli/file-sync/crates/filters/src/wildmatch.rs)
+card end
+layout end

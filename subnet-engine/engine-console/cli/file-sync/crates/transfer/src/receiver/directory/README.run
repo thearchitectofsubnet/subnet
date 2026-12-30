@@ -17,3 +17,63 @@ mod.run - converted from mod.rs
 obstacle.run - converted from obstacle.rs
 special.run - converted from special.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-receiver-directory
+caption: directory
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/backup.run
+place: 1 0
+caption: backup (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/directory/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/creation.run
+place: 2 0
+caption: creation (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/director
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/delete_failure.run
+place: 3 0
+caption: delete failure (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/di
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/deletion.run
+place: 4 0
+caption: deletion (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/director
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/link_store.run
+place: 5 0
+caption: link store (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/direct
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/links.run
+place: 0 1
+caption: links (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/directory/l
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/missing_args.run
+place: 1 1
+caption: missing args (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/dire
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/directory/mod
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/obstacle.run
+place: 3 1
+caption: obstacle (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/director
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/directory/special.run
+place: 4 1
+caption: special (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/directory
+card end
+layout end

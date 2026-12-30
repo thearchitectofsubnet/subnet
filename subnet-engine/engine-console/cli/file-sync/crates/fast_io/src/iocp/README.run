@@ -18,3 +18,68 @@ pump.run - converted from pump.rs
 socket.run - converted from socket.rs
 transmit_file.run - converted from transmit_file.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-iocp
+caption: iocp
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/completion_port.run
+place: 1 0
+caption: completion port (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/comple
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/config.run
+place: 2 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/config.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/error.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/file_factory.run
+place: 4 0
+caption: file factory (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/file_fact
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/file_reader.run
+place: 5 0
+caption: file reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/file_reade
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/file_writer.run
+place: 0 1
+caption: file writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/file_write
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/overlapped.run
+place: 2 1
+caption: overlapped (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/overlapped.
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/pump.run
+place: 3 1
+caption: pump (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/pump.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/socket.run
+place: 4 1
+caption: socket (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/socket.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/iocp/transmit_file.run
+place: 5 1
+caption: transmit file (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/iocp/transmit
+card end
+layout end

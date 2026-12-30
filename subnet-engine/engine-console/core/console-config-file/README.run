@@ -9,3 +9,13 @@ list start
 - src/console_config_file/config_file.run - implementation (file: config_file.rs)
 - src/console_config_file/lib.run - module declaration and re-exports (file: lib.rs)
 list end
+
+layout start
+name: map-core-console-config-file
+caption: console-config-file
+card start
+target: core/console-config-file/README.run
+place: 0 0
+caption: console-config-file (organization index)
+card end
+layout end

@@ -33,3 +33,143 @@ varint_decode.run - converted from varint_decode.rs
 vstring.run - converted from vstring.rs
 zlib_token_decode.run - converted from zlib_token_decode.rs
 list end
+
+layout start
+name: map-cli-file-sync-fuzz-fuzz-targets
+caption: fuzz_targets
+card start
+target: cli/file-sync/fuzz/fuzz_targets/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/acl_xattr_wire.run
+place: 1 0
+caption: acl xattr wire (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/acl_xattr_wir
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/auth_response.run
+place: 2 0
+caption: auth response (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/auth_response.
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/batch_reader.run
+place: 3 0
+caption: batch reader (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/batch_reader.rs
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/buffered_map.run
+place: 4 0
+caption: buffered map (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/buffered_map.rs
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/bwlimit.run
+place: 5 0
+caption: bwlimit (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/bwlimit.rs)
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/capability_flags.run
+place: 0 1
+caption: capability flags (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/capability_
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/connection_handoff.run
+place: 1 1
+caption: connection handoff (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/connectio
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/daemon_greeting.run
+place: 2 1
+caption: daemon greeting (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/daemon_greet
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/decompressor_zlib.run
+place: 3 1
+caption: decompressor zlib (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/decompress
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/decompressor_zstd.run
+place: 4 1
+caption: decompressor zstd (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/decompress
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/differential_flist.run
+place: 5 1
+caption: differential flist (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/different
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/differential_multiplex.run
+place: 0 2
+caption: differential multiplex (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/diffe
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/differential_outcome.run
+place: 1 2
+caption: differential outcome (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/differe
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/filter_differential.run
+place: 2 2
+caption: filter differential (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/filter_d
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/filter_list_wire.run
+place: 3 2
+caption: filter list wire (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/filter_list
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/filter_rules_vs_upstream.run
+place: 4 2
+caption: filter rules vs upstream (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/fil
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/flist_entry_decode.run
+place: 5 2
+caption: flist entry decode (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/flist_ent
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/incremental_flist.run
+place: 0 3
+caption: incremental flist (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/incrementa
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/legacy_greeting.run
+place: 1 3
+caption: legacy greeting (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/legacy_greet
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/multiplex_frame_parse.run
+place: 2 3
+caption: multiplex frame parse (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/multip
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/ndx_codec.run
+place: 3 3
+caption: ndx codec (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/ndx_codec.rs)
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/protocol_wire.run
+place: 4 3
+caption: protocol wire (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/protocol_wire.
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/simd_checksum_parity.run
+place: 5 3
+caption: simd checksum parity (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/simd_ch
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/varint_decode.run
+place: 0 4
+caption: varint decode (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/varint_decode.
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/vstring.run
+place: 1 4
+caption: vstring (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/vstring.rs)
+card end
+card start
+target: cli/file-sync/fuzz/fuzz_targets/zlib_token_decode.run
+place: 2 4
+caption: zlib token decode (subnet-engine/engine-console/cli/file-sync/fuzz/fuzz_targets/zlib_token
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 decode_hex.run - converted from decode_hex.rs
 encode_hex.run - converted from encode_hex.rs
 list end
+
+layout start
+name: map-src-console-cmd-extra-extra-strings-encode-decode
+caption: encode_decode
+card start
+target: src/console_cmd_extra/extra/strings/encode_decode/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/strin
+card end
+card start
+target: src/console_cmd_extra/extra/strings/encode_decode/decode_hex.run
+place: 1 0
+caption: decode hex (subnet-engine/engine-console/src/console_cmd_extra/extra/strings/encode_decode
+card end
+card start
+target: src/console_cmd_extra/extra/strings/encode_decode/encode_hex.run
+place: 2 0
+caption: encode hex (subnet-engine/engine-console/src/console_cmd_extra/extra/strings/encode_decode
+card end
+layout end

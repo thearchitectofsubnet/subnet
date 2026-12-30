@@ -18,3 +18,68 @@ print.run - converted from print.rs
 roles.run - converted from roles.rs
 segment.run - converted from segment.rs
 list end
+
+layout start
+name: map-cli-prompt-src
+caption: src
+card start
+target: cli/prompt/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/src
+card end
+card start
+target: cli/prompt/src/bug_report.run
+place: 1 0
+caption: bug report (subnet-engine/engine-console/cli/prompt/src/bug_report.rs)
+card end
+card start
+target: cli/prompt/src/cli_main.run
+place: 2 0
+caption: cli main (subnet-engine/engine-console/cli/prompt/src/cli_main.rs)
+card end
+card start
+target: cli/prompt/src/config.run
+place: 3 0
+caption: config (subnet-engine/engine-console/cli/prompt/src/config.rs)
+card end
+card start
+target: cli/prompt/src/configure.run
+place: 4 0
+caption: configure (subnet-engine/engine-console/cli/prompt/src/configure.rs)
+card end
+card start
+target: cli/prompt/src/lib.run
+place: 5 0
+caption: lib (subnet-engine/engine-console/cli/prompt/src/lib.rs)
+card end
+card start
+target: cli/prompt/src/logger.run
+place: 0 1
+caption: logger (subnet-engine/engine-console/cli/prompt/src/logger.rs)
+card end
+card start
+target: cli/prompt/src/main.run
+place: 1 1
+caption: main (subnet-engine/engine-console/cli/prompt/src/main.rs)
+card end
+card start
+target: cli/prompt/src/module.run
+place: 2 1
+caption: module (subnet-engine/engine-console/cli/prompt/src/module.rs)
+card end
+card start
+target: cli/prompt/src/print.run
+place: 3 1
+caption: print (subnet-engine/engine-console/cli/prompt/src/print.rs)
+card end
+card start
+target: cli/prompt/src/roles.run
+place: 4 1
+caption: roles (subnet-engine/engine-console/cli/prompt/src/roles.rs)
+card end
+card start
+target: cli/prompt/src/segment.run
+place: 5 1
+caption: segment (subnet-engine/engine-console/cli/prompt/src/segment.rs)
+card end
+layout end

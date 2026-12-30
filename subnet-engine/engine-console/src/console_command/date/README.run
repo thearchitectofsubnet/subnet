@@ -17,3 +17,63 @@ parser.run - converted from parser.rs
 to_timezone.run - converted from to_timezone.rs
 utils.run - converted from utils.rs
 list end
+
+layout start
+name: map-src-console-command-date
+caption: date
+card start
+target: src/console_command/date/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/date
+card end
+card start
+target: src/console_command/date/date_.run
+place: 1 0
+caption: date (subnet-engine/engine-console/src/console_command/date/date_.rs)
+card end
+card start
+target: src/console_command/date/formats.run
+place: 2 0
+caption: formats (subnet-engine/engine-console/src/console_command/date/formats.rs)
+card end
+card start
+target: src/console_command/date/from_human.run
+place: 3 0
+caption: from human (subnet-engine/engine-console/src/console_command/date/from_human.rs)
+card end
+card start
+target: src/console_command/date/humanize.run
+place: 4 0
+caption: humanize (subnet-engine/engine-console/src/console_command/date/humanize.rs)
+card end
+card start
+target: src/console_command/date/list_timezone.run
+place: 5 0
+caption: list timezone (subnet-engine/engine-console/src/console_command/date/list_timezone.rs)
+card end
+card start
+target: src/console_command/date/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_command/date/mod.rs)
+card end
+card start
+target: src/console_command/date/now.run
+place: 1 1
+caption: now (subnet-engine/engine-console/src/console_command/date/now.rs)
+card end
+card start
+target: src/console_command/date/parser.run
+place: 2 1
+caption: parser (subnet-engine/engine-console/src/console_command/date/parser.rs)
+card end
+card start
+target: src/console_command/date/to_timezone.run
+place: 3 1
+caption: to timezone (subnet-engine/engine-console/src/console_command/date/to_timezone.rs)
+card end
+card start
+target: src/console_command/date/utils.run
+place: 4 1
+caption: utils (subnet-engine/engine-console/src/console_command/date/utils.rs)
+card end
+layout end

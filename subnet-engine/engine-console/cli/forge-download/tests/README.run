@@ -13,3 +13,43 @@ image_preview_test.run - converted from image_preview_test.rs
 mcp_test.run - converted from mcp_test.rs
 release_test.run - converted from release_test.rs
 list end
+
+layout start
+name: map-cli-forge-download-tests
+caption: tests
+card start
+target: cli/forge-download/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/tests
+card end
+card start
+target: cli/forge-download/tests/agent_cli_test.run
+place: 1 0
+caption: agent cli test (subnet-engine/engine-console/cli/forge-download/tests/agent_cli_test.rs)
+card end
+card start
+target: cli/forge-download/tests/app_state_test.run
+place: 2 0
+caption: app state test (subnet-engine/engine-console/cli/forge-download/tests/app_state_test.rs)
+card end
+card start
+target: cli/forge-download/tests/github_fetch_test.run
+place: 3 0
+caption: github fetch test (subnet-engine/engine-console/cli/forge-download/tests/github_fetch_test
+card end
+card start
+target: cli/forge-download/tests/image_preview_test.run
+place: 4 0
+caption: image preview test (subnet-engine/engine-console/cli/forge-download/tests/image_preview_te
+card end
+card start
+target: cli/forge-download/tests/mcp_test.run
+place: 5 0
+caption: mcp test (subnet-engine/engine-console/cli/forge-download/tests/mcp_test.rs)
+card end
+card start
+target: cli/forge-download/tests/release_test.run
+place: 0 1
+caption: release test (subnet-engine/engine-console/cli/forge-download/tests/release_test.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ plugins.run - converted from plugins.rs
 streams.run - converted from streams.rs
 video.run - converted from video.rs
 list end
+
+layout start
+name: map-src-music-player-tui
+caption: tui
+card start
+target: src/music_player/tui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/tui
+card end
+card start
+target: src/music_player/tui/diagnostics.run
+place: 1 0
+caption: diagnostics (subnet-engine/engine-console/src/music_player/tui/diagnostics.rs)
+card end
+card start
+target: src/music_player/tui/imports.run
+place: 2 0
+caption: imports (subnet-engine/engine-console/src/music_player/tui/imports.rs)
+card end
+card start
+target: src/music_player/tui/plugins.run
+place: 3 0
+caption: plugins (subnet-engine/engine-console/src/music_player/tui/plugins.rs)
+card end
+card start
+target: src/music_player/tui/streams.run
+place: 4 0
+caption: streams (subnet-engine/engine-console/src/music_player/tui/streams.rs)
+card end
+card start
+target: src/music_player/tui/video.run
+place: 5 0
+caption: video (subnet-engine/engine-console/src/music_player/tui/video.rs)
+card end
+layout end

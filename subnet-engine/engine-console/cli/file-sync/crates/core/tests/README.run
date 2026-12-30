@@ -33,3 +33,143 @@ upstream_client_to_oc_daemon_interop.run - converted from upstream_client_to_oc_
 uts_9_daemon_gzip_download_goodbye.run - converted from uts_9_daemon_gzip_download_goodbye.rs
 workspace_metadata.run - converted from workspace_metadata.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-tests
+caption: tests
+card start
+target: cli/file-sync/crates/core/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/tests
+card end
+card start
+target: cli/file-sync/crates/core/tests/cleanup_manager.run
+place: 1 0
+caption: cleanup manager (subnet-engine/engine-console/cli/file-sync/crates/core/tests/cleanup_mana
+card end
+card start
+target: cli/file-sync/crates/core/tests/client_daemon_interop.run
+place: 2 0
+caption: client daemon interop (subnet-engine/engine-console/cli/file-sync/crates/core/tests/client
+card end
+card start
+target: cli/file-sync/crates/core/tests/client_integration.run
+place: 3 0
+caption: client integration (subnet-engine/engine-console/cli/file-sync/crates/core/tests/client_in
+card end
+card start
+target: cli/file-sync/crates/core/tests/compression_integration.run
+place: 4 0
+caption: compression integration (subnet-engine/engine-console/cli/file-sync/crates/core/tests/comp
+card end
+card start
+target: cli/file-sync/crates/core/tests/daemon_client_interop.run
+place: 5 0
+caption: daemon client interop (subnet-engine/engine-console/cli/file-sync/crates/core/tests/daemon
+card end
+card start
+target: cli/file-sync/crates/core/tests/daemon_port_option.run
+place: 0 1
+caption: daemon port option (subnet-engine/engine-console/cli/file-sync/crates/core/tests/daemon_po
+card end
+card start
+target: cli/file-sync/crates/core/tests/error_recovery.run
+place: 1 1
+caption: error recovery (subnet-engine/engine-console/cli/file-sync/crates/core/tests/error_recover
+card end
+card start
+target: cli/file-sync/crates/core/tests/error_recovery_permission_denied.run
+place: 2 1
+caption: error recovery permission denied (subnet-engine/engine-console/cli/file-sync/crates/core/t
+card end
+card start
+target: cli/file-sync/crates/core/tests/exit_code_comprehensive.run
+place: 3 1
+caption: exit code comprehensive (subnet-engine/engine-console/cli/file-sync/crates/core/tests/exit
+card end
+card start
+target: cli/file-sync/crates/core/tests/incremental_recursion.run
+place: 4 1
+caption: incremental recursion (subnet-engine/engine-console/cli/file-sync/crates/core/tests/increm
+card end
+card start
+target: cli/file-sync/crates/core/tests/local_copy_protocol_restrictions.run
+place: 5 1
+caption: local copy protocol restrictions (subnet-engine/engine-console/cli/file-sync/crates/core/t
+card end
+card start
+target: cli/file-sync/crates/core/tests/local_recursion_shapes.run
+place: 0 2
+caption: local recursion shapes (subnet-engine/engine-console/cli/file-sync/crates/core/tests/local
+card end
+card start
+target: cli/file-sync/crates/core/tests/memory_limits.run
+place: 1 2
+caption: memory limits (subnet-engine/engine-console/cli/file-sync/crates/core/tests/memory_limits.
+card end
+card start
+target: cli/file-sync/crates/core/tests/no_partial_temp_cleanup.run
+place: 2 2
+caption: no partial temp cleanup (subnet-engine/engine-console/cli/file-sync/crates/core/tests/no_p
+card end
+card start
+target: cli/file-sync/crates/core/tests/partial_mid_transfer_kill.run
+place: 3 2
+caption: partial mid transfer kill (subnet-engine/engine-console/cli/file-sync/crates/core/tests/pa
+card end
+card start
+target: cli/file-sync/crates/core/tests/quic_exit_code_mapping.run
+place: 4 2
+caption: quic exit code mapping (subnet-engine/engine-console/cli/file-sync/crates/core/tests/quic_
+card end
+card start
+target: cli/file-sync/crates/core/tests/sigint_temp_cleanup.run
+place: 5 2
+caption: sigint temp cleanup (subnet-engine/engine-console/cli/file-sync/crates/core/tests/sigint_t
+card end
+card start
+target: cli/file-sync/crates/core/tests/signal_integration.run
+place: 0 3
+caption: signal integration (subnet-engine/engine-console/cli/file-sync/crates/core/tests/signal_in
+card end
+card start
+target: cli/file-sync/crates/core/tests/ssh_transfer.run
+place: 1 3
+caption: ssh transfer (subnet-engine/engine-console/cli/file-sync/crates/core/tests/ssh_transfer.rs
+card end
+card start
+target: cli/file-sync/crates/core/tests/symlink_owner_seam.run
+place: 2 3
+caption: symlink owner seam (subnet-engine/engine-console/cli/file-sync/crates/core/tests/symlink_o
+card end
+card start
+target: cli/file-sync/crates/core/tests/test_daemon_harness.run
+place: 3 3
+caption: test daemon harness (subnet-engine/engine-console/cli/file-sync/crates/core/tests/test_dae
+card end
+card start
+target: cli/file-sync/crates/core/tests/test_timeout.run
+place: 4 3
+caption: test timeout (subnet-engine/engine-console/cli/file-sync/crates/core/tests/test_timeout.rs
+card end
+card start
+target: cli/file-sync/crates/core/tests/untrusted_destination_symlink.run
+place: 5 3
+caption: untrusted destination symlink (subnet-engine/engine-console/cli/file-sync/crates/core/test
+card end
+card start
+target: cli/file-sync/crates/core/tests/upstream_client_to_oc_daemon_interop.run
+place: 0 4
+caption: upstream client to oc daemon interop (subnet-engine/engine-console/cli/file-sync/crates/co
+card end
+card start
+target: cli/file-sync/crates/core/tests/uts_9_daemon_gzip_download_goodbye.run
+place: 1 4
+caption: uts 9 daemon gzip download goodbye (subnet-engine/engine-console/cli/file-sync/crates/core
+card end
+card start
+target: cli/file-sync/crates/core/tests/workspace_metadata.run
+place: 2 4
+caption: workspace metadata (subnet-engine/engine-console/cli/file-sync/crates/core/tests/workspace
+card end
+layout end

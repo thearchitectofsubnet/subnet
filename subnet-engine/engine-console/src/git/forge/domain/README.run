@@ -29,3 +29,123 @@ state_query.run - converted from state_query.rs
 viewed_files.run - converted from viewed_files.rs
 workflow_inputs.run - converted from workflow_inputs.rs
 list end
+
+layout start
+name: map-src-git-forge-domain
+caption: domain
+card start
+target: src/git/forge/domain/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/domain
+card end
+card start
+target: src/git/forge/domain/branches.run
+place: 1 0
+caption: branches (subnet-engine/engine-console/src/git/forge/domain/branches.rs)
+card end
+card start
+target: src/git/forge/domain/client.run
+place: 2 0
+caption: client (subnet-engine/engine-console/src/git/forge/domain/client.rs)
+card end
+card start
+target: src/git/forge/domain/contributions.run
+place: 3 0
+caption: contributions (subnet-engine/engine-console/src/git/forge/domain/contributions.rs)
+card end
+card start
+target: src/git/forge/domain/dashboard.run
+place: 4 0
+caption: dashboard (subnet-engine/engine-console/src/git/forge/domain/dashboard.rs)
+card end
+card start
+target: src/git/forge/domain/deployments.run
+place: 5 0
+caption: deployments (subnet-engine/engine-console/src/git/forge/domain/deployments.rs)
+card end
+card start
+target: src/git/forge/domain/issues.run
+place: 0 1
+caption: issues (subnet-engine/engine-console/src/git/forge/domain/issues.rs)
+card end
+card start
+target: src/git/forge/domain/job_trace.run
+place: 1 1
+caption: job trace (subnet-engine/engine-console/src/git/forge/domain/job_trace.rs)
+card end
+card start
+target: src/git/forge/domain/labels.run
+place: 2 1
+caption: labels (subnet-engine/engine-console/src/git/forge/domain/labels.rs)
+card end
+card start
+target: src/git/forge/domain/milestones.run
+place: 3 1
+caption: milestones (subnet-engine/engine-console/src/git/forge/domain/milestones.rs)
+card end
+card start
+target: src/git/forge/domain/mod.run
+place: 4 1
+caption: mod (subnet-engine/engine-console/src/git/forge/domain/mod.rs)
+card end
+card start
+target: src/git/forge/domain/mr.run
+place: 5 1
+caption: mr (subnet-engine/engine-console/src/git/forge/domain/mr.rs)
+card end
+card start
+target: src/git/forge/domain/mr_state.run
+place: 0 2
+caption: mr state (subnet-engine/engine-console/src/git/forge/domain/mr_state.rs)
+card end
+card start
+target: src/git/forge/domain/notifications.run
+place: 1 2
+caption: notifications (subnet-engine/engine-console/src/git/forge/domain/notifications.rs)
+card end
+card start
+target: src/git/forge/domain/pipelines.run
+place: 2 2
+caption: pipelines (subnet-engine/engine-console/src/git/forge/domain/pipelines.rs)
+card end
+card start
+target: src/git/forge/domain/releases.run
+place: 3 2
+caption: releases (subnet-engine/engine-console/src/git/forge/domain/releases.rs)
+card end
+card start
+target: src/git/forge/domain/review.run
+place: 4 2
+caption: review (subnet-engine/engine-console/src/git/forge/domain/review.rs)
+card end
+card start
+target: src/git/forge/domain/review_export.run
+place: 5 2
+caption: review export (subnet-engine/engine-console/src/git/forge/domain/review_export.rs)
+card end
+card start
+target: src/git/forge/domain/review_threads.run
+place: 0 3
+caption: review threads (subnet-engine/engine-console/src/git/forge/domain/review_threads.rs)
+card end
+card start
+target: src/git/forge/domain/runners.run
+place: 1 3
+caption: runners (subnet-engine/engine-console/src/git/forge/domain/runners.rs)
+card end
+card start
+target: src/git/forge/domain/state_query.run
+place: 2 3
+caption: state query (subnet-engine/engine-console/src/git/forge/domain/state_query.rs)
+card end
+card start
+target: src/git/forge/domain/viewed_files.run
+place: 3 3
+caption: viewed files (subnet-engine/engine-console/src/git/forge/domain/viewed_files.rs)
+card end
+card start
+target: src/git/forge/domain/workflow_inputs.run
+place: 4 3
+caption: workflow inputs (subnet-engine/engine-console/src/git/forge/domain/workflow_inputs.rs)
+card end
+layout end

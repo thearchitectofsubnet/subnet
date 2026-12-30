@@ -15,3 +15,53 @@ strip.run - converted from strip.rs
 style.run - converted from style.rs
 view.run - converted from view.rs
 list end
+
+layout start
+name: map-core-runfile-rendering
+caption: rendering
+card start
+target: core/runfile/rendering/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/rendering
+card end
+card start
+target: core/runfile/rendering/boxview.run
+place: 1 0
+caption: boxview (subnet-engine/engine-console/core/runfile/rendering/boxview.rs)
+card end
+card start
+target: core/runfile/rendering/contract-files.run
+place: 2 0
+caption: contract-files (subnet-engine/engine-console/core/runfile/rendering/contract-files.rs)
+card end
+card start
+target: core/runfile/rendering/edition.run
+place: 3 0
+caption: edition (subnet-engine/engine-console/core/runfile/rendering/edition.rs)
+card end
+card start
+target: core/runfile/rendering/plain.run
+place: 4 0
+caption: plain (subnet-engine/engine-console/core/runfile/rendering/plain.rs)
+card end
+card start
+target: core/runfile/rendering/rich.run
+place: 5 0
+caption: rich (subnet-engine/engine-console/core/runfile/rendering/rich.rs)
+card end
+card start
+target: core/runfile/rendering/strip.run
+place: 0 1
+caption: strip (subnet-engine/engine-console/core/runfile/rendering/strip.rs)
+card end
+card start
+target: core/runfile/rendering/style.run
+place: 1 1
+caption: style (subnet-engine/engine-console/core/runfile/rendering/style.rs)
+card end
+card start
+target: core/runfile/rendering/view.run
+place: 2 1
+caption: view (subnet-engine/engine-console/core/runfile/rendering/view.rs)
+card end
+layout end

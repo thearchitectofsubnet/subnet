@@ -12,3 +12,38 @@ parts_tests.run - converted from parts_tests.rs
 protocol_tests.run - converted from protocol_tests.rs
 stream_tests.run - converted from stream_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-session-handshake-session-tests
+caption: tests
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/tests/helpers.run
+place: 1 0
+caption: helpers (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/tests/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handshake/sess
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/tests/parts_tests.run
+place: 3 0
+caption: parts tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/handsh
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/tests/protocol_tests.run
+place: 4 0
+caption: protocol tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/han
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/session/handshake/session/tests/stream_tests.run
+place: 5 0
+caption: stream tests (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/session/hands
+card end
+layout end

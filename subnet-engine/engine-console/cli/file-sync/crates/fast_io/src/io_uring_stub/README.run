@@ -27,3 +27,113 @@ socket_writer.run - converted from socket_writer.rs
 statx.run - converted from statx.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-io-uring-stub
+caption: io_uring_stub
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/buffer_ring.run
+place: 1 0
+caption: buffer ring (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/b
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/cancel.run
+place: 2 0
+caption: cancel (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/cancel
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/config.run
+place: 3 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/config
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/disk_batch.run
+place: 4 0
+caption: disk batch (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/di
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/file_factory.run
+place: 5 0
+caption: file factory (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/file_reader.run
+place: 0 1
+caption: file reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/f
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/file_writer.run
+place: 1 1
+caption: file writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/f
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/linked_chain.run
+place: 2 1
+caption: linked chain (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/per_thread_ring.run
+place: 4 1
+caption: per thread ring (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_st
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/registered_buffers.run
+place: 5 1
+caption: registered buffers (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/renameat2.run
+place: 0 2
+caption: renameat2 (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/ren
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/send_zc.run
+place: 1 2
+caption: send zc (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/send_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/session_pool.run
+place: 2 2
+caption: session pool (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/shared_ring.run
+place: 3 2
+caption: shared ring (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/s
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/socket_factory.run
+place: 4 2
+caption: socket factory (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stu
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/socket_reader.run
+place: 5 2
+caption: socket reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/socket_writer.run
+place: 0 3
+caption: socket writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/statx.run
+place: 1 3
+caption: statx (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/statx.r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring_stub/tests.run
+place: 2 3
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring_stub/tests.r
+card end
+layout end

@@ -28,3 +28,118 @@ transpose.run - converted from transpose.rs
 value.run - converted from value.rs
 zeros.run - converted from zeros.rs
 list end
+
+layout start
+name: map-src-console-command-matrix
+caption: matrix
+card start
+target: src/console_command/matrix/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/matrix
+card end
+card start
+target: src/console_command/matrix/add.run
+place: 1 0
+caption: add (subnet-engine/engine-console/src/console_command/matrix/add.rs)
+card end
+card start
+target: src/console_command/matrix/get_col.run
+place: 2 0
+caption: get col (subnet-engine/engine-console/src/console_command/matrix/get_col.rs)
+card end
+card start
+target: src/console_command/matrix/get_row.run
+place: 3 0
+caption: get row (subnet-engine/engine-console/src/console_command/matrix/get_row.rs)
+card end
+card start
+target: src/console_command/matrix/identity.run
+place: 4 0
+caption: identity (subnet-engine/engine-console/src/console_command/matrix/identity.rs)
+card end
+card start
+target: src/console_command/matrix/into_nu.run
+place: 5 0
+caption: into nu (subnet-engine/engine-console/src/console_command/matrix/into_nu.rs)
+card end
+card start
+target: src/console_command/matrix/map.run
+place: 0 1
+caption: map (subnet-engine/engine-console/src/console_command/matrix/map.rs)
+card end
+card start
+target: src/console_command/matrix/matrix_.run
+place: 1 1
+caption: matrix (subnet-engine/engine-console/src/console_command/matrix/matrix_.rs)
+card end
+card start
+target: src/console_command/matrix/max.run
+place: 2 1
+caption: max (subnet-engine/engine-console/src/console_command/matrix/max.rs)
+card end
+card start
+target: src/console_command/matrix/mean.run
+place: 3 1
+caption: mean (subnet-engine/engine-console/src/console_command/matrix/mean.rs)
+card end
+card start
+target: src/console_command/matrix/mod.run
+place: 4 1
+caption: mod (subnet-engine/engine-console/src/console_command/matrix/mod.rs)
+card end
+card start
+target: src/console_command/matrix/multiply.run
+place: 5 1
+caption: multiply (subnet-engine/engine-console/src/console_command/matrix/multiply.rs)
+card end
+card start
+target: src/console_command/matrix/reduce.run
+place: 0 2
+caption: reduce (subnet-engine/engine-console/src/console_command/matrix/reduce.rs)
+card end
+card start
+target: src/console_command/matrix/reshape.run
+place: 1 2
+caption: reshape (subnet-engine/engine-console/src/console_command/matrix/reshape.rs)
+card end
+card start
+target: src/console_command/matrix/scale.run
+place: 2 2
+caption: scale (subnet-engine/engine-console/src/console_command/matrix/scale.rs)
+card end
+card start
+target: src/console_command/matrix/set_col.run
+place: 3 2
+caption: set col (subnet-engine/engine-console/src/console_command/matrix/set_col.rs)
+card end
+card start
+target: src/console_command/matrix/set_row.run
+place: 4 2
+caption: set row (subnet-engine/engine-console/src/console_command/matrix/set_row.rs)
+card end
+card start
+target: src/console_command/matrix/subtract.run
+place: 5 2
+caption: subtract (subnet-engine/engine-console/src/console_command/matrix/subtract.rs)
+card end
+card start
+target: src/console_command/matrix/sum.run
+place: 0 3
+caption: sum (subnet-engine/engine-console/src/console_command/matrix/sum.rs)
+card end
+card start
+target: src/console_command/matrix/transpose.run
+place: 1 3
+caption: transpose (subnet-engine/engine-console/src/console_command/matrix/transpose.rs)
+card end
+card start
+target: src/console_command/matrix/value.run
+place: 2 3
+caption: value (subnet-engine/engine-console/src/console_command/matrix/value.rs)
+card end
+card start
+target: src/console_command/matrix/zeros.run
+place: 3 3
+caption: zeros (subnet-engine/engine-console/src/console_command/matrix/zeros.rs)
+card end
+layout end

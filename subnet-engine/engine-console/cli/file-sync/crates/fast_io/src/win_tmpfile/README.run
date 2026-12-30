@@ -10,3 +10,28 @@ low_level.run - converted from low_level.rs
 mod.run - converted from mod.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-win-tmpfile
+caption: win_tmpfile
+card start
+target: cli/file-sync/crates/fast_io/src/win_tmpfile/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/win_tmpfile/low_level.run
+place: 1 0
+caption: low level (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/win_tmpfile/low_l
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/win_tmpfile/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/win_tmpfile/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/win_tmpfile/types.run
+place: 3 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/win_tmpfile/types.rs)
+card end
+layout end

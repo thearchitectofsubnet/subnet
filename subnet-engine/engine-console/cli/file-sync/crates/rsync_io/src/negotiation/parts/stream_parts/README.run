@@ -11,3 +11,33 @@ copy.run - converted from copy.rs
 mod.run - converted from mod.rs
 transform.run - converted from transform.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-negotiation-parts-stream-parts
+caption: stream_parts
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/stream_parts/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/stream_parts/access.run
+place: 1 0
+caption: access (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/parts/s
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/stream_parts/copy.run
+place: 2 0
+caption: copy (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/parts/str
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/stream_parts/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/parts/stre
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/negotiation/parts/stream_parts/transform.run
+place: 4 0
+caption: transform (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/negotiation/part
+card end
+layout end

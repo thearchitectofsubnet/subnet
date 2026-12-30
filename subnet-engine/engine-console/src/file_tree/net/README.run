@@ -11,3 +11,33 @@ message.run - converted from message.rs
 mod.run - converted from mod.rs
 server.run - converted from server.rs
 list end
+
+layout start
+name: map-src-file-tree-net
+caption: net
+card start
+target: src/file_tree/net/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/net
+card end
+card start
+target: src/file_tree/net/client.run
+place: 1 0
+caption: client (subnet-engine/engine-console/src/file_tree/net/client.rs)
+card end
+card start
+target: src/file_tree/net/message.run
+place: 2 0
+caption: message (subnet-engine/engine-console/src/file_tree/net/message.rs)
+card end
+card start
+target: src/file_tree/net/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/net/mod.rs)
+card end
+card start
+target: src/file_tree/net/server.run
+place: 4 0
+caption: server (subnet-engine/engine-console/src/file_tree/net/server.rs)
+card end
+layout end

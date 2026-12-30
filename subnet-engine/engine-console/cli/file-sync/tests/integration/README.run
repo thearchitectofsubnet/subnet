@@ -14,3 +14,48 @@ isi_harness.run - converted from isi_harness.rs
 mod.run - converted from mod.rs
 xattr_roundtrip.run - converted from xattr_roundtrip.rs
 list end
+
+layout start
+name: map-cli-file-sync-tests-integration
+caption: integration
+card start
+target: cli/file-sync/tests/integration/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/tests/integration
+card end
+card start
+target: cli/file-sync/tests/integration/acl_roundtrip.run
+place: 1 0
+caption: acl roundtrip (subnet-engine/engine-console/cli/file-sync/tests/integration/acl_roundtrip.
+card end
+card start
+target: cli/file-sync/tests/integration/acl_xattr_interop_harness.run
+place: 2 0
+caption: acl xattr interop harness (subnet-engine/engine-console/cli/file-sync/tests/integration/ac
+card end
+card start
+target: cli/file-sync/tests/integration/delete_event_order_harness.run
+place: 3 0
+caption: delete event order harness (subnet-engine/engine-console/cli/file-sync/tests/integration/d
+card end
+card start
+target: cli/file-sync/tests/integration/helpers.run
+place: 4 0
+caption: helpers (subnet-engine/engine-console/cli/file-sync/tests/integration/helpers.rs)
+card end
+card start
+target: cli/file-sync/tests/integration/isi_harness.run
+place: 5 0
+caption: isi harness (subnet-engine/engine-console/cli/file-sync/tests/integration/isi_harness.rs)
+card end
+card start
+target: cli/file-sync/tests/integration/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/tests/integration/mod.rs)
+card end
+card start
+target: cli/file-sync/tests/integration/xattr_roundtrip.run
+place: 1 1
+caption: xattr roundtrip (subnet-engine/engine-console/cli/file-sync/tests/integration/xattr_roundt
+card end
+layout end

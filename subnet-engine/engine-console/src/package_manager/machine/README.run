@@ -11,3 +11,33 @@ cargo-config.run - converted from cargo-config.rs
 directories.run - converted from directories.rs
 events-dir.run - converted from events-dir.rs
 list end
+
+layout start
+name: map-src-package-manager-machine
+caption: machine
+card start
+target: src/package_manager/machine/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/machine
+card end
+card start
+target: src/package_manager/machine/cancel.run
+place: 1 0
+caption: cancel (subnet-engine/engine-console/src/package_manager/machine/cancel.rs)
+card end
+card start
+target: src/package_manager/machine/cargo-config.run
+place: 2 0
+caption: cargo-config (subnet-engine/engine-console/src/package_manager/machine/cargo-config.rs)
+card end
+card start
+target: src/package_manager/machine/directories.run
+place: 3 0
+caption: directories (subnet-engine/engine-console/src/package_manager/machine/directories.rs)
+card end
+card start
+target: src/package_manager/machine/events-dir.run
+place: 4 0
+caption: events-dir (subnet-engine/engine-console/src/package_manager/machine/events-dir.rs)
+card end
+layout end

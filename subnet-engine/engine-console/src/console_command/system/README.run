@@ -18,3 +18,68 @@ shell_check.run - converted from shell_check.rs
 uname.run - converted from uname.rs
 which_.run - converted from which_.rs
 list end
+
+layout start
+name: map-src-console-command-system
+caption: system
+card start
+target: src/console_command/system/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/system
+card end
+card start
+target: src/console_command/system/complete.run
+place: 1 0
+caption: complete (subnet-engine/engine-console/src/console_command/system/complete.rs)
+card end
+card start
+target: src/console_command/system/exec.run
+place: 2 0
+caption: exec (subnet-engine/engine-console/src/console_command/system/exec.rs)
+card end
+card start
+target: src/console_command/system/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/system/mod.rs)
+card end
+card start
+target: src/console_command/system/ps.run
+place: 4 0
+caption: ps (subnet-engine/engine-console/src/console_command/system/ps.rs)
+card end
+card start
+target: src/console_command/system/registry.run
+place: 5 0
+caption: registry (subnet-engine/engine-console/src/console_command/system/registry.rs)
+card end
+card start
+target: src/console_command/system/registry_query.run
+place: 0 1
+caption: registry query (subnet-engine/engine-console/src/console_command/system/registry_query.rs)
+card end
+card start
+target: src/console_command/system/run_external.run
+place: 1 1
+caption: run external (subnet-engine/engine-console/src/console_command/system/run_external.rs)
+card end
+card start
+target: src/console_command/system/run_internal.run
+place: 2 1
+caption: run internal (subnet-engine/engine-console/src/console_command/system/run_internal.rs)
+card end
+card start
+target: src/console_command/system/shell_check.run
+place: 3 1
+caption: shell check (subnet-engine/engine-console/src/console_command/system/shell_check.rs)
+card end
+card start
+target: src/console_command/system/uname.run
+place: 4 1
+caption: uname (subnet-engine/engine-console/src/console_command/system/uname.rs)
+card end
+card start
+target: src/console_command/system/which_.run
+place: 5 1
+caption: which (subnet-engine/engine-console/src/console_command/system/which_.rs)
+card end
+layout end

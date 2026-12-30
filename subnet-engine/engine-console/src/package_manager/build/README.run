@@ -11,3 +11,33 @@ build-env.run - converted from build-env.rs
 build-executor.run - converted from build-executor.rs
 build-plan.run - converted from build-plan.rs
 list end
+
+layout start
+name: map-src-package-manager-build
+caption: build
+card start
+target: src/package_manager/build/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/build
+card end
+card start
+target: src/package_manager/build/build-cache.run
+place: 1 0
+caption: build-cache (subnet-engine/engine-console/src/package_manager/build/build-cache.rs)
+card end
+card start
+target: src/package_manager/build/build-env.run
+place: 2 0
+caption: build-env (subnet-engine/engine-console/src/package_manager/build/build-env.rs)
+card end
+card start
+target: src/package_manager/build/build-executor.run
+place: 3 0
+caption: build-executor (subnet-engine/engine-console/src/package_manager/build/build-executor.rs)
+card end
+card start
+target: src/package_manager/build/build-plan.run
+place: 4 0
+caption: build-plan (subnet-engine/engine-console/src/package_manager/build/build-plan.rs)
+card end
+layout end

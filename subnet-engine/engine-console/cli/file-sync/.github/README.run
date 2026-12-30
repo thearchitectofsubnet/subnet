@@ -1,0 +1,31 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/.github
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+MILESTONE_TEMPLATE.run - MILESTONE_TEMPLATE (subnet-engine/engine-console/cli/file-sync/.github/MILESTONE_TEMPLATE.
+PULL_REQUEST_TEMPLATE.run - PULL_REQUEST_TEMPLATE (subnet-engine/engine-console/cli/file-sync/.github/PULL_REQUEST_TEM
+RELEASE_TEMPLATE.run - RELEASE_TEMPLATE (subnet-engine/engine-console/cli/file-sync/.github/RELEASE_TEMPLATE.md)
+list end
+layout start
+name: map-cli-file-sync-github
+caption: .github
+card start
+target: cli/file-sync/.github/MILESTONE_TEMPLATE.run
+place: 0 0
+caption: MILESTONE_TEMPLATE (subnet-engine/engine-console/cli/file-sync/.github/MILESTONE_TEMPLATE.
+card end
+card start
+target: cli/file-sync/.github/PULL_REQUEST_TEMPLATE.run
+place: 1 0
+caption: PULL_REQUEST_TEMPLATE (subnet-engine/engine-console/cli/file-sync/.github/PULL_REQUEST_TEM
+card end
+card start
+target: cli/file-sync/.github/RELEASE_TEMPLATE.run
+place: 2 0
+caption: RELEASE_TEMPLATE (subnet-engine/engine-console/cli/file-sync/.github/RELEASE_TEMPLATE.md)
+card end
+layout end

@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 spec.run - converted from spec.rs
 zsh.run - converted from zsh.rs
 list end
+
+layout start
+name: map-src-console-command-system-generate-completions
+caption: generate_completions
+card start
+target: src/console_command/system/generate_completions/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/system/genera
+card end
+card start
+target: src/console_command/system/generate_completions/carapace.run
+place: 1 0
+caption: carapace (subnet-engine/engine-console/src/console_command/system/generate_completions/car
+card end
+card start
+target: src/console_command/system/generate_completions/completers.run
+place: 2 0
+caption: completers (subnet-engine/engine-console/src/console_command/system/generate_completions/c
+card end
+card start
+target: src/console_command/system/generate_completions/fish.run
+place: 3 0
+caption: fish (subnet-engine/engine-console/src/console_command/system/generate_completions/fish.rs
+card end
+card start
+target: src/console_command/system/generate_completions/help_text.run
+place: 4 0
+caption: help text (subnet-engine/engine-console/src/console_command/system/generate_completions/he
+card end
+card start
+target: src/console_command/system/generate_completions/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_command/system/generate_completions/mod.rs)
+card end
+card start
+target: src/console_command/system/generate_completions/spec.run
+place: 0 1
+caption: spec (subnet-engine/engine-console/src/console_command/system/generate_completions/spec.rs
+card end
+card start
+target: src/console_command/system/generate_completions/zsh.run
+place: 1 1
+caption: zsh (subnet-engine/engine-console/src/console_command/system/generate_completions/zsh.rs)
+card end
+layout end

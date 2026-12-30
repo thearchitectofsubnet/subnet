@@ -22,3 +22,88 @@ table.run - converted from table.rs
 textbox.run - converted from textbox.rs
 tree.run - converted from tree.rs
 list end
+
+layout start
+name: map-src-console-tui-widgets
+caption: widgets
+card start
+target: src/console_tui/widgets/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_tui/widgets
+card end
+card start
+target: src/console_tui/widgets/box.run
+place: 1 0
+caption: box (subnet-engine/engine-console/src/console_tui/widgets/box.rs)
+card end
+card start
+target: src/console_tui/widgets/button.run
+place: 2 0
+caption: button (subnet-engine/engine-console/src/console_tui/widgets/button.rs)
+card end
+card start
+target: src/console_tui/widgets/label.run
+place: 3 0
+caption: label (subnet-engine/engine-console/src/console_tui/widgets/label.rs)
+card end
+card start
+target: src/console_tui/widgets/log.run
+place: 4 0
+caption: log (subnet-engine/engine-console/src/console_tui/widgets/log.rs)
+card end
+card start
+target: src/console_tui/widgets/menu.run
+place: 5 0
+caption: menu (subnet-engine/engine-console/src/console_tui/widgets/menu.rs)
+card end
+card start
+target: src/console_tui/widgets/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_tui/widgets/mod.rs)
+card end
+card start
+target: src/console_tui/widgets/preview.run
+place: 1 1
+caption: preview (subnet-engine/engine-console/src/console_tui/widgets/preview.rs)
+card end
+card start
+target: src/console_tui/widgets/progress.run
+place: 2 1
+caption: progress (subnet-engine/engine-console/src/console_tui/widgets/progress.rs)
+card end
+card start
+target: src/console_tui/widgets/search.run
+place: 3 1
+caption: search (subnet-engine/engine-console/src/console_tui/widgets/search.rs)
+card end
+card start
+target: src/console_tui/widgets/select.run
+place: 4 1
+caption: select (subnet-engine/engine-console/src/console_tui/widgets/select.rs)
+card end
+card start
+target: src/console_tui/widgets/split.run
+place: 5 1
+caption: split (subnet-engine/engine-console/src/console_tui/widgets/split.rs)
+card end
+card start
+target: src/console_tui/widgets/tab.run
+place: 0 2
+caption: tab (subnet-engine/engine-console/src/console_tui/widgets/tab.rs)
+card end
+card start
+target: src/console_tui/widgets/table.run
+place: 1 2
+caption: table (subnet-engine/engine-console/src/console_tui/widgets/table.rs)
+card end
+card start
+target: src/console_tui/widgets/textbox.run
+place: 2 2
+caption: textbox (subnet-engine/engine-console/src/console_tui/widgets/textbox.rs)
+card end
+card start
+target: src/console_tui/widgets/tree.run
+place: 3 2
+caption: tree (subnet-engine/engine-console/src/console_tui/widgets/tree.rs)
+card end
+layout end

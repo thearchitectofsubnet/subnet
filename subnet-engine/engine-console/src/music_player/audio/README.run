@@ -12,3 +12,38 @@ macos.run - converted from macos.rs
 output.run - converted from output.rs
 radio.run - converted from radio.rs
 list end
+
+layout start
+name: map-src-music-player-audio
+caption: audio
+card start
+target: src/music_player/audio/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/audio
+card end
+card start
+target: src/music_player/audio/buffered.run
+place: 1 0
+caption: buffered (subnet-engine/engine-console/src/music_player/audio/buffered.rs)
+card end
+card start
+target: src/music_player/audio/headless.run
+place: 2 0
+caption: headless (subnet-engine/engine-console/src/music_player/audio/headless.rs)
+card end
+card start
+target: src/music_player/audio/macos.run
+place: 3 0
+caption: macos (subnet-engine/engine-console/src/music_player/audio/macos.rs)
+card end
+card start
+target: src/music_player/audio/output.run
+place: 4 0
+caption: output (subnet-engine/engine-console/src/music_player/audio/output.rs)
+card end
+card start
+target: src/music_player/audio/radio.run
+place: 5 0
+caption: radio (subnet-engine/engine-console/src/music_player/audio/radio.rs)
+card end
+layout end

@@ -46,3 +46,198 @@ video.run - converted from video.rs
 wire.run - converted from wire.rs
 youtube.run - converted from youtube.rs
 list end
+
+layout start
+name: map-src-music-player
+caption: music_player
+card start
+target: src/music_player/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/music_player/src
+card end
+card start
+target: src/music_player/archive.run
+place: 1 0
+caption: archive (subnet-engine/engine-console/src/music_player/archive.rs)
+card end
+card start
+target: src/music_player/artwork.run
+place: 2 0
+caption: artwork (subnet-engine/engine-console/src/music_player/artwork.rs)
+card end
+card start
+target: src/music_player/audio.run
+place: 3 0
+caption: audio (subnet-engine/engine-console/src/music_player/audio.rs)
+card end
+card start
+target: src/music_player/cast.run
+place: 4 0
+caption: cast (subnet-engine/engine-console/src/music_player/cast.rs)
+card end
+card start
+target: src/music_player/cli.run
+place: 5 0
+caption: cli (subnet-engine/engine-console/src/music_player/cli.rs)
+card end
+card start
+target: src/music_player/client.run
+place: 0 1
+caption: client (subnet-engine/engine-console/src/music_player/client.rs)
+card end
+card start
+target: src/music_player/cover.run
+place: 1 1
+caption: cover (subnet-engine/engine-console/src/music_player/cover.rs)
+card end
+card start
+target: src/music_player/covers.run
+place: 2 1
+caption: covers (subnet-engine/engine-console/src/music_player/covers.rs)
+card end
+card start
+target: src/music_player/daemon.run
+place: 3 1
+caption: daemon (subnet-engine/engine-console/src/music_player/daemon.rs)
+card end
+card start
+target: src/music_player/deletion.run
+place: 4 1
+caption: deletion (subnet-engine/engine-console/src/music_player/deletion.rs)
+card end
+card start
+target: src/music_player/engine.run
+place: 5 1
+caption: engine (subnet-engine/engine-console/src/music_player/engine.rs)
+card end
+card start
+target: src/music_player/import_config.run
+place: 0 2
+caption: import config (subnet-engine/engine-console/src/music_player/import_config.rs)
+card end
+card start
+target: src/music_player/imports.run
+place: 1 2
+caption: imports (subnet-engine/engine-console/src/music_player/imports.rs)
+card end
+card start
+target: src/music_player/library.run
+place: 2 2
+caption: library (subnet-engine/engine-console/src/music_player/library.rs)
+card end
+card start
+target: src/music_player/llm.run
+place: 3 2
+caption: llm (subnet-engine/engine-console/src/music_player/llm.rs)
+card end
+card start
+target: src/music_player/local.run
+place: 4 2
+caption: local (subnet-engine/engine-console/src/music_player/local.rs)
+card end
+card start
+target: src/music_player/loudness.run
+place: 5 2
+caption: loudness (subnet-engine/engine-console/src/music_player/loudness.rs)
+card end
+card start
+target: src/music_player/media_controls.run
+place: 0 3
+caption: media controls (subnet-engine/engine-console/src/music_player/media_controls.rs)
+card end
+card start
+target: src/music_player/metadata.run
+place: 1 3
+caption: metadata (subnet-engine/engine-console/src/music_player/metadata.rs)
+card end
+card start
+target: src/music_player/model.run
+place: 2 3
+caption: model (subnet-engine/engine-console/src/music_player/model.rs)
+card end
+card start
+target: src/music_player/platform.run
+place: 3 3
+caption: platform (subnet-engine/engine-console/src/music_player/platform.rs)
+card end
+card start
+target: src/music_player/plugin.run
+place: 4 3
+caption: plugin (subnet-engine/engine-console/src/music_player/plugin.rs)
+card end
+card start
+target: src/music_player/queue_edit.run
+place: 5 3
+caption: queue edit (subnet-engine/engine-console/src/music_player/queue_edit.rs)
+card end
+card start
+target: src/music_player/relay.run
+place: 0 4
+caption: relay (subnet-engine/engine-console/src/music_player/relay.rs)
+card end
+card start
+target: src/music_player/settings.run
+place: 1 4
+caption: settings (subnet-engine/engine-console/src/music_player/settings.rs)
+card end
+card start
+target: src/music_player/source.run
+place: 2 4
+caption: source (subnet-engine/engine-console/src/music_player/source.rs)
+card end
+card start
+target: src/music_player/spectrum.run
+place: 3 4
+caption: spectrum (subnet-engine/engine-console/src/music_player/spectrum.rs)
+card end
+card start
+target: src/music_player/spectrum_view.run
+place: 4 4
+caption: spectrum view (subnet-engine/engine-console/src/music_player/spectrum_view.rs)
+card end
+card start
+target: src/music_player/store.run
+place: 5 4
+caption: store (subnet-engine/engine-console/src/music_player/store.rs)
+card end
+card start
+target: src/music_player/streams.run
+place: 0 5
+caption: streams (subnet-engine/engine-console/src/music_player/streams.rs)
+card end
+card start
+target: src/music_player/subprocess.run
+place: 1 5
+caption: subprocess (subnet-engine/engine-console/src/music_player/subprocess.rs)
+card end
+card start
+target: src/music_player/theme.run
+place: 2 5
+caption: theme (subnet-engine/engine-console/src/music_player/theme.rs)
+card end
+card start
+target: src/music_player/tmux.run
+place: 3 5
+caption: tmux (subnet-engine/engine-console/src/music_player/tmux.rs)
+card end
+card start
+target: src/music_player/tui.run
+place: 4 5
+caption: tui (subnet-engine/engine-console/src/music_player/tui.rs)
+card end
+card start
+target: src/music_player/video.run
+place: 5 5
+caption: video (subnet-engine/engine-console/src/music_player/video.rs)
+card end
+card start
+target: src/music_player/wire.run
+place: 0 6
+caption: wire (subnet-engine/engine-console/src/music_player/wire.rs)
+card end
+card start
+target: src/music_player/youtube.run
+place: 1 6
+caption: youtube (subnet-engine/engine-console/src/music_player/youtube.rs)
+card end
+layout end

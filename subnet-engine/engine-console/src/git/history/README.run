@@ -39,3 +39,163 @@ watcher.run - converted from watcher.rs
 why.run - converted from why.rs
 widget.run - converted from widget.rs
 list end
+
+layout start
+name: map-src-git-history
+caption: history
+card start
+target: src/git/history/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/tui/git-history/src
+card end
+card start
+target: src/git/history/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/src/git/history/app.rs)
+card end
+card start
+target: src/git/history/avatar.run
+place: 2 0
+caption: avatar (subnet-engine/engine-console/src/git/history/avatar.rs)
+card end
+card start
+target: src/git/history/brand.run
+place: 3 0
+caption: brand (subnet-engine/engine-console/src/git/history/brand.rs)
+card end
+card start
+target: src/git/history/check.run
+place: 4 0
+caption: check (subnet-engine/engine-console/src/git/history/check.rs)
+card end
+card start
+target: src/git/history/ci_monitor.run
+place: 5 0
+caption: ci monitor (subnet-engine/engine-console/src/git/history/ci_monitor.rs)
+card end
+card start
+target: src/git/history/color.run
+place: 0 1
+caption: color (subnet-engine/engine-console/src/git/history/color.rs)
+card end
+card start
+target: src/git/history/config.run
+place: 1 1
+caption: config (subnet-engine/engine-console/src/git/history/config.rs)
+card end
+card start
+target: src/git/history/dir_input.run
+place: 2 1
+caption: dir input (subnet-engine/engine-console/src/git/history/dir_input.rs)
+card end
+card start
+target: src/git/history/event.run
+place: 3 1
+caption: event (subnet-engine/engine-console/src/git/history/event.rs)
+card end
+card start
+target: src/git/history/external.run
+place: 4 1
+caption: external (subnet-engine/engine-console/src/git/history/external.rs)
+card end
+card start
+target: src/git/history/github_auth.run
+place: 5 1
+caption: github auth (subnet-engine/engine-console/src/git/history/github_auth.rs)
+card end
+card start
+target: src/git/history/graph.run
+place: 0 2
+caption: graph (subnet-engine/engine-console/src/git/history/graph.rs)
+card end
+card start
+target: src/git/history/highlight.run
+place: 1 2
+caption: highlight (subnet-engine/engine-console/src/git/history/highlight.rs)
+card end
+card start
+target: src/git/history/keybind.run
+place: 2 2
+caption: keybind (subnet-engine/engine-console/src/git/history/keybind.rs)
+card end
+card start
+target: src/git/history/log.run
+place: 3 2
+caption: log (subnet-engine/engine-console/src/git/history/log.rs)
+card end
+card start
+target: src/git/history/panic_guard.run
+place: 4 2
+caption: panic guard (subnet-engine/engine-console/src/git/history/panic_guard.rs)
+card end
+card start
+target: src/git/history/paths.run
+place: 5 2
+caption: paths (subnet-engine/engine-console/src/git/history/paths.rs)
+card end
+card start
+target: src/git/history/popup.run
+place: 0 3
+caption: popup (subnet-engine/engine-console/src/git/history/popup.rs)
+card end
+card start
+target: src/git/history/protocol.run
+place: 1 3
+caption: protocol (subnet-engine/engine-console/src/git/history/protocol.rs)
+card end
+card start
+target: src/git/history/recents.run
+place: 2 3
+caption: recents (subnet-engine/engine-console/src/git/history/recents.rs)
+card end
+card start
+target: src/git/history/run_style.run
+place: 3 3
+caption: run style (subnet-engine/engine-console/src/git/history/run_style.rs)
+card end
+card start
+target: src/git/history/selection.run
+place: 4 3
+caption: selection (subnet-engine/engine-console/src/git/history/selection.rs)
+card end
+card start
+target: src/git/history/term_probe.run
+place: 5 3
+caption: term probe (subnet-engine/engine-console/src/git/history/term_probe.rs)
+card end
+card start
+target: src/git/history/text_edit.run
+place: 0 4
+caption: text edit (subnet-engine/engine-console/src/git/history/text_edit.rs)
+card end
+card start
+target: src/git/history/text_fit.run
+place: 1 4
+caption: text fit (subnet-engine/engine-console/src/git/history/text_fit.rs)
+card end
+card start
+target: src/git/history/themes.run
+place: 2 4
+caption: themes (subnet-engine/engine-console/src/git/history/themes.rs)
+card end
+card start
+target: src/git/history/view.run
+place: 3 4
+caption: view (subnet-engine/engine-console/src/git/history/view.rs)
+card end
+card start
+target: src/git/history/watcher.run
+place: 4 4
+caption: watcher (subnet-engine/engine-console/src/git/history/watcher.rs)
+card end
+card start
+target: src/git/history/why.run
+place: 5 4
+caption: why (subnet-engine/engine-console/src/git/history/why.rs)
+card end
+card start
+target: src/git/history/widget.run
+place: 0 5
+caption: widget (subnet-engine/engine-console/src/git/history/widget.rs)
+card end
+layout end

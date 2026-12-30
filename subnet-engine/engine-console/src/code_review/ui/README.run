@@ -28,3 +28,118 @@ summary_popup.run - converted from summary_popup.rs
 text_utils.run - converted from text_utils.rs
 theme_picker.run - converted from theme_picker.rs
 list end
+
+layout start
+name: map-src-code-review-ui
+caption: ui
+card start
+target: src/code_review/ui/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/ui
+card end
+card start
+target: src/code_review/ui/app_layout.run
+place: 1 0
+caption: app layout (subnet-engine/engine-console/src/code_review/ui/app_layout.rs)
+card end
+card start
+target: src/code_review/ui/comment_navigator.run
+place: 2 0
+caption: comment navigator (subnet-engine/engine-console/src/code_review/ui/comment_navigator.rs)
+card end
+card start
+target: src/code_review/ui/comment_panel.run
+place: 3 0
+caption: comment panel (subnet-engine/engine-console/src/code_review/ui/comment_panel.rs)
+card end
+card start
+target: src/code_review/ui/commit_row.run
+place: 4 0
+caption: commit row (subnet-engine/engine-console/src/code_review/ui/commit_row.rs)
+card end
+card start
+target: src/code_review/ui/diff_side_by_side.run
+place: 5 0
+caption: diff side by side (subnet-engine/engine-console/src/code_review/ui/diff_side_by_side.rs)
+card end
+card start
+target: src/code_review/ui/diff_unified.run
+place: 0 1
+caption: diff unified (subnet-engine/engine-console/src/code_review/ui/diff_unified.rs)
+card end
+card start
+target: src/code_review/ui/diff_view.run
+place: 1 1
+caption: diff view (subnet-engine/engine-console/src/code_review/ui/diff_view.rs)
+card end
+card start
+target: src/code_review/ui/file_list.run
+place: 2 1
+caption: file list (subnet-engine/engine-console/src/code_review/ui/file_list.rs)
+card end
+card start
+target: src/code_review/ui/file_picker.run
+place: 3 1
+caption: file picker (subnet-engine/engine-console/src/code_review/ui/file_picker.rs)
+card end
+card start
+target: src/code_review/ui/help_popup.run
+place: 4 1
+caption: help popup (subnet-engine/engine-console/src/code_review/ui/help_popup.rs)
+card end
+card start
+target: src/code_review/ui/inline_commit_selector.run
+place: 5 1
+caption: inline commit selector (subnet-engine/engine-console/src/code_review/ui/inline_commit_sele
+card end
+card start
+target: src/code_review/ui/mod.run
+place: 0 2
+caption: mod (subnet-engine/engine-console/src/code_review/ui/mod.rs)
+card end
+card start
+target: src/code_review/ui/pr_info_panel.run
+place: 1 2
+caption: pr info panel (subnet-engine/engine-console/src/code_review/ui/pr_info_panel.rs)
+card end
+card start
+target: src/code_review/ui/row_height.run
+place: 2 2
+caption: row height (subnet-engine/engine-console/src/code_review/ui/row_height.rs)
+card end
+card start
+target: src/code_review/ui/selector.run
+place: 3 2
+caption: selector (subnet-engine/engine-console/src/code_review/ui/selector.rs)
+card end
+card start
+target: src/code_review/ui/status_bar.run
+place: 4 2
+caption: status bar (subnet-engine/engine-console/src/code_review/ui/status_bar.rs)
+card end
+card start
+target: src/code_review/ui/styles.run
+place: 5 2
+caption: styles (subnet-engine/engine-console/src/code_review/ui/styles.rs)
+card end
+card start
+target: src/code_review/ui/submit_modals.run
+place: 0 3
+caption: submit modals (subnet-engine/engine-console/src/code_review/ui/submit_modals.rs)
+card end
+card start
+target: src/code_review/ui/summary_popup.run
+place: 1 3
+caption: summary popup (subnet-engine/engine-console/src/code_review/ui/summary_popup.rs)
+card end
+card start
+target: src/code_review/ui/text_utils.run
+place: 2 3
+caption: text utils (subnet-engine/engine-console/src/code_review/ui/text_utils.rs)
+card end
+card start
+target: src/code_review/ui/theme_picker.run
+place: 3 3
+caption: theme picker (subnet-engine/engine-console/src/code_review/ui/theme_picker.rs)
+card end
+layout end

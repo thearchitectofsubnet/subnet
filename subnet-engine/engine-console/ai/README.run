@@ -12,3 +12,13 @@ render.run - EC/src/tui_core/render.run (the one shared .run TUI renderer: compl
 host hooks - ai_context and ai_action defaults on HostedScreen in EC/src/tui_core/host.run, one-line ai_context summaries in dotfiles-manager, explore-config, explore-regex and pm-progress
 vendored agent - subnet-engine/ai-agent/ outside engine-console, do-not-touch
 list end
+
+layout start
+name: map-ai
+caption: ai
+card start
+target: ai/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/ai
+card end
+layout end

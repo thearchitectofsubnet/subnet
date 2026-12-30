@@ -15,3 +15,53 @@ mod.run - converted from mod.rs
 query.run - converted from query.rs
 remove.run - converted from remove.rs
 list end
+
+layout start
+name: map-src-shell-jump-cmd
+caption: cmd
+card start
+target: src/shell_jump/cmd/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_jump/cmd
+card end
+card start
+target: src/shell_jump/cmd/add.run
+place: 1 0
+caption: add (subnet-engine/engine-console/src/shell_jump/cmd/add.rs)
+card end
+card start
+target: src/shell_jump/cmd/cmd.run
+place: 2 0
+caption: cmd (subnet-engine/engine-console/src/shell_jump/cmd/cmd.rs)
+card end
+card start
+target: src/shell_jump/cmd/edit.run
+place: 3 0
+caption: edit (subnet-engine/engine-console/src/shell_jump/cmd/edit.rs)
+card end
+card start
+target: src/shell_jump/cmd/import.run
+place: 4 0
+caption: import (subnet-engine/engine-console/src/shell_jump/cmd/import.rs)
+card end
+card start
+target: src/shell_jump/cmd/init.run
+place: 5 0
+caption: init (subnet-engine/engine-console/src/shell_jump/cmd/init.rs)
+card end
+card start
+target: src/shell_jump/cmd/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/shell_jump/cmd/mod.rs)
+card end
+card start
+target: src/shell_jump/cmd/query.run
+place: 1 1
+caption: query (subnet-engine/engine-console/src/shell_jump/cmd/query.rs)
+card end
+card start
+target: src/shell_jump/cmd/remove.run
+place: 2 1
+caption: remove (subnet-engine/engine-console/src/shell_jump/cmd/remove.rs)
+card end
+layout end

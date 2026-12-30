@@ -35,3 +35,153 @@ tests.run - converted from tests.rs
 variable_expansion.run - converted from variable_expansion.rs
 xfer_exec.run - converted from xfer_exec.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections
+caption: sections
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/auth_helpers.run
+place: 1 0
+caption: auth helpers (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/capabilities.run
+place: 2 0
+caption: capabilities (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/cli_args.run
+place: 3 0
+caption: cli args (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/cli
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_helpers.run
+place: 4 0
+caption: config helpers (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing.run
+place: 5 0
+caption: config parsing (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_paths.run
+place: 0 1
+caption: config paths (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/daemonize.run
+place: 1 1
+caption: daemonize (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/da
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/greeting.run
+place: 2 1
+caption: greeting (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/gre
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/hardening.run
+place: 3 1
+caption: hardening (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/ha
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/inetd.run
+place: 4 1
+caption: inetd (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/inetd.
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/legacy_messages.run
+place: 5 1
+caption: legacy messages (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/secti
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/log_format.run
+place: 0 2
+caption: log format (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/l
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access.run
+place: 1 2
+caption: module access (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_definition.run
+place: 2 2
+caption: module definition (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sec
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_parsing.run
+place: 3 2
+caption: module parsing (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/name_converter.run
+place: 4 2
+caption: name converter (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/privilege.run
+place: 5 2
+caption: privilege (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/pr
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/proxy_protocol.run
+place: 0 3
+caption: proxy protocol (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/sandbox_optout.run
+place: 1 3
+caption: sandbox optout (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/seccomp.run
+place: 2 3
+caption: seccomp (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/secc
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime.run
+place: 3 3
+caption: server runtime (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/session_process.run
+place: 4 3
+caption: session process (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/secti
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/session_runtime.run
+place: 5 3
+caption: session runtime (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/secti
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/signals.run
+place: 0 4
+caption: signals (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/sign
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/symlink_munge.run
+place: 1 4
+caption: symlink munge (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/tests.run
+place: 2 4
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/tests.
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/variable_expansion.run
+place: 3 4
+caption: variable expansion (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/se
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/xfer_exec.run
+place: 4 4
+caption: xfer exec (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/xf
+card end
+layout end

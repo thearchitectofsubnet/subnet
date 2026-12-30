@@ -18,3 +18,68 @@ mod.run - converted from mod.rs
 rate_limit.run - converted from rate_limit.rs
 subprocess.run - converted from subprocess.rs
 list end
+
+layout start
+name: map-src-git-forge-backend
+caption: backend
+card start
+target: src/git/forge/backend/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/backend
+card end
+card start
+target: src/git/forge/backend/bounded_output.run
+place: 1 0
+caption: bounded output (subnet-engine/engine-console/src/git/forge/backend/bounded_output.rs)
+card end
+card start
+target: src/git/forge/backend/capabilities.run
+place: 2 0
+caption: capabilities (subnet-engine/engine-console/src/git/forge/backend/capabilities.rs)
+card end
+card start
+target: src/git/forge/backend/cli_args.run
+place: 3 0
+caption: cli args (subnet-engine/engine-console/src/git/forge/backend/cli_args.rs)
+card end
+card start
+target: src/git/forge/backend/cli_runner.run
+place: 4 0
+caption: cli runner (subnet-engine/engine-console/src/git/forge/backend/cli_runner.rs)
+card end
+card start
+target: src/git/forge/backend/gh.run
+place: 5 0
+caption: gh (subnet-engine/engine-console/src/git/forge/backend/gh.rs)
+card end
+card start
+target: src/git/forge/backend/glab.run
+place: 0 1
+caption: glab (subnet-engine/engine-console/src/git/forge/backend/glab.rs)
+card end
+card start
+target: src/git/forge/backend/local_git.run
+place: 1 1
+caption: local git (subnet-engine/engine-console/src/git/forge/backend/local_git.rs)
+card end
+card start
+target: src/git/forge/backend/logged_command.run
+place: 2 1
+caption: logged command (subnet-engine/engine-console/src/git/forge/backend/logged_command.rs)
+card end
+card start
+target: src/git/forge/backend/mod.run
+place: 3 1
+caption: mod (subnet-engine/engine-console/src/git/forge/backend/mod.rs)
+card end
+card start
+target: src/git/forge/backend/rate_limit.run
+place: 4 1
+caption: rate limit (subnet-engine/engine-console/src/git/forge/backend/rate_limit.rs)
+card end
+card start
+target: src/git/forge/backend/subprocess.run
+place: 5 1
+caption: subprocess (subnet-engine/engine-console/src/git/forge/backend/subprocess.rs)
+card end
+layout end

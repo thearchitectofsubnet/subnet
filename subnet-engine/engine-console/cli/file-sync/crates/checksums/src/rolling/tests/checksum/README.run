@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 properties.run - converted from properties.rs
 simd.run - converted from simd.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src-rolling-tests-checksum
+caption: checksum
+card start
+target: cli/file-sync/crates/checksums/src/rolling/tests/checksum/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/tests/checksum/basic.run
+place: 1 0
+caption: basic (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/tests/check
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/tests/checksum/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/tests/checksu
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/tests/checksum/properties.run
+place: 3 0
+caption: properties (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/tests/
+card end
+card start
+target: cli/file-sync/crates/checksums/src/rolling/tests/checksum/simd.run
+place: 4 0
+caption: simd (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/rolling/tests/checks
+card end
+layout end

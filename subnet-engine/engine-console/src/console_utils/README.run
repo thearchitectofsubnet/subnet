@@ -29,3 +29,123 @@ split_read.run - converted from split_read.rs
 time.run - converted from time.rs
 utils.run - converted from utils.rs
 list end
+
+layout start
+name: map-src-console-utils
+caption: console_utils
+card start
+target: src/console_utils/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_utils
+card end
+card start
+target: src/console_utils/casing.run
+place: 1 0
+caption: casing (subnet-engine/engine-console/src/console_utils/casing.rs)
+card end
+card start
+target: src/console_utils/const_str.run
+place: 2 0
+caption: const str (subnet-engine/engine-console/src/console_utils/const_str.rs)
+card end
+card start
+target: src/console_utils/consts.run
+place: 3 0
+caption: consts (subnet-engine/engine-console/src/console_utils/consts.rs)
+card end
+card start
+target: src/console_utils/container.run
+place: 4 0
+caption: container (subnet-engine/engine-console/src/console_utils/container.rs)
+card end
+card start
+target: src/console_utils/deansi.run
+place: 5 0
+caption: deansi (subnet-engine/engine-console/src/console_utils/deansi.rs)
+card end
+card start
+target: src/console_utils/downcast.run
+place: 0 1
+caption: downcast (subnet-engine/engine-console/src/console_utils/downcast.rs)
+card end
+card start
+target: src/console_utils/emoji.run
+place: 1 1
+caption: emoji (subnet-engine/engine-console/src/console_utils/emoji.rs)
+card end
+card start
+target: src/console_utils/filesystem.run
+place: 2 1
+caption: filesystem (subnet-engine/engine-console/src/console_utils/filesystem.rs)
+card end
+card start
+target: src/console_utils/flatten_json.run
+place: 3 1
+caption: flatten json (subnet-engine/engine-console/src/console_utils/flatten_json.rs)
+card end
+card start
+target: src/console_utils/float.run
+place: 4 1
+caption: float (subnet-engine/engine-console/src/console_utils/float.rs)
+card end
+card start
+target: src/console_utils/fmt_handle.run
+place: 5 1
+caption: fmt handle (subnet-engine/engine-console/src/console_utils/fmt_handle.rs)
+card end
+card start
+target: src/console_utils/locale.run
+place: 0 2
+caption: locale (subnet-engine/engine-console/src/console_utils/locale.rs)
+card end
+card start
+target: src/console_utils/location.run
+place: 1 2
+caption: location (subnet-engine/engine-console/src/console_utils/location.rs)
+card end
+card start
+target: src/console_utils/module_path.run
+place: 2 2
+caption: module path (subnet-engine/engine-console/src/console_utils/module_path.rs)
+card end
+card start
+target: src/console_utils/multilife.run
+place: 3 2
+caption: multilife (subnet-engine/engine-console/src/console_utils/multilife.rs)
+card end
+card start
+target: src/console_utils/net.run
+place: 4 2
+caption: net (subnet-engine/engine-console/src/console_utils/net.rs)
+card end
+card start
+target: src/console_utils/quoting.run
+place: 5 2
+caption: quoting (subnet-engine/engine-console/src/console_utils/quoting.rs)
+card end
+card start
+target: src/console_utils/shared_cow.run
+place: 0 3
+caption: shared cow (subnet-engine/engine-console/src/console_utils/shared_cow.rs)
+card end
+card start
+target: src/console_utils/shell_cow.run
+place: 1 3
+caption: shell cow (subnet-engine/engine-console/src/console_utils/shell_cow.rs)
+card end
+card start
+target: src/console_utils/split_read.run
+place: 2 3
+caption: split read (subnet-engine/engine-console/src/console_utils/split_read.rs)
+card end
+card start
+target: src/console_utils/time.run
+place: 3 3
+caption: time (subnet-engine/engine-console/src/console_utils/time.rs)
+card end
+card start
+target: src/console_utils/utils.run
+place: 4 3
+caption: utils (subnet-engine/engine-console/src/console_utils/utils.rs)
+card end
+layout end

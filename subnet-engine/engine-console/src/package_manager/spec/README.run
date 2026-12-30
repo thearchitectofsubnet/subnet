@@ -24,3 +24,98 @@ spec-typos.run - converted from spec-typos.rs
 spec.run - converted from spec.rs
 version.run - converted from version.rs
 list end
+
+layout start
+name: map-src-package-manager-spec
+caption: spec
+card start
+target: src/package_manager/spec/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/spec
+card end
+card start
+target: src/package_manager/spec/console-file.run
+place: 1 0
+caption: console-file (subnet-engine/engine-console/src/package_manager/spec/console-file.rs)
+card end
+card start
+target: src/package_manager/spec/flags.run
+place: 2 0
+caption: flags (subnet-engine/engine-console/src/package_manager/spec/flags.rs)
+card end
+card start
+target: src/package_manager/spec/plan-actions.run
+place: 3 0
+caption: plan-actions (subnet-engine/engine-console/src/package_manager/spec/plan-actions.rs)
+card end
+card start
+target: src/package_manager/spec/plan-conflicts.run
+place: 4 0
+caption: plan-conflicts (subnet-engine/engine-console/src/package_manager/spec/plan-conflicts.rs)
+card end
+card start
+target: src/package_manager/spec/plan-derive.run
+place: 5 0
+caption: plan-derive (subnet-engine/engine-console/src/package_manager/spec/plan-derive.rs)
+card end
+card start
+target: src/package_manager/spec/plan-hash.run
+place: 0 1
+caption: plan-hash (subnet-engine/engine-console/src/package_manager/spec/plan-hash.rs)
+card end
+card start
+target: src/package_manager/spec/plan-lower.run
+place: 1 1
+caption: plan-lower (subnet-engine/engine-console/src/package_manager/spec/plan-lower.rs)
+card end
+card start
+target: src/package_manager/spec/plan.run
+place: 2 1
+caption: plan (subnet-engine/engine-console/src/package_manager/spec/plan.rs)
+card end
+card start
+target: src/package_manager/spec/resolve.run
+place: 3 1
+caption: resolve (subnet-engine/engine-console/src/package_manager/spec/resolve.rs)
+card end
+card start
+target: src/package_manager/spec/run-file.run
+place: 4 1
+caption: run-file (subnet-engine/engine-console/src/package_manager/spec/run-file.rs)
+card end
+card start
+target: src/package_manager/spec/spec-build-steps.run
+place: 5 1
+caption: spec-build-steps (subnet-engine/engine-console/src/package_manager/spec/spec-build-steps.r
+card end
+card start
+target: src/package_manager/spec/spec-fields.run
+place: 0 2
+caption: spec-fields (subnet-engine/engine-console/src/package_manager/spec/spec-fields.rs)
+card end
+card start
+target: src/package_manager/spec/spec-read.run
+place: 1 2
+caption: spec-read (subnet-engine/engine-console/src/package_manager/spec/spec-read.rs)
+card end
+card start
+target: src/package_manager/spec/spec-source.run
+place: 2 2
+caption: spec-source (subnet-engine/engine-console/src/package_manager/spec/spec-source.rs)
+card end
+card start
+target: src/package_manager/spec/spec-typos.run
+place: 3 2
+caption: spec-typos (subnet-engine/engine-console/src/package_manager/spec/spec-typos.rs)
+card end
+card start
+target: src/package_manager/spec/spec.run
+place: 4 2
+caption: spec (subnet-engine/engine-console/src/package_manager/spec/spec.rs)
+card end
+card start
+target: src/package_manager/spec/version.run
+place: 5 2
+caption: version (subnet-engine/engine-console/src/package_manager/spec/version.rs)
+card end
+layout end

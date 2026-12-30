@@ -11,3 +11,33 @@ metadata.run - converted from metadata.rs
 mod.run - converted from mod.rs
 xflags.run - converted from xflags.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-flist-write
+caption: write
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/encoding.run
+place: 1 0
+caption: encoding (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/encod
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/metadata.run
+place: 2 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/metad
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/flist/write/xflags.run
+place: 4 0
+caption: xflags (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/flist/write/xflags.
+card end
+layout end

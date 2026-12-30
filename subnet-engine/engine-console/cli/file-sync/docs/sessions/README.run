@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/sessions
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+2026-05-18-mass-merge-retro.run - 2026-05-18-mass-merge-retro (subnet-engine/engine-console/cli/file-sync/docs/sessions/2026
+list end
+layout start
+name: map-cli-file-sync-docs-sessions
+caption: sessions
+card start
+target: cli/file-sync/docs/sessions/2026-05-18-mass-merge-retro.run
+place: 0 0
+caption: 2026-05-18-mass-merge-retro (subnet-engine/engine-console/cli/file-sync/docs/sessions/2026
+card end
+layout end

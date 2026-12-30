@@ -15,3 +15,53 @@ mod.run - converted from mod.rs
 mode.run - converted from mode.rs
 text_input.run - converted from text_input.rs
 list end
+
+layout start
+name: map-src-code-review-input
+caption: input
+card start
+target: src/code_review/input/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/input
+card end
+card start
+target: src/code_review/input/action.run
+place: 1 0
+caption: action (subnet-engine/engine-console/src/code_review/input/action.rs)
+card end
+card start
+target: src/code_review/input/handler.run
+place: 2 0
+caption: handler (subnet-engine/engine-console/src/code_review/input/handler.rs)
+card end
+card start
+target: src/code_review/input/keybindings.run
+place: 3 0
+caption: keybindings (subnet-engine/engine-console/src/code_review/input/keybindings.rs)
+card end
+card start
+target: src/code_review/input/keymap.run
+place: 4 0
+caption: keymap (subnet-engine/engine-console/src/code_review/input/keymap.rs)
+card end
+card start
+target: src/code_review/input/keyspec.run
+place: 5 0
+caption: keyspec (subnet-engine/engine-console/src/code_review/input/keyspec.rs)
+card end
+card start
+target: src/code_review/input/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/code_review/input/mod.rs)
+card end
+card start
+target: src/code_review/input/mode.run
+place: 1 1
+caption: mode (subnet-engine/engine-console/src/code_review/input/mode.rs)
+card end
+card start
+target: src/code_review/input/text_input.run
+place: 2 1
+caption: text input (subnet-engine/engine-console/src/code_review/input/text_input.rs)
+card end
+layout end

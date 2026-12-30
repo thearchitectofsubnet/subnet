@@ -9,3 +9,23 @@ list start
 lib.run - module root (re-exports process)
 process.run - implementation
 list end
+
+layout start
+name: map-src-console-process
+caption: console_process
+card start
+target: src/console_process/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/src/console_process/README.run)
+card end
+card start
+target: src/console_process/lib.run
+place: 1 0
+caption: lib (subnet-engine/engine-console/src/console_process/lib.rs)
+card end
+card start
+target: src/console_process/process.run
+place: 2 0
+caption: process (subnet-engine/engine-console/src/console_process/process.rs)
+card end
+layout end

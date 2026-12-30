@@ -13,3 +13,43 @@ help_state.run - converted from help_state.rs
 help_verbs.run - converted from help_verbs.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-file-tree-help
+caption: help
+card start
+target: src/file_tree/help/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/help
+card end
+card start
+target: src/file_tree/help/help_content.run
+place: 1 0
+caption: help content (subnet-engine/engine-console/src/file_tree/help/help_content.rs)
+card end
+card start
+target: src/file_tree/help/help_features.run
+place: 2 0
+caption: help features (subnet-engine/engine-console/src/file_tree/help/help_features.rs)
+card end
+card start
+target: src/file_tree/help/help_search_modes.run
+place: 3 0
+caption: help search modes (subnet-engine/engine-console/src/file_tree/help/help_search_modes.rs)
+card end
+card start
+target: src/file_tree/help/help_state.run
+place: 4 0
+caption: help state (subnet-engine/engine-console/src/file_tree/help/help_state.rs)
+card end
+card start
+target: src/file_tree/help/help_verbs.run
+place: 5 0
+caption: help verbs (subnet-engine/engine-console/src/file_tree/help/help_verbs.rs)
+card end
+card start
+target: src/file_tree/help/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/file_tree/help/mod.rs)
+card end
+layout end

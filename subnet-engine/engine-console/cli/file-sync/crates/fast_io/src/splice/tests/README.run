@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 non_linux.run - converted from non_linux.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-splice-tests
+caption: tests
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/non_linux.run
+place: 2 0
+caption: non linux (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/tests/non_
+card end
+layout end

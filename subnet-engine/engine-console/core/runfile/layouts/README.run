@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/layouts
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+layout-settings.run - master-view-settings
+list end
+layout start
+name: map-core-runfile-layouts
+caption: layouts
+card start
+target: core/runfile/layouts/layout-settings.run
+place: 0 0
+caption: master-view-settings
+card end
+layout end

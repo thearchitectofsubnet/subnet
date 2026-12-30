@@ -18,3 +18,68 @@ signature.run - converted from signature.rs
 symbols.run - converted from symbols.rs
 workspace.run - converted from workspace.rs
 list end
+
+layout start
+name: map-src-console-lsp
+caption: console_lsp
+card start
+target: src/console_lsp/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_lsp
+card end
+card start
+target: src/console_lsp/ast.run
+place: 1 0
+caption: ast (subnet-engine/engine-console/src/console_lsp/ast.rs)
+card end
+card start
+target: src/console_lsp/completion.run
+place: 2 0
+caption: completion (subnet-engine/engine-console/src/console_lsp/completion.rs)
+card end
+card start
+target: src/console_lsp/diagnostics.run
+place: 3 0
+caption: diagnostics (subnet-engine/engine-console/src/console_lsp/diagnostics.rs)
+card end
+card start
+target: src/console_lsp/goto.run
+place: 4 0
+caption: goto (subnet-engine/engine-console/src/console_lsp/goto.rs)
+card end
+card start
+target: src/console_lsp/hints.run
+place: 5 0
+caption: hints (subnet-engine/engine-console/src/console_lsp/hints.rs)
+card end
+card start
+target: src/console_lsp/hover.run
+place: 0 1
+caption: hover (subnet-engine/engine-console/src/console_lsp/hover.rs)
+card end
+card start
+target: src/console_lsp/notification.run
+place: 1 1
+caption: notification (subnet-engine/engine-console/src/console_lsp/notification.rs)
+card end
+card start
+target: src/console_lsp/semantic_tokens.run
+place: 2 1
+caption: semantic tokens (subnet-engine/engine-console/src/console_lsp/semantic_tokens.rs)
+card end
+card start
+target: src/console_lsp/signature.run
+place: 3 1
+caption: signature (subnet-engine/engine-console/src/console_lsp/signature.rs)
+card end
+card start
+target: src/console_lsp/symbols.run
+place: 4 1
+caption: symbols (subnet-engine/engine-console/src/console_lsp/symbols.rs)
+card end
+card start
+target: src/console_lsp/workspace.run
+place: 5 1
+caption: workspace (subnet-engine/engine-console/src/console_lsp/workspace.rs)
+card end
+layout end

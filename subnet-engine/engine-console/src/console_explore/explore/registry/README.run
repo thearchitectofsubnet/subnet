@@ -9,3 +9,23 @@ list start
 command.run - converted from command.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-registry
+caption: registry
+card start
+target: src/console_explore/explore/registry/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/regis
+card end
+card start
+target: src/console_explore/explore/registry/command.run
+place: 1 0
+caption: command (subnet-engine/engine-console/src/console_explore/explore/registry/command.rs)
+card end
+card start
+target: src/console_explore/explore/registry/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/registry/mod.rs)
+card end
+layout end

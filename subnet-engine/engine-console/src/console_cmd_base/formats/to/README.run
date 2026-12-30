@@ -9,3 +9,23 @@ list start
 delimited.run - converted from delimited.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-cmd-base-formats-to
+caption: to
+card start
+target: src/console_cmd_base/formats/to/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_base/formats/to
+card end
+card start
+target: src/console_cmd_base/formats/to/delimited.run
+place: 1 0
+caption: delimited (subnet-engine/engine-console/src/console_cmd_base/formats/to/delimited.rs)
+card end
+card start
+target: src/console_cmd_base/formats/to/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_base/formats/to/mod.rs)
+card end
+layout end

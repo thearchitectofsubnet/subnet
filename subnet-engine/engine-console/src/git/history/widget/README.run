@@ -15,3 +15,53 @@ ref_list.run - converted from ref_list.rs
 tag_detail.run - converted from tag_detail.rs
 uncommitted.run - converted from uncommitted.rs
 list end
+
+layout start
+name: map-src-git-history-widget
+caption: widget
+card start
+target: src/git/history/widget/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/history/widget
+card end
+card start
+target: src/git/history/widget/branch_detail.run
+place: 1 0
+caption: branch detail (subnet-engine/engine-console/src/git/history/widget/branch_detail.rs)
+card end
+card start
+target: src/git/history/widget/commit_detail.run
+place: 2 0
+caption: commit detail (subnet-engine/engine-console/src/git/history/widget/commit_detail.rs)
+card end
+card start
+target: src/git/history/widget/commit_list.run
+place: 3 0
+caption: commit list (subnet-engine/engine-console/src/git/history/widget/commit_list.rs)
+card end
+card start
+target: src/git/history/widget/commit_user_command.run
+place: 4 0
+caption: commit user command (subnet-engine/engine-console/src/git/history/widget/commit_user_comma
+card end
+card start
+target: src/git/history/widget/file_tree.run
+place: 5 0
+caption: file tree (subnet-engine/engine-console/src/git/history/widget/file_tree.rs)
+card end
+card start
+target: src/git/history/widget/ref_list.run
+place: 0 1
+caption: ref list (subnet-engine/engine-console/src/git/history/widget/ref_list.rs)
+card end
+card start
+target: src/git/history/widget/tag_detail.run
+place: 1 1
+caption: tag detail (subnet-engine/engine-console/src/git/history/widget/tag_detail.rs)
+card end
+card start
+target: src/git/history/widget/uncommitted.run
+place: 2 1
+caption: uncommitted (subnet-engine/engine-console/src/git/history/widget/uncommitted.rs)
+card end
+layout end

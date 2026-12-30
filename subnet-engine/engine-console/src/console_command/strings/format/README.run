@@ -12,3 +12,38 @@ filesize.run - converted from filesize.rs
 format_.run - converted from format_.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-command-strings-format
+caption: format
+card start
+target: src/console_command/strings/format/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/forma
+card end
+card start
+target: src/console_command/strings/format/date.run
+place: 1 0
+caption: date (subnet-engine/engine-console/src/console_command/strings/format/date.rs)
+card end
+card start
+target: src/console_command/strings/format/duration.run
+place: 2 0
+caption: duration (subnet-engine/engine-console/src/console_command/strings/format/duration.rs)
+card end
+card start
+target: src/console_command/strings/format/filesize.run
+place: 3 0
+caption: filesize (subnet-engine/engine-console/src/console_command/strings/format/filesize.rs)
+card end
+card start
+target: src/console_command/strings/format/format_.run
+place: 4 0
+caption: format (subnet-engine/engine-console/src/console_command/strings/format/format_.rs)
+card end
+card start
+target: src/console_command/strings/format/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_command/strings/format/mod.rs)
+card end
+layout end

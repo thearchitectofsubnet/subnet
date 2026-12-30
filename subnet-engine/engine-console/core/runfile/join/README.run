@@ -8,3 +8,18 @@ paragraph end
 list start
 rust-exports.run - converted from rust-exports.rs
 list end
+
+layout start
+name: map-core-runfile-join
+caption: join
+card start
+target: core/runfile/join/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/join
+card end
+card start
+target: core/runfile/join/rust-exports.run
+place: 1 0
+caption: rust-exports (subnet-engine/engine-console/core/runfile/join/rust-exports.rs)
+card end
+layout end

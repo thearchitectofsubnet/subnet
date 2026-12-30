@@ -29,3 +29,123 @@ segment_reclaim.run - converted from segment_reclaim.rs
 wire_attrs.run - converted from wire_attrs.rs
 xfer_error.run - converted from xfer_error.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-receiver-tests-file-list
+caption: file_list
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/crtime_wire.run
+place: 1 0
+caption: crtime wire (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/dedup.run
+place: 2 0
+caption: dedup (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/file_
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/delete_backup.run
+place: 3 0
+caption: delete backup (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/delete_timing.run
+place: 4 0
+caption: delete timing (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tes
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/filter_chain.run
+place: 5 0
+caption: filter chain (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/test
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/filter_recheck.run
+place: 0 1
+caption: filter recheck (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/te
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/flist_size.run
+place: 1 1
+caption: flist size (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/iconv_wire_order.run
+place: 2 1
+caption: iconv wire order (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/id_lists.run
+place: 3 1
+caption: id lists (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/fi
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/implied_recheck.run
+place: 4 1
+caption: implied recheck (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/t
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/incremental_directories.run
+place: 5 1
+caption: incremental directories (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/re
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/missing_args_sentinel.run
+place: 0 2
+caption: missing args sentinel (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/rece
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/mod.run
+place: 1 2
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/file_li
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/ndx_convert.run
+place: 2 2
+caption: ndx convert (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/parent_check.run
+place: 3 2
+caption: parent check (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/test
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/proto_io_error.run
+place: 4 2
+caption: proto io error (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/te
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/receive_counters.run
+place: 5 2
+caption: receive counters (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/segment_delete.run
+place: 0 3
+caption: segment delete (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/te
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/segment_parent.run
+place: 1 3
+caption: segment parent (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/te
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/segment_reclaim.run
+place: 2 3
+caption: segment reclaim (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/t
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/wire_attrs.run
+place: 3 3
+caption: wire attrs (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/tests/file_list/xfer_error.run
+place: 4 3
+caption: xfer error (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tests/
+card end
+layout end

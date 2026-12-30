@@ -17,3 +17,63 @@ lib.run - converted from lib.rs
 parallel.run - converted from parallel.rs
 pipelined_gen.run - converted from pipelined_gen.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-signature-src
+caption: src
+card start
+target: cli/file-sync/crates/signature/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/signature/sr
+card end
+card start
+target: cli/file-sync/crates/signature/src/algorithm.run
+place: 1 0
+caption: algorithm (subnet-engine/engine-console/cli/file-sync/crates/signature/src/algorithm.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/async_gen.run
+place: 2 0
+caption: async gen (subnet-engine/engine-console/cli/file-sync/crates/signature/src/async_gen.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/block.run
+place: 3 0
+caption: block (subnet-engine/engine-console/cli/file-sync/crates/signature/src/block.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/block_size.run
+place: 4 0
+caption: block size (subnet-engine/engine-console/cli/file-sync/crates/signature/src/block_size.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/file.run
+place: 5 0
+caption: file (subnet-engine/engine-console/cli/file-sync/crates/signature/src/file.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/generation.run
+place: 0 1
+caption: generation (subnet-engine/engine-console/cli/file-sync/crates/signature/src/generation.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/layout.run
+place: 1 1
+caption: layout (subnet-engine/engine-console/cli/file-sync/crates/signature/src/layout.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/lib.run
+place: 2 1
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/signature/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/parallel.run
+place: 3 1
+caption: parallel (subnet-engine/engine-console/cli/file-sync/crates/signature/src/parallel.rs)
+card end
+card start
+target: cli/file-sync/crates/signature/src/pipelined_gen.run
+place: 4 1
+caption: pipelined gen (subnet-engine/engine-console/cli/file-sync/crates/signature/src/pipelined_g
+card end
+layout end

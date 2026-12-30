@@ -8,3 +8,18 @@ paragraph end
 list start
 parallel_delta_timing.run - converted from parallel_delta_timing.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-matching-examples
+caption: examples
+card start
+target: cli/file-sync/crates/matching/examples/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/exa
+card end
+card start
+target: cli/file-sync/crates/matching/examples/parallel_delta_timing.run
+place: 1 0
+caption: parallel delta timing (subnet-engine/engine-console/cli/file-sync/crates/matching/examples
+card end
+layout end

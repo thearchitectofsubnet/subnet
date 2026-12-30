@@ -8,3 +8,18 @@ paragraph end
 list start
 grid.run - converted from grid.rs
 list end
+
+layout start
+name: map-src-console-term-grid
+caption: console_term_grid
+card start
+target: src/console_term_grid/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_term_grid
+card end
+card start
+target: src/console_term_grid/grid.run
+place: 1 0
+caption: grid (subnet-engine/engine-console/src/console_term_grid/grid.rs)
+card end
+layout end

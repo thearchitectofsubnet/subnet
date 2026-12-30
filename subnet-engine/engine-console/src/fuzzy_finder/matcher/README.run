@@ -11,3 +11,33 @@ lazy.run - converted from lazy.rs
 matched_item.run - converted from matched_item.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder-matcher
+caption: matcher
+card start
+target: src/fuzzy_finder/matcher/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder/matcher
+card end
+card start
+target: src/fuzzy_finder/matcher/injector.run
+place: 1 0
+caption: injector (subnet-engine/engine-console/src/fuzzy_finder/matcher/injector.rs)
+card end
+card start
+target: src/fuzzy_finder/matcher/lazy.run
+place: 2 0
+caption: lazy (subnet-engine/engine-console/src/fuzzy_finder/matcher/lazy.rs)
+card end
+card start
+target: src/fuzzy_finder/matcher/matched_item.run
+place: 3 0
+caption: matched item (subnet-engine/engine-console/src/fuzzy_finder/matcher/matched_item.rs)
+card end
+card start
+target: src/fuzzy_finder/matcher/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/fuzzy_finder/matcher/mod.rs)
+card end
+layout end

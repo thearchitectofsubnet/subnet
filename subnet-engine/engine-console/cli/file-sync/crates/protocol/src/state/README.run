@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 phases.run - converted from phases.rs
 typestate.run - converted from typestate.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-state
+caption: state
+card start
+target: cli/file-sync/crates/protocol/src/state/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/state/dynamic.run
+place: 1 0
+caption: dynamic (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/state/dynamic.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/state/error.run
+place: 2 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/state/error.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/state/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/state/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/state/phases.run
+place: 4 0
+caption: phases (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/state/phases.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/state/typestate.run
+place: 5 0
+caption: typestate (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/state/typestate.
+card end
+layout end

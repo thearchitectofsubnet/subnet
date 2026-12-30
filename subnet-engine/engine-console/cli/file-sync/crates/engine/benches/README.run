@@ -23,3 +23,93 @@ parallel_checksum.run - converted from parallel_checksum.rs
 per_op_thresholds.run - converted from per_op_thresholds.rs
 sp_vs_mp_workqueue.run - converted from sp_vs_mp_workqueue.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-benches
+caption: benches
+card start
+target: cli/file-sync/crates/engine/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/bench
+card end
+card start
+target: cli/file-sync/crates/engine/benches/adaptive_bufferpool.run
+place: 1 0
+caption: adaptive bufferpool (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/adap
+card end
+card start
+target: cli/file-sync/crates/engine/benches/buffer_pool_benchmark.run
+place: 2 0
+caption: buffer pool benchmark (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/bu
+card end
+card start
+target: cli/file-sync/crates/engine/benches/buffer_pool_contention.run
+place: 3 0
+caption: buffer pool contention (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/b
+card end
+card start
+target: cli/file-sync/crates/engine/benches/delete_emitter_unlink.run
+place: 4 0
+caption: delete emitter unlink (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/de
+card end
+card start
+target: cli/file-sync/crates/engine/benches/delete_end_to_end.run
+place: 5 0
+caption: delete end to end (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/delete
+card end
+card start
+target: cli/file-sync/crates/engine/benches/delete_plan_compute.run
+place: 0 1
+caption: delete plan compute (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/dele
+card end
+card start
+target: cli/file-sync/crates/engine/benches/delete_plan_map_contention.run
+place: 1 1
+caption: delete plan map contention (subnet-engine/engine-console/cli/file-sync/crates/engine/bench
+card end
+card start
+target: cli/file-sync/crates/engine/benches/delta_transfer_benchmark.run
+place: 2 1
+caption: delta transfer benchmark (subnet-engine/engine-console/cli/file-sync/crates/engine/benches
+card end
+card start
+target: cli/file-sync/crates/engine/benches/dmb_a_dashmap_delete_bench.run
+place: 3 1
+caption: dmb a dashmap delete bench (subnet-engine/engine-console/cli/file-sync/crates/engine/bench
+card end
+card start
+target: cli/file-sync/crates/engine/benches/drain_parallel_alternatives.run
+place: 4 1
+caption: drain parallel alternatives (subnet-engine/engine-console/cli/file-sync/crates/engine/benc
+card end
+card start
+target: cli/file-sync/crates/engine/benches/drain_parallel_benchmark.run
+place: 5 1
+caption: drain parallel benchmark (subnet-engine/engine-console/cli/file-sync/crates/engine/benches
+card end
+card start
+target: cli/file-sync/crates/engine/benches/local_copy_bench.run
+place: 0 2
+caption: local copy bench (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/local_c
+card end
+card start
+target: cli/file-sync/crates/engine/benches/optimizations_benchmark.run
+place: 1 2
+caption: optimizations benchmark (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/
+card end
+card start
+target: cli/file-sync/crates/engine/benches/parallel_checksum.run
+place: 2 2
+caption: parallel checksum (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/parall
+card end
+card start
+target: cli/file-sync/crates/engine/benches/per_op_thresholds.run
+place: 3 2
+caption: per op thresholds (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/per_op
+card end
+card start
+target: cli/file-sync/crates/engine/benches/sp_vs_mp_workqueue.run
+place: 4 2
+caption: sp vs mp workqueue (subnet-engine/engine-console/cli/file-sync/crates/engine/benches/sp_vs
+card end
+layout end

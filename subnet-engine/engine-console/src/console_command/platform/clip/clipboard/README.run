@@ -13,3 +13,43 @@ linux.run - converted from linux.rs
 mod.run - converted from mod.rs
 provider.run - converted from provider.rs
 list end
+
+layout start
+name: map-src-console-command-platform-clip-clipboard
+caption: clipboard
+card start
+target: src/console_command/platform/clip/clipboard/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/platform/clip
+card end
+card start
+target: src/console_command/platform/clip/clipboard/arboard_provider.run
+place: 1 0
+caption: arboard provider (subnet-engine/engine-console/src/console_command/platform/clip/clipboard
+card end
+card start
+target: src/console_command/platform/clip/clipboard/dummy.run
+place: 2 0
+caption: dummy (subnet-engine/engine-console/src/console_command/platform/clip/clipboard/dummy.rs)
+card end
+card start
+target: src/console_command/platform/clip/clipboard/error_mapper.run
+place: 3 0
+caption: error mapper (subnet-engine/engine-console/src/console_command/platform/clip/clipboard/err
+card end
+card start
+target: src/console_command/platform/clip/clipboard/linux.run
+place: 4 0
+caption: linux (subnet-engine/engine-console/src/console_command/platform/clip/clipboard/linux.rs)
+card end
+card start
+target: src/console_command/platform/clip/clipboard/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_command/platform/clip/clipboard/mod.rs)
+card end
+card start
+target: src/console_command/platform/clip/clipboard/provider.run
+place: 0 1
+caption: provider (subnet-engine/engine-console/src/console_command/platform/clip/clipboard/provide
+card end
+layout end

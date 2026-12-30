@@ -1,0 +1,55 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/plans
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+2026-02-28-incremental-recursion-design.run - 2026-02-28-incremental-recursion-design (subnet-engine/engine-console/cli/file-sync/docs/p
+2026-03-07-serverconfig-decomposition.run - 2026-03-07-serverconfig-decomposition (subnet-engine/engine-console/cli/file-sync/docs/pla
+2026-03-16-tiered-write-strategy-design.run - 2026-03-16-tiered-write-strategy-design (subnet-engine/engine-console/cli/file-sync/docs/p
+2026-03-28-parallel-chunks-design.run - 2026-03-28-parallel-chunks-design (subnet-engine/engine-console/cli/file-sync/docs/plans/2
+2026-03-29-inc-recurse-architecture-design.run - 2026-03-29-inc-recurse-architecture-design (subnet-engine/engine-console/cli/file-sync/doc
+2026-03-29-interop-known-failures.run - 2026-03-29-interop-known-failures (subnet-engine/engine-console/cli/file-sync/docs/plans/2
+2026-03-29-windows-daemon-design.run - 2026-03-29-windows-daemon-design (subnet-engine/engine-console/cli/file-sync/docs/plans/20
+list end
+layout start
+name: map-cli-file-sync-docs-plans
+caption: plans
+card start
+target: cli/file-sync/docs/plans/2026-02-28-incremental-recursion-design.run
+place: 0 0
+caption: 2026-02-28-incremental-recursion-design (subnet-engine/engine-console/cli/file-sync/docs/p
+card end
+card start
+target: cli/file-sync/docs/plans/2026-03-07-serverconfig-decomposition.run
+place: 1 0
+caption: 2026-03-07-serverconfig-decomposition (subnet-engine/engine-console/cli/file-sync/docs/pla
+card end
+card start
+target: cli/file-sync/docs/plans/2026-03-16-tiered-write-strategy-design.run
+place: 2 0
+caption: 2026-03-16-tiered-write-strategy-design (subnet-engine/engine-console/cli/file-sync/docs/p
+card end
+card start
+target: cli/file-sync/docs/plans/2026-03-28-parallel-chunks-design.run
+place: 3 0
+caption: 2026-03-28-parallel-chunks-design (subnet-engine/engine-console/cli/file-sync/docs/plans/2
+card end
+card start
+target: cli/file-sync/docs/plans/2026-03-29-inc-recurse-architecture-design.run
+place: 4 0
+caption: 2026-03-29-inc-recurse-architecture-design (subnet-engine/engine-console/cli/file-sync/doc
+card end
+card start
+target: cli/file-sync/docs/plans/2026-03-29-interop-known-failures.run
+place: 5 0
+caption: 2026-03-29-interop-known-failures (subnet-engine/engine-console/cli/file-sync/docs/plans/2
+card end
+card start
+target: cli/file-sync/docs/plans/2026-03-29-windows-daemon-design.run
+place: 0 1
+caption: 2026-03-29-windows-daemon-design (subnet-engine/engine-console/cli/file-sync/docs/plans/20
+card end
+layout end

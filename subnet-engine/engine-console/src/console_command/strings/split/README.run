@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 row.run - converted from row.rs
 words.run - converted from words.rs
 list end
+
+layout start
+name: map-src-console-command-strings-split
+caption: split
+card start
+target: src/console_command/strings/split/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/split
+card end
+card start
+target: src/console_command/strings/split/chars.run
+place: 1 0
+caption: chars (subnet-engine/engine-console/src/console_command/strings/split/chars.rs)
+card end
+card start
+target: src/console_command/strings/split/column.run
+place: 2 0
+caption: column (subnet-engine/engine-console/src/console_command/strings/split/column.rs)
+card end
+card start
+target: src/console_command/strings/split/command.run
+place: 3 0
+caption: command (subnet-engine/engine-console/src/console_command/strings/split/command.rs)
+card end
+card start
+target: src/console_command/strings/split/list.run
+place: 4 0
+caption: list (subnet-engine/engine-console/src/console_command/strings/split/list.rs)
+card end
+card start
+target: src/console_command/strings/split/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_command/strings/split/mod.rs)
+card end
+card start
+target: src/console_command/strings/split/row.run
+place: 0 1
+caption: row (subnet-engine/engine-console/src/console_command/strings/split/row.rs)
+card end
+card start
+target: src/console_command/strings/split/words.run
+place: 1 1
+caption: words (subnet-engine/engine-console/src/console_command/strings/split/words.rs)
+card end
+layout end

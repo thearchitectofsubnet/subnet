@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 str_.run - converted from str_.rs
 upcase.run - converted from upcase.rs
 list end
+
+layout start
+name: map-src-console-command-strings-str-case
+caption: case
+card start
+target: src/console_command/strings/str_/case/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/str_/
+card end
+card start
+target: src/console_command/strings/str_/case/capitalize.run
+place: 1 0
+caption: capitalize (subnet-engine/engine-console/src/console_command/strings/str_/case/capitalize.
+card end
+card start
+target: src/console_command/strings/str_/case/downcase.run
+place: 2 0
+caption: downcase (subnet-engine/engine-console/src/console_command/strings/str_/case/downcase.rs)
+card end
+card start
+target: src/console_command/strings/str_/case/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/strings/str_/case/mod.rs)
+card end
+card start
+target: src/console_command/strings/str_/case/str_.run
+place: 4 0
+caption: str (subnet-engine/engine-console/src/console_command/strings/str_/case/str_.rs)
+card end
+card start
+target: src/console_command/strings/str_/case/upcase.run
+place: 5 0
+caption: upcase (subnet-engine/engine-console/src/console_command/strings/str_/case/upcase.rs)
+card end
+layout end

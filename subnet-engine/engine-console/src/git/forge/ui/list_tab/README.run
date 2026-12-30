@@ -18,3 +18,68 @@ releases.run - converted from releases.rs
 runners.run - converted from runners.rs
 todos.run - converted from todos.rs
 list end
+
+layout start
+name: map-src-git-forge-ui-list-tab
+caption: list_tab
+card start
+target: src/git/forge/ui/list_tab/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/ui/list_tab
+card end
+card start
+target: src/git/forge/ui/list_tab/branches.run
+place: 1 0
+caption: branches (subnet-engine/engine-console/src/git/forge/ui/list_tab/branches.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/environments.run
+place: 2 0
+caption: environments (subnet-engine/engine-console/src/git/forge/ui/list_tab/environments.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/issues.run
+place: 3 0
+caption: issues (subnet-engine/engine-console/src/git/forge/ui/list_tab/issues.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/jobs.run
+place: 4 0
+caption: jobs (subnet-engine/engine-console/src/git/forge/ui/list_tab/jobs.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/milestones.run
+place: 5 0
+caption: milestones (subnet-engine/engine-console/src/git/forge/ui/list_tab/milestones.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/git/forge/ui/list_tab/mod.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/mrs.run
+place: 1 1
+caption: mrs (subnet-engine/engine-console/src/git/forge/ui/list_tab/mrs.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/pipelines.run
+place: 2 1
+caption: pipelines (subnet-engine/engine-console/src/git/forge/ui/list_tab/pipelines.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/releases.run
+place: 3 1
+caption: releases (subnet-engine/engine-console/src/git/forge/ui/list_tab/releases.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/runners.run
+place: 4 1
+caption: runners (subnet-engine/engine-console/src/git/forge/ui/list_tab/runners.rs)
+card end
+card start
+target: src/git/forge/ui/list_tab/todos.run
+place: 5 1
+caption: todos (subnet-engine/engine-console/src/git/forge/ui/list_tab/todos.rs)
+card end
+layout end

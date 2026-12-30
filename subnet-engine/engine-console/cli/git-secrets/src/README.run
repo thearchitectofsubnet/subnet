@@ -32,3 +32,138 @@ sync.run - converted from sync.rs
 tee.run - converted from tee.rs
 verify.run - converted from verify.rs
 list end
+
+layout start
+name: map-cli-git-secrets-src
+caption: src
+card start
+target: cli/git-secrets/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/src
+card end
+card start
+target: cli/git-secrets/src/cat.run
+place: 1 0
+caption: cat (subnet-engine/engine-console/cli/git-secrets/src/cat.rs)
+card end
+card start
+target: cli/git-secrets/src/clean.run
+place: 2 0
+caption: clean (subnet-engine/engine-console/cli/git-secrets/src/clean.rs)
+card end
+card start
+target: cli/git-secrets/src/cli.run
+place: 3 0
+caption: cli (subnet-engine/engine-console/cli/git-secrets/src/cli.rs)
+card end
+card start
+target: cli/git-secrets/src/dec.run
+place: 4 0
+caption: dec (subnet-engine/engine-console/cli/git-secrets/src/dec.rs)
+card end
+card start
+target: cli/git-secrets/src/diff.run
+place: 5 0
+caption: diff (subnet-engine/engine-console/cli/git-secrets/src/diff.rs)
+card end
+card start
+target: cli/git-secrets/src/edit.run
+place: 0 1
+caption: edit (subnet-engine/engine-console/cli/git-secrets/src/edit.rs)
+card end
+card start
+target: cli/git-secrets/src/enc.run
+place: 1 1
+caption: enc (subnet-engine/engine-console/cli/git-secrets/src/enc.rs)
+card end
+card start
+target: cli/git-secrets/src/env.run
+place: 2 1
+caption: env (subnet-engine/engine-console/cli/git-secrets/src/env.rs)
+card end
+card start
+target: cli/git-secrets/src/identity.run
+place: 3 1
+caption: identity (subnet-engine/engine-console/cli/git-secrets/src/identity.rs)
+card end
+card start
+target: cli/git-secrets/src/lib.run
+place: 4 1
+caption: lib (subnet-engine/engine-console/cli/git-secrets/src/lib.rs)
+card end
+card start
+target: cli/git-secrets/src/metadata.run
+place: 5 1
+caption: metadata (subnet-engine/engine-console/cli/git-secrets/src/metadata.rs)
+card end
+card start
+target: cli/git-secrets/src/operation.run
+place: 0 2
+caption: operation (subnet-engine/engine-console/cli/git-secrets/src/operation.rs)
+card end
+card start
+target: cli/git-secrets/src/prefix.run
+place: 1 2
+caption: prefix (subnet-engine/engine-console/cli/git-secrets/src/prefix.rs)
+card end
+card start
+target: cli/git-secrets/src/preview.run
+place: 2 2
+caption: preview (subnet-engine/engine-console/cli/git-secrets/src/preview.rs)
+card end
+card start
+target: cli/git-secrets/src/project.run
+place: 3 2
+caption: project (subnet-engine/engine-console/cli/git-secrets/src/project.rs)
+card end
+card start
+target: cli/git-secrets/src/pull.run
+place: 4 2
+caption: pull (subnet-engine/engine-console/cli/git-secrets/src/pull.rs)
+card end
+card start
+target: cli/git-secrets/src/push.run
+place: 5 2
+caption: push (subnet-engine/engine-console/cli/git-secrets/src/push.rs)
+card end
+card start
+target: cli/git-secrets/src/recipients.run
+place: 0 3
+caption: recipients (subnet-engine/engine-console/cli/git-secrets/src/recipients.rs)
+card end
+card start
+target: cli/git-secrets/src/rotate.run
+place: 1 3
+caption: rotate (subnet-engine/engine-console/cli/git-secrets/src/rotate.rs)
+card end
+card start
+target: cli/git-secrets/src/run.run
+place: 2 3
+caption: run (subnet-engine/engine-console/cli/git-secrets/src/run.rs)
+card end
+card start
+target: cli/git-secrets/src/status.run
+place: 3 3
+caption: status (subnet-engine/engine-console/cli/git-secrets/src/status.rs)
+card end
+card start
+target: cli/git-secrets/src/style.run
+place: 4 3
+caption: style (subnet-engine/engine-console/cli/git-secrets/src/style.rs)
+card end
+card start
+target: cli/git-secrets/src/sync.run
+place: 5 3
+caption: sync (subnet-engine/engine-console/cli/git-secrets/src/sync.rs)
+card end
+card start
+target: cli/git-secrets/src/tee.run
+place: 0 4
+caption: tee (subnet-engine/engine-console/cli/git-secrets/src/tee.rs)
+card end
+card start
+target: cli/git-secrets/src/verify.run
+place: 1 4
+caption: verify (subnet-engine/engine-console/cli/git-secrets/src/verify.rs)
+card end
+layout end

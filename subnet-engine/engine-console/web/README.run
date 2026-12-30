@@ -11,3 +11,33 @@ canary.run - converted from canary.mjs
 lib.run - existing .run page
 web-read.run - converted from web-read.mjs
 list end
+
+layout start
+name: map-web
+caption: web
+card start
+target: web/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/web
+card end
+card start
+target: web/AGENTS.run
+place: 1 0
+caption: AGENTS (subnet/subnet-engine/engine-console/web/AGENTS.md)
+card end
+card start
+target: web/canary.run
+place: 2 0
+caption: canary (subnet-engine/engine-console/web/canary.mjs)
+card end
+card start
+target: web/lib.run
+place: 3 0
+caption: lib (subnet-engine/engine-console/web/lib.rs)
+card end
+card start
+target: web/web-read.run
+place: 4 0
+caption: web read (subnet-engine/engine-console/web/web-read.mjs)
+card end
+layout end

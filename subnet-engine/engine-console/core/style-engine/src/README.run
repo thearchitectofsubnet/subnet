@@ -14,3 +14,48 @@ settings.run - converted from settings.rs
 style.run - converted from style.rs
 ui.run - converted from ui.rs
 list end
+
+layout start
+name: map-core-style-engine-src
+caption: src
+card start
+target: core/style-engine/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/style-engine/src
+card end
+card start
+target: core/style-engine/src/app.run
+place: 1 0
+caption: app (subnet-engine/engine-console/core/style-engine/src/app.rs)
+card end
+card start
+target: core/style-engine/src/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/core/style-engine/src/lib.rs)
+card end
+card start
+target: core/style-engine/src/main.run
+place: 3 0
+caption: main (subnet-engine/engine-console/core/style-engine/src/main.rs)
+card end
+card start
+target: core/style-engine/src/server.run
+place: 4 0
+caption: server (subnet-engine/engine-console/core/style-engine/src/server.rs)
+card end
+card start
+target: core/style-engine/src/settings.run
+place: 5 0
+caption: settings (subnet-engine/engine-console/core/style-engine/src/settings.rs)
+card end
+card start
+target: core/style-engine/src/style.run
+place: 0 1
+caption: style (subnet-engine/engine-console/core/style-engine/src/style.rs)
+card end
+card start
+target: core/style-engine/src/ui.run
+place: 1 1
+caption: ui (subnet-engine/engine-console/core/style-engine/src/ui.rs)
+card end
+layout end

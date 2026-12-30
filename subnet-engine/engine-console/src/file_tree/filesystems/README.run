@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 mount_list.run - converted from mount_list.rs
 mount_space_display.run - converted from mount_space_display.rs
 list end
+
+layout start
+name: map-src-file-tree-filesystems
+caption: filesystems
+card start
+target: src/file_tree/filesystems/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/filesystems
+card end
+card start
+target: src/file_tree/filesystems/filesystems_state.run
+place: 1 0
+caption: filesystems state (subnet-engine/engine-console/src/file_tree/filesystems/filesystems_stat
+card end
+card start
+target: src/file_tree/filesystems/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/file_tree/filesystems/mod.rs)
+card end
+card start
+target: src/file_tree/filesystems/mount_list.run
+place: 3 0
+caption: mount list (subnet-engine/engine-console/src/file_tree/filesystems/mount_list.rs)
+card end
+card start
+target: src/file_tree/filesystems/mount_space_display.run
+place: 4 0
+caption: mount space display (subnet-engine/engine-console/src/file_tree/filesystems/mount_space_di
+card end
+layout end

@@ -82,3 +82,388 @@ upstream-3.5.2-expect.root.tcp.run - existing .run page
 upstream_oracle_tests.run - converted from upstream_oracle_tests.py
 verify_release_assets.run - converted from verify_release_assets.py
 list end
+
+layout start
+name: map-cli-file-sync-tools-ci
+caption: ci
+card start
+target: cli/file-sync/tools/ci/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/ci
+card end
+card start
+target: cli/file-sync/tools/ci/apt_build_deps.run
+place: 1 0
+caption: apt build deps (subnet-engine/engine-console/cli/file-sync/tools/ci/apt_build_deps.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/apt_update.run
+place: 2 0
+caption: apt update (subnet-engine/engine-console/cli/file-sync/tools/ci/apt_update.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/brew_formula.run
+place: 3 0
+caption: brew formula (subnet-engine/engine-console/cli/file-sync/tools/ci/brew_formula.py)
+card end
+card start
+target: cli/file-sync/tools/ci/build_old_rsync_oracle.run
+place: 4 0
+caption: build old rsync oracle (subnet-engine/engine-console/cli/file-sync/tools/ci/build_old_rsyn
+card end
+card start
+target: cli/file-sync/tools/ci/build_openssh.run
+place: 5 0
+caption: build openssh (subnet-engine/engine-console/cli/file-sync/tools/ci/build_openssh.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/check_bin_build_coverage.run
+place: 0 1
+caption: check bin build coverage (subnet-engine/engine-console/cli/file-sync/tools/ci/check_bin_bu
+card end
+card start
+target: cli/file-sync/tools/ci/check_cargo_lockfile_sync.run
+place: 1 1
+caption: check cargo lockfile sync (subnet-engine/engine-console/cli/file-sync/tools/ci/check_cargo
+card end
+card start
+target: cli/file-sync/tools/ci/check_daemon_no_detach.run
+place: 2 1
+caption: check daemon no detach (subnet-engine/engine-console/cli/file-sync/tools/ci/check_daemon_n
+card end
+card start
+target: cli/file-sync/tools/ci/check_envguard.run
+place: 3 1
+caption: check envguard (subnet-engine/engine-console/cli/file-sync/tools/ci/check_envguard.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/check_fuzz_workspaces.run
+place: 4 1
+caption: check fuzz workspaces (subnet-engine/engine-console/cli/file-sync/tools/ci/check_fuzz_work
+card end
+card start
+target: cli/file-sync/tools/ci/check_known_failures.run
+place: 5 1
+caption: check known failures (subnet-engine/engine-console/cli/file-sync/tools/ci/check_known_fail
+card end
+card start
+target: cli/file-sync/tools/ci/check_locked_flags.run
+place: 0 2
+caption: check locked flags (subnet-engine/engine-console/cli/file-sync/tools/ci/check_locked_flags
+card end
+card start
+target: cli/file-sync/tools/ci/check_module_reachability.run
+place: 1 2
+caption: check module reachability (subnet-engine/engine-console/cli/file-sync/tools/ci/check_modul
+card end
+card start
+target: cli/file-sync/tools/ci/check_no_key_material.run
+place: 2 2
+caption: check no key material (subnet-engine/engine-console/cli/file-sync/tools/ci/check_no_key_ma
+card end
+card start
+target: cli/file-sync/tools/ci/check_pr_check_name_uniqueness.run
+place: 3 2
+caption: check pr check name uniqueness (subnet-engine/engine-console/cli/file-sync/tools/ci/check_
+card end
+card start
+target: cli/file-sync/tools/ci/check_rustfmt_all.run
+place: 4 2
+caption: check rustfmt all (subnet-engine/engine-console/cli/file-sync/tools/ci/check_rustfmt_all.p
+card end
+card start
+target: cli/file-sync/tools/ci/check_shared_ring_removal.run
+place: 5 2
+caption: check shared ring removal (subnet-engine/engine-console/cli/file-sync/tools/ci/check_share
+card end
+card start
+target: cli/file-sync/tools/ci/check_upstream_release.run
+place: 0 3
+caption: check upstream release (subnet-engine/engine-console/cli/file-sync/tools/ci/check_upstream
+card end
+card start
+target: cli/file-sync/tools/ci/ci_debuginfo.run
+place: 1 3
+caption: ci debuginfo (subnet-engine/engine-console/cli/file-sync/tools/ci/ci_debuginfo.py)
+card end
+card start
+target: cli/file-sync/tools/ci/citation_drift_audit.run
+place: 2 3
+caption: citation drift audit (subnet-engine/engine-console/cli/file-sync/tools/ci/citation_drift_a
+card end
+card start
+target: cli/file-sync/tools/ci/citation_retarget.run
+place: 3 3
+caption: citation retarget (subnet-engine/engine-console/cli/file-sync/tools/ci/citation_retarget.p
+card end
+card start
+target: cli/file-sync/tools/ci/classify_changed_paths.run
+place: 4 3
+caption: classify changed paths (subnet-engine/engine-console/cli/file-sync/tools/ci/classify_chang
+card end
+card start
+target: cli/file-sync/tools/ci/criterion_bench_matrix.run
+place: 5 3
+caption: criterion bench matrix (subnet-engine/engine-console/cli/file-sync/tools/ci/criterion_benc
+card end
+card start
+target: cli/file-sync/tools/ci/cross_images.run
+place: 0 4
+caption: cross images (subnet-engine/engine-console/cli/file-sync/tools/ci/cross_images.py)
+card end
+card start
+target: cli/file-sync/tools/ci/dead_code_census.run
+place: 1 4
+caption: dead code census (subnet-engine/engine-console/cli/file-sync/tools/ci/dead_code_census.py)
+card end
+card start
+target: cli/file-sync/tools/ci/ensure_apt_packages.run
+place: 2 4
+caption: ensure apt packages (subnet-engine/engine-console/cli/file-sync/tools/ci/ensure_apt_packag
+card end
+card start
+target: cli/file-sync/tools/ci/env_reference.run
+place: 3 4
+caption: env reference (subnet-engine/engine-console/cli/file-sync/tools/ci/env_reference.py)
+card end
+card start
+target: cli/file-sync/tools/ci/fetch_upstream_rsync.run
+place: 4 4
+caption: fetch upstream rsync (subnet-engine/engine-console/cli/file-sync/tools/ci/fetch_upstream_r
+card end
+card start
+target: cli/file-sync/tools/ci/fuzz_target_matrix.run
+place: 5 4
+caption: fuzz target matrix (subnet-engine/engine-console/cli/file-sync/tools/ci/fuzz_target_matrix
+card end
+card start
+target: cli/file-sync/tools/ci/glibc_ceiling.run
+place: 0 5
+caption: glibc ceiling (subnet-engine/engine-console/cli/file-sync/tools/ci/glibc_ceiling.py)
+card end
+card start
+target: cli/file-sync/tools/ci/install_musl_libacl.run
+place: 1 5
+caption: install musl libacl (subnet-engine/engine-console/cli/file-sync/tools/ci/install_musl_liba
+card end
+card start
+target: cli/file-sync/tools/ci/interop_oracle.run
+place: 2 5
+caption: interop oracle (subnet-engine/engine-console/cli/file-sync/tools/ci/interop_oracle.py)
+card end
+card start
+target: cli/file-sync/tools/ci/interop_oracle_cells.run
+place: 3 5
+caption: interop oracle cells (subnet-engine/engine-console/cli/file-sync/tools/ci/interop_oracle_c
+card end
+card start
+target: cli/file-sync/tools/ci/interop_oracle_expect.run
+place: 4 5
+caption: interop_oracle_expect (subnet-engine/engine-console/cli/file-sync/tools/ci/interop_oracle_
+card end
+card start
+target: cli/file-sync/tools/ci/interop_wire_probe.run
+place: 5 5
+caption: interop wire probe (subnet-engine/engine-console/cli/file-sync/tools/ci/interop_wire_probe
+card end
+card start
+target: cli/file-sync/tools/ci/lpdump_gen.run
+place: 0 6
+caption: lpdump gen (subnet-engine/engine-console/cli/file-sync/tools/ci/lpdump_gen.py)
+card end
+card start
+target: cli/file-sync/tools/ci/nextest_flaky_summary.run
+place: 1 6
+caption: nextest flaky summary (subnet-engine/engine-console/cli/file-sync/tools/ci/nextest_flaky_s
+card end
+card start
+target: cli/file-sync/tools/ci/path_site_sweep.run
+place: 2 6
+caption: path site sweep (subnet-engine/engine-console/cli/file-sync/tools/ci/path_site_sweep.py)
+card end
+card start
+target: cli/file-sync/tools/ci/pin_upstream_test_seed.run
+place: 3 6
+caption: pin upstream test seed (subnet-engine/engine-console/cli/file-sync/tools/ci/pin_upstream_t
+card end
+card start
+target: cli/file-sync/tools/ci/regenerate_interop_matrix.run
+place: 4 6
+caption: regenerate interop matrix (subnet-engine/engine-console/cli/file-sync/tools/ci/regenerate_
+card end
+card start
+target: cli/file-sync/tools/ci/release_assets.run
+place: 5 6
+caption: release_assets (subnet-engine/engine-console/cli/file-sync/tools/ci/release_assets.txt)
+card end
+card start
+target: cli/file-sync/tools/ci/release_kind.run
+place: 0 7
+caption: release kind (subnet-engine/engine-console/cli/file-sync/tools/ci/release_kind.py)
+card end
+card start
+target: cli/file-sync/tools/ci/release_notes.run
+place: 1 7
+caption: release notes (subnet-engine/engine-console/cli/file-sync/tools/ci/release_notes.py)
+card end
+card start
+target: cli/file-sync/tools/ci/release_tag_runs.run
+place: 2 7
+caption: release tag runs (subnet-engine/engine-console/cli/file-sync/tools/ci/release_tag_runs.py)
+card end
+card start
+target: cli/file-sync/tools/ci/rsyncd_conf_corpus.run
+place: 3 7
+caption: rsyncd conf corpus (subnet-engine/engine-console/cli/file-sync/tools/ci/rsyncd_conf_corpus
+card end
+card start
+target: cli/file-sync/tools/ci/run_async_equivalence.run
+place: 4 7
+caption: run async equivalence (subnet-engine/engine-console/cli/file-sync/tools/ci/run_async_equiv
+card end
+card start
+target: cli/file-sync/tools/ci/run_daemon_concurrency_bench.run
+place: 5 7
+caption: run daemon concurrency bench (subnet-engine/engine-console/cli/file-sync/tools/ci/run_daem
+card end
+card start
+target: cli/file-sync/tools/ci/run_filter_differential_fuzz.run
+place: 0 8
+caption: run filter differential fuzz (subnet-engine/engine-console/cli/file-sync/tools/ci/run_filt
+card end
+card start
+target: cli/file-sync/tools/ci/run_filter_fuzz.run
+place: 1 8
+caption: run filter fuzz (subnet-engine/engine-console/cli/file-sync/tools/ci/run_filter_fuzz.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/run_interop.run
+place: 2 8
+caption: run interop (subnet-engine/engine-console/cli/file-sync/tools/ci/run_interop.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/run_interop_smoke.run
+place: 3 8
+caption: run interop smoke (subnet-engine/engine-console/cli/file-sync/tools/ci/run_interop_smoke.s
+card end
+card start
+target: cli/file-sync/tools/ci/run_russh_concurrency_bench.run
+place: 4 8
+caption: run russh concurrency bench (subnet-engine/engine-console/cli/file-sync/tools/ci/run_russh
+card end
+card start
+target: cli/file-sync/tools/ci/run_tools_tests.run
+place: 5 8
+caption: run tools tests (subnet-engine/engine-console/cli/file-sync/tools/ci/run_tools_tests.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/run_upstream_testsuite.run
+place: 0 9
+caption: run upstream testsuite (subnet-engine/engine-console/cli/file-sync/tools/ci/run_upstream_t
+card end
+card start
+target: cli/file-sync/tools/ci/run_wire_equivalence.run
+place: 1 9
+caption: run wire equivalence (subnet-engine/engine-console/cli/file-sync/tools/ci/run_wire_equival
+card end
+card start
+target: cli/file-sync/tools/ci/run_zsync_large_bench.run
+place: 2 9
+caption: run zsync large bench (subnet-engine/engine-console/cli/file-sync/tools/ci/run_zsync_large
+card end
+card start
+target: cli/file-sync/tools/ci/rust_toolchains.run
+place: 3 9
+caption: rust toolchains (subnet-engine/engine-console/cli/file-sync/tools/ci/rust_toolchains.py)
+card end
+card start
+target: cli/file-sync/tools/ci/summarize_upstream_testsuite.run
+place: 4 9
+caption: summarize upstream testsuite (subnet-engine/engine-console/cli/file-sync/tools/ci/summariz
+card end
+card start
+target: cli/file-sync/tools/ci/surface_diff.run
+place: 5 9
+caption: surface diff (subnet-engine/engine-console/cli/file-sync/tools/ci/surface_diff.sh)
+card end
+card start
+target: cli/file-sync/tools/ci/test_check_upstream_release.run
+place: 0 10
+caption: test check upstream release (subnet-engine/engine-console/cli/file-sync/tools/ci/test_chec
+card end
+card start
+target: cli/file-sync/tools/ci/test_iouring_unprivileged.run
+place: 1 10
+caption: test iouring unprivileged (subnet-engine/engine-console/cli/file-sync/tools/ci/test_iourin
+card end
+card start
+target: cli/file-sync/tools/ci/test_seam_gate.run
+place: 2 10
+caption: test seam gate (subnet-engine/engine-console/cli/file-sync/tools/ci/test_seam_gate.py)
+card end
+card start
+target: cli/file-sync/tools/ci/triage_fuzz_artifact.run
+place: 3 10
+caption: triage fuzz artifact (subnet-engine/engine-console/cli/file-sync/tools/ci/triage_fuzz_arti
+card end
+card start
+target: cli/file-sync/tools/ci/unsafe_owner_deps.run
+place: 4 10
+caption: unsafe owner deps (subnet-engine/engine-console/cli/file-sync/tools/ci/unsafe_owner_deps.p
+card end
+card start
+target: cli/file-sync/tools/ci/unsafe_owner_sites.run
+place: 5 10
+caption: unsafe owner sites (subnet-engine/engine-console/cli/file-sync/tools/ci/unsafe_owner_sites
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.macos.nonroot.run
+place: 0 11
+caption: upstream-3.5.2-expect.macos.nonroot (subnet-engine/engine-console/cli/file-sync/tools/ci/u
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.macos.nonroot.tcp.run
+place: 1 11
+caption: upstream-3.5.2-expect.macos.nonroot.tcp (subnet-engine/engine-console/cli/file-sync/tools/
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.macos.root.run
+place: 2 11
+caption: upstream-3.5.2-expect.macos.root (subnet-engine/engine-console/cli/file-sync/tools/ci/upst
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.macos.root.tcp.run
+place: 3 11
+caption: upstream-3.5.2-expect.macos.root.tcp (subnet-engine/engine-console/cli/file-sync/tools/ci/
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.nonroot.run
+place: 4 11
+caption: upstream-3.5.2-expect.nonroot (subnet-engine/engine-console/cli/file-sync/tools/ci/upstrea
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.nonroot.tcp.run
+place: 5 11
+caption: upstream-3.5.2-expect.nonroot.tcp (subnet-engine/engine-console/cli/file-sync/tools/ci/ups
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.root.run
+place: 0 12
+caption: upstream-3.5.2-expect.root (subnet-engine/engine-console/cli/file-sync/tools/ci/upstream-3
+card end
+card start
+target: cli/file-sync/tools/ci/upstream-3.5.2-expect.root.tcp.run
+place: 1 12
+caption: upstream-3.5.2-expect.root.tcp (subnet-engine/engine-console/cli/file-sync/tools/ci/upstre
+card end
+card start
+target: cli/file-sync/tools/ci/upstream_oracle_tests.run
+place: 2 12
+caption: upstream oracle tests (subnet-engine/engine-console/cli/file-sync/tools/ci/upstream_oracle
+card end
+card start
+target: cli/file-sync/tools/ci/verify_release_assets.run
+place: 3 12
+caption: verify release assets (subnet-engine/engine-console/cli/file-sync/tools/ci/verify_release_
+card end
+layout end

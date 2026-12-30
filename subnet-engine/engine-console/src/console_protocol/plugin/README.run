@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 registered.run - converted from registered.rs
 signature.run - converted from signature.rs
 list end
+
+layout start
+name: map-src-console-protocol-plugin
+caption: plugin
+card start
+target: src/console_protocol/plugin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/plugin
+card end
+card start
+target: src/console_protocol/plugin/identity.run
+place: 1 0
+caption: identity (subnet-engine/engine-console/src/console_protocol/plugin/identity.rs)
+card end
+card start
+target: src/console_protocol/plugin/metadata.run
+place: 2 0
+caption: metadata (subnet-engine/engine-console/src/console_protocol/plugin/metadata.rs)
+card end
+card start
+target: src/console_protocol/plugin/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_protocol/plugin/mod.rs)
+card end
+card start
+target: src/console_protocol/plugin/registered.run
+place: 4 0
+caption: registered (subnet-engine/engine-console/src/console_protocol/plugin/registered.rs)
+card end
+card start
+target: src/console_protocol/plugin/signature.run
+place: 5 0
+caption: signature (subnet-engine/engine-console/src/console_protocol/plugin/signature.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ connection_scaling_stress.run - converted from connection_scaling_stress.rs
 seccomp_production_allowlist.run - converted from seccomp_production_allowlist.rs
 seccomp_worker_filter.run - converted from seccomp_worker_filter.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-tests
+caption: tests
+card start
+target: cli/file-sync/crates/daemon/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/tests
+card end
+card start
+target: cli/file-sync/crates/daemon/tests/bgid_long_running_stress.run
+place: 1 0
+caption: bgid long running stress (subnet-engine/engine-console/cli/file-sync/crates/daemon/tests/b
+card end
+card start
+target: cli/file-sync/crates/daemon/tests/connection_lifecycle_fsm.run
+place: 2 0
+caption: connection lifecycle fsm (subnet-engine/engine-console/cli/file-sync/crates/daemon/tests/c
+card end
+card start
+target: cli/file-sync/crates/daemon/tests/connection_scaling_stress.run
+place: 3 0
+caption: connection scaling stress (subnet-engine/engine-console/cli/file-sync/crates/daemon/tests/
+card end
+card start
+target: cli/file-sync/crates/daemon/tests/seccomp_production_allowlist.run
+place: 4 0
+caption: seccomp production allowlist (subnet-engine/engine-console/cli/file-sync/crates/daemon/tes
+card end
+card start
+target: cli/file-sync/crates/daemon/tests/seccomp_worker_filter.run
+place: 5 0
+caption: seccomp worker filter (subnet-engine/engine-console/cli/file-sync/crates/daemon/tests/secc
+card end
+layout end

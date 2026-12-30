@@ -9,3 +9,23 @@ list start
 child.run - converted from child.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-protocol-process
+caption: process
+card start
+target: src/console_protocol/process/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/process
+card end
+card start
+target: src/console_protocol/process/child.run
+place: 1 0
+caption: child (subnet-engine/engine-console/src/console_protocol/process/child.rs)
+card end
+card start
+target: src/console_protocol/process/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_protocol/process/mod.rs)
+card end
+layout end

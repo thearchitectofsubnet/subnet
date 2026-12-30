@@ -10,3 +10,28 @@ client.run - converted from client.rs
 oc-rsync.run - converted from oc-rsync.rs
 support.run - converted from support.rs
 list end
+
+layout start
+name: map-cli-file-sync-src-bin
+caption: bin
+card start
+target: cli/file-sync/src/bin/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/src/bin
+card end
+card start
+target: cli/file-sync/src/bin/client.run
+place: 1 0
+caption: client (subnet-engine/engine-console/cli/file-sync/src/bin/client.rs)
+card end
+card start
+target: cli/file-sync/src/bin/oc-rsync.run
+place: 2 0
+caption: oc-rsync (subnet-engine/engine-console/cli/file-sync/src/bin/oc-rsync.rs)
+card end
+card start
+target: cli/file-sync/src/bin/support.run
+place: 3 0
+caption: support (subnet-engine/engine-console/cli/file-sync/src/bin/support.rs)
+card end
+layout end

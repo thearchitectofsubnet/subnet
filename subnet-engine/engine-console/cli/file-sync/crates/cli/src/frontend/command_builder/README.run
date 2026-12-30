@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-command-builder
+caption: command_builder
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/command_builder/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/command_builder/mo
+card end
+layout end

@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 setters.run - converted from setters.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-options-metadata
+caption: metadata
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/metadata/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/metadata/accessors.run
+place: 1 0
+caption: accessors (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/metadata/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/metad
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/metadata/setters.run
+place: 3 0
+caption: setters (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/m
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/metadata/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/met
+card end
+layout end

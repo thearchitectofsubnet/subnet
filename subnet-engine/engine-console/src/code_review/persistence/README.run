@@ -10,3 +10,28 @@ manifest.run - converted from manifest.rs
 mod.run - converted from mod.rs
 storage.run - converted from storage.rs
 list end
+
+layout start
+name: map-src-code-review-persistence
+caption: persistence
+card start
+target: src/code_review/persistence/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/persistence
+card end
+card start
+target: src/code_review/persistence/manifest.run
+place: 1 0
+caption: manifest (subnet-engine/engine-console/src/code_review/persistence/manifest.rs)
+card end
+card start
+target: src/code_review/persistence/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/code_review/persistence/mod.rs)
+card end
+card start
+target: src/code_review/persistence/storage.run
+place: 3 0
+caption: storage (subnet-engine/engine-console/src/code_review/persistence/storage.rs)
+card end
+layout end

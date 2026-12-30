@@ -12,3 +12,38 @@ pane.run - converted from pane.rs
 screen.run - converted from screen.rs
 worker.run - converted from worker.rs
 list end
+
+layout start
+name: map-src-ssh-manager-transfer
+caption: transfer
+card start
+target: src/ssh_manager/transfer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/ssh_manager/transfer
+card end
+card start
+target: src/ssh_manager/transfer/e2e.run
+place: 1 0
+caption: e2e (subnet-engine/engine-console/src/ssh_manager/transfer/e2e.rs)
+card end
+card start
+target: src/ssh_manager/transfer/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/ssh_manager/transfer/mod.rs)
+card end
+card start
+target: src/ssh_manager/transfer/pane.run
+place: 3 0
+caption: pane (subnet-engine/engine-console/src/ssh_manager/transfer/pane.rs)
+card end
+card start
+target: src/ssh_manager/transfer/screen.run
+place: 4 0
+caption: screen (subnet-engine/engine-console/src/ssh_manager/transfer/screen.rs)
+card end
+card start
+target: src/ssh_manager/transfer/worker.run
+place: 5 0
+caption: worker (subnet-engine/engine-console/src/ssh_manager/transfer/worker.rs)
+card end
+layout end

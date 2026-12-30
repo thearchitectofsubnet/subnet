@@ -14,3 +14,48 @@ sddl.run - converted from sddl.rs
 sync.run - converted from sync.rs
 xattr.run - converted from xattr.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-metadata-src-acl-windows
+caption: acl_windows
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/common.run
+place: 1 0
+caption: common (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_windows/common.
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/dacl.run
+place: 2 0
+caption: dacl (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_windows/dacl.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_windows/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/posix_map.run
+place: 4 0
+caption: posix map (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_windows/posi
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/sddl.run
+place: 5 0
+caption: sddl (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_windows/sddl.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/sync.run
+place: 0 1
+caption: sync (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_windows/sync.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_windows/xattr.run
+place: 1 1
+caption: xattr (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_windows/xattr.rs
+card end
+layout end

@@ -11,3 +11,33 @@ secrets_validation.run - converted from secrets_validation.rs
 tests.run - converted from tests.rs
 value_parsing.run - converted from value_parsing.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-config-helpers
+caption: config_helpers
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_helpers/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_helpers/host_pattern.run
+place: 1 0
+caption: host pattern (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_helpers/secrets_validation.run
+place: 2 0
+caption: secrets validation (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/se
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_helpers/tests.run
+place: 3 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_helpers/value_parsing.run
+place: 4 0
+caption: value parsing (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+layout end

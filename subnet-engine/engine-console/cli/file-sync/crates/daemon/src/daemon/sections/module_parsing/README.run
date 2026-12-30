@@ -10,3 +10,28 @@ errors.run - converted from errors.rs
 module_spec.run - converted from module_spec.rs
 refuse_options.run - converted from refuse_options.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-module-parsing
+caption: module_parsing
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_parsing/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_parsing/errors.run
+place: 1 0
+caption: errors (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modul
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_parsing/module_spec.run
+place: 2 0
+caption: module spec (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_parsing/refuse_options.run
+place: 3 0
+caption: refuse options (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+layout end

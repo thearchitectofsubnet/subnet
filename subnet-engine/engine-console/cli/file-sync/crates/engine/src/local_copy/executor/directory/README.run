@@ -11,3 +11,33 @@ parallel_checksum.run - converted from parallel_checksum.rs
 planner.run - converted from planner.rs
 support.run - converted from support.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-directory
+caption: directory
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/dire
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/parallel_checksum.run
+place: 2 0
+caption: parallel checksum (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/planner.run
+place: 3 0
+caption: planner (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/directory/support.run
+place: 4 0
+caption: support (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+layout end

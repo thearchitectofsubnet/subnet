@@ -1,0 +1,37 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/contributing
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ONBOARDING.run - ONBOARDING (subnet-engine/engine-console/cli/file-sync/docs/contributing/ONBOARDING.md)
+TESTING.run - TESTING (subnet-engine/engine-console/cli/file-sync/docs/contributing/TESTING.md)
+upstream-cross-references.run - upstream-cross-references (subnet-engine/engine-console/cli/file-sync/docs/contributing/up
+windows-release-checklist.run - windows-release-checklist (subnet-engine/engine-console/cli/file-sync/docs/contributing/wi
+list end
+layout start
+name: map-cli-file-sync-docs-contributing
+caption: contributing
+card start
+target: cli/file-sync/docs/contributing/ONBOARDING.run
+place: 0 0
+caption: ONBOARDING (subnet-engine/engine-console/cli/file-sync/docs/contributing/ONBOARDING.md)
+card end
+card start
+target: cli/file-sync/docs/contributing/TESTING.run
+place: 1 0
+caption: TESTING (subnet-engine/engine-console/cli/file-sync/docs/contributing/TESTING.md)
+card end
+card start
+target: cli/file-sync/docs/contributing/upstream-cross-references.run
+place: 2 0
+caption: upstream-cross-references (subnet-engine/engine-console/cli/file-sync/docs/contributing/up
+card end
+card start
+target: cli/file-sync/docs/contributing/windows-release-checklist.run
+place: 3 0
+caption: windows-release-checklist (subnet-engine/engine-console/cli/file-sync/docs/contributing/wi
+card end
+layout end

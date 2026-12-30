@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 opt.run - converted from opt.rs
 strip.run - converted from strip.rs
 list end
+
+layout start
+name: map-src-console-command-strings-ansi
+caption: ansi
+card start
+target: src/console_command/strings/ansi/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/ansi
+card end
+card start
+target: src/console_command/strings/ansi/ansi_.run
+place: 1 0
+caption: ansi (subnet-engine/engine-console/src/console_command/strings/ansi/ansi_.rs)
+card end
+card start
+target: src/console_command/strings/ansi/link.run
+place: 2 0
+caption: link (subnet-engine/engine-console/src/console_command/strings/ansi/link.rs)
+card end
+card start
+target: src/console_command/strings/ansi/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_command/strings/ansi/mod.rs)
+card end
+card start
+target: src/console_command/strings/ansi/opt.run
+place: 4 0
+caption: opt (subnet-engine/engine-console/src/console_command/strings/ansi/opt.rs)
+card end
+card start
+target: src/console_command/strings/ansi/strip.run
+place: 5 0
+caption: strip (subnet-engine/engine-console/src/console_command/strings/ansi/strip.rs)
+card end
+layout end

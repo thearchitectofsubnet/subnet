@@ -10,3 +10,28 @@ errors.run - converted from errors.rs
 lib.run - converted from lib.rs
 units.run - converted from units.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src
+caption: src
+card start
+target: cli/console/vendor/starship-battery/src/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src
+card end
+card start
+target: cli/console/vendor/starship-battery/src/errors.run
+place: 1 0
+caption: errors (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/errors.rs)
+card end
+card start
+target: cli/console/vendor/starship-battery/src/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/lib.rs)
+card end
+card start
+target: cli/console/vendor/starship-battery/src/units.run
+place: 3 0
+caption: units (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/units.rs)
+card end
+layout end

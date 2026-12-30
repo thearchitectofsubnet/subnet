@@ -13,3 +13,43 @@ overrides.run - converted from overrides.rs
 paths.run - converted from paths.rs
 resolve.run - converted from resolve.rs
 list end
+
+layout start
+name: map-src-console-config
+caption: console_config
+card start
+target: src/console_config/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_config
+card end
+card start
+target: src/console_config/config_file.run
+place: 1 0
+caption: config file (subnet-engine/engine-console/src/console_config/config_file.rs)
+card end
+card start
+target: src/console_config/env_access.run
+place: 2 0
+caption: env access (subnet-engine/engine-console/src/console_config/env_access.rs)
+card end
+card start
+target: src/console_config/errors.run
+place: 3 0
+caption: errors (subnet-engine/engine-console/src/console_config/errors.rs)
+card end
+card start
+target: src/console_config/overrides.run
+place: 4 0
+caption: overrides (subnet-engine/engine-console/src/console_config/overrides.rs)
+card end
+card start
+target: src/console_config/paths.run
+place: 5 0
+caption: paths (subnet-engine/engine-console/src/console_config/paths.rs)
+card end
+card start
+target: src/console_config/resolve.run
+place: 0 1
+caption: resolve (subnet-engine/engine-console/src/console_config/resolve.rs)
+card end
+layout end

@@ -31,3 +31,133 @@ xattr_stub.run - converted from xattr_stub.rs
 xattr_unix.run - converted from xattr_unix.rs
 xattr_windows.run - converted from xattr_windows.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-metadata-src
+caption: src
+card start
+target: cli/file-sync/crates/metadata/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/metadata/src
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_diff.run
+place: 1 0
+caption: acl diff (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_diff.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_idmap.run
+place: 2 0
+caption: acl idmap (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_idmap.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_noop.run
+place: 3 0
+caption: acl noop (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_noop.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/acl_stub.run
+place: 4 0
+caption: acl stub (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/acl_stub.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/copy_as.run
+place: 5 0
+caption: copy as (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/copy_as.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/dest_pin.run
+place: 0 1
+caption: dest pin (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/dest_pin.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/device_size.run
+place: 1 1
+caption: device size (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/device_size.rs
+card end
+card start
+target: cli/file-sync/crates/metadata/src/error.run
+place: 2 1
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/error.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/fake_super.run
+place: 3 1
+caption: fake super (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/fake_super.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/fake_super_link.run
+place: 4 1
+caption: fake super link (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/fake_super
+card end
+card start
+target: cli/file-sync/crates/metadata/src/identity.run
+place: 5 1
+caption: identity (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/identity.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/lib.run
+place: 0 2
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/mapping_win.run
+place: 1 2
+caption: mapping win (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/mapping_win.rs
+card end
+card start
+target: cli/file-sync/crates/metadata/src/modify_window.run
+place: 2 2
+caption: modify window (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/modify_windo
+card end
+card start
+target: cli/file-sync/crates/metadata/src/nfsv4_acl.run
+place: 3 2
+caption: nfsv4 acl (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/nfsv4_acl.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/nfsv4_acl_stub.run
+place: 4 2
+caption: nfsv4 acl stub (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/nfsv4_acl_s
+card end
+card start
+target: cli/file-sync/crates/metadata/src/special.run
+place: 5 2
+caption: special (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/special.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/stat_cache.run
+place: 0 3
+caption: stat cache (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/stat_cache.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/symlink_munge.run
+place: 1 3
+caption: symlink munge (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/symlink_mung
+card end
+card start
+target: cli/file-sync/crates/metadata/src/xattr.run
+place: 2 3
+caption: xattr (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/xattr.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/xattr_send.run
+place: 3 3
+caption: xattr send (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/xattr_send.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/xattr_stub.run
+place: 4 3
+caption: xattr stub (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/xattr_stub.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/xattr_unix.run
+place: 5 3
+caption: xattr unix (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/xattr_unix.rs)
+card end
+card start
+target: cli/file-sync/crates/metadata/src/xattr_windows.run
+place: 0 4
+caption: xattr windows (subnet-engine/engine-console/cli/file-sync/crates/metadata/src/xattr_window
+card end
+layout end

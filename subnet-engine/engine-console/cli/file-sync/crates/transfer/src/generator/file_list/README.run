@@ -14,3 +14,48 @@ inc_recurse.run - converted from inc_recurse.rs
 mod.run - converted from mod.rs
 walk.run - converted from walk.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-generator-file-list
+caption: file_list
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/batch_stat.run
+place: 1 0
+caption: batch stat (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/flist_checksums.run
+place: 2 0
+caption: flist checksums (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/hardlinks.run
+place: 3 0
+caption: hardlinks (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_l
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/iconv.run
+place: 4 0
+caption: iconv (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list/
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/inc_recurse.run
+place: 5 0
+caption: inc recurse (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list/mo
+card end
+card start
+target: cli/file-sync/crates/transfer/src/generator/file_list/walk.run
+place: 1 1
+caption: walk (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/generator/file_list/w
+card end
+layout end

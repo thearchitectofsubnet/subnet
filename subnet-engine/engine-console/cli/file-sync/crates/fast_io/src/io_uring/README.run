@@ -31,3 +31,133 @@ source_prefetch.run - converted from source_prefetch.rs
 statx.run - converted from statx.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-io-uring
+caption: io_uring
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/batching.run
+place: 1 0
+caption: batching (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/batching.
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/bgid_lease.run
+place: 2 0
+caption: bgid lease (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/bgid_le
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/cancel.run
+place: 3 0
+caption: cancel (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/cancel.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/config.run
+place: 4 0
+caption: config (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/config.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/data_reader.run
+place: 5 0
+caption: data reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/data_r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/disk_batch.run
+place: 0 1
+caption: disk batch (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/disk_ba
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/file_factory.run
+place: 1 1
+caption: file factory (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/file_
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/file_reader.run
+place: 2 1
+caption: file reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/file_r
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/file_writer.run
+place: 3 1
+caption: file writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/file_w
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/linked_chain.run
+place: 4 1
+caption: linked chain (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/linke
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/mod.run
+place: 5 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/per_thread_ring.run
+place: 0 2
+caption: per thread ring (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/pe
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/renameat2.run
+place: 1 2
+caption: renameat2 (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/renameat
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/send_zc.run
+place: 2 2
+caption: send zc (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/send_zc.rs
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/send_zc_pipeline.run
+place: 3 2
+caption: send zc pipeline (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/s
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/send_zc_test_env.run
+place: 4 2
+caption: send zc test env (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/s
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/session_pool.run
+place: 5 2
+caption: session pool (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/sessi
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/shared_ring.run
+place: 0 3
+caption: shared ring (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/shared
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/socket_factory.run
+place: 1 3
+caption: socket factory (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/soc
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/socket_reader.run
+place: 2 3
+caption: socket reader (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/sock
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/socket_writer.run
+place: 3 3
+caption: socket writer (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/sock
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/source_prefetch.run
+place: 4 3
+caption: source prefetch (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/so
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/statx.run
+place: 5 3
+caption: statx (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/statx.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/io_uring/tests.run
+place: 0 4
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/io_uring/tests.rs)
+card end
+layout end

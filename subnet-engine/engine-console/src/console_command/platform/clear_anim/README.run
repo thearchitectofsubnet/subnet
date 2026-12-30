@@ -10,3 +10,28 @@ config.run - converted from config.rs
 mod.run - converted from mod.rs
 term.run - converted from term.rs
 list end
+
+layout start
+name: map-src-console-command-platform-clear-anim
+caption: clear_anim
+card start
+target: src/console_command/platform/clear_anim/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/platform/clea
+card end
+card start
+target: src/console_command/platform/clear_anim/config.run
+place: 1 0
+caption: config (subnet-engine/engine-console/src/console_command/platform/clear_anim/config.rs)
+card end
+card start
+target: src/console_command/platform/clear_anim/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/platform/clear_anim/mod.rs)
+card end
+card start
+target: src/console_command/platform/clear_anim/term.run
+place: 3 0
+caption: term (subnet-engine/engine-console/src/console_command/platform/clear_anim/term.rs)
+card end
+layout end

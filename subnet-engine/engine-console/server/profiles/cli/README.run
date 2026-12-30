@@ -8,3 +8,18 @@ paragraph end
 list start
 build.run - converted from build.rs
 list end
+
+layout start
+name: map-server-profiles-cli
+caption: cli
+card start
+target: server/profiles/cli/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/cli
+card end
+card start
+target: server/profiles/cli/build.run
+place: 1 0
+caption: build (subnet-engine/engine-console/server/profiles/cli/build.rs)
+card end
+layout end

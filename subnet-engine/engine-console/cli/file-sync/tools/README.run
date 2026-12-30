@@ -18,3 +18,68 @@ update-brew-formula.run - converted from update-brew-formula.sh
 validate-brew-formula.run - converted from validate-brew-formula.sh
 verify-brew-formula.run - converted from verify-brew-formula.sh
 list end
+
+layout start
+name: map-cli-file-sync-tools
+caption: tools
+card start
+target: cli/file-sync/tools/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools
+card end
+card start
+target: cli/file-sync/tools/capture-handshakes.run
+place: 1 0
+caption: capture handshakes (subnet-engine/engine-console/cli/file-sync/tools/capture-handshakes.sh
+card end
+card start
+target: cli/file-sync/tools/check_coverage.run
+place: 2 0
+caption: check coverage (subnet-engine/engine-console/cli/file-sync/tools/check_coverage.py)
+card end
+card start
+target: cli/file-sync/tools/comment_audit.run
+place: 3 0
+caption: comment audit (subnet-engine/engine-console/cli/file-sync/tools/comment_audit.py)
+card end
+card start
+target: cli/file-sync/tools/compute_sha256.run
+place: 4 0
+caption: compute sha256 (subnet-engine/engine-console/cli/file-sync/tools/compute_sha256.py)
+card end
+card start
+target: cli/file-sync/tools/gen_brew_formula.run
+place: 5 0
+caption: gen brew formula (subnet-engine/engine-console/cli/file-sync/tools/gen_brew_formula.py)
+card end
+card start
+target: cli/file-sync/tools/run_upstream_client_interop_tests.run
+place: 0 1
+caption: run upstream client interop tests (subnet-engine/engine-console/cli/file-sync/tools/run_up
+card end
+card start
+target: cli/file-sync/tools/simple-capture.run
+place: 1 1
+caption: simple capture (subnet-engine/engine-console/cli/file-sync/tools/simple-capture.sh)
+card end
+card start
+target: cli/file-sync/tools/strace-capture.run
+place: 2 1
+caption: strace capture (subnet-engine/engine-console/cli/file-sync/tools/strace-capture.sh)
+card end
+card start
+target: cli/file-sync/tools/update-brew-formula.run
+place: 3 1
+caption: update brew formula (subnet-engine/engine-console/cli/file-sync/tools/update-brew-formula.
+card end
+card start
+target: cli/file-sync/tools/validate-brew-formula.run
+place: 4 1
+caption: validate brew formula (subnet-engine/engine-console/cli/file-sync/tools/validate-brew-form
+card end
+card start
+target: cli/file-sync/tools/verify-brew-formula.run
+place: 5 1
+caption: verify brew formula (subnet-engine/engine-console/cli/file-sync/tools/verify-brew-formula.
+card end
+layout end

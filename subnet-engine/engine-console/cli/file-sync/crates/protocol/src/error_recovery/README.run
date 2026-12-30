@@ -11,3 +11,33 @@ partial.run - converted from partial.rs
 strategy.run - converted from strategy.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-error-recovery
+caption: error_recovery
+card start
+target: cli/file-sync/crates/protocol/src/error_recovery/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/error_recovery/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/error_recovery/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/error_recovery/partial.run
+place: 2 0
+caption: partial (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/error_recovery/par
+card end
+card start
+target: cli/file-sync/crates/protocol/src/error_recovery/strategy.run
+place: 3 0
+caption: strategy (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/error_recovery/st
+card end
+card start
+target: cli/file-sync/crates/protocol/src/error_recovery/types.run
+place: 4 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/error_recovery/types
+card end
+layout end

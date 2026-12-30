@@ -17,3 +17,63 @@ report_error.run - converted from report_error.rs
 shell_warning.run - converted from shell_warning.rs
 short_handler.run - converted from short_handler.rs
 list end
+
+layout start
+name: map-src-console-protocol-errors
+caption: errors
+card start
+target: src/console_protocol/errors/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/errors
+card end
+card start
+target: src/console_protocol/errors/chained_error.run
+place: 1 0
+caption: chained error (subnet-engine/engine-console/src/console_protocol/errors/chained_error.rs)
+card end
+card start
+target: src/console_protocol/errors/compile_error.run
+place: 2 0
+caption: compile error (subnet-engine/engine-console/src/console_protocol/errors/compile_error.rs)
+card end
+card start
+target: src/console_protocol/errors/config.run
+place: 3 0
+caption: config (subnet-engine/engine-console/src/console_protocol/errors/config.rs)
+card end
+card start
+target: src/console_protocol/errors/labeled_error.run
+place: 4 0
+caption: labeled error (subnet-engine/engine-console/src/console_protocol/errors/labeled_error.rs)
+card end
+card start
+target: src/console_protocol/errors/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_protocol/errors/mod.rs)
+card end
+card start
+target: src/console_protocol/errors/parse_error.run
+place: 0 1
+caption: parse error (subnet-engine/engine-console/src/console_protocol/errors/parse_error.rs)
+card end
+card start
+target: src/console_protocol/errors/parse_warning.run
+place: 1 1
+caption: parse warning (subnet-engine/engine-console/src/console_protocol/errors/parse_warning.rs)
+card end
+card start
+target: src/console_protocol/errors/report_error.run
+place: 2 1
+caption: report error (subnet-engine/engine-console/src/console_protocol/errors/report_error.rs)
+card end
+card start
+target: src/console_protocol/errors/shell_warning.run
+place: 3 1
+caption: shell warning (subnet-engine/engine-console/src/console_protocol/errors/shell_warning.rs)
+card end
+card start
+target: src/console_protocol/errors/short_handler.run
+place: 4 1
+caption: short handler (subnet-engine/engine-console/src/console_protocol/errors/short_handler.rs)
+card end
+layout end

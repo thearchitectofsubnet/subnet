@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 reader.run - converted from reader.rs
 writer.run - converted from writer.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-multiplex
+caption: multiplex
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/borrowed.run
+place: 1 0
+caption: borrowed (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/borrowe
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/codec.run
+place: 2 0
+caption: codec (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/codec.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/frame.run
+place: 3 0
+caption: frame (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/frame.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/helpers.run
+place: 4 0
+caption: helpers (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/helpers.
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/reader.run
+place: 0 1
+caption: reader (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/reader.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/writer.run
+place: 1 1
+caption: writer (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/writer.rs
+card end
+layout end

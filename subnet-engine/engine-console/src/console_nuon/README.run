@@ -9,3 +9,23 @@ list start
 from.run - converted from from.rs
 to.run - converted from to.rs
 list end
+
+layout start
+name: map-src-console-nuon
+caption: console_nuon
+card start
+target: src/console_nuon/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_nuon
+card end
+card start
+target: src/console_nuon/from.run
+place: 1 0
+caption: from (subnet-engine/engine-console/src/console_nuon/from.rs)
+card end
+card start
+target: src/console_nuon/to.run
+place: 2 0
+caption: to (subnet-engine/engine-console/src/console_nuon/to.rs)
+card end
+layout end

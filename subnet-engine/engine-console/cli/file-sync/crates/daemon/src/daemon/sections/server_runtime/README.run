@@ -19,3 +19,73 @@ socket_options.run - converted from socket_options.rs
 tests.run - converted from tests.rs
 workers.run - converted from workers.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-server-runtime
+caption: server_runtime
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/accept_engine.run
+place: 1 0
+caption: accept engine (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/accept_loop.run
+place: 2 0
+caption: accept loop (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/connection.run
+place: 3 0
+caption: connection (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/connection_context.run
+place: 4 0
+caption: connection context (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/se
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/connection_counter.run
+place: 5 0
+caption: connection counter (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/se
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/listener.run
+place: 0 1
+caption: listener (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/ser
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/pid_file.run
+place: 1 1
+caption: pid file (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/ser
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/quic_listener.run
+place: 2 1
+caption: quic listener (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/reload.run
+place: 3 1
+caption: reload (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/serve
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/socket_options.run
+place: 4 1
+caption: socket options (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/tests.run
+place: 5 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/server
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/server_runtime/workers.run
+place: 0 2
+caption: workers (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/serv
+card end
+layout end

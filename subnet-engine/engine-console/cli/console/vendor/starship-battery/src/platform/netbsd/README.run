@@ -13,3 +13,43 @@ mod.run - converted from mod.rs
 sysmon.run - converted from sysmon.rs
 utils.run - converted from utils.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-netbsd
+caption: netbsd
+card start
+target: cli/console/vendor/starship-battery/src/platform/netbsd/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/netbsd/device.run
+place: 1 0
+caption: device (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/netb
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/netbsd/iterator.run
+place: 2 0
+caption: iterator (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/ne
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/netbsd/manager.run
+place: 3 0
+caption: manager (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/net
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/netbsd/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/netbsd/
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/netbsd/sysmon.run
+place: 5 0
+caption: sysmon (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/netb
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/netbsd/utils.run
+place: 0 1
+caption: utils (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/netbs
+card end
+layout end

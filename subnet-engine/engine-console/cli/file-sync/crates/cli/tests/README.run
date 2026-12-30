@@ -71,3 +71,333 @@ upstream_compat_filter_rule_parse.run - converted from upstream_compat_filter_ru
 windows_source_glob.run - converted from windows_source_glob.rs
 write_batch_choice_refusal.run - converted from write_batch_choice_refusal.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-tests
+caption: tests
+card start
+target: cli/file-sync/crates/cli/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+card end
+card start
+target: cli/file-sync/crates/cli/tests/archive_flag_completeness.run
+place: 1 0
+caption: archive flag completeness (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/arc
+card end
+card start
+target: cli/file-sync/crates/cli/tests/archive_flag_ordering.run
+place: 2 0
+caption: archive flag ordering (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/archive
+card end
+card start
+target: cli/file-sync/crates/cli/tests/archive_mode.run
+place: 3 0
+caption: archive mode (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/archive_mode.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/tests/argument_defaults_boolean.run
+place: 4 0
+caption: argument defaults boolean (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/arg
+card end
+card start
+target: cli/file-sync/crates/cli/tests/argument_defaults_special.run
+place: 5 0
+caption: argument defaults special (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/arg
+card end
+card start
+target: cli/file-sync/crates/cli/tests/argument_defaults_values.run
+place: 0 1
+caption: argument defaults values (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/argu
+card end
+card start
+target: cli/file-sync/crates/cli/tests/argument_errors.run
+place: 1 1
+caption: argument errors (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/argument_erro
+card end
+card start
+target: cli/file-sync/crates/cli/tests/backup_dir_unusual_values.run
+place: 2 1
+caption: backup dir unusual values (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/bac
+card end
+card start
+target: cli/file-sync/crates/cli/tests/client_output_locale_escaping.run
+place: 3 1
+caption: client output locale escaping (subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+card end
+card start
+target: cli/file-sync/crates/cli/tests/client_stderr_control_byte_escaping.run
+place: 4 1
+caption: client stderr control byte escaping (subnet-engine/engine-console/cli/file-sync/crates/cli
+card end
+card start
+target: cli/file-sync/crates/cli/tests/contimeout_daemon_only.run
+place: 5 1
+caption: contimeout daemon only (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/contim
+card end
+card start
+target: cli/file-sync/crates/cli/tests/daemon_module_change_dir.run
+place: 0 2
+caption: daemon module change dir (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/daem
+card end
+card start
+target: cli/file-sync/crates/cli/tests/daemon_over_rsh_exit_status.run
+place: 1 2
+caption: daemon over rsh exit status (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/d
+card end
+card start
+target: cli/file-sync/crates/cli/tests/daemon_over_rsh_log.run
+place: 2 2
+caption: daemon over rsh log (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/daemon_ov
+card end
+card start
+target: cli/file-sync/crates/cli/tests/daemon_over_rsh_stderr.run
+place: 3 2
+caption: daemon over rsh stderr (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/daemon
+card end
+card start
+target: cli/file-sync/crates/cli/tests/delta_total_line_oracle.run
+place: 4 2
+caption: delta total line oracle (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/delta
+card end
+card start
+target: cli/file-sync/crates/cli/tests/deprecated_option_aliases.run
+place: 5 2
+caption: deprecated option aliases (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/dep
+card end
+card start
+target: cli/file-sync/crates/cli/tests/dir_merge_x_modifier.run
+place: 0 3
+caption: dir merge x modifier (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/dir_merg
+card end
+card start
+target: cli/file-sync/crates/cli/tests/environment_variable_defaults.run
+place: 1 3
+caption: environment variable defaults (subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+card end
+card start
+target: cli/file-sync/crates/cli/tests/excluded_operand_implied_dirs.run
+place: 2 3
+caption: excluded operand implied dirs (subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+card end
+card start
+target: cli/file-sync/crates/cli/tests/feature_propagation.run
+place: 3 3
+caption: feature propagation (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/feature_p
+card end
+card start
+target: cli/file-sync/crates/cli/tests/files_from_iconv_protect_args.run
+place: 4 3
+caption: files from iconv protect args (subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+card end
+card start
+target: cli/file-sync/crates/cli/tests/files_from_recursion_survives.run
+place: 5 3
+caption: files from recursion survives (subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+card end
+card start
+target: cli/file-sync/crates/cli/tests/filter_trailing_slash_wild3.run
+place: 0 4
+caption: filter trailing slash wild3 (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/f
+card end
+card start
+target: cli/file-sync/crates/cli/tests/hard_links_devices_pairing.run
+place: 1 4
+caption: hard links devices pairing (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/ha
+card end
+card start
+target: cli/file-sync/crates/cli/tests/inc_recurse_capability_gate.run
+place: 2 4
+caption: inc recurse capability gate (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/i
+card end
+card start
+target: cli/file-sync/crates/cli/tests/last_wins_option_pairs.run
+place: 3 4
+caption: last wins option pairs (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/last_w
+card end
+card start
+target: cli/file-sync/crates/cli/tests/links_copy_links_pairing.run
+place: 4 4
+caption: links copy links pairing (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/link
+card end
+card start
+target: cli/file-sync/crates/cli/tests/live_diagnostic_order.run
+place: 5 4
+caption: live diagnostic order (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/live_di
+card end
+card start
+target: cli/file-sync/crates/cli/tests/local_delta_short_sum_redo.run
+place: 0 5
+caption: local delta short sum redo (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/lo
+card end
+card start
+target: cli/file-sync/crates/cli/tests/local_listing_order.run
+place: 1 5
+caption: local listing order (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/local_lis
+card end
+card start
+target: cli/file-sync/crates/cli/tests/local_vvv_role_traces.run
+place: 2 5
+caption: local vvv role traces (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/local_v
+card end
+card start
+target: cli/file-sync/crates/cli/tests/log_file_control_char_escape.run
+place: 3 5
+caption: log file control char escape (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/
+card end
+card start
+target: cli/file-sync/crates/cli/tests/lone_h_help.run
+place: 4 5
+caption: lone h help (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/lone_h_help.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/tests/max_alloc_zero.run
+place: 5 5
+caption: max alloc zero (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/max_alloc_zero
+card end
+card start
+target: cli/file-sync/crates/cli/tests/mkpath_through_a_regular_file.run
+place: 0 6
+caption: mkpath through a regular file (subnet-engine/engine-console/cli/file-sync/crates/cli/tests
+card end
+card start
+target: cli/file-sync/crates/cli/tests/mutually_exclusive_options.run
+place: 1 6
+caption: mutually exclusive options (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/mu
+card end
+card start
+target: cli/file-sync/crates/cli/tests/option_combinations_delete.run
+place: 2 6
+caption: option combinations delete (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/op
+card end
+card start
+target: cli/file-sync/crates/cli/tests/option_combinations_flags.run
+place: 3 6
+caption: option combinations flags (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/opt
+card end
+card start
+target: cli/file-sync/crates/cli/tests/option_precedence_tri_state.run
+place: 4 6
+caption: option precedence tri state (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/o
+card end
+card start
+target: cli/file-sync/crates/cli/tests/option_validation_parity.run
+place: 5 6
+caption: option validation parity (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/opti
+card end
+card start
+target: cli/file-sync/crates/cli/tests/output_parity.run
+place: 0 7
+caption: output parity (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/output_parity.r
+card end
+card start
+target: cli/file-sync/crates/cli/tests/pipeline_debug_word.run
+place: 1 7
+caption: pipeline debug word (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/pipeline_
+card end
+card start
+target: cli/file-sync/crates/cli/tests/pull_temp_open_failure.run
+place: 2 7
+caption: pull temp open failure (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/pull_t
+card end
+card start
+target: cli/file-sync/crates/cli/tests/receiver_preflight_refusals.run
+place: 3 7
+caption: receiver preflight refusals (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/r
+card end
+card start
+target: cli/file-sync/crates/cli/tests/reflink_flag.run
+place: 4 7
+caption: reflink flag (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/reflink_flag.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/tests/relative_absolute_operand_names.run
+place: 5 7
+caption: relative absolute operand names (subnet-engine/engine-console/cli/file-sync/crates/cli/tes
+card end
+card start
+target: cli/file-sync/crates/cli/tests/relative_absolute_operand_push_names.run
+place: 0 8
+caption: relative absolute operand push names (subnet-engine/engine-console/cli/file-sync/crates/cl
+card end
+card start
+target: cli/file-sync/crates/cli/tests/relative_dot_root_row.run
+place: 1 8
+caption: relative dot root row (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/relativ
+card end
+card start
+target: cli/file-sync/crates/cli/tests/relative_dot_root_skipped_directory.run
+place: 2 8
+caption: relative dot root skipped directory (subnet-engine/engine-console/cli/file-sync/crates/cli
+card end
+card start
+target: cli/file-sync/crates/cli/tests/remote_name_before_data.run
+place: 3 8
+caption: remote name before data (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/remot
+card end
+card start
+target: cli/file-sync/crates/cli/tests/remote_option_server_parse.run
+place: 4 8
+caption: remote option server parse (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/re
+card end
+card start
+target: cli/file-sync/crates/cli/tests/remote_shell_child_env.run
+place: 5 8
+caption: remote shell child env (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/remote
+card end
+card start
+target: cli/file-sync/crates/cli/tests/remote_to_remote_refused.run
+place: 0 9
+caption: remote to remote refused (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/remo
+card end
+card start
+target: cli/file-sync/crates/cli/tests/rsh_daemon_early_eof.run
+place: 1 9
+caption: rsh daemon early eof (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/rsh_daem
+card end
+card start
+target: cli/file-sync/crates/cli/tests/rsh_daemon_module_refusal.run
+place: 2 9
+caption: rsh daemon module refusal (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/rsh
+card end
+card start
+target: cli/file-sync/crates/cli/tests/rsh_daemon_refused_request.run
+place: 3 9
+caption: rsh daemon refused request (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/rs
+card end
+card start
+target: cli/file-sync/crates/cli/tests/rsync_rsh_env_daemon_socket.run
+place: 4 9
+caption: rsync rsh env daemon socket (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/r
+card end
+card start
+target: cli/file-sync/crates/cli/tests/server_io_timeout.run
+place: 5 9
+caption: server io timeout (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/server_io_t
+card end
+card start
+target: cli/file-sync/crates/cli/tests/stderr_whole_line_writes.run
+place: 0 10
+caption: stderr whole line writes (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/stde
+card end
+card start
+target: cli/file-sync/crates/cli/tests/upstream_arg_fidelity.run
+place: 1 10
+caption: upstream arg fidelity (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/upstrea
+card end
+card start
+target: cli/file-sync/crates/cli/tests/upstream_compat_filter_rule_parse.run
+place: 2 10
+caption: upstream compat filter rule parse (subnet-engine/engine-console/cli/file-sync/crates/cli/t
+card end
+card start
+target: cli/file-sync/crates/cli/tests/windows_source_glob.run
+place: 3 10
+caption: windows source glob (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/windows_s
+card end
+card start
+target: cli/file-sync/crates/cli/tests/write_batch_choice_refusal.run
+place: 4 10
+caption: write batch choice refusal (subnet-engine/engine-console/cli/file-sync/crates/cli/tests/wr
+card end
+layout end

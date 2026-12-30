@@ -13,3 +13,43 @@ orchestration.run - converted from orchestration.rs
 sandbox.run - converted from sandbox.rs
 streams.run - converted from streams.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-module-access-transfer
+caption: transfer
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer/draining_reader.run
+place: 1 0
+caption: draining reader (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/secti
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer/graceful_close.run
+place: 2 0
+caption: graceful close (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer/io_progress.run
+place: 3 0
+caption: io progress (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer/orchestration.run
+place: 4 0
+caption: orchestration (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer/sandbox.run
+place: 5 0
+caption: sandbox (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modu
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/transfer/streams.run
+place: 0 1
+caption: streams (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/modu
+card end
+layout end

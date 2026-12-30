@@ -12,3 +12,38 @@ filters.run - converted from filters.rs
 local_child.run - converted from local_child.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-run
+caption: run
+card start
+target: cli/file-sync/crates/core/src/client/run/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/run/batch.run
+place: 1 0
+caption: batch (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/run/batch.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/run/checksum_refusal.run
+place: 2 0
+caption: checksum refusal (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/run/ch
+card end
+card start
+target: cli/file-sync/crates/core/src/client/run/filters.run
+place: 3 0
+caption: filters (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/run/filters.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/run/local_child.run
+place: 4 0
+caption: local child (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/run/local_c
+card end
+card start
+target: cli/file-sync/crates/core/src/client/run/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/run/mod.rs)
+card end
+layout end

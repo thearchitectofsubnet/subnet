@@ -15,3 +15,53 @@ sse41.run - converted from sse41.rs
 ssse3.run - converted from ssse3.rs
 wasm.run - converted from wasm.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src-simd-batch-md5-simd
+caption: md5_simd
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/avx2.run
+place: 1 0
+caption: avx2 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd/
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/avx512.run
+place: 2 0
+caption: avx512 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_sim
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd/m
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/neon.run
+place: 4 0
+caption: neon (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd/
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/sse2.run
+place: 5 0
+caption: sse2 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd/
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/sse41.run
+place: 0 1
+caption: sse41 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/ssse3.run
+place: 1 1
+caption: ssse3 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md5_simd/wasm.run
+place: 2 1
+caption: wasm (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md5_simd/
+card end
+layout end

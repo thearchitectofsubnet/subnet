@@ -23,3 +23,93 @@ overrides.run - converted from overrides.rs
 pipelined_state.run - converted from pipelined_state.rs
 win_copy.run - converted from win_copy.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy
+caption: local_copy
+card start
+target: cli/file-sync/crates/engine/src/local_copy/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/alt_basis.run
+place: 1 0
+caption: alt basis (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/alt_bas
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/clean_fname_collapse_tests.run
+place: 2 0
+caption: clean fname collapse tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/clonefile.run
+place: 3 0
+caption: clonefile (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/clonefi
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/context.run
+place: 4 0
+caption: context (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/context.r
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_del.run
+place: 5 0
+caption: debug del (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug_d
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_flist.run
+place: 0 1
+caption: debug flist (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/debug_send.run
+place: 1 1
+caption: debug send (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/debug_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/deferred_sync.run
+place: 2 1
+caption: deferred sync (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/def
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/error.run
+place: 3 1
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/error.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/filter_program_internal_tests.run
+place: 4 1
+caption: filter program internal tests (subnet-engine/engine-console/cli/file-sync/crates/engine/sr
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/metadata_sync.run
+place: 5 1
+caption: metadata sync (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/met
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/mod.run
+place: 0 2
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/operands.run
+place: 1 2
+caption: operands (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/operands
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/overrides.run
+place: 2 2
+caption: overrides (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/overrid
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/pipelined_state.run
+place: 3 2
+caption: pipelined state (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/p
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/win_copy.run
+place: 4 2
+caption: win copy (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/win_copy
+card end
+layout end

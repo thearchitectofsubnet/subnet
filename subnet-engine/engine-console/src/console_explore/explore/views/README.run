@@ -12,3 +12,38 @@ preview.run - converted from preview.rs
 try.run - converted from try.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-views
+caption: views
+card start
+target: src/console_explore/explore/views/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/views
+card end
+card start
+target: src/console_explore/explore/views/colored_text_widget.run
+place: 1 0
+caption: colored text widget (subnet-engine/engine-console/src/console_explore/explore/views/colore
+card end
+card start
+target: src/console_explore/explore/views/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/views/mod.rs)
+card end
+card start
+target: src/console_explore/explore/views/preview.run
+place: 3 0
+caption: preview (subnet-engine/engine-console/src/console_explore/explore/views/preview.rs)
+card end
+card start
+target: src/console_explore/explore/views/try.run
+place: 4 0
+caption: try (subnet-engine/engine-console/src/console_explore/explore/views/try.rs)
+card end
+card start
+target: src/console_explore/explore/views/util.run
+place: 5 0
+caption: util (subnet-engine/engine-console/src/console_explore/explore/views/util.rs)
+card end
+layout end

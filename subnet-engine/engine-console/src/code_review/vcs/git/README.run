@@ -17,3 +17,63 @@ rename_tests.run - converted from rename_tests.rs
 repository.run - converted from repository.rs
 staging.run - converted from staging.rs
 list end
+
+layout start
+name: map-src-code-review-vcs-git
+caption: git
+card start
+target: src/code_review/vcs/git/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/vcs/git
+card end
+card start
+target: src/code_review/vcs/git/cli.run
+place: 1 0
+caption: cli (subnet-engine/engine-console/src/code_review/vcs/git/cli.rs)
+card end
+card start
+target: src/code_review/vcs/git/context.run
+place: 2 0
+caption: context (subnet-engine/engine-console/src/code_review/vcs/git/context.rs)
+card end
+card start
+target: src/code_review/vcs/git/diff.run
+place: 3 0
+caption: diff (subnet-engine/engine-console/src/code_review/vcs/git/diff.rs)
+card end
+card start
+target: src/code_review/vcs/git/drafts.run
+place: 4 0
+caption: drafts (subnet-engine/engine-console/src/code_review/vcs/git/drafts.rs)
+card end
+card start
+target: src/code_review/vcs/git/libgit2.run
+place: 5 0
+caption: libgit2 (subnet-engine/engine-console/src/code_review/vcs/git/libgit2.rs)
+card end
+card start
+target: src/code_review/vcs/git/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/code_review/vcs/git/mod.rs)
+card end
+card start
+target: src/code_review/vcs/git/raw.run
+place: 1 1
+caption: raw (subnet-engine/engine-console/src/code_review/vcs/git/raw.rs)
+card end
+card start
+target: src/code_review/vcs/git/rename_tests.run
+place: 2 1
+caption: rename tests (subnet-engine/engine-console/src/code_review/vcs/git/rename_tests.rs)
+card end
+card start
+target: src/code_review/vcs/git/repository.run
+place: 3 1
+caption: repository (subnet-engine/engine-console/src/code_review/vcs/git/repository.rs)
+card end
+card start
+target: src/code_review/vcs/git/staging.run
+place: 4 1
+caption: staging (subnet-engine/engine-console/src/code_review/vcs/git/staging.rs)
+card end
+layout end

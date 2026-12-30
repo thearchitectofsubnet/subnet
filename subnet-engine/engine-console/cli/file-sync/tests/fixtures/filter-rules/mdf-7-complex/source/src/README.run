@@ -8,3 +8,18 @@ paragraph end
 list start
 main.run - converted from main.rs
 list end
+
+layout start
+name: map-cli-file-sync-tests-fixtures-filter-rules-mdf-7-complex-source-src
+caption: src
+card start
+target: cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/source/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/tests/fixtures/filt
+card end
+card start
+target: cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex/source/src/main.run
+place: 1 0
+caption: main (subnet-engine/engine-console/cli/file-sync/tests/fixtures/filter-rules/mdf-7-complex
+card end
+layout end

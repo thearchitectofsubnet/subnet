@@ -10,3 +10,28 @@ buffer.run - converted from buffer.rs
 comments.run - converted from comments.rs
 positions.run - converted from positions.rs
 list end
+
+layout start
+name: map-core-runfile-text
+caption: text
+card start
+target: core/runfile/text/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/text
+card end
+card start
+target: core/runfile/text/buffer.run
+place: 1 0
+caption: buffer (subnet-engine/engine-console/core/runfile/text/buffer.rs)
+card end
+card start
+target: core/runfile/text/comments.run
+place: 2 0
+caption: comments (subnet-engine/engine-console/core/runfile/text/comments.rs)
+card end
+card start
+target: core/runfile/text/positions.run
+place: 3 0
+caption: positions (subnet-engine/engine-console/core/runfile/text/positions.rs)
+card end
+layout end

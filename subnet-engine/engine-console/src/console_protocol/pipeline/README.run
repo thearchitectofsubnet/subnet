@@ -15,3 +15,53 @@ out_dest.run - converted from out_dest.rs
 pipeline_data.run - converted from pipeline_data.rs
 signals.run - converted from signals.rs
 list end
+
+layout start
+name: map-src-console-protocol-pipeline
+caption: pipeline
+card start
+target: src/console_protocol/pipeline/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/pipeline
+card end
+card start
+target: src/console_protocol/pipeline/byte_stream.run
+place: 1 0
+caption: byte stream (subnet-engine/engine-console/src/console_protocol/pipeline/byte_stream.rs)
+card end
+card start
+target: src/console_protocol/pipeline/handlers.run
+place: 2 0
+caption: handlers (subnet-engine/engine-console/src/console_protocol/pipeline/handlers.rs)
+card end
+card start
+target: src/console_protocol/pipeline/list_stream.run
+place: 3 0
+caption: list stream (subnet-engine/engine-console/src/console_protocol/pipeline/list_stream.rs)
+card end
+card start
+target: src/console_protocol/pipeline/metadata.run
+place: 4 0
+caption: metadata (subnet-engine/engine-console/src/console_protocol/pipeline/metadata.rs)
+card end
+card start
+target: src/console_protocol/pipeline/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/console_protocol/pipeline/mod.rs)
+card end
+card start
+target: src/console_protocol/pipeline/out_dest.run
+place: 0 1
+caption: out dest (subnet-engine/engine-console/src/console_protocol/pipeline/out_dest.rs)
+card end
+card start
+target: src/console_protocol/pipeline/pipeline_data.run
+place: 1 1
+caption: pipeline data (subnet-engine/engine-console/src/console_protocol/pipeline/pipeline_data.rs
+card end
+card start
+target: src/console_protocol/pipeline/signals.run
+place: 2 1
+caption: signals (subnet-engine/engine-console/src/console_protocol/pipeline/signals.rs)
+card end
+layout end

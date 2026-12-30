@@ -1,0 +1,79 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/user
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+buffer-pool-tuning.run - buffer-pool-tuning (subnet-engine/engine-console/cli/file-sync/docs/user/buffer-pool-tunin
+checksum-performance.run - checksum-performance (subnet-engine/engine-console/cli/file-sync/docs/user/checksum-perfor
+daemon-concurrency-limits.run - daemon-concurrency-limits (subnet-engine/engine-console/cli/file-sync/docs/user/daemon-con
+filter-rules-status.run - filter-rules-status (subnet-engine/engine-console/cli/file-sync/docs/user/filter-rules-sta
+interop-compatibility-matrix.run - interop-compatibility-matrix (subnet-engine/engine-console/cli/file-sync/docs/user/interop
+interop-compatibility.run - interop-compatibility (subnet-engine/engine-console/cli/file-sync/docs/user/interop-compat
+partial-interrupt-behavior.run - partial-interrupt-behavior (subnet-engine/engine-console/cli/file-sync/docs/user/partial-i
+platform-support.run - platform-support (subnet-engine/engine-console/cli/file-sync/docs/user/platform-support.md
+windows-feature-matrix.run - windows-feature-matrix (subnet-engine/engine-console/cli/file-sync/docs/user/windows-featu
+windows-support-matrix.run - windows-support-matrix (subnet-engine/engine-console/cli/file-sync/docs/user/windows-suppo
+xattr-acl-cross-platform.run - xattr-acl-cross-platform (subnet-engine/engine-console/cli/file-sync/docs/user/xattr-acl-c
+list end
+layout start
+name: map-cli-file-sync-docs-user
+caption: user
+card start
+target: cli/file-sync/docs/user/buffer-pool-tuning.run
+place: 0 0
+caption: buffer-pool-tuning (subnet-engine/engine-console/cli/file-sync/docs/user/buffer-pool-tunin
+card end
+card start
+target: cli/file-sync/docs/user/checksum-performance.run
+place: 1 0
+caption: checksum-performance (subnet-engine/engine-console/cli/file-sync/docs/user/checksum-perfor
+card end
+card start
+target: cli/file-sync/docs/user/daemon-concurrency-limits.run
+place: 2 0
+caption: daemon-concurrency-limits (subnet-engine/engine-console/cli/file-sync/docs/user/daemon-con
+card end
+card start
+target: cli/file-sync/docs/user/filter-rules-status.run
+place: 3 0
+caption: filter-rules-status (subnet-engine/engine-console/cli/file-sync/docs/user/filter-rules-sta
+card end
+card start
+target: cli/file-sync/docs/user/interop-compatibility-matrix.run
+place: 4 0
+caption: interop-compatibility-matrix (subnet-engine/engine-console/cli/file-sync/docs/user/interop
+card end
+card start
+target: cli/file-sync/docs/user/interop-compatibility.run
+place: 5 0
+caption: interop-compatibility (subnet-engine/engine-console/cli/file-sync/docs/user/interop-compat
+card end
+card start
+target: cli/file-sync/docs/user/partial-interrupt-behavior.run
+place: 0 1
+caption: partial-interrupt-behavior (subnet-engine/engine-console/cli/file-sync/docs/user/partial-i
+card end
+card start
+target: cli/file-sync/docs/user/platform-support.run
+place: 1 1
+caption: platform-support (subnet-engine/engine-console/cli/file-sync/docs/user/platform-support.md
+card end
+card start
+target: cli/file-sync/docs/user/windows-feature-matrix.run
+place: 2 1
+caption: windows-feature-matrix (subnet-engine/engine-console/cli/file-sync/docs/user/windows-featu
+card end
+card start
+target: cli/file-sync/docs/user/windows-support-matrix.run
+place: 3 1
+caption: windows-support-matrix (subnet-engine/engine-console/cli/file-sync/docs/user/windows-suppo
+card end
+card start
+target: cli/file-sync/docs/user/xattr-acl-cross-platform.run
+place: 4 1
+caption: xattr-acl-cross-platform (subnet-engine/engine-console/cli/file-sync/docs/user/xattr-acl-c
+card end
+layout end

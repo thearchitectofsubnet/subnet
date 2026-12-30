@@ -8,3 +8,18 @@ paragraph end
 list start
 init.run - converted from init.rs
 list end
+
+layout start
+name: map-server-profiles-cli-tests
+caption: tests
+card start
+target: server/profiles/cli/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/server/profiles/cli/tests
+card end
+card start
+target: server/profiles/cli/tests/init.run
+place: 1 0
+caption: init (subnet-engine/engine-console/server/profiles/cli/tests/init.rs)
+card end
+layout end

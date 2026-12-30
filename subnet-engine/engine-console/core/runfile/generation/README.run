@@ -10,3 +10,28 @@ directory-map.run - converted from directory-map.rs
 plan.run - converted from plan.rs
 write.run - converted from write.rs
 list end
+
+layout start
+name: map-core-runfile-generation
+caption: generation
+card start
+target: core/runfile/generation/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/generation
+card end
+card start
+target: core/runfile/generation/directory-map.run
+place: 1 0
+caption: directory-map (subnet-engine/engine-console/core/runfile/generation/directory-map.rs)
+card end
+card start
+target: core/runfile/generation/plan.run
+place: 2 0
+caption: plan (subnet-engine/engine-console/core/runfile/generation/plan.rs)
+card end
+card start
+target: core/runfile/generation/write.run
+place: 3 0
+caption: write (subnet-engine/engine-console/core/runfile/generation/write.rs)
+card end
+layout end

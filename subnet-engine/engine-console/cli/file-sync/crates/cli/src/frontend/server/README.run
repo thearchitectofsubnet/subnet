@@ -18,3 +18,68 @@ run.run - converted from run.rs
 tests.run - converted from tests.rs
 windows_osstring_tests.run - converted from windows_osstring_tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-server
+caption: server
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/argv_filters.run
+place: 1 0
+caption: argv filters (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server/ar
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/daemon.run
+place: 2 0
+caption: daemon (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server/daemon.r
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/flags.run
+place: 3 0
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server/flags.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/parallel_delta_env.run
+place: 5 0
+caption: parallel delta env (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/ser
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/parse.run
+place: 0 1
+caption: parse (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server/parse.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/remote_option_tests.run
+place: 1 1
+caption: remote option tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/se
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/roundtrip_tests.run
+place: 2 1
+caption: roundtrip tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/run.run
+place: 3 1
+caption: run (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server/run.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/tests.run
+place: 4 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/server/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/server/windows_osstring_tests.run
+place: 5 1
+caption: windows osstring tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend
+card end
+layout end

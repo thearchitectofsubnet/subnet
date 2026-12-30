@@ -15,3 +15,53 @@ mod.run - converted from mod.rs
 receive.run - converted from receive.rs
 support.run - converted from support.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-multiplex-tests
+caption: tests
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/borrowed.run
+place: 1 0
+caption: borrowed (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/b
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/error_paths.run
+place: 2 0
+caption: error paths (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/test
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/frame.run
+place: 3 0
+caption: frame (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/fram
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/io_activation.run
+place: 4 0
+caption: io activation (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/te
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/limits.run
+place: 5 0
+caption: limits (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/lim
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/mod.rs
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/receive.run
+place: 1 1
+caption: receive (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/re
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/support.run
+place: 2 1
+caption: support (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/su
+card end
+layout end

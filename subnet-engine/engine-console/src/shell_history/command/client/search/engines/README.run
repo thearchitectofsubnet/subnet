@@ -9,3 +9,23 @@ list start
 db.run - converted from db.rs
 skim.run - converted from skim.rs
 list end
+
+layout start
+name: map-src-shell-history-command-client-search-engines
+caption: engines
+card start
+target: src/shell_history/command/client/search/engines/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history/command/client/
+card end
+card start
+target: src/shell_history/command/client/search/engines/db.run
+place: 1 0
+caption: db (subnet-engine/engine-console/src/shell_history/command/client/search/engines/db.rs)
+card end
+card start
+target: src/shell_history/command/client/search/engines/skim.run
+place: 2 0
+caption: skim (subnet-engine/engine-console/src/shell_history/command/client/search/engines/skim.rs
+card end
+layout end

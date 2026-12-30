@@ -11,3 +11,33 @@ directories.run - converted from directories.rs
 locks.run - converted from locks.rs
 track-files.run - converted from track-files.rs
 list end
+
+layout start
+name: map-core-runfile-machine
+caption: machine
+card start
+target: core/runfile/machine/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/machine
+card end
+card start
+target: core/runfile/machine/cancel.run
+place: 1 0
+caption: cancel (subnet-engine/engine-console/core/runfile/machine/cancel.rs)
+card end
+card start
+target: core/runfile/machine/directories.run
+place: 2 0
+caption: directories (subnet-engine/engine-console/core/runfile/machine/directories.rs)
+card end
+card start
+target: core/runfile/machine/locks.run
+place: 3 0
+caption: locks (subnet-engine/engine-console/core/runfile/machine/locks.rs)
+card end
+card start
+target: core/runfile/machine/track-files.run
+place: 4 0
+caption: track-files (subnet-engine/engine-console/core/runfile/machine/track-files.rs)
+card end
+layout end

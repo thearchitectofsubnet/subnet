@@ -1,0 +1,73 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/architecture
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+bgid-lifecycle.run - bgid-lifecycle (subnet-engine/engine-console/cli/file-sync/docs/architecture/bgid-lifecycl
+delete-during.run - delete-during (subnet-engine/engine-console/cli/file-sync/docs/architecture/delete-during.
+delete-module.run - delete-module (subnet-engine/engine-console/cli/file-sync/docs/architecture/delete-module.
+dependency-map.run - dependency-map (subnet-engine/engine-console/cli/file-sync/docs/architecture/dependency-ma
+drain-error-recovery.run - drain-error-recovery (subnet-engine/engine-console/cli/file-sync/docs/architecture/drain-e
+mutex-poison-policy.run - mutex-poison-policy (subnet-engine/engine-console/cli/file-sync/docs/architecture/mutex-po
+parallelization.run - parallelization (subnet-engine/engine-console/cli/file-sync/docs/architecture/parallelizat
+reorder-buffer.run - reorder-buffer (subnet-engine/engine-console/cli/file-sync/docs/architecture/reorder-buffe
+session-overview-ddp-async-iouring.run - session-overview-ddp-async-iouring (subnet-engine/engine-console/cli/file-sync/docs/archit
+walkthrough.run - walkthrough (subnet-engine/engine-console/cli/file-sync/docs/architecture/walkthrough.md)
+list end
+layout start
+name: map-cli-file-sync-docs-architecture
+caption: architecture
+card start
+target: cli/file-sync/docs/architecture/bgid-lifecycle.run
+place: 0 0
+caption: bgid-lifecycle (subnet-engine/engine-console/cli/file-sync/docs/architecture/bgid-lifecycl
+card end
+card start
+target: cli/file-sync/docs/architecture/delete-during.run
+place: 1 0
+caption: delete-during (subnet-engine/engine-console/cli/file-sync/docs/architecture/delete-during.
+card end
+card start
+target: cli/file-sync/docs/architecture/delete-module.run
+place: 2 0
+caption: delete-module (subnet-engine/engine-console/cli/file-sync/docs/architecture/delete-module.
+card end
+card start
+target: cli/file-sync/docs/architecture/dependency-map.run
+place: 3 0
+caption: dependency-map (subnet-engine/engine-console/cli/file-sync/docs/architecture/dependency-ma
+card end
+card start
+target: cli/file-sync/docs/architecture/drain-error-recovery.run
+place: 4 0
+caption: drain-error-recovery (subnet-engine/engine-console/cli/file-sync/docs/architecture/drain-e
+card end
+card start
+target: cli/file-sync/docs/architecture/mutex-poison-policy.run
+place: 5 0
+caption: mutex-poison-policy (subnet-engine/engine-console/cli/file-sync/docs/architecture/mutex-po
+card end
+card start
+target: cli/file-sync/docs/architecture/parallelization.run
+place: 0 1
+caption: parallelization (subnet-engine/engine-console/cli/file-sync/docs/architecture/parallelizat
+card end
+card start
+target: cli/file-sync/docs/architecture/reorder-buffer.run
+place: 1 1
+caption: reorder-buffer (subnet-engine/engine-console/cli/file-sync/docs/architecture/reorder-buffe
+card end
+card start
+target: cli/file-sync/docs/architecture/session-overview-ddp-async-iouring.run
+place: 2 1
+caption: session-overview-ddp-async-iouring (subnet-engine/engine-console/cli/file-sync/docs/archit
+card end
+card start
+target: cli/file-sync/docs/architecture/walkthrough.run
+place: 3 1
+caption: walkthrough (subnet-engine/engine-console/cli/file-sync/docs/architecture/walkthrough.md)
+card end
+layout end

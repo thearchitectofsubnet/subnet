@@ -22,3 +22,88 @@ result_item.run - converted from result_item.rs
 results.run - converted from results.rs
 status_bar.run - converted from status_bar.rs
 list end
+
+layout start
+name: map-src-fuzzy-finder-screen
+caption: screen
+card start
+target: src/fuzzy_finder/screen/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/fuzzy_finder/screen
+card end
+card start
+target: src/fuzzy_finder/screen/action_picker.run
+place: 1 0
+caption: action picker (subnet-engine/engine-console/src/fuzzy_finder/screen/action_picker.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/colors.run
+place: 2 0
+caption: colors (subnet-engine/engine-console/src/fuzzy_finder/screen/colors.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/constants.run
+place: 3 0
+caption: constants (subnet-engine/engine-console/src/fuzzy_finder/screen/constants.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/help_panel.run
+place: 4 0
+caption: help panel (subnet-engine/engine-console/src/fuzzy_finder/screen/help_panel.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/input.run
+place: 5 0
+caption: input (subnet-engine/engine-console/src/fuzzy_finder/screen/input.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/keybindings.run
+place: 0 1
+caption: keybindings (subnet-engine/engine-console/src/fuzzy_finder/screen/keybindings.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/layout.run
+place: 1 1
+caption: layout (subnet-engine/engine-console/src/fuzzy_finder/screen/layout.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/logo.run
+place: 2 1
+caption: logo (subnet-engine/engine-console/src/fuzzy_finder/screen/logo.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/missing_requirements_popup.run
+place: 3 1
+caption: missing requirements popup (subnet-engine/engine-console/src/fuzzy_finder/screen/missing_r
+card end
+card start
+target: src/fuzzy_finder/screen/mod.run
+place: 4 1
+caption: mod (subnet-engine/engine-console/src/fuzzy_finder/screen/mod.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/preview.run
+place: 5 1
+caption: preview (subnet-engine/engine-console/src/fuzzy_finder/screen/preview.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/remote_control.run
+place: 0 2
+caption: remote control (subnet-engine/engine-console/src/fuzzy_finder/screen/remote_control.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/result_item.run
+place: 1 2
+caption: result item (subnet-engine/engine-console/src/fuzzy_finder/screen/result_item.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/results.run
+place: 2 2
+caption: results (subnet-engine/engine-console/src/fuzzy_finder/screen/results.rs)
+card end
+card start
+target: src/fuzzy_finder/screen/status_bar.run
+place: 3 2
+caption: status bar (subnet-engine/engine-console/src/fuzzy_finder/screen/status_bar.rs)
+card end
+layout end

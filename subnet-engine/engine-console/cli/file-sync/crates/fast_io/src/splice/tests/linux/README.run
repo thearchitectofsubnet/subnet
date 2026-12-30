@@ -11,3 +11,33 @@ recv_fd_to_file.run - converted from recv_fd_to_file.rs
 splice_to_file.run - converted from splice_to_file.rs
 vmsplice.run - converted from vmsplice.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-splice-tests-linux
+caption: linux
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/linux/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/linux/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/tests/linux/mod.
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/linux/recv_fd_to_file.run
+place: 2 0
+caption: recv fd to file (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/test
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/linux/splice_to_file.run
+place: 3 0
+caption: splice to file (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/tests
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/splice/tests/linux/vmsplice.run
+place: 4 0
+caption: vmsplice (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/splice/tests/linux
+card end
+layout end

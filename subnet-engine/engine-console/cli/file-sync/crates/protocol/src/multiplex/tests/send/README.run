@@ -9,3 +9,23 @@ list start
 basic.run - converted from basic.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-multiplex-tests-send
+caption: send
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/send/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/send/basic.run
+place: 1 0
+caption: basic (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/send
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/send/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/send/m
+card end
+layout end

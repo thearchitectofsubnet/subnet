@@ -16,3 +16,58 @@ override_env.run - converted from override_env.rs
 profile.run - converted from profile.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-branding-src-branding
+caption: branding
+card start
+target: cli/file-sync/crates/branding/src/branding/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/branding/src
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/brand.run
+place: 1 0
+caption: brand (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/brand.rs)
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/constants.run
+place: 2 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/constan
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/detection.run
+place: 3 0
+caption: detection (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/detecti
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/json.run
+place: 4 0
+caption: json (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/json.rs)
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/manifest.run
+place: 5 0
+caption: manifest (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/manifest
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/override_env.run
+place: 1 1
+caption: override env (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/over
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/profile.run
+place: 2 1
+caption: profile (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/profile.r
+card end
+card start
+target: cli/file-sync/crates/branding/src/branding/tests.run
+place: 3 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/branding/src/branding/tests.rs)
+card end
+layout end

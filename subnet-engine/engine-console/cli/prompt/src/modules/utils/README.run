@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 path.run - converted from path.rs
 truncate.run - converted from truncate.rs
 list end
+
+layout start
+name: map-cli-prompt-src-modules-utils
+caption: utils
+card start
+target: cli/prompt/src/modules/utils/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/src/modules/utils
+card end
+card start
+target: cli/prompt/src/modules/utils/directory.run
+place: 1 0
+caption: directory (subnet-engine/engine-console/cli/prompt/src/modules/utils/directory.rs)
+card end
+card start
+target: cli/prompt/src/modules/utils/directory_nix.run
+place: 2 0
+caption: directory nix (subnet-engine/engine-console/cli/prompt/src/modules/utils/directory_nix.rs)
+card end
+card start
+target: cli/prompt/src/modules/utils/directory_win.run
+place: 3 0
+caption: directory win (subnet-engine/engine-console/cli/prompt/src/modules/utils/directory_win.rs)
+card end
+card start
+target: cli/prompt/src/modules/utils/format.run
+place: 4 0
+caption: format (subnet-engine/engine-console/cli/prompt/src/modules/utils/format.rs)
+card end
+card start
+target: cli/prompt/src/modules/utils/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/prompt/src/modules/utils/mod.rs)
+card end
+card start
+target: cli/prompt/src/modules/utils/path.run
+place: 0 1
+caption: path (subnet-engine/engine-console/cli/prompt/src/modules/utils/path.rs)
+card end
+card start
+target: cli/prompt/src/modules/utils/truncate.run
+place: 1 1
+caption: truncate (subnet-engine/engine-console/cli/prompt/src/modules/utils/truncate.rs)
+card end
+layout end

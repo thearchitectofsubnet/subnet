@@ -14,3 +14,48 @@ source.run - converted from source.rs
 tutor.run - converted from tutor.rs
 unlet.run - converted from unlet.rs
 list end
+
+layout start
+name: map-src-console-command-misc
+caption: misc
+card start
+target: src/console_command/misc/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/misc
+card end
+card start
+target: src/console_command/misc/deferred_arguments.run
+place: 1 0
+caption: deferred arguments (subnet-engine/engine-console/src/console_command/misc/deferred_argumen
+card end
+card start
+target: src/console_command/misc/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_command/misc/mod.rs)
+card end
+card start
+target: src/console_command/misc/panic.run
+place: 3 0
+caption: panic (subnet-engine/engine-console/src/console_command/misc/panic.rs)
+card end
+card start
+target: src/console_command/misc/run.run
+place: 4 0
+caption: run (subnet-engine/engine-console/src/console_command/misc/run.rs)
+card end
+card start
+target: src/console_command/misc/source.run
+place: 5 0
+caption: source (subnet-engine/engine-console/src/console_command/misc/source.rs)
+card end
+card start
+target: src/console_command/misc/tutor.run
+place: 0 1
+caption: tutor (subnet-engine/engine-console/src/console_command/misc/tutor.rs)
+card end
+card start
+target: src/console_command/misc/unlet.run
+place: 1 1
+caption: unlet (subnet-engine/engine-console/src/console_command/misc/unlet.rs)
+card end
+layout end

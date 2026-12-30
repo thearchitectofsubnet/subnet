@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 normalize.run - converted from normalize.rs
 special_path.run - converted from special_path.rs
 list end
+
+layout start
+name: map-src-file-tree-path
+caption: path
+card start
+target: src/file_tree/path/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/path
+card end
+card start
+target: src/file_tree/path/anchor.run
+place: 1 0
+caption: anchor (subnet-engine/engine-console/src/file_tree/path/anchor.rs)
+card end
+card start
+target: src/file_tree/path/closest.run
+place: 2 0
+caption: closest (subnet-engine/engine-console/src/file_tree/path/closest.rs)
+card end
+card start
+target: src/file_tree/path/common.run
+place: 3 0
+caption: common (subnet-engine/engine-console/src/file_tree/path/common.rs)
+card end
+card start
+target: src/file_tree/path/from.run
+place: 4 0
+caption: from (subnet-engine/engine-console/src/file_tree/path/from.rs)
+card end
+card start
+target: src/file_tree/path/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/file_tree/path/mod.rs)
+card end
+card start
+target: src/file_tree/path/normalize.run
+place: 0 1
+caption: normalize (subnet-engine/engine-console/src/file_tree/path/normalize.rs)
+card end
+card start
+target: src/file_tree/path/special_path.run
+place: 1 1
+caption: special path (subnet-engine/engine-console/src/file_tree/path/special_path.rs)
+card end
+layout end

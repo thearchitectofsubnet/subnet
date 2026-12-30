@@ -8,3 +8,18 @@ paragraph end
 list start
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-codec
+caption: codec
+card start
+target: cli/file-sync/crates/protocol/src/codec/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/codec/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/codec/mod.rs)
+card end
+layout end

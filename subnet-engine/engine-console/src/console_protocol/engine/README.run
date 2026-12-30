@@ -31,3 +31,133 @@ state_delta.run - converted from state_delta.rs
 state_working_set.run - converted from state_working_set.rs
 variable.run - converted from variable.rs
 list end
+
+layout start
+name: map-src-console-protocol-engine
+caption: engine
+card start
+target: src/console_protocol/engine/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/engine
+card end
+card start
+target: src/console_protocol/engine/argument.run
+place: 1 0
+caption: argument (subnet-engine/engine-console/src/console_protocol/engine/argument.rs)
+card end
+card start
+target: src/console_protocol/engine/bracket_table.run
+place: 2 0
+caption: bracket table (subnet-engine/engine-console/src/console_protocol/engine/bracket_table.rs)
+card end
+card start
+target: src/console_protocol/engine/cached_file.run
+place: 3 0
+caption: cached file (subnet-engine/engine-console/src/console_protocol/engine/cached_file.rs)
+card end
+card start
+target: src/console_protocol/engine/call.run
+place: 4 0
+caption: call (subnet-engine/engine-console/src/console_protocol/engine/call.rs)
+card end
+card start
+target: src/console_protocol/engine/call_info.run
+place: 5 0
+caption: call info (subnet-engine/engine-console/src/console_protocol/engine/call_info.rs)
+card end
+card start
+target: src/console_protocol/engine/closure.run
+place: 0 1
+caption: closure (subnet-engine/engine-console/src/console_protocol/engine/closure.rs)
+card end
+card start
+target: src/console_protocol/engine/command.run
+place: 1 1
+caption: command (subnet-engine/engine-console/src/console_protocol/engine/command.rs)
+card end
+card start
+target: src/console_protocol/engine/description.run
+place: 2 1
+caption: description (subnet-engine/engine-console/src/console_protocol/engine/description.rs)
+card end
+card start
+target: src/console_protocol/engine/engine_state.run
+place: 3 1
+caption: engine state (subnet-engine/engine-console/src/console_protocol/engine/engine_state.rs)
+card end
+card start
+target: src/console_protocol/engine/env_name.run
+place: 4 1
+caption: env name (subnet-engine/engine-console/src/console_protocol/engine/env_name.rs)
+card end
+card start
+target: src/console_protocol/engine/error_handler.run
+place: 5 1
+caption: error handler (subnet-engine/engine-console/src/console_protocol/engine/error_handler.rs)
+card end
+card start
+target: src/console_protocol/engine/jobs.run
+place: 0 2
+caption: jobs (subnet-engine/engine-console/src/console_protocol/engine/jobs.rs)
+card end
+card start
+target: src/console_protocol/engine/mod.run
+place: 1 2
+caption: mod (subnet-engine/engine-console/src/console_protocol/engine/mod.rs)
+card end
+card start
+target: src/console_protocol/engine/named_flags.run
+place: 2 2
+caption: named flags (subnet-engine/engine-console/src/console_protocol/engine/named_flags.rs)
+card end
+card start
+target: src/console_protocol/engine/overlay.run
+place: 3 2
+caption: overlay (subnet-engine/engine-console/src/console_protocol/engine/overlay.rs)
+card end
+card start
+target: src/console_protocol/engine/pattern_match.run
+place: 4 2
+caption: pattern match (subnet-engine/engine-console/src/console_protocol/engine/pattern_match.rs)
+card end
+card start
+target: src/console_protocol/engine/prompt_state.run
+place: 5 2
+caption: prompt state (subnet-engine/engine-console/src/console_protocol/engine/prompt_state.rs)
+card end
+card start
+target: src/console_protocol/engine/sequence.run
+place: 0 3
+caption: sequence (subnet-engine/engine-console/src/console_protocol/engine/sequence.rs)
+card end
+card start
+target: src/console_protocol/engine/signature_cache.run
+place: 1 3
+caption: signature cache (subnet-engine/engine-console/src/console_protocol/engine/signature_cache.
+card end
+card start
+target: src/console_protocol/engine/stack.run
+place: 2 3
+caption: stack (subnet-engine/engine-console/src/console_protocol/engine/stack.rs)
+card end
+card start
+target: src/console_protocol/engine/stack_out_dest.run
+place: 3 3
+caption: stack out dest (subnet-engine/engine-console/src/console_protocol/engine/stack_out_dest.rs
+card end
+card start
+target: src/console_protocol/engine/state_delta.run
+place: 4 3
+caption: state delta (subnet-engine/engine-console/src/console_protocol/engine/state_delta.rs)
+card end
+card start
+target: src/console_protocol/engine/state_working_set.run
+place: 5 3
+caption: state working set (subnet-engine/engine-console/src/console_protocol/engine/state_working_
+card end
+card start
+target: src/console_protocol/engine/variable.run
+place: 0 4
+caption: variable (subnet-engine/engine-console/src/console_protocol/engine/variable.rs)
+card end
+layout end

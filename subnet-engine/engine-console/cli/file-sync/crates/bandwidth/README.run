@@ -128,3 +128,18 @@ paragraph start
   version negotiation.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-bandwidth
+caption: bandwidth
+card start
+target: cli/file-sync/crates/bandwidth/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/README.md)
+card end
+card start
+target: cli/file-sync/crates/bandwidth/TEST_COVERAGE_SUMMARY.run
+place: 1 0
+caption: TEST_COVERAGE_SUMMARY (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/TEST_CO
+card end
+layout end

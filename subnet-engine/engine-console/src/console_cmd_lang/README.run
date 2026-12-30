@@ -9,3 +9,23 @@ list start
 default_context.run - converted from default_context.rs
 example_support.run - converted from example_support.rs
 list end
+
+layout start
+name: map-src-console-cmd-lang
+caption: console_cmd_lang
+card start
+target: src/console_cmd_lang/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_lang
+card end
+card start
+target: src/console_cmd_lang/default_context.run
+place: 1 0
+caption: default context (subnet-engine/engine-console/src/console_cmd_lang/default_context.rs)
+card end
+card start
+target: src/console_cmd_lang/example_support.run
+place: 2 0
+caption: example support (subnet-engine/engine-console/src/console_cmd_lang/example_support.rs)
+card end
+layout end

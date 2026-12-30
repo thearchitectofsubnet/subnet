@@ -12,3 +12,38 @@ installation.run - converted from installation.rs
 source.run - converted from source.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-src-code-review-update-install
+caption: install
+card start
+target: src/code_review/update/install/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/update/install
+card end
+card start
+target: src/code_review/update/install/archive.run
+place: 1 0
+caption: archive (subnet-engine/engine-console/src/code_review/update/install/archive.rs)
+card end
+card start
+target: src/code_review/update/install/executable_swap.run
+place: 2 0
+caption: executable swap (subnet-engine/engine-console/src/code_review/update/install/executable_sw
+card end
+card start
+target: src/code_review/update/install/installation.run
+place: 3 0
+caption: installation (subnet-engine/engine-console/src/code_review/update/install/installation.rs)
+card end
+card start
+target: src/code_review/update/install/source.run
+place: 4 0
+caption: source (subnet-engine/engine-console/src/code_review/update/install/source.rs)
+card end
+card start
+target: src/code_review/update/install/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/src/code_review/update/install/tests.rs)
+card end
+layout end

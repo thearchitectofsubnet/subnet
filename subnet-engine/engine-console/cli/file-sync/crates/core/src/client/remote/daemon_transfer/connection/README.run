@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-remote-daemon-transfer-connection
+caption: connection
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/connection/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/connection/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon_trans
+card end
+card start
+target: cli/file-sync/crates/core/src/client/remote/daemon_transfer/connection/tests.run
+place: 2 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/remote/daemon_tra
+card end
+layout end

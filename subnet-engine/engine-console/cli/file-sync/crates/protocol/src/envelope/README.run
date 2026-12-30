@@ -13,3 +13,43 @@ header.run - converted from header.rs
 message_code.run - converted from message_code.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-envelope
+caption: envelope
+card start
+target: cli/file-sync/crates/protocol/src/envelope/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/constants.run
+place: 1 0
+caption: constants (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/constan
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/conversion.run
+place: 2 0
+caption: conversion (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/conver
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/error.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/header.run
+place: 4 0
+caption: header (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/header.rs)
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/message_code.run
+place: 5 0
+caption: message code (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/mess
+card end
+card start
+target: cli/file-sync/crates/protocol/src/envelope/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/envelope/mod.rs)
+card end
+layout end

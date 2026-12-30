@@ -14,3 +14,48 @@ persistent.run - converted from persistent.rs
 process.run - converted from process.rs
 source.run - converted from source.rs
 list end
+
+layout start
+name: map-src-console-plugin-engine
+caption: console_plugin_engine
+card start
+target: src/console_plugin_engine/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin_engine
+card end
+card start
+target: src/console_plugin_engine/context.run
+place: 1 0
+caption: context (subnet-engine/engine-console/src/console_plugin_engine/context.rs)
+card end
+card start
+target: src/console_plugin_engine/declaration.run
+place: 2 0
+caption: declaration (subnet-engine/engine-console/src/console_plugin_engine/declaration.rs)
+card end
+card start
+target: src/console_plugin_engine/gc.run
+place: 3 0
+caption: gc (subnet-engine/engine-console/src/console_plugin_engine/gc.rs)
+card end
+card start
+target: src/console_plugin_engine/init.run
+place: 4 0
+caption: init (subnet-engine/engine-console/src/console_plugin_engine/init.rs)
+card end
+card start
+target: src/console_plugin_engine/persistent.run
+place: 5 0
+caption: persistent (subnet-engine/engine-console/src/console_plugin_engine/persistent.rs)
+card end
+card start
+target: src/console_plugin_engine/process.run
+place: 0 1
+caption: process (subnet-engine/engine-console/src/console_plugin_engine/process.rs)
+card end
+card start
+target: src/console_plugin_engine/source.run
+place: 1 1
+caption: source (subnet-engine/engine-console/src/console_plugin_engine/source.rs)
+card end
+layout end

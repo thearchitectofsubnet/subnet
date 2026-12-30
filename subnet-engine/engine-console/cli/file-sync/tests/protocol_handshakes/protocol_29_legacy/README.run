@@ -117,3 +117,23 @@ paragraph start
 - Protocol specification: Legacy ASCII negotiation format
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-tests-protocol-handshakes-protocol-29-legacy
+caption: protocol_29_legacy
+card start
+target: cli/file-sync/tests/protocol_handshakes/protocol_29_legacy/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/protocol_29_l
+card end
+card start
+target: cli/file-sync/tests/protocol_handshakes/protocol_29_legacy/client_greeting.run
+place: 1 0
+caption: client_greeting (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/prot
+card end
+card start
+target: cli/file-sync/tests/protocol_handshakes/protocol_29_legacy/server_response.run
+place: 2 0
+caption: server_response (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/prot
+card end
+layout end

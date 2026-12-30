@@ -1,3 +1,12 @@
+title start
+kind: default
+name: CONFIG (subnet-engine/engine-console/src/code_review/docs/CONFIG.md)
+title end
+paragraph start
+The tuicr configuration reference, converted from CONFIG.md. The whole reference is the code block below (file: CONFIG.md), so the config test in input/action.rs reads this page directly and every action row stays checked against it. The .md source is deleted; this .run page is the only source.
+paragraph end
+code start
+file: CONFIG.md
 
 Configuration
 
@@ -763,3 +772,4 @@ programs.tuicr = {
     mouse = true;
   };
 };
+code end

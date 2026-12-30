@@ -10,3 +10,28 @@ apple_double.run - converted from apple_double.rs
 lib.run - converted from lib.rs
 resource_fork.run - converted from resource_fork.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-apple-fs-src
+caption: src
+card start
+target: cli/file-sync/crates/apple-fs/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/apple-fs/src
+card end
+card start
+target: cli/file-sync/crates/apple-fs/src/apple_double.run
+place: 1 0
+caption: apple double (subnet-engine/engine-console/cli/file-sync/crates/apple-fs/src/apple_double.
+card end
+card start
+target: cli/file-sync/crates/apple-fs/src/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/apple-fs/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/apple-fs/src/resource_fork.run
+place: 3 0
+caption: resource fork (subnet-engine/engine-console/cli/file-sync/crates/apple-fs/src/resource_for
+card end
+layout end

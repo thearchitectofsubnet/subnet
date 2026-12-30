@@ -16,3 +16,48 @@ task_sync.run - converted from task_sync.rs
 terminal.run - converted from terminal.rs
 watcher.run - converted from watcher.rs
 list end
+
+layout start
+name: map-src-file-tree
+caption: file_tree
+card start
+target: src/file_tree/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/src
+card end
+card start
+target: src/file_tree/errors.run
+place: 1 0
+caption: errors (subnet-engine/engine-console/src/file_tree/errors.rs)
+card end
+card start
+target: src/file_tree/keys.run
+place: 2 0
+caption: keys (subnet-engine/engine-console/src/file_tree/keys.rs)
+card end
+card start
+target: src/file_tree/launchable.run
+place: 3 0
+caption: launchable (subnet-engine/engine-console/src/file_tree/launchable.rs)
+card end
+card start
+target: src/file_tree/print.run
+place: 4 0
+caption: print (subnet-engine/engine-console/src/file_tree/print.rs)
+card end
+card start
+target: src/file_tree/task_sync.run
+place: 5 0
+caption: task sync (subnet-engine/engine-console/src/file_tree/task_sync.rs)
+card end
+card start
+target: src/file_tree/terminal.run
+place: 0 1
+caption: terminal (subnet-engine/engine-console/src/file_tree/terminal.rs)
+card end
+card start
+target: src/file_tree/watcher.run
+place: 1 1
+caption: watcher (subnet-engine/engine-console/src/file_tree/watcher.rs)
+card end
+layout end

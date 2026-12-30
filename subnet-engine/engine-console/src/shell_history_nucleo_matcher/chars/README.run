@@ -9,3 +9,23 @@ list start
 case_fold.run - converted from case_fold.rs
 normalize.run - converted from normalize.rs
 list end
+
+layout start
+name: map-src-shell-history-nucleo-matcher-chars
+caption: chars
+card start
+target: src/shell_history_nucleo_matcher/chars/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/shell_history_nucleo_matcher/
+card end
+card start
+target: src/shell_history_nucleo_matcher/chars/case_fold.run
+place: 1 0
+caption: case fold (subnet-engine/engine-console/src/shell_history_nucleo_matcher/chars/case_fold.r
+card end
+card start
+target: src/shell_history_nucleo_matcher/chars/normalize.run
+place: 2 0
+caption: normalize (subnet-engine/engine-console/src/shell_history_nucleo_matcher/chars/normalize.r
+card end
+layout end

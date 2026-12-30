@@ -10,3 +10,28 @@ info.run - converted from info.rs
 mod.run - converted from mod.rs
 status.run - converted from status.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-windows-ffi-ioctl
+caption: ioctl
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/ioctl/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/ioctl/info.run
+place: 1 0
+caption: info (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/window
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/ioctl/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/windows
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/windows/ffi/ioctl/status.run
+place: 3 0
+caption: status (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/wind
+card end
+layout end

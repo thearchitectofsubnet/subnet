@@ -13,3 +13,43 @@ scan_buffers.run - converted from scan_buffers.rs
 script.run - converted from script.rs
 trace_deltasum.run - converted from trace_deltasum.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-matching-src
+caption: src
+card start
+target: cli/file-sync/crates/matching/src/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/src
+card end
+card start
+target: cli/file-sync/crates/matching/src/generator.run
+place: 1 0
+caption: generator (subnet-engine/engine-console/cli/file-sync/crates/matching/src/generator.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/lib.run
+place: 2 0
+caption: lib (subnet-engine/engine-console/cli/file-sync/crates/matching/src/lib.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/ring_buffer.run
+place: 3 0
+caption: ring buffer (subnet-engine/engine-console/cli/file-sync/crates/matching/src/ring_buffer.rs
+card end
+card start
+target: cli/file-sync/crates/matching/src/scan_buffers.run
+place: 4 0
+caption: scan buffers (subnet-engine/engine-console/cli/file-sync/crates/matching/src/scan_buffers.
+card end
+card start
+target: cli/file-sync/crates/matching/src/script.run
+place: 5 0
+caption: script (subnet-engine/engine-console/cli/file-sync/crates/matching/src/script.rs)
+card end
+card start
+target: cli/file-sync/crates/matching/src/trace_deltasum.run
+place: 0 1
+caption: trace deltasum (subnet-engine/engine-console/cli/file-sync/crates/matching/src/trace_delta
+card end
+layout end

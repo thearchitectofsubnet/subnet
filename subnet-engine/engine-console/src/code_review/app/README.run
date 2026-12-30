@@ -31,3 +31,133 @@ theme_picker.run - converted from theme_picker.rs
 tree.run - converted from tree.rs
 visual.run - converted from visual.rs
 list end
+
+layout start
+name: map-src-code-review-app
+caption: app
+card start
+target: src/code_review/app/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/app
+card end
+card start
+target: src/code_review/app/annotations.run
+place: 1 0
+caption: annotations (subnet-engine/engine-console/src/code_review/app/annotations.rs)
+card end
+card start
+target: src/code_review/app/coloring.run
+place: 2 0
+caption: coloring (subnet-engine/engine-console/src/code_review/app/coloring.rs)
+card end
+card start
+target: src/code_review/app/comment_vim.run
+place: 3 0
+caption: comment vim (subnet-engine/engine-console/src/code_review/app/comment_vim.rs)
+card end
+card start
+target: src/code_review/app/comments.run
+place: 4 0
+caption: comments (subnet-engine/engine-console/src/code_review/app/comments.rs)
+card end
+card start
+target: src/code_review/app/commits.run
+place: 5 0
+caption: commits (subnet-engine/engine-console/src/code_review/app/commits.rs)
+card end
+card start
+target: src/code_review/app/diff_load.run
+place: 0 1
+caption: diff load (subnet-engine/engine-console/src/code_review/app/diff_load.rs)
+card end
+card start
+target: src/code_review/app/editor_target.run
+place: 1 1
+caption: editor target (subnet-engine/engine-console/src/code_review/app/editor_target.rs)
+card end
+card start
+target: src/code_review/app/file_filter.run
+place: 2 1
+caption: file filter (subnet-engine/engine-console/src/code_review/app/file_filter.rs)
+card end
+card start
+target: src/code_review/app/file_picker.run
+place: 3 1
+caption: file picker (subnet-engine/engine-console/src/code_review/app/file_picker.rs)
+card end
+card start
+target: src/code_review/app/gaps.run
+place: 4 1
+caption: gaps (subnet-engine/engine-console/src/code_review/app/gaps.rs)
+card end
+card start
+target: src/code_review/app/generated.run
+place: 5 1
+caption: generated (subnet-engine/engine-console/src/code_review/app/generated.rs)
+card end
+card start
+target: src/code_review/app/init.run
+place: 0 2
+caption: init (subnet-engine/engine-console/src/code_review/app/init.rs)
+card end
+card start
+target: src/code_review/app/mod.run
+place: 1 2
+caption: mod (subnet-engine/engine-console/src/code_review/app/mod.rs)
+card end
+card start
+target: src/code_review/app/modes.run
+place: 2 2
+caption: modes (subnet-engine/engine-console/src/code_review/app/modes.rs)
+card end
+card start
+target: src/code_review/app/navigation.run
+place: 3 2
+caption: navigation (subnet-engine/engine-console/src/code_review/app/navigation.rs)
+card end
+card start
+target: src/code_review/app/pr.run
+place: 4 2
+caption: pr (subnet-engine/engine-console/src/code_review/app/pr.rs)
+card end
+card start
+target: src/code_review/app/reviewed.run
+place: 5 2
+caption: reviewed (subnet-engine/engine-console/src/code_review/app/reviewed.rs)
+card end
+card start
+target: src/code_review/app/search.run
+place: 0 3
+caption: search (subnet-engine/engine-console/src/code_review/app/search.rs)
+card end
+card start
+target: src/code_review/app/session.run
+place: 1 3
+caption: session (subnet-engine/engine-console/src/code_review/app/session.rs)
+card end
+card start
+target: src/code_review/app/sessions_tab.run
+place: 2 3
+caption: sessions tab (subnet-engine/engine-console/src/code_review/app/sessions_tab.rs)
+card end
+card start
+target: src/code_review/app/submit.run
+place: 3 3
+caption: submit (subnet-engine/engine-console/src/code_review/app/submit.rs)
+card end
+card start
+target: src/code_review/app/theme_picker.run
+place: 4 3
+caption: theme picker (subnet-engine/engine-console/src/code_review/app/theme_picker.rs)
+card end
+card start
+target: src/code_review/app/tree.run
+place: 5 3
+caption: tree (subnet-engine/engine-console/src/code_review/app/tree.rs)
+card end
+card start
+target: src/code_review/app/visual.run
+place: 0 4
+caption: visual (subnet-engine/engine-console/src/code_review/app/visual.rs)
+card end
+layout end

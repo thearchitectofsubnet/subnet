@@ -1,0 +1,25 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/release-notes
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+csm-checksum-fix-summary.run - csm-checksum-fix-summary (subnet-engine/engine-console/cli/file-sync/docs/release-notes/cs
+sender-inc-recurse-flip.run - sender-inc-recurse-flip (subnet-engine/engine-console/cli/file-sync/docs/release-notes/sen
+list end
+layout start
+name: map-cli-file-sync-docs-release-notes
+caption: release-notes
+card start
+target: cli/file-sync/docs/release-notes/csm-checksum-fix-summary.run
+place: 0 0
+caption: csm-checksum-fix-summary (subnet-engine/engine-console/cli/file-sync/docs/release-notes/cs
+card end
+card start
+target: cli/file-sync/docs/release-notes/sender-inc-recurse-flip.run
+place: 1 0
+caption: sender-inc-recurse-flip (subnet-engine/engine-console/cli/file-sync/docs/release-notes/sen
+card end
+layout end

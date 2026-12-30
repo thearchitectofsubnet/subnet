@@ -17,3 +17,63 @@ profile-flip.run - converted from profile-flip.rs
 profile-gc.run - converted from profile-gc.rs
 profile-holds.run - converted from profile-holds.rs
 list end
+
+layout start
+name: map-src-package-manager-install
+caption: install
+card start
+target: src/package_manager/install/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/install
+card end
+card start
+target: src/package_manager/install/activate.run
+place: 1 0
+caption: activate (subnet-engine/engine-console/src/package_manager/install/activate.rs)
+card end
+card start
+target: src/package_manager/install/apply.run
+place: 2 0
+caption: apply (subnet-engine/engine-console/src/package_manager/install/apply.rs)
+card end
+card start
+target: src/package_manager/install/closure-lock.run
+place: 3 0
+caption: closure-lock (subnet-engine/engine-console/src/package_manager/install/closure-lock.rs)
+card end
+card start
+target: src/package_manager/install/dev-link.run
+place: 4 0
+caption: dev-link (subnet-engine/engine-console/src/package_manager/install/dev-link.rs)
+card end
+card start
+target: src/package_manager/install/generation.run
+place: 5 0
+caption: generation (subnet-engine/engine-console/src/package_manager/install/generation.rs)
+card end
+card start
+target: src/package_manager/install/install-command.run
+place: 0 1
+caption: install-command (subnet-engine/engine-console/src/package_manager/install/install-command.
+card end
+card start
+target: src/package_manager/install/local-perform.run
+place: 1 1
+caption: local-perform (subnet-engine/engine-console/src/package_manager/install/local-perform.rs)
+card end
+card start
+target: src/package_manager/install/profile-flip.run
+place: 2 1
+caption: profile-flip (subnet-engine/engine-console/src/package_manager/install/profile-flip.rs)
+card end
+card start
+target: src/package_manager/install/profile-gc.run
+place: 3 1
+caption: profile-gc (subnet-engine/engine-console/src/package_manager/install/profile-gc.rs)
+card end
+card start
+target: src/package_manager/install/profile-holds.run
+place: 4 1
+caption: profile-holds (subnet-engine/engine-console/src/package_manager/install/profile-holds.rs)
+card end
+layout end

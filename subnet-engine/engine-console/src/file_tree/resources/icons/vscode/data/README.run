@@ -11,3 +11,33 @@ extension_to_icon_name_map.run - converted from extension_to_icon_name_map.rs
 file_name_to_icon_name_map.run - converted from file_name_to_icon_name_map.rs
 icon_name_to_icon_code_point_map.run - converted from icon_name_to_icon_code_point_map.rs
 list end
+
+layout start
+name: map-src-file-tree-resources-icons-vscode-data
+caption: data
+card start
+target: src/file_tree/resources/icons/vscode/data/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/tui/file-tree/resources/icons/vsc
+card end
+card start
+target: src/file_tree/resources/icons/vscode/data/double_extension_to_icon_name_map.run
+place: 1 0
+caption: double extension to icon name map (subnet-engine/engine-console/tui/file-tree/resources/ic
+card end
+card start
+target: src/file_tree/resources/icons/vscode/data/extension_to_icon_name_map.run
+place: 2 0
+caption: extension to icon name map (subnet-engine/engine-console/tui/file-tree/resources/icons/vsc
+card end
+card start
+target: src/file_tree/resources/icons/vscode/data/file_name_to_icon_name_map.run
+place: 3 0
+caption: file name to icon name map (subnet-engine/engine-console/tui/file-tree/resources/icons/vsc
+card end
+card start
+target: src/file_tree/resources/icons/vscode/data/icon_name_to_icon_code_point_map.run
+place: 4 0
+caption: icon name to icon code point map (subnet-engine/engine-console/tui/file-tree/resources/ico
+card end
+layout end

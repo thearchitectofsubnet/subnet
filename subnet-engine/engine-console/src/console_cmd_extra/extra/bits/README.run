@@ -17,3 +17,63 @@ shift_left.run - converted from shift_left.rs
 shift_right.run - converted from shift_right.rs
 xor.run - converted from xor.rs
 list end
+
+layout start
+name: map-src-console-cmd-extra-extra-bits
+caption: bits
+card start
+target: src/console_cmd_extra/extra/bits/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_extra/extra/bits
+card end
+card start
+target: src/console_cmd_extra/extra/bits/and.run
+place: 1 0
+caption: and (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/and.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/bits_.run
+place: 2 0
+caption: bits (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/bits_.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/mod.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/not.run
+place: 4 0
+caption: not (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/not.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/or.run
+place: 5 0
+caption: or (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/or.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/rotate_left.run
+place: 0 1
+caption: rotate left (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/rotate_left.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/rotate_right.run
+place: 1 1
+caption: rotate right (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/rotate_right.r
+card end
+card start
+target: src/console_cmd_extra/extra/bits/shift_left.run
+place: 2 1
+caption: shift left (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/shift_left.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/shift_right.run
+place: 3 1
+caption: shift right (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/shift_right.rs)
+card end
+card start
+target: src/console_cmd_extra/extra/bits/xor.run
+place: 4 1
+caption: xor (subnet-engine/engine-console/src/console_cmd_extra/extra/bits/xor.rs)
+card end
+layout end

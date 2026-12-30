@@ -10,3 +10,28 @@ errors.run - converted from errors.rs
 mod.run - converted from mod.rs
 paths.run - converted from paths.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-multiplex-tests-send-vectored
+caption: vectored
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/send/vectored/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/send/vectored/errors.run
+place: 1 0
+caption: errors (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/sen
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/send/vectored/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/send/v
+card end
+card start
+target: cli/file-sync/crates/protocol/src/multiplex/tests/send/vectored/paths.run
+place: 3 0
+caption: paths (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/multiplex/tests/send
+card end
+layout end

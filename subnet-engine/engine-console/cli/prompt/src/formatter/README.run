@@ -12,3 +12,38 @@ parser.run - converted from parser.rs
 string_formatter.run - converted from string_formatter.rs
 version.run - converted from version.rs
 list end
+
+layout start
+name: map-cli-prompt-src-formatter
+caption: formatter
+card start
+target: cli/prompt/src/formatter/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/src/formatter
+card end
+card start
+target: cli/prompt/src/formatter/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/prompt/src/formatter/mod.rs)
+card end
+card start
+target: cli/prompt/src/formatter/model.run
+place: 2 0
+caption: model (subnet-engine/engine-console/cli/prompt/src/formatter/model.rs)
+card end
+card start
+target: cli/prompt/src/formatter/parser.run
+place: 3 0
+caption: parser (subnet-engine/engine-console/cli/prompt/src/formatter/parser.rs)
+card end
+card start
+target: cli/prompt/src/formatter/string_formatter.run
+place: 4 0
+caption: string formatter (subnet-engine/engine-console/cli/prompt/src/formatter/string_formatter.r
+card end
+card start
+target: cli/prompt/src/formatter/version.run
+place: 5 0
+caption: version (subnet-engine/engine-console/cli/prompt/src/formatter/version.rs)
+card end
+layout end

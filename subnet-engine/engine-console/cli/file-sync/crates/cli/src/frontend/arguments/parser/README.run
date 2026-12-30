@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 values.run - converted from values.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-arguments-parser
+caption: parser
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/coerce.run
+place: 1 0
+caption: coerce (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parse
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/cow.run
+place: 2 0
+caption: cow (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parser/c
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/entry.run
+place: 3 0
+caption: entry (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parser
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/flags.run
+place: 4 0
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parser
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parser/m
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/tests.run
+place: 0 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parser
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/parser/values.run
+place: 1 1
+caption: values (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/parse
+card end
+layout end

@@ -13,3 +13,43 @@ neon.run - converted from neon.rs
 sse2.run - converted from sse2.rs
 wasm.run - converted from wasm.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-checksums-src-simd-batch-md4-simd
+caption: simd
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md4/simd/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/checksums/sr
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md4/simd/avx2.run
+place: 1 0
+caption: avx2 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md4/simd/
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md4/simd/avx512.run
+place: 2 0
+caption: avx512 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md4/sim
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md4/simd/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md4/simd/m
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md4/simd/neon.run
+place: 4 0
+caption: neon (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md4/simd/
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md4/simd/sse2.run
+place: 5 0
+caption: sse2 (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md4/simd/
+card end
+card start
+target: cli/file-sync/crates/checksums/src/simd_batch/md4/simd/wasm.run
+place: 0 1
+caption: wasm (subnet-engine/engine-console/cli/file-sync/crates/checksums/src/simd_batch/md4/simd/
+card end
+layout end

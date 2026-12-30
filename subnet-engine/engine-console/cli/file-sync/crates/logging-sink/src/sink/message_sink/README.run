@@ -12,3 +12,38 @@ mapping.run - converted from mapping.rs
 mod.run - converted from mod.rs
 writing.run - converted from writing.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-logging-sink-src-sink-message-sink
+caption: message_sink
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/message_sink/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/logging-sink
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/message_sink/accessors.run
+place: 1 0
+caption: accessors (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/message
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/message_sink/constructors.run
+place: 2 0
+caption: constructors (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/mess
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/message_sink/mapping.run
+place: 3 0
+caption: mapping (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/message_s
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/message_sink/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/message_sink/
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/message_sink/writing.run
+place: 5 0
+caption: writing (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/message_s
+card end
+layout end

@@ -17,3 +17,63 @@ zlib_compression_levels.run - converted from zlib_compression_levels.rs
 zlib_ng_backend.run - converted from zlib_ng_backend.rs
 zstd_compression.run - converted from zstd_compression.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-compress-tests
+caption: tests
+card start
+target: cli/file-sync/crates/compress/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/compress/tes
+card end
+card start
+target: cli/file-sync/crates/compress/tests/algorithm_specific_tests.run
+place: 1 0
+caption: algorithm specific tests (subnet-engine/engine-console/cli/file-sync/crates/compress/tests
+card end
+card start
+target: cli/file-sync/crates/compress/tests/decoder_panic_freedom.run
+place: 2 0
+caption: decoder panic freedom (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/de
+card end
+card start
+target: cli/file-sync/crates/compress/tests/level_zero_compression.run
+place: 3 0
+caption: level zero compression (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/l
+card end
+card start
+target: cli/file-sync/crates/compress/tests/lz4_compression.run
+place: 4 0
+caption: lz4 compression (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/lz4_comp
+card end
+card start
+target: cli/file-sync/crates/compress/tests/roundtrip_property.run
+place: 5 0
+caption: roundtrip property (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/round
+card end
+card start
+target: cli/file-sync/crates/compress/tests/strategy_integration.run
+place: 0 1
+caption: strategy integration (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/str
+card end
+card start
+target: cli/file-sync/crates/compress/tests/streaming_and_edge_cases.run
+place: 1 1
+caption: streaming and edge cases (subnet-engine/engine-console/cli/file-sync/crates/compress/tests
+card end
+card start
+target: cli/file-sync/crates/compress/tests/zlib_compression_levels.run
+place: 2 1
+caption: zlib compression levels (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/
+card end
+card start
+target: cli/file-sync/crates/compress/tests/zlib_ng_backend.run
+place: 3 1
+caption: zlib ng backend (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/zlib_ng_
+card end
+card start
+target: cli/file-sync/crates/compress/tests/zstd_compression.run
+place: 4 1
+caption: zstd compression (subnet-engine/engine-console/cli/file-sync/crates/compress/tests/zstd_co
+card end
+layout end

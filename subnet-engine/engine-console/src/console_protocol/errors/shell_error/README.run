@@ -14,3 +14,48 @@ job.run - converted from job.rs
 mod.run - converted from mod.rs
 network.run - converted from network.rs
 list end
+
+layout start
+name: map-src-console-protocol-errors-shell-error
+caption: shell_error
+card start
+target: src/console_protocol/errors/shell_error/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/errors/shell
+card end
+card start
+target: src/console_protocol/errors/shell_error/bridge.run
+place: 1 0
+caption: bridge (subnet-engine/engine-console/src/console_protocol/errors/shell_error/bridge.rs)
+card end
+card start
+target: src/console_protocol/errors/shell_error/eval_block_with_input.run
+place: 2 0
+caption: eval block with input (subnet-engine/engine-console/src/console_protocol/errors/shell_erro
+card end
+card start
+target: src/console_protocol/errors/shell_error/generic.run
+place: 3 0
+caption: generic (subnet-engine/engine-console/src/console_protocol/errors/shell_error/generic.rs)
+card end
+card start
+target: src/console_protocol/errors/shell_error/io.run
+place: 4 0
+caption: io (subnet-engine/engine-console/src/console_protocol/errors/shell_error/io.rs)
+card end
+card start
+target: src/console_protocol/errors/shell_error/job.run
+place: 5 0
+caption: job (subnet-engine/engine-console/src/console_protocol/errors/shell_error/job.rs)
+card end
+card start
+target: src/console_protocol/errors/shell_error/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/console_protocol/errors/shell_error/mod.rs)
+card end
+card start
+target: src/console_protocol/errors/shell_error/network.run
+place: 1 1
+caption: network (subnet-engine/engine-console/src/console_protocol/errors/shell_error/network.rs)
+card end
+layout end

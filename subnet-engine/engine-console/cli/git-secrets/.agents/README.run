@@ -1,0 +1,19 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/.agents
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+AGENTS.run - AGENTS (subnet/subnet-engine/engine-console/cli/git-secrets/.agents/AGENTS.md)
+list end
+layout start
+name: map-cli-git-secrets-agents
+caption: .agents
+card start
+target: cli/git-secrets/.agents/AGENTS.run
+place: 0 0
+caption: AGENTS (subnet/subnet-engine/engine-console/cli/git-secrets/.agents/AGENTS.md)
+card end
+layout end

@@ -17,3 +17,63 @@ rules.run - converted from rules.rs
 shorthand.run - converted from shorthand.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-filter-args-parsing
+caption: parsing
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/directives.run
+place: 1 0
+caption: directives (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/entry.run
+place: 2 0
+caption: entry (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/parsi
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/helpers.run
+place: 3 0
+caption: helpers (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/par
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/merge.run
+place: 4 0
+caption: merge (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/parsi
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/parsing
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/modifiers.run
+place: 0 1
+caption: modifiers (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/p
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/rule_line.run
+place: 1 1
+caption: rule line (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/p
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/rules.run
+place: 2 1
+caption: rules (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/parsi
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/shorthand.run
+place: 3 1
+caption: shorthand (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/p
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/parsing/tests.run
+place: 4 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/parsi
+card end
+layout end

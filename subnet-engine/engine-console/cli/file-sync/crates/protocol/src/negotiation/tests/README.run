@@ -15,3 +15,53 @@ sniffer_read.run - converted from sniffer_read.rs
 sniffer_reset.run - converted from sniffer_reset.rs
 sniffer_take.run - converted from sniffer_take.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-negotiation-tests
+caption: tests
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/detector.run
+place: 1 0
+caption: detector (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/detector_sniffer.run
+place: 2 0
+caption: detector sniffer (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiati
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/detector_sniffer_properties.run
+place: 3 0
+caption: detector sniffer properties (subnet-engine/engine-console/cli/file-sync/crates/protocol/sr
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/legacy.run
+place: 4 0
+caption: legacy (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/l
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/tests/mod.
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/sniffer_read.run
+place: 0 1
+caption: sniffer read (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/t
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/sniffer_reset.run
+place: 1 1
+caption: sniffer reset (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/negotiation/tests/sniffer_take.run
+place: 2 1
+caption: sniffer take (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/negotiation/t
+card end
+layout end

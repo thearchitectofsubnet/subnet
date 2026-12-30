@@ -19,3 +19,73 @@ release.run - converted from release.rs
 sbom.run - converted from sbom.rs
 test.run - converted from test.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands
+caption: commands
+card start
+target: cli/file-sync/xtask/src/commands/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands
+card end
+card start
+target: cli/file-sync/xtask/src/commands/citations.run
+place: 1 0
+caption: citations (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/citations.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/cross_check.run
+place: 2 0
+caption: cross check (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/cross_check.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/doc_package.run
+place: 3 0
+caption: doc package (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/doc_package.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/man_page.run
+place: 4 0
+caption: man page (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/man_page.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/mod.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/no_binaries.run
+place: 0 1
+caption: no binaries (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/no_binaries.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/no_placeholders.run
+place: 1 1
+caption: no placeholders (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/no_placehol
+card end
+card start
+target: cli/file-sync/xtask/src/commands/preflight.run
+place: 2 1
+caption: preflight (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/preflight.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/readme_version.run
+place: 3 1
+caption: readme version (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/readme_versi
+card end
+card start
+target: cli/file-sync/xtask/src/commands/release.run
+place: 4 1
+caption: release (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/release.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/sbom.run
+place: 5 1
+caption: sbom (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/sbom.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/test.run
+place: 0 2
+caption: test (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/test.rs)
+card end
+layout end

@@ -10,3 +10,28 @@ cli.run - converted from cli.rs
 dispatch.run - converted from dispatch.rs
 mcp.run - converted from mcp.rs
 list end
+
+layout start
+name: map-core-runfile-entry
+caption: entry
+card start
+target: core/runfile/entry/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/entry
+card end
+card start
+target: core/runfile/entry/cli.run
+place: 1 0
+caption: cli (subnet-engine/engine-console/core/runfile/entry/cli.rs)
+card end
+card start
+target: core/runfile/entry/dispatch.run
+place: 2 0
+caption: dispatch (subnet-engine/engine-console/core/runfile/entry/dispatch.rs)
+card end
+card start
+target: core/runfile/entry/mcp.run
+place: 3 0
+caption: mcp (subnet-engine/engine-console/core/runfile/entry/mcp.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ get_config.run - converted from get_config.rs
 mod.run - converted from mod.rs
 paste.run - converted from paste.rs
 list end
+
+layout start
+name: map-src-console-command-platform-clip
+caption: clip
+card start
+target: src/console_command/platform/clip/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/platform/clip
+card end
+card start
+target: src/console_command/platform/clip/command.run
+place: 1 0
+caption: command (subnet-engine/engine-console/src/console_command/platform/clip/command.rs)
+card end
+card start
+target: src/console_command/platform/clip/copy.run
+place: 2 0
+caption: copy (subnet-engine/engine-console/src/console_command/platform/clip/copy.rs)
+card end
+card start
+target: src/console_command/platform/clip/get_config.run
+place: 3 0
+caption: get config (subnet-engine/engine-console/src/console_command/platform/clip/get_config.rs)
+card end
+card start
+target: src/console_command/platform/clip/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/src/console_command/platform/clip/mod.rs)
+card end
+card start
+target: src/console_command/platform/clip/paste.run
+place: 5 0
+caption: paste (subnet-engine/engine-console/src/console_command/platform/clip/paste.rs)
+card end
+layout end

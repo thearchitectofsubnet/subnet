@@ -9,3 +9,23 @@ list start
 must_use_audit.run - converted from must_use_audit.py
 unsafe_safety_comment_audit.run - converted from unsafe_safety_comment_audit.py
 list end
+
+layout start
+name: map-cli-file-sync-tools-audit
+caption: audit
+card start
+target: cli/file-sync/tools/audit/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/audit
+card end
+card start
+target: cli/file-sync/tools/audit/must_use_audit.run
+place: 1 0
+caption: must use audit (subnet-engine/engine-console/cli/file-sync/tools/audit/must_use_audit.py)
+card end
+card start
+target: cli/file-sync/tools/audit/unsafe_safety_comment_audit.run
+place: 2 0
+caption: unsafe safety comment audit (subnet-engine/engine-console/cli/file-sync/tools/audit/unsafe
+card end
+layout end

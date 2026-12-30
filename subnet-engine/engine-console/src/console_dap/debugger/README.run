@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 snapshot.run - converted from snapshot.rs
 stepping.run - converted from stepping.rs
 list end
+
+layout start
+name: map-src-console-dap-debugger
+caption: debugger
+card start
+target: src/console_dap/debugger/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_dap/debugger
+card end
+card start
+target: src/console_dap/debugger/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_dap/debugger/mod.rs)
+card end
+card start
+target: src/console_dap/debugger/snapshot.run
+place: 2 0
+caption: snapshot (subnet-engine/engine-console/src/console_dap/debugger/snapshot.rs)
+card end
+card start
+target: src/console_dap/debugger/stepping.run
+place: 3 0
+caption: stepping (subnet-engine/engine-console/src/console_dap/debugger/stepping.rs)
+card end
+layout end

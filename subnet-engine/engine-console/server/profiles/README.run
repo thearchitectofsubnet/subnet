@@ -911,3 +911,18 @@ MPL-2.0: see [kanidm/LICENSE.md](kanidm/LICENSE.md) and
 [kanidm/UPSTREAM.md](kanidm/UPSTREAM.md).
 paragraph end
 
+
+layout start
+name: map-server-profiles
+caption: profiles
+card start
+target: server/profiles/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/server/profiles/README.md)
+card end
+card start
+target: server/profiles/UPSTREAM.run
+place: 1 0
+caption: UPSTREAM (subnet-engine/engine-console/server/profiles/UPSTREAM.md)
+card end
+layout end

@@ -44,3 +44,198 @@ use_.run - converted from use_.rs
 version.run - converted from version.rs
 while_.run - converted from while_.rs
 list end
+
+layout start
+name: map-src-console-cmd-lang-core-commands
+caption: core_commands
+card start
+target: src/console_cmd_lang/core_commands/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_cmd_lang/core_command
+card end
+card start
+target: src/console_cmd_lang/core_commands/alias.run
+place: 1 0
+caption: alias (subnet-engine/engine-console/src/console_cmd_lang/core_commands/alias.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/break_.run
+place: 2 0
+caption: break (subnet-engine/engine-console/src/console_cmd_lang/core_commands/break_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/collect.run
+place: 3 0
+caption: collect (subnet-engine/engine-console/src/console_cmd_lang/core_commands/collect.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/const_.run
+place: 4 0
+caption: const (subnet-engine/engine-console/src/console_cmd_lang/core_commands/const_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/continue_.run
+place: 5 0
+caption: continue (subnet-engine/engine-console/src/console_cmd_lang/core_commands/continue_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/def.run
+place: 0 1
+caption: def (subnet-engine/engine-console/src/console_cmd_lang/core_commands/def.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/describe.run
+place: 1 1
+caption: describe (subnet-engine/engine-console/src/console_cmd_lang/core_commands/describe.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/do_.run
+place: 2 1
+caption: do (subnet-engine/engine-console/src/console_cmd_lang/core_commands/do_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/echo.run
+place: 3 1
+caption: echo (subnet-engine/engine-console/src/console_cmd_lang/core_commands/echo.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/error.run
+place: 4 1
+caption: error (subnet-engine/engine-console/src/console_cmd_lang/core_commands/error.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/error_make.run
+place: 5 1
+caption: error make (subnet-engine/engine-console/src/console_cmd_lang/core_commands/error_make.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/export.run
+place: 0 2
+caption: export (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/export_alias.run
+place: 1 2
+caption: export alias (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_alias
+card end
+card start
+target: src/console_cmd_lang/core_commands/export_const.run
+place: 2 2
+caption: export const (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_const
+card end
+card start
+target: src/console_cmd_lang/core_commands/export_def.run
+place: 3 2
+caption: export def (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_def.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/export_extern.run
+place: 4 2
+caption: export extern (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_exte
+card end
+card start
+target: src/console_cmd_lang/core_commands/export_module.run
+place: 5 2
+caption: export module (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_modu
+card end
+card start
+target: src/console_cmd_lang/core_commands/export_type.run
+place: 0 3
+caption: export type (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_type.r
+card end
+card start
+target: src/console_cmd_lang/core_commands/export_use.run
+place: 1 3
+caption: export use (subnet-engine/engine-console/src/console_cmd_lang/core_commands/export_use.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/extern_.run
+place: 2 3
+caption: extern (subnet-engine/engine-console/src/console_cmd_lang/core_commands/extern_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/for_.run
+place: 3 3
+caption: for (subnet-engine/engine-console/src/console_cmd_lang/core_commands/for_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/hide.run
+place: 4 3
+caption: hide (subnet-engine/engine-console/src/console_cmd_lang/core_commands/hide.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/hide_env.run
+place: 5 3
+caption: hide env (subnet-engine/engine-console/src/console_cmd_lang/core_commands/hide_env.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/if_.run
+place: 0 4
+caption: if (subnet-engine/engine-console/src/console_cmd_lang/core_commands/if_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/ignore.run
+place: 1 4
+caption: ignore (subnet-engine/engine-console/src/console_cmd_lang/core_commands/ignore.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/let_.run
+place: 2 4
+caption: let (subnet-engine/engine-console/src/console_cmd_lang/core_commands/let_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/loop_.run
+place: 3 4
+caption: loop (subnet-engine/engine-console/src/console_cmd_lang/core_commands/loop_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/match_.run
+place: 4 4
+caption: match (subnet-engine/engine-console/src/console_cmd_lang/core_commands/match_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/mod.run
+place: 5 4
+caption: mod (subnet-engine/engine-console/src/console_cmd_lang/core_commands/mod.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/module.run
+place: 0 5
+caption: module (subnet-engine/engine-console/src/console_cmd_lang/core_commands/module.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/mut_.run
+place: 1 5
+caption: mut (subnet-engine/engine-console/src/console_cmd_lang/core_commands/mut_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/return_.run
+place: 2 5
+caption: return (subnet-engine/engine-console/src/console_cmd_lang/core_commands/return_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/try_.run
+place: 3 5
+caption: try (subnet-engine/engine-console/src/console_cmd_lang/core_commands/try_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/type_.run
+place: 4 5
+caption: type (subnet-engine/engine-console/src/console_cmd_lang/core_commands/type_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/use_.run
+place: 5 5
+caption: use (subnet-engine/engine-console/src/console_cmd_lang/core_commands/use_.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/version.run
+place: 0 6
+caption: version (subnet-engine/engine-console/src/console_cmd_lang/core_commands/version.rs)
+card end
+card start
+target: src/console_cmd_lang/core_commands/while_.run
+place: 1 6
+caption: while (subnet-engine/engine-console/src/console_cmd_lang/core_commands/while_.rs)
+card end
+layout end

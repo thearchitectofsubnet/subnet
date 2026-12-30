@@ -12,3 +12,38 @@ table_theme.run - converted from table_theme.rs
 unstructured_table.run - converted from unstructured_table.rs
 util.run - converted from util.rs
 list end
+
+layout start
+name: map-src-console-table
+caption: console_table
+card start
+target: src/console_table/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_table
+card end
+card start
+target: src/console_table/common.run
+place: 1 0
+caption: common (subnet-engine/engine-console/src/console_table/common.rs)
+card end
+card start
+target: src/console_table/table.run
+place: 2 0
+caption: table (subnet-engine/engine-console/src/console_table/table.rs)
+card end
+card start
+target: src/console_table/table_theme.run
+place: 3 0
+caption: table theme (subnet-engine/engine-console/src/console_table/table_theme.rs)
+card end
+card start
+target: src/console_table/unstructured_table.run
+place: 4 0
+caption: unstructured table (subnet-engine/engine-console/src/console_table/unstructured_table.rs)
+card end
+card start
+target: src/console_table/util.run
+place: 5 0
+caption: util (subnet-engine/engine-console/src/console_table/util.rs)
+card end
+layout end

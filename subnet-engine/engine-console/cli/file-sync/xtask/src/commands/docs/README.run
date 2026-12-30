@@ -10,3 +10,28 @@ cli.run - converted from cli.rs
 executor.run - converted from executor.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands-docs
+caption: docs
+card start
+target: cli/file-sync/xtask/src/commands/docs/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/docs/cli.run
+place: 1 0
+caption: cli (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/docs/cli.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/docs/executor.run
+place: 2 0
+caption: executor (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/docs/executor.rs)
+card end
+card start
+target: cli/file-sync/xtask/src/commands/docs/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/docs/mod.rs)
+card end
+layout end

@@ -15,3 +15,53 @@ seq_match_redundant.run - converted from seq_match_redundant.rs
 zsync_medium_dataset.run - converted from zsync_medium_dataset.rs
 zsync_optimizations.run - converted from zsync_optimizations.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-matching-benches
+caption: benches
+card start
+target: cli/file-sync/crates/matching/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/matching/ben
+card end
+card start
+target: cli/file-sync/crates/matching/benches/bithash_rejection.run
+place: 1 0
+caption: bithash rejection (subnet-engine/engine-console/cli/file-sync/crates/matching/benches/bith
+card end
+card start
+target: cli/file-sync/crates/matching/benches/compact_keys_cache.run
+place: 2 0
+caption: compact keys cache (subnet-engine/engine-console/cli/file-sync/crates/matching/benches/com
+card end
+card start
+target: cli/file-sync/crates/matching/benches/delta_matching_benchmark.run
+place: 3 0
+caption: delta matching benchmark (subnet-engine/engine-console/cli/file-sync/crates/matching/bench
+card end
+card start
+target: cli/file-sync/crates/matching/benches/parallel_delta_scan.run
+place: 4 0
+caption: parallel delta scan (subnet-engine/engine-console/cli/file-sync/crates/matching/benches/pa
+card end
+card start
+target: cli/file-sync/crates/matching/benches/profiling_analysis.run
+place: 5 0
+caption: profiling analysis (subnet-engine/engine-console/cli/file-sync/crates/matching/benches/pro
+card end
+card start
+target: cli/file-sync/crates/matching/benches/seq_match_redundant.run
+place: 0 1
+caption: seq match redundant (subnet-engine/engine-console/cli/file-sync/crates/matching/benches/se
+card end
+card start
+target: cli/file-sync/crates/matching/benches/zsync_medium_dataset.run
+place: 1 1
+caption: zsync medium dataset (subnet-engine/engine-console/cli/file-sync/crates/matching/benches/z
+card end
+card start
+target: cli/file-sync/crates/matching/benches/zsync_optimizations.run
+place: 2 1
+caption: zsync optimizations (subnet-engine/engine-console/cli/file-sync/crates/matching/benches/zs
+card end
+layout end

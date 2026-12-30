@@ -10,3 +10,28 @@ dispatch.run - converted from dispatch.rs
 module_defaults.run - converted from module_defaults.rs
 parse_state.run - converted from parse_state.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-config-parsing-global-directives
+caption: global_directives
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/global_directives/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/global_directives/dispatch.run
+place: 1 0
+caption: dispatch (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/con
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/global_directives/module_defaults.run
+place: 2 0
+caption: module defaults (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/secti
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/global_directives/parse_state.run
+place: 3 0
+caption: parse state (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/
+card end
+layout end

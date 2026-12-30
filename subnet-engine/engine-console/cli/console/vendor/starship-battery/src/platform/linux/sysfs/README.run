@@ -10,3 +10,28 @@ fs.run - converted from fs.rs
 mod.run - converted from mod.rs
 source.run - converted from source.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-linux-sysfs
+caption: sysfs
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/sysfs/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/sysfs/fs.run
+place: 1 0
+caption: fs (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linux/sy
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/sysfs/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linux/s
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/sysfs/source.run
+place: 3 0
+caption: source (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linu
+card end
+layout end

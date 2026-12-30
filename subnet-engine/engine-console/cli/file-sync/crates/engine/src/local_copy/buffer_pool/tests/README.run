@@ -20,3 +20,78 @@ telemetry.run - converted from telemetry.rs
 thread_cache.run - converted from thread_cache.rs
 throughput.run - converted from throughput.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-buffer-pool-tests
+caption: tests
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/adaptive_pool.run
+place: 1 0
+caption: adaptive pool (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buf
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/byte_budget.run
+place: 2 0
+caption: byte budget (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffe
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/contention.run
+place: 3 0
+caption: contention (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/controller.run
+place: 4 0
+caption: controller (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/governor_actuator.run
+place: 5 0
+caption: governor actuator (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/memory_cap.run
+place: 0 1
+caption: memory cap (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/pool_basic.run
+place: 2 1
+caption: pool basic (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/slab.run
+place: 3 1
+caption: slab (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_pool/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/support.run
+place: 4 1
+caption: support (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_po
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/telemetry.run
+place: 5 1
+caption: telemetry (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer_
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/thread_cache.run
+place: 0 2
+caption: thread cache (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buff
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/buffer_pool/tests/throughput.run
+place: 1 2
+caption: throughput (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/buffer
+card end
+layout end

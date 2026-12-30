@@ -22,3 +22,88 @@ put.run - converted from put.rs
 resolver.run - converted from resolver.rs
 timeout_extractor_reader.run - converted from timeout_extractor_reader.rs
 list end
+
+layout start
+name: map-src-console-command-network-http
+caption: http
+card start
+target: src/console_command/network/http/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/network/http
+card end
+card start
+target: src/console_command/network/http/client.run
+place: 1 0
+caption: client (subnet-engine/engine-console/src/console_command/network/http/client.rs)
+card end
+card start
+target: src/console_command/network/http/delete.run
+place: 2 0
+caption: delete (subnet-engine/engine-console/src/console_command/network/http/delete.rs)
+card end
+card start
+target: src/console_command/network/http/get.run
+place: 3 0
+caption: get (subnet-engine/engine-console/src/console_command/network/http/get.rs)
+card end
+card start
+target: src/console_command/network/http/head.run
+place: 4 0
+caption: head (subnet-engine/engine-console/src/console_command/network/http/head.rs)
+card end
+card start
+target: src/console_command/network/http/http_.run
+place: 5 0
+caption: http (subnet-engine/engine-console/src/console_command/network/http/http_.rs)
+card end
+card start
+target: src/console_command/network/http/interruptible_tcp.run
+place: 0 1
+caption: interruptible tcp (subnet-engine/engine-console/src/console_command/network/http/interrupt
+card end
+card start
+target: src/console_command/network/http/interruptible_unix.run
+place: 1 1
+caption: interruptible unix (subnet-engine/engine-console/src/console_command/network/http/interrup
+card end
+card start
+target: src/console_command/network/http/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/src/console_command/network/http/mod.rs)
+card end
+card start
+target: src/console_command/network/http/options.run
+place: 3 1
+caption: options (subnet-engine/engine-console/src/console_command/network/http/options.rs)
+card end
+card start
+target: src/console_command/network/http/patch.run
+place: 4 1
+caption: patch (subnet-engine/engine-console/src/console_command/network/http/patch.rs)
+card end
+card start
+target: src/console_command/network/http/pool.run
+place: 5 1
+caption: pool (subnet-engine/engine-console/src/console_command/network/http/pool.rs)
+card end
+card start
+target: src/console_command/network/http/post.run
+place: 0 2
+caption: post (subnet-engine/engine-console/src/console_command/network/http/post.rs)
+card end
+card start
+target: src/console_command/network/http/put.run
+place: 1 2
+caption: put (subnet-engine/engine-console/src/console_command/network/http/put.rs)
+card end
+card start
+target: src/console_command/network/http/resolver.run
+place: 2 2
+caption: resolver (subnet-engine/engine-console/src/console_command/network/http/resolver.rs)
+card end
+card start
+target: src/console_command/network/http/timeout_extractor_reader.run
+place: 3 2
+caption: timeout extractor reader (subnet-engine/engine-console/src/console_command/network/http/ti
+card end
+layout end

@@ -19,3 +19,73 @@ setters_transfer.run - converted from setters_transfer.rs
 tests.run - converted from tests.rs
 validation.run - converted from validation.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-options-builder
+caption: builder
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/definition.run
+place: 1 0
+caption: definition (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/option
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/error.run
+place: 2 0
+caption: error (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/bui
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/build
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/setters_deletion.run
+place: 4 0
+caption: setters deletion (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/setters_filter.run
+place: 5 0
+caption: setters filter (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/op
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/setters_metadata.run
+place: 0 1
+caption: setters metadata (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/setters_misc.run
+place: 1 1
+caption: setters misc (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/opti
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/setters_path.run
+place: 2 1
+caption: setters path (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/opti
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/setters_staging.run
+place: 3 1
+caption: setters staging (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/o
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/setters_transfer.run
+place: 4 1
+caption: setters transfer (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/tests.run
+place: 5 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/bui
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/builder/validation.run
+place: 0 2
+caption: validation (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/option
+card end
+layout end

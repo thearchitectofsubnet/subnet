@@ -17,3 +17,63 @@ mod.run - converted from mod.rs
 range.run - converted from range.rs
 record.run - converted from record.rs
 list end
+
+layout start
+name: map-src-console-protocol-value
+caption: value
+card start
+target: src/console_protocol/value/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/value
+card end
+card start
+target: src/console_protocol/value/custom_value.run
+place: 1 0
+caption: custom value (subnet-engine/engine-console/src/console_protocol/value/custom_value.rs)
+card end
+card start
+target: src/console_protocol/value/duration.run
+place: 2 0
+caption: duration (subnet-engine/engine-console/src/console_protocol/value/duration.rs)
+card end
+card start
+target: src/console_protocol/value/filesize.run
+place: 3 0
+caption: filesize (subnet-engine/engine-console/src/console_protocol/value/filesize.rs)
+card end
+card start
+target: src/console_protocol/value/from_value.run
+place: 4 0
+caption: from value (subnet-engine/engine-console/src/console_protocol/value/from_value.rs)
+card end
+card start
+target: src/console_protocol/value/glob.run
+place: 5 0
+caption: glob (subnet-engine/engine-console/src/console_protocol/value/glob.rs)
+card end
+card start
+target: src/console_protocol/value/into_value.run
+place: 0 1
+caption: into value (subnet-engine/engine-console/src/console_protocol/value/into_value.rs)
+card end
+card start
+target: src/console_protocol/value/macros.run
+place: 1 1
+caption: macros (subnet-engine/engine-console/src/console_protocol/value/macros.rs)
+card end
+card start
+target: src/console_protocol/value/mod.run
+place: 2 1
+caption: mod (subnet-engine/engine-console/src/console_protocol/value/mod.rs)
+card end
+card start
+target: src/console_protocol/value/range.run
+place: 3 1
+caption: range (subnet-engine/engine-console/src/console_protocol/value/range.rs)
+card end
+card start
+target: src/console_protocol/value/record.run
+place: 4 1
+caption: record (subnet-engine/engine-console/src/console_protocol/value/record.rs)
+card end
+layout end

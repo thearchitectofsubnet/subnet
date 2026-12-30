@@ -11,3 +11,33 @@ encoder.run - converted from encoder.rs
 mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-wire-compressed-token-zstd-codec
+caption: zstd_codec
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/zstd_codec/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/zstd_codec/decoder.run
+place: 1 0
+caption: decoder (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_to
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/zstd_codec/encoder.run
+place: 2 0
+caption: encoder (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_to
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/zstd_codec/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_token/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/zstd_codec/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_toke
+card end
+layout end

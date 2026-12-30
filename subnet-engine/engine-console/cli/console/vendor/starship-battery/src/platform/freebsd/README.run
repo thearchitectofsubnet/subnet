@@ -12,3 +12,38 @@ iterator.run - converted from iterator.rs
 manager.run - converted from manager.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-freebsd
+caption: freebsd
+card start
+target: cli/console/vendor/starship-battery/src/platform/freebsd/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/freebsd/acpi.run
+place: 1 0
+caption: acpi (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/freebs
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/freebsd/device.run
+place: 2 0
+caption: device (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/free
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/freebsd/iterator.run
+place: 3 0
+caption: iterator (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/fr
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/freebsd/manager.run
+place: 4 0
+caption: manager (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/fre
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/freebsd/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/freebsd
+card end
+layout end

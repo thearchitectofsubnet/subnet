@@ -9,3 +9,23 @@ list start
 ab_compare.run - converted from ab_compare.py
 wan_latency_coalescing.run - converted from wan_latency_coalescing.sh
 list end
+
+layout start
+name: map-cli-file-sync-tools-bench
+caption: bench
+card start
+target: cli/file-sync/tools/bench/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/file-sync/tools/bench
+card end
+card start
+target: cli/file-sync/tools/bench/ab_compare.run
+place: 1 0
+caption: ab compare (subnet-engine/engine-console/cli/file-sync/tools/bench/ab_compare.py)
+card end
+card start
+target: cli/file-sync/tools/bench/wan_latency_coalescing.run
+place: 2 0
+caption: wan latency coalescing (subnet-engine/engine-console/cli/file-sync/tools/bench/wan_latency
+card end
+layout end

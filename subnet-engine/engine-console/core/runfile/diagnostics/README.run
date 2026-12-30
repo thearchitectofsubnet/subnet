@@ -9,3 +9,23 @@ list start
 collect.run - converted from collect.rs
 report.run - converted from report.rs
 list end
+
+layout start
+name: map-core-runfile-diagnostics
+caption: diagnostics
+card start
+target: core/runfile/diagnostics/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/diagnostics
+card end
+card start
+target: core/runfile/diagnostics/collect.run
+place: 1 0
+caption: collect (subnet-engine/engine-console/core/runfile/diagnostics/collect.rs)
+card end
+card start
+target: core/runfile/diagnostics/report.run
+place: 2 0
+caption: report (subnet-engine/engine-console/core/runfile/diagnostics/report.rs)
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 mutable_cow.run - converted from mutable_cow.rs
 list end
+
+layout start
+name: map-src-console-plugin-engine-util
+caption: util
+card start
+target: src/console_plugin_engine/util/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin_engine/util
+card end
+card start
+target: src/console_plugin_engine/util/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_plugin_engine/util/mod.rs)
+card end
+card start
+target: src/console_plugin_engine/util/mutable_cow.run
+place: 2 0
+caption: mutable cow (subnet-engine/engine-console/src/console_plugin_engine/util/mutable_cow.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 runner.run - converted from runner.rs
 scenarios.run - converted from scenarios.rs
 list end
+
+layout start
+name: map-cli-file-sync-xtask-src-commands-interop-behavior
+caption: behavior
+card start
+target: cli/file-sync/xtask/src/commands/interop/behavior/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/xtask/src/commands/
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/behavior/comparison.run
+place: 1 0
+caption: comparison (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/behavior
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/behavior/harness.run
+place: 2 0
+caption: harness (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/behavior/ha
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/behavior/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/behavior/mod.rs
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/behavior/runner.run
+place: 4 0
+caption: runner (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/behavior/run
+card end
+card start
+target: cli/file-sync/xtask/src/commands/interop/behavior/scenarios.run
+place: 5 0
+caption: scenarios (subnet-engine/engine-console/cli/file-sync/xtask/src/commands/interop/behavior/
+card end
+layout end

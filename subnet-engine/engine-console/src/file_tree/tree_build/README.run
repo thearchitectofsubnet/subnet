@@ -12,3 +12,38 @@ build_report.run - converted from build_report.rs
 builder.run - converted from builder.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-file-tree-tree-build
+caption: tree_build
+card start
+target: src/file_tree/tree_build/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/tree_build
+card end
+card start
+target: src/file_tree/tree_build/bid.run
+place: 1 0
+caption: bid (subnet-engine/engine-console/src/file_tree/tree_build/bid.rs)
+card end
+card start
+target: src/file_tree/tree_build/bline.run
+place: 2 0
+caption: bline (subnet-engine/engine-console/src/file_tree/tree_build/bline.rs)
+card end
+card start
+target: src/file_tree/tree_build/build_report.run
+place: 3 0
+caption: build report (subnet-engine/engine-console/src/file_tree/tree_build/build_report.rs)
+card end
+card start
+target: src/file_tree/tree_build/builder.run
+place: 4 0
+caption: builder (subnet-engine/engine-console/src/file_tree/tree_build/builder.rs)
+card end
+card start
+target: src/file_tree/tree_build/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/file_tree/tree_build/mod.rs)
+card end
+layout end

@@ -47,3 +47,213 @@ tree_tests.run - converted from tree_tests.rs
 visual_selection_tests.run - converted from visual_selection_tests.rs
 worktree_rows_tests.run - converted from worktree_rows_tests.rs
 list end
+
+layout start
+name: map-src-code-review-app-tests
+caption: tests
+card start
+target: src/code_review/app/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/app/tests
+card end
+card start
+target: src/code_review/app/tests/change_status_tests.run
+place: 1 0
+caption: change status tests (subnet-engine/engine-console/src/code_review/app/tests/change_status_
+card end
+card start
+target: src/code_review/app/tests/comment_navigation_tests.run
+place: 2 0
+caption: comment navigation tests (subnet-engine/engine-console/src/code_review/app/tests/comment_n
+card end
+card start
+target: src/code_review/app/tests/comment_readline_tests.run
+place: 3 0
+caption: comment readline tests (subnet-engine/engine-console/src/code_review/app/tests/comment_rea
+card end
+card start
+target: src/code_review/app/tests/commit_scoped_comment_tests.run
+place: 4 0
+caption: commit scoped comment tests (subnet-engine/engine-console/src/code_review/app/tests/commit
+card end
+card start
+target: src/code_review/app/tests/commit_selection_tests.run
+place: 5 0
+caption: commit selection tests (subnet-engine/engine-console/src/code_review/app/tests/commit_sele
+card end
+card start
+target: src/code_review/app/tests/decoration_skip_tests.run
+place: 0 1
+caption: decoration skip tests (subnet-engine/engine-console/src/code_review/app/tests/decoration_s
+card end
+card start
+target: src/code_review/app/tests/default_keys_tests.run
+place: 1 1
+caption: default keys tests (subnet-engine/engine-console/src/code_review/app/tests/default_keys_te
+card end
+card start
+target: src/code_review/app/tests/diff_reload_tests.run
+place: 2 1
+caption: diff reload tests (subnet-engine/engine-console/src/code_review/app/tests/diff_reload_test
+card end
+card start
+target: src/code_review/app/tests/diff_search_tests.run
+place: 3 1
+caption: diff search tests (subnet-engine/engine-console/src/code_review/app/tests/diff_search_test
+card end
+card start
+target: src/code_review/app/tests/diff_source_tests.run
+place: 4 1
+caption: diff source tests (subnet-engine/engine-console/src/code_review/app/tests/diff_source_test
+card end
+card start
+target: src/code_review/app/tests/diff_watch_tests.run
+place: 5 1
+caption: diff watch tests (subnet-engine/engine-console/src/code_review/app/tests/diff_watch_tests.
+card end
+card start
+target: src/code_review/app/tests/dispatch_tests.run
+place: 0 2
+caption: dispatch tests (subnet-engine/engine-console/src/code_review/app/tests/dispatch_tests.rs)
+card end
+card start
+target: src/code_review/app/tests/expand_gap_tests.run
+place: 1 2
+caption: expand gap tests (subnet-engine/engine-console/src/code_review/app/tests/expand_gap_tests.
+card end
+card start
+target: src/code_review/app/tests/file_filter_tests.run
+place: 2 2
+caption: file filter tests (subnet-engine/engine-console/src/code_review/app/tests/file_filter_test
+card end
+card start
+target: src/code_review/app/tests/file_picker_tests.run
+place: 3 2
+caption: file picker tests (subnet-engine/engine-console/src/code_review/app/tests/file_picker_test
+card end
+card start
+target: src/code_review/app/tests/file_session_identity_tests.run
+place: 4 2
+caption: file session identity tests (subnet-engine/engine-console/src/code_review/app/tests/file_s
+card end
+card start
+target: src/code_review/app/tests/find_source_line_tests.run
+place: 5 2
+caption: find source line tests (subnet-engine/engine-console/src/code_review/app/tests/find_source
+card end
+card start
+target: src/code_review/app/tests/generated_tests.run
+place: 0 3
+caption: generated tests (subnet-engine/engine-console/src/code_review/app/tests/generated_tests.rs
+card end
+card start
+target: src/code_review/app/tests/hunk_jump_align_tests.run
+place: 1 3
+caption: hunk jump align tests (subnet-engine/engine-console/src/code_review/app/tests/hunk_jump_al
+card end
+card start
+target: src/code_review/app/tests/locked_comment_tests.run
+place: 2 3
+caption: locked comment tests (subnet-engine/engine-console/src/code_review/app/tests/locked_commen
+card end
+card start
+target: src/code_review/app/tests/mod.run
+place: 3 3
+caption: mod (subnet-engine/engine-console/src/code_review/app/tests/mod.rs)
+card end
+card start
+target: src/code_review/app/tests/paste_comment_tests.run
+place: 4 3
+caption: paste comment tests (subnet-engine/engine-console/src/code_review/app/tests/paste_comment_
+card end
+card start
+target: src/code_review/app/tests/persistence_merge_tests.run
+place: 5 3
+caption: persistence merge tests (subnet-engine/engine-console/src/code_review/app/tests/persistenc
+card end
+card start
+target: src/code_review/app/tests/pr_identity_tests.run
+place: 0 4
+caption: pr identity tests (subnet-engine/engine-console/src/code_review/app/tests/pr_identity_test
+card end
+card start
+target: src/code_review/app/tests/pr_info_tests.run
+place: 1 4
+caption: pr info tests (subnet-engine/engine-console/src/code_review/app/tests/pr_info_tests.rs)
+card end
+card start
+target: src/code_review/app/tests/redraw_tests.run
+place: 2 4
+caption: redraw tests (subnet-engine/engine-console/src/code_review/app/tests/redraw_tests.rs)
+card end
+card start
+target: src/code_review/app/tests/render_perf_tests.run
+place: 3 4
+caption: render perf tests (subnet-engine/engine-console/src/code_review/app/tests/render_perf_test
+card end
+card start
+target: src/code_review/app/tests/sbs_comment_side_tests.run
+place: 4 4
+caption: sbs comment side tests (subnet-engine/engine-console/src/code_review/app/tests/sbs_comment
+card end
+card start
+target: src/code_review/app/tests/scroll_behavior_tests.run
+place: 5 4
+caption: scroll behavior tests (subnet-engine/engine-console/src/code_review/app/tests/scroll_behav
+card end
+card start
+target: src/code_review/app/tests/scroll_tests.run
+place: 0 5
+caption: scroll tests (subnet-engine/engine-console/src/code_review/app/tests/scroll_tests.rs)
+card end
+card start
+target: src/code_review/app/tests/sessions_resume_tests.run
+place: 1 5
+caption: sessions resume tests (subnet-engine/engine-console/src/code_review/app/tests/sessions_res
+card end
+card start
+target: src/code_review/app/tests/sessions_tab_delete_tests.run
+place: 2 5
+caption: sessions tab delete tests (subnet-engine/engine-console/src/code_review/app/tests/sessions
+card end
+card start
+target: src/code_review/app/tests/single_file_view_tests.run
+place: 3 5
+caption: single file view tests (subnet-engine/engine-console/src/code_review/app/tests/single_file
+card end
+card start
+target: src/code_review/app/tests/stage_marks_tests.run
+place: 4 5
+caption: stage marks tests (subnet-engine/engine-console/src/code_review/app/tests/stage_marks_test
+card end
+card start
+target: src/code_review/app/tests/submit_flow_tests.run
+place: 5 5
+caption: submit flow tests (subnet-engine/engine-console/src/code_review/app/tests/submit_flow_test
+card end
+card start
+target: src/code_review/app/tests/target_selector_tests.run
+place: 0 6
+caption: target selector tests (subnet-engine/engine-console/src/code_review/app/tests/target_selec
+card end
+card start
+target: src/code_review/app/tests/theme_picker_tests.run
+place: 1 6
+caption: theme picker tests (subnet-engine/engine-console/src/code_review/app/tests/theme_picker_te
+card end
+card start
+target: src/code_review/app/tests/tree_tests.run
+place: 2 6
+caption: tree tests (subnet-engine/engine-console/src/code_review/app/tests/tree_tests.rs)
+card end
+card start
+target: src/code_review/app/tests/visual_selection_tests.run
+place: 3 6
+caption: visual selection tests (subnet-engine/engine-console/src/code_review/app/tests/visual_sele
+card end
+card start
+target: src/code_review/app/tests/worktree_rows_tests.run
+place: 4 6
+caption: worktree rows tests (subnet-engine/engine-console/src/code_review/app/tests/worktree_rows_
+card end
+layout end

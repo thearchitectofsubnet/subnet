@@ -12,3 +12,38 @@ program.run - converted from program.rs
 proxy.run - converted from proxy.rs
 rsh.run - converted from rsh.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-module-list-connect
+caption: connect
+card start
+target: cli/file-sync/crates/core/src/client/module_list/connect/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/connect/direct.run
+place: 1 0
+caption: direct (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/conn
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/connect/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/connect
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/connect/program.run
+place: 3 0
+caption: program (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/con
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/connect/proxy.run
+place: 4 0
+caption: proxy (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/conne
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/connect/rsh.run
+place: 5 0
+caption: rsh (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/connect
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 logic.run - converted from logic.rs
 render.run - converted from render.rs
 list end
+
+layout start
+name: map-src-git-history-view-actions
+caption: actions
+card start
+target: src/git/history/view/actions/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/history/view/actions
+card end
+card start
+target: src/git/history/view/actions/logic.run
+place: 1 0
+caption: logic (subnet-engine/engine-console/src/git/history/view/actions/logic.rs)
+card end
+card start
+target: src/git/history/view/actions/render.run
+place: 2 0
+caption: render (subnet-engine/engine-console/src/git/history/view/actions/render.rs)
+card end
+layout end

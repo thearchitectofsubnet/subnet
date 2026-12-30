@@ -47,3 +47,213 @@ tcp_perf_socket_options.run - converted from tcp_perf_socket_options.rs
 unconfined_fallback_escape.run - converted from unconfined_fallback_escape.rs
 win_tmpfile_delete_on_close.run - converted from win_tmpfile_delete_on_close.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-tests
+caption: tests
+card start
+target: cli/file-sync/crates/fast_io/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/test
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/confine_root_merge_alias.run
+place: 1 0
+caption: confine root merge alias (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/confined_clone_file.run
+place: 2 0
+caption: confined clone file (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/confi
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/confined_create_new.run
+place: 3 0
+caption: confined create new (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/confi
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/confined_open_rename_race.run
+place: 4 0
+caption: confined open rename race (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/confined_readdir.run
+place: 5 0
+caption: confined readdir (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/confined
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/confined_rename.run
+place: 0 1
+caption: confined rename (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/confined_
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/daemon_destination_beneath_root.run
+place: 1 1
+caption: daemon destination beneath root (subnet-engine/engine-console/cli/file-sync/crates/fast_io
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/destination_root_pin.run
+place: 2 1
+caption: destination root pin (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/dest
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/io_uring_byte_identical.run
+place: 3 1
+caption: io uring byte identical (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/i
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/io_uring_mmap_pressure.run
+place: 4 1
+caption: io uring mmap pressure (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/io
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/io_uring_probe_fallback.run
+place: 5 1
+caption: io uring probe fallback (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/i
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/io_uring_renameat2.run
+place: 0 2
+caption: io uring renameat2 (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/io_uri
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/io_uring_send_zc.run
+place: 1 2
+caption: io uring send zc (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/io_uring
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/io_uring_shared_ring.run
+place: 2 2
+caption: io uring shared ring (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/io_u
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iocp_completion_port_integration.run
+place: 3 2
+caption: iocp completion port integration (subnet-engine/engine-console/cli/file-sync/crates/fast_i
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iocp_disk_full_simulation.run
+place: 4 2
+caption: iocp disk full simulation (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iocp_high_concurrency_stress.run
+place: 5 2
+caption: iocp high concurrency stress (subnet-engine/engine-console/cli/file-sync/crates/fast_io/te
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iocp_partial_write_integration.run
+place: 0 3
+caption: iocp partial write integration (subnet-engine/engine-console/cli/file-sync/crates/fast_io/
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iouring_data_reads_roundtrip.run
+place: 1 3
+caption: iouring data reads roundtrip (subnet-engine/engine-console/cli/file-sync/crates/fast_io/te
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iouring_data_writes_dispatch.run
+place: 2 3
+caption: iouring data writes dispatch (subnet-engine/engine-console/cli/file-sync/crates/fast_io/te
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iouring_fixed_batch_short_reads.run
+place: 3 3
+caption: iouring fixed batch short reads (subnet-engine/engine-console/cli/file-sync/crates/fast_io
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/iouring_probe_fallback_mock.run
+place: 4 3
+caption: iouring probe fallback mock (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tes
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/landlock_owner_walk_traversal.run
+place: 5 3
+caption: landlock owner walk traversal (subnet-engine/engine-console/cli/file-sync/crates/fast_io/t
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/landlock_readable_roots.run
+place: 0 4
+caption: landlock readable roots (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/l
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/landlock_rule_under_unsearchable_parent.run
+place: 1 4
+caption: landlock rule under unsearchable parent (subnet-engine/engine-console/cli/file-sync/crates
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/make_path_beneath_cwd.run
+place: 2 4
+caption: make path beneath cwd (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/mak
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/ntfs_edge_cases.run
+place: 3 4
+caption: ntfs edge cases (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/ntfs_edge
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/operator_open_create_new.run
+place: 4 4
+caption: operator open create new (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/operator_open_module_confinement.run
+place: 5 4
+caption: operator open module confinement (subnet-engine/engine-console/cli/file-sync/crates/fast_i
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/owner_walk.run
+place: 0 5
+caption: owner walk (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/owner_walk.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/pbuf_ring_probe.run
+place: 1 5
+caption: pbuf ring probe (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/pbuf_ring
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/pinned_module_root_under_unsearchable_parent.run
+place: 2 5
+caption: pinned module root under unsearchable parent (subnet-engine/engine-console/cli/file-sync/c
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/repro_sqpoll_mmap.run
+place: 3 5
+caption: repro sqpoll mmap (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/repro_s
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/splice_integration.run
+place: 4 5
+caption: splice integration (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/splice
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/sqpoll_mlock_fault_injection.run
+place: 5 5
+caption: sqpoll mlock fault injection (subnet-engine/engine-console/cli/file-sync/crates/fast_io/te
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/sqpoll_policy_gate.run
+place: 0 6
+caption: sqpoll policy gate (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/sqpoll
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/sqpoll_rootless_fallback.run
+place: 1 6
+caption: sqpoll rootless fallback (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/tcp_perf_socket_options.run
+place: 2 6
+caption: tcp perf socket options (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tests/t
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/unconfined_fallback_escape.run
+place: 3 6
+caption: unconfined fallback escape (subnet-engine/engine-console/cli/file-sync/crates/fast_io/test
+card end
+card start
+target: cli/file-sync/crates/fast_io/tests/win_tmpfile_delete_on_close.run
+place: 4 6
+caption: win tmpfile delete on close (subnet-engine/engine-console/cli/file-sync/crates/fast_io/tes
+card end
+layout end

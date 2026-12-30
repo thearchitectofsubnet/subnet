@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 sys.run - converted from sys.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-fast-io-src-gcd
+caption: gcd
+card start
+target: cli/file-sync/crates/fast_io/src/gcd/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/gcd/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/gcd/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/fast_io/src/gcd/sys.run
+place: 2 0
+caption: sys (subnet-engine/engine-console/cli/file-sync/crates/fast_io/src/gcd/sys.rs)
+card end
+layout end

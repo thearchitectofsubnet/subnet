@@ -14,3 +14,48 @@ ssh_config_compression.run - converted from ssh_config_compression.rs
 ssh_stderr_child_exit.run - converted from ssh_stderr_child_exit.rs
 ssh_wire_socketpair.run - converted from ssh_wire_socketpair.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-tests
+caption: tests
+card start
+target: cli/file-sync/crates/rsync_io/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tes
+card end
+card start
+target: cli/file-sync/crates/rsync_io/tests/concurrent_session_validation.run
+place: 1 0
+caption: concurrent session validation (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/
+card end
+card start
+target: cli/file-sync/crates/rsync_io/tests/parse_remote_shell.run
+place: 2 0
+caption: parse remote shell (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tests/parse
+card end
+card start
+target: cli/file-sync/crates/rsync_io/tests/public_api.run
+place: 3 0
+caption: public api (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tests/public_api.rs
+card end
+card start
+target: cli/file-sync/crates/rsync_io/tests/quic_loopback.run
+place: 4 0
+caption: quic loopback (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tests/quic_loopb
+card end
+card start
+target: cli/file-sync/crates/rsync_io/tests/ssh_config_compression.run
+place: 5 0
+caption: ssh config compression (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tests/s
+card end
+card start
+target: cli/file-sync/crates/rsync_io/tests/ssh_stderr_child_exit.run
+place: 0 1
+caption: ssh stderr child exit (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tests/ss
+card end
+card start
+target: cli/file-sync/crates/rsync_io/tests/ssh_wire_socketpair.run
+place: 1 1
+caption: ssh wire socketpair (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/tests/ssh_
+card end
+layout end

@@ -13,3 +13,43 @@ reader.run - converted from reader.rs
 state.run - converted from state.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-file-sparse
+caption: sparse
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/sparse/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/sparse/detect.run
+place: 1 0
+caption: detect (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/f
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/sparse/hole_punch.run
+place: 2 0
+caption: hole punch (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/execut
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/sparse/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/file
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/sparse/reader.run
+place: 4 0
+caption: reader (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/f
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/sparse/state.run
+place: 5 0
+caption: state (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/fi
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/sparse/tests.run
+place: 0 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/fi
+card end
+layout end

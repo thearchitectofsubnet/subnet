@@ -8,3 +8,18 @@ paragraph end
 list start
 signal_handling.run - converted from signal_handling.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-examples
+caption: examples
+card start
+target: cli/file-sync/crates/core/examples/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/example
+card end
+card start
+target: cli/file-sync/crates/core/examples/signal_handling.run
+place: 1 0
+caption: signal handling (subnet-engine/engine-console/cli/file-sync/crates/core/examples/signal_ha
+card end
+layout end

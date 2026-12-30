@@ -12,3 +12,38 @@ program.run - converted from program.rs
 rules.run - converted from rules.rs
 segments.run - converted from segments.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-filter-program
+caption: filter_program
+card start
+target: cli/file-sync/crates/engine/src/local_copy/filter_program/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/filter_program/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/filter_progra
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/filter_program/options.run
+place: 2 0
+caption: options (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/filter_pr
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/filter_program/program.run
+place: 3 0
+caption: program (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/filter_pr
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/filter_program/rules.run
+place: 4 0
+caption: rules (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/filter_prog
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/filter_program/segments.run
+place: 5 0
+caption: segments (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/filter_p
+card end
+layout end

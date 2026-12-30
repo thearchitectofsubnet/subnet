@@ -18,3 +18,68 @@ rate_algorithm.run - converted from rate_algorithm.rs
 recording.run - converted from recording.rs
 token_bucket_edge_cases.run - converted from token_bucket_edge_cases.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-bandwidth-src-limiter-tests
+caption: tests
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/bandwidth/sr
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/aimd_convergence.run
+place: 1 0
+caption: aimd convergence (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/apply_effective_limit_cases.run
+place: 2 0
+caption: apply effective limit cases (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/s
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/configuration.run
+place: 3 0
+caption: configuration (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/tes
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/convergence.run
+place: 4 0
+caption: convergence (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/tests
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/feedback_loop_2098.run
+place: 5 0
+caption: feedback loop 2098 (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limite
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/helpers.run
+place: 0 1
+caption: helpers (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/tests/hel
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/pacing.run
+place: 2 1
+caption: pacing (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/tests/paci
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/rate_algorithm.run
+place: 3 1
+caption: rate algorithm (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/te
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/recording.run
+place: 4 1
+caption: recording (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/limiter/tests/r
+card end
+card start
+target: cli/file-sync/crates/bandwidth/src/limiter/tests/token_bucket_edge_cases.run
+place: 5 1
+caption: token bucket edge cases (subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/l
+card end
+layout end

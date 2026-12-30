@@ -24,3 +24,98 @@ traverse.run - converted from traverse.rs
 unit.run - converted from unit.rs
 value_with_unit.run - converted from value_with_unit.rs
 list end
+
+layout start
+name: map-src-console-protocol-ast
+caption: ast
+card start
+target: src/console_protocol/ast/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_protocol/ast
+card end
+card start
+target: src/console_protocol/ast/attribute.run
+place: 1 0
+caption: attribute (subnet-engine/engine-console/src/console_protocol/ast/attribute.rs)
+card end
+card start
+target: src/console_protocol/ast/block.run
+place: 2 0
+caption: block (subnet-engine/engine-console/src/console_protocol/ast/block.rs)
+card end
+card start
+target: src/console_protocol/ast/call.run
+place: 3 0
+caption: call (subnet-engine/engine-console/src/console_protocol/ast/call.rs)
+card end
+card start
+target: src/console_protocol/ast/cell_path.run
+place: 4 0
+caption: cell path (subnet-engine/engine-console/src/console_protocol/ast/cell_path.rs)
+card end
+card start
+target: src/console_protocol/ast/expr.run
+place: 5 0
+caption: expr (subnet-engine/engine-console/src/console_protocol/ast/expr.rs)
+card end
+card start
+target: src/console_protocol/ast/expression.run
+place: 0 1
+caption: expression (subnet-engine/engine-console/src/console_protocol/ast/expression.rs)
+card end
+card start
+target: src/console_protocol/ast/import_pattern.run
+place: 1 1
+caption: import pattern (subnet-engine/engine-console/src/console_protocol/ast/import_pattern.rs)
+card end
+card start
+target: src/console_protocol/ast/keyword.run
+place: 2 1
+caption: keyword (subnet-engine/engine-console/src/console_protocol/ast/keyword.rs)
+card end
+card start
+target: src/console_protocol/ast/match_pattern.run
+place: 3 1
+caption: match pattern (subnet-engine/engine-console/src/console_protocol/ast/match_pattern.rs)
+card end
+card start
+target: src/console_protocol/ast/mod.run
+place: 4 1
+caption: mod (subnet-engine/engine-console/src/console_protocol/ast/mod.rs)
+card end
+card start
+target: src/console_protocol/ast/operator.run
+place: 5 1
+caption: operator (subnet-engine/engine-console/src/console_protocol/ast/operator.rs)
+card end
+card start
+target: src/console_protocol/ast/pipeline.run
+place: 0 2
+caption: pipeline (subnet-engine/engine-console/src/console_protocol/ast/pipeline.rs)
+card end
+card start
+target: src/console_protocol/ast/range.run
+place: 1 2
+caption: range (subnet-engine/engine-console/src/console_protocol/ast/range.rs)
+card end
+card start
+target: src/console_protocol/ast/table.run
+place: 2 2
+caption: table (subnet-engine/engine-console/src/console_protocol/ast/table.rs)
+card end
+card start
+target: src/console_protocol/ast/traverse.run
+place: 3 2
+caption: traverse (subnet-engine/engine-console/src/console_protocol/ast/traverse.rs)
+card end
+card start
+target: src/console_protocol/ast/unit.run
+place: 4 2
+caption: unit (subnet-engine/engine-console/src/console_protocol/ast/unit.rs)
+card end
+card start
+target: src/console_protocol/ast/value_with_unit.run
+place: 5 2
+caption: value with unit (subnet-engine/engine-console/src/console_protocol/ast/value_with_unit.rs)
+card end
+layout end

@@ -16,3 +16,58 @@ request.run - converted from request.rs
 tcp_perf.run - converted from tcp_perf.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-module-list
+caption: module_list
+card start
+target: cli/file-sync/crates/core/src/client/module_list/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/auth.run
+place: 1 0
+caption: auth (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/auth.r
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/client_tests.run
+place: 2 0
+caption: client tests (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_lis
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/errors.run
+place: 3 0
+caption: errors (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/erro
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/listing.run
+place: 4 0
+caption: listing (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/lis
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/parsing.run
+place: 0 1
+caption: parsing (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/par
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/request.run
+place: 1 1
+caption: request (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/req
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/tcp_perf.run
+place: 2 1
+caption: tcp perf (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/tc
+card end
+card start
+target: cli/file-sync/crates/core/src/client/module_list/types.run
+place: 3 1
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/module_list/types
+card end
+layout end

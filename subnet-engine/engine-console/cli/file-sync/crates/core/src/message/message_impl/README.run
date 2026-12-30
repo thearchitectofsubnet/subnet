@@ -13,3 +13,43 @@ mutators.run - converted from mutators.rs
 render.run - converted from render.rs
 scratch_render.run - converted from scratch_render.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-message-message-impl
+caption: message_impl
+card start
+target: cli/file-sync/crates/core/src/message/message_impl/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/mes
+card end
+card start
+target: cli/file-sync/crates/core/src/message/message_impl/classification.run
+place: 1 0
+caption: classification (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/message
+card end
+card start
+target: cli/file-sync/crates/core/src/message/message_impl/constructors.run
+place: 2 0
+caption: constructors (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/message_i
+card end
+card start
+target: cli/file-sync/crates/core/src/message/message_impl/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/message_impl/mod.r
+card end
+card start
+target: cli/file-sync/crates/core/src/message/message_impl/mutators.run
+place: 4 0
+caption: mutators (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/message_impl/
+card end
+card start
+target: cli/file-sync/crates/core/src/message/message_impl/render.run
+place: 5 0
+caption: render (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/message_impl/re
+card end
+card start
+target: cli/file-sync/crates/core/src/message/message_impl/scratch_render.run
+place: 0 1
+caption: scratch render (subnet-engine/engine-console/cli/file-sync/crates/core/src/message/message
+card end
+layout end

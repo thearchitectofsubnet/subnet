@@ -102,3 +102,13 @@ paragraph start
 - macOS: `apple-fs` for clonefile during local operations
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-transfer
+caption: transfer
+card start
+target: cli/file-sync/crates/transfer/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/transfer/README.md)
+card end
+layout end

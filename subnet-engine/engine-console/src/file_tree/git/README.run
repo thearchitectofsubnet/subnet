@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 status.run - converted from status.rs
 status_computer.run - converted from status_computer.rs
 list end
+
+layout start
+name: map-src-file-tree-git
+caption: git
+card start
+target: src/file_tree/git/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/git
+card end
+card start
+target: src/file_tree/git/ignore.run
+place: 1 0
+caption: ignore (subnet-engine/engine-console/src/file_tree/git/ignore.rs)
+card end
+card start
+target: src/file_tree/git/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/file_tree/git/mod.rs)
+card end
+card start
+target: src/file_tree/git/status.run
+place: 3 0
+caption: status (subnet-engine/engine-console/src/file_tree/git/status.rs)
+card end
+card start
+target: src/file_tree/git/status_computer.run
+place: 4 0
+caption: status computer (subnet-engine/engine-console/src/file_tree/git/status_computer.rs)
+card end
+layout end

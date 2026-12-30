@@ -33,3 +33,143 @@ parse_type_alias.run - converted from parse_type_alias.rs
 parser.run - converted from parser.rs
 type_check.run - converted from type_check.rs
 list end
+
+layout start
+name: map-src-console-parser
+caption: console_parser
+card start
+target: src/console_parser/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_parser
+card end
+card start
+target: src/console_parser/delimiter_diagnostics.run
+place: 1 0
+caption: delimiter diagnostics (subnet-engine/engine-console/src/console_parser/delimiter_diagnosti
+card end
+card start
+target: src/console_parser/deparse.run
+place: 2 0
+caption: deparse (subnet-engine/engine-console/src/console_parser/deparse.rs)
+card end
+card start
+target: src/console_parser/exportable.run
+place: 3 0
+caption: exportable (subnet-engine/engine-console/src/console_parser/exportable.rs)
+card end
+card start
+target: src/console_parser/flatten.run
+place: 4 0
+caption: flatten (subnet-engine/engine-console/src/console_parser/flatten.rs)
+card end
+card start
+target: src/console_parser/known_external.run
+place: 5 0
+caption: known external (subnet-engine/engine-console/src/console_parser/known_external.rs)
+card end
+card start
+target: src/console_parser/lex.run
+place: 0 1
+caption: lex (subnet-engine/engine-console/src/console_parser/lex.rs)
+card end
+card start
+target: src/console_parser/lex_once.run
+place: 1 1
+caption: lex once (subnet-engine/engine-console/src/console_parser/lex_once.rs)
+card end
+card start
+target: src/console_parser/lite_parser.run
+place: 2 1
+caption: lite parser (subnet-engine/engine-console/src/console_parser/lite_parser.rs)
+card end
+card start
+target: src/console_parser/parse_alias.run
+place: 3 1
+caption: parse alias (subnet-engine/engine-console/src/console_parser/parse_alias.rs)
+card end
+card start
+target: src/console_parser/parse_bindings.run
+place: 4 1
+caption: parse bindings (subnet-engine/engine-console/src/console_parser/parse_bindings.rs)
+card end
+card start
+target: src/console_parser/parse_calls.run
+place: 5 1
+caption: parse calls (subnet-engine/engine-console/src/console_parser/parse_calls.rs)
+card end
+card start
+target: src/console_parser/parse_captures_compile.run
+place: 0 2
+caption: parse captures compile (subnet-engine/engine-console/src/console_parser/parse_captures_com
+card end
+card start
+target: src/console_parser/parse_def.run
+place: 1 2
+caption: parse def (subnet-engine/engine-console/src/console_parser/parse_def.rs)
+card end
+card start
+target: src/console_parser/parse_expressions.run
+place: 2 2
+caption: parse expressions (subnet-engine/engine-console/src/console_parser/parse_expressions.rs)
+card end
+card start
+target: src/console_parser/parse_helpers.run
+place: 3 2
+caption: parse helpers (subnet-engine/engine-console/src/console_parser/parse_helpers.rs)
+card end
+card start
+target: src/console_parser/parse_keywords.run
+place: 4 2
+caption: parse keywords (subnet-engine/engine-console/src/console_parser/parse_keywords.rs)
+card end
+card start
+target: src/console_parser/parse_literals.run
+place: 5 2
+caption: parse literals (subnet-engine/engine-console/src/console_parser/parse_literals.rs)
+card end
+card start
+target: src/console_parser/parse_module.run
+place: 0 3
+caption: parse module (subnet-engine/engine-console/src/console_parser/parse_module.rs)
+card end
+card start
+target: src/console_parser/parse_patterns.run
+place: 1 3
+caption: parse patterns (subnet-engine/engine-console/src/console_parser/parse_patterns.rs)
+card end
+card start
+target: src/console_parser/parse_pipelines.run
+place: 2 3
+caption: parse pipelines (subnet-engine/engine-console/src/console_parser/parse_pipelines.rs)
+card end
+card start
+target: src/console_parser/parse_shape_specs.run
+place: 3 3
+caption: parse shape specs (subnet-engine/engine-console/src/console_parser/parse_shape_specs.rs)
+card end
+card start
+target: src/console_parser/parse_signatures.run
+place: 4 3
+caption: parse signatures (subnet-engine/engine-console/src/console_parser/parse_signatures.rs)
+card end
+card start
+target: src/console_parser/parse_source.run
+place: 5 3
+caption: parse source (subnet-engine/engine-console/src/console_parser/parse_source.rs)
+card end
+card start
+target: src/console_parser/parse_type_alias.run
+place: 0 4
+caption: parse type alias (subnet-engine/engine-console/src/console_parser/parse_type_alias.rs)
+card end
+card start
+target: src/console_parser/parser.run
+place: 1 4
+caption: parser (subnet-engine/engine-console/src/console_parser/parser.rs)
+card end
+card start
+target: src/console_parser/type_check.run
+place: 2 4
+caption: type check (subnet-engine/engine-console/src/console_parser/type_check.rs)
+card end
+layout end

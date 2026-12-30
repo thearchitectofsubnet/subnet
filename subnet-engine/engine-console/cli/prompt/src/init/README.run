@@ -9,3 +9,23 @@ list start
 mod.run - existing .run page
 starship.run - converted from starship.bash
 list end
+
+layout start
+name: map-cli-prompt-src-init
+caption: init
+card start
+target: cli/prompt/src/init/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/src/init
+card end
+card start
+target: cli/prompt/src/init/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/prompt/src/init/mod.rs)
+card end
+card start
+target: cli/prompt/src/init/starship.run
+place: 2 0
+caption: starship (subnet-engine/engine-console/cli/prompt/src/init/starship.bash)
+card end
+layout end

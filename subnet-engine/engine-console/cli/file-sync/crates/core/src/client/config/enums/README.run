@@ -16,3 +16,58 @@ mod.run - converted from mod.rs
 tcp_fastopen.run - converted from tcp_fastopen.rs
 timeout.run - converted from timeout.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-config-enums
+caption: enums
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/address.run
+place: 1 0
+caption: address (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enums/ad
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/checksum.run
+place: 2 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enums/c
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/compression.run
+place: 3 0
+caption: compression (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enum
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/delete.run
+place: 4 0
+caption: delete (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enums/del
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/files_from.run
+place: 5 0
+caption: files from (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enums
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/human_readable.run
+place: 0 1
+caption: human readable (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/e
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enums/mod.rs
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/tcp_fastopen.run
+place: 2 1
+caption: tcp fastopen (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enu
+card end
+card start
+target: cli/file-sync/crates/core/src/client/config/enums/timeout.run
+place: 3 1
+caption: timeout (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/config/enums/ti
+card end
+layout end

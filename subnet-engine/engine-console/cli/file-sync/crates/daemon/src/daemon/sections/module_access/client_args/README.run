@@ -14,3 +14,48 @@ request_line.run - converted from request_line.rs
 server_config.run - converted from server_config.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-module-access-client-args
+caption: client_args
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/arg_reading.run
+place: 1 0
+caption: arg reading (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/long_form_args.run
+place: 2 0
+caption: long form args (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sectio
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/module_directives.run
+place: 3 0
+caption: module directives (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sec
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/path_resolution.run
+place: 4 0
+caption: path resolution (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/secti
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/request_line.run
+place: 5 0
+caption: request line (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/server_config.run
+place: 0 1
+caption: server config (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/module_access/client_args/tests.run
+place: 1 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/module
+card end
+layout end

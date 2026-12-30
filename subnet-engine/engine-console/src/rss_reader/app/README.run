@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 navigation.run - converted from navigation.rs
 tree.run - converted from tree.rs
 list end
+
+layout start
+name: map-src-rss-reader-app
+caption: app
+card start
+target: src/rss_reader/app/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/rss_reader/app
+card end
+card start
+target: src/rss_reader/app/editor.run
+place: 1 0
+caption: editor (subnet-engine/engine-console/src/rss_reader/app/editor.rs)
+card end
+card start
+target: src/rss_reader/app/freshrss.run
+place: 2 0
+caption: freshrss (subnet-engine/engine-console/src/rss_reader/app/freshrss.rs)
+card end
+card start
+target: src/rss_reader/app/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/rss_reader/app/mod.rs)
+card end
+card start
+target: src/rss_reader/app/navigation.run
+place: 4 0
+caption: navigation (subnet-engine/engine-console/src/rss_reader/app/navigation.rs)
+card end
+card start
+target: src/rss_reader/app/tree.run
+place: 5 0
+caption: tree (subnet-engine/engine-console/src/rss_reader/app/tree.rs)
+card end
+layout end

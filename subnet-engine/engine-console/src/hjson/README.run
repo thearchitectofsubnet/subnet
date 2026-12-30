@@ -14,3 +14,48 @@ shell_value.run - converted from shell_value.rs
 util.run - converted from util.rs
 value.run - converted from value.rs
 list end
+
+layout start
+name: map-src-hjson
+caption: hjson
+card start
+target: src/hjson/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/hjson
+card end
+card start
+target: src/hjson/builder.run
+place: 1 0
+caption: builder (subnet-engine/engine-console/src/hjson/builder.rs)
+card end
+card start
+target: src/hjson/de.run
+place: 2 0
+caption: de (subnet-engine/engine-console/src/hjson/de.rs)
+card end
+card start
+target: src/hjson/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/src/hjson/error.rs)
+card end
+card start
+target: src/hjson/ser.run
+place: 4 0
+caption: ser (subnet-engine/engine-console/src/hjson/ser.rs)
+card end
+card start
+target: src/hjson/shell_value.run
+place: 5 0
+caption: shell value (subnet-engine/engine-console/src/hjson/shell_value.rs)
+card end
+card start
+target: src/hjson/util.run
+place: 0 1
+caption: util (subnet-engine/engine-console/src/hjson/util.rs)
+card end
+card start
+target: src/hjson/value.run
+place: 1 1
+caption: value (subnet-engine/engine-console/src/hjson/value.rs)
+card end
+layout end

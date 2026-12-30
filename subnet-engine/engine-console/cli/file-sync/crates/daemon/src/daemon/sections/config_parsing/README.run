@@ -15,3 +15,53 @@ parser.run - converted from parser.rs
 tests.run - converted from tests.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-sections-config-parsing
+caption: config_parsing
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/corpus_tests.run
+place: 1 0
+caption: corpus tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/global_directives.run
+place: 2 0
+caption: global directives (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sec
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/include_merge.run
+place: 3 0
+caption: include merge (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/section
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/module_directives.run
+place: 4 0
+caption: module directives (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sec
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/parameter_names.run
+place: 5 0
+caption: parameter names (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/secti
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/parser.run
+place: 0 1
+caption: parser (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/confi
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/tests.run
+place: 1 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/sections/config_parsing/types.run
+place: 2 1
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/sections/config
+card end
+layout end

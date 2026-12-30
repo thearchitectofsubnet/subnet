@@ -11,3 +11,33 @@ trash_sort.run - converted from trash_sort.rs
 trash_state.run - converted from trash_state.rs
 trash_state_cols.run - converted from trash_state_cols.rs
 list end
+
+layout start
+name: map-src-file-tree-trash
+caption: trash
+card start
+target: src/file_tree/trash/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/trash
+card end
+card start
+target: src/file_tree/trash/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/file_tree/trash/mod.rs)
+card end
+card start
+target: src/file_tree/trash/trash_sort.run
+place: 2 0
+caption: trash sort (subnet-engine/engine-console/src/file_tree/trash/trash_sort.rs)
+card end
+card start
+target: src/file_tree/trash/trash_state.run
+place: 3 0
+caption: trash state (subnet-engine/engine-console/src/file_tree/trash/trash_state.rs)
+card end
+card start
+target: src/file_tree/trash/trash_state_cols.run
+place: 4 0
+caption: trash state cols (subnet-engine/engine-console/src/file_tree/trash/trash_state_cols.rs)
+card end
+layout end

@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 negotiation.run - converted from negotiation.rs
 parts.run - converted from parts.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-src-daemon-tests
+caption: tests
+card start
+target: cli/file-sync/crates/rsync_io/src/daemon/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/daemon/tests/common.run
+place: 1 0
+caption: common (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/daemon/tests/common
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/daemon/tests/mapping.run
+place: 2 0
+caption: mapping (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/daemon/tests/mappi
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/daemon/tests/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/daemon/tests/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/daemon/tests/negotiation.run
+place: 4 0
+caption: negotiation (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/daemon/tests/n
+card end
+card start
+target: cli/file-sync/crates/rsync_io/src/daemon/tests/parts.run
+place: 5 0
+caption: parts (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/src/daemon/tests/parts.r
+card end
+layout end

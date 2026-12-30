@@ -18,3 +18,13 @@ list end
 paragraph start
 One manifest, one package, one binary: manifests/critical/console.run builds --bin console from engine-console/Cargo.toml and delivers bin/console. Every console tool is a subcommand of that one binary; hosted faces live-reload with F5 or `console tui reload [screen]`. External ecosystem tools (Zellij, Helix) stay outside this package by owner order.
 paragraph end
+
+layout start
+name: map-src-package-manager
+caption: package_manager
+card start
+target: src/package_manager/README.run
+place: 0 0
+caption: Package manager: /root/subnet/subnet-engine/engine-console/src/package_manager
+card end
+layout end

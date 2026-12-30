@@ -23,3 +23,93 @@ staging.run - converted from staging.rs
 types.run - converted from types.rs
 wire_totals.run - converted from wire_totals.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-options
+caption: options
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/backup.run
+place: 1 0
+caption: backup (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/ba
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/batch.run
+place: 2 0
+caption: batch (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/bat
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/compression.run
+place: 3 0
+caption: compression (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/optio
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/deletion.run
+place: 4 0
+caption: deletion (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/filters.run
+place: 5 0
+caption: filters (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/f
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/integrity.run
+place: 0 1
+caption: integrity (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/limits.run
+place: 1 1
+caption: limits (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/li
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/link_dest.run
+place: 2 1
+caption: link dest (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/logging.run
+place: 3 1
+caption: logging (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/mod.run
+place: 4 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/mod.r
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/path_behavior.run
+place: 5 1
+caption: path behavior (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/opt
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/platform_copy.run
+place: 0 2
+caption: platform copy (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/opt
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/sides.run
+place: 1 2
+caption: sides (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/sid
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/staging.run
+place: 2 2
+caption: staging (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/s
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/types.run
+place: 3 2
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/options/typ
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/options/wire_totals.run
+place: 4 2
+caption: wire totals (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/optio
+card end
+layout end

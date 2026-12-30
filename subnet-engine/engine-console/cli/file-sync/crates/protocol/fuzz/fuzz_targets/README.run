@@ -15,3 +15,53 @@ multiplex_frame.run - converted from multiplex_frame.rs
 negotiation_prologue.run - converted from negotiation_prologue.rs
 varint_roundtrip.run - converted from varint_roundtrip.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-fuzz-fuzz-targets
+caption: fuzz_targets
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/fuz
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/file_entry_roundtrip.run
+place: 1 0
+caption: file entry roundtrip (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/fuzz_delta.run
+place: 2 0
+caption: fuzz delta (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz_targets/f
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/fuzz_legacy_greeting.run
+place: 3 0
+caption: fuzz legacy greeting (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/fuzz_multiplex_frame.run
+place: 4 0
+caption: fuzz multiplex frame (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/fuzz_varint.run
+place: 5 0
+caption: fuzz varint (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz_targets/
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/multiplex_frame.run
+place: 0 1
+caption: multiplex frame (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz_targ
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/negotiation_prologue.run
+place: 1 1
+caption: negotiation prologue (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz
+card end
+card start
+target: cli/file-sync/crates/protocol/fuzz/fuzz_targets/varint_roundtrip.run
+place: 2 1
+caption: varint roundtrip (subnet-engine/engine-console/cli/file-sync/crates/protocol/fuzz/fuzz_tar
+card end
+layout end

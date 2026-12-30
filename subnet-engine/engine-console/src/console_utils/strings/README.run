@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 shared.run - converted from shared.rs
 unique.run - converted from unique.rs
 list end
+
+layout start
+name: map-src-console-utils-strings
+caption: strings
+card start
+target: src/console_utils/strings/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_utils/strings
+card end
+card start
+target: src/console_utils/strings/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_utils/strings/mod.rs)
+card end
+card start
+target: src/console_utils/strings/shared.run
+place: 2 0
+caption: shared (subnet-engine/engine-console/src/console_utils/strings/shared.rs)
+card end
+card start
+target: src/console_utils/strings/unique.run
+place: 3 0
+caption: unique (subnet-engine/engine-console/src/console_utils/strings/unique.rs)
+card end
+layout end

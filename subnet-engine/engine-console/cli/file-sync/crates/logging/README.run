@@ -482,3 +482,23 @@ paragraph start
 GPL-3.0-or-later (matching upstream rsync)
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-logging
+caption: logging
+card start
+target: cli/file-sync/crates/logging/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/logging/README.md)
+card end
+card start
+target: cli/file-sync/crates/logging/QUICK_REFERENCE.run
+place: 1 0
+caption: QUICK_REFERENCE (subnet-engine/engine-console/cli/file-sync/crates/logging/QUICK_REFERENCE
+card end
+card start
+target: cli/file-sync/crates/logging/TRACING.run
+place: 2 0
+caption: TRACING (subnet-engine/engine-console/cli/file-sync/crates/logging/TRACING.md)
+card end
+layout end

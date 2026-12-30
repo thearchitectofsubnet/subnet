@@ -14,3 +14,48 @@ tests.run - converted from tests.rs
 verify_redo.run - converted from verify_redo.rs
 write_strategy.run - converted from write_strategy.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-executor-file-copy-transfer
+caption: transfer
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/finalize.run
+place: 1 0
+caption: finalize (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/file
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/open.run
+place: 3 0
+caption: open (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/fil
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/special.run
+place: 4 0
+caption: special (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/tests.run
+place: 5 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/executor/fi
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/verify_redo.run
+place: 0 1
+caption: verify redo (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/execu
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/executor/file/copy/transfer/write_strategy.run
+place: 1 1
+caption: write strategy (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/ex
+card end
+layout end

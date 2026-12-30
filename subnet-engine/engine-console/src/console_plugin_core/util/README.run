@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 waitable.run - converted from waitable.rs
 with_custom_values_in.run - converted from with_custom_values_in.rs
 list end
+
+layout start
+name: map-src-console-plugin-core-util
+caption: util
+card start
+target: src/console_plugin_core/util/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin_core/util
+card end
+card start
+target: src/console_plugin_core/util/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_plugin_core/util/mod.rs)
+card end
+card start
+target: src/console_plugin_core/util/waitable.run
+place: 2 0
+caption: waitable (subnet-engine/engine-console/src/console_plugin_core/util/waitable.rs)
+card end
+card start
+target: src/console_plugin_core/util/with_custom_values_in.run
+place: 3 0
+caption: with custom values in (subnet-engine/engine-console/src/console_plugin_core/util/with_cust
+card end
+layout end

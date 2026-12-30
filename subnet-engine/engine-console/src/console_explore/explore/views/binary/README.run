@@ -9,3 +9,23 @@ list start
 binary_widget.run - converted from binary_widget.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-explore-explore-views-binary
+caption: binary
+card start
+target: src/console_explore/explore/views/binary/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_explore/explore/views
+card end
+card start
+target: src/console_explore/explore/views/binary/binary_widget.run
+place: 1 0
+caption: binary widget (subnet-engine/engine-console/src/console_explore/explore/views/binary/binar
+card end
+card start
+target: src/console_explore/explore/views/binary/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_explore/explore/views/binary/mod.rs)
+card end
+layout end

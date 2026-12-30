@@ -12,8 +12,74 @@ configuration.run - existing .run page
 contributing.run - existing .run page
 development.run - existing .run page
 installation.run - existing .run page
+index.run - converted from index.rst
 overview.run - existing .run page
 quickstart.run - existing .run page
 requirements.run - existing .run page
 theming.run - existing .run page
 list end
+
+layout start
+name: map-cli-forge-download-docs
+caption: docs
+card start
+target: cli/forge-download/docs/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/forge-download/docs
+card end
+card start
+target: cli/forge-download/docs/commands.run
+place: 1 0
+caption: commands (subnet/subnet-engine/engine-console/cli/forge-download/docs/commands.md)
+card end
+card start
+target: cli/forge-download/docs/conf.run
+place: 2 0
+caption: conf (subnet-engine/engine-console/cli/forge-download/docs/conf.py)
+card end
+card start
+target: cli/forge-download/docs/configuration.run
+place: 3 0
+caption: configuration (subnet/subnet-engine/engine-console/cli/forge-download/docs/configuration.m
+card end
+card start
+target: cli/forge-download/docs/contributing.run
+place: 4 0
+caption: contributing (subnet/subnet-engine/engine-console/cli/forge-download/docs/contributing.md)
+card end
+card start
+target: cli/forge-download/docs/development.run
+place: 5 0
+caption: development (subnet/subnet-engine/engine-console/cli/forge-download/docs/development.md)
+card end
+card start
+target: cli/forge-download/docs/index.run
+place: 0 1
+caption: index (subnet-engine/engine-console/cli/forge-download/docs/index.rst)
+card end
+card start
+target: cli/forge-download/docs/installation.run
+place: 1 1
+caption: installation (subnet/subnet-engine/engine-console/cli/forge-download/docs/installation.md)
+card end
+card start
+target: cli/forge-download/docs/overview.run
+place: 2 1
+caption: overview (subnet/subnet-engine/engine-console/cli/forge-download/docs/overview.md)
+card end
+card start
+target: cli/forge-download/docs/quickstart.run
+place: 3 1
+caption: quickstart (subnet/subnet-engine/engine-console/cli/forge-download/docs/quickstart.md)
+card end
+card start
+target: cli/forge-download/docs/requirements.run
+place: 4 1
+caption: requirements (subnet/subnet-engine/engine-console/cli/forge-download/docs/requirements.txt
+card end
+card start
+target: cli/forge-download/docs/theming.run
+place: 5 1
+caption: theming (subnet/subnet-engine/engine-console/cli/forge-download/docs/theming.md)
+card end
+layout end

@@ -9,3 +9,23 @@ list start
 CHANGELOG.run - existing .run page
 build.run - converted from build.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery
+caption: starship-battery
+card start
+target: cli/console/vendor/starship-battery/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery
+card end
+card start
+target: cli/console/vendor/starship-battery/CHANGELOG.run
+place: 1 0
+caption: CHANGELOG (subnet/subnet-engine/engine-console/cli/console/vendor/starship-battery/CHANGEL
+card end
+card start
+target: cli/console/vendor/starship-battery/build.run
+place: 2 0
+caption: build (subnet-engine/engine-console/cli/console/vendor/starship-battery/build.rs)
+card end
+layout end

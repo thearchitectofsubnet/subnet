@@ -1,0 +1,271 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/docs/audit
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+abw-5c-verify-write-mutex-scope.run - abw-5c-verify-write-mutex-scope (subnet-engine/engine-console/cli/file-sync/docs/audit/abw
+acl-xattr-direction-matrix.run - acl-xattr-direction-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit/acl-xatt
+bufferpool-cap-tests-inventory.run - bufferpool-cap-tests-inventory (subnet-engine/engine-console/cli/file-sync/docs/audit/buff
+bufferpool-envguard-gap-list.run - bufferpool-envguard-gap-list (subnet-engine/engine-console/cli/file-sync/docs/audit/buffer
+checksum-statx-overhead.run - checksum-statx-overhead (subnet-engine/engine-console/cli/file-sync/docs/audit/checksum-st
+daemon-coldstart-profile.run - daemon-coldstart-profile (subnet-engine/engine-console/cli/file-sync/docs/audit/daemon-col
+daemon-coldstart-rebench-dis7a.run - daemon-coldstart-rebench-dis7a (subnet-engine/engine-console/cli/file-sync/docs/audit/daem
+daemon-tls-insertion-points.run - daemon-tls-insertion-points (subnet-engine/engine-console/cli/file-sync/docs/audit/daemon-
+file-entry-field-compaction.run - file-entry-field-compaction (subnet-engine/engine-console/cli/file-sync/docs/audit/file-en
+file-entry-layout-audit.run - file-entry-layout-audit (subnet-engine/engine-console/cli/file-sync/docs/audit/file-entry-
+fsw-adhoc-state-tracking.run - fsw-adhoc-state-tracking (subnet-engine/engine-console/cli/file-sync/docs/audit/fsw-adhoc-
+iocp-error-conditions.run - iocp-error-conditions (subnet-engine/engine-console/cli/file-sync/docs/audit/iocp-error-co
+iouring-bench-workload-inventory.run - iouring-bench-workload-inventory (subnet-engine/engine-console/cli/file-sync/docs/audit/io
+iouring-kernel-support-matrix.run - iouring-kernel-support-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit/iouri
+iouring-opcode-kernel-floor.run - iouring-opcode-kernel-floor (subnet-engine/engine-console/cli/file-sync/docs/audit/iouring
+macos-code-paths-coverage.run - macos-code-paths-coverage (subnet-engine/engine-console/cli/file-sync/docs/audit/macos-cod
+macos-xattr-handling.run - macos-xattr-handling (subnet-engine/engine-console/cli/file-sync/docs/audit/macos-xattr-ha
+merge-modifier-coverage.run - merge-modifier-coverage (subnet-engine/engine-console/cli/file-sync/docs/audit/merge-modif
+mif-msg-info-emission.run - mif-msg-info-emission (subnet-engine/engine-console/cli/file-sync/docs/audit/mif-msg-info-
+parallel-receive-delta-feature-surface.run - parallel-receive-delta-feature-surface (subnet-engine/engine-console/cli/file-sync/docs/au
+pip-7-parallel-receive-delta-corruption.run - pip-7-parallel-receive-delta-corruption (subnet-engine/engine-console/cli/file-sync/docs/a
+rss-allocation-profile.run - rss-allocation-profile (subnet-engine/engine-console/cli/file-sync/docs/audit/rss-allocati
+russh-spawn-blocking-ceiling-inventory.run - russh-spawn-blocking-ceiling-inventory (subnet-engine/engine-console/cli/file-sync/docs/au
+sec-mk-a-mknod-mkfifo-code-paths.run - sec-mk-a-mknod-mkfifo-code-paths (subnet-engine/engine-console/cli/file-sync/docs/audit/se
+send-zc-fallback-path.run - send-zc-fallback-path (subnet-engine/engine-console/cli/file-sync/docs/audit/send-zc-fallb
+shared-ring-callers-post-migration.run - shared-ring-callers-post-migration (subnet-engine/engine-console/cli/file-sync/docs/audit/
+sqpoll-capability-requirements.run - sqpoll-capability-requirements (subnet-engine/engine-console/cli/file-sync/docs/audit/sqpo
+token-loop-parallel-dispatch.run - token-loop-parallel-dispatch (subnet-engine/engine-console/cli/file-sync/docs/audit/token-
+transport-tls-insertion-points.run - transport-tls-insertion-points (subnet-engine/engine-console/cli/file-sync/docs/audit/tran
+upstream-stunnel-integration.run - upstream-stunnel-integration (subnet-engine/engine-console/cli/file-sync/docs/audit/upstre
+v061-daemon-push-regression.run - v061-daemon-push-regression (subnet-engine/engine-console/cli/file-sync/docs/audit/v061-da
+v61d-4-isi-cd-coverage-of-v061.run - v61d-4-isi-cd-coverage-of-v061 (subnet-engine/engine-console/cli/file-sync/docs/audit/v61d
+wdf-wire-differential-fuzz-coverage.run - wdf-wire-differential-fuzz-coverage (subnet-engine/engine-console/cli/file-sync/docs/audit
+win-gc-gnu-eh-abi-status.run - win-gc-gnu-eh-abi-status (subnet-engine/engine-console/cli/file-sync/docs/audit/win-gc-gnu
+win-gd-gnu-eh-release-implications.run - win-gd-gnu-eh-release-implications (subnet-engine/engine-console/cli/file-sync/docs/audit/
+windows-ads-handling.run - windows-ads-handling (subnet-engine/engine-console/cli/file-sync/docs/audit/windows-ads-ha
+windows-case-insensitive-conflict-detection.run - windows-case-insensitive-conflict-detection (subnet-engine/engine-console/cli/file-sync/do
+windows-dacl-ace-inheritance.run - windows-dacl-ace-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audit/window
+windows-long-path-support.run - windows-long-path-support (subnet-engine/engine-console/cli/file-sync/docs/audit/windows-l
+windows-perm-bits-posix-mapping.run - windows-perm-bits-posix-mapping (subnet-engine/engine-console/cli/file-sync/docs/audit/win
+windows-reparse-point-classification.run - windows-reparse-point-classification (subnet-engine/engine-console/cli/file-sync/docs/audi
+wire-segment-count-mif2.run - wire-segment-count-mif2 (subnet-engine/engine-console/cli/file-sync/docs/audit/wire-segmen
+xattr-direction-matrix.run - xattr-direction-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit/xattr-direct
+list end
+layout start
+name: map-cli-file-sync-docs-audit
+caption: audit
+card start
+target: cli/file-sync/docs/audit/abw-5c-verify-write-mutex-scope.run
+place: 0 0
+caption: abw-5c-verify-write-mutex-scope (subnet-engine/engine-console/cli/file-sync/docs/audit/abw
+card end
+card start
+target: cli/file-sync/docs/audit/acl-xattr-direction-matrix.run
+place: 1 0
+caption: acl-xattr-direction-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit/acl-xatt
+card end
+card start
+target: cli/file-sync/docs/audit/bufferpool-cap-tests-inventory.run
+place: 2 0
+caption: bufferpool-cap-tests-inventory (subnet-engine/engine-console/cli/file-sync/docs/audit/buff
+card end
+card start
+target: cli/file-sync/docs/audit/bufferpool-envguard-gap-list.run
+place: 3 0
+caption: bufferpool-envguard-gap-list (subnet-engine/engine-console/cli/file-sync/docs/audit/buffer
+card end
+card start
+target: cli/file-sync/docs/audit/checksum-statx-overhead.run
+place: 4 0
+caption: checksum-statx-overhead (subnet-engine/engine-console/cli/file-sync/docs/audit/checksum-st
+card end
+card start
+target: cli/file-sync/docs/audit/daemon-coldstart-profile.run
+place: 5 0
+caption: daemon-coldstart-profile (subnet-engine/engine-console/cli/file-sync/docs/audit/daemon-col
+card end
+card start
+target: cli/file-sync/docs/audit/daemon-coldstart-rebench-dis7a.run
+place: 0 1
+caption: daemon-coldstart-rebench-dis7a (subnet-engine/engine-console/cli/file-sync/docs/audit/daem
+card end
+card start
+target: cli/file-sync/docs/audit/daemon-tls-insertion-points.run
+place: 1 1
+caption: daemon-tls-insertion-points (subnet-engine/engine-console/cli/file-sync/docs/audit/daemon-
+card end
+card start
+target: cli/file-sync/docs/audit/file-entry-field-compaction.run
+place: 2 1
+caption: file-entry-field-compaction (subnet-engine/engine-console/cli/file-sync/docs/audit/file-en
+card end
+card start
+target: cli/file-sync/docs/audit/file-entry-layout-audit.run
+place: 3 1
+caption: file-entry-layout-audit (subnet-engine/engine-console/cli/file-sync/docs/audit/file-entry-
+card end
+card start
+target: cli/file-sync/docs/audit/fsw-adhoc-state-tracking.run
+place: 4 1
+caption: fsw-adhoc-state-tracking (subnet-engine/engine-console/cli/file-sync/docs/audit/fsw-adhoc-
+card end
+card start
+target: cli/file-sync/docs/audit/iocp-error-conditions.run
+place: 5 1
+caption: iocp-error-conditions (subnet-engine/engine-console/cli/file-sync/docs/audit/iocp-error-co
+card end
+card start
+target: cli/file-sync/docs/audit/iouring-bench-workload-inventory.run
+place: 0 2
+caption: iouring-bench-workload-inventory (subnet-engine/engine-console/cli/file-sync/docs/audit/io
+card end
+card start
+target: cli/file-sync/docs/audit/iouring-kernel-support-matrix.run
+place: 1 2
+caption: iouring-kernel-support-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit/iouri
+card end
+card start
+target: cli/file-sync/docs/audit/iouring-opcode-kernel-floor.run
+place: 2 2
+caption: iouring-opcode-kernel-floor (subnet-engine/engine-console/cli/file-sync/docs/audit/iouring
+card end
+card start
+target: cli/file-sync/docs/audit/macos-code-paths-coverage.run
+place: 3 2
+caption: macos-code-paths-coverage (subnet-engine/engine-console/cli/file-sync/docs/audit/macos-cod
+card end
+card start
+target: cli/file-sync/docs/audit/macos-xattr-handling.run
+place: 4 2
+caption: macos-xattr-handling (subnet-engine/engine-console/cli/file-sync/docs/audit/macos-xattr-ha
+card end
+card start
+target: cli/file-sync/docs/audit/merge-modifier-coverage.run
+place: 5 2
+caption: merge-modifier-coverage (subnet-engine/engine-console/cli/file-sync/docs/audit/merge-modif
+card end
+card start
+target: cli/file-sync/docs/audit/mif-msg-info-emission.run
+place: 0 3
+caption: mif-msg-info-emission (subnet-engine/engine-console/cli/file-sync/docs/audit/mif-msg-info-
+card end
+card start
+target: cli/file-sync/docs/audit/parallel-receive-delta-feature-surface.run
+place: 1 3
+caption: parallel-receive-delta-feature-surface (subnet-engine/engine-console/cli/file-sync/docs/au
+card end
+card start
+target: cli/file-sync/docs/audit/pip-7-parallel-receive-delta-corruption.run
+place: 2 3
+caption: pip-7-parallel-receive-delta-corruption (subnet-engine/engine-console/cli/file-sync/docs/a
+card end
+card start
+target: cli/file-sync/docs/audit/rss-allocation-profile.run
+place: 3 3
+caption: rss-allocation-profile (subnet-engine/engine-console/cli/file-sync/docs/audit/rss-allocati
+card end
+card start
+target: cli/file-sync/docs/audit/russh-spawn-blocking-ceiling-inventory.run
+place: 4 3
+caption: russh-spawn-blocking-ceiling-inventory (subnet-engine/engine-console/cli/file-sync/docs/au
+card end
+card start
+target: cli/file-sync/docs/audit/sec-mk-a-mknod-mkfifo-code-paths.run
+place: 5 3
+caption: sec-mk-a-mknod-mkfifo-code-paths (subnet-engine/engine-console/cli/file-sync/docs/audit/se
+card end
+card start
+target: cli/file-sync/docs/audit/send-zc-fallback-path.run
+place: 0 4
+caption: send-zc-fallback-path (subnet-engine/engine-console/cli/file-sync/docs/audit/send-zc-fallb
+card end
+card start
+target: cli/file-sync/docs/audit/shared-ring-callers-post-migration.run
+place: 1 4
+caption: shared-ring-callers-post-migration (subnet-engine/engine-console/cli/file-sync/docs/audit/
+card end
+card start
+target: cli/file-sync/docs/audit/sqpoll-capability-requirements.run
+place: 2 4
+caption: sqpoll-capability-requirements (subnet-engine/engine-console/cli/file-sync/docs/audit/sqpo
+card end
+card start
+target: cli/file-sync/docs/audit/token-loop-parallel-dispatch.run
+place: 3 4
+caption: token-loop-parallel-dispatch (subnet-engine/engine-console/cli/file-sync/docs/audit/token-
+card end
+card start
+target: cli/file-sync/docs/audit/transport-tls-insertion-points.run
+place: 4 4
+caption: transport-tls-insertion-points (subnet-engine/engine-console/cli/file-sync/docs/audit/tran
+card end
+card start
+target: cli/file-sync/docs/audit/upstream-stunnel-integration.run
+place: 5 4
+caption: upstream-stunnel-integration (subnet-engine/engine-console/cli/file-sync/docs/audit/upstre
+card end
+card start
+target: cli/file-sync/docs/audit/v061-daemon-push-regression.run
+place: 0 5
+caption: v061-daemon-push-regression (subnet-engine/engine-console/cli/file-sync/docs/audit/v061-da
+card end
+card start
+target: cli/file-sync/docs/audit/v61d-4-isi-cd-coverage-of-v061.run
+place: 1 5
+caption: v61d-4-isi-cd-coverage-of-v061 (subnet-engine/engine-console/cli/file-sync/docs/audit/v61d
+card end
+card start
+target: cli/file-sync/docs/audit/wdf-wire-differential-fuzz-coverage.run
+place: 2 5
+caption: wdf-wire-differential-fuzz-coverage (subnet-engine/engine-console/cli/file-sync/docs/audit
+card end
+card start
+target: cli/file-sync/docs/audit/win-gc-gnu-eh-abi-status.run
+place: 3 5
+caption: win-gc-gnu-eh-abi-status (subnet-engine/engine-console/cli/file-sync/docs/audit/win-gc-gnu
+card end
+card start
+target: cli/file-sync/docs/audit/win-gd-gnu-eh-release-implications.run
+place: 4 5
+caption: win-gd-gnu-eh-release-implications (subnet-engine/engine-console/cli/file-sync/docs/audit/
+card end
+card start
+target: cli/file-sync/docs/audit/windows-ads-handling.run
+place: 5 5
+caption: windows-ads-handling (subnet-engine/engine-console/cli/file-sync/docs/audit/windows-ads-ha
+card end
+card start
+target: cli/file-sync/docs/audit/windows-case-insensitive-conflict-detection.run
+place: 0 6
+caption: windows-case-insensitive-conflict-detection (subnet-engine/engine-console/cli/file-sync/do
+card end
+card start
+target: cli/file-sync/docs/audit/windows-dacl-ace-inheritance.run
+place: 1 6
+caption: windows-dacl-ace-inheritance (subnet-engine/engine-console/cli/file-sync/docs/audit/window
+card end
+card start
+target: cli/file-sync/docs/audit/windows-long-path-support.run
+place: 2 6
+caption: windows-long-path-support (subnet-engine/engine-console/cli/file-sync/docs/audit/windows-l
+card end
+card start
+target: cli/file-sync/docs/audit/windows-perm-bits-posix-mapping.run
+place: 3 6
+caption: windows-perm-bits-posix-mapping (subnet-engine/engine-console/cli/file-sync/docs/audit/win
+card end
+card start
+target: cli/file-sync/docs/audit/windows-reparse-point-classification.run
+place: 4 6
+caption: windows-reparse-point-classification (subnet-engine/engine-console/cli/file-sync/docs/audi
+card end
+card start
+target: cli/file-sync/docs/audit/wire-segment-count-mif2.run
+place: 5 6
+caption: wire-segment-count-mif2 (subnet-engine/engine-console/cli/file-sync/docs/audit/wire-segmen
+card end
+card start
+target: cli/file-sync/docs/audit/xattr-direction-matrix.run
+place: 0 7
+caption: xattr-direction-matrix (subnet-engine/engine-console/cli/file-sync/docs/audit/xattr-direct
+card end
+layout end

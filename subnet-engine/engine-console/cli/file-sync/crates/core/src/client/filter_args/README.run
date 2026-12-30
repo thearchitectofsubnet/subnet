@@ -19,3 +19,73 @@ refusal.run - converted from refusal.rs
 server_argv.run - converted from server_argv.rs
 sources.run - converted from sources.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-filter-args
+caption: filter_args
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/apple_double.run
+place: 1 0
+caption: apple double (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_arg
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/build.run
+place: 2 0
+caption: build (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/build
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/cvs.run
+place: 3 0
+caption: cvs (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/cvs.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/directive.run
+place: 4 0
+caption: directive (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/d
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/filter_str.run
+place: 5 0
+caption: filter str (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/merge.run
+place: 0 1
+caption: merge (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/merge
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/module.run
+place: 2 1
+caption: module (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/modu
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/order.run
+place: 3 1
+caption: order (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/order
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/refusal.run
+place: 4 1
+caption: refusal (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/ref
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/server_argv.run
+place: 5 1
+caption: server argv (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args
+card end
+card start
+target: cli/file-sync/crates/core/src/client/filter_args/sources.run
+place: 0 2
+caption: sources (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/filter_args/sou
+card end
+layout end

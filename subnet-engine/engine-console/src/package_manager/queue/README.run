@@ -9,3 +9,23 @@ list start
 jobs.run - converted from jobs.rs
 journal.run - converted from journal.rs
 list end
+
+layout start
+name: map-src-package-manager-queue
+caption: queue
+card start
+target: src/package_manager/queue/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/queue
+card end
+card start
+target: src/package_manager/queue/jobs.run
+place: 1 0
+caption: jobs (subnet-engine/engine-console/src/package_manager/queue/jobs.rs)
+card end
+card start
+target: src/package_manager/queue/journal.run
+place: 2 0
+caption: journal (subnet-engine/engine-console/src/package_manager/queue/journal.rs)
+card end
+layout end

@@ -135,3 +135,13 @@ paragraph start
 - `io.c`: Wire format encoding/decoding
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-tests-protocol-handshakes-protocol-32-binary
+caption: protocol_32_binary
+card start
+target: cli/file-sync/tests/protocol_handshakes/protocol_32_binary/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/tests/protocol_handshakes/protocol_32_b
+card end
+layout end

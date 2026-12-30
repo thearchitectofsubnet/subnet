@@ -17,3 +17,63 @@ pipelined_incremental.run - converted from pipelined_incremental.rs
 replay.run - converted from replay.rs
 setup.run - converted from setup.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-receiver-transfer
+caption: transfer
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/candidate_feed.run
+place: 1 0
+caption: candidate feed (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/tr
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/candidates.run
+place: 2 0
+caption: candidates (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transf
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/echo_attrs.run
+place: 3 0
+caption: echo attrs (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transf
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/mode.run
+place: 4 0
+caption: mode (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer/mod
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/phases.run
+place: 5 0
+caption: phases (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer/p
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/pipeline.run
+place: 0 1
+caption: pipeline (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/pipelined.run
+place: 1 1
+caption: pipelined (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfe
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/pipelined_incremental.run
+place: 2 1
+caption: pipelined incremental (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/rece
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/replay.run
+place: 3 1
+caption: replay (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer/r
+card end
+card start
+target: cli/file-sync/crates/transfer/src/receiver/transfer/setup.run
+place: 4 1
+caption: setup (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/receiver/transfer/se
+card end
+layout end

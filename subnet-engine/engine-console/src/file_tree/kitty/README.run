@@ -11,3 +11,33 @@ image_renderer.run - converted from image_renderer.rs
 mod.run - converted from mod.rs
 terminal_esc.run - converted from terminal_esc.rs
 list end
+
+layout start
+name: map-src-file-tree-kitty
+caption: kitty
+card start
+target: src/file_tree/kitty/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/kitty
+card end
+card start
+target: src/file_tree/kitty/detect_support.run
+place: 1 0
+caption: detect support (subnet-engine/engine-console/src/file_tree/kitty/detect_support.rs)
+card end
+card start
+target: src/file_tree/kitty/image_renderer.run
+place: 2 0
+caption: image renderer (subnet-engine/engine-console/src/file_tree/kitty/image_renderer.rs)
+card end
+card start
+target: src/file_tree/kitty/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/kitty/mod.rs)
+card end
+card start
+target: src/file_tree/kitty/terminal_esc.run
+place: 4 0
+caption: terminal esc (subnet-engine/engine-console/src/file_tree/kitty/terminal_esc.rs)
+card end
+layout end

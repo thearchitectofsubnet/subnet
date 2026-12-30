@@ -21,3 +21,73 @@ protocol.run - converted from protocol.rs
 theme.run - converted from theme.rs
 ui_renderer.run - converted from ui_renderer.rs
 list end
+
+layout start
+name: map-src-system-dashboard
+caption: system_dashboard
+card start
+target: src/system_dashboard/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/system_dashboard/src
+card end
+card start
+target: src/system_dashboard/anim.run
+place: 1 0
+caption: anim (subnet-engine/engine-console/src/system_dashboard/anim.rs)
+card end
+card start
+target: src/system_dashboard/app.run
+place: 2 0
+caption: app (subnet-engine/engine-console/src/system_dashboard/app.rs)
+card end
+card start
+target: src/system_dashboard/cli.run
+place: 3 0
+caption: cli (subnet-engine/engine-console/src/system_dashboard/cli.rs)
+card end
+card start
+target: src/system_dashboard/cli_menu.run
+place: 4 0
+caption: cli menu (subnet-engine/engine-console/src/system_dashboard/cli_menu.rs)
+card end
+card start
+target: src/system_dashboard/config.run
+place: 5 0
+caption: config (subnet-engine/engine-console/src/system_dashboard/config.rs)
+card end
+card start
+target: src/system_dashboard/logger.run
+place: 0 1
+caption: logger (subnet-engine/engine-console/src/system_dashboard/logger.rs)
+card end
+card start
+target: src/system_dashboard/mode.run
+place: 1 1
+caption: mode (subnet-engine/engine-console/src/system_dashboard/mode.rs)
+card end
+card start
+target: src/system_dashboard/mouse.run
+place: 2 1
+caption: mouse (subnet-engine/engine-console/src/system_dashboard/mouse.rs)
+card end
+card start
+target: src/system_dashboard/notify.run
+place: 3 1
+caption: notify (subnet-engine/engine-console/src/system_dashboard/notify.rs)
+card end
+card start
+target: src/system_dashboard/protocol.run
+place: 4 1
+caption: protocol (subnet-engine/engine-console/src/system_dashboard/protocol.rs)
+card end
+card start
+target: src/system_dashboard/theme.run
+place: 5 1
+caption: theme (subnet-engine/engine-console/src/system_dashboard/theme.rs)
+card end
+card start
+target: src/system_dashboard/ui_renderer.run
+place: 0 2
+caption: ui renderer (subnet-engine/engine-console/src/system_dashboard/ui_renderer.rs)
+card end
+layout end

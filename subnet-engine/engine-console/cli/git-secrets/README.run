@@ -639,3 +639,28 @@ paragraph start
 [agebox](https://github.com/slok/agebox) is very similar to git-secrets in core philosophy but lacks many [features](#features).
 paragraph end
 
+
+layout start
+name: map-cli-git-secrets
+caption: git-secrets
+card start
+target: cli/git-secrets/README.run
+place: 0 0
+caption: README (subnet/subnet-engine/engine-console/cli/git-secrets/README.md)
+card end
+card start
+target: cli/git-secrets/CHANGELOG.run
+place: 1 0
+caption: CHANGELOG (subnet/subnet-engine/engine-console/cli/git-secrets/CHANGELOG.md)
+card end
+card start
+target: cli/git-secrets/SECURITY.run
+place: 2 0
+caption: SECURITY (subnet/subnet-engine/engine-console/cli/git-secrets/SECURITY.md)
+card end
+card start
+target: cli/git-secrets/SPECIFICATION.run
+place: 3 0
+caption: SPECIFICATION (subnet/subnet-engine/engine-console/cli/git-secrets/SPECIFICATION.md)
+card end
+layout end

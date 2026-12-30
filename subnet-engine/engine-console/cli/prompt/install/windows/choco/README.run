@@ -7,3 +7,13 @@ Every file in this directory as .run (owner law). This map is the runfile direct
 paragraph end
 list start
 list end
+
+layout start
+name: map-cli-prompt-install-windows-choco
+caption: choco
+card start
+target: cli/prompt/install/windows/choco/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/prompt/install/windows/choco
+card end
+layout end

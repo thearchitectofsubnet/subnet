@@ -10,3 +10,28 @@ frame.run - converted from frame.rs
 mod.run - converted from mod.rs
 raw.run - converted from raw.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-compress-src-lz4
+caption: lz4
+card start
+target: cli/file-sync/crates/compress/src/lz4/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/compress/src
+card end
+card start
+target: cli/file-sync/crates/compress/src/lz4/frame.run
+place: 1 0
+caption: frame (subnet-engine/engine-console/cli/file-sync/crates/compress/src/lz4/frame.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/lz4/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/compress/src/lz4/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/compress/src/lz4/raw.run
+place: 3 0
+caption: raw (subnet-engine/engine-console/cli/file-sync/crates/compress/src/lz4/raw.rs)
+card end
+layout end

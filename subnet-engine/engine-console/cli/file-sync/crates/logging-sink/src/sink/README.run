@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 try_map_writer_error.run - converted from try_map_writer_error.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-logging-sink-src-sink
+caption: sink
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/logging-sink
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/guard.run
+place: 1 0
+caption: guard (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/guard.rs)
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/tests.run
+place: 3 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/sink/tests.rs)
+card end
+card start
+target: cli/file-sync/crates/logging-sink/src/sink/try_map_writer_error.run
+place: 4 0
+caption: try map writer error (subnet-engine/engine-console/cli/file-sync/crates/logging-sink/src/s
+card end
+layout end

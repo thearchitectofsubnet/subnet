@@ -14,3 +14,48 @@ into.run - converted from into.rs
 lib.run - converted from lib.rs
 names.run - converted from names.rs
 list end
+
+layout start
+name: map-core-console-derive-value-src
+caption: src
+card start
+target: core/console-derive-value/src/README.run
+place: 0 0
+caption: Directory map: core/console-derive-value/src
+card end
+card start
+target: core/console-derive-value/src/attributes.run
+place: 1 0
+caption: attributes (subnet-engine/engine-console/core/console-derive-value/src/attributes.rs)
+card end
+card start
+target: core/console-derive-value/src/case.run
+place: 2 0
+caption: case (subnet-engine/engine-console/core/console-derive-value/src/case.rs)
+card end
+card start
+target: core/console-derive-value/src/error.run
+place: 3 0
+caption: error (subnet-engine/engine-console/core/console-derive-value/src/error.rs)
+card end
+card start
+target: core/console-derive-value/src/from.run
+place: 4 0
+caption: from (subnet-engine/engine-console/core/console-derive-value/src/from.rs)
+card end
+card start
+target: core/console-derive-value/src/into.run
+place: 5 0
+caption: into (subnet-engine/engine-console/core/console-derive-value/src/into.rs)
+card end
+card start
+target: core/console-derive-value/src/lib.run
+place: 0 1
+caption: lib (subnet-engine/engine-console/core/console-derive-value/src/lib.rs)
+card end
+card start
+target: core/console-derive-value/src/names.run
+place: 1 1
+caption: names (subnet-engine/engine-console/core/console-derive-value/src/names.rs)
+card end
+layout end

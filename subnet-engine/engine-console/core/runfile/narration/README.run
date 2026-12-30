@@ -11,3 +11,33 @@ narration.run - converted from narration.rs
 print-console.run - converted from print-console.rs
 wait-door.run - converted from wait-door.rs
 list end
+
+layout start
+name: map-core-runfile-narration
+caption: narration
+card start
+target: core/runfile/narration/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/narration
+card end
+card start
+target: core/runfile/narration/events.run
+place: 1 0
+caption: events (subnet-engine/engine-console/core/runfile/narration/events.rs)
+card end
+card start
+target: core/runfile/narration/narration.run
+place: 2 0
+caption: narration (subnet-engine/engine-console/core/runfile/narration/narration.rs)
+card end
+card start
+target: core/runfile/narration/print-console.run
+place: 3 0
+caption: print-console (subnet-engine/engine-console/core/runfile/narration/print-console.rs)
+card end
+card start
+target: core/runfile/narration/wait-door.run
+place: 4 0
+caption: wait-door (subnet-engine/engine-console/core/runfile/narration/wait-door.rs)
+card end
+layout end

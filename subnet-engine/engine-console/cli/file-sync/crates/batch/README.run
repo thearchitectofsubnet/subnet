@@ -67,3 +67,13 @@ paragraph start
   compat.c:418-419) and never decodes zstd; this feature adds no replay support.
 paragraph end
 
+
+layout start
+name: map-cli-file-sync-crates-batch
+caption: batch
+card start
+target: cli/file-sync/crates/batch/README.run
+place: 0 0
+caption: README (subnet-engine/engine-console/cli/file-sync/crates/batch/README.md)
+card end
+layout end

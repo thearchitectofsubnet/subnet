@@ -15,3 +15,53 @@ mcp-tools.run - converted from mcp-tools.rs
 package-info.run - converted from package-info.rs
 pkg-read-model.run - converted from pkg-read-model.rs
 list end
+
+layout start
+name: map-src-package-manager-entry
+caption: entry
+card start
+target: src/package_manager/entry/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/entry
+card end
+card start
+target: src/package_manager/entry/cli.run
+place: 1 0
+caption: cli (subnet-engine/engine-console/src/package_manager/entry/cli.rs)
+card end
+card start
+target: src/package_manager/entry/dispatch.run
+place: 2 0
+caption: dispatch (subnet-engine/engine-console/src/package_manager/entry/dispatch.rs)
+card end
+card start
+target: src/package_manager/entry/doctor-report.run
+place: 3 0
+caption: doctor-report (subnet-engine/engine-console/src/package_manager/entry/doctor-report.rs)
+card end
+card start
+target: src/package_manager/entry/documents.run
+place: 4 0
+caption: documents (subnet-engine/engine-console/src/package_manager/entry/documents.rs)
+card end
+card start
+target: src/package_manager/entry/mcp-read-only.run
+place: 5 0
+caption: mcp-read-only (subnet-engine/engine-console/src/package_manager/entry/mcp-read-only.rs)
+card end
+card start
+target: src/package_manager/entry/mcp-tools.run
+place: 0 1
+caption: mcp-tools (subnet-engine/engine-console/src/package_manager/entry/mcp-tools.rs)
+card end
+card start
+target: src/package_manager/entry/package-info.run
+place: 1 1
+caption: package-info (subnet-engine/engine-console/src/package_manager/entry/package-info.rs)
+card end
+card start
+target: src/package_manager/entry/pkg-read-model.run
+place: 2 1
+caption: pkg-read-model (subnet-engine/engine-console/src/package_manager/entry/pkg-read-model.rs)
+card end
+layout end

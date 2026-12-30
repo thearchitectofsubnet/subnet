@@ -25,3 +25,103 @@ git-secrets-plugin-vault-in-kubernetes.run - converted from git-secrets-plugin-v
 git-secrets-plugin-vault.run - converted from git-secrets-plugin-vault.py
 git-secrets-plugin-zoho-vault.run - converted from git-secrets-plugin-zoho-vault.py
 list end
+
+layout start
+name: map-cli-git-secrets-examples-plugins
+caption: plugins
+card start
+target: cli/git-secrets/examples/plugins/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/git-secrets/examples/plugins
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-aws-secretsmanager.run
+place: 1 0
+caption: git secrets plugin aws secretsmanager (subnet-engine/engine-console/cli/git-secrets/exampl
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-azure-keyvault.run
+place: 2 0
+caption: git secrets plugin azure keyvault (subnet-engine/engine-console/cli/git-secrets/examples/p
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-bitwarden.run
+place: 3 0
+caption: git secrets plugin bitwarden (subnet-engine/engine-console/cli/git-secrets/examples/plugin
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-dashlane.run
+place: 4 0
+caption: git secrets plugin dashlane (subnet-engine/engine-console/cli/git-secrets/examples/plugins
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-doppler.run
+place: 5 0
+caption: git secrets plugin doppler (subnet-engine/engine-console/cli/git-secrets/examples/plugins/
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-ejson.run
+place: 0 1
+caption: git secrets plugin ejson (subnet-engine/engine-console/cli/git-secrets/examples/plugins/gi
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-gcp-secretmanager.run
+place: 1 1
+caption: git secrets plugin gcp secretmanager (subnet-engine/engine-console/cli/git-secrets/example
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-github-secrets.run
+place: 2 1
+caption: git secrets plugin github secrets (subnet-engine/engine-console/cli/git-secrets/examples/p
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-keeper.run
+place: 3 1
+caption: git secrets plugin keeper (subnet-engine/engine-console/cli/git-secrets/examples/plugins/g
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-keyring.run
+place: 4 1
+caption: git secrets plugin keyring (subnet-engine/engine-console/cli/git-secrets/examples/plugins/
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-lastpass.run
+place: 5 1
+caption: git secrets plugin lastpass (subnet-engine/engine-console/cli/git-secrets/examples/plugins
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-onepassword.run
+place: 0 2
+caption: git secrets plugin onepassword (subnet-engine/engine-console/cli/git-secrets/examples/plug
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-pass.run
+place: 1 2
+caption: git secrets plugin pass (subnet-engine/engine-console/cli/git-secrets/examples/plugins/git
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-passhole.run
+place: 2 2
+caption: git secrets plugin passhole (subnet-engine/engine-console/cli/git-secrets/examples/plugins
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-protonpass.run
+place: 3 2
+caption: git secrets plugin protonpass (subnet-engine/engine-console/cli/git-secrets/examples/plugi
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-vault-in-kubernetes.run
+place: 4 2
+caption: git secrets plugin vault in kubernetes (subnet-engine/engine-console/cli/git-secrets/examp
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-vault.run
+place: 5 2
+caption: git secrets plugin vault (subnet-engine/engine-console/cli/git-secrets/examples/plugins/gi
+card end
+card start
+target: cli/git-secrets/examples/plugins/git-secrets-plugin-zoho-vault.run
+place: 0 3
+caption: git secrets plugin zoho vault (subnet-engine/engine-console/cli/git-secrets/examples/plugi
+card end
+layout end

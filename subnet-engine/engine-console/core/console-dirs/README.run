@@ -8,3 +8,13 @@ paragraph end
 list start
 implementation - subnet-engine/engine-console/src/console_dirs/ (lib.run, dirs.run, README.run): home_dir, xdg_or_home, config/cache/data/state homes, Homes, app dirs, ensure_dir, pointer files under <state>/console/
 list end
+
+layout start
+name: map-core-console-dirs
+caption: console-dirs
+card start
+target: core/console-dirs/README.run
+place: 0 0
+caption: console-dirs (subnet-engine/engine-console/core/console-dirs)
+card end
+layout end

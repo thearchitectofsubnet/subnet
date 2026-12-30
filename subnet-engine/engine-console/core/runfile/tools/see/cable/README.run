@@ -14,3 +14,48 @@ run-list.run - converted from run-list.sh
 run-type-preview.run - converted from run-type-preview.sh
 run-types.run - converted from run-types.sh
 list end
+
+layout start
+name: map-core-runfile-tools-see-cable
+caption: cable
+card start
+target: core/runfile/tools/see/cable/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/tools/see/cable
+card end
+card start
+target: core/runfile/tools/see/cable/run-cmd-preview.run
+place: 1 0
+caption: run cmd preview (subnet-engine/engine-console/core/runfile/tools/see/cable/run-cmd-preview
+card end
+card start
+target: core/runfile/tools/see/cable/run-commands.run
+place: 2 0
+caption: run-commands (subnet/subnet-engine/engine-console/core/runfile/tools/see/cable/run-command
+card end
+card start
+target: core/runfile/tools/see/cable/run-list-kind.run
+place: 3 0
+caption: run-list-kind (subnet/subnet-engine/engine-console/core/runfile/tools/see/cable/run-list-k
+card end
+card start
+target: core/runfile/tools/see/cable/run-list-preview.run
+place: 4 0
+caption: run list preview (subnet-engine/engine-console/core/runfile/tools/see/cable/run-list-previ
+card end
+card start
+target: core/runfile/tools/see/cable/run-list.run
+place: 5 0
+caption: run list (subnet-engine/engine-console/core/runfile/tools/see/cable/run-list.sh)
+card end
+card start
+target: core/runfile/tools/see/cable/run-type-preview.run
+place: 0 1
+caption: run type preview (subnet-engine/engine-console/core/runfile/tools/see/cable/run-type-previ
+card end
+card start
+target: core/runfile/tools/see/cable/run-types.run
+place: 1 1
+caption: run types (subnet-engine/engine-console/core/runfile/tools/see/cable/run-types.sh)
+card end
+layout end

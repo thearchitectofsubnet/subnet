@@ -17,3 +17,63 @@ submit_dialog.run - converted from submit_dialog.rs
 switch_repo.run - converted from switch_repo.rs
 text_input.run - converted from text_input.rs
 list end
+
+layout start
+name: map-src-git-forge-handlers-overlays
+caption: overlays
+card start
+target: src/git/forge/handlers/overlays/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/handlers/overlays
+card end
+card start
+target: src/git/forge/handlers/overlays/configure.run
+place: 1 0
+caption: configure (subnet-engine/engine-console/src/git/forge/handlers/overlays/configure.rs)
+card end
+card start
+target: src/git/forge/handlers/overlays/date_picker.run
+place: 2 0
+caption: date picker (subnet-engine/engine-console/src/git/forge/handlers/overlays/date_picker.rs)
+card end
+card start
+target: src/git/forge/handlers/overlays/edit_menu.run
+place: 3 0
+caption: edit menu (subnet-engine/engine-console/src/git/forge/handlers/overlays/edit_menu.rs)
+card end
+card start
+target: src/git/forge/handlers/overlays/help.run
+place: 4 0
+caption: help (subnet-engine/engine-console/src/git/forge/handlers/overlays/help.rs)
+card end
+card start
+target: src/git/forge/handlers/overlays/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/src/git/forge/handlers/overlays/mod.rs)
+card end
+card start
+target: src/git/forge/handlers/overlays/review_threads.run
+place: 0 1
+caption: review threads (subnet-engine/engine-console/src/git/forge/handlers/overlays/review_thread
+card end
+card start
+target: src/git/forge/handlers/overlays/selector.run
+place: 1 1
+caption: selector (subnet-engine/engine-console/src/git/forge/handlers/overlays/selector.rs)
+card end
+card start
+target: src/git/forge/handlers/overlays/submit_dialog.run
+place: 2 1
+caption: submit dialog (subnet-engine/engine-console/src/git/forge/handlers/overlays/submit_dialog.
+card end
+card start
+target: src/git/forge/handlers/overlays/switch_repo.run
+place: 3 1
+caption: switch repo (subnet-engine/engine-console/src/git/forge/handlers/overlays/switch_repo.rs)
+card end
+card start
+target: src/git/forge/handlers/overlays/text_input.run
+place: 4 1
+caption: text input (subnet-engine/engine-console/src/git/forge/handlers/overlays/text_input.rs)
+card end
+layout end

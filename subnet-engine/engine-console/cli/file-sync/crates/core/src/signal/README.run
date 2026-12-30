@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 stub.run - converted from stub.rs
 unix.run - converted from unix.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-signal
+caption: signal
+card start
+target: cli/file-sync/crates/core/src/signal/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/sig
+card end
+card start
+target: cli/file-sync/crates/core/src/signal/cleanup.run
+place: 1 0
+caption: cleanup (subnet-engine/engine-console/cli/file-sync/crates/core/src/signal/cleanup.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/signal/io_wake.run
+place: 2 0
+caption: io wake (subnet-engine/engine-console/cli/file-sync/crates/core/src/signal/io_wake.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/signal/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/signal/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/signal/stub.run
+place: 4 0
+caption: stub (subnet-engine/engine-console/cli/file-sync/crates/core/src/signal/stub.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/signal/unix.run
+place: 5 0
+caption: unix (subnet-engine/engine-console/cli/file-sync/crates/core/src/signal/unix.rs)
+card end
+layout end

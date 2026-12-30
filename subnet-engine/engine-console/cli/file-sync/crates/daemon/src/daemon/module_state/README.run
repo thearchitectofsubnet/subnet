@@ -16,3 +16,58 @@ runtime.run - converted from runtime.rs
 test_support.run - converted from test_support.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-daemon-src-daemon-module-state
+caption: module_state
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/daemon/src/d
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/auth.run
+place: 1 0
+caption: auth (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/module_state/aut
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/connection_limiter.run
+place: 2 0
+caption: connection limiter (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/mo
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/definition.run
+place: 3 0
+caption: definition (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/module_sta
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/hostname.run
+place: 4 0
+caption: hostname (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/module_state
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/max_connections.run
+place: 5 0
+caption: max connections (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/modul
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/module_state/mod.
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/runtime.run
+place: 1 1
+caption: runtime (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/module_state/
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/test_support.run
+place: 2 1
+caption: test support (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/module_s
+card end
+card start
+target: cli/file-sync/crates/daemon/src/daemon/module_state/tests.run
+place: 3 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/daemon/src/daemon/module_state/te
+card end
+layout end

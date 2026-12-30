@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-concurrent-delta
+caption: concurrent_delta
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/c
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/concurrent_delta/types.run
+place: 2 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/engine/src/concurrent_delta/types
+card end
+layout end

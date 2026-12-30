@@ -8,3 +8,18 @@ paragraph end
 list start
 workspace_root_lookup.run - converted from workspace_root_lookup.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-branding-tests
+caption: tests
+card start
+target: cli/file-sync/crates/branding/tests/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/branding/tes
+card end
+card start
+target: cli/file-sync/crates/branding/tests/workspace_root_lookup.run
+place: 1 0
+caption: workspace root lookup (subnet-engine/engine-console/cli/file-sync/crates/branding/tests/wo
+card end
+layout end

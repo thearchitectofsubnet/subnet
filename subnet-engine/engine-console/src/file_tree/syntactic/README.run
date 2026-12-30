@@ -10,3 +10,28 @@ mod.run - converted from mod.rs
 syntaxer.run - converted from syntaxer.rs
 text_view.run - converted from text_view.rs
 list end
+
+layout start
+name: map-src-file-tree-syntactic
+caption: syntactic
+card start
+target: src/file_tree/syntactic/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/syntactic
+card end
+card start
+target: src/file_tree/syntactic/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/file_tree/syntactic/mod.rs)
+card end
+card start
+target: src/file_tree/syntactic/syntaxer.run
+place: 2 0
+caption: syntaxer (subnet-engine/engine-console/src/file_tree/syntactic/syntaxer.rs)
+card end
+card start
+target: src/file_tree/syntactic/text_view.run
+place: 3 0
+caption: text view (subnet-engine/engine-console/src/file_tree/syntactic/text_view.rs)
+card end
+layout end

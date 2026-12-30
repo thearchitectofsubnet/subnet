@@ -12,3 +12,38 @@ streaming.run - converted from streaming.rs
 token_loop.run - converted from token_loop.rs
 wire_basis.run - converted from wire_basis.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-transfer-src-transfer-ops
+caption: transfer_ops
+card start
+target: cli/file-sync/crates/transfer/src/transfer_ops/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/transfer/src
+card end
+card start
+target: cli/file-sync/crates/transfer/src/transfer_ops/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/transfer_ops/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/transfer/src/transfer_ops/request.run
+place: 2 0
+caption: request (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/transfer_ops/reque
+card end
+card start
+target: cli/file-sync/crates/transfer/src/transfer_ops/streaming.run
+place: 3 0
+caption: streaming (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/transfer_ops/str
+card end
+card start
+target: cli/file-sync/crates/transfer/src/transfer_ops/token_loop.run
+place: 4 0
+caption: token loop (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/transfer_ops/to
+card end
+card start
+target: cli/file-sync/crates/transfer/src/transfer_ops/wire_basis.run
+place: 5 0
+caption: wire basis (subnet-engine/engine-console/cli/file-sync/crates/transfer/src/transfer_ops/wi
+card end
+layout end

@@ -12,3 +12,38 @@ mod.run - converted from mod.rs
 semantic_prompt.run - converted from semantic_prompt.rs
 tty_mode.run - converted from tty_mode.rs
 list end
+
+layout start
+name: map-core-line-editor-src-terminal-extensions
+caption: terminal_extensions
+card start
+target: core/line-editor/src/terminal_extensions/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/terminal_extensions
+card end
+card start
+target: core/line-editor/src/terminal_extensions/bracketed_paste.run
+place: 1 0
+caption: bracketed paste (subnet-engine/engine-console/core/line-editor/src/terminal_extensions/bra
+card end
+card start
+target: core/line-editor/src/terminal_extensions/kitty.run
+place: 2 0
+caption: kitty (subnet-engine/engine-console/core/line-editor/src/terminal_extensions/kitty.rs)
+card end
+card start
+target: core/line-editor/src/terminal_extensions/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/terminal_extensions/mod.rs)
+card end
+card start
+target: core/line-editor/src/terminal_extensions/semantic_prompt.run
+place: 4 0
+caption: semantic prompt (subnet-engine/engine-console/core/line-editor/src/terminal_extensions/sem
+card end
+card start
+target: core/line-editor/src/terminal_extensions/tty_mode.run
+place: 5 0
+caption: tty mode (subnet-engine/engine-console/core/line-editor/src/terminal_extensions/tty_mode.r
+card end
+layout end

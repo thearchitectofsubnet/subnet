@@ -11,3 +11,33 @@ mod.run - converted from mod.rs
 tests.run - converted from tests.rs
 types.run - converted from types.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-local-copy-plan-change-set
+caption: change_set
+card start
+target: cli/file-sync/crates/engine/src/local_copy/plan/change_set/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/l
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/plan/change_set/detection.run
+place: 1 0
+caption: detection (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/plan/ch
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/plan/change_set/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/plan/change_s
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/plan/change_set/tests.run
+place: 3 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/plan/change
+card end
+card start
+target: cli/file-sync/crates/engine/src/local_copy/plan/change_set/types.run
+place: 4 0
+caption: types (subnet-engine/engine-console/cli/file-sync/crates/engine/src/local_copy/plan/change
+card end
+layout end

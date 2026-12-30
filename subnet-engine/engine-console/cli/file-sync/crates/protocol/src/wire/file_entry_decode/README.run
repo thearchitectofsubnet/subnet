@@ -19,3 +19,73 @@ symlink.run - converted from symlink.rs
 tests.run - converted from tests.rs
 timestamps.run - converted from timestamps.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-wire-file-entry-decode
+caption: file_entry_decode
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/checksum.run
+place: 1 0
+caption: checksum (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_d
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/device.run
+place: 2 0
+caption: device (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_dec
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/flags.run
+place: 3 0
+caption: flags (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_deco
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/hardlink.run
+place: 4 0
+caption: hardlink (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_d
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_decode
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/mode.run
+place: 0 1
+caption: mode (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_decod
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/name.run
+place: 1 1
+caption: name (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_decod
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/ownership.run
+place: 2 1
+caption: ownership (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/size.run
+place: 3 1
+caption: size (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_decod
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/symlink.run
+place: 4 1
+caption: symlink (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_de
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/tests.run
+place: 5 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry_deco
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/file_entry_decode/timestamps.run
+place: 0 2
+caption: timestamps (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/file_entry
+card end
+layout end

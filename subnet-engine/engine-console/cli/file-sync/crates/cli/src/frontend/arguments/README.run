@@ -15,3 +15,53 @@ short_options.run - converted from short_options.rs
 stop.run - converted from stop.rs
 tests.run - converted from tests.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-cli-src-frontend-arguments
+caption: arguments
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/cli/src/fron
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/bandwidth.run
+place: 1 0
+caption: bandwidth (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/ba
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/env.run
+place: 2 0
+caption: env (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/env.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/popt_error.run
+place: 4 0
+caption: popt error (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/p
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/program_name.run
+place: 5 0
+caption: program name (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/short_options.run
+place: 0 1
+caption: short options (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/argument
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/stop.run
+place: 1 1
+caption: stop (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/stop.rs
+card end
+card start
+target: cli/file-sync/crates/cli/src/frontend/arguments/tests.run
+place: 2 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/cli/src/frontend/arguments/tests.
+card end
+layout end

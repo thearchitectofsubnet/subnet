@@ -20,3 +20,78 @@ glob_from.run - converted from glob_from.rs
 named_flags.run - converted from named_flags.rs
 scope.run - converted from scope.rs
 list end
+
+layout start
+name: map-src-console-engine
+caption: console_engine
+card start
+target: src/console_engine/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_engine
+card end
+card start
+target: src/console_engine/call_ext.run
+place: 1 0
+caption: call ext (subnet-engine/engine-console/src/console_engine/call_ext.rs)
+card end
+card start
+target: src/console_engine/closure_eval.run
+place: 2 0
+caption: closure eval (subnet-engine/engine-console/src/console_engine/closure_eval.rs)
+card end
+card start
+target: src/console_engine/column.run
+place: 3 0
+caption: column (subnet-engine/engine-console/src/console_engine/column.rs)
+card end
+card start
+target: src/console_engine/command_prelude.run
+place: 4 0
+caption: command prelude (subnet-engine/engine-console/src/console_engine/command_prelude.rs)
+card end
+card start
+target: src/console_engine/documentation.run
+place: 5 0
+caption: documentation (subnet-engine/engine-console/src/console_engine/documentation.rs)
+card end
+card start
+target: src/console_engine/env.run
+place: 0 1
+caption: env (subnet-engine/engine-console/src/console_engine/env.rs)
+card end
+card start
+target: src/console_engine/eval.run
+place: 1 1
+caption: eval (subnet-engine/engine-console/src/console_engine/eval.rs)
+card end
+card start
+target: src/console_engine/eval_helpers.run
+place: 2 1
+caption: eval helpers (subnet-engine/engine-console/src/console_engine/eval_helpers.rs)
+card end
+card start
+target: src/console_engine/eval_ir.run
+place: 3 1
+caption: eval ir (subnet-engine/engine-console/src/console_engine/eval_ir.rs)
+card end
+card start
+target: src/console_engine/exit.run
+place: 4 1
+caption: exit (subnet-engine/engine-console/src/console_engine/exit.rs)
+card end
+card start
+target: src/console_engine/glob_from.run
+place: 5 1
+caption: glob from (subnet-engine/engine-console/src/console_engine/glob_from.rs)
+card end
+card start
+target: src/console_engine/named_flags.run
+place: 0 2
+caption: named flags (subnet-engine/engine-console/src/console_engine/named_flags.rs)
+card end
+card start
+target: src/console_engine/scope.run
+place: 1 2
+caption: scope (subnet-engine/engine-console/src/console_engine/scope.rs)
+card end
+layout end

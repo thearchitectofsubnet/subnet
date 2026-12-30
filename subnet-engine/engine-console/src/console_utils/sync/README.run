@@ -9,3 +9,23 @@ list start
 keyed_lazy_lock.run - converted from keyed_lazy_lock.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-console-utils-sync
+caption: sync
+card start
+target: src/console_utils/sync/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_utils/sync
+card end
+card start
+target: src/console_utils/sync/keyed_lazy_lock.run
+place: 1 0
+caption: keyed lazy lock (subnet-engine/engine-console/src/console_utils/sync/keyed_lazy_lock.rs)
+card end
+card start
+target: src/console_utils/sync/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/src/console_utils/sync/mod.rs)
+card end
+layout end

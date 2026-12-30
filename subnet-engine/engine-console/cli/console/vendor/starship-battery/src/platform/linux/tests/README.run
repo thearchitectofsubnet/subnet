@@ -10,3 +10,28 @@ issue_28.run - converted from issue_28.rs
 issue_40.run - converted from issue_40.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-console-vendor-starship-battery-src-platform-linux-tests
+caption: tests
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/tests/README.run
+place: 0 0
+caption: Directory map: subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platfo
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/tests/issue_28.run
+place: 1 0
+caption: issue 28 (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/li
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/tests/issue_40.run
+place: 2 0
+caption: issue 40 (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/li
+card end
+card start
+target: cli/console/vendor/starship-battery/src/platform/linux/tests/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/cli/console/vendor/starship-battery/src/platform/linux/t
+card end
+layout end

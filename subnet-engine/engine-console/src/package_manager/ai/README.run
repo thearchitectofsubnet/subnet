@@ -12,3 +12,38 @@ ai-command.run - converted from ai-command.rs
 ai-draft.run - converted from ai-draft.rs
 ai-github.run - converted from ai-github.rs
 list end
+
+layout start
+name: map-src-package-manager-ai
+caption: ai
+card start
+target: src/package_manager/ai/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/package_manager/ai
+card end
+card start
+target: src/package_manager/ai/ai-apply.run
+place: 1 0
+caption: ai-apply (subnet-engine/engine-console/src/package_manager/ai/ai-apply.rs)
+card end
+card start
+target: src/package_manager/ai/ai-backend.run
+place: 2 0
+caption: ai-backend (subnet-engine/engine-console/src/package_manager/ai/ai-backend.rs)
+card end
+card start
+target: src/package_manager/ai/ai-command.run
+place: 3 0
+caption: ai-command (subnet-engine/engine-console/src/package_manager/ai/ai-command.rs)
+card end
+card start
+target: src/package_manager/ai/ai-draft.run
+place: 4 0
+caption: ai-draft (subnet-engine/engine-console/src/package_manager/ai/ai-draft.rs)
+card end
+card start
+target: src/package_manager/ai/ai-github.run
+place: 5 0
+caption: ai-github (subnet-engine/engine-console/src/package_manager/ai/ai-github.rs)
+card end
+layout end

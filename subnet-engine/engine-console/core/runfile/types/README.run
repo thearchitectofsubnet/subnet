@@ -1,0 +1,79 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/types
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+ai.run - prompt-write-hello
+book.run - book
+comment.run - Comments and todo marks on blocks
+decision.run - decision
+default.run - default
+journal.run - journal
+module.run - module
+note.run - note
+plan.run - plan
+research.run - research
+todo.run - todo
+list end
+layout start
+name: map-core-runfile-types
+caption: types
+card start
+target: core/runfile/types/ai.run
+place: 0 0
+caption: prompt-write-hello
+card end
+card start
+target: core/runfile/types/book.run
+place: 1 0
+caption: book
+card end
+card start
+target: core/runfile/types/comment.run
+place: 2 0
+caption: Comments and todo marks on blocks
+card end
+card start
+target: core/runfile/types/decision.run
+place: 3 0
+caption: decision
+card end
+card start
+target: core/runfile/types/default.run
+place: 4 0
+caption: default
+card end
+card start
+target: core/runfile/types/journal.run
+place: 5 0
+caption: journal
+card end
+card start
+target: core/runfile/types/module.run
+place: 0 1
+caption: module
+card end
+card start
+target: core/runfile/types/note.run
+place: 1 1
+caption: note
+card end
+card start
+target: core/runfile/types/plan.run
+place: 2 1
+caption: plan
+card end
+card start
+target: core/runfile/types/research.run
+place: 3 1
+caption: research
+card end
+card start
+target: core/runfile/types/todo.run
+place: 4 1
+caption: todo
+card end
+layout end

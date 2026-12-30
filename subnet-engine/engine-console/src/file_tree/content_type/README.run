@@ -10,3 +10,28 @@ extensions.run - converted from extensions.rs
 magic_numbers.run - converted from magic_numbers.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-src-file-tree-content-type
+caption: content_type
+card start
+target: src/file_tree/content_type/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/file_tree/content_type
+card end
+card start
+target: src/file_tree/content_type/extensions.run
+place: 1 0
+caption: extensions (subnet-engine/engine-console/src/file_tree/content_type/extensions.rs)
+card end
+card start
+target: src/file_tree/content_type/magic_numbers.run
+place: 2 0
+caption: magic numbers (subnet-engine/engine-console/src/file_tree/content_type/magic_numbers.rs)
+card end
+card start
+target: src/file_tree/content_type/mod.run
+place: 3 0
+caption: mod (subnet-engine/engine-console/src/file_tree/content_type/mod.rs)
+card end
+layout end

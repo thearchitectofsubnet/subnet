@@ -13,3 +13,43 @@ plugin_test.run - converted from plugin_test.rs
 roles.run - converted from roles.rs
 spawn_fake_plugin.run - converted from spawn_fake_plugin.rs
 list end
+
+layout start
+name: map-src-console-plugin-test-support
+caption: console_plugin_test_support
+card start
+target: src/console_plugin_test_support/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_plugin_test_support
+card end
+card start
+target: src/console_plugin_test_support/diff.run
+place: 1 0
+caption: diff (subnet-engine/engine-console/src/console_plugin_test_support/diff.rs)
+card end
+card start
+target: src/console_plugin_test_support/fake_persistent_plugin.run
+place: 2 0
+caption: fake persistent plugin (subnet-engine/engine-console/src/console_plugin_test_support/fake_
+card end
+card start
+target: src/console_plugin_test_support/fake_register.run
+place: 3 0
+caption: fake register (subnet-engine/engine-console/src/console_plugin_test_support/fake_register.
+card end
+card start
+target: src/console_plugin_test_support/plugin_test.run
+place: 4 0
+caption: plugin test (subnet-engine/engine-console/src/console_plugin_test_support/plugin_test.rs)
+card end
+card start
+target: src/console_plugin_test_support/roles.run
+place: 5 0
+caption: roles (subnet-engine/engine-console/src/console_plugin_test_support/roles.rs)
+card end
+card start
+target: src/console_plugin_test_support/spawn_fake_plugin.run
+place: 0 1
+caption: spawn fake plugin (subnet-engine/engine-console/src/console_plugin_test_support/spawn_fake
+card end
+layout end

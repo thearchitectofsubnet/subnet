@@ -17,3 +17,63 @@ pass.run - converted from pass.rs
 random_.run - converted from random_.rs
 uuid.run - converted from uuid.rs
 list end
+
+layout start
+name: map-src-console-command-random
+caption: random
+card start
+target: src/console_command/random/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/random
+card end
+card start
+target: src/console_command/random/binary.run
+place: 1 0
+caption: binary (subnet-engine/engine-console/src/console_command/random/binary.rs)
+card end
+card start
+target: src/console_command/random/bool.run
+place: 2 0
+caption: bool (subnet-engine/engine-console/src/console_command/random/bool.rs)
+card end
+card start
+target: src/console_command/random/byte_stream.run
+place: 3 0
+caption: byte stream (subnet-engine/engine-console/src/console_command/random/byte_stream.rs)
+card end
+card start
+target: src/console_command/random/chars.run
+place: 4 0
+caption: chars (subnet-engine/engine-console/src/console_command/random/chars.rs)
+card end
+card start
+target: src/console_command/random/float.run
+place: 5 0
+caption: float (subnet-engine/engine-console/src/console_command/random/float.rs)
+card end
+card start
+target: src/console_command/random/int.run
+place: 0 1
+caption: int (subnet-engine/engine-console/src/console_command/random/int.rs)
+card end
+card start
+target: src/console_command/random/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/src/console_command/random/mod.rs)
+card end
+card start
+target: src/console_command/random/pass.run
+place: 2 1
+caption: pass (subnet-engine/engine-console/src/console_command/random/pass.rs)
+card end
+card start
+target: src/console_command/random/random_.run
+place: 3 1
+caption: random (subnet-engine/engine-console/src/console_command/random/random_.rs)
+card end
+card start
+target: src/console_command/random/uuid.run
+place: 4 1
+caption: uuid (subnet-engine/engine-console/src/console_command/random/uuid.rs)
+card end
+layout end

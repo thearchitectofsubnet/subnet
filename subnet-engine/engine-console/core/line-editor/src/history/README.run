@@ -14,3 +14,48 @@ mod.run - converted from mod.rs
 run_backed.run - converted from run_backed.rs
 sqlite_backed.run - converted from sqlite_backed.rs
 list end
+
+layout start
+name: map-core-line-editor-src-history
+caption: history
+card start
+target: core/line-editor/src/history/README.run
+place: 0 0
+caption: Directory map: core/line-editor/src/history
+card end
+card start
+target: core/line-editor/src/history/base.run
+place: 1 0
+caption: base (subnet-engine/engine-console/core/line-editor/src/history/base.rs)
+card end
+card start
+target: core/line-editor/src/history/cursor.run
+place: 2 0
+caption: cursor (subnet-engine/engine-console/core/line-editor/src/history/cursor.rs)
+card end
+card start
+target: core/line-editor/src/history/file_backed.run
+place: 3 0
+caption: file backed (subnet-engine/engine-console/core/line-editor/src/history/file_backed.rs)
+card end
+card start
+target: core/line-editor/src/history/item.run
+place: 4 0
+caption: item (subnet-engine/engine-console/core/line-editor/src/history/item.rs)
+card end
+card start
+target: core/line-editor/src/history/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/core/line-editor/src/history/mod.rs)
+card end
+card start
+target: core/line-editor/src/history/run_backed.run
+place: 0 1
+caption: run backed (subnet-engine/engine-console/core/line-editor/src/history/run_backed.rs)
+card end
+card start
+target: core/line-editor/src/history/sqlite_backed.run
+place: 1 1
+caption: sqlite backed (subnet-engine/engine-console/core/line-editor/src/history/sqlite_backed.rs)
+card end
+layout end

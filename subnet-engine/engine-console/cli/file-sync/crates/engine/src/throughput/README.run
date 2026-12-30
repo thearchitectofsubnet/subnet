@@ -17,3 +17,63 @@ rope.run - converted from rope.rs
 sample.run - converted from sample.rs
 work_queue.run - converted from work_queue.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-throughput
+caption: throughput
+card start
+target: cli/file-sync/crates/engine/src/throughput/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/t
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/actuator.run
+place: 1 0
+caption: actuator (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/actuator
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/aggregate.run
+place: 2 0
+caption: aggregate (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/aggrega
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/bus.run
+place: 3 0
+caption: bus (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/bus.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/drum.run
+place: 4 0
+caption: drum (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/drum.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/flist_rope.run
+place: 5 0
+caption: flist rope (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/flist_
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/governor.run
+place: 0 1
+caption: governor (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/governor
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/mod.run
+place: 1 1
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/rope.run
+place: 2 1
+caption: rope (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/rope.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/sample.run
+place: 3 1
+caption: sample (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/sample.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/throughput/work_queue.run
+place: 4 1
+caption: work queue (subnet-engine/engine-console/cli/file-sync/crates/engine/src/throughput/work_q
+card end
+layout end

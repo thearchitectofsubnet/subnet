@@ -22,3 +22,88 @@ index-tracks.run - converted from index-tracks.rs
 record.run - converted from record.rs
 store.run - converted from store.rs
 list end
+
+layout start
+name: map-core-runfile-database
+caption: database
+card start
+target: core/runfile/database/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/core/runfile/database
+card end
+card start
+target: core/runfile/database/file-format.run
+place: 1 0
+caption: file-format (subnet-engine/engine-console/core/runfile/database/file-format.rs)
+card end
+card start
+target: core/runfile/database/index-blocks.run
+place: 2 0
+caption: index-blocks (subnet-engine/engine-console/core/runfile/database/index-blocks.rs)
+card end
+card start
+target: core/runfile/database/index-files.run
+place: 3 0
+caption: index-files (subnet-engine/engine-console/core/runfile/database/index-files.rs)
+card end
+card start
+target: core/runfile/database/index-folder.run
+place: 4 0
+caption: index-folder (subnet-engine/engine-console/core/runfile/database/index-folder.rs)
+card end
+card start
+target: core/runfile/database/index-layouts.run
+place: 5 0
+caption: index-layouts (subnet-engine/engine-console/core/runfile/database/index-layouts.rs)
+card end
+card start
+target: core/runfile/database/index-links.run
+place: 0 1
+caption: index-links (subnet-engine/engine-console/core/runfile/database/index-links.rs)
+card end
+card start
+target: core/runfile/database/index-marks.run
+place: 1 1
+caption: index-marks (subnet-engine/engine-console/core/runfile/database/index-marks.rs)
+card end
+card start
+target: core/runfile/database/index-names.run
+place: 2 1
+caption: index-names (subnet-engine/engine-console/core/runfile/database/index-names.rs)
+card end
+card start
+target: core/runfile/database/index-references.run
+place: 3 1
+caption: index-references (subnet-engine/engine-console/core/runfile/database/index-references.rs)
+card end
+card start
+target: core/runfile/database/index-tags.run
+place: 4 1
+caption: index-tags (subnet-engine/engine-console/core/runfile/database/index-tags.rs)
+card end
+card start
+target: core/runfile/database/index-todos.run
+place: 5 1
+caption: index-todos (subnet-engine/engine-console/core/runfile/database/index-todos.rs)
+card end
+card start
+target: core/runfile/database/index-tracks.run
+place: 0 2
+caption: index-tracks (subnet-engine/engine-console/core/runfile/database/index-tracks.rs)
+card end
+card start
+target: core/runfile/database/record.run
+place: 1 2
+caption: record (subnet-engine/engine-console/core/runfile/database/record.rs)
+card end
+card start
+target: core/runfile/database/spatial.run
+place: 2 2
+caption: spatial (subnet-engine/engine-console/core/runfile/database/spatial.rs)
+card end
+card start
+target: core/runfile/database/store.run
+place: 3 2
+caption: store (subnet-engine/engine-console/core/runfile/database/store.rs)
+card end
+layout end

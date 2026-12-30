@@ -16,3 +16,58 @@ step.run - converted from step.rs
 tests.run - converted from tests.rs
 zlib_codec.run - converted from zlib_codec.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-protocol-src-wire-compressed-token
+caption: compressed_token
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/protocol/src
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/decoder.run
+place: 1 0
+caption: decoder (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_to
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/encoder.run
+place: 2 0
+caption: encoder (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_to
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/framing_tests.run
+place: 3 0
+caption: framing tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compres
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/lz4_codec.run
+place: 4 0
+caption: lz4 codec (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/mod.run
+place: 5 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_token/
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/parity_tests.run
+place: 0 1
+caption: parity tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compress
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/step.run
+place: 1 1
+caption: step (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_token
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/tests.run
+place: 2 1
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed_toke
+card end
+card start
+target: cli/file-sync/crates/protocol/src/wire/compressed_token/zlib_codec.run
+place: 3 1
+caption: zlib codec (subnet-engine/engine-console/cli/file-sync/crates/protocol/src/wire/compressed
+card end
+layout end

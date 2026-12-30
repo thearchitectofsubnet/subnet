@@ -9,3 +9,23 @@ list start
 check.run - converted from check.rs
 install.run - converted from install.rs
 list end
+
+layout start
+name: map-src-code-review-update
+caption: update
+card start
+target: src/code_review/update/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/code_review/update
+card end
+card start
+target: src/code_review/update/check.run
+place: 1 0
+caption: check (subnet-engine/engine-console/src/code_review/update/check.rs)
+card end
+card start
+target: src/code_review/update/install.run
+place: 2 0
+caption: install (subnet-engine/engine-console/src/code_review/update/install.rs)
+card end
+layout end

@@ -10,3 +10,28 @@ lib.run - converted from lib.rs
 test.run - converted from test.rs
 test_cell_path.run - converted from test_cell_path.rs
 list end
+
+layout start
+name: map-core-console-test-support-macros-src
+caption: src
+card start
+target: core/console-test-support-macros/src/README.run
+place: 0 0
+caption: Directory map: core/console-test-support-macros/src
+card end
+card start
+target: core/console-test-support-macros/src/lib.run
+place: 1 0
+caption: lib (subnet-engine/engine-console/core/console-test-support-macros/src/lib.rs)
+card end
+card start
+target: core/console-test-support-macros/src/test.run
+place: 2 0
+caption: test (subnet-engine/engine-console/core/console-test-support-macros/src/test.rs)
+card end
+card start
+target: core/console-test-support-macros/src/test_cell_path.run
+place: 3 0
+caption: test cell path (subnet-engine/engine-console/core/console-test-support-macros/src/test_cel
+card end
+layout end

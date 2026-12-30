@@ -12,3 +12,38 @@ outcome.run - converted from outcome.rs
 tests.run - converted from tests.rs
 timing.run - converted from timing.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-engine-src-delete-context
+caption: context
+card start
+target: cli/file-sync/crates/engine/src/delete/context/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/engine/src/d
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/context/core.run
+place: 1 0
+caption: core (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/context/core.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/context/mod.run
+place: 2 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/context/mod.rs)
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/context/outcome.run
+place: 3 0
+caption: outcome (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/context/outco
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/context/tests.run
+place: 4 0
+caption: tests (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/context/tests.r
+card end
+card start
+target: cli/file-sync/crates/engine/src/delete/context/timing.run
+place: 5 0
+caption: timing (subnet-engine/engine-console/cli/file-sync/crates/engine/src/delete/context/timing
+card end
+layout end

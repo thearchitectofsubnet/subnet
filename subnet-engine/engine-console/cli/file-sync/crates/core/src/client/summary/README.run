@@ -11,3 +11,33 @@ listing_order.run - converted from listing_order.rs
 metadata.run - converted from metadata.rs
 mod.run - converted from mod.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-core-src-client-summary
+caption: summary
+card start
+target: cli/file-sync/crates/core/src/client/summary/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/core/src/cli
+card end
+card start
+target: cli/file-sync/crates/core/src/client/summary/event.run
+place: 1 0
+caption: event (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/summary/event.rs)
+card end
+card start
+target: cli/file-sync/crates/core/src/client/summary/listing_order.run
+place: 2 0
+caption: listing order (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/summary/l
+card end
+card start
+target: cli/file-sync/crates/core/src/client/summary/metadata.run
+place: 3 0
+caption: metadata (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/summary/metada
+card end
+card start
+target: cli/file-sync/crates/core/src/client/summary/mod.run
+place: 4 0
+caption: mod (subnet-engine/engine-console/cli/file-sync/crates/core/src/client/summary/mod.rs)
+card end
+layout end

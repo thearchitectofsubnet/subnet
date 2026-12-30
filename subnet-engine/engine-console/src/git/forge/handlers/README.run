@@ -22,3 +22,88 @@ tabs.run - converted from tabs.rs
 terminal.run - converted from terminal.rs
 todos.run - converted from todos.rs
 list end
+
+layout start
+name: map-src-git-forge-handlers
+caption: handlers
+card start
+target: src/git/forge/handlers/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/git/forge/handlers
+card end
+card start
+target: src/git/forge/handlers/confirm.run
+place: 1 0
+caption: confirm (subnet-engine/engine-console/src/git/forge/handlers/confirm.rs)
+card end
+card start
+target: src/git/forge/handlers/custom_commands.run
+place: 2 0
+caption: custom commands (subnet-engine/engine-console/src/git/forge/handlers/custom_commands.rs)
+card end
+card start
+target: src/git/forge/handlers/diff_view.run
+place: 3 0
+caption: diff view (subnet-engine/engine-console/src/git/forge/handlers/diff_view.rs)
+card end
+card start
+target: src/git/forge/handlers/editor_result.run
+place: 4 0
+caption: editor result (subnet-engine/engine-console/src/git/forge/handlers/editor_result.rs)
+card end
+card start
+target: src/git/forge/handlers/list_actions.run
+place: 5 0
+caption: list actions (subnet-engine/engine-console/src/git/forge/handlers/list_actions.rs)
+card end
+card start
+target: src/git/forge/handlers/mod.run
+place: 0 1
+caption: mod (subnet-engine/engine-console/src/git/forge/handlers/mod.rs)
+card end
+card start
+target: src/git/forge/handlers/mouse.run
+place: 1 1
+caption: mouse (subnet-engine/engine-console/src/git/forge/handlers/mouse.rs)
+card end
+card start
+target: src/git/forge/handlers/pipeline_watch.run
+place: 2 1
+caption: pipeline watch (subnet-engine/engine-console/src/git/forge/handlers/pipeline_watch.rs)
+card end
+card start
+target: src/git/forge/handlers/refresh.run
+place: 3 1
+caption: refresh (subnet-engine/engine-console/src/git/forge/handlers/refresh.rs)
+card end
+card start
+target: src/git/forge/handlers/review_submit.run
+place: 4 1
+caption: review submit (subnet-engine/engine-console/src/git/forge/handlers/review_submit.rs)
+card end
+card start
+target: src/git/forge/handlers/scope.run
+place: 5 1
+caption: scope (subnet-engine/engine-console/src/git/forge/handlers/scope.rs)
+card end
+card start
+target: src/git/forge/handlers/search.run
+place: 0 2
+caption: search (subnet-engine/engine-console/src/git/forge/handlers/search.rs)
+card end
+card start
+target: src/git/forge/handlers/tabs.run
+place: 1 2
+caption: tabs (subnet-engine/engine-console/src/git/forge/handlers/tabs.rs)
+card end
+card start
+target: src/git/forge/handlers/terminal.run
+place: 2 2
+caption: terminal (subnet-engine/engine-console/src/git/forge/handlers/terminal.rs)
+card end
+card start
+target: src/git/forge/handlers/todos.run
+place: 3 2
+caption: todos (subnet-engine/engine-console/src/git/forge/handlers/todos.rs)
+card end
+layout end

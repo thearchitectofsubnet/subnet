@@ -1,0 +1,31 @@
+title start
+kind: default
+name: Directory map: /root/subnet/subnet-engine/engine-console/cli/runpm
+title end
+paragraph start
+Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
+paragraph end
+list start
+AGENT.run - AGENT (subnet/subnet-engine/engine-console/cli/runpm/AGENT.md)
+HOW-TO-USE.run - HOW-TO-USE (subnet/subnet-engine/engine-console/cli/runpm/HOW-TO-USE.md)
+system-declaration.run - system-declaration (subnet/subnet-engine/engine-console/cli/runpm/system-declaration.md)
+list end
+layout start
+name: map-cli-runpm
+caption: runpm
+card start
+target: cli/runpm/AGENT.run
+place: 0 0
+caption: AGENT (subnet/subnet-engine/engine-console/cli/runpm/AGENT.md)
+card end
+card start
+target: cli/runpm/HOW-TO-USE.run
+place: 1 0
+caption: HOW-TO-USE (subnet/subnet-engine/engine-console/cli/runpm/HOW-TO-USE.md)
+card end
+card start
+target: cli/runpm/system-declaration.run
+place: 2 0
+caption: system-declaration (subnet/subnet-engine/engine-console/cli/runpm/system-declaration.md)
+card end
+layout end

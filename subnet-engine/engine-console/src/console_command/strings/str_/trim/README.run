@@ -9,3 +9,23 @@ list start
 mod.run - converted from mod.rs
 trim_.run - converted from trim_.rs
 list end
+
+layout start
+name: map-src-console-command-strings-str-trim
+caption: trim
+card start
+target: src/console_command/strings/str_/trim/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/src/console_command/strings/str_/
+card end
+card start
+target: src/console_command/strings/str_/trim/mod.run
+place: 1 0
+caption: mod (subnet-engine/engine-console/src/console_command/strings/str_/trim/mod.rs)
+card end
+card start
+target: src/console_command/strings/str_/trim/trim_.run
+place: 2 0
+caption: trim (subnet-engine/engine-console/src/console_command/strings/str_/trim/trim_.rs)
+card end
+layout end

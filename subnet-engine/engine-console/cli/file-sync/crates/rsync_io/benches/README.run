@@ -10,3 +10,28 @@ concurrent_session_scaling.run - converted from concurrent_session_scaling.rs
 ssh_cipher.run - converted from ssh_cipher.rs
 ssh_sync_vs_async.run - converted from ssh_sync_vs_async.rs
 list end
+
+layout start
+name: map-cli-file-sync-crates-rsync-io-benches
+caption: benches
+card start
+target: cli/file-sync/crates/rsync_io/benches/README.run
+place: 0 0
+caption: Directory map: /root/subnet/subnet-engine/engine-console/cli/file-sync/crates/rsync_io/ben
+card end
+card start
+target: cli/file-sync/crates/rsync_io/benches/concurrent_session_scaling.run
+place: 1 0
+caption: concurrent session scaling (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/ben
+card end
+card start
+target: cli/file-sync/crates/rsync_io/benches/ssh_cipher.run
+place: 2 0
+caption: ssh cipher (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/benches/ssh_cipher.
+card end
+card start
+target: cli/file-sync/crates/rsync_io/benches/ssh_sync_vs_async.run
+place: 3 0
+caption: ssh sync vs async (subnet-engine/engine-console/cli/file-sync/crates/rsync_io/benches/ssh_
+card end
+layout end
