@@ -3,331 +3,107 @@ kind: default
 name: hot_path (subnet-engine/helix-editor/helix-term/src/old_editor/hot_path.rs)
 title end
 paragraph start
-subnet-engine/helix-editor/helix-term/src/old_editor/hot_path.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. All 109 old editor Rust subsystem modules wired onto the verbatim source archive, with the old binary's main omitted.
+subnet-engine/helix-editor/helix-term/src/old_editor/hot_path.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. The old editor Rust subsystems folded into Helix as one source tree (no separate old editor package).
 paragraph end
 code start
 file: hot_path.rs
 #![allow(dead_code, unused_imports, unused_variables, non_snake_case, deprecated)]
 //! The old runtd editor's Rust subsystems, compiled inside Helix.
 //!
-//! Every `#[path]` points at the verbatim `.run` pages archived under
-//! `helix-editor/old-editor/editor/` — the PM tangle produces the `.rs`
-//! siblings on build. No duplicate copies, no Racket, no extra cargo deps:
-//! the only external crates these modules use are `std` and `serde_json`.
-//! This library replaces the old hot-path binary's `main`, which is kept
-//! verbatim in the archive.
-
-#[path = "../../../old-editor/editor/bridge/location.rs"]
-mod location;
-#[path = "../../../old-editor/editor/buffer/buffer.rs"]
+//! Every `#[path]` points at the single `.run` copy under `old_editor/pages/`
+//! or the live Helix UI port at `ui/boxes/old_editor/`. No separate old editor
+//! package, no duplicate files, no Racket, no extra cargo deps.
+//! The old binary's `main` is gone: Helix is the one editor.#[path = "pages/bridge/location.rs"]
+mod location;#[path = "pages/buffer/buffer.rs"]
 mod buffer;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/buffer/selection.rs"]
-mod selection;
-#[path = "../../../old-editor/editor/input/read.rs"]
-mod input;
-#[path = "../../../old-editor/editor/journal/journal.rs"]
-mod journal;
-#[path = "../../../old-editor/editor/security/security.rs"]
+#[path = "pages/buffer/selection.rs"]
+mod selection;#[path = "pages/input/read.rs"]
+mod input;#[path = "pages/journal/journal.rs"]
+mod journal;#[path = "pages/security/security.rs"]
 mod security;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/errors/err-shared.rs"]
+#[path = "pages/errors/err-shared.rs"]
 mod err_shared;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/entry/documents.rs"]
-mod documents;
-#[path = "../../../old-editor/editor/join/git-facts.rs"]
-mod git_facts;
-#[path = "../../../old-editor/editor/bridge/document-shared.rs"]
-mod document_shared;
-#[path = "../../../old-editor/editor/bridge/where-shared.rs"]
-mod where_shared;
-#[path = "../../../old-editor/editor/plugins/seam.rs"]
+#[path = "pages/entry/documents.rs"]
+mod documents;#[path = "pages/join/git-facts.rs"]
+mod git_facts;#[path = "pages/bridge/document-shared.rs"]
+mod document_shared;#[path = "pages/bridge/where-shared.rs"]
+mod where_shared;#[path = "pages/plugins/seam.rs"]
 mod seam;
-#[path = "../../../old-editor/editor/tui/style/style.rs"]
-mod style;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/blocks/blocks-keys-shared.rs"]
-mod blocks_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/undo/undo-keys-shared.rs"]
-mod undo_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/float/pins-keys-shared.rs"]
-mod pin_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/bar/bar-keys-shared.rs"]
-mod bar_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/multi/multi-keys-shared.rs"]
-mod multi_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/split/split-keys-shared.rs"]
-mod split_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/tabs/finder-keys-shared.rs"]
-mod finder_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/tabs/tabs-keys-shared.rs"]
-mod tab_keys;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/errors/render-shared.rs"]
+#[path = "pages/errors/render-shared.rs"]
 mod render_shared;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/float/float-state-shared.rs"]
-mod float_state;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/text/clip-notes.rs"]
-mod clip_notes;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/multi/multi-notes.rs"]
-mod multi_notes;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/bar/bar-git-shared.rs"]
-mod bar_git;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/blocks/blocks-kind.rs"]
-mod blocks_kind;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/journal/replay-shared.rs"]
+#[path = "pages/journal/replay-shared.rs"]
 mod replay_report;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/narration/wait-door.rs"]
+#[path = "pages/narration/wait-door.rs"]
 mod wait_door;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/bar/bar-rows-shared.rs"]
-mod bar_rows;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/commands/tasks.rs"]
+#[path = "pages/commands/tasks.rs"]
 mod tasks_logic;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/entry/quick.rs"]
+#[path = "pages/entry/quick.rs"]
 mod quick;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/blocks/blockview-boxes.rs"]
-mod blockview_rows;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/blocks/blocks-view.rs"]
-mod blocks_view;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/text/clip.rs"]
-mod clip;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/entry/update/update-drive-live.rs"]
+#[path = "pages/entry/update/update-drive-live.rs"]
 mod update_live;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/entry/update/update-drive.rs"]
+#[path = "pages/entry/update/update-drive.rs"]
 mod update_drive;
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/entry/update/update-table.rs"]
-mod update_table;
-#[path = "../../../old-editor/editor/tui/text/text-motion.rs"]
-mod text_motion;
-#[allow(dead_code)]
-#[path = "../../../old-editor/editor/tui/text/search-ops.rs"]
-mod search_ops;
-#[path = "../../../old-editor/editor/tui/float/box-shared.rs"]
-mod box_shared;
-#[path = "../../../old-editor/editor/tui/notify/notify.rs"]
-mod notify;
-#[path = "../../../old-editor/editor/join/wire-json.rs"]
-mod wire_json;
-#[path = "../../../old-editor/editor/join/protocol-shared.rs"]
-mod protocol_shared;
-#[path = "../../../old-editor/editor/join/rust-exports.rs"]
-mod rust_exports;
-#[path = "../../../old-editor/editor/send/bundle.rs"]
-mod bundle;
-#[path = "../../../old-editor/editor/tui/bar/bar-state-shared.rs"]
-mod bar_state;
-#[path = "../../../old-editor/editor/tui/bar/bar-clock-shared.rs"]
-mod bar_clock;
-#[path = "../../../old-editor/editor/tui/undo/undo-git.rs"]
-mod undo_git;
-#[path = "../../../old-editor/editor/tui/undo/undo-tree.rs"]
-mod undo_tree;
-#[path = "../../../old-editor/editor/machine/small.rs"]
-mod small;
-#[path = "../../../old-editor/editor/tui/split/split-paint.rs"]
-mod split_paint;
-#[path = "../../../old-editor/editor/commands/session-shared.rs"]
-mod session_shared;
-#[path = "../../../old-editor/editor/tui/layout/layout-buffers-shared.rs"]
-mod layout_buffers;
-#[path = "../../../old-editor/editor/tui/gutter/gutter.rs"]
-mod gutter;
-
-#[path = "../../../old-editor/editor/tui/keys/key-notes.rs"]
-mod key_notes;
-
-#[path = "../../../old-editor/editor/tui/split/split-state.rs"]
-mod split_state;
-
-#[path = "../../../old-editor/editor/drawing/screen-width.rs"]
+#[path = "pages/entry/update/update-table.rs"]
+mod update_table;#[path = "pages/join/wire-json.rs"]
+mod wire_json;#[path = "pages/join/protocol-shared.rs"]
+mod protocol_shared;#[path = "pages/join/rust-exports.rs"]
+mod rust_exports;#[path = "pages/send/bundle.rs"]
+mod bundle;#[path = "pages/machine/small.rs"]
+mod small;#[path = "pages/commands/session-shared.rs"]
+mod session_shared;#[path = "pages/drawing/screen-width.rs"]
 mod screen_width;
 
 #[allow(dead_code)]
-#[path = "../../../old-editor/editor/narration/events-shared.rs"]
-mod events_shared;
-
-#[path = "../../../old-editor/editor/security/redact.rs"]
-mod redact;
-
-#[path = "../../../old-editor/editor/buffer/selection-shared.rs"]
-mod selection_shared;
-
-#[path = "../../../old-editor/editor/checkpoint/rollback.rs"]
-mod rollback;
-
-#[path = "../../../old-editor/editor/audit/audit.rs"]
-mod audit;
-
-#[path = "../../../old-editor/editor/bridge/host-shared.rs"]
-mod host_shared;
-
-#[path = "../../../old-editor/editor/commands/multi-boxes-shared.rs"]
-mod multi_boxes;
-
-#[path = "../../../old-editor/editor/entry/capabilities.rs"]
-mod capabilities;
-
-#[path = "../../../old-editor/editor/errors/raise-shared.rs"]
-mod raise_shared;
-
-#[path = "../../../old-editor/editor/machine/directories-shared.rs"]
-mod directories_shared;
-
-#[path = "../../../old-editor/editor/narration/print-console-shared.rs"]
-mod print_console_shared;
-
-#[path = "../../../old-editor/editor/routes/keyboard.rs"]
-mod keyboard;
-
-#[path = "../../../old-editor/editor/tui/bar/bar-menu-shared.rs"]
-mod bar_menu;
-
-#[path = "../../../old-editor/editor/tui/layout/layout-tree-shared.rs"]
-mod layout_tree;
-
-#[path = "../../../old-editor/editor/tui/split/split-layout.rs"]
-mod split_layout;
-
-#[path = "../../../old-editor/editor/tui/tabs/tabs-folders-shared.rs"]
-mod tabs_folders;
-
-#[path = "../../../old-editor/editor/input/keys.rs"]
-mod input_keys;
-
-#[path = "../../../old-editor/editor/machine/locks.rs"]
-mod locks;
-
-#[path = "../../../old-editor/editor/machine/cancel.rs"]
-mod cancel;
-
-#[path = "../../../old-editor/editor/machine/stop-switch.rs"]
-mod stop_switch;
-
-#[path = "../../../old-editor/editor/machine/terminal.rs"]
-mod terminal;
-
-#[path = "../../../old-editor/editor/plugins/manifest.rs"]
-mod manifest;
-
-#[path = "../../../old-editor/editor/send/adapter.rs"]
-mod adapter;
-
-#[path = "../../../old-editor/editor/tui/tabs/finder.rs"]
-mod finder;
-
-#[path = "../../../old-editor/editor/tui/marks/marks.rs"]
-mod marks;
-
-#[path = "../../../old-editor/editor/tui/marks/marks-keys-shared.rs"]
-mod marks_keys;
-
-#[path = "../../../old-editor/editor/entry/update/update-build.rs"]
-mod update_build;
-
-#[path = "../../../old-editor/editor/tui/float/pins.rs"]
-mod pins;
-
-#[path = "../../../old-editor/editor/tui/bar/bar-commands.rs"]
-mod bar_commands;
-
-#[path = "../../../old-editor/editor/tui/blocks/blocks-edit.rs"]
-mod blocks_edit;
-
-#[path = "../../../old-editor/editor/machine/http.rs"]
-mod http;
-
-#[path = "../../../old-editor/editor/commands/sets/commands-edit-shared.rs"]
-mod commands_edit;
-
-#[path = "../../../old-editor/editor/commands/sets/commands-page-shared.rs"]
-mod commands_page;
-
-#[path = "../../../old-editor/editor/send/send.rs"]
-mod send;
-
-#[path = "../../../old-editor/editor/tui/float/shadow.rs"]
-mod shadow;
-
-#[path = "../../../old-editor/editor/tui/gutter/gutterview.rs"]
-mod gutterview;
-
-#[path = "../../../old-editor/editor/tui/undo/undo.rs"]
-mod undo;
-
-#[path = "../../../old-editor/editor/devloop/bake.rs"]
-mod bake;
-
-#[path = "../../../old-editor/editor/entry/lean.rs"]
-mod lean;
-
-#[path = "../../../old-editor/editor/tui/multi/multi-draw.rs"]
-mod multi_draw;
-
-#[path = "../../../old-editor/editor/tui/tabs/tabs-commands.rs"]
-mod tabs_commands;
-
-#[path = "../../../old-editor/editor/tui/split/split-commands.rs"]
-mod split_commands;
-
-#[path = "../../../old-editor/editor/tui/float/float-commands.rs"]
-mod float_commands;
-
-#[path = "../../../old-editor/editor/send/opencode-adapter.rs"]
-mod opencode_adapter;
-
-#[path = "../../../old-editor/editor/tui/float/explorer.rs"]
-mod explorer;
-
-#[path = "../../../old-editor/editor/plugins/state.rs"]
-mod plugin_state;
-
-#[path = "../../../old-editor/editor/machine/run.rs"]
-mod run_machine;
-
-#[path = "../../../old-editor/editor/commands/sets/commands-layer-shared.rs"]
-mod commands_layer;
-
-#[path = "../../../old-editor/editor/tui/bar/bar.rs"]
-mod bar;
-
-#[path = "../../../old-editor/editor/tui/blocks/blocks-move.rs"]
-mod blocks_move;
-
-#[path = "../../../old-editor/editor/tui/blocks/blockview.rs"]
-mod blockview;
-
-#[path = "../../../old-editor/editor/git-inspection/src/lib.rs"]
+#[path = "pages/narration/events-shared.rs"]
+mod events_shared;#[path = "pages/security/redact.rs"]
+mod redact;#[path = "pages/buffer/selection-shared.rs"]
+mod selection_shared;#[path = "pages/checkpoint/rollback.rs"]
+mod rollback;#[path = "pages/audit/audit.rs"]
+mod audit;#[path = "pages/bridge/host-shared.rs"]
+mod host_shared;#[path = "pages/commands/multi-boxes-shared.rs"]
+mod multi_boxes;#[path = "pages/entry/capabilities.rs"]
+mod capabilities;#[path = "pages/errors/raise-shared.rs"]
+mod raise_shared;#[path = "pages/machine/directories-shared.rs"]
+mod directories_shared;#[path = "pages/narration/print-console-shared.rs"]
+mod print_console_shared;#[path = "pages/routes/keyboard.rs"]
+mod keyboard;#[path = "pages/input/keys.rs"]
+mod input_keys;#[path = "pages/machine/locks.rs"]
+mod locks;#[path = "pages/machine/cancel.rs"]
+mod cancel;#[path = "pages/machine/stop-switch.rs"]
+mod stop_switch;#[path = "pages/machine/terminal.rs"]
+mod terminal;#[path = "pages/plugins/manifest.rs"]
+mod manifest;#[path = "pages/send/adapter.rs"]
+mod adapter;#[path = "pages/entry/update/update-build.rs"]
+mod update_build;#[path = "pages/machine/http.rs"]
+mod http;#[path = "pages/commands/sets/commands-edit-shared.rs"]
+mod commands_edit;#[path = "pages/commands/sets/commands-page-shared.rs"]
+mod commands_page;#[path = "pages/send/send.rs"]
+mod send;#[path = "pages/devloop/bake.rs"]
+mod bake;#[path = "pages/entry/lean.rs"]
+mod lean;#[path = "pages/send/opencode-adapter.rs"]
+mod opencode_adapter;#[path = "pages/plugins/state.rs"]
+mod plugin_state;#[path = "pages/machine/run.rs"]
+mod run_machine;#[path = "pages/commands/sets/commands-layer-shared.rs"]
+mod commands_layer;#[path = "pages/git-inspection/src/lib.rs"]
 pub mod git_inspection;
 
 pub use crate::ui::boxes::old_editor::console_path;
 
 // The old editor's flat `crate::` references name these modules at the crate
 // root; re-exporting them from here lets `lib.rs` restore those names.
-pub use self::{
-    blockview_rows, box_shared, directories_shared, document_shared, security, style,
+pub use crate::ui::boxes::old_editor::{
+    blocks::blockview_boxes as blockview_rows, float::box_shared, style::style,
 };
+pub use self::{directories_shared, document_shared, security};
 code end

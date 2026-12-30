@@ -701,6 +701,9 @@ path = "external/terminal-multiplexer"
 [dependencies.helix-term]
 path = "external/helix-editor/helix-term"
 
+[dependencies.zellij-ai]
+path = "external/terminal-multiplexer/zellij-ai"
+
 [dependencies.regex]
 version = "1.13.1"
 

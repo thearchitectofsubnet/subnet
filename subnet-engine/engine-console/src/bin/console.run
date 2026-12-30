@@ -1015,6 +1015,19 @@ fn main() -> std::process::ExitCode {
                 let code = helix_term::run_from(args).unwrap_or(1);
                 return ExitCode::from(u8::try_from(code).unwrap_or(1));
             }
+            "run-style" | "style-engine" => {
+                style_engine::cli_main::run_from(argv.iter().skip(1).map(|arg| arg.to_string_lossy().into_owned()));
+                return ExitCode::SUCCESS;
+            }
+            "zellij-ai" | "ai-pane" => {
+                return match zellij_ai::run_from(argv) {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(error) => {
+                        eprintln!("zellij-ai: {error:#}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
             _ => {}
         }
     }

@@ -6,18 +6,5 @@ paragraph start
 Every file in this directory as .run (owner law). This map is the runfile directory introduction the mind map draws from.
 paragraph end
 list start
-console-orchestrator.run - converted from console-orchestrator.rs
-console-runpm.run - converted from console-runpm.rs
-console.run - converted from console.rs
-directory-jump.run - converted from directory-jump.rs
-runpm.run - converted from runpm.rs
-shell-history.run - converted from shell-history.rs
-dotfiles-manager.run - dotfiles manager binary (converted from dotfiles-manager.rs)
-git-history.run - git TUI binary (restored pilot, step 2)
-forge.run - glab TUI binary (folded from tui/glab-tui crate)
-rss-reader.run - rss reader binary
-system-dashboard.run - rss reader binary
-file-tree.run - file tree binary
-music-player.run - music player binary (restored)
-code-review.run - code review binary (restored)
+console.run - the one binary; every tool is a subcommand of console
 list end

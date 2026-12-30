@@ -1,9 +1,0 @@
-# Standalone source archive of the deleted runtd editor, kept inside the Helix
-# tree. Not a member of the Helix workspace and not built by `cargo build --bin hx`.
-
-[workspace]
-resolver = "2"
-members = [
-  "editor",
-  "console-path",
-]
