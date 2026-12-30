@@ -34,8 +34,18 @@ pub struct Args {
 impl Args {
     #[allow(clippy::too_many_lines)]
     pub fn parse_args() -> Result<Args> {
+        Self::parse_from_args(std::env::args().skip(1))
+    }
+
+    /// Parse arguments without the program name, so the one `console` binary
+    /// can pass everything after `console editor` straight through to Helix.
+    #[allow(clippy::too_many_lines)]
+    pub fn parse_from_args<I>(argv: I) -> Result<Args>
+    where
+        I: IntoIterator<Item = String>,
+    {
         let mut args = Args::default();
-        let mut argv = std::env::args().peekable();
+        let mut argv = argv.into_iter().peekable();
         let mut line_number = 0;
 
         let mut insert_file_with_position = |file_with_position: &str| {
@@ -49,8 +59,6 @@ impl Args {
                 .and_modify(|positions| positions.push(position))
                 .or_insert_with(|| vec![position]);
         };
-
-        argv.next(); // skip the program, we don't care about that
 
         while let Some(arg) = argv.next() {
             match arg.as_str() {

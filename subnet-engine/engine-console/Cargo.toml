@@ -682,6 +682,25 @@ path = "cli/forge-download"
 [dependencies.git-secrets]
 path = "cli/git-secrets"
 
+[dependencies.secrets]
+path = "cli/secrets/applications/cli"
+
+[dependencies.oc-rsync]
+package = "cli"
+path = "cli/file-sync/crates/cli"
+
+[dependencies.gitoxide]
+path = "core/git"
+
+[dependencies.profiles]
+path = "server/profiles/cli"
+
+[dependencies.zellij]
+path = "external/terminal-multiplexer"
+
+[dependencies.helix-term]
+path = "external/helix-editor/helix-term"
+
 [dependencies.regex]
 version = "1.13.1"
 

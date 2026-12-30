@@ -45,7 +45,17 @@ pub fn run(distribution: Distribution) {
 
 /// Run stock Zellij
 pub fn run_zellij() {
-    main()
+    main_with(CliArgs::parse_for_distribution())
+}
+
+/// Run stock Zellij with clap's full argv (program name first), so the one
+/// `console` binary can launch the multiplexer without a second executable.
+pub fn run_from<I, T>(argv: I)
+where
+    I: IntoIterator<Item = T>,
+    T: Into<std::ffi::OsString> + Clone,
+{
+    main_with(CliArgs::parse_from_for_distribution(argv))
 }
 
 pub(crate) fn socket_dir_override(opts: &CliArgs) -> Option<&std::path::Path> {
@@ -58,7 +68,7 @@ pub(crate) fn socket_dir_override(opts: &CliArgs) -> Option<&std::path::Path> {
     }
 }
 
-fn main() {
+fn main_with(raw_opts: CliArgs) {
     #[cfg(target_os = "macos")]
     let login_environment_problem = macos_app::adopt_login_environment();
     configure_logger();
@@ -67,7 +77,7 @@ fn main() {
     if let Some(problem) = login_environment_problem {
         log::warn!("{}", problem);
     }
-    let opts = double_click::reroute(CliArgs::parse_for_distribution());
+    let opts = double_click::reroute(raw_opts);
     if let Some(socket_dir) = socket_dir_override(&opts) {
         std::env::set_var(zellij_utils::envs::SOCKET_DIR_ENV_KEY, socket_dir);
     }

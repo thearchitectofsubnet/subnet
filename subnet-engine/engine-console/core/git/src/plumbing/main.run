@@ -35,7 +35,16 @@ use crate::{
 };
 
 pub fn main() -> Result<()> {
-    let args: Args = Args::parse_from(gix::env::args_os());
+    main_from(gix::env::args_os())
+}
+
+/// Entry callable from the one `console` binary with clap's full argv.
+pub fn main_from<I, S>(argv: I) -> Result<()>
+where
+    I: IntoIterator<Item = S>,
+    S: Into<std::ffi::OsString> + Clone,
+{
+    let args: Args = Args::parse_from(argv);
     let thread_limit = args.threads;
     let verbose = args.verbose;
     let format = args.format;

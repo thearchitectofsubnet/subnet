@@ -297,10 +297,10 @@ pub fn run_fullscreen(line: &str) -> i32 {
         .iter()
         .find(|(_, executable, _)| *executable == line)
     {
-        // Every console face lives in this one binary as a subcommand; only
-        // the editor (Helix) is an external ecosystem tool.
-        if package == "editor" {
-            return run_package_tui(package, executable, None);
+        // Every console face, including Helix and Zellij, lives in this one
+        // binary as a subcommand.
+        if executable == "hx" {
+            return run_console_tool("editor");
         }
         return run_console_tool(executable);
     }
@@ -365,13 +365,10 @@ pub fn enter_multiplexer() -> bool {
         Ok(path) => path,
         Err(_) => return false,
     };
-    // Zellij (installed by its own PM package) is the console multiplexer: this instance
-    // runs inside a zellij pane, where the env vars below stop it re-entering. Without
-    // zellij installed there is no multiplexer to enter and the plain hosted screen runs.
-    let Some(zellij) = package_executable_path("zellij", "zellij") else {
-        return false;
-    };
-    Command::new(zellij).args(["--session", "console", "run", "--"]).arg(&me).arg("screen")
+    // Zellij is built into this one console binary: 'console multiplexer' starts
+    // the session with this instance in a pane, where the env vars below stop
+    // it re-entering.
+    Command::new(&me).arg("multiplexer").args(["--session", "console", "run", "--"]).arg(&me).arg("screen")
         .env("CONSOLE_IN_MULTIPLEXER", "1")
         .env("CONSOLE_PANE_PROGRAM", &me)
         .status()

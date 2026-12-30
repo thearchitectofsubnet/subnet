@@ -146,6 +146,20 @@ impl CliArgs {
             Err(e) => e.exit(),
         }
     }
+    /// Parse clap's full argv (program name first), so the one `console` binary can
+    /// launch Zellij without a second executable.
+    pub fn parse_from_for_distribution<I, T>(argv: I) -> Self
+    where
+        I: IntoIterator<Item = T>,
+        T: Into<std::ffi::OsString> + Clone,
+    {
+        use clap::FromArgMatches;
+        let matches = CliArgs::command_for_distribution().get_matches_from(argv);
+        match CliArgs::from_arg_matches(&matches) {
+            Ok(cli_args) => cli_args,
+            Err(e) => e.exit(),
+        }
+    }
 }
 
 #[derive(Debug, Subcommand, Clone, Serialize, Deserialize)]
