@@ -218,6 +218,7 @@ pub fn default_keymap() -> Keymap {
                 ("space c", "ai-cancel"),
                 ("space q", "ai-leave"),
                 ("space i", "ai-insert"),
+                ("space l", "ai-linguist"),
             ]),
         )
         .with_layer(

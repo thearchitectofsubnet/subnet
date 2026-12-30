@@ -184,20 +184,6 @@ list end
 chapter end
 
 chapter start
-title start
-PLI phases and open questions
-title end
-list start
-- Q0 plan: this chapter plus condensed law in ARCHITECTURE.run; existing assets inventoried (runfile term declarations and mind-map index, console_text, the AI screen and ACP permission flow, dotfiles-manager profile shape, Live Configuration Engine registry from the expansion above) before any code.
-- Q1 shared service skeleton: PLI module in the one package with the feedback-mode contract (passive first), dictionary backend, Personal Linguistic Profile store, and registry/profile wiring; usable from the shell input and AI screen with zero interruption.
-- Q2 runfile validation: terminology registry from name: declarations, duplicate and conflicting definition detection, ambiguity reports as .run pages, notation-validity versus language-quality kept separate in output.
-- Q3 suggestions in situ: suggestive and educational modes in text fields, hosted screens (via host hooks beside ai_context) and the AI screen; every suggestion shows the explanation and the alternative, originals untouched.
-- Q4 learning loop: decision recording, vocabulary progression, spaced repetition exercises, per-user pattern reports; profile-driven recommendations.
-- Q5 multilingual and formal expansion: translation and Japanese development tracks, then programming languages, mathematical notation, formal logic, DSLs and diagrammatic representations under the same contracts - recorded as later phases, not scope creep into Q1.
-- Open questions, unresolved by design: dictionary and grammar-engine source selection (offline availability, licence, phone footprint) and NLP tooling choice; exact data model for the linguistic profile and what is stored versus derived; how editor surfaces (Emacs/Org/Denote) consume the service at their edges without Subnet owning them; model capacity and cost on-device versus opt-in remote backends; whether terminology validation belongs in the runfile parser itself or as a PLI pass over parsed pages (leaning: PLI pass, parser stays notation-only).
-list end
-chapter end
-chapter start
 Spatial Notation System (SNS): proposal and placement
 paragraph start
 Proposal (owner, 2026-12-27): introduce a unified Spatial Notation System across Subnet so every file and directory has a structured spatial identity and the filesystem, notation system, file manager, shell, server and website operate on one common structural model. Two interconnected mechanisms: hierarchical directory manifests and spatial coordinates. Guiding principle: one structural model, multiple interfaces, recursive organization, permanent identities, spatial addresses, multilingual representations — the ecosystem understands, navigates, visualizes and manipulates the same structured reality. This is a proposal to investigate and incorporate; no implementation begins without evaluating the existing architecture and establishing the specifications below. Existing capabilities and proposed capabilities stay separated; nothing is claimed to exist unless verified in source.

@@ -62,10 +62,17 @@ transaction (preview, permission, backup, rollback). PLI is local-first,
 works manually with AI off, and its backends are interchangeable - no
 single-provider dependency.
 
-Status: designed, not yet built. The plan runs Q0 (this design) through Q5
-(multilingual/formal expansion) in `running master plan.run`; the condensed
-law ("linguistic intelligence is shared and advisory") is in
-`ARCHITECTURE.run`.
+Status: built as `console linguist` (`src/linguistic.run`): five feedback
+modes (passive to analytical), a local core dictionary, grammar/confusion
+rules with explanations, a saved profile (learned words, seen counts,
+accept/reject decisions) driving the learning loop, a terminology report
+over the tree's `name:` declarations, and Japanese detection. In the AI
+panel, `space l` runs a language check on the prompt and `/fix <n>` /
+`/reject <n>` apply or record each suggestion — originals untouched. The
+orchestrator registers it as its `linguist` service member, and the live
+registry carries it as the `linguistic` component. The design above
+remains in `running master plan.run`; the condensed law ("linguistic
+intelligence is shared and advisory") is in `ARCHITECTURE.run`.
 
 ### The one TUI - one host, live reload by trigger
 

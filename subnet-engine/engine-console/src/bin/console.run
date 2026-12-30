@@ -1008,6 +1008,10 @@ fn main() -> std::process::ExitCode {
                 crate::live_config::cli_main::run_from(argv.iter().skip(1).map(|arg| arg.to_string_lossy().into_owned()));
                 return ExitCode::SUCCESS;
             }
+            "linguist" => {
+                crate::linguistic::cli_main::run_from(argv.iter().skip(1).map(|arg| arg.to_string_lossy().into_owned()));
+                return ExitCode::SUCCESS;
+            }
             "zellij-ai" | "ai-pane" => {
                 return match zellij_ai::run_from(argv) {
                     Ok(()) => ExitCode::SUCCESS,

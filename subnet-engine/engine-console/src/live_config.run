@@ -43,6 +43,7 @@ pub const REGISTRY: &[Component] = &[
     Component { name: "hosted-screens", class: CLASS_LIVE_RELOAD, store: "tui_core host checkpoints (F5 / console tui reload)" },
     Component { name: "editor-face", class: CLASS_SESSION, store: "helix-editor under external/ (PM rebuild)" },
     Component { name: "multiplexer-face", class: CLASS_SESSION, store: "terminal-multiplexer under external/ (PM rebuild)" },
+    Component { name: "linguistic", class: CLASS_LIVE_RELOAD, store: "state linguistic/profile.run (console linguist)" },
 ];
 
 fn theme_current() -> String {
@@ -75,6 +76,7 @@ pub fn current_value(name: &str) -> String {
         "hosted-screens" => "tui_core run_hosted loop".to_string(),
         "editor-face" => "console editor (space x)".to_string(),
         "multiplexer-face" => "console multiplexer (default launch)".to_string(),
+        "linguistic" => crate::linguistic::profile_summary(),
         _ => "unknown".to_string(),
     }
 }

@@ -43,6 +43,19 @@ pub fn run(argv: &[String]) -> Result<String> {
             .map(|tool| format!("{}  {}\n", tool.name, tool.description))
             .collect()),
         ["agent", rest @ ..] => agent_command(&mut *store::open(&state_root())?, rest),
+        ["linguist", tail @ ..] => {
+            let mut store = store::open(&state_root())?;
+            let _ = bus::register(
+                &mut *store,
+                &bus::Member {
+                    handle: String::from("linguist"),
+                    kind: String::from("service"),
+                    session: String::from("pli"),
+                },
+            );
+            crate::linguistic::cli_main::run_from(tail.iter().copied());
+            Ok(String::new())
+        }
         ["send", from, to, text @ ..] => {
             let mut store = store::open(&state_root())?;
             let key = bus::send(&mut *store, from, to, &text.join(" "))?;

@@ -1,0 +1,702 @@
+title start
+kind: default
+name: linguistic (subnet-engine/engine-console/src/linguistic.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/linguistic.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. PLI, the shared linguistic service (master plan Q1-Q5): feedback modes, a local dictionary (core vocabulary plus the learned profile store), grammar rules that only ever suggest, a terminology report derived from name: declarations, and the learning loop (decisions recorded, accepted words become known, due words by least-seen count). Original text is never rewritten here; applying a suggestion is a separate explicit step in the surface that shows it. Local-first: no network, no model required.
+paragraph end
+code start
+file: linguistic.rs
+//! One job: advise about language, locally, and remember what the
+//! user accepted so the same advice is not repeated forever.
+//!
+//! Modes (master plan): passive stays silent, suggestive lists,
+//! active/educational/analytical also report unknown words. The
+//! profile store is a .run page under the state home
+//! (`linguistic/profile.run`) written atomically; decisions are
+//! recorded there too, so learning survives restarts.
+
+use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::path::{Path, PathBuf};
+
+/// How loudly PLI speaks on a surface.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mode {
+    Passive,
+    Suggestive,
+    Active,
+    Educational,
+    Analytical,
+}
+
+impl Mode {
+    pub fn parse(text: &str) -> Mode {
+        match text.trim().to_ascii_lowercase().as_str() {
+            "passive" => Mode::Passive,
+            "active" => Mode::Active,
+            "educational" => Mode::Educational,
+            "analytical" => Mode::Analytical,
+            _ => Mode::Suggestive,
+        }
+    }
+
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Mode::Passive => "passive",
+            Mode::Suggestive => "suggestive",
+            Mode::Active => "active",
+            Mode::Educational => "educational",
+            Mode::Analytical => "analytical",
+        }
+    }
+
+    fn reports_unknown(&self) -> bool {
+        !matches!(self, Mode::Passive | Mode::Suggestive)
+    }
+}
+
+/// One offered change, with the reason beside it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Suggestion {
+    pub kind: String,
+    pub find: String,
+    pub replacement: String,
+    pub explanation: String,
+}
+
+/// The result of one analysis. Suggestions never mutate the input.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Analysis {
+    pub mode: Mode,
+    pub language: String,
+    pub suggestions: Vec<Suggestion>,
+    pub unknown: Vec<String>,
+}
+
+/// Small built-in core vocabulary, picked for offline use on a
+/// phone: everyday words a writer actually uses. The learned
+/// profile extends it; unknown-word reporting stays advisory.
+pub const CORE_WORDS: &[&str] = &[
+    "a", "about", "above", "after", "again", "against", "all", "also", "an", "and", "another",
+    "any", "are", "as", "at", "back", "be", "because", "been", "before", "begin", "below",
+    "between", "book", "both", "but", "by", "call", "can", "change", "come", "could", "day",
+    "develop", "do", "does", "done", "down", "each", "early", "easy", "else", "even", "every",
+    "example", "few", "find", "first", "for", "from", "give", "go", "good", "got", "group",
+    "hand", "has", "have", "he", "help", "her", "here", "high", "him", "his", "how", "house",
+    "however", "i", "in", "into", "is", "it", "its", "just", "keep", "kind", "know", "large",
+    "last", "later", "learn", "left", "let", "life", "like", "line", "list", "little", "long",
+    "look", "make", "man", "many", "may", "me", "mean", "might", "more", "most", "much",
+    "must", "name", "never", "new", "next", "night", "no", "not", "now", "number", "of", "off",
+    "often", "on", "one", "only", "open", "or", "other", "our", "out", "over", "own", "page",
+    "part", "people", "place", "point", "put", "read", "real", "really", "right", "run",
+    "same", "say", "see", "seem", "set", "she", "should", "show", "side", "small", "so",
+    "some", "something", "state", "still", "such", "system", "take", "tell", "than", "that",
+    "the", "their", "them", "then", "there", "these", "they", "thing", "think", "this",
+    "those", "though", "through", "time", "to", "together", "too", "top", "try", "turn",
+    "two", "under", "until", "up", "upon", "us", "use", "used", "using", "very", "want",
+    "way", "we", "well", "went", "were", "what", "when", "where", "which", "while", "white",
+    "who", "why", "will", "with", "word", "work", "world", "would", "write", "year", "you",
+    "young", "your",
+];
+
+/// Word tokens as (byte start, byte end) into the text.
+fn tokens(text: &str) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut start: Option<usize> = None;
+    for (i, ch) in text.char_indices() {
+        let word = ch.is_alphanumeric() || ch == '\'';
+        match (word, start) {
+            (true, None) => start = Some(i),
+            (false, Some(s)) => {
+                out.push((s, i));
+                start = None;
+            }
+            _ => {}
+        }
+    }
+    if let Some(s) = start {
+        out.push((s, text.len()));
+    }
+    out
+}
+
+fn capitalize_first(word: &str) -> String {
+    let mut chars = word.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+        None => String::new(),
+    }
+}
+
+/// Whole-word confusions with one clear correction.
+fn confusion(word: &str) -> Option<(&'static str, &'static str)> {
+    Some(match word {
+        "cant" => ("can't", "missing apostrophe"),
+        "dont" => ("don't", "missing apostrophe"),
+        "wont" => ("won't", "missing apostrophe"),
+        "isnt" => ("isn't", "missing apostrophe"),
+        "didnt" => ("didn't", "missing apostrophe"),
+        "doesnt" => ("doesn't", "missing apostrophe"),
+        "havent" => ("haven't", "missing apostrophe"),
+        "couldnt" => ("couldn't", "missing apostrophe"),
+        "shouldnt" => ("shouldn't", "missing apostrophe"),
+        "alot" => ("a lot", "two words, not one"),
+        "im" => ("I'm", "contraction of I am"),
+        _ => return None,
+    })
+}
+
+/// Phrase confusions across two adjacent tokens.
+fn phrase_confusion(a: &str, b: &str) -> Option<(&'static str, &'static str)> {
+    Some(match (a, b) {
+        ("should", "of") => ("should have", "'should of' is 'should have'"),
+        ("could", "of") => ("could have", "'could of' is 'could have'"),
+        ("would", "of") => ("would have", "'would of' is 'would have'"),
+        ("their", "is") => ("there is", "'their' points at people, 'there' at place"),
+        ("to", "much") => ("too much", "'too' means excess, 'to' only points"),
+        _ => return None,
+    })
+}
+
+fn is_japanese(text: &str) -> bool {
+    text.chars().any(|ch| ('\u{3040}'..='\u{30ff}').contains(&ch))
+}
+
+/// Analyze `text` at `mode` against the known-word set (core plus
+/// learned plus caller terms). Passive mode collects nothing.
+pub fn analyze(text: &str, mode: Mode, known: &HashSet<String>) -> Analysis {
+    let language = if is_japanese(text) { "ja" } else { "en" }.to_string();
+    let mut analysis = Analysis { mode, language, suggestions: Vec::new(), unknown: Vec::new() };
+    if mode == Mode::Passive || analysis.language == "ja" {
+        return analysis;
+    }
+    let toks = tokens(text);
+    let mut push = |kind: &str, find: String, replacement: String, explanation: &str, out: &mut Vec<Suggestion>| {
+        let candidate = Suggestion {
+            kind: kind.to_string(),
+            find,
+            replacement,
+            explanation: explanation.to_string(),
+        };
+        if !out.contains(&candidate) {
+            out.push(candidate);
+        }
+    };
+    // Repeated words and confusions, token by token.
+    for i in 0..toks.len() {
+        let (s, e) = toks[i];
+        let word = &text[s..e];
+        let lower = word.to_ascii_lowercase();
+        if i + 1 < toks.len() {
+            let (s2, e2) = toks[i + 1];
+            let next = &text[s2..e2];
+            let between = &text[e..s2];
+            if lower == next.to_ascii_lowercase() && lower.chars().count() > 2 && between == " " {
+                push("grammar", text[s..e2].to_string(), word.to_string(), "repeated word", &mut analysis.suggestions);
+            }
+            if between == " " {
+                if let Some((fixed, why)) = phrase_confusion(&lower, &next.to_ascii_lowercase()) {
+                    let capital = word.chars().next().is_some_and(|c| c.is_uppercase());
+                    let replacement = if capital { capitalize_first(fixed) } else { fixed.to_string() };
+                    push("grammar", text[s..e2].to_string(), replacement, why, &mut analysis.suggestions);
+                }
+            }
+        }
+        if let Some((fixed, why)) = confusion(&lower) {
+            let capital = word.chars().next().is_some_and(|c| c.is_uppercase());
+            let replacement = if capital { capitalize_first(fixed) } else { fixed.to_string() };
+            push("spelling", word.to_string(), replacement, why, &mut analysis.suggestions);
+        }
+        // Sentence start should be capitalized.
+        let sentence_start = i == 0 || text[..s].trim_end().ends_with(['.', '!', '?']);
+        if sentence_start {
+            if let Some(first) = word.chars().next() {
+                if first.is_ascii_lowercase() {
+                    push(
+                        "grammar",
+                        word.to_string(),
+                        capitalize_first(word),
+                        "capitalize the start of a sentence",
+                        &mut analysis.suggestions,
+                    );
+                }
+            }
+        }
+    }
+    // Spaces: doubled, and space before punctuation.
+    for (at, _) in text.match_indices("  ") {
+        push("spaces", "  ".to_string(), " ".to_string(), "double space", &mut analysis.suggestions);
+        let _ = at;
+        break;
+    }
+    for mark in [",", ".", "!", "?", ";", ":"] {
+        let spaced = format!(" {mark}");
+        if text.contains(&spaced) {
+            push("spaces", spaced.clone(), mark.to_string(), "no space before punctuation", &mut analysis.suggestions);
+        }
+    }
+    if mode.reports_unknown() {
+        let mut unknown: BTreeSet<String> = BTreeSet::new();
+        for (s, e) in &toks {
+            let word = &text[*s..*e];
+            let lower = word.to_ascii_lowercase();
+            if lower.chars().count() >= 4
+                && word.chars().all(|c| c.is_alphabetic())
+                && !known.contains(&lower)
+                && !core_words().contains(lower.as_str())
+            {
+                // Capitalized words mid-text are likely names; skip them.
+                let first = word.chars().next().unwrap();
+                let sentence_start = *s == 0 || text[..*s].trim_end().ends_with(['.', '!', '?']);
+                if first.is_uppercase() && !sentence_start {
+                    continue;
+                }
+                unknown.insert(lower);
+            }
+        }
+        analysis.unknown = unknown.into_iter().collect();
+    }
+    analysis
+}
+
+/// The core vocabulary as a set, for callers merging dictionaries.
+pub fn core_words() -> HashSet<String> {
+    CORE_WORDS.iter().map(|w| w.to_string()).collect()
+}
+
+/// Apply one suggestion: replace its first occurrence only.
+pub fn apply_suggestion(text: &str, suggestion: &Suggestion) -> String {
+    match text.find(&suggestion.find) {
+        Some(at) => {
+            let mut out = String::with_capacity(text.len());
+            out.push_str(&text[..at]);
+            out.push_str(&suggestion.replacement);
+            out.push_str(&text[at + suggestion.find.len()..]);
+            out
+        }
+        None => text.to_string(),
+    }
+}
+
+/// The PLI profile: known words, seen counts, recorded decisions.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Profile {
+    pub known: BTreeSet<String>,
+    pub seen: BTreeMap<String, u64>,
+    pub decisions: Vec<(String, bool)>,
+}
+
+impl Profile {
+    /// Load the profile page at `path`; a missing file is empty.
+    pub fn load(path: &Path) -> Profile {
+        let mut profile = Profile::default();
+        let Ok(text) = std::fs::read_to_string(path) else {
+            return profile;
+        };
+        for line in text.lines() {
+            let line = line.trim();
+            if let Some(word) = line.strip_prefix("known: ") {
+                profile.known.insert(word.trim().to_ascii_lowercase());
+            } else if let Some(rest) = line.strip_prefix("seen: ") {
+                let mut parts = rest.split_whitespace();
+                if let (Some(word), Some(count)) = (parts.next(), parts.next()) {
+                    if let Ok(count) = count.parse::<u64>() {
+                        profile.seen.insert(word.to_ascii_lowercase(), count);
+                    }
+                }
+            } else if let Some(rest) = line.strip_prefix("decision: ") {
+                let mut parts = rest.split_whitespace();
+                if let Some(word) = parts.next() {
+                    let accepted = parts.next() == Some("accepted");
+                    profile.decisions.push((word.to_ascii_lowercase(), accepted));
+                }
+            }
+        }
+        profile
+    }
+
+    /// The default profile at the state home.
+    pub fn load_default() -> Profile {
+        Profile::load(&profile_path())
+    }
+
+    /// Save atomically as a .run page.
+    pub fn save(&self, path: &Path) -> std::io::Result<()> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        crate::console_config_file::write_atomic(path, self.render().as_bytes())
+    }
+
+    pub fn save_default(&self) -> std::io::Result<()> {
+        self.save(&profile_path())
+    }
+
+    /// The store as a .run page.
+    pub fn render(&self) -> String {
+        let mut out = String::from(
+            "title start\nkind: default\nname: linguistic profile\ntitle end\nlist start\n",
+        );
+        for word in &self.known {
+            out.push_str(&format!("known: {word}\n"));
+        }
+        for (word, count) in &self.seen {
+            out.push_str(&format!("seen: {word} {count}\n"));
+        }
+        for (word, accepted) in &self.decisions {
+            out.push_str(&format!("decision: {word} {}\n", if *accepted { "accepted" } else { "rejected" }));
+        }
+        out.push_str("list end\n");
+        out
+    }
+
+    /// Record one user decision: accepted words become known.
+    pub fn record_decision(&mut self, word: &str, accepted: bool) {
+        let word = word.trim().to_ascii_lowercase();
+        if word.is_empty() {
+            return;
+        }
+        self.decisions.push((word.clone(), accepted));
+        *self.seen.entry(word.clone()).or_insert(0) += 1;
+        if accepted {
+            self.known.insert(word);
+        }
+    }
+
+    /// Learn a word outright.
+    pub fn learn(&mut self, word: &str) {
+        let word = word.trim().to_ascii_lowercase();
+        if !word.is_empty() {
+            self.known.insert(word);
+        }
+    }
+
+    /// Known words least seen first: the spaced-repetition queue.
+    pub fn due_words(&self, limit: usize) -> Vec<String> {
+        let mut words: Vec<&String> = self.known.iter().collect();
+        words.sort_by_key(|word| self.seen.get(*word).copied().unwrap_or(0));
+        words.truncate(limit);
+        words.into_iter().cloned().collect()
+    }
+
+    /// Every word the analyzer should treat as known.
+    pub fn known_words(&self) -> HashSet<String> {
+        let mut set = core_words();
+        set.extend(self.known.iter().cloned());
+        set
+    }
+}
+
+/// Where the profile lives: state home, linguistic/profile.run.
+pub fn profile_path() -> PathBuf {
+    crate::console_dirs::state_home().join("linguistic").join("profile.run")
+}
+
+/// One-line summary for the live-config registry.
+pub fn profile_summary() -> String {
+    let profile = Profile::load_default();
+    format!("{} learned words, {} decisions", profile.known.len(), profile.decisions.len())
+}
+
+fn edit_distance(a: &str, b: &str) -> usize {
+    let a: Vec<char> = a.chars().collect();
+    let b: Vec<char> = b.chars().collect();
+    let mut row: Vec<usize> = (0..=b.len()).collect();
+    for i in 1..=a.len() {
+        let mut prev = row[0];
+        row[0] = i;
+        for j in 1..=b.len() {
+            let next = row[j];
+            row[j] = std::cmp::min(
+                std::cmp::min(row[j] + 1, row[j - 1] + 1),
+                prev + usize::from(a[i - 1] != b[j - 1]),
+            );
+            prev = next;
+        }
+    }
+    row[b.len()]
+}
+
+/// Terminology report as a .run page: every `name:` declaration
+/// under `root`, duplicates with differing definitions, and
+/// near-duplicate names. Notation validity stays the parser's job;
+/// this is language quality over the same declarations.
+pub fn terminology_report(root: &Path) -> String {
+    fn collect(dir: &Path, out: &mut Vec<PathBuf>) {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let name = entry.file_name().to_string_lossy().to_string();
+            if path.is_dir() {
+                if !matches!(name.as_str(), ".git" | "target" | ".runfile") {
+                    collect(&path, out);
+                }
+            } else if name.ends_with(".run") {
+                out.push(path);
+            }
+        }
+    }
+    let mut files = Vec::new();
+    collect(root, &mut files);
+    files.sort();
+    let mut terms: BTreeMap<String, Vec<(String, String)>> = BTreeMap::new();
+    for path in &files {
+        let Ok(bytes) = std::fs::read(path) else {
+            continue;
+        };
+        let text = String::from_utf8_lossy(&bytes[..bytes.len().min(8192)]).to_string();
+        let mut name: Option<String> = None;
+        let mut definition = String::new();
+        let mut lines = text.lines();
+        for _ in 0..15 {
+            match lines.next() {
+                Some(line) if line.trim().starts_with("name:") => {
+                    name = Some(line.trim().trim_start_matches("name:").trim().to_string());
+                    break;
+                }
+                _ => continue,
+            }
+        }
+        let mut in_paragraph = false;
+        for line in text.lines() {
+            if line.trim() == "paragraph start" {
+                in_paragraph = true;
+                continue;
+            }
+            if line.trim() == "paragraph end" {
+                if in_paragraph && !definition.is_empty() {
+                    break;
+                }
+                in_paragraph = false;
+                continue;
+            }
+            if in_paragraph {
+                if !definition.is_empty() {
+                    definition.push(' ');
+                }
+                definition.push_str(line.trim());
+            }
+        }
+        if let Some(name) = name {
+            if !name.is_empty() {
+                let definition: String = definition.chars().take(160).collect();
+                terms.entry(name).or_default().push((path.display().to_string(), definition));
+            }
+        }
+    }
+    let total: usize = terms.values().map(Vec::len).sum();
+    let mut out = format!(
+        "title start\nkind: default\nname: terminology report\ntitle end\nparagraph start\n{} name declarations in {} files under {}. Duplicates and near-duplicates below; notation validity is checked separately by the parser.\nparagraph end\nlist start\n",
+        total,
+        files.len(),
+        root.display()
+    );
+    let mut problems = 0usize;
+    for (name, places) in &terms {
+        let differing = places.iter().map(|(_, d)| d.as_str()).collect::<HashSet<_>>().len() > 1;
+        if places.len() > 1 {
+            problems += 1;
+            let files: Vec<String> = places.iter().map(|(f, _)| f.clone()).collect();
+            out.push_str(&format!(
+                "duplicate: {name} defined {} times{}: {}\n",
+                places.len(),
+                if differing { " with differing definitions" } else { " with the same definition" },
+                files.join(", ")
+            ));
+        }
+    }
+    let names: Vec<&String> = terms.keys().collect();
+    for i in 0..names.len() {
+        for j in (i + 1)..names.len() {
+            let (a, b) = (names[i].to_ascii_lowercase(), names[j].to_ascii_lowercase());
+            if a == b || (a.chars().count() >= 6 && edit_distance(&a, &b) <= 1) {
+                problems += 1;
+                out.push_str(&format!("near-duplicate: {} / {}\n", names[i], names[j]));
+            }
+        }
+    }
+    if problems == 0 {
+        out.push_str("none found\n");
+    }
+    out.push_str("list end\n");
+    out
+}
+
+/// The `linguist` subcommand: check, learn, accept, reject, due, terms.
+pub mod cli_main {
+    use super::{analyze, apply_suggestion, profile_path, terminology_report, Mode, Profile};
+    use std::path::PathBuf;
+
+    pub fn run_from<I, S>(argv: I)
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        let args: Vec<String> = argv.into_iter().map(Into::into).collect();
+        let command = args.first().map(String::as_str).unwrap_or("check");
+        match command {
+            "learn" => {
+                let Some(word) = args.get(1) else {
+                    eprintln!("linguist learn <word>");
+                    return;
+                };
+                let mut profile = Profile::load(&profile_path());
+                profile.learn(word);
+                match profile.save_default() {
+                    Ok(()) => println!("learned {word}"),
+                    Err(error) => eprintln!("linguist learn: {error}"),
+                }
+            }
+            "accept" | "reject" => {
+                let Some(word) = args.get(1) else {
+                    eprintln!("linguist {command} <word>");
+                    return;
+                };
+                let mut profile = Profile::load(&profile_path());
+                profile.record_decision(word, command == "accept");
+                match profile.save_default() {
+                    Ok(()) => println!("{} {word}", if command == "accept" { "accepted" } else { "rejected" }),
+                    Err(error) => eprintln!("linguist {command}: {error}"),
+                }
+            }
+            "due" => {
+                let limit = args.get(1).and_then(|n| n.parse::<usize>().ok()).unwrap_or(10);
+                let profile = Profile::load(&profile_path());
+                for word in profile.due_words(limit) {
+                    println!("{word}");
+                }
+            }
+            "terms" => {
+                let root = args.get(1).map(PathBuf::from).unwrap_or_else(|| std::env::current_dir().unwrap_or_default());
+                print!("{}", terminology_report(&root));
+            }
+            _ => {
+                let mut mode = Mode::Suggestive;
+                let mut words: Vec<String> = Vec::new();
+                let mut rest = args.iter().skip(1).peekable();
+                while let Some(arg) = rest.next() {
+                    if arg == "--mode" {
+                        if let Some(value) = rest.next() {
+                            mode = Mode::parse(value);
+                        }
+                    } else {
+                        words.push(arg.clone());
+                    }
+                }
+                let text = words.join(" ");
+                if text.trim().is_empty() {
+                    eprintln!("usage: linguist check [--mode passive|suggestive|active|educational|analytical] <text...>");
+                    return;
+                }
+                let profile = Profile::load(&profile_path());
+                let analysis = analyze(&text, mode, &profile.known_words());
+                if analysis.language == "ja" {
+                    println!("ok (Japanese text: English rules skipped)");
+                    return;
+                }
+                if analysis.suggestions.is_empty() && analysis.unknown.is_empty() {
+                    println!("ok");
+                    return;
+                }
+                for (i, suggestion) in analysis.suggestions.iter().enumerate() {
+                    println!(
+                        "{}. [{}] {:?} -> {:?} ({})",
+                        i + 1,
+                        suggestion.kind,
+                        suggestion.find,
+                        suggestion.replacement,
+                        suggestion.explanation
+                    );
+                }
+                if !analysis.unknown.is_empty() {
+                    println!("unknown words: {}", analysis.unknown.join(", "));
+                }
+                let _ = apply_suggestion;
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashSet;
+
+    fn known(extra: &[&str]) -> HashSet<String> {
+        let mut set = core_words();
+        for word in extra {
+            set.insert(word.to_string());
+        }
+        set
+    }
+
+    #[test]
+    fn repeated_word_and_confusions_are_found() {
+        let analysis = analyze("i should of dont go to the the store alot", Mode::Suggestive, &known(&[]));
+        let flat: Vec<String> = analysis.suggestions.iter().map(|s| format!("{}->{}", s.find, s.replacement)).collect();
+        assert!(flat.iter().any(|s| s == "should of->should have"), "{flat:?}");
+        assert!(flat.iter().any(|s| s == "dont->don't"), "{flat:?}");
+        assert!(flat.iter().any(|s| s == "the the->the"), "{flat:?}");
+        assert!(flat.iter().any(|s| s == "alot->a lot"), "{flat:?}");
+        assert!(flat.iter().any(|s| s == "i->I"), "{flat:?}");
+    }
+
+    #[test]
+    fn apply_replaces_first_occurrence_only() {
+        let analysis = analyze("dont dont", Mode::Suggestive, &known(&[]));
+        let first = &analysis.suggestions[0];
+        assert_eq!(apply_suggestion("dont dont", first), "don't dont");
+    }
+
+    #[test]
+    fn unknown_words_respect_known_and_mode() {
+        let text = "the zqxwv runs";
+        let passive = analyze(text, Mode::Passive, &known(&[]));
+        assert!(passive.suggestions.is_empty() && passive.unknown.is_empty());
+        let active = analyze(text, Mode::Analytical, &known(&["zqxwv"]));
+        assert!(!active.unknown.iter().any(|w| w == "zqxwv"));
+        let blind = analyze(text, Mode::Analytical, &known(&[]));
+        assert!(blind.unknown.iter().any(|w| w == "zqxwv"), "{blind:?}");
+    }
+
+    #[test]
+    fn japanese_text_skips_english_rules() {
+        let analysis = analyze("これはテストです", Mode::Analytical, &known(&[]));
+        assert_eq!(analysis.language, "ja");
+        assert!(analysis.suggestions.is_empty());
+    }
+
+    #[test]
+    fn profile_round_trip_and_due_order() {
+        let dir = std::env::temp_dir().join(format!("pli-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("profile.run");
+        let mut profile = Profile::default();
+        profile.learn("zqxwv");
+        profile.record_decision("florp", true);
+        profile.record_decision("florp", true);
+        profile.learn("aaforgot");
+        profile.save(&path).unwrap();
+        let loaded = Profile::load(&path);
+        assert!(loaded.known.contains("zqxwv"));
+        assert_eq!(loaded.decisions.len(), 2);
+        let due = loaded.due_words(2);
+        assert_eq!(due.first().map(String::as_str), Some("aaforgot"));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn terminology_report_finds_duplicates() {
+        let dir = std::env::temp_dir().join(format!("pli-terms-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let page = "title start\nkind: default\nname: widget\ntitle end\nparagraph start\nA widget does things.\nparagraph end\n";
+        std::fs::write(dir.join("a.run"), page).unwrap();
+        std::fs::write(dir.join("b.run"), page).unwrap();
+        let report = terminology_report(&dir);
+        assert!(report.contains("duplicate: widget defined 2 times"), "{report}");
+        std::fs::remove_dir_all(&dir).ok();
+    }
+}
+code end

@@ -203,6 +203,10 @@ pub struct AiState {
     pub notice: String,
     /// One-line live context of the host screen this panel overlays (ai_context), empty in the shell panel.
     pub context: String,
+    /// The last language check's suggestions, numbered from 1 for `/fix <n>`.
+    pub linguist: Vec<crate::linguistic::Suggestion>,
+    /// The prompt text the last language check ran on.
+    pub linguist_text: String,
 }
 
 /// The session list box: the server's conversations, running first.
@@ -295,6 +299,8 @@ impl AiState {
             local: String::new(),
             notice: String::new(),
             context: String::new(),
+            linguist: Vec::new(),
+            linguist_text: String::new(),
         }
     }
 
@@ -619,6 +625,38 @@ impl AiState {
     pub fn send(&mut self) {
         if self.permission_open() {
             self.notice = String::from("answer the permission first");
+            return;
+        }
+        // Language loop: /fix <n> applies suggestion n to the checked text,
+        // /reject <n> keeps the original; both record the decision in the
+        // linguistic profile. The user's own typing is the confirmation.
+        let trimmed = self.prompt.trim().to_string();
+        let fix = trimmed.strip_prefix("/fix ").map(|rest| (true, rest.to_string()));
+        let reject = trimmed.strip_prefix("/reject ").map(|rest| (false, rest.to_string()));
+        if let Some((accepted, rest)) = fix.or(reject) {
+            let number = rest.split_whitespace().next().and_then(|word| word.parse::<usize>().ok());
+            match number {
+                Some(n) if n >= 1 && n <= self.linguist.len() => {
+                    let original = self.linguist_text.clone();
+                    let word = self.linguist[n - 1].find.split_whitespace().next().unwrap_or("").to_string();
+                    if accepted {
+                        self.prompt = crate::linguistic::apply_suggestion(&original, &self.linguist[n - 1]);
+                    } else {
+                        self.prompt = original;
+                    }
+                    let mut profile = crate::linguistic::Profile::load_default();
+                    profile.record_decision(&word, accepted);
+                    let _ = profile.save_default();
+                    self.linguist.clear();
+                    self.notice = if accepted {
+                        format!("applied suggestion {n}: {word}")
+                    } else {
+                        format!("rejected suggestion {n}: {word}")
+                    };
+                }
+                Some(n) => self.notice = format!("no suggestion {n}"),
+                None => self.notice = String::from("usage: /fix <number> or /reject <number>"),
+            }
             return;
         }
         let text = self.prompt.trim().to_string();
@@ -994,6 +1032,29 @@ Please answer using .run notation blocks when the answer has structure: wrap tit
             }
             "ai-menu" => self.pending = vec![String::from("space")],
             "ai-leave" => self.leave = true,
+            "ai-linguist" => {
+                if self.prompt.trim().is_empty() {
+                    self.notice = String::from("nothing to check");
+                } else {
+                    self.linguist_text = self.prompt.clone();
+                    let profile = crate::linguistic::Profile::load_default();
+                    let known = profile.known_words();
+                    let analysis = crate::linguistic::analyze(&self.linguist_text, crate::linguistic::Mode::Suggestive, &known);
+                    self.linguist = analysis.suggestions.clone();
+                    let mut rows = vec![format!("language check ({} suggestion(s))", self.linguist.len())];
+                    for (i, s) in self.linguist.iter().enumerate() {
+                        rows.push(format!("{}. {:?} -> {:?} ({}) [{}]", i + 1, s.find, s.replacement, s.explanation, s.kind));
+                    }
+                    if !analysis.unknown.is_empty() {
+                        rows.push(format!("unknown words: {}", analysis.unknown.join(", ")));
+                    }
+                    if self.linguist.is_empty() && analysis.unknown.is_empty() {
+                        rows.push(String::from("ok"));
+                    }
+                    self.entries.push(Entry::Answer { rows, done: true });
+                    self.follow = true;
+                }
+            }
             "ai-save" => {
                 self.notice.clear();
                 if self.save_transcript().is_none() && self.notice.is_empty() {
@@ -1647,6 +1708,7 @@ fn command_label(command: &str) -> String {
         "ai-refresh" => "refresh sessions",
         "ai-pick-sessions" => "session picker",
         "ai-save" => "save transcript",
+        "ai-linguist" => "check language",
         "ai-insert" => "insert mode",
         "ai-visual" => "visual mode",
         "ai-menu" => "menu",
