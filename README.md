@@ -54,6 +54,13 @@ always on, and everything else is built around them:
   check, learn, accept, reject, due, terms). It works fully offline —
   local rules and your learned words, no AI needed.
 
+The editor is part of it too: in the AI panel, `space x` or `/edit <path>`
+opens the file in the Helix boxes editor (the host suspends, Helix draws
+with its boxes UI and your theme, the host resumes after; edits land on
+disk and the next book save writes a new page). From the shell, `space x`
+opens the same editor standalone (`console editor`); the face lives in
+`tui_core/editor_face`.
+
 ## The two load-bearing layers: PLI and the one TUI
 
 Two things carry more weight in this system than any single tool below, so they

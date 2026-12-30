@@ -17,6 +17,7 @@ file: tui_core.rs
 pub mod geometry;
 pub mod text;
 pub mod ai_panel;
+pub mod editor_face;
 pub mod host;
 pub mod keymap;
 pub mod theme;

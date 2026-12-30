@@ -1,0 +1,26 @@
+title start
+kind: default
+name: editor_face (subnet-engine/engine-console/src/tui_core/editor_face.rs)
+title end
+paragraph start
+subnet-engine/engine-console/src/tui_core/editor_face.rs lives here as .run only (owner law: no .run-plus-native pairs). The editor face of the one TUI: Helix runs as an in-process library of this binary (helix_term::run_from, the same entry `console editor` uses), and the host owns the lifecycle around it — host_suspend releases the terminal, Helix draws with its own boxes UI and the owner theme, and the host re-inits and clears on return. The AI panel reaches it through /edit or space-x; edits land on disk, and the next book save writes a new page (never clobbers). Driving live editor buffers from AI would replace Helix's terminal loop with host callbacks — that fold is future work; file-level open/edit/reload is the buffer API today.
+paragraph end
+code start
+file: editor_face.rs
+//! One job: hand the terminal to the Helix editor and take it back.
+//!
+//! Helix is an in-process library of this one binary, entered through
+//! the same `helix_term::run_from` the `console editor` subcommand
+//! uses. This face owns only the boundary: suspend the host terminal,
+//! run the editor on `path`, resume. Theme and boxes UI are Helix's
+//! own (owner style engine + the ported boxes decoration).
+
+use std::path::Path;
+
+/// Open `path` in the Helix boxes editor, suspended host underneath.
+pub fn open_editor(path: &Path) {
+    crate::tui_core::host::host_suspend(|| {
+        let _ = helix_term::run_from(vec![path.display().to_string()]);
+    });
+}
+code end

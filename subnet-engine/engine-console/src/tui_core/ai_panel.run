@@ -207,6 +207,8 @@ pub struct AiState {
     pub linguist: Vec<crate::linguistic::Suggestion>,
     /// The prompt text the last language check ran on.
     pub linguist_text: String,
+    pub edit_request: Option<PathBuf>,
+    pub last_saved: Option<PathBuf>,
     /// Suggestions from the automatic check that ran on the last completed answer.
     pub answer_linguist: Vec<crate::linguistic::Suggestion>,
     /// The last completed answer's text the check ran on.
@@ -307,6 +309,8 @@ impl AiState {
             context: String::new(),
             linguist: Vec::new(),
             linguist_text: String::new(),
+            edit_request: None,
+            last_saved: None,
             answer_linguist: Vec::new(),
             answer_text: String::new(),
             answer_entry: None,
@@ -660,6 +664,23 @@ impl AiState {
         // /reject <n> keeps the original; both record the decision in the
         // linguistic profile. The user's own typing is the confirmation.
         let trimmed = self.prompt.trim().to_string();
+        // Editor loop: /edit opens a file in the Helix boxes editor
+        // (the host suspends the terminal, the panel resumes after).
+        // The user's own typing is the confirmation; with no path it
+        // opens the last saved book page.
+        let edit_rest = trimmed.strip_prefix("/edit").filter(|rest| rest.is_empty() || rest.starts_with(' '));
+        if let Some(rest) = edit_rest {
+            let target = if rest.trim().is_empty() { self.last_saved.clone() } else { Some(PathBuf::from(rest.trim())) };
+            match target {
+                Some(path) => {
+                    self.notice = format!("opening {} in editor", path.display());
+                    self.edit_request = Some(path);
+                    self.prompt.clear();
+                }
+                None => self.notice = String::from("usage: /edit <path> (or save a book first)"),
+            }
+            return;
+        }
         let fixa = trimmed.strip_prefix("/fixa ").map(|rest| (true, rest.to_string()));
         let rejecta = trimmed.strip_prefix("/rejecta ").map(|rest| (false, rest.to_string()));
         if let Some((accepted, rest)) = fixa.or(rejecta) {
@@ -967,6 +988,7 @@ Please answer using .run notation blocks when the answer has structure: wrap tit
         match save_run_document(&text) {
             Ok(path) => {
                 self.notice = format!("saved {}", path.display());
+                self.last_saved = Some(path.clone());
                 Some(path)
             }
             Err(error) => {
@@ -1134,6 +1156,21 @@ Please answer using .run notation blocks when the answer has structure: wrap tit
                     }
                     self.entries.push(Entry::Answer { rows, done: true });
                     self.follow = true;
+                }
+            }
+            "ai-edit" => {
+                let typed = self.prompt.trim().to_string();
+                let target = if !typed.is_empty() && !typed.starts_with('/') {
+                    Some(PathBuf::from(typed))
+                } else {
+                    self.last_saved.clone()
+                };
+                match target {
+                    Some(path) => {
+                        self.notice = format!("opening {} in editor", path.display());
+                        self.edit_request = Some(path);
+                    }
+                    None => self.notice = String::from("nothing to edit: type /edit <path> or save a book first"),
                 }
             }
             "ai-save" => {
@@ -1788,6 +1825,7 @@ fn command_label(command: &str) -> String {
         "ai-model-cycle" => "next model",
         "ai-refresh" => "refresh sessions",
         "ai-pick-sessions" => "session picker",
+        "ai-edit" => "open in editor",
         "ai-save" => "save transcript",
         "ai-linguist" => "check language",
         "ai-insert" => "insert mode",
@@ -3009,6 +3047,14 @@ impl AiState {
     }
 
     /// True when the user asked to leave AI mode (alt-q / ai-leave).
+    pub fn take_edit_request(&mut self) -> Option<PathBuf> {
+        self.edit_request.take()
+    }
+
+    pub fn note_edited(&mut self, path: &Path) {
+        self.notice = format!("edited {} on disk; next save writes a new book page", path.display());
+    }
+
     pub fn wants_leave(&self) -> bool {
         self.leave
     }

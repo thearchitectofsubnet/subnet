@@ -417,6 +417,13 @@ where
                                     }
                                     close = panel.wants_leave();
                                 }
+                                if let Some(mut panel) = ai_panel.take() {
+                                    if let Some(path) = panel.take_edit_request() {
+                                        crate::tui_core::editor_face::open_editor(&path);
+                                        panel.note_edited(&path);
+                                    }
+                                    ai_panel = Some(panel);
+                                }
                                 if close {
                                     ai_panel = None;
                                 }
@@ -675,6 +682,13 @@ where
                                     panel.key(&key);
                                 }
                                 close = panel.wants_leave();
+                            }
+                            if let Some(mut panel) = ai_panel.take() {
+                                if let Some(path) = panel.take_edit_request() {
+                                    crate::tui_core::editor_face::open_editor(&path);
+                                    panel.note_edited(&path);
+                                }
+                                ai_panel = Some(panel);
                             }
                             if close {
                                 ai_panel = None;
