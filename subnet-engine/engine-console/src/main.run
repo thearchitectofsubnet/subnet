@@ -773,25 +773,9 @@ fn main() -> std::process::ExitCode {
                 crate::console_screen::cli_main::run(argv);
                 return ExitCode::SUCCESS;
             }
-            "screen" => {
-                let home = std::env::var("HOME").unwrap_or_default();
-                let bin = Some(std::path::PathBuf::from(format!(
-                    "{home}/.local/share/pm/prefix/screen/current/bin/screen"
-                )));
-                let bin = match bin {
-                    Some(b) if b.is_file() => b,
-                    _ => {
-                        eprintln!("screen: bin/screen not found");
-                        return ExitCode::FAILURE;
-                    }
-                };
-                return match std::process::Command::new(bin)
-                    .args(argv.iter().skip(1))
-                    .status()
-                {
-                    Ok(s) if s.success() => ExitCode::SUCCESS,
-                    _ => ExitCode::FAILURE,
-                };
+            "screen" | "zellij" | "multiplexer" => {
+                zellij::run_from(argv);
+                return ExitCode::SUCCESS;
             }
             "prompt" => {
                 prompt::cli_main::run(argv);

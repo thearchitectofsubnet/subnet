@@ -34,7 +34,7 @@ Section 3: the dispatch model to follow
 title end
 
 paragraph start
-shell/src/main.rs looks at argv[1] once and dispatches: pane runs console-screen in process, prompt runs starship, jump runs shell-jump, orchestrator runs console-orchestrator, pm runs the package manager TUI, screen execs GNU screen, and anything else falls through to the shell. Each tool becomes a subcommand of console instead of a binary of its own.
+shell/src/main.rs looks at argv[1] once and dispatches: pane runs console-screen in process, prompt runs starship, jump runs shell-jump, orchestrator runs console-orchestrator, pm runs the package manager TUI, screen runs Zellij in process, and anything else falls through to the shell. Each tool becomes a subcommand of console instead of a binary of its own.
 paragraph end
 
 paragraph start

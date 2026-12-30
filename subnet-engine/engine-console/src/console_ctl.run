@@ -825,7 +825,7 @@ fn update_run(args: &[String]) -> i32 {
 }
 
 fn run_multiplexer() {
-    run_("screen", &[]);
+    run_("multiplexer", &[]);
 }
 
 fn run_cli(args: &[String]) -> i32 {
