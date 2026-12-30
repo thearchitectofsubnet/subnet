@@ -532,6 +532,63 @@ fn main() {
         }
         return;
     }
+    // Spatial places of an indexed folder: resolve an address such as
+    // SHAPE/A1/A2 to the object living there, or list every placed
+    // object with its collisions (SNS: shell coordinate operations).
+    if args[1] == "place" || args[1] == "places" {
+        let folder = std::path::Path::new(&args[2]);
+        let db = folder.join(".runfile").join("index.db");
+        let store = match runfile::database_file_format::load(&db) {
+            Ok(store) => store,
+            Err(e) => {
+                eprintln!("runfile: cannot read {}: {}", db.display(), e);
+                std::process::exit(1);
+            }
+        };
+        let index = runfile::spatial::SpatialIndex::from_store(&store);
+        if args[1] == "place" {
+            let wanted = args.get(3).cloned().unwrap_or_default();
+            let address = match runfile::spatial::parse_address(&wanted) {
+                Ok(address) => address,
+                Err(e) => {
+                    eprintln!("runfile: {}", e);
+                    std::process::exit(1);
+                }
+            };
+            match index.resolve(&address) {
+                Some(object) => {
+                    let coord = object
+                        .coord
+                        .map(runfile::spatial::format_coord)
+                        .unwrap_or_else(|| "-".to_string());
+                    println!(
+                        "{} {} {} {} {}",
+                        object.id,
+                        object.target,
+                        coord,
+                        object.parent,
+                        object.names.primary()
+                    );
+                }
+                None => {
+                    eprintln!("runfile: no object at {}", wanted);
+                    std::process::exit(1);
+                }
+            }
+        } else {
+            for object in &index.objects {
+                let coord = object
+                    .coord
+                    .map(runfile::spatial::format_coord)
+                    .unwrap_or_else(|| "-".to_string());
+                println!("{} {} {} {}", object.parent, coord, object.id, object.target);
+            }
+            for collision in index.collisions() {
+                println!("collision {collision}");
+            }
+        }
+        return;
+    }
     // The dashboard of an indexed folder: one page of counts and problems.
     if args[1] == "dashboard" {
         let folder = std::path::Path::new(&args[2]);

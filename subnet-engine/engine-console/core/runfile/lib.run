@@ -113,6 +113,9 @@ pub mod database_index_names;
 #[path = "database/index-folder.rs"]
 pub mod database_index_folder;
 
+#[path = "database/spatial.rs"]
+pub mod spatial;
+
 #[path = "dashboard/mod.rs"]
 pub mod dashboard;
 

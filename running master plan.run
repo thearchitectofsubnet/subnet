@@ -240,9 +240,6 @@ paragraph start
 Multiple visualization models over one index: chessboard/grid layouts, nested boxes, hierarchical trees, graphs and relationship maps, cartesian positioning, timelines, layered visualizations. One physical object appears in many visualizations without duplication; how visualization-specific positions and relationships are stored remains open. Shell integration is conceptual at this stage (open/show/find/move/expand/collapse by coordinate are illustrative examples, not mandatory syntax); how coordinate resolution composes with existing commands, paths, IDs and search is decided after the identity model.
 paragraph end
 list start
-SNS phases (proposal): S0 investigation of existing architecture and conventions (this section's checklist); S1 identity/coordinate/manifest data-model and specification proposals; S2 shared spatial index over existing runfile index structures; S3 directory-manifest recursive composition in the mind-map renderer; S4 multilingual metadata and Japanese-first naming; S5 shell coordinate operations and further visualization models.
-list end
-list start
-SNS open questions: the most suitable representation for complete spatial addresses; collision handling, coordinate reassignment, reserved positions, automatic placement and grid expansion; whether README.run stays authoritative or a dedicated manifest type is justified; how manifests reference one another across trees; where per-visualization positions live; migration requirements for existing directories and manifests; dependencies between filesystem, server, shell and website index loads.
+SNS open questions remaining: where per-visualization positions live; dependencies between filesystem, server, shell and website index loads.
 list end
 chapter end

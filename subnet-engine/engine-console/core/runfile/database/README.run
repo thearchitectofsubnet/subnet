@@ -11,6 +11,7 @@ index-blocks.run - converted from index-blocks.rs
 index-files.run - converted from index-files.rs
 index-folder.run - converted from index-folder.rs
 index-layouts.run - converted from index-layouts.rs
+spatial.run - SNS: chessboard coordinates, permanent ids, shared spatial index over layout-item records, hierarchical address resolution, recursive composition, collisions, free-coordinate allocation, multilingual names
 index-links.run - converted from index-links.rs
 index-marks.run - converted from index-marks.rs
 index-names.run - converted from index-names.rs

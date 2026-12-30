@@ -1,0 +1,435 @@
+title start
+kind: default
+name: spatial (subnet-engine/engine-console/core/runfile/database/spatial.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/runfile/database/spatial.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. The Spatial Notation System over the existing layout-item records: chessboard coordinates (A1, B4, AA10) beside the legacy numeric `place: x y`, permanent object ids separate from path and place, hierarchical addresses (ROOT/A1/A2) resolved level by level, one shared index built from the runfile store, recursive composition where a box targeting a child README expands that child's own layout without duplicating it, collision reports and automatic free-coordinate allocation, and multilingual names (English, Japanese, reading, romaji, aliases) as metadata that never changes identity.
+paragraph end
+code start
+file: spatial.rs
+//! One job: give every laid-out object a permanent identity, a
+//! chessboard coordinate inside its parent container, and a
+//! hierarchical address the shell, the mind map and agents all
+//! resolve the same way.
+//!
+//! Three properties stay separate (master plan SNS): `id` is the
+//! permanent identity (explicit `id:` on the card/box, else the
+//! target), `coord` is the current position inside the parent
+//! container, and the path is just where the file sits today.
+//! Moving a file updates path and place, never the id. Legacy
+//! numeric places (`place: 2 3`) still parse, as column 3, row 4.
+
+use std::collections::{BTreeMap, HashSet};
+
+use crate::database_record::Record;
+use crate::database_store::Store;
+
+/// A chessboard coordinate inside one parent container, zero-based:
+/// A1 is (0, 0), B4 is (1, 3), AA10 is (26, 9).
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct Coord {
+    pub col: usize,
+    pub row: usize,
+}
+
+/// Parse one chessboard coordinate: letters then a 1-based row
+/// number. Case-insensitive; anything else is an error.
+pub fn parse_coord(value: &str) -> Result<Coord, String> {
+    let text = value.trim();
+    let mut col: usize = 0;
+    let mut index = 0;
+    for ch in text.chars() {
+        if ch.is_ascii_alphabetic() {
+            let digit = ch.to_ascii_uppercase() as usize - 'A' as usize + 1;
+            col = col.checked_mul(26).and_then(|v| v.checked_add(digit))
+                .ok_or_else(|| format!("coordinate too large: {value}"))?;
+            index += ch.len_utf8();
+        } else {
+            break;
+        }
+    }
+    if index == 0 {
+        return Err(format!("coordinate needs letters then a row number: {value}"));
+    }
+    let row_text = &text[index..];
+    let row: usize = row_text.parse()
+        .map_err(|_| format!("coordinate row must be a number: {value}"))?;
+    if row == 0 {
+        return Err(format!("coordinate rows start at 1: {value}"));
+    }
+    Ok(Coord { col: col - 1, row: row - 1 })
+}
+
+/// The chessboard spelling of a coordinate: (0, 0) is "A1".
+pub fn format_coord(coord: Coord) -> String {
+    let mut n = coord.col + 1;
+    let mut letters = Vec::new();
+    while n > 0 {
+        n -= 1;
+        letters.push((b'A' + (n % 26) as u8) as char);
+        n /= 26;
+    }
+    letters.reverse();
+    format!("{}{}", letters.into_iter().collect::<String>(), coord.row + 1)
+}
+
+/// Parse a layout `place:` value: chessboard ("B4") or the legacy
+/// numeric pair ("1 3", two non-negative indices).
+pub fn parse_place_any(value: &str) -> Result<Coord, String> {
+    let text = value.trim();
+    if text.chars().next().is_some_and(|ch| ch.is_ascii_alphabetic()) {
+        return parse_coord(text);
+    }
+    let mut parts = text.split_whitespace();
+    let col: usize = parts.next().and_then(|p| p.parse().ok())
+        .ok_or_else(|| format!("place must be a coordinate or two grid numbers: {value}"))?;
+    let row: usize = parts.next().and_then(|p| p.parse().ok())
+        .ok_or_else(|| format!("place must be a coordinate or two grid numbers: {value}"))?;
+    if parts.next().is_some() {
+        return Err(format!("place has too many parts: {value}"));
+    }
+    Ok(Coord { col, row })
+}
+
+/// The first free coordinate, scanning row by row (A1, B1, C1, ...
+/// then A2). Deterministic, so allocation never collides.
+pub fn alloc_coord(taken: &[Coord]) -> Coord {
+    let set: HashSet<Coord> = taken.iter().copied().collect();
+    for row in 0..=set.len() {
+        for col in 0..=set.len() {
+            let coord = Coord { col, row };
+            if !set.contains(&coord) {
+                return coord;
+            }
+        }
+    }
+    Coord { col: 0, row: set.len() + 1 }
+}
+
+/// A hierarchical spatial address: a root container plus one
+/// coordinate per level, e.g. `SHAPE/A1/A2`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Address {
+    pub root: String,
+    pub steps: Vec<Coord>,
+}
+
+/// Parse `ROOT/A1/A2`: the root is the top container name, every
+/// later segment is one chessboard step down.
+pub fn parse_address(value: &str) -> Result<Address, String> {
+    let mut parts = value.trim().split('/');
+    let root = parts.next().unwrap_or("").trim().to_string();
+    if root.is_empty() {
+        return Err(format!("spatial address needs a root container: {value}"));
+    }
+    let mut steps = Vec::new();
+    for part in parts {
+        steps.push(parse_coord(part.trim())?);
+    }
+    Ok(Address { root, steps })
+}
+
+/// The `ROOT/A1/A2` spelling of an address.
+pub fn format_address(address: &Address) -> String {
+    let mut out = address.root.clone();
+    for step in &address.steps {
+        out.push('/');
+        out.push_str(&format_coord(*step));
+    }
+    out
+}
+
+/// Multilingual names as metadata: identity and coordinate never
+/// depend on any of these, and no filename is ever translated.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct Names {
+    pub en: String,
+    pub ja: String,
+    /// Hiragana reading of the Japanese name.
+    pub reading: String,
+    pub romaji: String,
+    pub aliases: Vec<String>,
+}
+
+impl Names {
+    /// Names declared on a layout record: name-en, name-ja,
+    /// name-reading, name-romaji, alias (comma-separated).
+    pub fn from_record(record: &Record) -> Names {
+        let get = |key: &str| record.field(key).unwrap_or("").trim().to_string();
+        Names {
+            en: get("name-en"),
+            ja: get("name-ja"),
+            reading: get("name-reading"),
+            romaji: get("name-romaji"),
+            aliases: get("alias")
+                .split(',')
+                .map(|a| a.trim().to_string())
+                .filter(|a| !a.is_empty())
+                .collect(),
+        }
+    }
+
+    /// The name to show first: English when present, else Japanese.
+    pub fn primary(&self) -> &str {
+        if !self.en.is_empty() {
+            &self.en
+        } else {
+            &self.ja
+        }
+    }
+}
+
+/// One laid-out object in the shared spatial index.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SpatialObject {
+    /// Permanent identity: explicit `id:`, else the target.
+    pub id: String,
+    /// What the card/box points at (today's path; may move).
+    pub target: String,
+    /// The README source that declares this object.
+    pub source: String,
+    /// Parent container key: `source#layout`.
+    pub parent: String,
+    /// Current coordinate inside the parent, when placed.
+    pub coord: Option<Coord>,
+    pub names: Names,
+}
+
+/// Does a parent container key belong to address root `root`?
+/// Exact key, a `#root` layout suffix, or the folder name match.
+fn parent_matches(parent: &str, root: &str) -> bool {
+    if parent == root {
+        return true;
+    }
+    if let Some((source, _layout)) = parent.rsplit_once('#') {
+        if parent.ends_with(&format!("#{root}")) {
+            return true;
+        }
+        let folder = source
+            .rsplit_once('/')
+            .map(|(dir, _file)| dir.rsplit('/').next().unwrap_or(dir))
+            .unwrap_or(source);
+        if folder == root {
+            return true;
+        }
+    }
+    false
+}
+
+/// The shared spatial index: every card and box from every
+/// layout-item record, resolved through one structure.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct SpatialIndex {
+    pub objects: Vec<SpatialObject>,
+}
+
+impl SpatialIndex {
+    /// Build the index from the runfile store's layout records.
+    pub fn from_store(store: &Store) -> SpatialIndex {
+        let mut objects = Vec::new();
+        for record in store.of_kind("layout-item") {
+            let what = record.field("what").unwrap_or("");
+            if what != "card" && what != "box" {
+                continue;
+            }
+            let target = record.field("target").unwrap_or("").trim().to_string();
+            let explicit_id = record.field("id").unwrap_or("").trim().to_string();
+            let id = if !explicit_id.is_empty() {
+                explicit_id
+            } else if !target.is_empty() {
+                target.clone()
+            } else {
+                format!("{}:{}", record.source, record.field("line").unwrap_or("0"))
+            };
+            let layout = record.field("layout").unwrap_or("").trim();
+            objects.push(SpatialObject {
+                id,
+                target,
+                source: record.source.clone(),
+                parent: format!("{}#{layout}", record.source),
+                coord: record.field("place").and_then(|p| parse_place_any(p).ok()),
+                names: Names::from_record(record),
+            });
+        }
+        SpatialIndex { objects }
+    }
+
+    /// Objects living directly inside container key `parent`.
+    pub fn in_parent(&self, parent: &str) -> Vec<&SpatialObject> {
+        self.objects.iter().filter(|o| o.parent == parent).collect()
+    }
+
+    /// Objects of the container an object opens: when a box
+    /// targets a child README (or a folder), that child's own
+    /// layout records are its children. Grandchildren are not
+    /// flattened in; composition recurses one level at a time.
+    pub fn children_of(&self, object: &SpatialObject) -> Vec<&SpatialObject> {
+        if object.target.is_empty() {
+            return Vec::new();
+        }
+        let target = object.target.trim_end_matches('/');
+        self.objects
+            .iter()
+            .filter(|o| {
+                o.source == target
+                    || o.source.starts_with(&format!("{target}/README.run"))
+                    || o.parent.rsplit('#').next_back().is_some_and(|_| {
+                        o.source.rfind('/').map(|i| &o.source[..i]) == Some(target)
+                            && o.source.ends_with("README.run")
+                    })
+            })
+            .collect()
+    }
+
+    /// Resolve `ROOT/A1/A2` level by level: each step picks the
+    /// object at that coordinate in the current container, then
+    /// descends into the container that object opens.
+    pub fn resolve(&self, address: &Address) -> Option<&SpatialObject> {
+        let mut candidates: Vec<&SpatialObject> = self
+            .objects
+            .iter()
+            .filter(|o| parent_matches(&o.parent, &address.root))
+            .collect();
+        let mut found: Option<&SpatialObject> = None;
+        for step in &address.steps {
+            found = candidates.iter().find(|o| o.coord == Some(*step)).copied();
+            let current = found?;
+            candidates = self.children_of(current).into_iter().collect();
+        }
+        found
+    }
+
+    /// One coordinate taken by more than one object in the same
+    /// container, as `parent COORD id id` lines (empty when clean).
+    pub fn collisions(&self) -> Vec<String> {
+        let mut by_place: BTreeMap<(String, Coord), Vec<String>> = BTreeMap::new();
+        for object in &self.objects {
+            if let Some(coord) = object.coord {
+                by_place.entry((object.parent.clone(), coord))
+                    .or_default()
+                    .push(object.id.clone());
+            }
+        }
+        by_place
+            .into_iter()
+            .filter(|(_, ids)| ids.len() > 1)
+            .map(|((parent, coord), ids)| format!("{parent} {} {}", format_coord(coord), ids.join(" ")))
+            .collect()
+    }
+
+    /// The next free coordinate in one exact parent container.
+    pub fn free_coord(&self, parent: &str) -> Coord {
+        let taken: Vec<Coord> = self
+            .in_parent(parent)
+            .iter()
+            .filter_map(|o| o.coord)
+            .collect();
+        alloc_coord(&taken)
+    }
+
+    /// Recursive composition under `root`: the top container's
+    /// objects, each expanded with the children its box opens.
+    /// A visited set stops README cycles from recursing forever;
+    /// the parent never duplicates a child's interior beyond
+    /// this one tree walk.
+    pub fn tree(&self, root: &str) -> Vec<ComposedNode> {
+        let tops: Vec<&SpatialObject> = self
+            .objects
+            .iter()
+            .filter(|o| parent_matches(&o.parent, root))
+            .collect();
+        let mut visited: HashSet<String> = HashSet::new();
+        tops.iter().map(|o| self.compose(o, &mut visited)).collect()
+    }
+
+    fn compose(&self, object: &SpatialObject, visited: &mut HashSet<String>) -> ComposedNode {
+        let key = format!("{}#{}", object.source, object.id);
+        let children = if visited.insert(key) {
+            self.children_of(object)
+                .iter()
+                .map(|child| self.compose(child, visited))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        ComposedNode { object: object.clone(), children }
+    }
+}
+
+/// One node of a recursively composed spatial tree.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ComposedNode {
+    pub object: SpatialObject,
+    pub children: Vec<ComposedNode>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn record(source: &str, layout: &str, place: &str, target: &str, extra: &[(&str, &str)]) -> Record {
+        let mut record = Record::new("layout-item", &format!("{source}:{target}:{place}"), source)
+            .with_field("what", "card")
+            .with_field("layout", layout)
+            .with_field("place", place)
+            .with_field("target", target);
+        for (key, value) in extra {
+            record = record.with_field(key, value);
+        }
+        record
+    }
+
+    #[test]
+    fn coords_round_trip() {
+        assert_eq!(parse_coord("A1").unwrap(), Coord { col: 0, row: 0 });
+        assert_eq!(parse_coord("b4").unwrap(), Coord { col: 1, row: 3 });
+        assert_eq!(format_coord(Coord { col: 26, row: 9 }), "AA10");
+        assert!(parse_coord("1A").is_err());
+        assert!(parse_coord("A0").is_err());
+    }
+
+    #[test]
+    fn legacy_places_still_parse_and_allocation_never_collides() {
+        assert_eq!(parse_place_any("2 3").unwrap(), Coord { col: 2, row: 3 });
+        assert_eq!(parse_place_any("C4").unwrap(), Coord { col: 2, row: 3 });
+        let taken = vec![Coord { col: 0, row: 0 }, Coord { col: 1, row: 0 }];
+        assert_eq!(alloc_coord(&taken), Coord { col: 2, row: 0 });
+    }
+
+    #[test]
+    fn addresses_resolve_level_by_level() {
+        let mut store = Store::new();
+        store.put(record("SHAPE/README.run", "map", "A1", "a.run", &[("id", "alpha")]));
+        store.put(record("SHAPE/README.run", "map", "B1", "sub/README.run", &[("id", "sub")]));
+        store.put(record("sub/README.run", "map", "A1", "deep.run", &[("id", "deep")]));
+        let index = SpatialIndex::from_store(&store);
+        let hit = index.resolve(&parse_address("SHAPE/B1/A1").unwrap()).unwrap();
+        assert_eq!(hit.id, "deep");
+        assert_eq!(hit.target, "deep.run");
+        assert!(index.resolve(&parse_address("SHAPE/C9").unwrap()).is_none());
+        let address = parse_address("SHAPE/B1/A1").unwrap();
+        assert_eq!(format_address(&address), "SHAPE/B1/A1");
+    }
+
+    #[test]
+    fn collisions_and_multilingual_names_surface() {
+        let mut store = Store::new();
+        store.put(record("M/README.run", "map", "A1", "x.run", &[
+            ("id", "x"),
+            ("name-en", "Physical"),
+            ("name-ja", "物理"),
+            ("name-reading", "ぶつり"),
+            ("name-romaji", "butsuri"),
+            ("alias", "body, matter"),
+        ]));
+        store.put(record("M/README.run", "map", "A1", "y.run", &[("id", "y")]));
+        let index = SpatialIndex::from_store(&store);
+        assert_eq!(index.collisions().len(), 1);
+        let x = index.objects.iter().find(|o| o.id == "x").unwrap();
+        assert_eq!(x.names.primary(), "Physical");
+        assert_eq!(x.names.romaji, "butsuri");
+        assert_eq!(x.names.aliases, vec!["body", "matter"]);
+        assert_eq!(index.free_coord("M/README.run#map"), Coord { col: 1, row: 0 });
+    }
+}
+code end

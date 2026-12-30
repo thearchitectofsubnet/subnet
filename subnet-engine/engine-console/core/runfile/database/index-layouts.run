@@ -77,6 +77,12 @@ fn collect(
                         .with_field("place", &get("place"))
                         .with_field("layout", parent)
                         .with_field("caption", &get("caption"))
+                        .with_field("id", &get("id"))
+                        .with_field("name-en", &get("name-en"))
+                        .with_field("name-ja", &get("name-ja"))
+                        .with_field("name-reading", &get("name-reading"))
+                        .with_field("name-romaji", &get("name-romaji"))
+                        .with_field("alias", &get("alias"))
                         .with_field("line", &block.line.to_string()),
                 );
             }
