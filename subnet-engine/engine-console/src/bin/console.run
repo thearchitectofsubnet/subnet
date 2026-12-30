@@ -1028,6 +1028,10 @@ fn main() -> std::process::ExitCode {
                     }
                 };
             }
+            "gixi" => {
+                gix_tui::run_from();
+                return ExitCode::SUCCESS;
+            }
             "hx-loader" => {
                 return match helix_loader::grammar::fetch_grammars(true) {
                     Ok(()) => ExitCode::SUCCESS,

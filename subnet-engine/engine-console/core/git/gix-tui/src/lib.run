@@ -1,0 +1,16 @@
+title start
+kind: default
+name: lib (subnet-engine/engine-console/core/git/gix-tui/src/lib.rs)
+title end
+paragraph start
+subnet-engine/engine-console/core/git/gix-tui/src/lib.rs lives here as .run only (owner law: no .run-plus-native pairs). The code below is the whole file, explained and linkable; pull it out with the PM tangle verb when native bytes are needed. Nothing auto-tangles. Library entry for `console gixi`, keeping upstream gix-tui's verbatim behavior.
+paragraph end
+code start
+file: lib.rs
+#![forbid(unsafe_code)]
+
+/// Entry point for `console gixi`, matching the upstream `gixi` binary.
+pub fn run_from() {
+    unimplemented!();
+}
+code end

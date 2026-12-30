@@ -707,6 +707,9 @@ path = "external/terminal-multiplexer/zellij-ai"
 [dependencies.helix-loader]
 path = "external/helix-editor/helix-loader"
 
+[dependencies.gix-tui]
+path = "core/git/gix-tui"
+
 [dependencies.regex]
 version = "1.13.1"
 
