@@ -8,7 +8,7 @@ paragraph end
 code start
 file: lib.rs
 #![cfg_attr(docsrs, feature(doc_cfg))]
-#![doc = include_str!("../README.md")]
+//! Crate documentation lives in the runfile page `README.run` at the crate root.
 #![deny(unsafe_code)]
 #![deny(missing_docs)]
 #![deny(rustdoc::broken_intra_doc_links)]

@@ -17,7 +17,7 @@ use std::hash::{Hash, Hasher};
 use std::path::{Component, Path, PathBuf};
 
 /// Folder names left out of the fingerprint and of the copy.
-pub const LOCAL_SOURCE_SKIPPED_FOLDERS: &[&str] = &["compiled", "target", ".git", "node_modules"];
+pub const LOCAL_SOURCE_SKIPPED_FOLDERS: &[&str] = &["target", ".git", "node_modules"];
 
 pub fn local_source_folder_is_skipped(name: &str) -> bool {
     name.starts_with("target-") || LOCAL_SOURCE_SKIPPED_FOLDERS.contains(&name)

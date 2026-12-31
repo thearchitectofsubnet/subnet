@@ -7,7 +7,7 @@ subnet-engine/engine-console/cli/file-sync/crates/bandwidth/src/lib.rs lives her
 paragraph end
 code start
 file: lib.rs
-#![doc = include_str!("../README.md")]
+//! Crate documentation lives in the runfile page `README.run` at the crate root.
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![deny(unsafe_code)]
 #![deny(missing_docs)]

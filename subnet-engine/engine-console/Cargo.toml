@@ -494,6 +494,12 @@ version = "0.11"
 version = "0.11.0"
 package = "md-5"
 
+# Pinned for bitwarden-crypto 3.0.0, which imports ml_dsa::KeyGen and
+# MlDsa44::from_seed. ml-dsa 0.1.3 renamed KeyGen to Generate and dropped
+# the inherent from_seed, breaking that crate; rc.9 still has the API.
+[dependencies.ml-dsa]
+version = "=0.1.0-rc.9"
+
 [dependencies.memchr]
 version = "2.8.0"
 
@@ -733,7 +739,7 @@ version = "7.0"
 version = "0.1.3"
 
 [dependencies.rusqlite]
-version = "0.41.1"
+version = "0.39"
 features = ["backup", "bundled", "chrono", "column_decltype"]
 
 [dependencies.rustc-hash]
