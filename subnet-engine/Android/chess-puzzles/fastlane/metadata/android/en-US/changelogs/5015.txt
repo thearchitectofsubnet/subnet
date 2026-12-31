@@ -1,0 +1,1 @@
+New: an Openings tab. Learn twenty openings move by move, then practise them from memory against selected replies. Each run completed without mistakes is counted.

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO keywords:
+       primary:   puzles de ajedrez android
+       secondary: entrenador de tácticas de ajedrez, puzles de lichess, ajedrez sin conexión, entrenador de aperturas de ajedrez
+       intent:    transactional (download) + informational
+  -->
+  <title>Chess Puzzles: entrenador de tácticas para Android · Cocode</title>
+  <meta name="description" content="Resuelve puzles de ajedrez reales de Lichess y practica 20 aperturas en Android. Objetivo anunciado en cada puzle, modo claro u oscuro, progreso guardado sin conexión. Gratis y de código abierto.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chess.cocode.dk/es/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <link rel="alternate" hreflang="en" href="https://chess.cocode.dk/">
+  <link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/">
+  <link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/">
+  <link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chess Puzzles">
+  <meta property="og:title" content="Chess Puzzles: entrena tácticas en Android">
+  <meta property="og:description" content="Puzles reales de Lichess y práctica de aperturas en Android, con el objetivo anunciado en cada puzle. Modo claro u oscuro, mantén tu racha y sigue tu progreso sin conexión. Gratis y de código abierto.">
+  <meta property="og:url" content="https://chess.cocode.dk/es/">
+  <meta property="og:image" content="https://chess.cocode.dk/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chess Puzzles mostrando un puzle de jaque mate en 1 sin resolver, con la jugada anterior del rival resaltada">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta property="og:locale:alternate" content="fa_IR">
+  <meta property="og:locale:alternate" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chess Puzzles: entrena tácticas en Android">
+  <meta name="twitter:description" content="Puzles reales de Lichess y práctica de aperturas en Android, con objetivos anunciados, modo claro y oscuro, seguimiento de rachas y juego sin conexión.">
+  <meta name="twitter:image" content="https://chess.cocode.dk/og.png">
+  <meta name="twitter:image:alt" content="Chess Puzzles mostrando un puzle de jaque mate en 1 sin resolver, con la jugada anterior del rival resaltada">
+
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="https://brand.cocode.dk/v1.css">
+  <script type="module" src="https://brand.cocode.dk/v1.js"></script>
+  <link rel="stylesheet" href="/shared-blocks.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Chess Puzzles",
+    "description": "Resuelve puzles reales de Lichess y practica 20 aperturas habituales en Android. Objetivos anunciados, modo claro u oscuro, y tu racha y tu progreso guardados sin conexión.",
+    "url": "https://chess.cocode.dk/es/",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "GameApplication",
+    "inLanguage": "es",
+    "downloadUrl": "https://github.com/cocodedk/chess-puzzles/releases/latest/download/ChessPuzzles.apk",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Babak Bandpey",
+      "url": "https://cocode.dk",
+      "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+    },
+    "codeRepository": "https://github.com/cocodedk/chess-puzzles",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0"
+  }
+  </script>
+</head>
+<body>
+
+<!-- The cocode.dk family frame. Without JavaScript its children show instead: a way
+     home, the About link and the language links. -->
+<cocode-head project="Chess Puzzles" accent="#f0b95c" on-accent="#1a1205" dark links="Acerca de:about/">
+  <a href="https://cocode.dk">cocode.dk</a>
+  <a href="about/">Acerca de</a>
+  <a href="../" hreflang="en" lang="en">English</a>
+  <a href="../da/" hreflang="da" lang="da">Dansk</a>
+  <a href="../fa/" hreflang="fa" lang="fa">فارسی</a>
+  <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+</cocode-head>
+
+<header class="site-head">
+  <div class="frame">
+<!-- cocode-apps:nav:start -->
+<link rel="stylesheet" href="/css/cocode-nav.css">
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="cocode-nav" aria-label="Chess Puzzles">
+  <a class="brand" href="/es/" data-nav="home" aria-current="page"><img src="/img/icon.png" alt="" width="32" height="32">Chess Puzzles</a>
+  <a href="/es/#how" data-nav="how">Cómo funciona</a>
+  <a href="/es/#install" data-nav="install">Instalar</a>
+  <a href="/es/privacy/" data-nav="privacy">Privacidad</a>
+  <a href="/" hreflang="en" lang="en" data-nav="lang">English</a>
+  <a href="https://cocode.dk/" data-nav="more">Más apps</a>
+</nav>
+<!-- cocode-apps:nav:end -->
+  </div>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <img class="mark-lg" src="../favicon.svg" alt="Logo de Chess Puzzles: un tablero con la jugada ganadora resaltada" width="76" height="76" fetchpriority="high">
+        <h1>Afina tu <span class="accent">táctica de ajedrez</span>, jugada a jugada</h1>
+        <p class="lede">Resuelve miles de puzles reales de la base de datos de Lichess en tu teléfono Android. Encuentra cada jugada de la solución mientras el rival responde automáticamente.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#install">Obtén la app</a>
+          <a class="btn btn-ghost" href="https://github.com/cocodedk/chess-puzzles">Ver en GitHub</a>
+        </div>
+        <p class="sub">Gratis y de código abierto · Android 7.0+ · sin cuenta, totalmente sin conexión · funciona con TalkBack, el lector de pantalla de Android</p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Pensado para practicar con concentración</h2>
+        <p class="intro">Sin menús que atravesar y sin registro. Abre la app y ya estás resolviendo puzles.</p>
+        <div class="grid">
+          <article class="card"><div class="ico">🧩</div><h3>Puzles reales de Lichess</h3><p>Miles de tácticas seleccionadas de la Lichess Open Database (CC0).</p></article>
+          <article class="card"><div class="ico">🎯</div><h3>Encuentra la solución</h3><p>Cada puzle anuncia su objetivo, como «jaque mate en 2» o «ganar una ventaja decisiva». Encuentra cada jugada de la solución; el rival responde después de cada una.</p></article>
+          <article class="card"><div class="ico">🎚️</div><h3>Elige tu nivel</h3><p>Fácil, Medio o Difícil: salta entre franjas de rating cuando quieras.</p></article>
+          <article class="card"><div class="ico">♞</div><h3>Práctica de aperturas</h3><p>Aprende veinte aperturas jugada a jugada y luego practícalas de memoria contra respuestas seleccionadas.</p></article>
+          <article class="card"><div class="ico">🔥</div><h3>Rachas y progreso</h3><p>Tu número de puzles resueltos, tus rachas de puzles y tu racha de días se guardan en tu teléfono, así que retomas justo donde lo dejaste.</p></article>
+          <article class="card"><div class="ico">📴</div><h3>Totalmente sin conexión</h3><p>Sin cuenta y sin red. Todos los puzles vienen incluidos en la app.</p></article>
+          <article class="card"><div class="ico">🌗</div><h3>Temas claro y oscuro</h3><p>Sigue el ajuste claro u oscuro de tu teléfono, o cambia a Claro u Oscuro con el botón Tema. El tema oscuro atenúa el tablero para jugar con comodidad.</p></article>
+          <article class="card"><div class="ico">👆</div><h3>Toca o arrastra</h3><p>Mueve las piezas tocando su casilla de origen y la de destino, o arrastrándolas.</p></article>
+          <article class="card"><div class="ico"><svg class="a11y-icon" viewBox="0 0 24 24" role="img" aria-label="Accesibilidad"><circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" transform="matrix(.8 0 0 .8 2.4 2.4)" d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg></div><h3>Funciona con TalkBack</h3><p>TalkBack lee dónde está cada pieza y dice cada jugada con palabras.</p></article>
+          <article class="card"><div class="ico">⭐</div><h3>Gratis y de código abierto</h3><p>Con licencia Apache-2.0. Sin anuncios y sin rastreo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility">
+      <div class="wrap">
+        <h2><svg class="a11y-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" transform="matrix(.8 0 0 .8 2.4 2.4)" d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg> Accesibilidad</h2>
+        <p class="intro">Pensada para usarse con baja visión o sin visión.</p>
+        <ul class="card a11y-list">
+          <li>Funciona con TalkBack, el lector de pantalla de Android. Lee dónde está cada pieza, lee la casilla que tocas y dice cada jugada con palabras, como «caballo captura e5, jaque».</li>
+          <li>Escribe una jugada como Nf3, o díctala con el dictado por voz del teclado, en lugar de buscar una casilla pequeña. (En la pestaña Puzles.)</li>
+          <li>Los botones, los menús y los mensajes siguen el tamaño de letra que configures en tu teléfono.</li>
+          <li>Con el teléfono en vertical, el tablero es tan ancho como la pantalla y sus letras y números siguen siendo legibles.</li>
+          <li>Tema claro u oscuro.</li>
+        </ul>
+        <p class="intro a11y-limit">Todavía no hay un tablero de alto contraste. Las piezas ya llenan sus casillas y, con el teléfono en vertical, el tablero es tan ancho como la pantalla. Para verlas más grandes, usa la Ampliación de Android. Cuéntanos qué te ayudaría: <a href="https://github.com/cocodedk/chess-puzzles/issues">github.com/cocodedk/chess-puzzles/issues</a></p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>Cómo funciona</h2>
+        <div class="steps">
+          <div class="step"><div class="n"></div><div><h3>Abre un puzle</h3><p>Aparece una posición de una partida real con su objetivo, por ejemplo jaque mate en 2, ganar una ventaja decisiva o salvar la partida. Juegas con el bando al que le toca mover.</p></div></div>
+          <div class="step"><div class="n"></div><div><h3>Encuentra la mejor jugada</h3><p>Toca una pieza y luego su casilla de destino, o arrastra la pieza hasta allí. Si tu jugada no es la mejor, inténtalo de nuevo.</p></div></div>
+          <div class="step"><div class="n"></div><div><h3>Mira la respuesta</h3><p>Después de cada jugada correcta, el rival responde automáticamente. Sigue jugando con tu bando hasta resolver el puzle.</p></div></div>
+          <div class="step"><div class="n"></div><div><h3>Mantén tu racha</h3><p>Resuelve el siguiente. Tu progreso se guarda en tu teléfono.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>Obtén la app</h2>
+        <p class="intro">Gratis y de código abierto, para Android 7.0 y posterior. Instálala desde F-Droid o descarga el archivo de instalación de Android (APK) desde GitHub.</p>
+        <!-- cocode-apps:install:start -->
+<ul class="install" role="list">
+  <li><a class="fdroid" href="https://f-droid.org/packages/dk.cocode.chess/"><img src="/img/get-it-on-fdroid-en.png" alt="Consíguelo en F-Droid" width="240" height="93"></a></li>
+  <li><a href="https://github.com/cocodedk/chess-puzzles/releases/latest/download/ChessPuzzles.apk">Descarga el archivo de instalación de Android (APK) desde GitHub</a></li>
+  <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/cocodedk/chess-puzzles">Añade la app a Obtainium, una app que la mantiene actualizada</a></li>
+</ul>
+<!-- cocode-apps:install:end -->
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="wrap">
+        <h2>La app en acción</h2>
+        <div class="shots">
+          <figure class="phone"><img src="../screenshot-puzzle.png" alt="Un puzle de ajedrez: las blancas deben encontrar la jugada ganadora" width="1080" height="2400" loading="lazy"><figcaption>Un puzle por resolver</figcaption></figure>
+          <figure class="phone"><img src="../screenshot-night.png" alt="Tema oscuro: un puzle de ajedrez con el tablero atenuado y las piezas bien legibles" width="1080" height="2400" loading="lazy"><figcaption>Tema oscuro, suave para la vista</figcaption></figure>
+          <figure class="phone"><img src="../screenshot-solved.png" alt="Un puzle de ajedrez resuelto con el contador de racha actualizado" width="1080" height="2400" loading="lazy"><figcaption>¡Resuelto! Tu racha queda guardada</figcaption></figure>
+          <figure class="phone"><img src="../screenshot-openings.png" alt="Aprendiendo la Italian Game jugada a jugada en la pestaña Aperturas" width="1080" height="2400" loading="lazy"><figcaption>Aperturas: aprende y luego practica de memoria</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <div class="wrap">
+        <h2>Código abierto</h2>
+        <p class="intro">El código fuente es público, así que puedes revisarlo y compilar la app tú mismo. Las pruebas automáticas ejecutan cada línea del código salvo las funciones que dibujan las pantallas, y otras pruebas aparte comprueban esas pantallas. <a href="https://github.com/cocodedk/chess-puzzles">Lee el código fuente.</a></p>
+        <div class="tech">
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">Android 7.0+</span>
+          <span class="tag">chesslib</span>
+          <span class="tag">100 % de cobertura de líneas, sin contar el dibujo de pantallas</span>
+          <span class="tag">Apache-2.0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-foot">
+    <div class="frame">
+      <p>Puzles de la <a href="https://database.lichess.org" target="_blank" rel="noreferrer">Lichess Open Database</a> (CC0 1.0).</p>
+<!-- cocode-apps:footer:start -->
+<footer class="cocode-footer">
+  <a href="https://github.com/cocodedk/chess-puzzles">Código fuente</a> ·
+  <a href="/es/privacy/">Privacidad</a> ·
+  Licencia: Apache-2.0 ·
+  <a href="https://cocode.dk/">Hecho por Cocode (cocode.dk)</a>
+</footer>
+<!-- cocode-apps:footer:end -->
+    </div>
+  </div>
+
+<cocode-foot repo="cocodedk/chess-puzzles" dark>
+  <a href="https://cocode.dk">cocode.dk</a>
+</cocode-foot>
+</body>
+</html>

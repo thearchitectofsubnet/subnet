@@ -1,0 +1,1 @@
+Screen readers such as TalkBack can now use the Openings tab. Openings, lines and moves are read aloud, along with each step, the opponent's reply and the result.

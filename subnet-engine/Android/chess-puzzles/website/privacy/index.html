@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy | Chess Puzzles</title>
+  <meta name="description" content="Privacy policy for Chess Puzzles (dk.cocode.chess): the app collects no personal data, never asks you for a permission, cannot use the internet, and keeps your puzzle progress on your device." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://chess.cocode.dk/privacy/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared-blocks.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1014; --bg-2: #161922; --surface: #1d212c; --border: #2a2f3c;
+      --text: #eceef2; --muted: #98a0ad; --gold: #f0b95c; --gold-2: #d99b3a;
+      --green: #6db58c; --radius: 14px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--font); color: var(--text); font-size: 17px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(1100px 600px at 80% -10%, rgba(240,185,92,0.10), transparent 60%),
+        radial-gradient(900px 500px at -10% 10%, rgba(109,181,140,0.08), transparent 55%),
+        var(--bg);
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(760px, 92vw); margin: 0 auto; padding: 40px 0 64px; }
+    .back { display: inline-block; margin-bottom: 22px; color: var(--muted); font-size: 0.95rem; }
+    .back:hover { color: var(--gold); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: clamp(24px, 5vw, 44px);
+    }
+    h1, h2.page-title { font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.01em; margin: 0 0 6px; color: var(--text); }
+    h1 .accent, h2.page-title .accent { color: var(--gold); }
+    h2 { font-size: 1.25rem; letter-spacing: -0.01em; margin: 30px 0 8px; color: var(--gold); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 6px; }
+    .meta code { color: var(--green); }
+    p, li { color: var(--text); }
+    ul { padding-inline-start: 1.25em; }
+    li { margin: 5px 0; }
+    strong { color: var(--gold); }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 44px 0; }
+    section[dir="rtl"] { font-family: "Vazirmatn", var(--font); text-align: right; }
+    /* This page has no styles.css and no fixed side padding on .container (it uses
+       min(760px, 92vw)); these values reproduce that same left edge at both the
+       phone and desktop widths the frame is checked at. */
+    cocode-head, cocode-foot { --cocode-max: calc(760px + 8vw); --cocode-gutter: 4vw; }
+    /* The app's own menu and footer share the card's column. */
+    .frame { width: min(760px, 92vw); padding: 0; }
+    main:focus { outline: none; }
+  </style>
+  <link rel="stylesheet" href="https://brand.cocode.dk/v1.css">
+  <script type="module" src="https://brand.cocode.dk/v1.js"></script>
+</head>
+<body>
+
+<!-- The cocode.dk family frame. Without JavaScript its child shows instead: a way home. -->
+<cocode-head project="Chess Puzzles" accent="#f0b95c" on-accent="#1a1205" dark>
+  <a href="https://cocode.dk">cocode.dk</a>
+</cocode-head>
+
+<header class="site-head">
+  <div class="frame">
+<!-- cocode-apps:nav:start -->
+<link rel="stylesheet" href="/css/cocode-nav.css">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="cocode-nav" aria-label="Chess Puzzles">
+  <a class="brand" href="/" data-nav="home"><img src="/img/icon.png" alt="" width="32" height="32">Chess Puzzles</a>
+  <a href="/#how" data-nav="how">How it works</a>
+  <a href="/#install" data-nav="install">Install</a>
+  <a href="/privacy/" data-nav="privacy" aria-current="page">Privacy</a>
+  <a href="/da/privacy/" hreflang="da" lang="da" data-nav="lang">Dansk</a>
+  <a href="https://cocode.dk/" data-nav="more">More apps</a>
+</nav>
+<!-- cocode-apps:nav:end -->
+  </div>
+</header>
+
+  <main class="container" id="main" tabindex="-1">
+    <a class="back" href="/">&larr; Chess Puzzles</a>
+    <div class="card">
+
+      <!-- ==================== ENGLISH ==================== -->
+      <section lang="en">
+        <h1>Privacy <span class="accent">Policy</span></h1>
+        <p class="meta">Chess Puzzles &middot; <code>dk.cocode.chess</code></p>
+        <p class="meta">Last updated: 21 November 2026</p>
+
+        <p><strong>Chess Puzzles does not collect, transmit, or share any personal data.</strong>
+        It is a chess tactics trainer that runs entirely on your device. It needs no account and no
+        sign-up, and the app itself has no internet access.</p>
+
+        <h2>Your progress stays on your device</h2>
+        <p>So you can pick up where you left off, the app saves a small amount of data on your device:
+        the number of puzzles you have solved, how many of those you solved without a hint, your
+        current and best streak of puzzles in a row, your day streak (how many days in a row you have solved
+        a puzzle) and the date you last solved one, which puzzle you are on, whether your latest try at each puzzle you have played was solved or went wrong, how many times you have played each
+        opening from memory without a mistake, and your theme choice (Match phone, Light or Dark). This is kept in a private data store on your own phone.
+        The app never sends it to us or to any third party. Deleting the app or clearing its data removes
+        the copy on your phone; a device backup (see below) may keep a separate copy.</p>
+
+        <h2>No internet, no tracking</h2>
+        <ul>
+          <li>The app <strong>never asks you for a permission</strong> and has <strong>no internet permission</strong>, so it cannot send your data anywhere. It does declare one permission of its own, added by an Android library, that Android grants only to apps signed with the same key as this one. It gives no access to your data, your phone or the internet, and you are never asked to approve it.</li>
+          <li>We use <strong>no analytics, no crash reporting, and no advertising</strong>.</li>
+          <li>There are <strong>no third-party tracking SDKs, no cookies, and no advertising identifiers</strong>.</li>
+          <li>There is <strong>no account and no sign-up</strong>; you never provide us with any information.</li>
+        </ul>
+
+        <h2>The puzzles</h2>
+        <p>Every puzzle is bundled inside the app, sampled from the
+        <a href="https://database.lichess.org" rel="noopener" target="_blank">Lichess Open Database</a> (CC0 1.0).
+        Solving puzzles happens entirely offline and creates no record anywhere except the progress
+        saved on your own device.</p>
+
+        <h2>Device backup</h2>
+        <p>If you have enabled Android Auto Backup or Google account backup on your device, the operating
+        system may include this app's local data (your progress and theme choice) in your own personal
+        Google backup, and may restore it if you reinstall the app or set up a new phone. That copy is
+        separate from the one on your phone, so deleting the app does not delete it. Whether a backup happens depends on the app's backup setting and your device and account settings. We have no access to the backup. See
+        <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's Privacy Policy</a> for details.</p>
+
+        <h2>External links</h2>
+        <p>The app's About screen has buttons that lead to web pages: the app's website and this privacy policy
+        (chess.cocode.dk), the app's page on F-Droid, the source code and the issue tracker on
+        <a href="https://github.com/cocodedk/chess-puzzles" rel="noopener" target="_blank">GitHub</a>, the developer's website
+        (<a href="https://cocode.dk" rel="noopener" target="_blank">cocode.dk</a>) and the developer's LinkedIn profile.
+        A page opens only when you tap its button. The app hands the address to Android, which opens it in your
+        browser or in another app that handles that kind of link. The app itself never connects to those sites,
+        and it sends nothing to them and receives nothing from them. Once a page is open, it belongs to that site, and that
+        site's own privacy policy applies.</p>
+
+        <h2>Children</h2>
+        <p>The app does not knowingly collect data from anyone, including children.</p>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, the updated version will be posted on this page with a new "last updated" date.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this policy can be sent to
+        <a href="mailto:bb@cocode.dk">bb@cocode.dk</a> (CoCode.dk, developer: Babak Bandpey).</p>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- ==================== PERSIAN (فارسی) ==================== -->
+      <section lang="fa" dir="rtl">
+        <h2 class="page-title">سیاست <span class="accent">حریم خصوصی</span></h2>
+        <p class="meta">معمای شطرنج &middot; <code>dk.cocode.chess</code></p>
+        <p class="meta">آخرین به‌روزرسانی: ۲۱ نوامبر ۲۰۲۶</p>
+
+        <p><strong>معمای شطرنج هیچ داده شخصی‌ای را جمع‌آوری، ارسال یا با دیگران به اشتراک نمی‌گذارد.</strong>
+        این برنامه یک تمرین‌دهندهٔ تاکتیک شطرنج است که به‌طور کامل روی دستگاه شما کار می‌کند. حساب
+        کاربری و ثبت‌نام لازم نیست و خود برنامه به اینترنت دسترسی ندارد.</p>
+
+        <h2>پیشرفت شما روی دستگاه‌تان می‌ماند</h2>
+        <p>برای اینکه بتوانید از همان‌جایی که رها کرده‌اید ادامه دهید، برنامه مقدار کمی داده را روی دستگاه
+        شما ذخیره می‌کند: تعداد معماهایی که حل کرده‌اید، تعداد معماهایی که بدون راهنما حل کرده‌اید، تعداد
+        معماهای پیاپی حل‌شده (فعلی و بهترین)، تعداد روزهای پیاپی که معمایی حل کرده‌اید و تاریخ آخرین حل، معمایی که روی آن
+        هستید، اینکه آخرین تلاش شما در هر معمایی که بازی کرده‌اید حل شد یا اشتباه بود، تعداد دفعاتی که هر گشایش را از حفظ و بدون اشتباه تمرین کرده‌اید، و انتخاب تم شما (هماهنگ با گوشی،
+        روشن یا تیره). این اطلاعات در یک پایگاه‌دادهٔ خصوصی روی گوشی خودتان نگه‌داری می‌شود و برنامه هرگز آن را
+        برای ما یا هیچ شخص ثالثی ارسال نمی‌کند. با حذف برنامه یا پاک‌کردن داده‌های آن، نسخهٔ روی گوشی حذف می‌شود؛
+        نسخه‌ای جداگانه ممکن است در پشتیبان دستگاه باقی بماند (بخش «پشتیبان‌گیری دستگاه» را ببینید).</p>
+
+        <h2>بدون اینترنت، بدون ردیابی</h2>
+        <ul>
+          <li>برنامه <strong>هیچ مجوزی از شما درخواست نمی‌کند</strong> و <strong>مجوز دسترسی به اینترنت ندارد</strong>، پس نمی‌تواند داده‌های شما را به جایی بفرستد. فقط یک مجوز داخلی خودِ برنامه را دارد که یک کتابخانهٔ اندروید افزوده است و اندروید آن را فقط به برنامه‌هایی می‌دهد که با همان کلید این برنامه امضا شده‌اند. این مجوز به داده‌ها، گوشی یا اینترنت شما دسترسی نمی‌دهد و لازم نیست آن را تأیید کنید.</li>
+          <li>ما از <strong>هیچ ابزار تحلیلی، گزارش خطا یا تبلیغاتی</strong> استفاده نمی‌کنیم.</li>
+          <li>هیچ <strong>کیت توسعهٔ ردیابی شخص ثالث، کوکی یا شناسهٔ تبلیغاتی</strong> وجود ندارد.</li>
+          <li><strong>هیچ حساب کاربری و ثبت‌نامی</strong> در کار نیست؛ شما هرگز هیچ اطلاعاتی در اختیار ما نمی‌گذارید.</li>
+        </ul>
+
+        <h2>معماها</h2>
+        <p>همهٔ معماها داخل خود برنامه قرار دارند و از
+        <a href="https://database.lichess.org" rel="noopener" target="_blank">پایگاه‌دادهٔ باز Lichess</a> (مجوز CC0 1.0)
+        برگرفته شده‌اند. حل معماها کاملاً آفلاین انجام می‌شود و هیچ رکوردی جز پیشرفتی که روی دستگاه خودتان
+        ذخیره می‌شود، در جایی ایجاد نمی‌کند.</p>
+
+        <h2>پشتیبان‌گیری دستگاه</h2>
+        <p>اگر پشتیبان‌گیری خودکار اندروید یا پشتیبان‌گیری حساب گوگل را فعال کرده باشید، سیستم‌عامل ممکن است
+        داده‌های محلی این برنامه (پیشرفت و انتخاب تم شما) را در پشتیبان شخصی گوگل شما بگنجاند و اگر برنامه را
+        دوباره نصب کنید یا گوشی تازه‌ای راه بیندازید، آن را بازیابی کند. این نسخه از نسخهٔ روی گوشی شما جداست،
+        پس با حذف برنامه پاک نمی‌شود. اینکه پشتیبان‌گیری انجام شود یا نه، به تنظیم پشتیبان‌گیری برنامه و به
+        تنظیمات دستگاه و حساب شما بستگی دارد. ما به پشتیبان دسترسی نداریم. برای جزئیات به
+        <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">سیاست حریم خصوصی گوگل</a> مراجعه کنید.</p>
+
+        <h2>پیوندهای بیرونی</h2>
+        <p>صفحهٔ «درباره» در برنامه دکمه‌هایی دارد که به صفحه‌های وب می‌روند: وب‌سایت برنامه و همین سیاست حریم
+        خصوصی (chess.cocode.dk)، صفحهٔ برنامه در F-Droid، کد منبع و بخش گزارش مشکل در
+        <a href="https://github.com/cocodedk/chess-puzzles" rel="noopener" target="_blank">گیت‌هاب</a>،
+        وب‌سایت توسعه‌دهنده (<a href="https://cocode.dk" rel="noopener" target="_blank">cocode.dk</a>) و پروفایل
+        لینکدین توسعه‌دهنده. هر صفحه فقط وقتی باز می‌شود که دکمه‌اش را لمس کنید. برنامه نشانی را به اندروید
+        می‌دهد و اندروید آن را در مرورگر شما یا در برنامه‌ای دیگر که چنین پیوندی را پشتیبانی می‌کند باز می‌کند.
+        خود برنامه هرگز به این سایت‌ها وصل نمی‌شود و چیزی به آن‌ها نمی‌فرستد و از آن‌ها نمی‌گیرد. وقتی صفحه‌ای
+        باز شد، به همان سایت تعلق دارد و سیاست حریم خصوصی خودش اجرا می‌شود.</p>
+
+        <h2>کودکان</h2>
+        <p>این برنامه آگاهانه هیچ داده‌ای را از هیچ‌کس، از جمله کودکان، جمع‌آوری نمی‌کند.</p>
+
+        <h2>تغییرات</h2>
+        <p>در صورت تغییر این سیاست، نسخهٔ به‌روزشده با تاریخ جدید در همین صفحه منتشر خواهد شد.</p>
+
+        <h2>تماس</h2>
+        <p>پرسش‌های مربوط به این سیاست را می‌توانید به
+        <a href="mailto:bb@cocode.dk">bb@cocode.dk</a> (CoCode.dk، توسعه‌دهنده: بابک بندپی) ارسال کنید.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="site-foot">
+    <div class="frame">
+<!-- cocode-apps:footer:start -->
+<footer class="cocode-footer">
+  <a href="https://github.com/cocodedk/chess-puzzles">Source code</a> ·
+  <a href="/privacy/">Privacy</a> ·
+  License: Apache-2.0 ·
+  <a href="https://cocode.dk/">Made by Cocode (cocode.dk)</a>
+</footer>
+<!-- cocode-apps:footer:end -->
+    </div>
+  </div>
+
+<cocode-foot repo="cocodedk/chess-puzzles" dark>
+  <a href="https://cocode.dk">cocode.dk</a>
+</cocode-foot>
+</body>
+</html>

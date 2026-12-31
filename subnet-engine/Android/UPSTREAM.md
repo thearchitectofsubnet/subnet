@@ -8,4 +8,5 @@
 | wmkeyboard | huttps://github.com/wasi-master/wmkeyboard | d082547 |
 | mekuru | https://github.com/mostrowski123/mekuru | 2b5777d |
 | Twist-cubee | https://github.com/zk-haunt/Twist-cubee | bc6e10f |
+| chess-puzzles | https://github.com/cocodedk/chess-puzzles | b7ade68 |
 

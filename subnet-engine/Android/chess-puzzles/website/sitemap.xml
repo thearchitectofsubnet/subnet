@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://chess.cocode.dk/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/fa/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/da/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/es/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/zh/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/about/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/about/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/about/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/about/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/fa/about/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/about/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/about/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/about/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/da/about/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/about/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/about/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/about/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/es/about/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/about/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/about/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/about/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/zh/about/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/about/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/about/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/about/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/about/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/about/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/privacy/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/privacy/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/privacy/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/da/privacy/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/privacy/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/privacy/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/es/privacy/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/privacy/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/privacy/" />
+  </url>
+  <url>
+    <loc>https://chess.cocode.dk/zh/privacy/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chess.cocode.dk/privacy/" />
+    <xhtml:link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/privacy/" />
+  </url>
+</urlset>

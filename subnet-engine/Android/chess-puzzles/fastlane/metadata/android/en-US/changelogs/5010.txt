@@ -1,0 +1,1 @@
+Smaller download: unused code is now removed from release builds.

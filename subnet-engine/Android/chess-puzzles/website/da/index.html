@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO keywords:
+       primary:   skakopgaver android
+       secondary: skaktaktik træner, lichess opgaver, skak uden internet, åbningstræning skak
+       intent:    transactional (download) + informational
+  -->
+  <title>Chess Puzzles: taktiktræner til Android · Cocode</title>
+  <meta name="description" content="Løs rigtige skakopgaver fra Lichess og øv 20 åbninger på Android. Mål i hver opgave, lyst og mørkt tema, fremgang gemt uden internet. Gratis og open source.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chess.cocode.dk/da/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <link rel="alternate" hreflang="en" href="https://chess.cocode.dk/">
+  <link rel="alternate" hreflang="da" href="https://chess.cocode.dk/da/">
+  <link rel="alternate" hreflang="es" href="https://chess.cocode.dk/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://chess.cocode.dk/zh/">
+  <link rel="alternate" hreflang="fa" href="https://chess.cocode.dk/fa/">
+  <link rel="alternate" hreflang="x-default" href="https://chess.cocode.dk/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chess Puzzles">
+  <meta property="og:title" content="Chess Puzzles: træn taktik på Android">
+  <meta property="og:description" content="Rigtige Lichess-opgaver og åbningstræning på Android, med mål i hver opgave. Lyst eller mørkt tema, hold din serie i live og følg din fremgang uden internet. Gratis og open source.">
+  <meta property="og:url" content="https://chess.cocode.dk/da/">
+  <meta property="og:image" content="https://chess.cocode.dk/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chess Puzzles viser en uløst opgave med mat i 1 træk, hvor modstanderens seneste træk er markeret">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chess Puzzles: træn taktik på Android">
+  <meta name="twitter:description" content="Rigtige Lichess-opgaver og åbningstræning på Android med mål i hver opgave, lyst og mørkt tema, serier og spil uden internet.">
+  <meta name="twitter:image" content="https://chess.cocode.dk/og.png">
+  <meta name="twitter:image:alt" content="Chess Puzzles viser en uløst opgave med mat i 1 træk, hvor modstanderens seneste træk er markeret">
+
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="https://brand.cocode.dk/v1.css">
+  <script type="module" src="https://brand.cocode.dk/v1.js"></script>
+  <link rel="stylesheet" href="/shared-blocks.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Chess Puzzles",
+    "description": "Løs rigtige Lichess-opgaver og øv 20 almindelige åbninger på Android. Mål i hver opgave, lyst eller mørkt tema, og din serie og fremgang gemmes uden internet.",
+    "url": "https://chess.cocode.dk/da/",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "GameApplication",
+    "inLanguage": "da",
+    "downloadUrl": "https://github.com/cocodedk/chess-puzzles/releases/latest/download/ChessPuzzles.apk",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Babak Bandpey",
+      "url": "https://cocode.dk",
+      "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+    },
+    "codeRepository": "https://github.com/cocodedk/chess-puzzles",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0"
+  }
+  </script>
+</head>
+<body>
+
+<!-- The cocode.dk family frame. Without JavaScript its children show instead: a way
+     home, the About link and the language links. -->
+<cocode-head project="Chess Puzzles" accent="#f0b95c" on-accent="#1a1205" dark links="Om:about/">
+  <a href="https://cocode.dk">cocode.dk</a>
+  <a href="about/">Om</a>
+  <a href="../" hreflang="en" lang="en">English</a>
+  <a href="../fa/" hreflang="fa" lang="fa">فارسی</a>
+  <a href="../es/" hreflang="es" lang="es">Español</a>
+  <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+</cocode-head>
+
+<header class="site-head">
+  <div class="frame">
+<!-- cocode-apps:nav:start -->
+<link rel="stylesheet" href="/css/cocode-nav.css">
+<a class="skip" href="#main">Spring til indhold</a>
+<nav class="cocode-nav" aria-label="Chess Puzzles">
+  <a class="brand" href="/da/" data-nav="home" aria-current="page"><img src="/img/icon.png" alt="" width="32" height="32">Chess Puzzles</a>
+  <a href="/da/#how" data-nav="how">Sådan virker det</a>
+  <a href="/da/#install" data-nav="install">Installér</a>
+  <a href="/da/privacy/" data-nav="privacy">Privatliv</a>
+  <a href="/" hreflang="en" lang="en" data-nav="lang">English</a>
+  <a href="https://cocode.dk/" data-nav="more">Flere apps</a>
+</nav>
+<!-- cocode-apps:nav:end -->
+  </div>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <img class="mark-lg" src="../favicon.svg" alt="Logo for Chess Puzzles: et bræt med det vindende træk markeret" width="76" height="76" fetchpriority="high">
+        <h1>Skærp din <span class="accent">skaktaktik</span>, ét træk ad gangen</h1>
+        <p class="lede">Løs tusindvis af rigtige opgaver fra Lichess-databasen på din Android-telefon. Find hvert træk i løsningen, mens modstanderen svarer automatisk.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#install">Hent appen</a>
+          <a class="btn btn-ghost" href="https://github.com/cocodedk/chess-puzzles">Se på GitHub</a>
+        </div>
+        <p class="sub">Gratis og open source · Android 7.0+ · ingen konto, helt uden internet · virker med TalkBack, Androids skærmlæser</p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Lavet til målrettet træning</h2>
+        <p class="intro">Ingen menuer at kæmpe sig igennem og ingen tilmelding. Åbn appen, og du er allerede i gang med at løse opgaver.</p>
+        <div class="grid">
+          <article class="card"><div class="ico">🧩</div><h3>Rigtige Lichess-opgaver</h3><p>Tusindvis af taktikopgaver udvalgt fra Lichess Open Database (CC0).</p></article>
+          <article class="card"><div class="ico">🎯</div><h3>Find løsningen</h3><p>Hver opgave oplyser sit mål, for eksempel "mat i 2 træk" eller "få en vindende fordel". Find hvert træk i løsningen. Modstanderen svarer efter hvert af dem.</p></article>
+          <article class="card"><div class="ico">🎚️</div><h3>Vælg dit niveau</h3><p>Let, Middel eller Svær. Skift mellem ratingintervaller, når du vil.</p></article>
+          <article class="card"><div class="ico">♞</div><h3>Åbningstræning</h3><p>Lær tyve åbninger træk for træk, og øv dem derefter fra hukommelsen mod udvalgte svar.</p></article>
+          <article class="card"><div class="ico">🔥</div><h3>Serier og fremgang</h3><p>Dit antal løste opgaver, dine serier og dine dage i træk gemmes på din telefon, så du kan fortsætte, hvor du slap.</p></article>
+          <article class="card"><div class="ico">📴</div><h3>Helt uden internet</h3><p>Ingen konto og intet netværk. Alle opgaver følger med i appen.</p></article>
+          <article class="card"><div class="ico">🌗</div><h3>Lyst og mørkt tema</h3><p>Følger telefonens lyse eller mørke indstilling, eller du skifter selv til Lyst eller Mørkt med tema-knappen. Det mørke tema dæmper brættet, så det er behageligt at spille.</p></article>
+          <article class="card"><div class="ico">👆</div><h3>Tryk eller træk</h3><p>Flyt brikker ved først at trykke på feltet, de står på, og derefter på feltet, de skal hen til, eller ved at trække dem.</p></article>
+          <article class="card"><div class="ico"><svg class="a11y-icon" viewBox="0 0 24 24" role="img" aria-label="Tilgængelighed"><circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" transform="matrix(.8 0 0 .8 2.4 2.4)" d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg></div><h3>Virker med TalkBack</h3><p>TalkBack læser op, hvor hver brik står, og siger hvert træk med ord.</p></article>
+          <article class="card"><div class="ico">⭐</div><h3>Gratis og open source</h3><p>Under Apache-2.0-licens. Ingen reklamer og ingen sporing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility">
+      <div class="wrap">
+        <h2><svg class="a11y-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" transform="matrix(.8 0 0 .8 2.4 2.4)" d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg> Tilgængelighed</h2>
+        <p class="intro">Lavet, så den kan bruges med nedsat syn eller helt uden syn.</p>
+        <ul class="card a11y-list">
+          <li>Virker med TalkBack, Androids skærmlæser. Den læser op, hvor hver brik står, læser det felt, du rører ved, og siger hvert træk med ord, for eksempel "springer slår e5, skak".</li>
+          <li>Skriv et træk som Nf3, eller dikter det med tastaturets stemmeindtastning, i stedet for at finde et lille felt. (I fanen Opgaver.)</li>
+          <li>Knapper, menuer og beskeder følger den tekststørrelse, du har valgt på din telefon.</li>
+          <li>Når telefonen holdes lodret, er brættet lige så bredt som skærmen, og bogstaverne og tallene på det kan stadig læses.</li>
+          <li>Lyst eller mørkt tema.</li>
+        </ul>
+        <p class="intro a11y-limit">Der findes endnu ikke et bræt med høj kontrast. Brikkerne fylder allerede deres felter, og brættet er lige så bredt som skærmen, når telefonen holdes lodret. Vil du se dem større, kan du bruge Androids Forstørrelse. Fortæl os, hvad der ville hjælpe dig: <a href="https://github.com/cocodedk/chess-puzzles/issues">github.com/cocodedk/chess-puzzles/issues</a></p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>Sådan virker det</h2>
+        <div class="steps">
+          <div class="step"><div class="n"></div><div><h3>Åbn en opgave</h3><p>En stilling fra et rigtigt parti dukker op sammen med sit mål, for eksempel mat i 2 træk, få en vindende fordel eller red partiet. Du spiller den side, der er i trækket.</p></div></div>
+          <div class="step"><div class="n"></div><div><h3>Find det bedste træk</h3><p>Tryk på en brik og derefter på feltet, den skal hen til, eller træk brikken derhen. Hvis dit træk ikke er det bedste, kan du prøve igen.</p></div></div>
+          <div class="step"><div class="n"></div><div><h3>Se svaret</h3><p>Efter hvert rigtigt træk svarer modstanderen automatisk. Bliv ved med at spille din side, til opgaven er løst.</p></div></div>
+          <div class="step"><div class="n"></div><div><h3>Hold din serie i live</h3><p>Løs den næste. Din fremgang gemmes på din telefon.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>Hent appen</h2>
+        <p class="intro">Gratis og open source, til Android 7.0 og nyere. Installér den fra F-Droid, eller hent installationsfilen til Android (APK) fra GitHub.</p>
+        <!-- cocode-apps:install:start -->
+<ul class="install" role="list">
+  <li><a class="fdroid" href="https://f-droid.org/packages/dk.cocode.chess/"><img src="/img/get-it-on-fdroid-da.png" alt="Hent den på F-Droid" width="240" height="93"></a></li>
+  <li><a href="https://github.com/cocodedk/chess-puzzles/releases/latest/download/ChessPuzzles.apk">Hent installationsfilen til Android (APK) fra GitHub</a></li>
+  <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/cocodedk/chess-puzzles">Tilføj appen i Obtainium, som holder den opdateret</a></li>
+</ul>
+<!-- cocode-apps:install:end -->
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="wrap">
+        <h2>Se appen i brug</h2>
+        <div class="shots">
+          <figure class="phone"><img src="../screenshot-puzzle.png" alt="En skakopgave: hvid skal finde det vindende træk" width="1080" height="2400" loading="lazy"><figcaption>En opgave at løse</figcaption></figure>
+          <figure class="phone"><img src="../screenshot-night.png" alt="Mørkt tema: en skakopgave med dæmpet bræt og letlæselige brikker" width="1080" height="2400" loading="lazy"><figcaption>Mørkt tema, skånsomt for øjnene</figcaption></figure>
+          <figure class="phone"><img src="../screenshot-solved.png" alt="En løst skakopgave, hvor tælleren for serien er opdateret" width="1080" height="2400" loading="lazy"><figcaption>Løst, og din fremgang er gemt</figcaption></figure>
+          <figure class="phone"><img src="../screenshot-openings.png" alt="Åbningen Italian Game lært træk for træk i fanen Åbninger" width="1080" height="2400" loading="lazy"><figcaption>Åbninger: lær dem, og øv dem derefter fra hukommelsen</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <div class="wrap">
+        <h2>Open source</h2>
+        <p class="intro">Kildekoden er offentlig, så du kan læse den og selv bygge appen. Automatiske tests kører hver linje kode undtagen de funktioner, der tegner skærmbillederne, og særskilte tests tjekker de skærmbilleder. <a href="https://github.com/cocodedk/chess-puzzles">Læs kildekoden.</a></p>
+        <div class="tech">
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">Android 7.0+</span>
+          <span class="tag">chesslib</span>
+          <span class="tag">100 % linjedækning, undtagen skærmtegning</span>
+          <span class="tag">Apache-2.0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-foot">
+    <div class="frame">
+      <p>Opgaver fra <a href="https://database.lichess.org" target="_blank" rel="noreferrer">Lichess Open Database</a> (CC0 1.0).</p>
+<!-- cocode-apps:footer:start -->
+<footer class="cocode-footer">
+  <a href="https://github.com/cocodedk/chess-puzzles">Kildekode</a> ·
+  <a href="/da/privacy/">Privatliv</a> ·
+  Licens: Apache-2.0 ·
+  <a href="https://cocode.dk/">Lavet af Cocode (cocode.dk)</a>
+</footer>
+<!-- cocode-apps:footer:end -->
+    </div>
+  </div>
+
+<cocode-foot repo="cocodedk/chess-puzzles" dark>
+  <a href="https://cocode.dk">cocode.dk</a>
+</cocode-foot>
+</body>
+</html>

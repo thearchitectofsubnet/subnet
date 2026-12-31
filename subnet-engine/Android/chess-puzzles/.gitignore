@@ -1,0 +1,25 @@
+/build
+**/build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+/screen.png
+*.png.actual
+# Puzzle DB working files (only the sampled assets/puzzles.csv is committed)
+/lichess_db_puzzle.csv
+*.csv.zst
+
+# Android / IDE
+/captures
+.DS_Store
+
+# Signing material — NEVER commit a keystore
+/release.keystore
+*.keystore
+*.jks
+keystore.properties
+
+# Project notes live in the private vaults repo (see CLAUDE.md, rule 6); memory is a symlink
+memory

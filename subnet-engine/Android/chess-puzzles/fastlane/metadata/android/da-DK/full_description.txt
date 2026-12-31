@@ -1,0 +1,23 @@
+<p>Chess Puzzles er en taktiktræner uden internet, bygget på rigtige stillinger fra opgavedatabasen hos Lichess. Find det bedste træk, følg den taktiske linje og bliv bedre i dit eget tempo.</p>
+
+<p><b>Tilgængelighed.</b> Lavet, så den kan bruges med nedsat syn eller helt uden syn.</p>
+
+<ul>
+<li>Virker med TalkBack, Androids skærmlæser. Den læser op, hvor hver brik står, læser det felt, du rører ved, og siger hvert træk med ord, for eksempel "springer slår e5, skak".</li>
+<li>Skriv et træk som Nf3, eller dikter det med tastaturets stemmeindtastning, i stedet for at finde et lille felt. (I fanen Opgaver.)</li>
+<li>Knapper, menuer og beskeder følger den tekststørrelse, du har valgt på din telefon.</li>
+<li>Når telefonen holdes lodret, er brættet lige så bredt som skærmen, og bogstaverne og tallene på det kan stadig læses.</li>
+<li>Lyst eller mørkt tema.</li>
+</ul>
+
+<ul>
+<li><b>Tydelige mål.</b> Hver opgave fortæller, hvad du skal finde, for eksempel mat i to træk.</li>
+<li><b>Tre sværhedsgrader.</b> Vælg Let, Middel eller Svær.</li>
+<li><b>Nyttige hints.</b> Få vist det træk, du skal spille, når du har brug for et puf.</li>
+<li><b>Åbningstræning.</b> Lær tyve åbninger træk for træk, og øv dem derefter fra hukommelsen mod udvalgte svar.</li>
+<li><b>Gemt fremgang.</b> Følg dine løste opgaver, opgaver løst uden hint og serier på din telefon.</li>
+<li><b>Lyst og mørkt tema.</b> Brug det bræt, der passer til din skærm.</li>
+<li><b>Helt uden internet.</b> Alle opgaver følger med i appen.</li>
+</ul>
+
+<p>Appen kræver ingen konto. Den beder dig aldrig om en tilladelse og kan ikke bruge internettet. Den indeholder ingen reklamer, analyseværktøjer eller sporing. Opgaverne kommer fra Lichess Open Database under CC0 1.0, og åbningernes navne fra Lichess' åbningsliste, også under CC0 1.0.</p>
