@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_top">#FF1A2238</color>
+    <color name="bg_bottom">#FF070A12</color>
+    <color name="accent">#FF43E5BC</color>
+    <color name="accent_light">#FF7EF3D3</color>
+    <color name="accent_dim">#6643E5BC</color>
+    <color name="accent_soft">#3343E5BC</color>
+    <color name="on_accent">#FF04271D</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_tertiary">#80FFFFFF</color>
+    <color name="panel">#F2141B2B</color>
+    <color name="panel_stroke">#1FFFFFFF</color>
+    <color name="chip">#14FFFFFF</color>
+    <color name="icon_button">#1AFFFFFF</color>
+    <color name="ripple">#33FFFFFF</color>
+    <color name="scrim">#B3000000</color>
+
+    <!-- All UI on Light and E-ink white: dark text, light surfaces. -->
+    <color name="light_text_primary">#FF0E1116</color>
+    <color name="light_text_secondary">#B3000000</color>
+    <color name="light_text_tertiary">#8A000000</color>
+    <color name="light_accent">#FF0B7A5F</color>
+    <color name="light_ripple">#1F000000</color>
+    <!-- Light enough that an e-ink screen does not turn grey behind a panel. -->
+    <color name="light_scrim">#40000000</color>
+
+    <!-- Window and launch-screen colors per app theme (Dark night uses bg_bottom). Each is the
+         bottom of the theme's background gradient. -->
+    <color name="theme_midnight_black_bg">#FF000000</color>
+    <color name="theme_amoled_black_bg">#FF000000</color>
+    <color name="theme_light_bg">#FFF2F4F8</color>
+    <color name="theme_eink_white_bg">#FFFFFFFF</color>
+    <!-- System theme in light mode; values-night/colors.xml has the dark-mode value. -->
+    <color name="theme_system_bg">#FFF2F4F8</color>
+</resources>
